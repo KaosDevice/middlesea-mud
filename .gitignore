@@ -1,0 +1,13 @@
+# Dependencies and local settings
+node_modules/
+.claude/settings.local.json
+
+# Secrets and private details
+.env
+*.key
+
+# Editor and system clutter
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

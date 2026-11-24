@@ -1,0 +1,398 @@
+# Iron Torvah: combat numbers (Claude's draft)
+
+**Every number here is Claude's proposal, waiting for the user's approval.**
+They are starting guesses, built on the combat rules in
+`iron-torvah-notes.md` (section 5.3). Once approved, a seeded simulator will
+check them by running many fights. Expect them to change after that.
+
+Where a number needs something the user hasn't decided yet (for example how
+fast stats grow), it's marked **Assumption** and only used for testing.
+
+## 1. Targets: what a fight should feel like
+
+These are the goals the numbers aim at. The simulator checks against them.
+
+| Fight | Rounds to win | Hits you lose | You win |
+|---|---|---|---|
+| Even monster (same level) | 5–8 | 30–50% | about 95% |
+| Yellow (3–4 levels above) | 7–10 | 60–80% | about 65% |
+| Red (5+ above) | n/a | n/a | under 20% |
+| Green (3–4 below) | 3–4 | 10–20% | almost always |
+| Two even monsters at once | n/a | n/a | Dangerous (the user's choice); no number set |
+
+At 6 seconds a round solo, an even fight lasts roughly 30–50 seconds.
+
+## 2. Your attack and defence
+
+- **Attack** = Dexterity + weapon skill + half your level (rounded down).
+- **Defence** = Dexterity + defence skill + shield + half your level.
+  Priests also add their Spirit bonus (never below 0); tuning change 5.
+- **Weapon skill and defence skill:** ranks 0–20, bought from trainers.
+  **Assumption** for testing: about one rank every two levels.
+- **Shield:** +3 Defence (small), +5 (large). Not with two-handed weapons,
+  bows or big blunderbusses.
+
+## 3. Hit chance
+
+- **Hit chance** = 70% + 2% for every point your Attack beats their Defence
+  (or − 2% for every point it falls short).
+- Never below 5%, never above 95%. Roll 1–100: at or under the chance is a hit.
+- **Range:** bows and firearms get +10% at far. Two-handed firearms get −10%
+  in melee. Pistols have no penalty in melee.
+- **Two weapons:** the off-hand attack is a separate roll at −20%, with half
+  the Strength bonus.
+
+Example: a level 1 character with Dexterity 12 and no skill (Attack 12)
+against a rat (Defence 8): 70 + 8 = 78% to hit.
+
+## 4. Damage
+
+- **Damage** = weapon roll + Strength bonus + skill bonus, minus the target's
+  armour reduction. A hit always does at least 1.
+- **Strength bonus:** (Strength − 10) ÷ 2, rounded down. Strength 6 gives −2;
+  Strength 14 gives +2.
+- **Skill bonus:** +1 for every 5 ranks of weapon skill.
+- **Critical hit:** 5% chance, +1% for every 2 points of Dexterity over 10.
+  A critical does 1.5 times the damage.
+- **Opening strike from hiding** (rogues and scouts): +20% to hit and
+  2 times the damage. It can also be a critical.
+
+### Weapons (good quality, item level 1)
+
+Damage goes up with the item's level: +1 to the low end and +2 to the high
+end for every 5 item levels.
+
+| Weapon | Hands | Damage | Notes |
+|---|---|---|---|
+| Dagger | One | 1–4 | Rogues get +5% critical chance with it |
+| Sword, axe, mace | One | 2–6 | |
+| Spear | Two | 2–8 | +5% to hit at close |
+| Great axe, maul | Two | 3–10 | |
+| Bow | Two | 2–6 | Every round; uses the Dexterity bonus, not Strength |
+| Pistol | One | 4–10 | Every other round; no Strength bonus |
+| Arquebus | Two | 6–16 | Every other round; no Strength bonus |
+| Blunderbuss | Two | 5–14 | Every other round; +3 damage at close and melee |
+| Unarmed | n/a | 1–2 | |
+
+**Quality:** shoddy −1 to both ends, good ±0, mastercrafted +1, rare +2,
+unique +3 (rare and unique items can also carry other bonuses).
+
+### Armour
+
+- Each worn piece has an armour value. Add them up for your **armour total**.
+- **Armour reduction** = armour total ÷ 4, rounded down.
+- A starting leather set is about 4 (reduces each hit by 1). A good plate set
+  at level 40 is about 40 (reduces each hit by 10).
+
+## 5. Your pools
+
+These follow the rules already decided; only the speeds are new.
+
+- **Hits** = Strength + Health + level. **Stamina** = Strength + Health +
+  level. **Power** = Intellect or Spirit + level.
+- **Out of a fight:** Stamina and Power come back 1 point every 4 seconds,
+  Hits 1 point every 8 seconds. Three times as fast at inns and campsites.
+- **In a fight:** only Stamina comes back, 1 point every 2 rounds.
+- **Stat growth (the user's rule):** every 5 levels, raise two stats by 1
+  each. **Assumption** for testing: the raises go to the class's main stats,
+  and gear adds +1 to those stats and Health per 5 levels from level 10.
+
+## 6. Stamina moves and spells (examples)
+
+Enough to test with; the real class lists come later.
+
+| Move or spell | Cost | Effect |
+|---|---|---|
+| Heavy blow (warrior) | 4 Stamina | Next attack +50% damage, −10% to hit |
+| Shield bash (shield users) | 3 Stamina | 1–3 damage; 30% chance to stun for a round |
+| Aimed shot (scout) | 3 Stamina | Next ranged attack +15% to hit |
+| Firebolt (mage) | 4 Power | 3–8 + Intellect bonus, reach far, long (takes a round) |
+| Spark (mage) | 2 Power | 1–4, reach far, instant |
+| Mend (priest) | 4 Power | Heal 4–8 + Spirit bonus, touch (melee), long |
+| Blessing (priest) | 3 Power | +10% to hit for 5 rounds, instant |
+| Mage Armour (mage) | 5 Power | Armour reduction +3, plus 1 per 5 levels, for 10 rounds; instant |
+| Divine Inspiration (priest) | 5 Power | One extra melee attack each round for 5 rounds; instant, and doesn't use your round |
+
+Mage Armour and Divine Inspiration are the user's ideas (tuning change 2);
+the numbers are Claude's. Casting Mage Armour uses your round; casting Divine
+Inspiration doesn't (tuning change 4). Mage Armour and Blessing can be cast
+before a fight.
+
+Intellect and Spirit bonuses work like the Strength bonus.
+
+**Spells grow with level** (tuning change 1, chosen by the user after the
+first simulator run): +1 to the low end and +2 to the high end of a spell's
+damage or healing for every 5 levels of the caster, the same as weapons do
+with item level. Power costs stay the same. At level 40, Firebolt is 11–24
+and Mend 12–24, before the Intellect or Spirit bonus.
+
+**Spoiled spells:** if you're hit while casting a long spell, the chance it's
+spoiled is 50% − 3% for every point of Will over 10 (never below 10%).
++10% if a mage is carrying a shield. The Power is spent either way.
+
+## 7. Will
+
+- **Will roll chance** = 50% + 3% for every point of Will over 10 (or − 3%
+  for every point under). Never below 5% or above 95%.
+- **Big blow:** a hit taking a third or more of your maximum Hits. Fail the
+  roll and you're stunned: you lose your next round.
+- **At 0 Hits:** roll Will at −10%. Pass and you stay up at 0 Hits until the
+  next hit that lands. Once per fight.
+
+## 8. Range bands
+
+- Fights start at far, except: ambushes and monsters that attack on sight
+  start at close; a successful opening strike starts at melee; tunnels and
+  small rooms start at close (no far).
+- Everyone moves one band a round; fast monsters (wolves, beastmen) move two.
+- A melee fighter whose target isn't in melee moves in instead of attacking.
+- Moving away uses your round.
+
+## 9. Fleeing
+
+- **Flee chance** = 50% + 3% for every point of Dexterity over 10, − 15% for
+  every monster in melee with you, + 20% if nothing is in melee with you.
+  Never below 5% or above 95%.
+- **Failure** uses your round.
+- **Followers:** monsters marked as hunters (wolves, beastmen) follow you 50%
+  of the time.
+
+## 10. Morale (firearms)
+
+- Monsters marked **gun-shy** roll morale whenever a firearm hits them:
+  30% chance to run, 60% if the shot took a third of their Hits.
+- A monster that runs leaves the room for 3 rounds, then may come back
+  (50%).
+- Draft list of gun-shy monsters: wolves, bears, mastodons and most animals.
+  Not beastmen, cultists or demons. (Needs your yes.)
+
+## 11. Monsters
+
+### By level (an ordinary monster)
+
+| Level | Hits | Damage | Attack | Defence | Armour reduction |
+|---|---|---|---|---|---|
+| 1 | 20 | 1–4 | 9 | 8 | 0 |
+| 5 | 36 | 3–7 | 13 | 12 | 1 |
+| 10 | 56 | 6–11 | 18 | 17 | 2 |
+| 20 | 96 | 11–19 | 28 | 27 | 4 |
+| 40 | 176 | 21–34 | 48 | 47 | 8 |
+
+Formulas (rounded down): Hits = 16 + 4 × level. Damage = (level ÷ 2 + 1) to
+(level × 3 ÷ 4 + 4). Attack = 8 + level. Defence = 7 + level.
+
+**Hand check, level 1 only:** a character with Strength 12, Health 10,
+Dexterity 12, a sword and leather (23 Hits) against an ordinary level 1
+monster hits 78% of the time for about 5, so wins in about 5 rounds, and
+loses about 5 Hits (about 21%). That's easier than the target in section 1,
+so level 1 may need tougher monsters or no armour at the start. **Levels 5 to
+40 are not checked**; they rest on the stat-growth assumption and are
+exactly what the simulator is for. Claude's rough sum for level 40 suggests
+even fights there may be too deadly.
+
+**Kinds:** a weak critter has half the Hits; a tough monster (deep in the
+mines) has double the Hits and +25% damage; a named monster has triple the
+Hits, +50% damage and a special move.
+
+### Examples
+
+| Monster | Level | Kind | Starts fights | Notes |
+|---|---|---|---|---|
+| Practice dummy | 1 | n/a | Never | Never hits back |
+| Mine rat | 1 | Weak | Waits | |
+| Tundra wolf | 3 | Ordinary | Waits | Fast, hunter, gun-shy |
+| Bandit | 4 | Ordinary | On sight | Some carry pistols |
+| Beastman raider | 6 | Ordinary | On sight | Fast, hunter |
+| Brown bear | 8 | Tough | Waits | Gun-shy |
+| Cultist zealot | 8 | Ordinary | On sight | Casts spells from far |
+
+## 12. Experience and resets
+
+- **Base experience** for a kill = 10 × the monster's level (× 2 for tough,
+  × 5 for named).
+- **Level difference** (colour of the name):
+
+| Colour | Monster's level | Experience |
+|---|---|---|
+| Grey | 5 or more below you | 5% |
+| Green | 3–4 below | 50% |
+| White | within 2 | 100% |
+| Yellow | 3–4 above | 130% |
+| Red | 5 or more above | 160% |
+
+  (Your notes name grey, green, yellow and red; white is Claude's addition
+  for monsters near your level.)
+- **After dying:** experience earned is halved for 30 minutes. (The notes say
+  "reduced"; half is the proposal.)
+- **"Consider" messages:** grey "not worth your time", green "an easy kill",
+  white "a fair fight", yellow "a hard fight", red "you would be mad to try".
+- **Corpses** rot after 5 minutes. **Areas** refill every 10 minutes;
+  named and rare monsters every 60 minutes.
+
+Experience needed per level is part of growth, not combat; it will be
+drafted separately.
+
+## 13. Tuning log
+
+Simulator: `sim/run.js`, 2,000 fights per matchup, seed 12345.
+
+| Change | Mage, even fight (win %) | Priest, even fight (win %) |
+|---|---|---|
+| First draft | L1 99, L10 26, L20 5, L40 0 | L1 100, L10 70, L20 40, L40 19 |
+| 1. Spells grow with level | L1 99, L10 75, L20 60, L40 30 | L1 100, L10 79, L20 59, L40 50 |
+
+| 2. Mage Armour, Divine Inspiration (cast in the fight) | L1 97, L5 73, L10 81, L20 88, L40 58 | L1 100, L5 86, L10 88, L20 72, L40 64 |
+| 2, with Mage Armour cast before the fight | L1 100, L5 98, L10 96, L20 95, L40 75 | (same as above) |
+
+After changes 1 and 2, other classes were unchanged, line for line.
+
+From here on, runs use Mage Armour cast before the fight.
+
+**Change 3 (the user's):** stat raises are two +1s every 5 levels (replacing
+Claude's +1 per level), Mage Armour +1, Divine Inspiration 5 rounds.
+Even-fight wins:
+
+| Class | L1 | L5 | L10 | L20 | L40 |
+|---|---|---|---|---|---|
+| Warrior | 100 | 100 | 100 | 100 | 100 |
+| Warrior with an arquebus* | 98 | 74 | 49 | 24 | 28 |
+| Rogue | 100 | 95 | 93 | 92 | 98 |
+| Scout | 100 | 100 | 100 | 96 | 97 |
+| Mage | 100 | 95 | 94 | 82 | 47 |
+| Priest | 100 | 84 | 73 | 49 | 36 |
+
+- The slower stat growth fixed most of "fighters too strong": warriors now
+  lose 26–38% of their Hits in even fights from level 5 on (goal 30–50%),
+  and no longer beat red monsters at level 40.
+- Mage Armour +1 helped mages a little (L20 73 → 82, L40 40 → 47).
+  Divine Inspiration at 5 rounds changed priests by under 2 points.
+\* Not a class. Earlier logs called this test build a "gunner", which was
+Claude's label and was never approved. It is a warrior carrying an
+arquebus instead of a sword and shield, used to test firearms.
+
+- Casters and the warrior with an arquebus now fall behind from level 10–20 on. Two monsters
+  at once beat every class except the warrior from level 10 on.
+
+**Diagnosis: why priests are slow** (`node sim/diagnose.js priest warrior`,
+even fights):
+- Priests hit often (80–84%, thanks to Blessing) but only attack in 28–53%
+  of rounds. The rest go on Blessing (15%), Divine Inspiration (10–13%),
+  Mend (13–37%) and moving in.
+- Their damage per hit is about half a warrior's (L5: 4.6 against 10.2).
+  The warrior's Heavy blow (+50%) and higher Strength make the difference;
+  priests have no Stamina move.
+- From level 20, they fall into a healing spiral. The test priest never
+  raises Dexterity, so its Defence falls behind: at level 40 it takes 11
+  damage a round against a warrior's 3.5, and spends 37% of its rounds on
+  Mend.
+- Part of that is Claude's test build, not the rules. A priest that puts
+  raises into Dexterity wins 69–74% at level 40 instead of 33%, but fights
+  still take about 18 rounds.
+
+Options measured (current test priest; win %, then rounds per win):
+
+| Option | L5 | L10 | L20 | L40 |
+|---|---|---|---|---|
+| As is | 84%, 11.9 | 75%, 12.6 | 49%, 15.6 | 33%, 18.3 |
+| Blessing cast before the fight | 92%, 10.2 | 82%, 10.8 | 56%, 14.1 | 42%, 15.6 |
+| Divine Inspiration doesn't use the round | 92%, 9.6 | 84%, 9.9 | 65%, 11.8 | 54%, 12.9 |
+| Both | 96%, 7.6 | 92%, 7.7 | 74%, 10.0 | 63%, 10.7 |
+
+**Change 4 (approved by the user: "Yes, both"):** priests cast Blessing
+before the fight, and Divine Inspiration no longer uses the round. In the
+full run, only priest results changed. Priest even fights now: L1 100%,
+L5 96%, L10 91%, L20 75%, L40 63%, in 4.5–10.8 rounds. Still short at
+levels 20 and 40 (falling Defence, see the diagnosis above), and priests
+lose most fights against two monsters from level 5 on.
+
+**Diagnosis: two-monster fights**
+- **Claude's goals contradict each other.** Against two monsters you must
+  deal twice the damage, so the fight lasts about twice as long, and for
+  the first half you take double damage. That's roughly three times the
+  Hits lost in a one-monster fight. A class that loses 35% of its Hits to
+  one even monster loses about 105% against two. The goals in section 1
+  (lose 30–50% to one, but still win about 60% against two) can't both be
+  met.
+- The results match this: every class and level that loses more than
+  about 35% to one even monster wins under half its fights against two.
+  Warriors lose the least (26–38%) and do best (43–98%).
+- **Mages also run out of Power.** At level 5 a mage has 21 Power, enough
+  for about five Firebolts, which is about 45 damage against the 72 needed
+  for two monsters. After that it's down to its staff.
+- **Rogues:** in two-monster fights they hold up only at level 1 and 40
+  (53% and 40% wins); at levels 5–20 they win 6–11%.
+
+Options measured (two even monsters, win %; seeded, 2,000 each):
+
+| Version | Warrior | Rogue | Scout | Mage | Priest | Warrior with arquebus |
+|---|---|---|---|---|---|---|
+| Two ordinary monsters (now) | 44–99 | 6–53 | 10–100 | 0–21 | 1–98 | 0–48 |
+| "Pack" monsters, 60% Hits | 88–100 | 56–97 | 69–100 | 1–94 | 22–100 | 1–80 |
+| "Pack" monsters, 50% Hits and −1 damage | 96–100 | 83–100 | 90–100 | 13–99 | 40–100 | 6–90 |
+
+(Ranges run across levels 1–40; the lowest numbers are mostly at level 40.)
+
+**Priest Defence options** (even fights, win %, seeded, 2,000 each):
+
+| Option | L5 | L10 | L20 | L40 |
+|---|---|---|---|---|
+| As is (test priest raises Spirit, Health, Strength) | 95 | 91 | 75 | 64 |
+| Test build only: raises Spirit, Dexterity, Health (no rule change) | 96 | 88 | 82 | 84 |
+| Rule: Spirit bonus added to Defence | 97 | 95 | 88 | 90 |
+| Rule: priests may carry a large shield (+5) | 97 | 93 | 80 | 74 |
+| Rule: priest armour as heavy as a warrior's | 100 | 97 | 89 | 81 |
+| Build change plus Spirit bonus to Defence | 97 | 92 | 92 | 98 |
+
+Fights stay at 7–12 rounds in every option; Hits lost stay at 26–39%.
+
+**Firearms: left alone (the user's decision).** In the user's words, they
+should be "a trap for lazy uncreative players". The warrior-with-arquebus
+results are intended, and the simulator no longer marks that build against
+the goals.
+
+**Change 5 (the user chose "Build + Spirit bonus"):** priests add their
+Spirit bonus to Defence, and the test priest now raises Spirit, Dexterity
+and Health. In the full run, only priest results changed. Even fights: L1
+100%, L5 97%, L10 93%, L20 92%, L40 98%, in 4.5–10.5 rounds.
+Watch: at level 40 priests now win 90% against yellow monsters (goal about
+65%), 78% against red (goal under 20%) and 70% against two at once, so
+they may be too strong at the top end.
+
+**Decision (the user): "Dangerous, keep it."** Two even monsters at once
+stay dangerous; no pack monsters. Claude's old goal for this row (about 60%
+wins) is dropped from section 1 and from the simulator's marks.
+
+Notes on change 2:
+- Cast during the fight, Mage Armour's 5 Power hurts low-level mages: at
+  level 1 it costs about two Firebolts out of about 16 Power, so yellow
+  fights drop from 35% wins to 3%. Cast before the fight (with Power then
+  refilled), the mage meets the even-fight goal from level 5 to 20.
+- Still weak: mages against two monsters at once (0–19% wins) and at
+  level 40; priests are still slow (12–16 rounds for an even fight, goal
+  5–8) and below 90% wins from level 5 on.
+
+## 14. Where tuning stopped (24 November 2026)
+
+The user paused tuning at level 40 "while we get the rest of the world
+sorted", judging that things look OK up to then. Known gaps, left as they
+are for now (all from the last full run, `node sim/run.js --precast`):
+
+- **Level 40:** mages win under half their even fights; priests may be too
+  strong (78% against red monsters).
+- **Mages at level 20:** 82% of even fights won, losing 69% of their Hits.
+- **Warriors and scouts beat tougher monsters too often:** against yellow
+  monsters 75–92% (goal about 65%); against red, warriors 24–71% and scouts
+  36–58% (goal under 20%).
+- **Rogues** lose 55–57% of their Hits in even fights at levels 5–20 (goal
+  30–50%) and win only 18–19% against yellow monsters at levels 1–5.
+- **Not tested at all:** holy warriors, gun-shy morale, fleeing, fast
+  monsters, the opening strike from hiding, and ambush starts.
+
+## 15. What the simulator would check
+
+Once you approve these, and only after you say yes to building it:
+a small command-line tool that fights a test character against each monster
+type thousands of times with a fixed seed, at levels 1, 5, 10, 20 and 40, and
+reports rounds, Hits lost and win rate against the targets in section 1.
+Up to 5 Haiku agents could then each play a different class against the same
+monsters and report what feels wrong.

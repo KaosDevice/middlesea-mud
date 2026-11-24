@@ -1,0 +1,103 @@
+# Iron Torvah MUD: handoff
+
+Written at the end of the first long design chat (24 November 2026), so the
+next chat can pick up cleanly.
+
+## The project
+
+A text-based multi-user dungeon (MUD) set in the user's fantasy world, Middle
+Sea. Specifically: the dwarven city of **Iron Torvah**, five months **After
+the Burn**, in early autumn. Classic MUD rules with Middle Sea mechanics on
+top. Mostly the user playing solo for now.
+
+## The files
+
+All in the project's `design` folder:
+
+- [design-doc.md](design-doc.md): the short design document, a **draft
+  waiting for the user's approval**. Start here.
+- [iron-torvah-notes.md](iron-torvah-notes.md): every answer from the
+  interview, section by section (1.1 to 7.4). This is the source of truth.
+- [cast-draft.md](cast-draft.md): Claude's draft of the first-version cast
+  (trainers, shops, inns, quest givers), for the user to edit.
+- handoff.md: this file.
+
+Claude's memory for this project (loaded automatically in new chats) holds
+the key decisions and the working rules below.
+
+Source material read from the user's Middle Sea Artifacts and Claude Docs:
+the World Bible, the Besarzj Binder (partly), and the Current State and
+Ongoing docs. The Besarzj campaign is a different place and is not used,
+except for broad world lore. Not found: the Elves, Animal Kin and Demon Lore
+docs (the user may supply a link to the Elves doc).
+
+## Rules for working on this project
+
+1. **No EZD6, in any way.** Not its mechanics, not its terms (Circles of
+   Sorcery, strikes, boons and banes, Hero Dice, "Aloofness" of the gods).
+   The user has had to remind Claude twice. The World Bible mentions some of
+   these; ignore them.
+2. **Record only what the user actually said.** Never fill an unanswered
+   question with a recommendation. Mark it open and ask again. (In the first
+   session Claude invented three answers and the user had to start over.)
+3. **Tell the user before building anything**: code, folders, Google Drive
+   items. Wait for a yes.
+4. **Before testing a section, describe what is being tested.** Tests cover
+   only the section being changed.
+5. Plain English. Ask a few questions at a time. Recommendations are welcome
+   but must be clearly marked as Claude's.
+
+## How the chat went
+
+1. The user asked to be "grilled" on everything needed to build the MUD.
+   Claude read the world material and proposed a process: design document,
+   engine core, content pipeline, classic rules, playable slice, Middle Sea
+   mechanics, hosting, then expansion.
+2. First questions settled: classic MUD rules; mostly solo; a different place
+   from the Besarzj campaign; web front end (telnet later); Iron Torvah;
+   After the Burn.
+3. The user asked for the work to be split into numbered subsections. The
+   outline was: 1 The City, 2 After the Burn, 3 Beyond the Walls, 4 The
+   Player Character, 5 Classic MUD Rules, 6 Middle Sea Mechanics, 7 Running
+   It.
+4. We went through every subsection in order, a few questions at a time,
+   with answers saved to the notes after each round. One part (4.4
+   priorities) used an interactive form at the user's request.
+5. Parked items were then cleared in three quick batches (city, wider world,
+   rules), plus 1.4 Important people (the user named six NPCs and the clans;
+   Claude drafted the rest of the cast).
+6. Claude wrote the design document draft. The user said generated dungeons
+   and areas come later, and that change is in.
+
+Mistakes along the way, and what changed: invented answers (now rule 2);
+an invented "about 40 men" detail, corrected; EZD6 suggestions twice (now
+rule 1); an inference recorded as fact (the airship), corrected. A rename
+for originality: "Heart of the Mountain" became the **Heart of Fire**.
+
+## Where we left it
+
+- **Nothing has been built.** No code, no Google Drive folder.
+- **The design document is waiting for the user's review and approval.**
+- **Combat (5.3) was designed in the second chat** (24 November 2026) and
+  added to the notes and the design document. Still to do: Claude drafts the
+  numbers for approval, then a seeded fight simulator checks balance. The
+  user said to use up to 5 agents for testing, Haiku unless Claude suggests
+  otherwise. Building the simulator needs the user's yes first.
+- **Update, same day:** the numbers were drafted (`combat-numbers-draft.md`)
+  and the simulator built with the user's yes (`sim/`: `node sim/run.js
+  --precast`, and `node sim/diagnose.js priest warrior`). Five tuning
+  changes were made; the tuning log is in the draft. The user then paused
+  tuning ("it looks like we are ok up until" level 40) to sort out the rest
+  of the world. Known gaps are listed in section 14 of the draft. No agents
+  have been used yet. The folder is not a git repository.
+- Smaller things still to decide: the opening moment and newbie-zone mentors
+  (4.3), ancestry differences and class limits, bind rings, folk beliefs,
+  and edits to the cast draft.
+
+## Suggested next steps
+
+1. The user reads `design-doc.md` and says what to change.
+2. Design combat (5.3), a few questions at a time, saved to the notes.
+3. Update the design document with combat and get the user's approval.
+4. Only then: describe build step 1 ("bare world": log in, make a character,
+   walk a few rooms, autosave), and start it after a yes.

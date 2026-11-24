@@ -1,0 +1,665 @@
+# Iron Torvah: design notes
+
+Answers from the design interview, in order. Settled points only; open
+questions are marked.
+
+## Decided so far
+
+- Rules: similar to classic MUD; Middle Sea mechanics are their own section.
+  **EZD6 is not used in this project in any way.**
+- Players: mostly me, for now.
+- Setting: Iron Torvah, After the Burn (a different place from the tabletop
+  campaign in Besarzj).
+- Connection: web front end, or telnet if a player wants; whichever is easier.
+
+## 1. The City
+
+### 1.1 Layout and look
+
+- **Site:** a semi-circular, deep-water harbour at the foot of a mountain,
+  where the mountain forms a small bowl against the coastline. The mountain is
+  part of a range along the northern edge of the Crown; on either side the
+  range gives way to tundra-like plains.
+- **Underground:** about 80% of the city is underground: mines and forges, but
+  also living quarters, shops and everything else a city has.
+- **Building:** mostly stone, with timber from the forests east and west of
+  the range.
+- **Arrival:** the harbour first, with its single airship mooring, then the
+  city rising up to the ramparts and gates of the dwarven city.
+- **Climate:** like Sweden.
+- **Population:** about 40,000: roughly 26,000 dwarves (65%), 8,000 humans
+  (20%), 4,000 half-orcs (10%), 2,000 halflings (5%).
+- **Above ground vs below:** most humans and halflings live in the
+  above-ground lower city between the harbour and the gates; the dwarves live
+  behind the gates.
+
+### 1.2 Districts and landmarks
+
+- **Lower city (above ground):** docks, warehouses, markets, inns, the airship
+  mooring, temples, walls, and residences.
+- **Walls and gates:** a pair of low walls closes the lower city on the west
+  and east, with a gate in the east wall.
+- **The great gates:** the hidden city lies behind massive gates of iron and
+  stone, engineered so they can be pulled closed quickly. Towers carved into
+  the mountain, reached from inside, look down on the gates.
+- **The hidden city (below ground):** great halls, forges, mines, homes,
+  markets, vaults and the ruler's seat.
+- **The refuge:** a disused emergency section, kept clean, for the people of
+  the lower city in case of assault. It dates back to the time of the Serpent
+  People, when the dwarves and humans barred the gates and hid inside.
+- **Arrangement:** both levels going down and spread sideways through the
+  mountain. People get around by stairs and lifts.
+- **The Heart of Fire:** a deep lava pool, vented so heat and gas
+  escape, which warms the whole hidden city.
+- **Names:** wait until culture (1.6).
+
+### 1.3 Government and power
+
+- **Rule:** a king, plus a council of the trades and citizens.
+- **The lower city's voice:** its people belong to the guilds, and the
+  citizens elect three representatives to the council by popular vote every
+  six years.
+- **Real power:** split fairly evenly. It's a harsh place, and people have
+  learned to cooperate.
+- **Mercenary companies:** run by captains holding letters of marque from the
+  city.
+- **Rivalries:** to be decided; not important for the MUD.
+- **Outsiders:** welcomed with caution, as long as they behave and respect
+  local customs.
+
+- **The crown:** inherited. Currently held by King Borz Achendrov; his
+  daughter Petra is next in line.
+
+### 1.4 Important people
+
+Deferred: come back to this later (after names and culture in 1.6).
+
+- **King Borz Achendrov:** the current king. Mentioned only in the first
+  version; players don't meet him.
+- **Petra:** his daughter, next in line. Mentioned only.
+- **Militia Captain Tyrus Vorta.**
+- **Innkeeper Karl.**
+- **Sister Hester of Ilomadar.**
+- **Fire Master Harg of Krakatal:** high priest.
+- **Shopkeeper Ivas,** at Ivas' Goods.
+- **The rest of the cast:** Claude drafts it for the user to edit; see
+  cast-draft.md.
+- **Clans:** Achendrov is the royal clan. The five others are Hammerfall,
+  Mardelve, Broznez, Icebreak and Silvercoin.
+
+### 1.5 The peoples
+
+- **Dwarves:** five clans, divided by a mix of family and trade. Small
+  rivalries, few outright conflicts. A sixth clan is the royal family.
+- **Humans:** from all over: the northern Churchlands, the human barbarian
+  tribes of the western tundra, and a few from the northern Empire.
+- **Half-orcs:** mostly from mixing with the western barbarian tribes. Treated
+  like everyone else; orcs aren't automatically seen as villains.
+- **Halflings:** they fit in, have families and jobs, do their own thing and
+  don't make waves.
+- **Getting along:** the ordinary friction of any city.
+- **Non-dwarves below ground:** a few, those who can cope with slightly
+  cramped quarters. The dwarves are mostly fine with it as long as they
+  respect customs.
+- **Others (elves, orcs, beastmen, other visitors):** a few.
+
+### 1.6 Culture and flavour
+
+- **Slavic-coded:** mostly in food, dress and outlook, with some similar
+  folklore, and in the language.
+- **Names:** dwarf and human names are similar. Dwarves usually carry clan
+  names; humans carry family names. Other names (places and so on) can be in
+  Common.
+- **Language:** a patois of Common and dwarvish, with local words mixed in
+  that reflect the culture.
+- **Customs:** guest-right, the usual laws, sanctuary in deep winter, and so
+  on.
+- **Food:** lots of fish and fungus; very hardy sheep and chickens; turnips,
+  beets, carrots, onions and similar.
+- **Festival:** Gate-open, the day the citizens opened the gates after the
+  fall of the Serpent Empire.
+- **Dress:** always warm and practical: darker colours and heavier fabrics,
+  with small colourful accents.
+- **Values:** hard work and trustworthiness.
+
+### 1.7 Faith
+
+- **Dwarves:** strongly devoted to Grond (Stone) and Krakatal (Fire), two of
+  the Four Lords. The Heart of Fire is tied to Krakatal.
+- **Humans:** venerate Ilomadar (Suffering/Healing), Demios (Invention),
+  Aran-tor (War) and Praxas (Justice).
+- **Elinae (Moon):** a small cult.
+- **Temples:** to the gods and lords above.
+- **The Divine Flame (Phota):** no church here. They want no part of that
+  Western nonsense.
+- **Day to day:** faith matters, but people aren't fanatical.
+- **Folk beliefs:** lots of them (to be gathered).
+
+### 1.8 Economy and trade
+
+- **Mining:** silver, iron, coal and some gems. Copper and tin from a
+  neighbouring mountain, and other, older mines a little further away.
+- **Makes and sells:** weapons and armour.
+- **Powder works:** deep underground, cultivated peat bogs and bat caves feed
+  the city's large black powder and gunpowder operations.
+- **Imports:** grain and rice from the Empire; potatoes from the Churchlands.
+- **Harbour:** a small fishing fleet and some traders.
+- **Airship:** comes twice in summer, once in autumn and once in spring;
+  never in winter.
+- **Money:** gold towers, silver moons, copper bits.
+- **Guilds:** smiths, brewers, tanners, miners, weavers and tailors,
+  mushroom harvesters, blast engineers, carpenters.
+
+- **Harbour ice:** it ices over in deep winter, and is patchy for the rest of
+  winter.
+- **Airship mooring:** run by whichever airship is docked; the city does
+  cursory maintenance on it.
+- **Minting:** coins are minted in Iron Torvah. (Exchange rate in 5.5.)
+
+### 1.9 Gunpowder and the TNT secret
+
+- **Control:** the royal clan.
+- **Who may use it:** soldiers, mercenaries, the militia, and a small group
+  of merchants.
+- **Firearms:** blunderbusses, arquebuses and cannon, all common in the city.
+- **TNT:** the blast engineers' work, and something of an open secret.
+- **Who wants it:** everyone except the Empire, which has its own powder
+  operation and doesn't sell either.
+- **Accidents:** the work is dangerous, but they have a lot of experience.
+
+### 1.10 Law and crime
+
+- **Order:** one militia, split into an upper and an inner force.
+- **Courts:** guild magistrates, with appeals to the king.
+- **Punishments:** the usual. Murder and theft are the worst crimes.
+- **Crime:** no organised crime, just a scattering of gangs.
+- **Powder crime:** treated as a major financial crime: fines and jail time.
+- **Breaking guest-right or custom:** dealt with harshly.
+
+- **Upper and inner militia:** the upper force guards the above-ground lower
+  city; the inner force guards the hidden city.
+
+## 2. After the Burn
+
+### 2.1 How the news arrived
+
+- **When:** the MUD is set five months after the Burn, in early autumn.
+- **How word came:** by ship.
+- **What people believe:** that someone angered the gods. The talk of demons
+  worries people.
+- **Seen or felt locally:** nothing; it's too far away.
+- **Season:** early autumn.
+
+- **Autumn airship:** still due.
+
+### 2.2 The missing mercenaries
+
+- **How many went:** about 200.
+- **Does the city know their fate:** yes.
+- **The loss:** a lot of sorrow, but that is the nature of things.
+- **Response:** the city is waiting.
+- **Voslav and Kamenko (from the Besarzj campaign):** not in the MUD.
+
+### 2.3 Physical effects
+
+- **Trade:** weirdly, it has stayed the same.
+- **Refugees:** none.
+- **Prices:** nothing unusual.
+- **Weather:** a normal autumn.
+
+### 2.4 The main trouble now
+
+- **Shape:** several smaller problems, with hints of a bigger one.
+- **Visibility:** players can see them from day one.
+- **Serpent-era remnants:** yes, out in the wider game world.
+- **Demons:** not in the city.
+- **Details:** wait until section 3 (Beyond the Walls).
+
+### 2.5 Mood in the streets
+
+- **Mood:** business as usual.
+- **Rumours:** talk of agitation among the beastmen has people worried. The
+  tribes speak of something strange out in the deep ice to the north.
+- **Outsiders:** no change in attitude.
+- **Winter preparation:** bringing in wood; culling the weaker sheep and
+  chickens; ships taken care of; last shipments going out. A few of the
+  nearer tribes may send their vulnerable members into the city for the
+  winter.
+
+## 3. Beyond the Walls
+
+### 3.1 How far the map goes
+
+- **Harbour:** on the Middle Sea.
+- **The deep ice:** on land beyond the tundra, and beyond a northern sea.
+- **First version covers:** only the parts of the lower city that matter to
+  play (merchants, inns, trainers, quest givers and so on), some mine
+  sections, the nearby tundra, and the beast wastes to the east. More gets
+  added as we build.
+- **Travel:** each region is built room by room. Regions are linked by
+  journeys that describe the trip but have no encounters.
+
+- **Lie of the land (user's words):** "to the west along the coast and then
+  around the shoulders of the mountains and spreading north and east; the
+  wastes go in the opposite direction." The first part is the tribe lands
+  and tundra. The beast wastes start to the east and spread north and east.
+- **Hidden city in the first version:** left out (apart from the mines).
+
+### 3.2 The mines and the deep places
+
+- **Mine sections in the first version:** older workings that tie into the
+  beastmen story.
+- **Access:** free; anyone can go in.
+- **Dangers:** monsters.
+- **Creatures:** critters near the surface; monsters get fewer but tougher
+  the deeper you go.
+- **Crafting:** none for now, so no player mining or crafting.
+
+### 3.3 The coast and the sea
+
+- **First version:** no sea areas.
+- **Ship travel:** later.
+- **Notable places along the shore:** yes, there are some (details later).
+
+### 3.4 The tribes
+
+- **Tundra in the first version:** both the western tribe lands and the near
+  tundra around the city.
+- **Number and nature of tribes:** left open; nothing definite.
+- **Relations with the city:** good now, but there was tension and violence
+  in the past.
+- **Player contact:** yes; players can visit camps, trade and take quests.
+- **Talk of the deep ice:** vague at first.
+
+### 3.5 The beastmen
+
+- **Appearance:** animal heads on human bodies, sometimes with extra
+  features. Roughly human intelligence.
+- **What warped them:** the dark, demon spirits from beyond.
+- **Attitude:** all of them, always hostile.
+- **Behind the agitation:** they are servants of darkness.
+- **Link to the old mines:** they are trying to break into the city (through
+  the old workings).
+- **Demons outside the city:** yes, they appear out in the wider world.
+- **Terrain of the beast wastes:** twisted forest, broken hills, frozen
+  badlands and ruins.
+- **Giant's Rampart:** far to the west and south. Not reachable at the start.
+- **Who the beastmen serve:** demon lords and outsider gods.
+- **Breaking in:** yes. They are working their way through some abandoned
+  mines towards the city.
+
+### 3.6 Wilderness and travel
+
+- **Creatures:** wolves and bears for certain; tundra burrowers, enraged
+  mastodons, blood-mad demon-cultist tribes, tundra spiders and so on.
+  Bandits closer to town.
+- **Weather and day/night:** described only at first. A weather and
+  day/night cycle may be added later, after testing.
+- **Landmarks:** various Serpent ruins, abandoned tribal camps, ancient
+  battlefields and so on.
+
+## 4. The Player Character
+
+### 4.1 Who you start as
+
+- **Start:** the player picks their ancestry (race) first, then starts in a
+  grey newbie zone for levels 1 to 5 to learn the game's systems. After that
+  they go into the city.
+- **Class:** chosen at level 5. Choices made in the newbie zone influence
+  which classes are offered.
+- **Reason for adventuring, and ties (family, clan, guild):** set after
+  level 5.
+- **Starting strength:** a nobody, barely formed.
+
+**The newbie zone**
+- A standard starter zone, nothing too weird. "Grey" is just a label.
+- Class-shaping choices: how you solve problems (fight, sneak, talk, pray),
+  which mentor you follow, and which items you pick up.
+- **Leaving at level 5:** the player walks through a gate into a fog and
+  comes out standing in a square with shops and trainers. There they make
+  their background and class choices.
+- **One way.** In the fog, the player is offered a do-over: reset to level 1
+  with no gear and start the newbie zone again.
+
+- **Arrival square:** yes, it's in the lower city. There are three city
+  squares:
+  - **East Square:** near the east gate. Players arrive here.
+  - **Sea Square:** by the docks.
+  - **Gate Square:** outside the great gates of the hidden city.
+
+### 4.2 Playable ancestries
+
+- **Choices:** dwarf, human, half-orc, halfling, and the elf types (Dawn,
+  Dusk, Sea, Wood).
+- **Differences between ancestries:** yes; details when we design the rules
+  (section 5). The MUD will not use EZD6.
+- **Ancestry limits on class:** decided with the rules (section 5).
+- **Ancestry and newbie-zone choices:** they don't interact.
+
+### 4.3 The opening
+
+- **First moment:** undecided; to workshop together.
+- **The newbie zone as a place:** a guided series of areas.
+- **Who's there:** trainer types, practice dummies, a few very weak monsters.
+- **Hand-holding:** a lot, though players will probably get through it
+  quickly.
+
+### 4.4 What players mostly do
+
+- **Heart of the game:** fighting monsters.
+- **Priorities:**
+  - Core: fighting monsters, exploring, gear and loot.
+  - Some: quests from NPCs.
+  - Later: mercenary contracts, social and faction play, the beastmen and
+    deep-ice storyline.
+- **Eventually:** the plot, finding secrets and so on.
+- **Quests:** a lot of both hand-written story quests and small repeatable
+  tasks.
+- **Main storyline:** unfolds as players explore, not a fixed step-by-step
+  chain.
+- **Solo play:** all the early content during testing will be solo.
+
+### 4.5 Growth
+
+- **Level cap:** 40 in the first version, eventually 100.
+- **After level 40:** all classes will gain new skills, abilities and spells.
+- **Pace:** the first five levels go quickly; after that it's the player's
+  own pace.
+- **Progress besides levels:** gear, skills, spells, titles, and reputation
+  from quests. The rest later.
+- **Trainers:** paid in coin. Training is one of the game's money sinks.
+- **Gear sources:** monster drops, shops and quests. There will be rare and
+  named items.
+
+## 5. Classic MUD Rules
+
+### 5.1 Stats
+
+- **Attributes:** Strength, Dexterity, Health, Intellect, Spirit, Will.
+- **Hits:** Strength + Health, plus 1 per level.
+- **Power:** for arcane casters, Intellect + 1 per level; for divine casters,
+  Spirit + 1 per level.
+- **Starting stats:** point buy, with plus and minus adjustments for
+  ancestry.
+- **Stat growth:** from levels and gear.
+- **Ancestry differences:** to be worked out later.
+
+- **Stat range:** 1–20 to start, going much higher later on.
+- **Will:** resisting fear and mind effects, and staying on your feet after
+  losing a huge number of Hits.
+- **Stamina (non-casters):** Strength + Health + 1 per level. It regenerates
+  at the same speed as Power; Hits regenerate more slowly. Different attacks
+  cost different amounts of Stamina, and a few basic attacks cost none.
+- **Hits per level:** stays at +1 per level; stats and gear do most of the
+  work.
+- **Raising stats:** players get chances to increase their stats as they
+  level. Every 5 levels, players have the option to raise two stats by 1
+  each.
+- **Point buy:** every attribute starts at 5, with 30 points to spread, then
+  ancestry adjustments.
+
+### 5.2 Classes or skills
+
+- **Starting classes:** mage, warrior, rogue, priest, scout, holy warrior.
+  More later.
+- **Newbie-zone choices:** they unlock classes.
+- **Skills:** a fixed list per class, learned from trainers.
+- **Multi-classing or changing class later:** neither is allowed.
+- **Priests choosing a god:** "sort of". The god affects which spells are
+  available and which weapons they can use (see 6.2).
+
+### 5.3 Combat
+
+Interview started 24 November 2026.
+
+- **Pace:** timed rounds, with a longer gap between rounds when the player is
+  the only one in the fight.
+- **Attacking:** your basic (free) attack happens every round by itself; you
+  type commands for Stamina and Power moves, spells, fleeing and potions.
+- **Who starts fights:** set per monster. Some attack on sight, most wait to
+  be attacked.
+- **Hitting:** roll to hit, then damage. The attacker's skill and Dexterity
+  against the defender's defence decides hit or miss; then weapon and
+  Strength decide damage, minus armour.
+- **Round length:** 4 seconds in group fights, 6 seconds when fighting alone.
+- **Will in a fight:** both. When one blow takes a large share of your Hits,
+  you roll Will; fail and you're knocked down or stunned for a round. And at
+  0 Hits, a Will roll lets you keep fighting a few more rounds before you
+  fall.
+  - **Big blow:** a single blow that takes a third or more of your maximum
+    Hits makes you roll Will.
+  - **At 0 Hits:** pass the Will roll and you stay up at 0 Hits; the next hit
+    that lands drops you. Healing in time saves you.
+- **Fleeing:** a "flee" command with a chance based on Dexterity; on success
+  you run out a random exit. Some monsters may follow.
+- **Several foes:** only a few can attack you at once (two or three); the rest
+  wait. Exact number: three.
+- **Regeneration in a fight:** Stamina only, slowly. Hits and Power don't come
+  back mid-fight.
+- **Shields (user's words):** "two handed and some ranged weapons (like bows
+  or big blunderbusses preclude using a shield obviously".
+  - **Who may use a shield:** anyone, with a one-handed weapon or an empty
+    off hand. It may hinder spellcasting for mages.
+- **Two weapons:** a trained skill. Some classes (rogue, scout, warrior) can
+  learn it from trainers; it adds an off-hand attack each round.
+- **Pistols:** one-handed. Arquebuses and big blunderbusses need both hands.
+- **Rolls:** percent chance. Each attack works out a hit chance (say 5% to
+  95%) from skill, Dexterity and defence, then rolls 1–100.
+- **Fight messages:** words, with numbers optional. "You slash the wolf hard."
+  A setting can add the numbers: "(12 damage)".
+- **Setting the numbers (user's words):** "draft, then simulate. use up to 5
+  agents to test, model = haiku for agents unless you suggest otherwise."
+  Claude drafts the numbers for the user's approval; then a small test tool
+  runs many seeded fights to check balance by measurement.
+- **Draft numbers:** in `combat-numbers-draft.md` (Claude's proposal; not yet
+  approved).
+- **Mage Armour** (mage spell, the user's idea). The user asked to boost it by
+  1 point (Claude read this as +1 armour reduction).
+- **Divine Inspiration** (priest): lets priests briefly attack faster; lasts
+  5 rounds.
+- **Priest changes approved** ("Yes, both"): Blessing can be cast before a
+  fight, and casting Divine Inspiration doesn't use the priest's round.
+- **Fighting two even monsters at once:** dangerous; keep it that way (the
+  user chose "Dangerous, keep it" over weaker "pack" monsters).
+- **Priest Defence:** priests add their Spirit bonus to Defence (the user
+  chose "Build + Spirit bonus"; the build part is how the test priest raises
+  its stats: Spirit, Dexterity, Health).
+- **Priests can self heal** (user's words: "priests can self heal").
+  Whether self-healing should keep using the priest's round: open (asked;
+  no preference given).
+- **No "gunner" class.** The user never approved one; it was Claude's label
+  for a warrior test build carrying an arquebus, now renamed in the
+  simulator.
+- **Defence:** dodging and parrying come from Dexterity and weapon skill, plus
+  a shield. Armour reduces damage instead of preventing hits.
+- **Opening strike from hiding:** yes, for rogues and scouts. If a monster
+  hasn't noticed you, your first attack does big extra damage and the fight
+  starts at melee or close.
+- **Warriors drawing attackers (taunting):** later, for groups; not in the
+  first version.
+- **Range (user's words):** "range bands - far-close-melee encounters start
+  at far and can move one band per turn." The user asked Claude to point out
+  any problems with this. Follow-up answers:
+  - **Starting band:** depends on the situation. Usually far, but ambushes
+    and monsters that attack on sight start at close or melee, and some
+    rooms (tunnels) have no far.
+  - **Kiting:** both fixes. A round spent moving away is a round you don't
+    attack, and some monsters (wolves, beastmen) can move two bands a round.
+  - **Melee weapon, target at far:** your automatic attack moves you one band
+    towards your target each round until you're in melee, unless you tell it
+    otherwise.
+  - **Group fights:** each monster has its own distance to you.
+  - **Spells:** each spell has a range. Most attack spells reach far; touch
+    spells (some healing, some curses) need melee. Casting in melee is
+    riskier.
+  - **Fleeing:** easiest when nothing is in melee with you, hardest when
+    several are.
+- **Morale:** when a firearm shakes a creature's morale, it tries to run out
+  of the room for a while, then may come back.
+- **Experience from kills:** by level difference. Full experience for
+  monsters near your level, more for tougher ones, little or none for grey
+  (much weaker) ones.
+- **Casting in melee:** longer spells take a round to cast; a hit during that
+  round may spoil the spell (Will lowers the chance). The Power is still
+  spent.
+- **Loot:** a killed monster leaves a corpse; "loot corpse" takes its coins
+  and items. The corpse rots after a few minutes.
+- **Respawn:** each area refills on a reset timer every so many minutes;
+  named and rare monsters take much longer.
+- **Player-versus-player:** not for now. Players can't attack each other in
+  the first version; decide later.
+- **Firearm interruption:** any hit you take while reloading starts the reload
+  again.
+- **Critical hits:** yes, extra damage. A small chance, better with Dexterity
+  and some skills.
+- **Sizing up monsters:** both. Monster names are coloured by difficulty
+  (grey, green, yellow, red), and a "consider" command gives a rough read.
+
+### 5.4 Magic
+
+- **Arcane magic:** accepted. No formal schools: a teacher with a couple of
+  apprentices, like learning a trade.
+- **Divine magic:** comes from extraplanar beings of all kinds.
+- **Spell themes:** themed by the teacher's tradition, the god or being,
+  and the element.
+- **Learning spells:** from trainers and from scrolls or books.
+- **Magic items:** wands, scrolls and potions appear as loot. Use is split:
+  potions for anyone, wands and scrolls for casters only (the example the
+  user said "split" to).
+
+### 5.5 Items and money
+
+- **Exchange rate:** 10 copper bits = 1 silver moon; 10 silver moons = 1 gold
+  tower. (Confirmed.)
+- **Equipment slots:** the classic World of Warcraft layout, including the
+  ranged slot.
+- **Carrying:** limited by number of items, with bags and containers.
+- **Quality tiers:** shoddy, good, mastercrafted, rare, unique.
+- **Firearms:** any player can use them, but they are slow and take up a lot
+  of slots.
+- **Selling:** depends on the shop and your reputation. Some shopkeepers are
+  picky.
+
+### 5.6 Death and healing
+
+- **Where you return:** at the closest mysterious stone menhir. Menhirs are
+  scattered around the game world, except in some procedurally generated
+  spaces (such as dungeons) and some other areas.
+- **Procedurally generated spaces:** some places, like dungeons, are generated
+  rather than hand-built. They are fresh each time you enter, with themes
+  that suit the region, and final bosses and so on can rotate. Not in the
+  first version; they come later.
+- **Gear:** stays where you fell; you have to run back for it.
+- **Stuck or bugged corpses:** both a GM appeal process and an automatic
+  "restart in the town square" option.
+- **Penalty:** reduced experience earned for the next 30 minutes.
+- **Healing:** Hits and Power regenerate over time, faster at designated
+  campsites and inns.
+- **"Closest" menhir:** the nearest one in distance.
+- **Dying in a dungeon (no menhir):** you come back at the dungeon entrance,
+  with your gear, and still get the experience penalty.
+- **The 30 minutes:** real time, whether you are logged in or not.
+- **Paid healing:** yes, from both temples and healers.
+- **Bind at death:** you always go to the nearest menhir.
+- **Bind rings:** a worn item that has to be found or bought. A separate
+  feature, to discuss later.
+
+### 5.7 Quests and contracts
+
+- **Where quests come from:** people, and things such as scrolls or items
+  that carry a description.
+- **Kinds of quest:** all kinds except escort quests ("those suck").
+- **Repeatable quests:** a handful to start, usually patrol-style with small
+  rewards. They reset daily.
+- **Rewards:** a mix.
+- **Quest log:** a quest journal.
+- **Mercenary contracts:** later.
+
+## 6. Middle Sea mechanics
+
+### 6.1 Gunpowder and firearms
+
+- **Ammunition:** firearms use shot and powder. Both are expensive, and
+  merchants can run out.
+- **Speed:** a firearm fires once every other turn, and attacks can
+  interrupt it.
+- **Why use one:** big damage, range, and it can affect the morale of some
+  creatures.
+- **Dangers:** no misfires, no explosions, no weather effects.
+- **Balance (user's words, during combat tuning):** "we're going to leave
+  firearms alone, I'd like for them to be a trap for lazy uncreative
+  players." Firearm numbers stay as drafted, even though a warrior relying on
+  an arquebus wins only 24–28% of even fights from level 20.
+- **Bombs and blasting:** not at the start.
+- **Cannon:** scenery, except when part of a quest.
+
+### 6.2 Prayer and the gods
+
+- **Who can pray:** priests and holy warriors only.
+- **Choosing a god:** the god affects which spells are available and which
+  weapons the character can use.
+- **Favour with a god:** maybe, but not at the start.
+- **The Elinae cult:** background at the start.
+
+### 6.3 Languages
+
+- **Who speaks what:** everyone speaks Common, plus their ancestry's language
+  if it has one.
+- **Speaking:** players can switch which language they speak in. Other
+  players who don't know that language see gibberish.
+- **Languages in the game:** Common and the ancestry languages.
+- **Learning:** you start with your languages and can learn more later.
+- **Patois in NPC speech:** some is fine, but not too much.
+
+### 6.4 Factions and standing
+
+- The faction system comes later. Get the basics working first.
+
+
+### 6.5 Anything else
+
+- Nothing more for now.
+
+## 7. Running it
+
+**Rule: tell the user before starting to build anything.**
+
+### 7.1 Where it runs
+
+- **For now:** on the user's Windows PC, played in the browser.
+- **Later:** two browser front ends, one for players and one for the GM. It
+  will eventually run on an Ubuntu machine.
+- **Reaching it from outside:** probably hosted at home with port forwarding.
+- **Always on:** it can keep running when nobody is logged in.
+- **Timers:** clock-based. The game records real times and checks them
+  against the clock, so resets and penalties work even if the server was off.
+- **Backups:** to a folder on Google Drive. (The folder isn't made yet; the
+  user will be told before it is created.)
+
+### 7.2 Web front end and telnet
+
+- **Player screen:** a small map, health and power, exits on hotkeys, and
+  maybe a tab for a character management screen.
+- **GM screen:** watch players, edit rooms, spawn monsters and items, answer
+  appeals, broadcast messages, plus tools to add new areas on the fly in an
+  emergency.
+- **Telnet:** later.
+- **Phones:** maybe later, not at the start.
+
+### 7.3 Building and editing
+
+- **Who writes:** a mix; the user and Claude work on it together.
+- **How:** both plain text files (one per area) and the GM screen's tools,
+  sharing the same files underneath.
+- **Live changes:** edits show up in the running game straight away.
+- **Description length:** depends on the area.
+
+### 7.4 Saving and testing
+
+- **Saving:** autosave.
+- **Accounts:** one login per person, up to 10 characters.
+- **Automatic tests:** run only for the section being changed, not the whole
+  MUD. Before testing, give the user a clear description of what is being
+  done.
+- **Test characters:** two. One has GM cheats turned on; the other plays by
+  the rules, to find limits and bugs.
