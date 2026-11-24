@@ -116,7 +116,17 @@ for originality: "Heart of the Mountain" became the **Heart of Fire**.
 - **To make an account a GM:** stop the server, open
   `data/accounts/<login>.json`, add the line `"gm": true,` under
   `"key": ...`, and start the server again.
-- Next is build step 4 (combat), to be described to the user first.
+- **Build step 4 (combat), half A is built** with the user's yes:
+  monsters in area files (`monster:` blocks), fights with timed rounds,
+  range bands, Will rolls, fleeing, consider and coloured names,
+  experience and levels, corpses, area refills, the stand-in club and the
+  stand-in for death, and a hidden GM test area (`gm goto
+  proving-ground/yard`, `gm spawn`, `gm level`). The game and the
+  simulator now share `server/combat-rules.js` and `server/rng.js`
+  (moved by script; simulator fingerprint unchanged). The experience
+  curve is approved by the user (section 15 of the combat draft). Half B (several monsters at once, gun-shy monsters running,
+  hunters following you, opening strikes) comes next, after the user's
+  go-ahead.
 - Smaller things still to decide: the opening moment and newbie-zone mentors
   (4.3), ancestry differences and class limits, bind rings, folk beliefs,
   and edits to the cast draft.

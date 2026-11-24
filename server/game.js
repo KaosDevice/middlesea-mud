@@ -4,6 +4,9 @@ const { GameError } = require('./errors');
 const { STATS, STAT_NAMES, ANCESTRIES } = require('./ancestries');
 const { pools, isReady } = require('./characters');
 const { garble, languageName } = require('./languages');
+const { Combat } = require('./combat');
+const { makeRng } = require('./rng');
+const R = require('./combat-rules');
 
 const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
 const OPPOSITE = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'below', down: 'above' };
@@ -23,6 +26,10 @@ const HELP = [
   'say <words>, or \'<words>: speak to everyone in the room.',
   'language: list your languages. language <name>: speak that one.',
   'score: your character, stats and pools.',
+  'kill <monster> (k): start a fight. Your basic attack then happens every round.',
+  'consider <monster> (con): how dangerous is it?',
+  'flee: try to run out a random exit.',
+  'numbers on / numbers off: show damage figures in fights.',
   'prompt on / prompt off: show or hide the status line.',
   'who: see who is in the world.',
   'help: this list.',
@@ -32,15 +39,19 @@ const HELP = [
 const GM_HELP = [
   'GM commands:',
   'gm set hits|stamina|power <number>: set your current value.',
-  'gm goto <area/room>: jump to a room.',
+  'gm goto <area/room>: jump to a room. The test area is proving-ground/yard.',
+  'gm spawn <monster>: make a monster appear here, e.g. gm spawn wolf.',
+  'gm level <number>: set your level.',
 ].join('\n');
 
 class Game {
-  constructor({ accounts, rooms, startRoom }) {
+  constructor({ accounts, rooms, startRoom, monsters = {}, spawns = [], rng = makeRng(Date.now() >>> 0) }) {
     this.accounts = accounts;
     this.rooms = rooms;
     this.startRoom = startRoom;
     this.players = new Map(); // lower-case character name -> player
+    this.combat = new Combat(this, rng);
+    this.combat.setWorld(monsters, spawns);
   }
 
   // Put a character into the world. send(text) delivers text to them;
@@ -71,8 +82,9 @@ class Game {
 
   // Swap in a freshly loaded set of rooms (live reload). Anyone standing in
   // a room that no longer exists is moved to the starting room.
-  replaceRooms(rooms) {
+  replaceRooms(rooms, world = null) {
     this.rooms = rooms;
+    if (world) this.combat.setWorld(world.monsters, world.spawns);
     for (const player of this.players.values()) {
       if (!rooms[player.character.room]) {
         player.character.room = this.startRoom;
@@ -86,6 +98,7 @@ class Game {
   leave(player) {
     const key = player.character.name.toLowerCase();
     if (this.players.get(key) !== player) return; // already replaced or gone
+    this.combat.disengage(player);
     this.players.delete(key);
     this.save(player);
     this.toRoom(player.character.room, `${player.character.name} fades away.`, player);
@@ -100,9 +113,11 @@ class Game {
   // Called once a second by the server (or by tests with any number of
   // seconds). Handles regeneration.
   tick(seconds) {
+    this.combat.tick(seconds);
     for (const player of this.players.values()) {
       const ch = player.character;
       if (!isReady(ch)) continue;
+      if (this.combat.inFight(player)) continue; // only Stamina, per round, mid-fight
       const max = pools(ch);
       const room = this.rooms[ch.room];
       const rate = room && room.rest ? REGEN.restMultiplier : 1;
@@ -170,6 +185,13 @@ class Game {
       case 'language':
       case 'languages': return this.language(player, rest);
       case 'prompt': return this.setPrompt(player, rest);
+      case 'k':
+      case 'kill':
+      case 'attack': return this.combat.kill(player, rest);
+      case 'con':
+      case 'consider': return this.combat.consider(player, rest);
+      case 'flee': return this.combat.flee(player);
+      case 'numbers': return this.setNumbers(player, rest);
       case 'help': return player.send(player.account.gm ? `${HELP}\n\n${GM_HELP}` : HELP);
       case 'gm': if (player.account.gm) return this.gm(player, rest); break;
       case 'quit':
@@ -187,21 +209,68 @@ class Game {
     const others = this.inRoom(player.character.room, player).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
+    lines.push(...this.combat.describeRoom(player, player.character.room));
     player.send(lines.join('\n'));
   }
 
   move(player, dir) {
+    if (!this.rooms[player.character.room].exits[dir]) return player.send('You can\'t go that way.');
+    if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
+    return this.moveTo(player, dir, `${player.character.name} leaves ${dir}.`);
+  }
+
+  // Move a player out of the room by an exit (or straight to a room), with
+  // the message the room they leave sees. Used by walking, fleeing and the
+  // stand-in for death.
+  moveTo(player, dir, leaveMessage, toRoom = null) {
     const from = player.character.room;
-    const to = this.rooms[from].exits[dir];
-    if (!to) return player.send('You can\'t go that way.');
-    this.toRoom(from, `${player.character.name} leaves ${dir}.`, player);
+    const to = toRoom || this.rooms[from].exits[dir];
+    this.toRoom(from, leaveMessage, player);
     player.character.room = to;
     this.save(player);
-    const arrival = OPPOSITE[dir] === 'below' || OPPOSITE[dir] === 'above'
-      ? `${player.character.name} arrives from ${OPPOSITE[dir]}.`
-      : `${player.character.name} arrives from the ${OPPOSITE[dir]}.`;
+    let arrival = `${player.character.name} arrives.`;
+    if (dir) {
+      arrival = OPPOSITE[dir] === 'below' || OPPOSITE[dir] === 'above'
+        ? `${player.character.name} arrives from ${OPPOSITE[dir]}.`
+        : `${player.character.name} arrives from the ${OPPOSITE[dir]}.`;
+    }
     this.toRoom(to, arrival, player);
     this.look(player);
+    this.combat.onEnter(player);
+  }
+
+  // Experience and levels. Experience counts towards the next level and
+  // starts again from 0 at each new level.
+  gainExperience(player, amount) {
+    const ch = player.character;
+    if (!isReady(ch) || amount <= 0) return;
+    // Human Quick learners: +10% experience.
+    const total = ch.ancestry === 'human' ? Math.round(amount * 1.1) : amount;
+    ch.xp = (ch.xp || 0) + total;
+    player.send(`You gain ${total} experience.`);
+    while ((ch.level || 1) < R.LEVEL_CAP && ch.xp >= R.experienceToNext(ch.level || 1)) {
+      ch.xp -= R.experienceToNext(ch.level || 1);
+      this.setLevel(player, (ch.level || 1) + 1);
+      player.send(`You have reached level ${ch.level}!`);
+    }
+    this.save(player);
+  }
+
+  // Changing level raises the maximum pools; current values rise with them.
+  setLevel(player, level) {
+    const ch = player.character;
+    const before = pools(ch);
+    ch.level = level;
+    const after = pools(ch);
+    for (const k of ['hits', 'stamina', 'power']) ch[k] = Math.max(0, Math.min(after[k], (ch[k] || 0) + after[k] - before[k]));
+  }
+
+  setNumbers(player, value) {
+    const v = value.toLowerCase();
+    if (v !== 'on' && v !== 'off') return player.send('Use "numbers on" or "numbers off".');
+    player.character.numbers = v === 'on';
+    this.save(player);
+    return player.send(`Damage numbers ${v}.`);
   }
 
   // Speech in the speaker's current language. Listeners who know it read
@@ -243,8 +312,10 @@ class Game {
     if (!isReady(ch)) return player.send(`${ch.name} hasn't been set up yet.`);
     const a = ANCESTRIES[ch.ancestry];
     const max = pools(ch);
+    const level = ch.level || 1;
+    const progress = level >= R.LEVEL_CAP ? 'the highest level' : `${ch.xp || 0}/${R.experienceToNext(level)} experience to level ${level + 1}`;
     const lines = [
-      `${ch.name}, ${a.name}, level ${ch.level || 1}${ch.className ? ` ${ch.className}` : ' (class chosen at level 5)'}`,
+      `${ch.name}, ${a.name}, level ${level}${ch.className ? ` ${ch.className}` : ' (class chosen at level 5)'}; ${progress}`,
       STATS.map((s) => `${STAT_NAMES[s]} ${ch.stats[s]}`).join(', '),
       `Hits ${ch.hits}/${max.hits}${max.stamina ? `, Stamina ${ch.stamina}/${max.stamina}` : ''}${max.power ? `, Power ${ch.power}/${max.power}` : ''}`,
       `Traits: ${a.traits.map((t) => `${t.name} (${t.text})`).join('; ')}`,
@@ -278,11 +349,29 @@ class Game {
     }
     if (what === 'goto' && a) {
       if (!this.rooms[a]) return player.send(`GM: no room "${a}". Rooms are written area/room, e.g. east-square/pig-and-shield.`);
+      if (this.combat.inFight(player)) this.combat.disengage(player);
       this.toRoom(ch.room, `${ch.name} vanishes.`, player);
       ch.room = a;
       this.save(player);
       this.toRoom(a, `${ch.name} appears.`, player);
-      return this.look(player);
+      this.look(player);
+      return this.combat.onEnter(player);
+    }
+    if (what === 'spawn' && a) {
+      const ids = Object.keys(this.combat.templates);
+      const id = ids.find((t) => t === a) || ids.find((t) => t.endsWith(`/${a}`));
+      if (!id) return player.send(`GM: no monster "${a}". Known: ${ids.map((t) => t.split('/')[1]).join(', ') || 'none'}.`);
+      const m = this.combat.spawn(id, ch.room);
+      return player.send(`GM: ${m.name} appears.`);
+    }
+    if (what === 'level' && a) {
+      const n = Number(a);
+      if (!Number.isInteger(n) || n < 1 || n > R.LEVEL_CAP) return player.send(`GM: give a level from 1 to ${R.LEVEL_CAP}.`);
+      if (!isReady(ch)) return player.send('Set up this character first.');
+      this.setLevel(player, n);
+      ch.xp = 0;
+      this.save(player);
+      return player.send(`GM: you are now level ${n}.`);
     }
     return player.send(GM_HELP);
   }

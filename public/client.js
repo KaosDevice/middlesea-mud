@@ -207,9 +207,20 @@
   });
 
   // ---------- Playing ----------
+  // Game text may carry colour markers like {red}A wolf{/}. They become
+  // coloured spans; the text itself is always set as plain text.
+  const COLOURS = ['grey', 'green', 'white', 'yellow', 'red'];
   function print(text) {
     const out = $('output');
-    const block = make('pre', text, text.startsWith('[') && text.endsWith(']') ? 'prompt' : undefined);
+    const block = make('pre', undefined, text.startsWith('[') && text.endsWith(']') ? 'prompt' : undefined);
+    const parts = text.split(/(\{[a-z]+\}|\{\/\})/);
+    let span = null;
+    for (const part of parts) {
+      const open = /^\{([a-z]+)\}$/.exec(part);
+      if (open && COLOURS.includes(open[1])) { span = make('span', undefined, `c-${open[1]}`); block.appendChild(span); continue; }
+      if (part === '{/}') { span = null; continue; }
+      if (part) (span || block).appendChild(document.createTextNode(part));
+    }
     out.appendChild(block);
     out.scrollTop = out.scrollHeight;
   }

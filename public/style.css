@@ -83,6 +83,12 @@ select {
 #choice-selects label { display: inline-block; margin-right: 12px; }
 #setup-summary { white-space: pre-wrap; font: inherit; background: #0e0f11; padding: 8px; border-radius: 4px; }
 #output pre.prompt { color: #8fb3c9; }
+/* Monster danger colours, by level difference */
+.c-grey { color: #8a8a8a; }
+.c-green { color: #7fcf7f; }
+.c-white { color: #f2efe8; }
+.c-yellow { color: #f0d060; }
+.c-red { color: #f07a6a; }
 
 #game-screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 #game-screen[hidden] { display: none; }

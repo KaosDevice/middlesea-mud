@@ -388,7 +388,32 @@ are for now (all from the last full run, `node sim/run.js --precast`):
 - **Not tested at all:** holy warriors, gun-shy morale, fleeing, fast
   monsters, the opening strike from hiding, and ambush starts.
 
-## 15. What the simulator would check
+## 15. Experience per level (approved by the user: "Approve the curve")
+
+Measured with `node sim/xp-curve.js`: each test class's average even fight
+at each level, plus the time to heal the Hits lost (1 Hit every 8 seconds),
+plus 30 seconds to find the next monster. Kills only: no quests, inns,
+travel or deaths.
+
+Draft: experience to the next level = 10 x level x kills, where kills is
+2, 3, 4 and 5 for levels 1-4, then 5 + 2 x level.
+
+| Level | XP needed | Even kills | This level | Total so far |
+|---|---|---|---|---|
+| 1 | 20 | 2 | 3 min | 3 min |
+| 2 | 60 | 3 | 6 min | 8 min |
+| 3 | 120 | 4 | 9 min | 17 min |
+| 4 | 200 | 5 | 13 min | 30 min |
+| 5 | 750 | 15 | 34 min | 1.1 h |
+| 10 | 2,500 | 25 | 1.2 h | 6.6 h |
+| 20 | 9,000 | 45 | 3.3 h | 32 h |
+| 30 | 19,500 | 65 | 5.8 h | 83 h |
+| 39 | 32,370 | 83 | 9.7 h | 152 h to level 40 |
+
+For comparison, the placeholder (100 x level squared) took 3.7 hours to
+level 5 and 692 hours to level 40; a first draft took an hour to level 5.
+
+## 16. What the simulator would check
 
 Once you approve these, and only after you say yes to building it:
 a small command-line tool that fights a test character against each monster

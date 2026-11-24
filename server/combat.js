@@ -1,0 +1,398 @@
+// Combat: monsters in the world, fights, range bands, Will rolls, fleeing,
+// experience and levels. Formulas come from combat-rules.js, shared with
+// the simulator. Build step 4, half A.
+const R = require('./combat-rules');
+const { pools, isReady } = require('./characters');
+
+const AREA_RESET_SECONDS = 600; // areas refill every 10 minutes
+const NAMED_RESET_SECONDS = 3600; // named monsters take an hour
+const CORPSE_ROT_SECONDS = 300; // corpses rot after 5 minutes
+const BAND_NAMES = ['melee', 'close', 'far'];
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
+// Colour markers the web page turns into coloured text: {red}text{/}
+const colour = (c, text) => `{${c}}${text}{/}`;
+
+class Combat {
+  constructor(game, rng) {
+    this.game = game;
+    this.rng = rng;
+    this.now = 0; // seconds since the server started
+    this.monsters = new Set(); // monster instances in the world
+    this.templates = {};
+    this.slots = []; // spawn places: { template, room, area, named, instance, diedAt }
+    this.nextReset = new Map(); // area -> time of the next refill
+    this.corpses = new Map(); // room -> [{ name, rotAt }]
+  }
+
+  // ---------- The world's monsters ----------
+
+  // Load (or reload) monster templates and spawn places, and fill every
+  // place now. Monsters already in a fight are left alone.
+  setWorld(templates = {}, spawns = []) {
+    this.templates = templates;
+    for (const m of [...this.monsters]) if (!m.target) this.monsters.delete(m);
+    this.slots = [];
+    for (const s of spawns) {
+      for (let i = 0; i < s.count; i++) {
+        const t = templates[s.monster];
+        this.slots.push({ template: s.monster, room: s.room, area: t.area, named: t.kind === 'named', instance: null, diedAt: null });
+      }
+    }
+    for (const slot of this.slots) {
+      this.fillSlot(slot);
+      if (!this.nextReset.has(slot.area)) this.nextReset.set(slot.area, this.now + AREA_RESET_SECONDS);
+    }
+    for (const room of [...this.corpses.keys()]) if (!this.game.rooms[room]) this.corpses.delete(room);
+  }
+
+  fillSlot(slot) {
+    if (slot.instance || !this.game.rooms[slot.room]) return;
+    slot.instance = this.spawn(slot.template, slot.room, slot);
+  }
+
+  spawn(templateId, roomId, slot = null) {
+    const t = this.templates[templateId];
+    const stats = R.monsterStats(t.level, t.kind);
+    const m = {
+      template: templateId, name: t.name, keywords: t.keywords, description: t.description,
+      level: t.level, kind: t.kind, flags: t.flags,
+      hits: stats.hits, maxHits: stats.maxHits, min: stats.min, max: stats.max,
+      attack: stats.attack, defence: stats.defence, armourRed: stats.armourRed,
+      speed: t.flags.includes('fast') ? 2 : 1,
+      room: roomId, target: null, slot,
+    };
+    this.monsters.add(m);
+    // An aggressive monster appearing next to someone attacks them.
+    if (t.flags.includes('aggressive')) {
+      const victim = this.game.inRoom(roomId).find((p) => isReady(p.character));
+      if (victim) this.ambush(victim, m);
+    }
+    return m;
+  }
+
+  monstersIn(roomId) {
+    return [...this.monsters].filter((m) => m.room === roomId);
+  }
+
+  find(roomId, word) {
+    const w = String(word || '').trim().toLowerCase();
+    if (!w) return null;
+    return this.monstersIn(roomId).find((m) => m.keywords.includes(w) || m.keywords.some((k) => k.startsWith(w))) || null;
+  }
+
+  // Lines for "look": monsters (coloured by danger) and corpses.
+  describeRoom(player, roomId) {
+    const level = player.character.level || 1;
+    const lines = this.monstersIn(roomId).map((m) => {
+      const fighting = m.target ? (m.target === player ? ', fighting you' : `, fighting ${m.target.character.name}`) : '';
+      return `${colour(R.colourFor(level, m.level), cap(m.name))} is here${fighting}.`;
+    });
+    for (const c of this.corpses.get(roomId) || []) lines.push(`${cap(c.name)} lies here.`);
+    return lines;
+  }
+
+  // ---------- Fights ----------
+
+  inFight(player) {
+    return Boolean(player.fight && player.fight.foes.size);
+  }
+
+  newFight() {
+    return { foes: new Map(), target: null, roundIn: 0, rounds: 0, stunned: false, skipNext: false, atZero: false, zeroUsed: false, luckyUsed: false };
+  }
+
+  // Add a monster to a player's fight at a range band (2 far, 1 close, 0 melee).
+  engage(player, monster, band) {
+    if (!player.fight) player.fight = this.newFight();
+    const f = player.fight;
+    const room = this.game.rooms[player.character.room];
+    // Tunnels and narrow places have no "far".
+    const start = room && room.terrain === 'tunnel' ? Math.min(band, 1) : band;
+    if (!f.foes.has(monster)) f.foes.set(monster, start);
+    if (!monster.target) monster.target = player;
+    if (!f.target) f.target = monster;
+  }
+
+  ambush(player, monster) {
+    const wasFighting = this.inFight(player);
+    this.engage(player, monster, 1); // attackers on sight start at close
+    player.send(`${colour('red', cap(monster.name))} attacks you!`);
+    this.game.toRoom(player.character.room, `${cap(monster.name)} attacks ${player.character.name}!`, player);
+    if (!wasFighting) player.fight.roundIn = 2; // a moment to react
+  }
+
+  // A player arrives in a room: aggressive monsters there attack.
+  onEnter(player) {
+    if (!isReady(player.character)) return;
+    for (const m of this.monstersIn(player.character.room)) {
+      if (m.flags.includes('aggressive') && !m.target) this.ambush(player, m);
+    }
+  }
+
+  roundLength(player) {
+    const others = this.game.inRoom(player.character.room, player).some((p) => this.inFight(p));
+    return others ? R.ROUND_GROUP : R.ROUND_SOLO;
+  }
+
+  // ---------- Commands ----------
+
+  kill(player, word) {
+    if (!isReady(player.character)) return player.send('Set up this character first.');
+    if (!word) return player.send('Kill what?');
+    const m = this.find(player.character.room, word);
+    if (!m) return player.send(`You don't see "${word}" here.`);
+    const wasFighting = this.inFight(player);
+    this.engage(player, m, 2); // fights you start begin at far
+    player.fight.target = m;
+    if (wasFighting) return player.send(`You turn your attention to ${the(m.name)}.`);
+    player.send(`You attack ${the(m.name)}!`);
+    this.game.toRoom(player.character.room, `${player.character.name} attacks ${the(m.name)}!`, player);
+    // The first round happens straight away; the command itself then shows
+    // the prompt, so the round doesn't add a second one.
+    this.round(player, { prompt: false });
+    if (player.fight) player.fight.roundIn = this.roundLength(player);
+    return undefined;
+  }
+
+  consider(player, word) {
+    if (!word) return player.send('Consider what?');
+    const m = this.find(player.character.room, word);
+    if (!m) return player.send(`You don't see "${word}" here.`);
+    const c = R.colourFor(player.character.level || 1, m.level);
+    return player.send(`${colour(c, cap(the(m.name)))} ${R.CONSIDER[c]}.`);
+  }
+
+  flee(player) {
+    if (!this.inFight(player)) return player.send('You aren\'t fighting anyone.');
+    const f = player.fight;
+    const inMelee = [...f.foes.values()].filter((b) => b === 0).length;
+    const chance = R.fleeChance(player.character.stats.dex, inMelee);
+    const exits = Object.keys(this.game.rooms[player.character.room].exits);
+    if (!exits.length) return player.send('There is nowhere to run!');
+    if (!this.rng.pct(chance)) {
+      f.skipNext = true;
+      return player.send('You try to flee, but can\'t get away!');
+    }
+    const dir = exits[this.rng.range(0, exits.length - 1)];
+    player.send(`You flee ${dir}!`);
+    this.disengage(player);
+    this.game.moveTo(player, dir, `${player.character.name} flees ${dir}!`);
+    return undefined;
+  }
+
+  // End a player's fight: their monsters stop, catch their breath and heal.
+  disengage(player) {
+    if (!player.fight) return;
+    for (const m of player.fight.foes.keys()) {
+      if (m.target === player) {
+        m.target = null;
+        m.hits = m.maxHits;
+        // Another player still fighting it becomes its target.
+        const other = [...this.game.players.values()].find((p) => p !== player && p.fight && p.fight.foes.has(m));
+        if (other) m.target = other;
+      }
+    }
+    player.fight = null;
+  }
+
+  // ---------- A round ----------
+
+  round(player, { prompt = true } = {}) {
+    const f = player.fight;
+    if (!f) return;
+    if (!f.foes.size) { // everything it was fighting died to someone else
+      player.fight = null;
+      player.send('The fight is over.');
+      return;
+    }
+    const ch = player.character;
+    f.rounds++;
+
+    // The player acts.
+    if (f.stunned) {
+      f.stunned = false;
+      player.send('You struggle back to your feet.');
+    } else if (f.skipNext) {
+      f.skipNext = false;
+    } else {
+      if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
+      const t = f.target;
+      const band = f.foes.get(t);
+      if (band > 0) {
+        f.foes.set(t, band - 1);
+        player.send(band - 1 === 0 ? `You close to melee with ${the(t.name)}.` : `You close in on ${the(t.name)}.`);
+      } else {
+        this.playerAttacks(player, t);
+      }
+    }
+
+    // Monsters fighting this player act: move in, then up to three attack.
+    let attackers = 0;
+    for (const [m, band] of [...f.foes.entries()]) {
+      if (!player.fight) break; // the player fell
+      if (m.target !== player || !this.monsters.has(m)) continue;
+      if (band > 0) {
+        const next = Math.max(0, band - m.speed);
+        f.foes.set(m, next);
+        player.send(next === 0 ? `${cap(the(m.name))} closes to melee with you.` : `${cap(the(m.name))} closes in.`);
+        continue;
+      }
+      if (attackers >= R.MAX_ATTACKERS) continue;
+      attackers++;
+      this.monsterAttacks(m, player);
+    }
+
+    if (!player.fight) return;
+    if (f.rounds % R.STAMINA_EVERY_ROUNDS === 0) {
+      const max = pools(ch);
+      if (ch.stamina < max.stamina) ch.stamina += 1;
+    }
+    if (!f.foes.size) {
+      player.fight = null;
+      player.send('The fight is over.');
+    }
+    if (prompt) this.game.prompt(player);
+  }
+
+  // Damage words by how much of the target's Hits a blow took.
+  hitWords(dmg, maxHits) {
+    const share = dmg / maxHits;
+    if (share < 0.1) return ['graze', 'grazes', ''];
+    if (share < 0.25) return ['hit', 'hits', ''];
+    if (share < 0.4) return ['hit', 'hits', ' hard'];
+    return ['maul', 'mauls', ''];
+  }
+
+  playerAttacks(player, m) {
+    const ch = player.character;
+    const s = ch.stats;
+    const half = Math.floor((ch.level || 1) / 2);
+    const attack = s.dex + half; // + weapon skill once classes exist
+    const name = the(m.name);
+    if (!this.rng.pct(R.hitChance(attack, m.defence))) {
+      player.send(`You miss ${name}.`);
+      return;
+    }
+    const w = R.STAND_IN_WEAPON;
+    let dmg = this.rng.range(w.min, w.max) + R.statBonus(s.str);
+    const crit = this.rng.pct(R.critChance(s.dex));
+    if (crit) dmg = Math.floor(dmg * 1.5);
+    // Half-orc Fierce: +10% damage when below half Hits.
+    if (ch.ancestry === 'half-orc' && ch.hits < pools(ch).hits / 2) dmg = Math.round(dmg * 1.1);
+    dmg = Math.max(1, dmg - m.armourRed);
+    m.hits -= dmg;
+    const [verb, , extra] = this.hitWords(dmg, m.maxHits);
+    const num = ch.numbers ? ` (${dmg})` : '';
+    player.send(`${crit ? 'A critical blow! ' : ''}You ${verb} ${name}${extra}.${num}`);
+    if (m.hits <= 0) this.monsterDies(m, player);
+  }
+
+  monsterAttacks(m, player) {
+    const ch = player.character;
+    const f = player.fight;
+    const name = cap(the(m.name));
+    const defence = ch.stats.dex + Math.floor((ch.level || 1) / 2); // + shield and skill later
+    if (!this.rng.pct(R.hitChance(m.attack, defence))) {
+      player.send(`${name} misses you.`);
+      return;
+    }
+    const dmg = Math.max(1, this.rng.range(m.min, m.max)); // - armour once items exist
+    const max = pools(ch).hits;
+
+    if (f.atZero) return this.falls(player, m); // the next hit after staying up drops you
+    if (ch.hits - dmg <= 0) {
+      // Halfling Lucky: once per fight, that hit misses instead.
+      if (ch.ancestry === 'halfling' && !f.luckyUsed) {
+        f.luckyUsed = true;
+        player.send(`${name}'s blow should have dropped you, but luck is with you: it misses!`);
+        return undefined;
+      }
+      if (!f.zeroUsed && this.rng.pct(R.willChance(ch.stats.wil, -10))) {
+        f.zeroUsed = true;
+        f.atZero = true;
+        ch.hits = 0;
+        player.send(`${name} beats you down to nothing, but you stay on your feet by will alone!`);
+        return undefined;
+      }
+      ch.hits = 0;
+      return this.falls(player, m);
+    }
+
+    ch.hits -= dmg;
+    const [, verbs, extra] = this.hitWords(dmg, max);
+    const num = ch.numbers ? ` (${dmg})` : '';
+    player.send(`${name} ${verbs} you${extra}.${num}`);
+    // A big blow: roll Will or lose your next round. Dwarves are Steady.
+    if (dmg >= Math.ceil(max / 3)) {
+      const steady = ch.ancestry === 'dwarf' ? 10 : 0;
+      if (!this.rng.pct(R.willChance(ch.stats.wil, steady))) {
+        f.stunned = true;
+        player.send('The blow knocks you off your feet!');
+      }
+    }
+    return undefined;
+  }
+
+  monsterDies(m, killer) {
+    const room = m.room;
+    this.monsters.delete(m);
+    if (m.slot) { m.slot.instance = null; m.slot.diedAt = this.now; }
+    const list = this.corpses.get(room) || [];
+    list.push({ name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS });
+    this.corpses.set(room, list);
+    killer.send(`${cap(the(m.name))} dies.`);
+    this.game.toRoom(room, `${cap(the(m.name))} dies.`, killer);
+    // Everyone who was fighting it earns the experience.
+    for (const p of this.game.players.values()) {
+      if (p.fight && p.fight.foes.has(m)) {
+        p.fight.foes.delete(m);
+        if (p.fight.target === m) p.fight.target = null;
+        this.game.gainExperience(p, R.experienceFor(p.character.level || 1, m));
+      }
+    }
+  }
+
+  // The stand-in for death until build step 6.
+  falls(player, killer) {
+    const ch = player.character;
+    player.send(`${cap(the(killer.name))} strikes you down. Everything goes dark...`);
+    this.game.toRoom(ch.room, `${ch.name} falls to ${the(killer.name)}!`, player);
+    this.disengage(player);
+    ch.hits = Math.ceil(pools(ch).hits / 2);
+    player.send('...and you wake in East Square, sore but alive, with half your Hits. (Proper death, at the menhirs, comes in build step 6.)');
+    this.game.moveTo(player, null, `${ch.name} is gone.`, this.game.startRoom);
+    this.game.prompt(player);
+  }
+
+  // ---------- Time ----------
+
+  tick(seconds) {
+    this.now += seconds;
+    for (const player of [...this.game.players.values()]) {
+      if (!this.inFight(player)) continue;
+      player.fight.roundIn -= seconds;
+      while (player.fight && player.fight.roundIn <= 0) {
+        this.round(player);
+        if (player.fight) player.fight.roundIn += this.roundLength(player);
+      }
+    }
+    for (const [room, list] of this.corpses) {
+      const left = list.filter((c) => c.rotAt > this.now);
+      if (left.length < list.length) this.game.toRoom(room, 'A corpse rots away.');
+      if (left.length) this.corpses.set(room, left); else this.corpses.delete(room);
+    }
+    for (const [area, at] of this.nextReset) {
+      if (this.now < at) continue;
+      this.nextReset.set(area, this.now + AREA_RESET_SECONDS);
+      for (const slot of this.slots) {
+        if (slot.area !== area || slot.instance) continue;
+        if (slot.named && slot.diedAt !== null && this.now - slot.diedAt < NAMED_RESET_SECONDS) continue;
+        this.fillSlot(slot);
+      }
+    }
+  }
+}
+
+module.exports = { Combat, AREA_RESET_SECONDS, NAMED_RESET_SECONDS, CORPSE_ROT_SECONDS, BAND_NAMES };

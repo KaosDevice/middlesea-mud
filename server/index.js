@@ -36,13 +36,15 @@ const PUBLIC_FILES = {
 };
 const MAX_BODY = 10 * 1024;
 
-function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log }) {
+function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log, rng }) {
   const first = loadWorld(areasDir, startRoom);
   if (first.errors.length) {
     throw new Error(`The area files have problems, so the game can't start:\n${first.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
   }
   const accounts = new Accounts(new Store(dataDir), startRoom);
-  const game = new Game({ accounts, rooms: first.rooms, startRoom });
+  const game = new Game({
+    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, ...(rng ? { rng } : {}),
+  });
 
   // Live reload: re-read every area file. If anything is wrong, keep the
   // last good world and say what's wrong and where.
@@ -52,7 +54,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       log(`Area files NOT reloaded; keeping the last good version. Problems:\n${next.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
       return { ok: false, errors: next.errors };
     }
-    game.replaceRooms(next.rooms);
+    game.replaceRooms(next.rooms, next);
     log(`Area files reloaded: ${Object.keys(next.rooms).length} rooms.`);
     return { ok: true, errors: [] };
   }

@@ -1,0 +1,134 @@
+// Combat formulas shared by the game and the simulator, so the numbers
+// tuned in sim/ are exactly the numbers played. From
+// design/combat-numbers-draft.md (approved and tuned with the user).
+// Anything marked SIM-ONLY is an assumption made just for testing.
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const statBonus = (s) => Math.floor((s - 10) / 2);
+
+// Section 3: hit chance.
+function hitChance(attack, defence, mod = 0) {
+  return clamp(70 + 2 * (attack - defence) + mod, 5, 95);
+}
+
+// Section 4: critical chance.
+function critChance(dex, extra = 0) {
+  return 5 + Math.max(0, Math.floor((dex - 10) / 2)) + extra;
+}
+
+// Section 7: Will roll chance.
+function willChance(will, mod = 0) {
+  return clamp(50 + 3 * (will - 10) + mod, 5, 95);
+}
+
+// Section 6: spoiled spell chance.
+function spoilChance(will, shield) {
+  return Math.max(10, 50 - 3 * (will - 10)) + (shield ? 10 : 0);
+}
+
+// Section 4: weapons at item level 1, good quality.
+// SIM-ONLY: staff (mages need something to hold).
+const WEAPONS = {
+  dagger:      { min: 1, max: 4,  hands: 1, crit: 5 },
+  sword:       { min: 2, max: 6,  hands: 1 },
+  mace:        { min: 2, max: 6,  hands: 1 },
+  greataxe:    { min: 3, max: 10, hands: 2 },
+  bow:         { min: 2, max: 6,  hands: 2, ranged: true, dexBonus: true },
+  arquebus:    { min: 6, max: 16, hands: 2, ranged: true, firearm: true },
+  staff:       { min: 1, max: 5,  hands: 2 },
+};
+
+// +1 low, +2 high per 5 item levels.
+function weaponAtLevel(name, itemLevel) {
+  const w = WEAPONS[name];
+  const steps = Math.floor(itemLevel / 5);
+  return { ...w, name, min: w.min + steps, max: w.max + 2 * steps };
+}
+
+// Spells grow with the caster's level, like weapons with item level.
+function spellAtLevel(min, max, casterLevel) {
+  const steps = Math.floor(casterLevel / 5);
+  return { min: min + steps, max: max + 2 * steps };
+}
+
+// Section 11: an ordinary monster of a given level.
+function monsterAtLevel(level, kind = 'ordinary') {
+  let hits = 16 + 4 * level;
+  let min = Math.floor(level / 2 + 1);
+  let max = Math.floor((level * 3) / 4 + 4);
+  if (kind === 'weak') hits = Math.floor(hits / 2);
+  if (kind === 'tough') { hits *= 2; min = Math.floor(min * 1.25); max = Math.floor(max * 1.25); }
+  return {
+    level, kind, hits, maxHits: hits, min, max,
+    attack: 8 + level, defence: 7 + level,
+    armourRed: Math.floor(level / 5),
+    speed: 1, gunShy: false,
+  };
+}
+
+// ---------- Game-only rules (not used by the simulator) ----------
+
+// Rounds: 6 seconds when fighting alone, 4 in a group.
+const ROUND_SOLO = 6;
+const ROUND_GROUP = 4;
+const MAX_ATTACKERS = 3; // at most three monsters attack you at once
+const STAMINA_EVERY_ROUNDS = 2; // only Stamina comes back mid-fight
+
+// Build step 4 stand-in until items exist (step 5): everyone fights with a
+// plain club and wears no armour.
+const STAND_IN_WEAPON = { name: 'club', min: 2, max: 6, hands: 1 };
+
+// Section 9: fleeing.
+function fleeChance(dex, inMelee) {
+  return clamp(50 + 3 * (dex - 10) - 15 * inMelee + (inMelee === 0 ? 20 : 0), 5, 95);
+}
+
+// Section 11: named and tough monsters.
+function monsterStats(level, kind) {
+  if (kind === 'named') {
+    const m = monsterAtLevel(level, 'ordinary');
+    const hits = m.hits * 3;
+    return { ...m, kind, hits, maxHits: hits, min: Math.floor(m.min * 1.5), max: Math.floor(m.max * 1.5) };
+  }
+  return monsterAtLevel(level, kind);
+}
+
+// Section 12: name colour by level difference, and what "consider" says.
+function colourFor(playerLevel, monsterLevel) {
+  const d = monsterLevel - playerLevel;
+  if (d <= -5) return 'grey';
+  if (d <= -3) return 'green';
+  if (d <= 2) return 'white';
+  if (d <= 4) return 'yellow';
+  return 'red';
+}
+const XP_MULTIPLIER = { grey: 0.05, green: 0.5, white: 1, yellow: 1.3, red: 1.6 };
+const CONSIDER = {
+  grey: 'is not worth your time',
+  green: 'would be an easy kill',
+  white: 'would be a fair fight',
+  yellow: 'would be a hard fight',
+  red: 'would be madness to fight',
+};
+
+function experienceFor(playerLevel, monster) {
+  const base = 10 * monster.level * (monster.kind === 'tough' ? 2 : monster.kind === 'named' ? 5 : 1);
+  return Math.round(base * XP_MULTIPLIER[colourFor(playerLevel, monster.level)]);
+}
+
+// Experience needed to go from a level to the next. Approved by the user
+// on 24 November 2026 (sim/xp-curve.js, second draft): 2, 3, 4 and 5 even
+// kills for levels 1-4 (about 30 minutes to level 5), then 5 + 2 x level
+// even kills per level.
+function experienceToNext(level) {
+  const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : 5 + 2 * level;
+  return 10 * level * kills;
+}
+const LEVEL_CAP = 40;
+
+module.exports = {
+  clamp, statBonus, hitChance, critChance, willChance, spoilChance,
+  WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
+  ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON,
+  fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP,
+};

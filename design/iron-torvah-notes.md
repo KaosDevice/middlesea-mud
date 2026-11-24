@@ -537,6 +537,22 @@ Deferred: come back to this later (after names and culture in 1.6).
     step 10.
   - **GM cheats:** accounts marked as GM get commands to set Hits, Power
     and Stamina and to jump to a room, for testing. Players never see them.
+- **Decided before build step 4 (24 November 2026):**
+  - **Weapons before items exist:** a stand-in. Until step 5, everyone
+    fights with a plain club (2–6 damage) and no armour; real weapons,
+    shields, firearms and armour plug in at step 5.
+  - **0 Hits before death exists:** a simple stand-in. You fall, wake in
+    East Square with half your Hits, and see a note that proper death
+    comes in step 6. No penalty.
+  - **Experience per level:** Claude drafts a curve (levels 1–5 in about
+    the 30-minute newbie zone, then slower) and the simulator estimates
+    the time per level, for the user to approve.
+  - **First monsters:** a hidden GM-only test area (a proving ground)
+    reached with "gm goto", not linked to the city, plus "gm spawn".
+  - **Experience curve approved** ("Approve the curve"): experience to the
+    next level = 10 x level x kills, with 2, 3, 4, 5 kills for levels 1–4
+    (about 30 minutes of kills to level 5), then 5 + 2 x level. Table in
+    combat-numbers-draft.md, section 15.
 
 ### 5.2 Classes or skills
 

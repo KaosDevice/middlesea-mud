@@ -1,0 +1,86 @@
+# A hidden GM-only test area for combat. It isn't linked to the city:
+# GMs reach it with "gm goto proving-ground/yard".
+# Monsters follow the sample list in design/combat-numbers-draft.md.
+
+area: proving-ground
+name: The proving ground (GM test area)
+
+room: yard
+name: The Proving Yard
+light: normal
+terrain: city
+exits: north=rat-pit, east=wolf-run, south=bandit-camp, down=beast-tunnel
+description:
+  A bare, walled yard with no gate, lit by a grey sky that never changes.
+  Practice posts stand in the trampled earth. This is a place for GMs to
+  test fights, not part of Iron Torvah.
+
+room: rat-pit
+name: The Rat Pit
+light: dim
+terrain: indoors
+exits: south=yard
+description:
+  A low cellar thick with the smell of damp straw. Something scurries.
+
+room: wolf-run
+name: The Wolf Run
+light: sunlit
+terrain: wild
+exits: west=yard
+description:
+  A strip of tundra grass between two stone walls, long enough to run in.
+
+room: bandit-camp
+name: The Bandit Camp
+light: normal
+terrain: wild
+exits: north=yard
+description:
+  A cold firepit, a lean-to, and a bandit who doesn't want visitors.
+
+room: beast-tunnel
+name: The Beast Tunnel
+light: dark
+terrain: tunnel
+exits: up=yard
+description:
+  A rough tunnel hacked through rock, too narrow for any distance. Claw
+  marks score the walls.
+
+monster: rat
+name: a mine rat
+level: 1
+kind: weak
+keywords: rat
+spawn: rat-pit x2
+description:
+  A rat the size of a small cat, grey and scarred, with yellow teeth.
+
+monster: wolf
+name: a tundra wolf
+level: 3
+flags: fast, hunter, gun-shy
+keywords: wolf
+spawn: wolf-run
+description:
+  A lean grey wolf with a winter coat coming in, watching you sideways.
+
+monster: bandit
+name: a bandit
+level: 4
+flags: aggressive
+keywords: bandit
+spawn: bandit-camp
+description:
+  A hard-faced woman in patched furs, a cudgel in one hand.
+
+monster: beastman
+name: a beastman raider
+level: 6
+flags: aggressive, fast, hunter
+keywords: beastman, raider
+spawn: beast-tunnel
+description:
+  A man's body with a boar's head, tusks yellowed and chipped, breathing
+  hard through a snout that drips in the cold.
