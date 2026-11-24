@@ -144,10 +144,18 @@ class Combat {
     const m = this.find(player.character.room, word);
     if (!m) return player.send(`You don't see "${word}" here.`);
     const wasFighting = this.inFight(player);
-    this.engage(player, m, 2); // fights you start begin at far
+    // Opening strike from hiding: the fight starts in melee, and the first
+    // blow gets +20% to hit and double damage. Nothing makes a player
+    // hidden yet; sneaking comes with classes (rogues and scouts, step 7).
+    const fromHiding = !wasFighting && player.hidden;
+    player.hidden = false;
+    this.engage(player, m, fromHiding ? 0 : 2); // fights you start begin at far
     player.fight.target = m;
     if (wasFighting) return player.send(`You turn your attention to ${the(m.name)}.`);
-    player.send(`You attack ${the(m.name)}!`);
+    if (fromHiding) {
+      player.fight.opening = true;
+      player.send(`You strike at ${the(m.name)} from hiding!`);
+    } else player.send(`You attack ${the(m.name)}!`);
     this.game.toRoom(player.character.room, `${player.character.name} attacks ${the(m.name)}!`, player);
     // The first round happens straight away; the command itself then shows
     // the prompt, so the round doesn't add a second one.
@@ -167,6 +175,9 @@ class Combat {
   flee(player) {
     if (!this.inFight(player)) return player.send('You aren\'t fighting anyone.');
     const f = player.fight;
+    // A failed try uses your round, so only one try per round.
+    if (f.fleeTriedRound === f.rounds) return player.send('You\'re still trying to get away. Wait for the next round.');
+    f.fleeTriedRound = f.rounds;
     const inMelee = [...f.foes.values()].filter((b) => b === 0).length;
     const chance = R.fleeChance(player.character.stats.dex, inMelee);
     const exits = Object.keys(this.game.rooms[player.character.room].exits);
@@ -176,22 +187,91 @@ class Combat {
       return player.send('You try to flee, but can\'t get away!');
     }
     const dir = exits[this.rng.range(0, exits.length - 1)];
+    // Hunters fighting you may follow (half the time each), still hurt.
+    const followers = [...f.foes.keys()]
+      .filter((m) => m.target === player && m.flags.includes('hunter'))
+      .filter(() => this.rng.pct(50))
+      .map((m) => ({ m, hits: m.hits }));
     player.send(`You flee ${dir}!`);
     this.disengage(player);
     this.game.moveTo(player, dir, `${player.character.name} flees ${dir}!`);
+    for (const { m, hits } of followers) {
+      if (!this.monsters.has(m) || m.target) continue;
+      this.game.toRoom(m.room, `${cap(the(m.name))} runs after ${player.character.name}!`);
+      m.room = player.character.room;
+      m.hits = hits;
+      const wasFighting = this.inFight(player);
+      this.engage(player, m, 1);
+      m.target = player;
+      player.send(`${colour('red', cap(the(m.name)))} follows you!`);
+      this.game.toRoom(m.room, `${cap(m.name)} chases ${player.character.name} in.`, player);
+      if (!wasFighting) player.fight.roundIn = this.roundLength(player);
+    }
     return undefined;
   }
 
-  // End a player's fight: their monsters stop, catch their breath and heal.
+  // ---------- Morale (gun-shy monsters) ----------
+
+  // Called when a firearm hits a monster (firearms arrive with items in
+  // build step 5). Gun-shy monsters may run: 30%, or 60% if the shot took
+  // a third of their Hits. Returns true if it ran.
+  moraleCheck(m, dmg) {
+    if (!m.flags.includes('gun-shy') || m.hits <= 0) return false;
+    const chance = dmg >= m.maxHits / 3 ? 60 : 30;
+    if (!this.rng.pct(chance)) return false;
+    this.runOff(m);
+    return true;
+  }
+
+  // A shaken monster leaves the room for 3 rounds, then may come back.
+  runOff(m) {
+    const room = m.room;
+    const target = m.target;
+    this.game.toRoom(room, `${cap(the(m.name))} flees in terror!`);
+    for (const p of this.game.players.values()) {
+      if (!p.fight || !p.fight.foes.has(m)) continue;
+      p.fight.foes.delete(m);
+      if (p.fight.target === m) p.fight.target = null;
+      if (!p.fight.foes.size) { p.fight = null; p.send('The fight is over.'); }
+    }
+    m.target = null;
+    m.away = { room, until: this.now + 3 * R.ROUND_SOLO, target };
+    m.room = null;
+  }
+
+  // After its time away: half the time it creeps back and picks the fight
+  // up again; otherwise it is gone (and its area will refill it later).
+  returnFromAway(m) {
+    const { room, target } = m.away;
+    m.away = null;
+    if (!this.game.rooms[room] || !this.rng.pct(50)) {
+      this.monsters.delete(m);
+      if (m.slot) { m.slot.instance = null; m.slot.diedAt = this.now; }
+      return;
+    }
+    m.room = room;
+    this.game.toRoom(room, `${cap(m.name)} creeps back in.`);
+    if (target && this.game.players.get(target.character.name.toLowerCase()) === target && target.character.room === room) {
+      const wasFighting = this.inFight(target);
+      this.engage(target, m, 2);
+      m.target = target;
+      if (!wasFighting) target.fight.roundIn = this.roundLength(target);
+    }
+  }
+
+  // End a player's fight. A monster that was after them turns on anyone
+  // else still fighting it (keeping its wounds); with nobody left, it
+  // stops and catches its breath (heals).
   disengage(player) {
     if (!player.fight) return;
     for (const m of player.fight.foes.keys()) {
-      if (m.target === player) {
+      if (m.target !== player) continue;
+      const other = [...this.game.players.values()].find((p) => p !== player && p.fight && p.fight.foes.has(m));
+      if (other) {
+        m.target = other;
+      } else {
         m.target = null;
         m.hits = m.maxHits;
-        // Another player still fighting it becomes its target.
-        const other = [...this.game.players.values()].find((p) => p !== player && p.fight && p.fight.foes.has(m));
-        if (other) m.target = other;
       }
     }
     player.fight = null;
@@ -271,12 +351,15 @@ class Combat {
     const half = Math.floor((ch.level || 1) / 2);
     const attack = s.dex + half; // + weapon skill once classes exist
     const name = the(m.name);
-    if (!this.rng.pct(R.hitChance(attack, m.defence))) {
+    const f = player.fight;
+    const opening = Boolean(f && f.opening);
+    if (f) f.opening = false;
+    if (!this.rng.pct(R.hitChance(attack, m.defence, opening ? 20 : 0))) {
       player.send(`You miss ${name}.`);
       return;
     }
     const w = R.STAND_IN_WEAPON;
-    let dmg = this.rng.range(w.min, w.max) + R.statBonus(s.str);
+    let dmg = (this.rng.range(w.min, w.max) + R.statBonus(s.str)) * (opening ? 2 : 1);
     const crit = this.rng.pct(R.critChance(s.dex));
     if (crit) dmg = Math.floor(dmg * 1.5);
     // Half-orc Fierce: +10% damage when below half Hits.
@@ -378,6 +461,7 @@ class Combat {
         if (player.fight) player.fight.roundIn += this.roundLength(player);
       }
     }
+    for (const m of [...this.monsters]) if (m.away && this.now >= m.away.until) this.returnFromAway(m);
     for (const [room, list] of this.corpses) {
       const left = list.filter((c) => c.rotAt > this.now);
       if (left.length < list.length) this.game.toRoom(room, 'A corpse rots away.');

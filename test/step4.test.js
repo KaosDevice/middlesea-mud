@@ -243,6 +243,9 @@ test('fleeing: a failed try costs your next action; success runs out an exit', (
   a.dice.pcts.push(false);
   a.game.command(you.player, 'flee');
   assert.equal(you.player.fight.skipNext, true);
+  a.dice.pcts.push(false); // the next round: your action is skipped; the rat's bite misses
+  a.combat.round(you.player);
+  assert.equal(you.player.fight.skipNext, false, 'the lost action has been used up');
   a.dice.pcts.push(true); a.dice.ranges.push(0); // flee succeeds, first exit (north)
   a.game.command(you.player, 'flee');
   assert.equal(you.player.character.room, 'proving-ground/rat-pit');

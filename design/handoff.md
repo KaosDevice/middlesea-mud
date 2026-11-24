@@ -124,9 +124,18 @@ for originality: "Heart of the Mountain" became the **Heart of Fire**.
   proving-ground/yard`, `gm spawn`, `gm level`). The game and the
   simulator now share `server/combat-rules.js` and `server/rng.js`
   (moved by script; simulator fingerprint unchanged). The experience
-  curve is approved by the user (section 15 of the combat draft). Half B (several monsters at once, gun-shy monsters running,
-  hunters following you, opening strikes) comes next, after the user's
-  go-ahead.
+  curve is approved by the user (section 15 of the combat draft).
+- **Build step 4, half B is built** with the user's go-ahead: hunters may
+  follow you when you flee (still hurt, at close); gun-shy monsters may
+  run from firearm hits for 3 rounds, then come back half the time
+  (`moraleCheck`, waiting for firearms in step 5; test with `gm scare`);
+  the opening strike from hiding (starts in melee, +20% to hit, double
+  damage; nothing makes you hidden yet except `gm hide`, until sneaking
+  arrives with classes in step 7); several monsters and players sharing
+  a fight. Fixes: fleeing is one try per round, and a monster that turns
+  on another player keeps its wounds.
+- Next is build step 5 (items and money), to be described to the user
+  first.
 - Smaller things still to decide: the opening moment and newbie-zone mentors
   (4.3), ancestry differences and class limits, bind rings, folk beliefs,
   and edits to the cast draft.

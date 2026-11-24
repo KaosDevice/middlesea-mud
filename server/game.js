@@ -42,6 +42,8 @@ const GM_HELP = [
   'gm goto <area/room>: jump to a room. The test area is proving-ground/yard.',
   'gm spawn <monster>: make a monster appear here, e.g. gm spawn wolf.',
   'gm level <number>: set your level.',
+  'gm hide: your next "kill" is an opening strike from hiding (test hook).',
+  'gm scare <monster>: as if shot by a firearm; gun-shy monsters may run (test hook).',
 ].join('\n');
 
 class Game {
@@ -363,6 +365,19 @@ class Game {
       if (!id) return player.send(`GM: no monster "${a}". Known: ${ids.map((t) => t.split('/')[1]).join(', ') || 'none'}.`);
       const m = this.combat.spawn(id, ch.room);
       return player.send(`GM: ${m.name} appears.`);
+    }
+    // Test hooks for half B until firearms (step 5) and sneaking (step 7).
+    if (what === 'hide') {
+      player.hidden = true;
+      return player.send('GM: you are hidden. Your next "kill" is an opening strike.');
+    }
+    if (what === 'scare' && a) {
+      const m = this.combat.find(ch.room, a);
+      if (!m) return player.send(`GM: no "${a}" here.`);
+      if (!m.flags.includes('gun-shy')) return player.send(`GM: ${m.name} isn't gun-shy.`);
+      // As if a firearm shot took a third of its Hits: 60% it runs.
+      const ran = this.combat.moraleCheck(m, Math.ceil(m.maxHits / 3));
+      return player.send(ran ? 'GM: it ran.' : 'GM: it held its nerve.');
     }
     if (what === 'level' && a) {
       const n = Number(a);
