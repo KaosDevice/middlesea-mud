@@ -18,7 +18,8 @@ All in the project's `design` folder:
   waiting for the user's approval**. Start here.
 - [iron-torvah-notes.md](iron-torvah-notes.md): every answer from the
   interview, section by section (1.1 to 7.4). This is the source of truth.
-- [cast-draft.md](cast-draft.md): Claude's draft of the first-version cast
+- [cast-draft.md](cast-draft.md): the first-version cast, approved by the
+  user on 24 November 2026 (it started as Claude's draft)
   (trainers, shops, inns, quest givers), for the user to edit.
 - handoff.md: this file.
 

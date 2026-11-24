@@ -2,7 +2,7 @@
 
 A short summary of what we're building, what's in the first version, and the
 order we'd build it in. The full answers live in `iron-torvah-notes.md`; the
-draft cast is in `cast-draft.md`. Anything marked **Proposal** is my
+approved cast is in `cast-draft.md`. Anything marked **Proposal** is my
 suggestion and needs your yes. Everything else is what you decided.
 
 **Ground rules**
@@ -189,4 +189,3 @@ each step involves before starting it.
   later.
 - **Bind rings.**
 - **Folk beliefs**, to gather.
-- **The cast draft**, to edit together.

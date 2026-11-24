@@ -1,7 +1,7 @@
-# Iron Torvah: first-version cast (DRAFT)
+# Iron Torvah: first-version cast
 
-A first draft to work on together. Names marked **(yours)** came from the
-user; everything else is a suggestion to change, cut or replace.
+Approved by the user on 24 November 2026. Names marked **(yours)** came
+from the user; the rest were Claude's drafts, which the user approved.
 
 Naming used: dwarves have a clan name (Hammerfall, Mardelve, Broznez,
 Icebreak, Silvercoin; Achendrov is royal only), humans a family name, others
@@ -12,7 +12,17 @@ a Common or tribal name. Slavic-coded throughout.
 - **King Borz Achendrov** (yours): mentioned only, not met in the first version.
 - **Petra Achendrov** (yours): his daughter, next in line. Mentioned only.
 
-## Trainers (one per starting class, near East Square)
+## Karl and Ivas — Claude's lines, approved
+
+- **Karl** (yours), keeper of the Pig and Shield: human, broad and
+  slow-spoken, never forgets a face or a debt. A dented militia shield hangs
+  over the hearth, and a fat pig wanders the yard; he won't say which came
+  first.
+- **Ivas** (yours), of Ivas' Goods: human, sharp-eyed and quick with
+  numbers. Sells anything that isn't powder, haggles hard but fairly, and
+  trades in rumours as readily as rope.
+
+## Trainers (one per starting class, near East Square) — approved
 
 | Class | Name | Who they are |
 | --- | --- | --- |
@@ -20,10 +30,10 @@ a Common or tribal name. Slavic-coded throughout.
 | Rogue | Lida Sokol | Human. A locksmith who knows more about locks than an honest one should. |
 | Scout | Urza Two-Rivers | Half-orc from a western tribe. Winters in the city, guides hunters. |
 | Mage | Velimir Orlov | Human. Teaches from a cramped workshop with two apprentices, like any trade. |
-| Priest | Sister Hester of Ilomadar (yours) | Could double as the priest trainer, if you like. |
+| Priest | Sister Hester of Ilomadar (yours) | Doubles as the priest trainer (user's choice). |
 | Holy warrior | Mirko Dalan | Human, sworn to Praxas. |
 
-## Shops and services
+## Shops and services — approved
 
 | Place | Name | Who they are |
 | --- | --- | --- |
@@ -33,13 +43,14 @@ a Common or tribal name. Slavic-coded throughout.
 | Apothecary | Milena Kos | Halfling. Potions, and paid healing for those who can't afford the temple. |
 | Tailor | Zora Pell | Halfling, weavers' guild. Bags and warm clothes. |
 
-## Inns
+## Inns — approved
 
-- **Karl's inn** (Karl is yours), near East Square. The inn needs a name.
+- **The Pig and Shield** (name yours), Karl's inn (Karl is yours), near East
+  Square.
 - **The Gull's Rest**, by Sea Square, run by Vesna Morak (human). Sailors and
   traders.
 
-## Quest givers
+## Quest givers — approved
 
 - **Militia Captain Tyrus Vorta** (yours): daily patrol quests around the
   lower city and the near tundra.

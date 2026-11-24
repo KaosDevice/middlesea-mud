@@ -83,7 +83,9 @@ Deferred: come back to this later (after names and culture in 1.6).
 - **Fire Master Harg of Krakatal:** high priest.
 - **Shopkeeper Ivas,** at Ivas' Goods.
 - **The rest of the cast:** Claude drafts it for the user to edit; see
-  cast-draft.md.
+  cast-draft.md. Approved by the user (24 November 2026), with these
+  choices: Sister Hester trains priests; Karl's inn is named "The Pig and
+  Shield".
 - **Clans:** Achendrov is the royal clan. The five others are Hammerfall,
   Mardelve, Broznez, Icebreak and Silvercoin.
 
