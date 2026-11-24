@@ -134,8 +134,17 @@ for originality: "Heart of the Mountain" became the **Heart of Fire**.
   arrives with classes in step 7); several monsters and players sharing
   a fight. Fixes: fleeing is one try per round, and a monster that turns
   on another player keeps its wounds.
-- Next is build step 5 (items and money), to be described to the user
-  first.
+- **Build step 5, half A (items) is built** with the user's yes: items
+  in area files (`item:` blocks; standard ones in `areas/common.txt`),
+  carrying (10 + bags), wearing and wielding (World of Warcraft slots;
+  two-handed weapons, bows and long guns rule out a shield), the starting
+  kit, real gear in fights (bows and guns shoot at range, hand weapon in
+  melee; guns use shot and powder and reload), coins and loot from
+  corpses (`loot`), get/drop/examine, and `gm give`. The loot-money rule
+  is approved by the user (section 16 of the combat draft;
+  `node sim/loot-money.js`). Half B (shops and money) comes next.
+- The user added red monster names at 25% Hits in fights (with a test);
+  that change was not yet committed when half A was built.
 - Smaller things still to decide: the opening moment and newbie-zone mentors
   (4.3), ancestry differences and class limits, bind rings, folk beliefs,
   and edits to the cast draft.

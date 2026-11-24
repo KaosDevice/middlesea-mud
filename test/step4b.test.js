@@ -207,3 +207,29 @@ test('two players: both earn experience; when one flees or falls, it turns on th
   b.combat.round(cyr.player);
   assert.equal(cyr.player.fight, null, 'Cyr\'s fight ends: nothing left to fight');
 });
+
+test('a monster\'s name turns red in fight messages at 25% of its Hits or less', () => {
+  const dice = scripted();
+  const made = createServer({ dataDir: tempDir(), log: () => {}, rng: dice });
+  const acc = made.accounts.register('Tester', 'secret1');
+  made.accounts.createCharacter(acc, 'Ana');
+  made.accounts.finishCharacter(acc, 'Ana', { ancestry: 'dwarf', spend: { ...EVEN } });
+  acc.characters[0].room = 'proving-ground/yard';
+  const seen = [];
+  const p = made.game.enter(acc, 'Ana', (t) => seen.push(t), () => {});
+  const c = made.game.combat;
+  const wolf = c.spawn('proving-ground/wolf', 'proving-ground/yard'); // 28 Hits
+  c.engage(p, wolf, 0);
+  seen.length = 0;
+  wolf.hits = 9; // above 25% (7)
+  dice.pcts.push(true, false); dice.ranges.push(2);
+  c.playerAttacks(p, wolf); // down to 7: exactly 25%
+  dice.pcts.push(false);
+  c.monsterAttacks(wolf, p);
+  assert.equal(seen[0], 'You graze {red}the tundra wolf{/}.');
+  assert.equal(seen[1], '{red}The tundra wolf{/} misses you.');
+  wolf.hits = 8;
+  dice.pcts.push(false);
+  c.monsterAttacks(wolf, p);
+  assert.equal(seen[2], 'The tundra wolf misses you.', 'above 25%: plain');
+});

@@ -41,9 +41,15 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   if (first.errors.length) {
     throw new Error(`The area files have problems, so the game can't start:\n${first.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
   }
+  // The starting kit must exist in a world that has items. A world with no
+  // items at all (some test worlds) gives just the kit's coins.
+  let kit = config.KIT;
+  if (!Object.keys(first.items).length) kit = { wear: [], carry: [], coins: config.KIT.coins };
+  const missingKit = [...kit.wear, ...kit.carry].filter((id) => !first.items[id]);
+  if (missingKit.length) throw new Error(`The starting kit names items that don't exist: ${missingKit.join(', ')}.`);
   const accounts = new Accounts(new Store(dataDir), startRoom);
   const game = new Game({
-    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, ...(rng ? { rng } : {}),
+    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, items: first.items, kit, ...(rng ? { rng } : {}),
   });
 
   // Live reload: re-read every area file. If anything is wrong, keep the

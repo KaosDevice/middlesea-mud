@@ -549,6 +549,26 @@ Deferred: come back to this later (after names and culture in 1.6).
     the time per level, for the user to approve.
   - **First monsters:** a hidden GM-only test area (a proving ground)
     reached with "gm goto", not linked to the city, plus "gm spawn".
+- **Decided before build step 5 (24 November 2026):**
+  - **Carry limit:** 10 items loose; bags add 4 to 12. (Claude's working
+    assumption, as in the option chosen: worn gear and coins don't count.)
+  - **Firearm slots:** pistol 2; arquebus and blunderbuss 4 each; shot and
+    powder 1 slot per 10 shots.
+  - **Selling:** a shop pays a quarter of an item's value; picky shops pay
+    40% for things they like and 10%, or refuse, for things they don't.
+    Reputation adjusts it later.
+  - **Monster loot:** Claude drafts coins by level and item chances by
+    kind (named monsters drop rare and unique gear) and simulates gold per
+    hour, for the user to approve. Approved ("Approve it"): level to 3 x
+    level copper bits, x0.5 weak, x2 tough, x5 named; animals carry none;
+    items by each monster's loot chances. Table in combat-numbers-draft.md,
+    section 16.
+  - **Starting kit:** a shoddy club, worn clothes (no armour value), a
+    small bag and 5 silver moons.
+  - **Where items are defined:** in the area files ("item:" blocks, and
+    "shop:" lines on rooms listing what each sells).
+  - **Selling out:** the powder shop has a fixed stock that refills once
+    a day; when it's gone, it's gone until then.
   - **Experience curve approved** ("Approve the curve"): experience to the
     next level = 10 x level x kills, with 2, 3, 4, 5 kills for levels 1–4
     (about 30 minutes of kills to level 5), then 5 + 2 x level. Table in

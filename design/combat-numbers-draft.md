@@ -413,7 +413,35 @@ Draft: experience to the next level = 10 x level x kills, where kills is
 For comparison, the placeholder (100 x level squared) took 3.7 hours to
 level 5 and 692 hours to level 40; a first draft took an hour to level 5.
 
-## 16. What the simulator would check
+## 16. Loot money (approved by the user: "Approve it")
+
+Coins a monster carries: level to 3 x level copper bits (2 x level on
+average); x0.5 weak, x2 tough, x5 named; animals carry none. Items drop by
+the chances in each monster's "loot:" line (proving ground: wolf pelt
+50%; bandit dagger 15% and leather cap 10%; beastman hand axe 10%).
+
+Measured with `node sim/loot-money.js` (even, ordinary monsters that all
+carry coins; no quests, selling, travel or deaths):
+
+| Level | Coins per kill | Kills per hour | Coins per hour | Time to afford: sword (8 moons) | mail shirt (2 towers) | arquebus (8 towers) |
+|---|---|---|---|---|---|---|
+| 1 | 2 bits | 41 | 8 moons | 59 min | 2.4 h | 9.8 h |
+| 5 | 1 moon | 26 | 2 towers 6 moons | 18 min | 45 min | 3.0 h |
+| 10 | 2 moons | 20 | 4 towers | 12 min | 30 min | 2.0 h |
+| 20 | 4 moons | 14 | 5 towers 4 moons | 9 min | 22 min | 1.5 h |
+| 40 | 8 moons | 10 | 8 towers 2 moons | 6 min | 15 min | 58 min |
+
+Notes:
+- Real takings are lower: animals carry no coins.
+- Shot and powder costs 5 bits a shot. An arquebus fires every other
+  round, about 3 to 4 shots per kill, so 15 to 20 bits of shot per kill
+  against about 10 bits of coins at level 5: guns cost more than kills pay
+  until about level 10, in keeping with firearms being "a trap for lazy
+  uncreative players".
+- Prices here are for level 1 gear; better gear (higher item level and
+  quality) would need higher prices, set item by item.
+
+## 17. What the simulator would check
 
 Once you approve these, and only after you say yes to building it:
 a small command-line tool that fights a test character against each monster

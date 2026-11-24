@@ -1,0 +1,114 @@
+// Items: what they are, where they go on you, how much room they take,
+// what they do in a fight, and money. Build step 5, half A.
+const R = require('./combat-rules');
+
+const KINDS = ['weapon', 'armour', 'shield', 'bag', 'ammo', 'potion', 'thing'];
+const QUALITIES = ['shoddy', 'good', 'mastercrafted', 'rare', 'unique'];
+// Quality changes weapon damage (both ends) and each armour piece's value.
+const QUALITY_BONUS = { shoddy: -1, good: 0, mastercrafted: 1, rare: 2, unique: 3 };
+
+// Worn slots, after the classic World of Warcraft layout. Rings and
+// trinkets have two places each.
+const ARMOUR_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'hands', 'waist', 'legs', 'feet', 'finger', 'trinket'];
+const DOUBLE_SLOTS = { finger: ['finger1', 'finger2'], trinket: ['trinket1', 'trinket2'] };
+const ALL_SLOTS = [
+  'head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'hands', 'waist', 'legs', 'feet',
+  'finger1', 'finger2', 'trinket1', 'trinket2', 'main', 'off', 'ranged',
+];
+const SLOT_NAMES = {
+  main: 'main hand', off: 'off hand', ranged: 'ranged', finger1: 'finger', finger2: 'finger',
+  trinket1: 'trinket', trinket2: 'trinket',
+};
+
+// Weapons: the combat draft's table, plus the club, maul, axe and pistol.
+// "place" is where it goes: main (one hand), both (two hands), ranged.
+const WEAPON_TYPES = {
+  dagger: { min: 1, max: 4, place: 'main', crit: 5 },
+  club: { min: 2, max: 6, place: 'main' },
+  sword: { min: 2, max: 6, place: 'main' },
+  axe: { min: 2, max: 6, place: 'main' },
+  mace: { min: 2, max: 6, place: 'main' },
+  spear: { min: 2, max: 8, place: 'both' },
+  greataxe: { min: 3, max: 10, place: 'both' },
+  maul: { min: 3, max: 10, place: 'both' },
+  staff: { min: 1, max: 5, place: 'both' },
+  bow: { min: 2, max: 6, place: 'ranged', twoHanded: true, dexBonus: true },
+  pistol: { min: 4, max: 10, place: 'ranged', firearm: true, slots: 2 },
+  arquebus: { min: 6, max: 16, place: 'ranged', twoHanded: true, firearm: true, slots: 4 },
+  blunderbuss: { min: 5, max: 14, place: 'ranged', twoHanded: true, firearm: true, slots: 4, closeBonus: 3 },
+};
+const SHIELDS = { small: 3, large: 5 };
+
+const CARRY_BASE = 10; // items carried loose, before bags
+const MAX_BAGS = 4;
+const SHOTS_PER_SLOT = 10;
+
+// ---------- Money: 10 copper bits = 1 silver moon; 10 moons = 1 gold tower ----------
+
+function formatMoney(bits) {
+  if (!bits) return 'nothing';
+  const towers = Math.floor(bits / 100);
+  const moons = Math.floor((bits % 100) / 10);
+  const b = bits % 10;
+  const parts = [];
+  if (towers) parts.push(`${towers} gold tower${towers > 1 ? 's' : ''}`);
+  if (moons) parts.push(`${moons} silver moon${moons > 1 ? 's' : ''}`);
+  if (b) parts.push(`${b} copper bit${b > 1 ? 's' : ''}`);
+  return parts.join(', ');
+}
+
+// "2 moons 5 bits", "1 tower", "15 bits", or a plain number of bits.
+function parseMoney(text) {
+  const t = String(text).trim().toLowerCase();
+  if (/^\d+$/.test(t)) return Number(t);
+  let total = 0;
+  let matched = false;
+  const re = /(\d+)\s*(towers?|gold|moons?|silver|bits?|copper)/g;
+  let m;
+  while ((m = re.exec(t))) {
+    matched = true;
+    const n = Number(m[1]);
+    if (/^(tower|gold)/.test(m[2])) total += n * 100;
+    else if (/^(moon|silver)/.test(m[2])) total += n * 10;
+    else total += n;
+  }
+  return matched ? total : null;
+}
+
+// ---------- Items ----------
+
+// The places an item can go on you.
+function slotsFor(t) {
+  if (t.kind === 'weapon') return [WEAPON_TYPES[t.weapon].place === 'ranged' ? 'ranged' : 'main'];
+  if (t.kind === 'shield') return ['off'];
+  if (t.kind === 'armour') return DOUBLE_SLOTS[t.slot] || [t.slot];
+  return [];
+}
+
+// Carried slots an item takes. Firearms take more; shot and powder take
+// 1 slot per 10 shots; bags take none (they add room instead).
+function carrySlots(t, count = 1) {
+  if (t.kind === 'bag') return 0;
+  if (t.kind === 'ammo') return Math.max(1, Math.ceil(count / SHOTS_PER_SLOT));
+  if (t.kind === 'weapon' && WEAPON_TYPES[t.weapon].slots) return WEAPON_TYPES[t.weapon].slots;
+  return t.slots || 1;
+}
+
+// A weapon's damage after item level and quality.
+function weaponStats(t) {
+  const base = WEAPON_TYPES[t.weapon];
+  // Item level scaling uses the shared rule (+1 low, +2 high per 5 levels).
+  const lv = R.spellAtLevel(base.min, base.max, t.level || 1);
+  const q = QUALITY_BONUS[t.quality || 'good'];
+  return { ...base, type: t.weapon, min: Math.max(1, lv.min + q), max: Math.max(1, lv.max + q) };
+}
+
+const armourValue = (t) => Math.max(0, (t.armour || 0) + (t.armour ? QUALITY_BONUS[t.quality || 'good'] : 0));
+
+const qualityWord = (q) => (q && q !== 'good' ? q : '');
+
+module.exports = {
+  KINDS, QUALITIES, QUALITY_BONUS, ARMOUR_SLOTS, ALL_SLOTS, SLOT_NAMES, WEAPON_TYPES, SHIELDS,
+  CARRY_BASE, MAX_BAGS, SHOTS_PER_SLOT,
+  formatMoney, parseMoney, slotsFor, carrySlots, weaponStats, armourValue, qualityWord,
+};

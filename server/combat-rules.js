@@ -77,6 +77,8 @@ const STAMINA_EVERY_ROUNDS = 2; // only Stamina comes back mid-fight
 // Build step 4 stand-in until items exist (step 5): everyone fights with a
 // plain club and wears no armour.
 const STAND_IN_WEAPON = { name: 'club', min: 2, max: 6, hands: 1 };
+// Fighting with nothing in your hands (combat draft, section 4).
+const UNARMED = { type: 'fists', min: 1, max: 2, place: 'main' };
 
 // Section 9: fleeing.
 function fleeChance(dex, inMelee) {
@@ -126,9 +128,18 @@ function experienceToNext(level) {
 }
 const LEVEL_CAP = 40;
 
+// Coins a monster carries, in copper bits. Approved by the user on
+// 24 November 2026 (sim/loot-money.js): level to 3 x level bits, x0.5
+// weak, x2 tough, x5 named. Animals carry none.
+function coinsFor(level, kind, roll) {
+  const base = roll(level, 3 * level);
+  const mult = { weak: 0.5, ordinary: 1, tough: 2, named: 5 }[kind] || 1;
+  return Math.floor(base * mult);
+}
+
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
-  ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON,
-  fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP,
+  ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
+  fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
 };

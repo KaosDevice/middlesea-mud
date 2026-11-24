@@ -1,0 +1,318 @@
+// What players carry and wear, and the commands for it: inventory,
+// equipment, wear/wield/remove, get/drop, loot, examine. Build step 5A.
+//
+// An item a player owns is saved as { t: "<area>/<item>" }, plus n (a
+// count) for shot and powder. Coins are saved as a number of copper bits.
+const I = require('./items');
+const { isReady } = require('./characters');
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// "a dagger" -> "the dagger"; "worn clothes" -> "the worn clothes".
+const the = (name) => (/^(a|an|some)\s+/i.test(name) ? name.replace(/^(a|an|some)\s+/i, 'the ') : /^the\s/i.test(name) ? name : `the ${name}`);
+
+class Inventory {
+  constructor(game) {
+    this.game = game;
+    this.templates = {};
+    this.floor = new Map(); // room -> [items lying there]
+  }
+
+  setTemplates(templates = {}) {
+    this.templates = templates;
+  }
+
+  t(item) {
+    return this.templates[item.t] || null;
+  }
+
+  // An item's name, with a count for ammunition and its quality if not "good".
+  name(item) {
+    const t = this.t(item);
+    if (!t) return 'a strange, broken thing';
+    const q = I.qualityWord(t.quality);
+    const count = t.kind === 'ammo' ? ` (${item.n || 0} shots)` : '';
+    return `${t.name}${q ? ` (${q})` : ''}${count}`;
+  }
+
+  // ---------- A character's things ----------
+
+  setUp(ch) {
+    if (!Array.isArray(ch.inventory)) ch.inventory = [];
+    if (!ch.equipment || typeof ch.equipment !== 'object') ch.equipment = {};
+    if (!Number.isInteger(ch.coins)) ch.coins = 0;
+  }
+
+  // The starting kit, given once to every set-up character.
+  giveKit(ch, kit) {
+    this.setUp(ch);
+    if (ch.kitGiven || !isReady(ch)) return false;
+    for (const id of kit.carry) ch.inventory.push({ t: id });
+    for (const id of kit.wear) {
+      const t = this.templates[id];
+      if (t) ch.equipment[I.slotsFor(t)[0]] = { t: id };
+    }
+    ch.coins += kit.coins;
+    ch.kitGiven = true;
+    return true;
+  }
+
+  // Room: 10 items, plus each carried bag's capacity (up to 4 bags).
+  capacity(ch) {
+    return this.capacityOf(ch, ch.inventory);
+  }
+
+  used(ch, list = ch.inventory) {
+    return list.reduce((sum, i) => {
+      const t = this.t(i);
+      return sum + (t ? I.carrySlots(t, i.n) : 1);
+    }, 0);
+  }
+
+  // Would carrying these extra items (and losing these) still fit?
+  fits(ch, adding = [], removing = []) {
+    const after = ch.inventory.filter((i) => !removing.includes(i)).concat(adding);
+    return this.used(ch, after) <= this.capacityOf(ch, after);
+  }
+
+  capacityOf(ch, list) {
+    const bags = list.map((i) => this.t(i)).filter((t) => t && t.kind === 'bag')
+      .map((t) => t.capacity).sort((a, b) => b - a).slice(0, I.MAX_BAGS);
+    return I.CARRY_BASE + bags.reduce((a, b) => a + b, 0);
+  }
+
+  // Find an item by a word, in a list: keywords, or the start of one.
+  findIn(list, word) {
+    const w = String(word || '').trim().toLowerCase();
+    if (!w) return null;
+    return list.find((i) => { const t = this.t(i); return t && t.keywords.includes(w); })
+      || list.find((i) => { const t = this.t(i); return t && t.keywords.some((k) => k.startsWith(w)); })
+      || null;
+  }
+
+  equipped(ch) {
+    return Object.entries(ch.equipment).filter(([, i]) => i);
+  }
+
+  // ---------- What gear does in a fight ----------
+
+  weapon(ch, slot = 'main') {
+    const i = ch.equipment && ch.equipment[slot];
+    const t = i && this.t(i);
+    return t && t.kind === 'weapon' ? I.weaponStats(t) : null;
+  }
+
+  armourTotal(ch) {
+    return this.equipped(ch).reduce((sum, [, i]) => {
+      const t = this.t(i);
+      return sum + (t && t.kind === 'armour' ? I.armourValue(t) : 0);
+    }, 0);
+  }
+
+  shieldBonus(ch) {
+    const i = ch.equipment && ch.equipment.off;
+    const t = i && this.t(i);
+    return t && t.kind === 'shield' ? I.SHIELDS[t.shield] : 0;
+  }
+
+  shots(ch) {
+    return (ch.inventory || []).filter((i) => { const t = this.t(i); return t && t.kind === 'ammo'; })
+      .reduce((sum, i) => sum + (i.n || 0), 0);
+  }
+
+  // Use one shot and powder. Returns false if there is none.
+  useShot(ch) {
+    const stack = ch.inventory.find((i) => { const t = this.t(i); return t && t.kind === 'ammo' && i.n > 0; });
+    if (!stack) return false;
+    stack.n -= 1;
+    if (stack.n <= 0) ch.inventory.splice(ch.inventory.indexOf(stack), 1);
+    return true;
+  }
+
+  // ---------- Commands ----------
+
+  inventory(player) {
+    const ch = player.character;
+    this.setUp(ch);
+    const lines = [`You are carrying ${this.used(ch)} of ${this.capacity(ch)} slots:`];
+    if (!ch.inventory.length) lines.push('  nothing.');
+    for (const i of ch.inventory) {
+      const t = this.t(i);
+      const slots = t ? I.carrySlots(t, i.n) : 1;
+      lines.push(`  ${this.name(i)}${t && t.kind === 'bag' ? ` (+${t.capacity} slots)` : slots > 1 ? ` [${slots} slots]` : ''}`);
+    }
+    lines.push(`Coins: ${I.formatMoney(ch.coins)}.`);
+    return player.send(lines.join('\n'));
+  }
+
+  equipment(player) {
+    const ch = player.character;
+    this.setUp(ch);
+    const lines = ['You are wearing and holding:'];
+    let any = false;
+    for (const slot of I.ALL_SLOTS) {
+      const i = ch.equipment[slot];
+      if (!i) continue;
+      any = true;
+      lines.push(`  ${(I.SLOT_NAMES[slot] || slot).padEnd(10)} ${this.name(i)}`);
+    }
+    if (!any) lines.push('  nothing.');
+    lines.push(`Armour ${this.armourTotal(ch)} (blows reduced by ${Math.floor(this.armourTotal(ch) / 4)}).`);
+    return player.send(lines.join('\n'));
+  }
+
+  // wear, wield and hold all do the same: put an item where it belongs.
+  wear(player, word) {
+    const ch = player.character;
+    this.setUp(ch);
+    if (!word) return player.send('Wear or wield what?');
+    const item = this.findIn(ch.inventory, word);
+    if (!item) return player.send(`You aren't carrying "${word}".`);
+    const t = this.t(item);
+    const places = t ? I.slotsFor(t) : [];
+    if (!places.length) return player.send(`You can't wear or wield ${the(this.name(item))}.`);
+    if (this.game.combat.inFight(player) && t.kind !== 'weapon') return player.send('Not in the middle of a fight!');
+
+    // Hands: a two-handed weapon (including bows and long guns) and a
+    // shield can't be used together.
+    const twoHanded = (it) => { const x = it && this.t(it); return x && x.kind === 'weapon' && (I.WEAPON_TYPES[x.weapon].place === 'both' || I.WEAPON_TYPES[x.weapon].twoHanded); };
+    if (t.kind === 'shield' && (twoHanded(ch.equipment.main) || twoHanded(ch.equipment.ranged))) {
+      return player.send('You need a free hand for a shield. Remove your two-handed weapon first.');
+    }
+    if (twoHanded(item) && ch.equipment.off) {
+      return player.send(`${cap(the(this.name(item)))} needs both hands. Remove ${the(this.name(ch.equipment.off))} first.`);
+    }
+
+    const slot = places.find((s) => !ch.equipment[s]) || places[0];
+    const old = ch.equipment[slot] || null;
+    if (old && !this.fits(ch, [old], [item])) return player.send(`You have no room to put away ${the(this.name(old))}.`);
+    ch.inventory.splice(ch.inventory.indexOf(item), 1);
+    if (old) ch.inventory.push(old);
+    ch.equipment[slot] = item;
+    this.game.save(player);
+    const verb = t.kind === 'weapon' || t.kind === 'shield' ? 'hold' : 'wear';
+    player.send(`${old ? `You put away ${the(this.name(old))} and ` : 'You '}${verb} ${the(this.name(item))}.`);
+    return this.game.toRoom(ch.room, `${ch.name} ${verb}s ${this.name(item)}.`, player);
+  }
+
+  remove(player, word) {
+    const ch = player.character;
+    this.setUp(ch);
+    if (!word) return player.send('Remove what?');
+    const entry = this.equipped(ch).find(([, i]) => this.findIn([i], word));
+    if (!entry) return player.send(`You aren't wearing or holding "${word}".`);
+    const [slot, item] = entry;
+    if (!this.fits(ch, [item])) return player.send('You have no room to carry it.');
+    delete ch.equipment[slot];
+    ch.inventory.push(item);
+    this.game.save(player);
+    return player.send(`You take off ${the(this.name(item))}.`);
+  }
+
+  // get <item> | get all | get <item> from corpse | get all from corpse
+  get(player, rest) {
+    const ch = player.character;
+    this.setUp(ch);
+    const m = /^(.*?)\s+from\s+(.+)$/.exec(rest || '');
+    if (m) return this.getFromCorpse(player, m[1], m[2]);
+    if (!rest) return player.send('Get what?');
+    const here = this.floor.get(ch.room) || [];
+    const picks = rest === 'all' ? [...here] : [this.findIn(here, rest)].filter(Boolean);
+    if (!picks.length) return player.send(rest === 'all' ? 'There is nothing here to pick up.' : `You don't see "${rest}" here.`);
+    for (const item of picks) {
+      if (!this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
+      here.splice(here.indexOf(item), 1);
+      ch.inventory.push(item);
+      player.send(`You pick up ${the(this.name(item))}.`);
+      this.game.toRoom(ch.room, `${ch.name} picks up ${this.name(item)}.`, player);
+    }
+    if (!here.length) this.floor.delete(ch.room);
+    return this.game.save(player);
+  }
+
+  drop(player, word) {
+    const ch = player.character;
+    this.setUp(ch);
+    if (!word) return player.send('Drop what?');
+    const item = this.findIn(ch.inventory, word);
+    if (!item) return player.send(`You aren't carrying "${word}".`);
+    const t = this.t(item);
+    if (t && t.kind === 'bag' && !this.fits(ch, [], [item])) return player.send('You can\'t drop that bag: everything in it wouldn\'t fit without it.');
+    ch.inventory.splice(ch.inventory.indexOf(item), 1);
+    this.putOnFloor(ch.room, item);
+    this.game.save(player);
+    player.send(`You drop ${the(this.name(item))}.`);
+    return this.game.toRoom(ch.room, `${ch.name} drops ${this.name(item)}.`, player);
+  }
+
+  putOnFloor(room, item) {
+    const list = this.floor.get(room) || [];
+    list.push(item);
+    this.floor.set(room, list);
+  }
+
+  // loot [corpse]: take everything from the first corpse here.
+  loot(player, word) {
+    return this.getFromCorpse(player, 'all', word || 'corpse');
+  }
+
+  getFromCorpse(player, what, from) {
+    const ch = player.character;
+    if (!/^corpse/.test(from.trim().toLowerCase())) return player.send(`You can only take things from a corpse.`);
+    const corpses = this.game.combat.corpses.get(ch.room) || [];
+    const corpse = corpses.find((c) => c.coins || (c.items && c.items.length));
+    if (!corpses.length) return player.send('There is no corpse here.');
+    if (!corpse) return player.send(`${cap(corpses[0].name)} has nothing left on it.`);
+    let took = false;
+    if (what === 'all' && corpse.coins) {
+      ch.coins += corpse.coins;
+      player.send(`You take ${I.formatMoney(corpse.coins)} from ${corpse.name}.`);
+      corpse.coins = 0;
+      took = true;
+    }
+    const picks = what === 'all' ? [...corpse.items] : [this.findIn(corpse.items, what)].filter(Boolean);
+    for (const item of picks) {
+      if (!this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
+      corpse.items.splice(corpse.items.indexOf(item), 1);
+      ch.inventory.push(item);
+      player.send(`You take ${this.name(item)} from ${corpse.name}.`);
+      took = true;
+    }
+    if (!took && what !== 'all') player.send(`${cap(corpse.name)} has no "${what}".`);
+    if (took) this.game.toRoom(ch.room, `${ch.name} loots ${corpse.name}.`, player);
+    return this.game.save(player);
+  }
+
+  examine(player, word) {
+    const ch = player.character;
+    this.setUp(ch);
+    if (!word) return player.send('Examine what?');
+    const item = this.findIn(ch.inventory, word)
+      || this.findIn(this.equipped(ch).map(([, i]) => i), word)
+      || this.findIn(this.floor.get(ch.room) || [], word);
+    if (!item) {
+      const m = this.game.combat.find(ch.room, word);
+      if (m) return player.send(`${cap(m.name)}: ${m.description}`);
+      return player.send(`You don't see "${word}" here.`);
+    }
+    const t = this.t(item);
+    if (!t) return player.send('It is too broken to make sense of.');
+    const lines = [`${cap(this.name(item))}: ${t.description}`];
+    if (t.kind === 'weapon') {
+      const w = I.weaponStats(t);
+      const hands = w.place === 'both' || w.twoHanded ? 'two-handed' : 'one-handed';
+      lines.push(`A ${hands} ${t.weapon}${w.place === 'ranged' ? ' (ranged)' : ''}: ${w.min}-${w.max} damage${w.firearm ? ', fires every other round and needs shot and powder' : ''}.`);
+    }
+    if (t.kind === 'armour') lines.push(`Armour ${I.armourValue(t)}, worn on the ${t.slot}.`);
+    if (t.kind === 'shield') lines.push(`A ${t.shield} shield: +${I.SHIELDS[t.shield]} Defence.`);
+    if (t.kind === 'bag') lines.push(`Lets you carry ${t.capacity} more items.`);
+    lines.push(`Item level ${t.level}, ${t.quality}. Worth about ${I.formatMoney(t.value * (t.kind === 'ammo' ? item.n || 1 : 1))}.`);
+    return player.send(lines.join('\n'));
+  }
+
+  // Lines for "look": items lying on the floor.
+  describeFloor(roomId) {
+    return (this.floor.get(roomId) || []).map((i) => `${cap(this.name(i))} lies on the ground.`);
+  }
+}
+
+module.exports = { Inventory };

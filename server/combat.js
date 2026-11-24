@@ -13,6 +13,12 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
 // Colour markers the web page turns into coloured text: {red}text{/}
 const colour = (c, text) => `{${c}}${text}{/}`;
+// In fight messages a monster's name turns red once it is down to 25% of
+// its Hits or less (and still alive).
+const fightName = (m, capital = false) => {
+  const n = capital ? cap(the(m.name)) : the(m.name);
+  return m.hits > 0 && m.hits <= m.maxHits * 0.25 ? colour('red', n) : n;
+};
 
 class Combat {
   constructor(game, rng) {
@@ -300,11 +306,15 @@ class Combat {
       if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
       const t = f.target;
       const band = f.foes.get(t);
-      if (band > 0) {
+      const w = this.chooseWeapon(player, band);
+      if (w && w.firearm && f.reloading) {
+        f.reloadingNow = true; // a hit this round means reloading again
+        player.send('You reload.');
+      } else if (!w) {
         f.foes.set(t, band - 1);
-        player.send(band - 1 === 0 ? `You close to melee with ${the(t.name)}.` : `You close in on ${the(t.name)}.`);
+        player.send(band - 1 === 0 ? `You close to melee with ${fightName(t)}.` : `You close in on ${fightName(t)}.`);
       } else {
-        this.playerAttacks(player, t);
+        this.playerAttacks(player, t, w, band);
       }
     }
 
@@ -316,7 +326,7 @@ class Combat {
       if (band > 0) {
         const next = Math.max(0, band - m.speed);
         f.foes.set(m, next);
-        player.send(next === 0 ? `${cap(the(m.name))} closes to melee with you.` : `${cap(the(m.name))} closes in.`);
+        player.send(next === 0 ? `${fightName(m, true)} closes to melee with you.` : `${fightName(m, true)} closes in.`);
         continue;
       }
       if (attackers >= R.MAX_ATTACKERS) continue;
@@ -325,6 +335,14 @@ class Combat {
     }
 
     if (!player.fight) return;
+    // A reload takes the round after firing; a hit during it means
+    // reloading again next round.
+    if (f.reloadingNow) {
+      if (f.reloadSpoiled) player.send('The blow spoils your reload!');
+      else f.reloading = false;
+      f.reloadingNow = false;
+      f.reloadSpoiled = false;
+    }
     if (f.rounds % R.STAMINA_EVERY_ROUNDS === 0) {
       const max = pools(ch);
       if (ch.stamina < max.stamina) ch.stamina += 1;
@@ -345,21 +363,45 @@ class Combat {
     return ['maul', 'mauls', ''];
   }
 
-  playerAttacks(player, m) {
+  // Which weapon to use against a target at a range band, or null to
+  // move in instead. A ranged weapon (with shot and powder, for guns) is
+  // used at a distance; in melee, your hand weapon, else the ranged one,
+  // else your fists.
+  chooseWeapon(player, band) {
+    const ch = player.character;
+    const inv = this.game.inventory;
+    const main = inv.weapon(ch, 'main');
+    let ranged = inv.weapon(ch, 'ranged');
+    if (ranged && ranged.firearm && inv.shots(ch) <= 0 && !(player.fight && player.fight.reloading)) ranged = null;
+    if (band > 0) return ranged;
+    return main || ranged || R.UNARMED;
+  }
+
+  playerAttacks(player, m, w = this.chooseWeapon(player, 0), band = 0) {
     const ch = player.character;
     const s = ch.stats;
     const half = Math.floor((ch.level || 1) / 2);
     const attack = s.dex + half; // + weapon skill once classes exist
-    const name = the(m.name);
     const f = player.fight;
     const opening = Boolean(f && f.opening);
     if (f) f.opening = false;
-    if (!this.rng.pct(R.hitChance(attack, m.defence, opening ? 20 : 0))) {
-      player.send(`You miss ${name}.`);
+    if (w.firearm) {
+      this.game.inventory.useShot(ch);
+      if (f) f.reloading = true;
+    }
+    // Range: ranged weapons +10% at far; long guns -10% in melee.
+    let mod = opening ? 20 : 0;
+    if (w.place === 'ranged' && band === 2) mod += 10;
+    if (w.firearm && w.twoHanded && band === 0) mod -= 10;
+    const shot = w.firearm ? 'Your shot misses' : null;
+    if (!this.rng.pct(R.hitChance(attack, m.defence, mod))) {
+      player.send(shot ? `${shot} ${fightName(m)}.` : `You miss ${fightName(m)}.`);
       return;
     }
-    const w = R.STAND_IN_WEAPON;
-    let dmg = (this.rng.range(w.min, w.max) + R.statBonus(s.str)) * (opening ? 2 : 1);
+    // Damage: the weapon, plus Strength (Dexterity for bows; nothing for guns).
+    const bonus = w.firearm ? 0 : w.dexBonus ? R.statBonus(s.dex) : R.statBonus(s.str);
+    const close = w.closeBonus && band <= 1 ? w.closeBonus : 0; // blunderbuss
+    let dmg = (this.rng.range(w.min, w.max) + bonus + close) * (opening ? 2 : 1);
     const crit = this.rng.pct(R.critChance(s.dex));
     if (crit) dmg = Math.floor(dmg * 1.5);
     // Half-orc Fierce: +10% damage when below half Hits.
@@ -368,20 +410,27 @@ class Combat {
     m.hits -= dmg;
     const [verb, , extra] = this.hitWords(dmg, m.maxHits);
     const num = ch.numbers ? ` (${dmg})` : '';
-    player.send(`${crit ? 'A critical blow! ' : ''}You ${verb} ${name}${extra}.${num}`);
-    if (m.hits <= 0) this.monsterDies(m, player);
+    const how = w.firearm ? `Your shot ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}`;
+    player.send(`${crit ? 'A critical blow! ' : ''}${how}.${num}`);
+    if (m.hits <= 0) return this.monsterDies(m, player);
+    if (w.firearm) this.moraleCheck(m, dmg); // gun-shy monsters may run
+    return undefined;
   }
 
   monsterAttacks(m, player) {
     const ch = player.character;
     const f = player.fight;
-    const name = cap(the(m.name));
-    const defence = ch.stats.dex + Math.floor((ch.level || 1) / 2); // + shield and skill later
+    const name = fightName(m, true);
+    const inv = this.game.inventory;
+    // Defence: Dexterity, half your level and a shield (+ skill with classes).
+    const defence = ch.stats.dex + Math.floor((ch.level || 1) / 2) + inv.shieldBonus(ch);
     if (!this.rng.pct(R.hitChance(m.attack, defence))) {
       player.send(`${name} misses you.`);
       return;
     }
-    const dmg = Math.max(1, this.rng.range(m.min, m.max)); // - armour once items exist
+    if (f.reloadingNow) f.reloadSpoiled = true; // any hit spoils a reload
+    // Armour takes a quarter of its total off every blow; at least 1 gets through.
+    const dmg = Math.max(1, this.rng.range(m.min, m.max) - Math.floor(inv.armourTotal(ch) / 4));
     const max = pools(ch).hits;
 
     if (f.atZero) return this.falls(player, m); // the next hit after staying up drops you
@@ -422,8 +471,12 @@ class Combat {
     const room = m.room;
     this.monsters.delete(m);
     if (m.slot) { m.slot.instance = null; m.slot.diedAt = this.now; }
+    // What it leaves: coins (animals carry none) and any loot it rolls.
+    const t = this.templates[m.template] || { loot: [] };
+    const coins = m.flags.includes('animal') ? 0 : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
+    const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
     const list = this.corpses.get(room) || [];
-    list.push({ name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS });
+    list.push({ name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items });
     this.corpses.set(room, list);
     killer.send(`${cap(the(m.name))} dies.`);
     this.game.toRoom(room, `${cap(the(m.name))} dies.`, killer);

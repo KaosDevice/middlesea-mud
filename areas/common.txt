@@ -1,0 +1,261 @@
+# Common items used across the world: the starting kit, standard weapons
+# and armour, shields, bags, and shot and powder. No rooms here.
+# Weapon damage follows design/combat-numbers-draft.md, section 4.
+# Values are Claude's draft (10 copper bits = 1 silver moon; 10 moons =
+# 1 gold tower), to be checked against the loot money simulation.
+
+area: common
+name: Common items
+
+# ---------- The starting kit ----------
+
+item: club-shoddy
+name: a knotted club
+kind: weapon
+weapon: club
+quality: shoddy
+value: 3 bits
+keywords: club, knotted
+description:
+  A length of branch with a knot at one end. It has seen better days.
+
+item: worn-clothes
+name: worn clothes
+kind: armour
+slot: chest
+armour: 0
+value: 2 bits
+keywords: clothes, worn
+description:
+  Dark wool, patched at the elbows, warm enough for the city.
+
+item: small-bag
+name: a small bag
+kind: bag
+capacity: 4
+value: 1 moon
+keywords: bag, small
+description:
+  A drawstring bag of oiled canvas.
+
+# ---------- Bags ----------
+
+item: pack
+name: a pack
+kind: bag
+capacity: 8
+value: 4 moons
+keywords: pack
+description:
+  A leather pack with two shoulder straps.
+
+item: big-pack
+name: a big pack
+kind: bag
+capacity: 12
+value: 1 tower
+keywords: pack, big
+description:
+  A frame pack built for long trips on the tundra.
+
+# ---------- Weapons ----------
+
+item: dagger
+name: a dagger
+kind: weapon
+weapon: dagger
+value: 3 moons
+keywords: dagger, knife
+description:
+  A plain, sharp dagger with a bone grip.
+
+item: club
+name: a club
+kind: weapon
+weapon: club
+value: 1 moon
+keywords: club
+description:
+  A solid ash club, bound with iron at the head.
+
+item: sword
+name: a short sword
+kind: weapon
+weapon: sword
+value: 8 moons
+keywords: sword, short
+description:
+  A dwarf-forged short sword, broad at the base.
+
+item: axe
+name: a hand axe
+kind: weapon
+weapon: axe
+value: 6 moons
+keywords: axe, hatchet
+description:
+  A woodsman's axe that has learned other work.
+
+item: mace
+name: a mace
+kind: weapon
+weapon: mace
+value: 7 moons
+keywords: mace
+description:
+  A flanged iron head on a stout haft.
+
+item: spear
+name: a spear
+kind: weapon
+weapon: spear
+value: 6 moons
+keywords: spear
+description:
+  An ash shaft with a leaf-shaped iron head.
+
+item: greataxe
+name: a greataxe
+kind: weapon
+weapon: greataxe
+value: 2 towers
+keywords: greataxe, axe
+description:
+  A two-handed axe with a blade as long as a forearm.
+
+item: maul
+name: a maul
+kind: weapon
+weapon: maul
+value: 1 tower 8 moons
+keywords: maul, hammer
+description:
+  A miner's hammer made heavier, for breaking more than stone.
+
+item: staff
+name: a staff
+kind: weapon
+weapon: staff
+value: 1 moon
+keywords: staff
+description:
+  A straight length of seasoned oak.
+
+item: bow
+name: a hunting bow
+kind: weapon
+weapon: bow
+value: 1 tower
+keywords: bow
+description:
+  A recurve bow of horn and wood, the kind the tundra tribes use.
+
+item: pistol
+name: a pistol
+kind: weapon
+weapon: pistol
+value: 5 towers
+keywords: pistol, gun
+description:
+  A wheel-lock pistol with a brass-capped grip.
+
+item: arquebus
+name: an arquebus
+kind: weapon
+weapon: arquebus
+value: 8 towers
+keywords: arquebus, gun
+description:
+  A long-barrelled matchlock, heavy and slow and very loud.
+
+item: blunderbuss
+name: a blunderbuss
+kind: weapon
+weapon: blunderbuss
+value: 7 towers
+keywords: blunderbuss, gun
+description:
+  A short gun with a flared mouth, deadly at close range.
+
+# ---------- Shot and powder (one item per shot; carried in stacks) ----------
+
+item: shot
+name: shot and powder
+kind: ammo
+value: 5 bits
+keywords: shot, powder
+description:
+  Lead balls and measured charges of black powder in paper twists.
+
+# ---------- Armour ----------
+
+item: leather-cap
+name: a leather cap
+kind: armour
+slot: head
+armour: 1
+value: 1 moon 5 bits
+keywords: cap, leather
+description:
+  A boiled-leather cap lined with felt.
+
+item: leather-jerkin
+name: a leather jerkin
+kind: armour
+slot: chest
+armour: 2
+value: 4 moons
+keywords: jerkin, leather
+description:
+  A thick leather jerkin, stitched double at the shoulders.
+
+item: leather-boots
+name: leather boots
+kind: armour
+slot: feet
+armour: 1
+value: 2 moons
+keywords: boots, leather
+description:
+  Stout boots greased against the wet.
+
+item: mail-shirt
+name: a mail shirt
+kind: armour
+slot: chest
+armour: 4
+level: 5
+value: 2 towers
+keywords: mail, shirt
+description:
+  Riveted rings over a padded coat, heavy on the shoulders.
+
+# ---------- Shields ----------
+
+item: buckler
+name: a buckler
+kind: shield
+shield: small
+value: 3 moons
+keywords: buckler, shield
+description:
+  A small round shield with an iron boss.
+
+item: kite-shield
+name: a kite shield
+kind: shield
+shield: large
+value: 1 tower 2 moons
+keywords: shield, kite
+description:
+  A tall shield, painted with a clan mark worn half away.
+
+# ---------- Loot ----------
+
+item: wolf-pelt
+name: a wolf pelt
+kind: thing
+value: 8 bits
+keywords: pelt, wolf
+description:
+  A grey winter pelt, worth something to a tanner.

@@ -52,6 +52,7 @@ monster: rat
 name: a mine rat
 level: 1
 kind: weak
+flags: animal
 keywords: rat
 spawn: rat-pit x2
 description:
@@ -60,8 +61,9 @@ description:
 monster: wolf
 name: a tundra wolf
 level: 3
-flags: fast, hunter, gun-shy
+flags: fast, hunter, gun-shy, animal
 keywords: wolf
+loot: common/wolf-pelt 50%
 spawn: wolf-run
 description:
   A lean grey wolf with a winter coat coming in, watching you sideways.
@@ -71,6 +73,7 @@ name: a bandit
 level: 4
 flags: aggressive
 keywords: bandit
+loot: common/dagger 15%, common/leather-cap 10%
 spawn: bandit-camp
 description:
   A hard-faced woman in patched furs, a cudgel in one hand.
@@ -80,6 +83,7 @@ name: a beastman raider
 level: 6
 flags: aggressive, fast, hunter
 keywords: beastman, raider
+loot: common/axe 10%
 spawn: beast-tunnel
 description:
   A man's body with a boar's head, tusks yellowed and chipped, breathing

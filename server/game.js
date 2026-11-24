@@ -5,6 +5,8 @@ const { STATS, STAT_NAMES, ANCESTRIES } = require('./ancestries');
 const { pools, isReady } = require('./characters');
 const { garble, languageName } = require('./languages');
 const { Combat } = require('./combat');
+const { Inventory } = require('./inventory');
+const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
 
@@ -30,6 +32,12 @@ const HELP = [
   'consider <monster> (con): how dangerous is it?',
   'flee: try to run out a random exit.',
   'numbers on / numbers off: show damage figures in fights.',
+  'inventory (i): what you carry, and your coins.',
+  'equipment (eq): what you wear and hold.',
+  'wear / wield / hold <item>: put it on or take it in hand. remove <item>: take it off.',
+  'get <item>, get all: pick things up. drop <item>: put it down.',
+  'loot: take everything from a corpse. get <item> from corpse: just that.',
+  'examine <item or monster> (exa): look closely.',
   'prompt on / prompt off: show or hide the status line.',
   'who: see who is in the world.',
   'help: this list.',
@@ -42,16 +50,20 @@ const GM_HELP = [
   'gm goto <area/room>: jump to a room. The test area is proving-ground/yard.',
   'gm spawn <monster>: make a monster appear here, e.g. gm spawn wolf.',
   'gm level <number>: set your level.',
+  'gm give <item> [count]: give yourself an item, e.g. gm give sword, gm give shot 20.',
   'gm hide: your next "kill" is an opening strike from hiding (test hook).',
   'gm scare <monster>: as if shot by a firearm; gun-shy monsters may run (test hook).',
 ].join('\n');
 
 class Game {
-  constructor({ accounts, rooms, startRoom, monsters = {}, spawns = [], rng = makeRng(Date.now() >>> 0) }) {
+  constructor({ accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT, rng = makeRng(Date.now() >>> 0) }) {
     this.accounts = accounts;
     this.rooms = rooms;
     this.startRoom = startRoom;
+    this.kit = kit;
     this.players = new Map(); // lower-case character name -> player
+    this.inventory = new Inventory(this);
+    this.inventory.setTemplates(items);
     this.combat = new Combat(this, rng);
     this.combat.setWorld(monsters, spawns);
   }
@@ -72,6 +84,8 @@ class Game {
     }
 
     if (!this.rooms[character.room]) character.room = this.startRoom;
+    // Everyone set up gets the starting kit once, including older characters.
+    this.inventory.giveKit(character, this.kit);
     const player = { account, character, send, close, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0 };
     this.players.set(key, player);
     this.save(player);
@@ -86,7 +100,10 @@ class Game {
   // a room that no longer exists is moved to the starting room.
   replaceRooms(rooms, world = null) {
     this.rooms = rooms;
-    if (world) this.combat.setWorld(world.monsters, world.spawns);
+    if (world) {
+      this.inventory.setTemplates(world.items);
+      this.combat.setWorld(world.monsters, world.spawns);
+    }
     for (const player of this.players.values()) {
       if (!rooms[player.character.room]) {
         player.character.room = this.startRoom;
@@ -194,6 +211,21 @@ class Game {
       case 'consider': return this.combat.consider(player, rest);
       case 'flee': return this.combat.flee(player);
       case 'numbers': return this.setNumbers(player, rest);
+      case 'i':
+      case 'inv':
+      case 'inventory': return this.inventory.inventory(player);
+      case 'eq':
+      case 'equipment': return this.inventory.equipment(player);
+      case 'wear':
+      case 'wield':
+      case 'hold': return this.inventory.wear(player, rest);
+      case 'remove': return this.inventory.remove(player, rest);
+      case 'get':
+      case 'take': return this.inventory.get(player, rest);
+      case 'drop': return this.inventory.drop(player, rest);
+      case 'loot': return this.inventory.loot(player, rest);
+      case 'exa':
+      case 'examine': return this.inventory.examine(player, rest);
       case 'help': return player.send(player.account.gm ? `${HELP}\n\n${GM_HELP}` : HELP);
       case 'gm': if (player.account.gm) return this.gm(player, rest); break;
       case 'quit':
@@ -212,6 +244,7 @@ class Game {
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     lines.push(...this.combat.describeRoom(player, player.character.room));
+    lines.push(...this.inventory.describeFloor(player.character.room));
     player.send(lines.join('\n'));
   }
 
@@ -365,6 +398,17 @@ class Game {
       if (!id) return player.send(`GM: no monster "${a}". Known: ${ids.map((t) => t.split('/')[1]).join(', ') || 'none'}.`);
       const m = this.combat.spawn(id, ch.room);
       return player.send(`GM: ${m.name} appears.`);
+    }
+    if (what === 'give' && a) {
+      const ids = Object.keys(this.inventory.templates);
+      const id = ids.find((t) => t === a) || ids.find((t) => t.endsWith(`/${a}`));
+      if (!id) return player.send(`GM: no item "${a}".`);
+      const item = { t: id };
+      if (this.inventory.templates[id].kind === 'ammo') item.n = Number(b) > 0 ? Number(b) : 10;
+      this.inventory.setUp(ch);
+      ch.inventory.push(item);
+      this.save(player);
+      return player.send(`GM: you now have ${this.inventory.name(item)}.`);
     }
     // Test hooks for half B until firearms (step 5) and sneaking (step 7).
     if (what === 'hide') {

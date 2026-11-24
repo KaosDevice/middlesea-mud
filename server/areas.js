@@ -21,9 +21,28 @@
 //   flags: aggressive, fast, hunter, gun-shy      (optional)
 //   keywords: rat, vermin                         (optional; default: words of the name)
 //   spawn: <room> x2, <room>                      (optional; rooms it appears in)
+//   loot: <item> 50%, <area>/<item> 10%           (optional; items it may drop)
+//   description:
+//     Indented lines.
+//
+//   item: <id>
+//   name: <name, e.g. "a short sword">
+//   kind: weapon | armour | shield | bag | ammo | potion | thing
+//   weapon: dagger | club | sword | axe | mace | spear | greataxe | maul | staff
+//           | bow | pistol | arquebus | blunderbuss            (weapons only)
+//   slot: head | neck | shoulders | back | chest | wrists | hands | waist
+//         | legs | feet | finger | trinket                    (armour only)
+//   armour: <number>        (armour value of one piece)
+//   shield: small | large   (shields only)
+//   capacity: <number>      (bags only: extra items you can carry)
+//   level: <number>         (item level, default 1)
+//   quality: shoddy | good | mastercrafted | rare | unique    (default good)
+//   value: 2 moons 5 bits   (what it's worth)
+//   keywords: sword, blade  (optional)
 //   description:
 //     Indented lines.
 const fs = require('fs');
+const ITEMS = require('./items');
 const path = require('path');
 
 const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
@@ -33,7 +52,8 @@ const REST = ['inn', 'campsite'];
 const MONSTER_KINDS = ['weak', 'ordinary', 'tough', 'named'];
 // aggressive: attacks on sight. fast: closes two range bands a round.
 // hunter: may follow you when you flee. gun-shy: may run from firearms.
-const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy'];
+// animal: carries no coins.
+const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy', 'animal'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const AREA_EXT = '.txt';
 
@@ -45,9 +65,11 @@ function parseArea(text, file) {
   const area = { id: null, name: null, line: 0 };
   const rooms = [];
   const monsters = [];
+  const items = [];
   let room = null;
   let monster = null;
-  let current = null; // the room or monster being read
+  let item = null;
+  let current = null; // the room, monster or item being read
   let inDescription = false;
 
   const lines = text.split(/\r?\n/);
@@ -76,20 +98,79 @@ function parseArea(text, file) {
       room = { id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, exits: {}, exitLines: {}, description: [] };
       rooms.push(room);
       monster = null;
+      item = null;
       current = room;
+      return undefined;
+    }
+    if (field === 'item') {
+      if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
+      item = {
+        id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
+        level: 1, quality: 'good', value: 0, capacity: 0, keywords: [], description: [],
+      };
+      items.push(item);
+      room = null;
+      monster = null;
+      current = item;
+      return undefined;
+    }
+    if (item) {
+      switch (field) {
+        case 'name': item.name = value; break;
+        case 'kind':
+          if (!ITEMS.KINDS.includes(value)) err(n, `Kind must be one of: ${ITEMS.KINDS.join(', ')}.`);
+          else item.kind = value;
+          break;
+        case 'weapon':
+          if (!ITEMS.WEAPON_TYPES[value]) err(n, `Weapon must be one of: ${Object.keys(ITEMS.WEAPON_TYPES).join(', ')}.`);
+          else item.weapon = value;
+          break;
+        case 'slot':
+          if (!ITEMS.ARMOUR_SLOTS.includes(value)) err(n, `Slot must be one of: ${ITEMS.ARMOUR_SLOTS.join(', ')}.`);
+          else item.slot = value;
+          break;
+        case 'shield':
+          if (!ITEMS.SHIELDS[value]) err(n, `Shield must be one of: ${Object.keys(ITEMS.SHIELDS).join(', ')}.`);
+          else item.shield = value;
+          break;
+        case 'quality':
+          if (!ITEMS.QUALITIES.includes(value)) err(n, `Quality must be one of: ${ITEMS.QUALITIES.join(', ')}.`);
+          else item.quality = value;
+          break;
+        case 'armour':
+        case 'level':
+        case 'capacity': {
+          const v = Number(value);
+          if (!Number.isInteger(v) || v < 0) err(n, `${field} must be a whole number, 0 or more.`);
+          else item[field] = v;
+          break;
+        }
+        case 'value': {
+          const v = ITEMS.parseMoney(value);
+          if (v === null) err(n, 'Value must be money, like "2 moons 5 bits", "1 tower" or "15 bits".');
+          else item.value = v;
+          break;
+        }
+        case 'keywords':
+          item.keywords = value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+          break;
+        case 'description': inDescription = true; break;
+        default: err(n, `Unknown field "${field}:" for an item.`);
+      }
       return undefined;
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], keywords: [], description: [] };
       monsters.push(monster);
       room = null;
+      item = null;
       current = monster;
       return undefined;
     }
     if (!current) {
       if (field === 'name') { area.name = value; return undefined; }
-      return err(n, `"${field}:" must come after a "room:" or "monster:" line.`);
+      return err(n, `"${field}:" must come after a "room:", "monster:" or "item:" line.`);
     }
     if (monster) {
       switch (field) {
@@ -112,6 +193,14 @@ function parseArea(text, file) {
           break;
         case 'keywords':
           monster.keywords = value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+          break;
+        case 'loot':
+          // e.g. "loot: wolf-pelt 50%, common/dagger 10%" - items it may drop.
+          for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
+            const lt = /^(\S+)\s+(\d+)%$/.exec(part);
+            if (!lt || Number(lt[2]) < 1 || Number(lt[2]) > 100) { err(n, `Can't read loot "${part}". Write it like wolf-pelt 50%.`); continue; }
+            monster.loot.push({ item: lt[1], chance: Number(lt[2]), line: n });
+          }
           break;
         case 'spawn':
           // e.g. "spawn: cellar x2, yard" - a room, and optionally how many.
@@ -175,7 +264,20 @@ function parseArea(text, file) {
     while (m.description.length && m.description[m.description.length - 1] === '') m.description.pop();
     if (!m.description.length) err(m.line, `Monster "${m.id}" has no description.`);
   }
-  return { area, rooms, monsters, errors };
+  const seenItems = new Set();
+  for (const t of items) {
+    if (seenItems.has(t.id)) err(t.line, `Item "${t.id}" appears twice in this file.`);
+    seenItems.add(t.id);
+    if (!t.name) err(t.line, `Item "${t.id}" has no "name:".`);
+    if (!t.kind) err(t.line, `Item "${t.id}" has no "kind:".`);
+    if (t.kind === 'weapon' && !t.weapon) err(t.line, `Weapon "${t.id}" needs a "weapon:" type.`);
+    if (t.kind === 'armour' && !t.slot) err(t.line, `Armour "${t.id}" needs a "slot:".`);
+    if (t.kind === 'shield' && !t.shield) err(t.line, `Shield "${t.id}" needs "shield: small" or "shield: large".`);
+    if (t.kind === 'bag' && !t.capacity) err(t.line, `Bag "${t.id}" needs a "capacity:".`);
+    while (t.description.length && t.description[t.description.length - 1] === '') t.description.pop();
+    if (!t.description.length) err(t.line, `Item "${t.id}" has no description.`);
+  }
+  return { area, rooms, monsters, items, errors };
 }
 
 // Words a player can use to target a monster: its keywords, or else the
@@ -231,6 +333,20 @@ function buildWorld(files, startRoom) {
       }
     }
   }
+  // Items: keyed "<area>/<item>".
+  const items = {};
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const t of p.items) {
+      const id = `${p.area.id}/${t.id}`;
+      items[id] = {
+        id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
+        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity,
+        keywords: keywordsFor(t),
+        description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
+      };
+    }
+  }
   // Monsters: keyed "<area>/<monster>", with spawn rooms resolved like exits.
   const monsters = {};
   const spawns = [];
@@ -238,8 +354,14 @@ function buildWorld(files, startRoom) {
     if (!p.area.id) continue;
     for (const m of p.monsters) {
       const id = `${p.area.id}/${m.id}`;
+      const loot = [];
+      for (const l of m.loot) {
+        const full = l.item.includes('/') ? l.item : `${p.area.id}/${l.item}`;
+        if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: l.line, msg: `Monster "${m.id}" drops "${l.item}", which isn't an item.` });
+        else loot.push({ item: full, chance: l.chance });
+      }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags,
+        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -252,7 +374,7 @@ function buildWorld(files, startRoom) {
     }
   }
   if (startRoom && !rooms[startRoom]) errors.push({ file: '(world)', line: 0, msg: `The starting room "${startRoom}" doesn't exist.` });
-  return { rooms, monsters, spawns, errors };
+  return { rooms, monsters, spawns, items, errors };
 }
 
 function readAreaFiles(dir) {
