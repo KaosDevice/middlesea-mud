@@ -1,0 +1,13 @@
+{
+  "name": "iron-torvah-mud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Iron Torvah, a MUD set in the Middle Sea world.",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

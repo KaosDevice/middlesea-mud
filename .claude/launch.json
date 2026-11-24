@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "iron-torvah",
+      "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
+      "runtimeArgs": ["server/index.js"],
+      "port": 4000
+    },
+    {
+      "name": "iron-torvah-browser-test",
+      "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
+      "runtimeArgs": ["server/index.js", "--data=data-browser-test"],
+      "port": 4001,
+      "env": { "PORT": "4001" }
+    }
+  ]
+}

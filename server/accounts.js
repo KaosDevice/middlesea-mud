@@ -1,0 +1,89 @@
+// Accounts and characters. One login per person, up to 10 characters.
+// Passwords are never stored as typed: only a salted scrypt hash is saved.
+const crypto = require('crypto');
+const { GameError } = require('./errors');
+
+const NAME_RE = /^[A-Za-z]{3,16}$/;
+const MAX_CHARACTERS = 10;
+const MIN_PASSWORD = 6;
+
+const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+
+function hashPassword(password, salt) {
+  return crypto.scryptSync(password, salt, 64).toString('hex');
+}
+
+class Accounts {
+  constructor(store, startRoom) {
+    this.store = store;
+    this.startRoom = startRoom;
+    // Character names are unique across all accounts.
+    this.characterOwner = new Map();
+    for (const account of store.listAccounts()) {
+      for (const ch of account.characters) this.characterOwner.set(ch.name.toLowerCase(), account.key);
+    }
+  }
+
+  register(name, password) {
+    if (typeof name !== 'string' || !NAME_RE.test(name)) {
+      throw new GameError('Login names are 3 to 16 letters, with no spaces or numbers.');
+    }
+    if (typeof password !== 'string' || password.length < MIN_PASSWORD) {
+      throw new GameError(`Passwords need at least ${MIN_PASSWORD} characters.`);
+    }
+    const key = name.toLowerCase();
+    if (this.store.loadAccount(key)) throw new GameError('That login name is already taken.');
+    const salt = crypto.randomBytes(16).toString('hex');
+    const account = {
+      key,
+      name,
+      salt,
+      hash: hashPassword(password, salt),
+      created: new Date().toISOString(),
+      characters: [],
+    };
+    this.store.saveAccount(account);
+    return account;
+  }
+
+  // Returns the account, or null if the name or password is wrong.
+  login(name, password) {
+    if (typeof name !== 'string' || typeof password !== 'string') return null;
+    const account = this.store.loadAccount(name.toLowerCase());
+    if (!account) return null;
+    const given = Buffer.from(hashPassword(password, account.salt), 'hex');
+    const saved = Buffer.from(account.hash, 'hex');
+    if (given.length !== saved.length || !crypto.timingSafeEqual(given, saved)) return null;
+    return account;
+  }
+
+  load(key) {
+    return this.store.loadAccount(key);
+  }
+
+  save(account) {
+    this.store.saveAccount(account);
+  }
+
+  createCharacter(account, name) {
+    if (typeof name !== 'string' || !NAME_RE.test(name)) {
+      throw new GameError('Character names are 3 to 16 letters, with no spaces or numbers.');
+    }
+    if (account.characters.length >= MAX_CHARACTERS) {
+      throw new GameError(`An account can have up to ${MAX_CHARACTERS} characters.`);
+    }
+    if (this.characterOwner.has(name.toLowerCase())) throw new GameError('That character name is already taken.');
+    const character = { name: capitalise(name), room: this.startRoom, created: new Date().toISOString() };
+    account.characters.push(character);
+    this.save(account);
+    this.characterOwner.set(name.toLowerCase(), account.key);
+    return character;
+  }
+
+  findCharacter(account, name) {
+    if (typeof name !== 'string') return null;
+    return account.characters.find((c) => c.name.toLowerCase() === name.toLowerCase()) || null;
+  }
+}
+
+module.exports = { Accounts, MAX_CHARACTERS };

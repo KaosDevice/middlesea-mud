@@ -14,8 +14,8 @@ top. Mostly the user playing solo for now.
 
 All in the project's `design` folder:
 
-- [design-doc.md](design-doc.md): the short design document, a **draft
-  waiting for the user's approval**. Start here.
+- [design-doc.md](design-doc.md): the short design document, **approved by
+  the user on 24 November 2026**. Start here.
 - [iron-torvah-notes.md](iron-torvah-notes.md): every answer from the
   interview, section by section (1.1 to 7.4). This is the source of truth.
 - [cast-draft.md](cast-draft.md): the first-version cast, approved by the
@@ -90,7 +90,17 @@ for originality: "Heart of the Mountain" became the **Heart of Fire**.
   changes were made; the tuning log is in the draft. The user then paused
   tuning ("it looks like we are ok up until" level 40) to sort out the rest
   of the world. Known gaps are listed in section 14 of the draft. No agents
-  have been used yet. The folder is not a git repository.
+  have been used yet.
+- **Later the same day:** the folder became a local git repository (author
+  "MiddleSea MUD", project-only setting); checked backups go to the Google
+  Drive folder "Iron Torvah MUD backups". Ancestries, the opening and
+  newbie zone, and the cast were designed and approved, then the whole
+  design document was approved.
+- **Build step 1 (bare world) is built** with the user's yes: `server/`,
+  `public/`, `test/step1.test.js`. Start it with `npm start` (or the
+  "iron-torvah" launch configuration) and open http://localhost:4000. Save
+  files go in `data/`, which is kept out of git. Next is build step 2
+  (area files), to be described to the user first.
 - Smaller things still to decide: the opening moment and newbie-zone mentors
   (4.3), ancestry differences and class limits, bind rings, folk beliefs,
   and edits to the cast draft.

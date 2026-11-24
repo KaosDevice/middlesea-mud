@@ -6,6 +6,10 @@ node_modules/
 .env
 *.key
 
+# Game save files: they hold password hashes, so they never go in git
+data/
+data-browser-test/
+
 # Editor and system clutter
 .vscode/
 .DS_Store

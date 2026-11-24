@@ -1,0 +1,60 @@
+/* Plain for now; the real player screen comes in build step 10. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #15171a;
+  color: #d8d4cc;
+  font-family: Consolas, "Courier New", monospace;
+}
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+h1 { margin: 4px 0 12px; font-size: 1.4rem; color: #e8b86a; }
+label { display: block; margin: 8px 0; }
+input {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 4px;
+  padding: 8px;
+  font: inherit;
+  background: #22262b;
+  color: inherit;
+  border: 1px solid #444a52;
+  border-radius: 4px;
+}
+button {
+  font: inherit;
+  padding: 8px 14px;
+  min-height: 40px;
+  background: #3a4a5c;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover { background: #4a5d73; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.error { color: #f08a7a; min-height: 1.2em; }
+#character-list { list-style: none; padding: 0; }
+#character-list li { margin: 6px 0; }
+#game-screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+#game-screen[hidden] { display: none; }
+#output {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+  background: #0e0f11;
+  border: 1px solid #2c3036;
+  border-radius: 4px;
+}
+#output pre { margin: 0 0 10px; white-space: pre-wrap; word-wrap: break-word; font: inherit; }
+#command-form { display: flex; gap: 8px; margin-top: 8px; }
+#command-form input { max-width: none; margin: 0; flex: 1; }

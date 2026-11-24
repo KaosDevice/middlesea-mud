@@ -1,9 +1,13 @@
-# Iron Torvah MUD: design document (draft for approval)
+# Iron Torvah MUD: design document
+
+**Approved by the user on 24 November 2026**, section by section, including
+Claude's technical proposal and build order.
 
 A short summary of what we're building, what's in the first version, and the
 order we'd build it in. The full answers live in `iron-torvah-notes.md`; the
-approved cast is in `cast-draft.md`. Anything marked **Proposal** is my
-suggestion and needs your yes. Everything else is what you decided.
+approved cast is in `cast-draft.md`. Sections marked **Proposal** were
+Claude's suggestions; the user approved them. Everything else is what the
+user decided.
 
 **Ground rules**
 - Classic MUD rules, with Middle Sea mechanics on top. No EZD6, in any way.
@@ -40,7 +44,7 @@ the tundra and the beast wastes.
 **Not in the first version:** the hidden city (apart from the mines), the
 sea and ship travel, the Giant's Rampart, meeting the king or Petra,
 factions, mercenary contracts, crafting, bombs and blasting, bind rings,
-generated dungeons and areas, telnet and phones.
+generated dungeons and areas, telnet and phones, Sea elves.
 
 ## 3. Characters
 
@@ -51,7 +55,8 @@ generated dungeons and areas, telnet and phones.
   (4.2).
 - **Attributes:** Strength, Dexterity, Health, Intellect, Spirit, Will. Each
   starts at 5, you spread 30 points, then ancestry adds or takes away. Range
-  1–20 at first, going higher later. Chances to raise stats as you level.
+  1–20 at first, going higher later. Every 5 levels you raise two stats by 1
+  each.
 - **Pools:**
   - Hits = Strength + Health + 1 per level.
   - Power = Intellect + 1 per level (arcane) or Spirit + 1 per level (divine).
@@ -62,22 +67,24 @@ generated dungeons and areas, telnet and phones.
 - **Will:** resists fear and mind effects, and keeps you standing after a
   huge loss of Hits.
 - **Classes (chosen at level 5):** mage, warrior, rogue, priest, scout, holy
-  warrior. Choices in the newbie zone unlock them.
+  warrior. Choices in the newbie zone unlock them. Fixed skill lists from
+  trainers, paid in coin. No multi-classing, no changing class.
 - **The newbie zone:** about 30 minutes. You wake on a cot in a grey hall
   (never explained), meet five mentors (fight, sneak, talk, pray, study)
   and follow one through five areas: the Hall, the Yard, the Stores, the
   Wilds and the Gate. How you solve tasks decides which classes you're
   offered (always at least two). Returning accounts can take a short
-  questionnaire and start at level 5 instead. Fixed skill lists from
-  trainers, paid in coin. No multi-classing, no changing class.
+  questionnaire and start at level 5 instead.
 - **Gods:** only priests and holy warriors pray. Their god shapes their spells
   and weapons.
 - **Magic:** learned from a teacher, like a trade, or from scrolls and books.
   Spells are themed by tradition, god and element. Potions are for anyone;
   wands and scrolls for casters only.
 - **Levels:** cap of 40 (eventually 100). Levels 1–5 go quickly.
-- **Languages:** Common plus your ancestry's language. Switch which you speak;
-  people who don't know it see gibberish. More can be learned later.
+- **Languages:** Common plus your ancestry's language (Dwarvish, Orcish,
+  Halfling or Elvish; humans pick one extra). Switch which you speak; people
+  who don't know it see gibberish. More can be learned later. The city
+  patois is flavour in NPC speech, not a language.
 
 ## 4. Play systems
 
@@ -100,7 +107,8 @@ generated dungeons and areas, telnet and phones.
     next hit lands.
   - Firearms fire once every other round; any hit while reloading restarts
     the reload. They hit hard at range and can make some creatures run off
-    for a while. Pistols are one-handed.
+    for a while. Pistols are one-handed. On purpose, they're "a trap for lazy
+    uncreative players".
   - Longer spells take a round; a hit may spoil them (Will helps) and the
     Power is spent.
   - Shields for anyone, but not with two-handed weapons, bows or big
@@ -113,8 +121,9 @@ generated dungeons and areas, telnet and phones.
     "consider" command.
   - Messages in words, with numbers as an option. No player-versus-player
     fighting for now; taunting comes later, for groups.
-  - Numbers: Claude drafts them for your approval, then a seeded simulator
-    checks balance.
+  - Numbers: drafted and tuned with a seeded simulator (`sim/`); details in
+    `combat-numbers-draft.md`. Two even monsters at once is meant to be
+    dangerous.
 - **Items:** classic World of Warcraft slots (with a ranged slot). Carrying is
   by item count, with bags. Quality: shoddy, good, mastercrafted, rare,
   unique. Firearms take a lot of slots; shot and powder are expensive and
@@ -146,11 +155,12 @@ generated dungeons and areas, telnet and phones.
 - **Accounts:** one login per person, up to 10 characters. Autosave.
 - **Timers:** clock-based, so daily resets and penalties are right even if
   the server was switched off.
-- **Backups:** to a Google Drive folder (to be set up with your OK).
+- **Backups:** a local git repository, plus checked snapshots in the Google
+  Drive folder "Iron Torvah MUD backups".
 - **Testing:** two test characters, one with GM cheats and one playing by
   the rules.
 
-**Proposal (technical):**
+**Proposal (technical), approved:**
 - Node.js server with a browser front end. Telnet can be added later on the
   same command engine.
 - Game state saved as plain JSON files, so they're easy to read, back up and
@@ -160,7 +170,7 @@ generated dungeons and areas, telnet and phones.
   sample before we commit to it).
 - No database and no paid services needed for the first version.
 
-## 6. Build order (proposal)
+## 6. Build order (proposal, approved)
 
 Each step ends with something you can try in the browser. I'll tell you what
 each step involves before starting it.
@@ -171,7 +181,7 @@ each step involves before starting it.
    live reload.
 3. **Characters:** ancestry, point buy, attributes, Hits/Power/Stamina,
    regeneration, languages.
-4. **Combat:** once we've designed it.
+4. **Combat:** as designed, using the tuned numbers.
 5. **Items and money:** slots, bags, quality, shops, coins.
 6. **Death:** menhirs, going back for your gear, the experience penalty, healing.
 7. **The newbie zone:** levels 1–5, mentors, the fog, classes and trainers.
@@ -179,13 +189,12 @@ each step involves before starting it.
 9. **The wider world:** old mines, tundra, tribe lands, beast wastes.
    (Generated dungeons and areas come later.)
 10. **Screens:** map, bars, hotkeys on the player screen; then the GM screen.
-11. **Moving out:** the Ubuntu machine, port forwarding, Drive backups.
+11. **Moving out:** the Ubuntu machine, port forwarding, automatic backups.
 
 ## 7. Still to decide
 
 - **Combat numbers:** drafted and tuned with the simulator in
-  `combat-numbers-draft.md`, then paused. Good enough up to about level 20–30
-  for now; level 40 tuning and the known gaps (section 14 of that file) come
-  later.
+  `combat-numbers-draft.md`, then paused; you judged them OK up to level 40.
+  Tuning at level 40 and the known gaps (section 14 of that file) come later.
 - **Bind rings.**
 - **Folk beliefs**, to gather.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iron Torvah</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Iron Torvah</h1>
+
+    <!-- Log in or make an account -->
+    <section id="auth-screen">
+      <form id="auth-form" autocomplete="on">
+        <label>Login name <input id="auth-name" name="username" autocomplete="username" required></label>
+        <label>Password <input id="auth-password" name="password" type="password" autocomplete="current-password" required></label>
+        <div class="buttons">
+          <button type="submit" id="login-button">Log in</button>
+          <button type="button" id="register-button">Make an account</button>
+        </div>
+      </form>
+      <p class="error" id="auth-error" role="alert"></p>
+    </section>
+
+    <!-- Choose or make a character -->
+    <section id="character-screen" hidden>
+      <p>Logged in as <strong id="account-name"></strong>. Choose a character:</p>
+      <ul id="character-list"></ul>
+      <form id="new-character-form">
+        <label>New character name <input id="new-character-name" required></label>
+        <button type="submit">Make character</button>
+      </form>
+      <p class="error" id="character-error" role="alert"></p>
+    </section>
+
+    <!-- Playing -->
+    <section id="game-screen" hidden>
+      <div id="output" aria-live="polite"></div>
+      <form id="command-form">
+        <input id="command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a command, e.g. look" aria-label="Command">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <script src="/client.js"></script>
+</body>
+</html>
