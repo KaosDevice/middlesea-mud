@@ -50,6 +50,20 @@ class Game {
     return player;
   }
 
+  // Swap in a freshly loaded set of rooms (live reload). Anyone standing in
+  // a room that no longer exists is moved to the starting room.
+  replaceRooms(rooms) {
+    this.rooms = rooms;
+    for (const player of this.players.values()) {
+      if (!rooms[player.character.room]) {
+        player.character.room = this.startRoom;
+        this.save(player);
+        player.send('The world shifts around you, and you find yourself somewhere familiar.');
+        this.look(player);
+      }
+    }
+  }
+
   leave(player) {
     const key = player.character.name.toLowerCase();
     if (this.players.get(key) !== player) return; // already replaced or gone

@@ -1,5 +1,6 @@
-// PLACEHOLDER rooms for build step 1. Step 2 replaces these with rooms
-// loaded from area text files. Descriptions are stand-ins, kept short.
+// The five placeholder rooms from build step 1. The game now loads rooms
+// from area files (step 2); these stay only so the step 1 tests run
+// exactly as they did.
 const START_ROOM = 'east-square';
 
 const rooms = {

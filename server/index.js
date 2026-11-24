@@ -9,7 +9,8 @@ const { Store } = require('./store');
 const { Accounts } = require('./accounts');
 const { Game } = require('./game');
 const { GameError } = require('./errors');
-const world = require('./world');
+const { loadWorld, formatError } = require('./areas');
+const config = require('./config');
 
 const PUBLIC_FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
@@ -19,9 +20,41 @@ const PUBLIC_FILES = {
 };
 const MAX_BODY = 10 * 1024;
 
-function createServer({ dataDir }) {
-  const accounts = new Accounts(new Store(dataDir), world.START_ROOM);
-  const game = new Game({ accounts, rooms: world.rooms, startRoom: world.START_ROOM });
+function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log }) {
+  const first = loadWorld(areasDir, startRoom);
+  if (first.errors.length) {
+    throw new Error(`The area files have problems, so the game can't start:\n${first.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
+  }
+  const accounts = new Accounts(new Store(dataDir), startRoom);
+  const game = new Game({ accounts, rooms: first.rooms, startRoom });
+
+  // Live reload: re-read every area file. If anything is wrong, keep the
+  // last good world and say what's wrong and where.
+  function reloadAreas() {
+    const next = loadWorld(areasDir, startRoom);
+    if (next.errors.length) {
+      log(`Area files NOT reloaded; keeping the last good version. Problems:\n${next.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
+      return { ok: false, errors: next.errors };
+    }
+    game.replaceRooms(next.rooms);
+    log(`Area files reloaded: ${Object.keys(next.rooms).length} rooms.`);
+    return { ok: true, errors: [] };
+  }
+
+  // Watch the areas folder; editors often save in several bursts, so wait
+  // a moment for things to settle before reloading.
+  let watcher = null;
+  let timer = null;
+  function watchAreas() {
+    watcher = fs.watch(areasDir, () => {
+      clearTimeout(timer);
+      timer = setTimeout(reloadAreas, 300);
+    });
+  }
+  function stopWatching() {
+    clearTimeout(timer);
+    if (watcher) watcher.close();
+  }
   const sessions = new Map(); // token -> { accountKey, player }
 
   const json = (res, status, body) => {
@@ -131,7 +164,8 @@ function createServer({ dataDir }) {
     }
   });
 
-  return { server, game, accounts };
+  server.on('close', stopWatching);
+  return { server, game, accounts, reloadAreas, watchAreas, stopWatching };
 }
 
 if (require.main === module) {
@@ -141,7 +175,15 @@ if (require.main === module) {
   const dataDir = path.resolve(
     dataArg ? dataArg.slice('--data='.length) : process.env.MUD_DATA_DIR || path.join(__dirname, '..', 'data'),
   );
-  const { server } = createServer({ dataDir });
+  let made;
+  try {
+    made = createServer({ dataDir });
+  } catch (err) {
+    console.error(err.message);
+    process.exit(1);
+  }
+  const { server, watchAreas } = made;
+  watchAreas();
   // Only this PC can connect for now.
   server.listen(port, '127.0.0.1', () => {
     console.log(`Iron Torvah is running at http://localhost:${port}`);

@@ -99,8 +99,14 @@ for originality: "Heart of the Mountain" became the **Heart of Fire**.
 - **Build step 1 (bare world) is built** with the user's yes: `server/`,
   `public/`, `test/step1.test.js`. Start it with `npm start` (or the
   "iron-torvah" launch configuration) and open http://localhost:4000. Save
-  files go in `data/`, which is kept out of git. Next is build step 2
-  (area files), to be described to the user first.
+  files go in `data/`, which is kept out of git.
+- **Build step 2 (area files) is built** with the user's yes. Rooms live in
+  `areas/*.txt` (format explained at the top of `server/areas.js` and in
+  `areas/east-square.txt`); `npm run check-areas` checks them; saving a
+  file reloads the running game, and a broken edit keeps the last good
+  version. The first area is eight rooms around East Square, with Claude's
+  draft descriptions for the user to edit. Next is build step 3
+  (characters), to be described to the user first.
 - Smaller things still to decide: the opening moment and newbie-zone mentors
   (4.3), ancestry differences and class limits, bind rings, folk beliefs,
   and edits to the cast draft.

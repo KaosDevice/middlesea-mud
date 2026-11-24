@@ -9,7 +9,7 @@ const { Store } = require('../server/store');
 const { Accounts } = require('../server/accounts');
 const { Game } = require('../server/game');
 const { GameError } = require('../server/errors');
-const world = require('../server/world');
+const world = require('./fixtures/placeholder-world');
 const { createServer } = require('../server/index');
 
 const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-test-'));
