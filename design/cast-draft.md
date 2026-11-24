@@ -51,7 +51,15 @@ a Common or tribal name. Slavic-coded throughout.
 - **Kesh**: half-orc go-between for the tribes sending people to winter in
   the city.
 
-## Not drafted yet
+## Newbie-zone mentors (approved by the user: "the mentors are fine")
 
-- The newbie-zone mentors, whose choices unlock classes. These wait until we
-  workshop the opening (4.3).
+The grey zone is never explained, so the mentors don't explain it either.
+Each teaches a short lesson in the Yard; the player then follows one.
+
+| Approach | Name | Who they are |
+| --- | --- | --- |
+| Fight | Bora Krenn | Human. Scarred old sergeant who talks in short sentences and counts your swings out loud. |
+| Sneak | Nix | Halfling. Never seen arriving. The first lesson starts when you notice your boots are gone. |
+| Talk | Oska Vranj | Half-orc. Once settled tribal feuds with words alone. Patient, dry, listens more than he speaks. |
+| Pray | Teodor Silvercoin | Dwarf. Keeps a small shrine with a candle for every god, and asks which one you'd light. |
+| Study | Sefira | Dawn elf. Ink-stained scholar, always mid-sentence in a book, delighted by any good question. |

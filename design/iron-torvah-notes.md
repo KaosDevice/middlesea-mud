@@ -428,6 +428,50 @@ Deferred: come back to this later (after names and culture in 1.6).
 - **Hand-holding:** a lot, though players will probably get through it
   quickly.
 
+**Opening and newbie zone (interview continued 24 November 2026)**
+- **What the grey zone is:** never explained. It's just where you start.
+- **Unlocking classes:** a tally of approaches. Each task can be solved by
+  fighting, sneaking, talking or praying (later: or studying); that tally plus your mentor and
+  items decide which classes are offered (e.g. fight + pray opens holy
+  warrior).
+- **Classes offered at level 5:** at least two: your strongest fit plus at
+  least one other, so there's always a real choice.
+- **Mentors:** four, one per approach: a fighter, a sneak, a talker and a
+  priest. (Since then a fifth approach was added; see below.)
+- **First moment:** you wake on a cot in a plain grey hall. Someone says
+  "Up you get, there's work." The first lesson is "look" and "stand".
+- **A fifth approach: study** (reading, puzzles, magic), so mage doesn't
+  hang on items. Five mentors, one per approach: fighter, sneak, talker,
+  priest and scholar.
+- **Class mapping:** warrior = fight; rogue = sneak + talk; scout = sneak +
+  fight; priest = pray + talk; holy warrior = pray + fight; mage = study
+  (plus any second approach).
+- **Fast track:** accounts that already have a level 5+ character get a
+  "fast start" option: a short version of the zone.
+  - **What the fast start is:** a questionnaire. A few questions ("how
+    would you handle this?") set your tally; you start at level 5 at the
+    gate.
+- **Items:** a small nudge to the tally (a prayer book to pray, a lockpick
+  to sneak), less than solving tasks.
+- **The five areas** (Claude's draft, approved "as drafted"):
+  1. The Hall: wake up; look, stand, inventory, say.
+  2. The Yard: meet the mentors; practice dummies, first fights.
+  3. The Stores: gear, equipping, a shop, money.
+  4. The Wilds: very weak monsters, resting, a campfire, a first death and
+     menhir lesson.
+  5. The Gate: a final task solved by your chosen approach; then the fog.
+- **Mentors' names and character:** Claude drafted five (in cast-draft.md);
+  the user approved them: "the mentors are fine".
+- **On length, later (user's words):** "honestly if this whole starting
+  thing takes more than 30 minutes I would be amazed." The target is now
+  about 30 minutes (the user: "Yes, about 30"), replacing the 45 above.
+- **Mentor choice:** meet all the mentors (each teaches a short lesson),
+  then choose one to follow for the rest of the zone. Their tasks favour
+  their approach.
+- **Length (user's words):** "45 minutes but an option to move through it
+  more quickly if they are getting the hang of things and want to move
+  along. Good for people making 2nd+ characters."
+
 ### 4.4 What players mostly do
 
 - **Heart of the game:** fighting monsters.

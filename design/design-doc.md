@@ -62,7 +62,13 @@ generated dungeons and areas, telnet and phones.
 - **Will:** resists fear and mind effects, and keeps you standing after a
   huge loss of Hits.
 - **Classes (chosen at level 5):** mage, warrior, rogue, priest, scout, holy
-  warrior. Choices in the newbie zone unlock them. Fixed skill lists from
+  warrior. Choices in the newbie zone unlock them.
+- **The newbie zone:** about 30 minutes. You wake on a cot in a grey hall
+  (never explained), meet five mentors (fight, sneak, talk, pray, study)
+  and follow one through five areas: the Hall, the Yard, the Stores, the
+  Wilds and the Gate. How you solve tasks decides which classes you're
+  offered (always at least two). Returning accounts can take a short
+  questionnaire and start at level 5 instead. Fixed skill lists from
   trainers, paid in coin. No multi-classing, no changing class.
 - **Gods:** only priests and holy warriors pray. Their god shapes their spells
   and weapons.
@@ -181,7 +187,6 @@ each step involves before starting it.
   `combat-numbers-draft.md`, then paused. Good enough up to about level 20–30
   for now; level 40 tuning and the known gaps (section 14 of that file) come
   later.
-- **The opening moment (4.3)** and the newbie-zone mentors.
 - **Bind rings.**
 - **Folk beliefs**, to gather.
 - **The cast draft**, to edit together.
