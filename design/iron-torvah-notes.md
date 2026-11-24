@@ -330,11 +330,95 @@ Deferred: come back to this later (after names and culture in 1.6).
 ### 4.2 Playable ancestries
 
 - **Choices:** dwarf, human, half-orc, halfling, and the elf types (Dawn,
-  Dusk, Sea, Wood).
+  Dusk, Sea, Wood). Sea elves are not playable at the start.
 - **Differences between ancestries:** yes; details when we design the rules
   (section 5). The MUD will not use EZD6.
-- **Ancestry limits on class:** decided with the rules (section 5).
+- **Ancestry limits on class:** none (see Ancestry design below).
 - **Ancestry and newbie-zone choices:** they don't interact.
+
+**Ancestry design (interview started 24 November 2026)**
+- **Stat adjustments:** small and balanced. Each ancestry gets +2 spread over
+  its strong stats and −2 over its weak ones, so totals stay equal.
+- **Traits:** one or two small passive traits each.
+- **Class limits:** none. Any ancestry can take any class; stats and traits
+  make some pairs better than others.
+- **Stat adjustment table:** Claude drafts it for all seven playable
+  ancestries; the user edits it.
+  - **Half-orc (user's rule):** +1 Strength, −1 Will, then the player puts
+    +1 on any one other stat and −1 on a different one. The free +1 and −1
+    can't go on the same stat, and can't go on Strength or Will.
+  - The other six, Claude's draft approved by the user ("Use them as
+    drafted"):
+
+    | Ancestry | +1 | −1 |
+    |---|---|---|
+    | Dwarf | Health, Will | Dexterity, Intellect |
+    | Human | any two (player picks) | any two other (player picks); no stat gets both |
+    | Halfling | Dexterity, Will | Strength, Health |
+    | Dawn elf | Intellect, Spirit | Strength, Health |
+    | Dusk elf | Dexterity, Will | Strength, Health |
+    | Wood elf | Dexterity, Health | Intellect, Spirit |
+- **Traits (non-elves):**
+  - **Dwarves:** Darksight: see in dark rooms (not just dim ones) without a
+    light. Steady: +10% on Will rolls against being knocked down or stunned
+    by big blows.
+  - **Humans:** Quick learners: +10% experience from everything. Well
+    travelled: start with one extra language of their choice.
+  - **Half-orcs:** Fierce: +10% damage when below half Hits. Night eyes: see
+    in dim rooms like elves.
+  - **Halflings:** Small and unseen: +15% to hide and sneak anywhere. Lucky:
+    once per fight, a hit that would drop you to 0 Hits misses instead.
+- **Languages:** one each besides Common: Dwarvish (dwarves), Orcish, the
+  tribal tongue (half-orcs), Halfling (halflings), and Elvish, shared by all
+  elf types. Humans speak only Common, and get their extra language from
+  Well travelled.
+- **Patois:** flavour only. NPC speech uses some patois words, but it isn't
+  a language you switch to; Dwarvish is the full tongue.
+- **Elves:** from the user's "MiddleSea - World - Elves" doc (pasted 24
+  November 2026). Lore only; the EZD6 rules in that doc are stripped out and
+  not used.
+  - **Elf traits in the MUD:** the two shared traits fold into one, "elf
+    senses", plus each type's signature, so two traits in all. Elf senses:
+    see in dim rooms that others find too dark to read, and +10% on Will
+    rolls against fear and mind effects.
+  - **Dusk elf drawback in the MUD:** some outdoor rooms are marked sunlit;
+    there Dusk elves get −10% to hit and to spot things. Hats, hoods or
+    tinted lenses could remove it.
+  - **Sea elves:** not a playable sub-ancestry at the start.
+  - **Dawn elf signature in the MUD:** a few cosmetic spells any Dawn elf
+    can cast, even non-casters (a small light, a brief sound or smell
+    illusion, nudging a small object), with no combat effect; plus +2 Power
+    for Dawn elves who become casters.
+  - **Dusk elf signature in the MUD:** +15% to hide and sneak in rooms
+    marked dim or dark.
+  - **Wood elf signature in the MUD:** +15% to hide and sneak in wilderness
+    rooms, and a "track" command that shows which way monsters or players
+    went. Foraging waits until there's a food system.
+  - **All elves:** see well in dim light; resist mind-altering magic.
+  - **Dawn elves:** city-lovers drawn to magic, at ease in crowds, markets,
+    courts and libraries; follow fashion, gossip and arcane trends. Very
+    pale with a faint rose or pearl glow in sunlight, blonde, bright blue or
+    golden eyes, tall and fine-boned, fashionable dress, sometimes a small
+    magic sigil. Signature: small, harmless magic tricks (moving small
+    things slowly, brief illusions of sight, sound or smell).
+  - **Dusk elves:** quiet, careful, at home in lamplight, dusk and cellars;
+    drow-like look but not drow-like behaviour. Slate-grey to near-black
+    skin, white or silver hair, large eyes (violet, amber, silver, pale
+    red) that narrow and water in bright light, so they wear hoods, veils,
+    tinted lenses and wide brims by day. Signature: good at hiding and
+    moving unseen in dim light or darkness. Drawback: bright direct
+    sunlight hurts their aim and their spotting; shade and overcast are
+    fine.
+  - **Wood elves:** lean, quiet wanderers of forest and wilds. Warm brown
+    skin, often freckled, dark hair with feathers and cord, brown, hazel or
+    green eyes, barefoot or soft boots, greens and browns, few ornaments.
+    Signature: tracking, foraging and moving unseen in the wilds.
+  - **Sea elves:** amphibious, of the coasts and the deep. Glossy pearly
+    skin in sea-green, blue, silver-grey or teal, dark heavy hair, large
+    dark eyes with an inner eyelid, webbed hands and feet, gill slits,
+    low finned ears; graceful but clumsy running; keep their skin damp.
+    Signature: breathe air and water, swim as fast as they run, good at
+    swimming and diving.
 
 ### 4.3 The opening
 
@@ -382,7 +466,7 @@ Deferred: come back to this later (after names and culture in 1.6).
 - **Starting stats:** point buy, with plus and minus adjustments for
   ancestry.
 - **Stat growth:** from levels and gear.
-- **Ancestry differences:** to be worked out later.
+- **Ancestry differences:** designed; see "Ancestry design" in 4.2.
 
 - **Stat range:** 1–20 to start, going much higher later on.
 - **Will:** resisting fear and mind effects, and staying on your feet after

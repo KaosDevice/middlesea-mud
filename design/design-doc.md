@@ -44,8 +44,11 @@ generated dungeons and areas, telnet and phones.
 
 ## 3. Characters
 
-- **Ancestries:** dwarf, human, half-orc, halfling, and the Dawn, Dusk, Sea
-  and Wood elves. Their differences and class limits are still to be designed.
+- **Ancestries:** dwarf, human, half-orc, halfling, and the Dawn, Dusk and
+  Wood elves (Sea elves come later). Small, balanced stat adjustments
+  (+2 / −2), two traits each, no class limits, one ancestry language each
+  (humans: Common only, plus one of their choice). Full table in the notes
+  (4.2).
 - **Attributes:** Strength, Dexterity, Health, Intellect, Spirit, Will. Each
   starts at 5, you spread 30 points, then ancestry adds or takes away. Range
   1–20 at first, going higher later. Chances to raise stats as you level.
@@ -179,7 +182,6 @@ each step involves before starting it.
   for now; level 40 tuning and the known gaps (section 14 of that file) come
   later.
 - **The opening moment (4.3)** and the newbie-zone mentors.
-- **Ancestry differences** and class limits.
 - **Bind rings.**
 - **Folk beliefs**, to gather.
 - **The cast draft**, to edit together.
