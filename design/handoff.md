@@ -105,8 +105,18 @@ for originality: "Heart of the Mountain" became the **Heart of Fire**.
   `areas/east-square.txt`); `npm run check-areas` checks them; saving a
   file reloads the running game, and a broken edit keeps the last good
   version. The first area is eight rooms around East Square, with Claude's
-  draft descriptions for the user to edit. Next is build step 3
-  (characters), to be described to the user first.
+  draft descriptions for the user to edit.
+- **Build step 3 (characters) is built** with the user's yes: ancestry,
+  point buy (30 points, 20 at most after ancestry), the human and half-orc
+  choices, Hits and Stamina (Power once classes exist), regeneration (three
+  times as fast in rooms marked `rest: inn` or `rest: campsite`), `score`,
+  the prompt line, languages with gibberish for listeners who don't know
+  them, and GM cheats (`gm set`, `gm goto`). Also fixed a step 1 bug where
+  two copies of one account could save over each other.
+- **To make an account a GM:** stop the server, open
+  `data/accounts/<login>.json`, add the line `"gm": true,` under
+  `"key": ...`, and start the server again.
+- Next is build step 4 (combat), to be described to the user first.
 - Smaller things still to decide: the opening moment and newbie-zone mentors
   (4.3), ancestry differences and class limits, bind rings, folk beliefs,
   and edits to the cast draft.

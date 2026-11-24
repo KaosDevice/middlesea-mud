@@ -10,7 +10,23 @@ const { Accounts } = require('./accounts');
 const { Game } = require('./game');
 const { GameError } = require('./errors');
 const { loadWorld, formatError } = require('./areas');
+const { STATS, STAT_NAMES, LANGUAGES, ANCESTRIES } = require('./ancestries');
+const { isReady, BASE, POINTS, MIN, MAX_AT_CREATION } = require('./characters');
 const config = require('./config');
+
+// What the character set-up screens need to know.
+const SETUP_OPTIONS = {
+  stats: STATS.map((id) => ({ id, name: STAT_NAMES[id] })),
+  base: BASE,
+  points: POINTS,
+  min: MIN,
+  max: MAX_AT_CREATION,
+  extraLanguages: Object.entries(LANGUAGES).filter(([id]) => id !== 'common').map(([id, name]) => ({ id, name })),
+  ancestries: Object.entries(ANCESTRIES).map(([id, a]) => ({
+    id, name: a.name, blurb: a.blurb, plus: a.plus, minus: a.minus, choice: a.choice || null,
+    language: a.language ? LANGUAGES[a.language] : null, traits: a.traits,
+  })),
+};
 
 const PUBLIC_FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
@@ -54,6 +70,13 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   function stopWatching() {
     clearTimeout(timer);
     if (watcher) watcher.close();
+    clearInterval(ticker);
+  }
+
+  // Once a second: regeneration and anything else that runs on time.
+  let ticker = null;
+  function startTicking() {
+    ticker = setInterval(() => game.tick(1), 1000);
   }
   const sessions = new Map(); // token -> { accountKey, player }
 
@@ -89,6 +112,8 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   };
 
   const characterList = (account) => account.characters.map((c) => c.name);
+  // Characters made before step 3 (or just named) still need setting up.
+  const needSetup = (account) => account.characters.filter((c) => !isReady(c)).map((c) => c.name);
 
   async function api(req, res, url) {
     const route = `${req.method} ${url.pathname}`;
@@ -103,7 +128,9 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       const { name, password } = await readBody(req);
       const account = accounts.login(name, password);
       if (!account) return json(res, 401, { error: 'Wrong login name or password.' });
-      return json(res, 200, { token: newSession(account), account: account.name, characters: characterList(account) });
+      return json(res, 200, {
+        token: newSession(account), account: account.name, characters: characterList(account), needSetup: needSetup(account),
+      });
     }
 
     if (route === 'POST /api/characters') {
@@ -111,15 +138,31 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       const session = sessionFor(token);
       const account = accounts.load(session.accountKey);
       accounts.createCharacter(account, name);
-      return json(res, 200, { characters: characterList(account) });
+      return json(res, 200, { characters: characterList(account), needSetup: needSetup(account) });
+    }
+
+    if (route === 'GET /api/setup-options') return json(res, 200, SETUP_OPTIONS);
+
+    if (route === 'POST /api/login-state') {
+      const { token } = await readBody(req);
+      const account = accounts.load(sessionFor(token).accountKey);
+      return json(res, 200, { account: account.name, characters: characterList(account), needSetup: needSetup(account) });
+    }
+
+    if (route === 'POST /api/characters/setup') {
+      const { token, name, build } = await readBody(req);
+      const session = sessionFor(token);
+      const account = accounts.load(session.accountKey);
+      accounts.finishCharacter(account, name, build);
+      return json(res, 200, { characters: characterList(account), needSetup: needSetup(account) });
     }
 
     if (route === 'GET /api/stream') {
       const session = sessionFor(url.searchParams.get('token'));
       const account = accounts.load(session.accountKey);
-      if (!accounts.findCharacter(account, url.searchParams.get('character'))) {
-        throw new GameError('No character by that name on this account.');
-      }
+      const wanted = accounts.findCharacter(account, url.searchParams.get('character'));
+      if (!wanted) throw new GameError('No character by that name on this account.');
+      if (!isReady(wanted)) throw new GameError(`${wanted.name} needs setting up before playing.`);
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
       const send = (text) => res.write(`data: ${JSON.stringify(text)}\n\n`);
       let closed = false;
@@ -165,7 +208,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   });
 
   server.on('close', stopWatching);
-  return { server, game, accounts, reloadAreas, watchAreas, stopWatching };
+  return { server, game, accounts, reloadAreas, watchAreas, startTicking, stopWatching };
 }
 
 if (require.main === module) {
@@ -182,8 +225,9 @@ if (require.main === module) {
     console.error(err.message);
     process.exit(1);
   }
-  const { server, watchAreas } = made;
+  const { server, watchAreas, startTicking } = made;
   watchAreas();
+  startTicking();
   // Only this PC can connect for now.
   server.listen(port, '127.0.0.1', () => {
     console.log(`Iron Torvah is running at http://localhost:${port}`);

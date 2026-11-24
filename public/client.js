@@ -1,12 +1,20 @@
-// The browser side: log in, pick a character, then show game text and send
-// commands. All game text is shown as plain text, never as HTML.
+// The browser side: log in, set up and pick a character, then show game
+// text and send commands. All game text is shown as plain text, never HTML.
 (() => {
   const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
   let token = null;
   let stream = null;
+  let accountName = '';
+  let options = null; // set-up rules from the server
 
   const show = (screen) => {
-    for (const id of ['auth-screen', 'character-screen', 'game-screen']) $(id).hidden = id !== screen;
+    for (const id of ['auth-screen', 'character-screen', 'setup-screen', 'game-screen']) $(id).hidden = id !== screen;
   };
 
   async function post(url, body) {
@@ -20,31 +28,188 @@
     return data;
   }
 
-  function showCharacters(accountName, characters) {
+  // ---------- Character list ----------
+  function showCharacters(data) {
     $('account-name').textContent = accountName;
     const list = $('character-list');
     list.textContent = '';
-    if (!characters.length) {
-      const li = document.createElement('li');
-      li.textContent = 'No characters yet. Make one below.';
-      list.appendChild(li);
-    }
-    for (const name of characters) {
-      const li = document.createElement('li');
-      const button = document.createElement('button');
+    const setup = new Set(data.needSetup || []);
+    if (!data.characters.length) list.appendChild(make('li', 'No characters yet. Make one below.'));
+    for (const name of data.characters) {
+      const li = make('li');
+      const needs = setup.has(name);
+      const button = make('button', needs ? `Set up ${name}` : `Play ${name}`);
       button.type = 'button';
-      button.textContent = `Play ${name}`;
-      button.addEventListener('click', () => play(name));
+      button.addEventListener('click', () => (needs ? startSetup(name) : play(name)));
       li.appendChild(button);
       list.appendChild(li);
     }
     show('character-screen');
   }
 
+  // ---------- Character set-up ----------
+  const setup = { name: '', ancestry: null, spend: {}, plus: [], minus: [] };
+
+  async function startSetup(name) {
+    if (!options) options = await (await fetch('/api/setup-options')).json();
+    setup.name = name;
+    setup.ancestry = null;
+    setup.spend = Object.fromEntries(options.stats.map((s) => [s.id, 0]));
+    $('setup-name').textContent = name;
+    $('setup-error').textContent = '';
+    $('stat-base').textContent = options.base;
+    $('stat-max').textContent = options.max;
+    $('stat-min').textContent = options.min;
+    renderAncestries();
+    $('setup-rest').hidden = true;
+    show('setup-screen');
+    window.scrollTo(0, 0);
+  }
+
+  const statName = (id) => options.stats.find((s) => s.id === id).name;
+  const listNames = (ids) => ids.map(statName).join(', ');
+
+  function renderAncestries() {
+    const box = $('ancestry-list');
+    box.textContent = '';
+    for (const a of options.ancestries) {
+      const label = make('label', undefined, 'ancestry');
+      const radio = make('input');
+      radio.type = 'radio';
+      radio.name = 'ancestry';
+      radio.value = a.id;
+      radio.addEventListener('change', () => chooseAncestry(a.id));
+      label.appendChild(radio);
+      const text = make('div');
+      text.appendChild(make('strong', a.name));
+      text.appendChild(make('div', a.blurb));
+      let adj;
+      if (a.choice === 'human') adj = 'Stats: +1 to any two, -1 to two others (your choice).';
+      else if (a.choice === 'half-orc') adj = 'Stats: +1 Strength, -1 Will, then +1 and -1 on two other stats (your choice).';
+      else adj = `Stats: +1 ${listNames(a.plus)}; -1 ${listNames(a.minus)}.`;
+      text.appendChild(make('div', adj, 'small'));
+      text.appendChild(make('div', `Traits: ${a.traits.map((t) => `${t.name}: ${t.text}`).join(' ')}`, 'small'));
+      text.appendChild(make('div', `Language: ${a.language || 'Common, plus one of your choice'}.`, 'small'));
+      label.appendChild(text);
+      box.appendChild(label);
+    }
+  }
+
+  function chooseAncestry(id) {
+    setup.ancestry = options.ancestries.find((a) => a.id === id);
+    const c = setup.ancestry.choice;
+    setup.plus = c === 'human' ? ['', ''] : c === 'half-orc' ? [''] : [];
+    setup.minus = c === 'human' ? ['', ''] : c === 'half-orc' ? [''] : [];
+    renderChoices();
+    $('language-box').hidden = id !== 'human';
+    if (id === 'human') {
+      const sel = $('extra-language');
+      sel.textContent = '';
+      sel.appendChild(make('option', 'Choose...')).value = '';
+      for (const l of options.extraLanguages) sel.appendChild(make('option', l.name)).value = l.id;
+    }
+    $('setup-rest').hidden = false;
+    update();
+  }
+
+  function renderChoices() {
+    const c = setup.ancestry.choice;
+    $('choice-box').hidden = !c;
+    const box = $('choice-selects');
+    box.textContent = '';
+    if (!c) return;
+    $('choice-hint').textContent = c === 'human'
+      ? 'Pick two stats for +1 and two other stats for -1. No stat can get both.'
+      : 'Pick one stat for +1 and a different one for -1. Not Strength or Will.';
+    const allowed = options.stats.filter((s) => c === 'human' || (s.id !== 'str' && s.id !== 'wil'));
+    const addSelect = (list, i, sign) => {
+      const label = make('label', `${sign} `);
+      const sel = make('select');
+      sel.appendChild(make('option', 'Choose...')).value = '';
+      for (const s of allowed) sel.appendChild(make('option', s.name)).value = s.id;
+      sel.addEventListener('change', () => { list[i] = sel.value; update(); });
+      label.appendChild(sel);
+      box.appendChild(label);
+    };
+    setup.plus.forEach((_, i) => addSelect(setup.plus, i, '+1 to'));
+    setup.minus.forEach((_, i) => addSelect(setup.minus, i, '-1 to'));
+  }
+
+  // Ancestry adjustments shown on screen; the server checks everything again.
+  function adjustmentsShown() {
+    const adj = Object.fromEntries(options.stats.map((s) => [s.id, 0]));
+    for (const s of setup.ancestry.plus) adj[s] += 1;
+    for (const s of setup.ancestry.minus) adj[s] -= 1;
+    for (const s of setup.plus) if (s) adj[s] += 1;
+    for (const s of setup.minus) if (s) adj[s] -= 1;
+    return adj;
+  }
+
+  function update() {
+    const spent = Object.values(setup.spend).reduce((a, b) => a + b, 0);
+    const left = options.points - spent;
+    $('points-left').textContent = left;
+    const adj = adjustmentsShown();
+    const body = $('stat-table').querySelector('tbody');
+    body.textContent = '';
+    const finals = {};
+    for (const s of options.stats) {
+      const final = options.base + setup.spend[s.id] + adj[s.id];
+      finals[s.id] = final;
+      const tr = make('tr');
+      tr.appendChild(make('td', s.name));
+      const pts = make('td', undefined, 'points');
+      const minus = make('button', '-');
+      minus.type = 'button';
+      minus.setAttribute('aria-label', `One point less in ${s.name}`);
+      minus.disabled = setup.spend[s.id] <= 0;
+      minus.addEventListener('click', () => { setup.spend[s.id] -= 1; update(); });
+      const plus = make('button', '+');
+      plus.type = 'button';
+      plus.setAttribute('aria-label', `One point more in ${s.name}`);
+      plus.disabled = left <= 0 || final >= options.max;
+      plus.addEventListener('click', () => { setup.spend[s.id] += 1; update(); });
+      pts.append(minus, make('span', String(setup.spend[s.id]), 'count'), plus);
+      tr.appendChild(pts);
+      tr.appendChild(make('td', adj[s.id] > 0 ? `+${adj[s.id]}` : String(adj[s.id])));
+      const finalCell = make('td', String(final), 'final');
+      if (final > options.max || final < options.min) finalCell.classList.add('bad');
+      tr.appendChild(finalCell);
+      body.appendChild(tr);
+    }
+    const hits = finals.str + finals.hea + 1;
+    $('setup-summary').textContent = [
+      `${setup.name}, ${setup.ancestry.name}`,
+      options.stats.map((s) => `${s.name} ${finals[s.id]}`).join(', '),
+      `Hits ${hits}, Stamina ${hits} at level 1`,
+      left ? `${left} point(s) still to spend.` : 'All points spent.',
+    ].join('\n');
+  }
+
+  $('setup-confirm').addEventListener('click', async () => {
+    $('setup-error').textContent = '';
+    const build = {
+      ancestry: setup.ancestry.id,
+      spend: setup.spend,
+      choices: { plus: setup.plus, minus: setup.minus },
+    };
+    if (setup.ancestry.id === 'human') build.extraLanguage = $('extra-language').value;
+    try {
+      const data = await post('/api/characters/setup', { token, name: setup.name, build });
+      showCharacters(data);
+    } catch (err) {
+      $('setup-error').textContent = err.message;
+    }
+  });
+  $('setup-cancel').addEventListener('click', async () => {
+    const data = await post('/api/login-state', { token }).catch(() => null);
+    if (data) showCharacters(data); else show('character-screen');
+  });
+
+  // ---------- Playing ----------
   function print(text) {
     const out = $('output');
-    const block = document.createElement('pre');
-    block.textContent = text;
+    const block = make('pre', text, text.startsWith('[') && text.endsWith(']') ? 'prompt' : undefined);
     out.appendChild(block);
     out.scrollTop = out.scrollHeight;
   }
@@ -63,13 +228,15 @@
     $('command').focus();
   }
 
+  // ---------- Logging in ----------
   async function auth(path) {
     $('auth-error').textContent = '';
     try {
       const data = await post(path, { name: $('auth-name').value, password: $('auth-password').value });
       token = data.token;
+      accountName = data.account;
       $('auth-password').value = '';
-      showCharacters(data.account, data.characters);
+      showCharacters(data);
     } catch (err) {
       $('auth-error').textContent = err.message;
     }
@@ -83,10 +250,13 @@
   $('new-character-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('character-error').textContent = '';
+    const name = $('new-character-name').value;
     try {
-      const data = await post('/api/characters', { token, name: $('new-character-name').value });
+      await post('/api/characters', { token, name });
       $('new-character-name').value = '';
-      showCharacters($('account-name').textContent, data.characters);
+      // Go straight on to setting the new character up.
+      const made = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+      startSetup(made);
     } catch (err) {
       $('character-error').textContent = err.message;
     }

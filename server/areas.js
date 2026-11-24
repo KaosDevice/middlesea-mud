@@ -9,6 +9,7 @@
 //   name: <room name>
 //   light: sunlit | normal | dim | dark          (optional, default normal)
 //   terrain: city | indoors | wild | mine | tunnel  (optional, default city)
+//   rest: inn | campsite                          (optional: faster healing)
 //   exits: north=<room>, east=<other-area>/<room>
 //   description:
 //     Indented lines, as many as you like.
@@ -18,6 +19,7 @@ const path = require('path');
 const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
 const LIGHT = ['sunlit', 'normal', 'dim', 'dark'];
 const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
+const REST = ['inn', 'campsite'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const AREA_EXT = '.txt';
 
@@ -54,7 +56,7 @@ function parseArea(text, file) {
     }
     if (field === 'room') {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
-      room = { id: value, line: n, name: null, light: 'normal', terrain: 'city', exits: {}, exitLines: {}, description: [] };
+      room = { id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, exits: {}, exitLines: {}, description: [] };
       rooms.push(room);
       return undefined;
     }
@@ -71,6 +73,10 @@ function parseArea(text, file) {
       case 'terrain':
         if (!TERRAIN.includes(value)) err(n, `Terrain must be one of: ${TERRAIN.join(', ')}.`);
         else room.terrain = value;
+        break;
+      case 'rest':
+        if (!REST.includes(value)) err(n, `Rest must be one of: ${REST.join(', ')}.`);
+        else room.rest = value;
         break;
       case 'exits':
         for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
@@ -129,6 +135,7 @@ function buildWorld(files, startRoom) {
         name: r.name,
         light: r.light,
         terrain: r.terrain,
+        rest: r.rest,
         description: r.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
         exits: {},
       };
@@ -164,4 +171,4 @@ function loadWorld(dir, startRoom) {
 
 const formatError = (e) => (e.line ? `${e.file}, line ${e.line}: ${e.msg}` : `${e.file}: ${e.msg}`);
 
-module.exports = { parseArea, buildWorld, loadWorld, readAreaFiles, formatError, DIRECTIONS, LIGHT, TERRAIN, AREA_EXT };
+module.exports = { parseArea, buildWorld, loadWorld, readAreaFiles, formatError, DIRECTIONS, LIGHT, TERRAIN, REST, AREA_EXT };

@@ -44,6 +44,46 @@ button:hover { background: #4a5d73; }
 .error { color: #f08a7a; min-height: 1.2em; }
 #character-list { list-style: none; padding: 0; }
 #character-list li { margin: 6px 0; }
+/* Character set-up */
+#setup-screen { overflow-y: auto; padding-bottom: 24px; }
+h2 { font-size: 1.15rem; margin: 4px 0; }
+h3 { font-size: 1rem; margin: 18px 0 6px; color: #e8b86a; }
+.hint, .small { color: #a9a49a; font-size: 0.9rem; }
+.ancestry {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #2c3036;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ancestry input { width: auto; margin-top: 4px; }
+.ancestry:has(input:checked) { border-color: #e8b86a; background: #1d2024; }
+/* Kept narrow enough for a 375px-wide phone without sideways scrolling. */
+#stat-table { border-collapse: collapse; margin: 6px 0; }
+#stat-table th, #stat-table td { padding: 4px 5px; text-align: left; }
+#stat-table th { color: #a9a49a; font-weight: normal; }
+.points { display: flex; align-items: center; gap: 4px; }
+.points button { min-width: 36px; padding: 4px 0; }
+.points .count { min-width: 2ch; text-align: center; }
+.final { font-weight: bold; }
+.final.bad { color: #f08a7a; }
+button:disabled { opacity: 0.4; cursor: default; }
+select {
+  font: inherit;
+  padding: 6px;
+  margin: 4px 8px 4px 0;
+  background: #22262b;
+  color: inherit;
+  border: 1px solid #444a52;
+  border-radius: 4px;
+}
+#choice-selects label { display: inline-block; margin-right: 12px; }
+#setup-summary { white-space: pre-wrap; font: inherit; background: #0e0f11; padding: 8px; border-radius: 4px; }
+#output pre.prompt { color: #8fb3c9; }
+
 #game-screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 #game-screen[hidden] { display: none; }
 #output {

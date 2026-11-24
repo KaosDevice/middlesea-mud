@@ -527,6 +527,16 @@ Deferred: come back to this later (after names and culture in 1.6).
   each.
 - **Point buy:** every attribute starts at 5, with 30 points to spread, then
   ancestry adjustments.
+- **Decided before build step 3 (24 November 2026):**
+  - **Cap at creation:** no stat can end above 20 (or below 1) once
+    ancestry is added.
+  - **Pools at levels 1–4:** Hits and Stamina for everyone; casters swap
+    Stamina for Power when they choose their class at level 5.
+  - **Prompt line:** a short status line showing Hits, Power and Stamina
+    after each reply (can be turned off), until the bars arrive in build
+    step 10.
+  - **GM cheats:** accounts marked as GM get commands to set Hits, Power
+    and Stamina and to jump to a room, for testing. Players never see them.
 
 ### 5.2 Classes or skills
 

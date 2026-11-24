@@ -34,6 +34,44 @@
       <p class="error" id="character-error" role="alert"></p>
     </section>
 
+    <!-- Set up a character: ancestry, stats, choices -->
+    <section id="setup-screen" hidden>
+      <h2>Set up <span id="setup-name"></span></h2>
+      <p class="hint">Characters can't be changed once set up.</p>
+
+      <h3>1. Ancestry</h3>
+      <div id="ancestry-list" role="radiogroup" aria-label="Ancestry"></div>
+
+      <div id="setup-rest" hidden>
+        <h3>2. Stats</h3>
+        <p>Every stat starts at <span id="stat-base"></span>. Spend <strong id="points-left"></strong> more point(s).
+          After your ancestry, no stat can be above <span id="stat-max"></span> or below <span id="stat-min"></span>.</p>
+        <table id="stat-table">
+          <thead><tr><th>Stat</th><th>Points</th><th>Ancestry</th><th>Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div id="choice-box" hidden>
+          <h3>3. Your own adjustments</h3>
+          <p id="choice-hint" class="hint"></p>
+          <div id="choice-selects"></div>
+        </div>
+
+        <div id="language-box" hidden>
+          <h3>Extra language</h3>
+          <label>Well travelled: pick one <select id="extra-language"></select></label>
+        </div>
+
+        <h3>Summary</h3>
+        <pre id="setup-summary"></pre>
+        <div class="buttons">
+          <button type="button" id="setup-confirm">Confirm character</button>
+          <button type="button" id="setup-cancel">Back</button>
+        </div>
+      </div>
+      <p class="error" id="setup-error" role="alert"></p>
+    </section>
+
     <!-- Playing -->
     <section id="game-screen" hidden>
       <div id="output" aria-live="polite"></div>

@@ -2,6 +2,7 @@
 // Passwords are never stored as typed: only a salted scrypt hash is saved.
 const crypto = require('crypto');
 const { GameError } = require('./errors');
+const { buildCharacter, pools, isReady } = require('./characters');
 
 const NAME_RE = /^[A-Za-z]{3,16}$/;
 const MAX_CHARACTERS = 10;
@@ -17,6 +18,9 @@ class Accounts {
   constructor(store, startRoom) {
     this.store = store;
     this.startRoom = startRoom;
+    // Exactly one copy of each account in memory, shared by every tab and
+    // character using it, so one copy can never save over another.
+    this.cache = new Map();
     // Character names are unique across all accounts.
     this.characterOwner = new Map();
     for (const account of store.listAccounts()) {
@@ -32,7 +36,7 @@ class Accounts {
       throw new GameError(`Passwords need at least ${MIN_PASSWORD} characters.`);
     }
     const key = name.toLowerCase();
-    if (this.store.loadAccount(key)) throw new GameError('That login name is already taken.');
+    if (this.load(key)) throw new GameError('That login name is already taken.');
     const salt = crypto.randomBytes(16).toString('hex');
     const account = {
       key,
@@ -43,13 +47,14 @@ class Accounts {
       characters: [],
     };
     this.store.saveAccount(account);
+    this.cache.set(key, account);
     return account;
   }
 
   // Returns the account, or null if the name or password is wrong.
   login(name, password) {
     if (typeof name !== 'string' || typeof password !== 'string') return null;
-    const account = this.store.loadAccount(name.toLowerCase());
+    const account = this.load(name.toLowerCase());
     if (!account) return null;
     const given = Buffer.from(hashPassword(password, account.salt), 'hex');
     const saved = Buffer.from(account.hash, 'hex');
@@ -58,7 +63,10 @@ class Accounts {
   }
 
   load(key) {
-    return this.store.loadAccount(key);
+    if (this.cache.has(key)) return this.cache.get(key);
+    const account = this.store.loadAccount(key);
+    if (account) this.cache.set(key, account);
+    return account;
   }
 
   save(account) {
@@ -77,6 +85,20 @@ class Accounts {
     account.characters.push(character);
     this.save(account);
     this.characterOwner.set(name.toLowerCase(), account.key);
+    return character;
+  }
+
+  // Step 3: give a character its ancestry, stats and languages. A character
+  // can only be set up once.
+  finishCharacter(account, name, build) {
+    const character = this.findCharacter(account, name);
+    if (!character) throw new GameError('No character by that name on this account.');
+    if (isReady(character)) throw new GameError(`${character.name} is already set up, and characters can't be changed.`);
+    const made = buildCharacter(build);
+    Object.assign(character, made, { level: 1, caster: null, speaking: 'common', prompt: true });
+    const full = pools(character);
+    Object.assign(character, { hits: full.hits, stamina: full.stamina, power: full.power });
+    this.save(account);
     return character;
   }
 
