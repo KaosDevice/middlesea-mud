@@ -10,6 +10,7 @@ const { Shops } = require('./shops');
 const { Death } = require('./death');
 const { Healing } = require('./healing');
 const { Zone, tally, classesOffered } = require('./zone');
+const { Quests } = require('./quests');
 const { Classes } = require('./classes');
 const { Skills } = require('./skills');
 const { Raises } = require('./raises');
@@ -53,8 +54,9 @@ const HELP = [
   'drink <potion>: drink a healing draught. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit.',
   'stand: get up.',
-  'talk <someone>: talk to a mentor. follow <someone>: choose your mentor (once).',
-  'sneak, pray, read <something>: other ways to solve a problem in the grey zone.',
+  'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
+  'accept [number]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
+  'sneak, pray, read <something>: other ways to solve a problem (in the grey zone, and in some quests).',
   'hide: (rogues and scouts) hide; your next "kill" is a strike from hiding. sneak <direction>: move while hidden.',
   'fast start: on your cot, if this account already has a level 5+ character: a few questions, then on to the fog at level 5.',
   'start over: in the fog only, go back to level 1 and begin the grey zone again.',
@@ -103,6 +105,7 @@ class Game {
     this.death = new Death(this);
     this.healing = new Healing(this);
     this.zone = new Zone(this);
+    this.quests = new Quests(this);
     this.classes = new Classes(this);
     this.skills = new Skills(this);
     this.raises = new Raises(this);
@@ -319,7 +322,15 @@ class Game {
       case 'skills': return this.classes.skills(player);
       case 'learn': return this.classes.learn(player, rest);
       case 'stand': return this.zone.stand(player);
-      case 'talk': return this.zone.talk(player, rest.replace(/^to\s+/i, ''));
+      case 'talk': {
+        const who = rest.replace(/^to\s+/i, '');
+        return this.quests.talk(player, who) || this.zone.talk(player, who);
+      }
+      case 'accept': return this.quests.accept(player, rest);
+      case 'j':
+      case 'journal':
+      case 'quests': return this.quests.journal(player);
+      case 'abandon': return this.quests.abandon(player, rest);
       case 'follow': return this.zone.follow(player, rest);
       case 'hide': return this.stealth.hide(player);
       case 'sneak': {
@@ -328,10 +339,10 @@ class Game {
         const d = DIR_ALIASES[rest.toLowerCase()] || (DIRECTIONS.includes(rest.toLowerCase()) ? rest.toLowerCase() : null);
         if (d) return this.stealth.sneak(player, d);
         if (rest) return player.send(`"${rest}" isn't a direction. Sneak north, east, south, west, up or down.`);
-        return this.zone.sneak(player);
+        return this.quests.task(player, 'sneak') || this.zone.sneak(player);
       }
-      case 'pray': return this.zone.pray(player);
-      case 'read': return this.zone.read(player, rest);
+      case 'pray': return this.quests.task(player, 'pray') || this.zone.pray(player);
+      case 'read': return (rest && this.quests.task(player, 'study', rest)) || this.zone.read(player, rest);
       case 'fast':
         if (/^start\b/i.test(rest)) return this.zone.fastStart(player, rest.replace(/^start\s*/i, ''));
         break;
@@ -368,6 +379,7 @@ class Game {
     lines.push(...this.healing.describeRoom(player.character.room));
     lines.push(...this.classes.describeRoom(player, player.character.room));
     lines.push(...this.zone.describeRoom(player, player.character.room));
+    lines.push(...this.quests.describeRoom(player, player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     if (player.hidden) lines.push('You are hidden.');
     lines.push(...this.combat.describeRoom(player, player.character.room));
@@ -403,6 +415,7 @@ class Game {
     this.save(player);
     if (quiet) {
       this.look(player);
+      this.quests.onEnter(player);
       return this.combat.onEnter(player);
     }
     let arrival = arriveMessage || `${player.character.name} arrives.`;
@@ -413,6 +426,7 @@ class Game {
     }
     this.toRoom(to, arrival, player);
     this.look(player);
+    this.quests.onEnter(player);
     this.combat.onEnter(player);
   }
 
@@ -464,6 +478,7 @@ class Game {
     if (lang === 'common') {
       player.send(`You say, "${said}"`);
       this.toRoom(player.character.room, `${name} says, "${said}"`, player);
+      if (this.quests.task(player, 'talk')) return undefined;
       return this.zone.onSay(player);
     }
     const langName = languageName(lang);

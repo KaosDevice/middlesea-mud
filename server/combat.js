@@ -631,6 +631,7 @@ class Combat {
         if (p.fight.target === m) p.fight.target = null;
         this.game.gainExperience(p, R.experienceFor(p.character.level || 1, m));
         if (this.game.zone) this.game.zone.onKill(p, m, room);
+        if (this.game.quests) this.game.quests.onKill(p, m, room);
       }
     }
   }

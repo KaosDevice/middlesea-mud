@@ -231,6 +231,7 @@ class Inventory {
       player.send(`You pick up ${the(this.name(item))}.`);
       this.game.toRoom(ch.room, `${ch.name} picks up ${this.name(item)}.`, player);
       if (this.game.zone) this.game.zone.onPickUp(player, item);
+      if (this.game.quests) this.game.quests.onPickUp(player, item);
     }
     if (!here.length) this.floor.delete(ch.room);
     return this.game.save(player);

@@ -1,0 +1,377 @@
+// Quests (build step 8, half A): quest givers, "talk", "accept",
+// "journal", "abandon", the steps of a quest (kill, bring, go, talk, and
+// tasks solved the grey zone's ways), handing in and rewards, and daily
+// patrols that come back 24 real hours after you hand them in.
+//
+// The people and quests are in quest-script.js. A character's quests are
+// saved as character.quests:
+//   { active: { id: { step, n } }, done: { id: ISO time of hand-in } }
+// step is the index of the step you're on (steps.length = go back to the
+// giver); n counts kills for a kill step.
+const R = require('./combat-rules');
+const { formatMoney } = require('./items');
+const DEFAULT_SCRIPT = require('./quest-script');
+
+const DAILY_MS = 24 * 60 * 60 * 1000;
+const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Problems in a quest script, checked against the loaded world. Returns a
+// list of messages (empty when all is well).
+function validate(script, world) {
+  const errors = [];
+  const rooms = (world && world.rooms) || {};
+  const monsters = (world && world.monsters) || {};
+  const items = (world && world.items) || {};
+  for (const [id, p] of Object.entries(script.people || {})) {
+    if (!p.name || !Array.isArray(p.keywords) || !p.keywords.length) errors.push(`Person "${id}" needs a name and keywords.`);
+    if (!rooms[p.room]) errors.push(`Person "${id}" stands in "${p.room}", which isn't a room.`);
+  }
+  for (const [id, q] of Object.entries(script.quests || {})) {
+    const where = `Quest "${id}"`;
+    if (!script.people[q.giver]) errors.push(`${where}: no person "${q.giver}" to give it.`);
+    if (!q.title || !q.offer) errors.push(`${where} needs a title and an offer.`);
+    if (!Array.isArray(q.steps) || !q.steps.length) { errors.push(`${where} has no steps.`); continue; }
+    q.steps.forEach((s, i) => {
+      const at = `${where}, step ${i + 1}`;
+      if (!s.journal) errors.push(`${at} needs a journal line.`);
+      if (s.type === 'kill') {
+        if (!monsters[s.monster]) errors.push(`${at}: no monster "${s.monster}".`);
+        if (!(s.count >= 1)) errors.push(`${at}: count must be 1 or more.`);
+      } else if (s.type === 'bring') {
+        if (!items[s.item]) errors.push(`${at}: no item "${s.item}".`);
+        if (!(s.count >= 1)) errors.push(`${at}: count must be 1 or more.`);
+      } else if (s.type === 'go') {
+        if (!rooms[s.room]) errors.push(`${at}: no room "${s.room}".`);
+      } else if (s.type === 'talk') {
+        if (!script.people[s.person]) errors.push(`${at}: no person "${s.person}".`);
+      } else if (s.type === 'task') {
+        if (!rooms[s.room]) errors.push(`${at}: no room "${s.room}".`);
+        const ways = APPROACHES.filter((a) => s[a]);
+        if (!ways.length) errors.push(`${at}: a task needs at least one way to solve it.`);
+        if (s.fight && !monsters[s.fight.monster]) errors.push(`${at}: no monster "${s.fight.monster}" to fight.`);
+        if (s.study && !(Array.isArray(s.study.read) && s.study.read.length && s.study.text)) errors.push(`${at}: study needs read words and text.`);
+      } else errors.push(`${at}: unknown step type "${s.type}".`);
+    });
+    for (const it of (q.reward && q.reward.items) || []) if (!items[it]) errors.push(`${where}: no reward item "${it}".`);
+  }
+  return errors;
+}
+
+class Quests {
+  constructor(game, script = DEFAULT_SCRIPT) {
+    this.game = game;
+    this.script = script;
+  }
+
+  // Tests use their own practice quests.
+  setScript(script) {
+    this.script = script;
+  }
+
+  state(ch) {
+    if (!ch.quests || typeof ch.quests !== 'object') ch.quests = {};
+    if (!ch.quests.active || typeof ch.quests.active !== 'object') ch.quests.active = {};
+    if (!ch.quests.done || typeof ch.quests.done !== 'object') ch.quests.done = {};
+    return ch.quests;
+  }
+
+  now() {
+    return this.game.clock().getTime();
+  }
+
+  quest(id) {
+    return this.script.quests[id] || null;
+  }
+
+  // ---------- Looking ----------
+
+  peopleIn(roomId) {
+    return Object.entries(this.script.people).filter(([, p]) => p.room === roomId);
+  }
+
+  // The step you're on in a quest, or null once it's time to go back.
+  current(ch, id) {
+    const q = this.quest(id);
+    const a = this.state(ch).active[id];
+    return q && a ? q.steps[a.step] || null : null;
+  }
+
+  // Task steps waiting for you in this room.
+  tasksHere(ch, roomId) {
+    const out = [];
+    for (const id of Object.keys(this.state(ch).active)) {
+      const s = this.current(ch, id);
+      if (s && s.type === 'task' && s.room === roomId) out.push({ id, step: s });
+    }
+    return out;
+  }
+
+  describeRoom(player, roomId) {
+    const lines = this.peopleIn(roomId).map(([, p]) => p.here);
+    for (const { step } of this.tasksHere(player.character, roomId)) if (step.hint) lines.push(step.hint);
+    return lines;
+  }
+
+  // ---------- Offers and taking quests ----------
+
+  // A daily quest is ready again 24 hours after it was handed in.
+  readyAt(ch, id) {
+    const at = this.state(ch).done[id];
+    return at ? new Date(at).getTime() + DAILY_MS : 0;
+  }
+
+  available(ch, giver) {
+    const st = this.state(ch);
+    return Object.entries(this.script.quests)
+      .filter(([id, q]) => q.giver === giver && !st.active[id])
+      .filter(([id, q]) => (q.daily ? this.readyAt(ch, id) <= this.now() : !st.done[id]))
+      .map(([id]) => id);
+  }
+
+  findPerson(roomId, word) {
+    const w = String(word || '').trim().toLowerCase();
+    if (!w) return null;
+    const here = this.peopleIn(roomId);
+    const hit = here.find(([id, p]) => id === w || p.keywords.includes(w))
+      || here.find(([, p]) => p.keywords.some((k) => k.startsWith(w)) || p.name.toLowerCase().startsWith(w));
+    return hit ? hit[0] : null;
+  }
+
+  // "talk <person>". Returns false if nobody here goes by that name, so the
+  // grey zone's mentors can answer instead.
+  talk(player, word) {
+    const ch = player.character;
+    const pid = this.findPerson(ch.room, word);
+    if (!pid) return false;
+    const person = this.script.people[pid];
+    const st = this.state(ch);
+    this.checkBring(player);
+    // Handing in: a quest of theirs with every step done.
+    const ready = Object.keys(st.active).find((id) => this.quest(id).giver === pid && !this.current(ch, id));
+    if (ready) { this.handIn(player, ready); return true; }
+    // A "talk to this person" step.
+    const talkStep = Object.keys(st.active).find((id) => {
+      const s = this.current(ch, id);
+      return s && s.type === 'talk' && s.person === pid;
+    });
+    if (talkStep) { this.advance(player, talkStep); return true; }
+    const offers = this.available(ch, pid);
+    if (offers.length) {
+      player.offer = { person: pid, room: ch.room, ids: offers };
+      const lines = [person.greet];
+      if (offers.length === 1) {
+        const q = this.quest(offers[0]);
+        lines.push(q.offer, `(${q.title}: ${this.label(q)}. Type "accept" to take it.)`);
+      } else {
+        lines.push('There is work on offer:');
+        offers.forEach((id, i) => lines.push(`  ${i + 1}. ${this.quest(id).title} (${this.label(this.quest(id))})`));
+        lines.push('(Type "accept <number>" to hear more and take one.)');
+      }
+      player.send(lines.join('\n'));
+      return true;
+    }
+    // Still working on something for them.
+    const mine = Object.keys(st.active).find((id) => this.quest(id).giver === pid);
+    if (mine) {
+      player.send(`${person.name} says, "How goes it?" (${this.quest(mine).title}: ${this.current(ch, mine).journal})`);
+      return true;
+    }
+    player.send(person.nothing);
+    return true;
+  }
+
+  label(q) {
+    return `${q.daily ? 'a daily patrol' : 'a story quest'}${q.level ? `, suggested level ${q.level}` : ''}`;
+  }
+
+  accept(player, rest) {
+    const ch = player.character;
+    const o = player.offer;
+    if (!o || o.room !== ch.room) return player.send('Nobody has offered you anything. "talk" to someone first.');
+    let id = o.ids[0];
+    if (o.ids.length > 1) {
+      const n = Number(String(rest || '').trim());
+      if (!(n >= 1 && n <= o.ids.length)) return player.send(`Accept which? Type "accept 1" to "accept ${o.ids.length}".`);
+      id = o.ids[n - 1];
+    }
+    const q = this.quest(id);
+    if (!this.available(ch, o.person).includes(id)) return player.send('That offer has gone.');
+    player.offer = null;
+    this.state(ch).active[id] = { step: 0, n: 0 };
+    const lines = [];
+    if (o.ids.length > 1) lines.push(q.offer);
+    lines.push(q.accept || 'You take the job.', `(Added to your journal: ${q.title}. Type "journal" to see it.)`);
+    player.send(lines.join('\n'));
+    this.game.save(player);
+    // A step that's already done (you're standing there, or carry the goods).
+    this.onEnter(player);
+    this.checkBring(player);
+    return undefined;
+  }
+
+  // ---------- Progress ----------
+
+  // Finish the step you're on and move to the next.
+  advance(player, id) {
+    const ch = player.character;
+    const q = this.quest(id);
+    const a = this.state(ch).active[id];
+    const s = q.steps[a.step];
+    if (s && s.done) player.send(s.done);
+    a.step += 1;
+    a.n = 0;
+    const next = q.steps[a.step];
+    if (next) player.send(`(${q.title}: ${next.journal})`);
+    else player.send(`(${q.title}: done. Go back to ${this.script.people[q.giver].name}.)`);
+    this.game.save(player);
+    // The next step may already be done.
+    if (next && next.type === 'go' && next.room === ch.room) this.advance(player, id);
+    else if (next && next.type === 'bring') this.checkBring(player);
+  }
+
+  onEnter(player) {
+    const ch = player.character;
+    for (const id of Object.keys(this.state(ch).active)) {
+      const s = this.current(ch, id);
+      if (s && s.type === 'go' && s.room === ch.room) this.advance(player, id);
+    }
+  }
+
+  onKill(player, monster) {
+    const ch = player.character;
+    for (const id of Object.keys(this.state(ch).active)) {
+      const s = this.current(ch, id);
+      if (!s) continue;
+      if (s.type === 'kill' && s.monster === monster.template) {
+        const a = this.state(ch).active[id];
+        a.n += 1;
+        if (a.n >= s.count) this.advance(player, id);
+        else { player.send(`(${this.quest(id).title}: ${a.n} of ${s.count}.)`); this.game.save(player); }
+      } else if (s.type === 'task' && s.fight && s.fight.monster === monster.template && s.room === ch.room) {
+        this.advance(player, id);
+      }
+    }
+  }
+
+  holding(ch, item) {
+    return (ch.inventory || []).filter((i) => i.t === item).length;
+  }
+
+  checkBring(player) {
+    const ch = player.character;
+    for (const id of Object.keys(this.state(ch).active)) {
+      const s = this.current(ch, id);
+      if (s && s.type === 'bring' && this.holding(ch, s.item) >= s.count) this.advance(player, id);
+    }
+  }
+
+  onPickUp(player) {
+    this.checkBring(player);
+  }
+
+  // sneak, pray, read <word>, or speaking, where a quest task waits.
+  // Returns true if a task took it.
+  task(player, approach, word = '') {
+    const ch = player.character;
+    if (this.game.combat.inFight(player)) return false;
+    const w = String(word || '').trim().toLowerCase().replace(/^the\s+/, '');
+    for (const { id, step } of this.tasksHere(ch, ch.room)) {
+      if (!step[approach]) continue;
+      if (approach === 'study') {
+        if (!step.study.read.includes(w)) continue;
+        player.send(step.study.text);
+      } else player.send(step[approach]);
+      // A fight earns its own experience from the kill; other ways earn
+      // what the fight would have, as in the grey zone.
+      const worth = step.fight && this.game.combat.templates[step.fight.monster];
+      if (worth) this.game.gainExperience(player, R.experienceFor(ch.level || 1, worth));
+      this.advance(player, id);
+      return true;
+    }
+    return false;
+  }
+
+  // ---------- Handing in ----------
+
+  handIn(player, id) {
+    const game = this.game;
+    const ch = player.character;
+    const q = this.quest(id);
+    const st = this.state(ch);
+    // Take what you were asked to bring.
+    for (const s of q.steps.filter((x) => x.type === 'bring')) {
+      let left = s.count;
+      ch.inventory = ch.inventory.filter((i) => !(i.t === s.item && left > 0 && left--));
+    }
+    delete st.active[id];
+    st.done[id] = new Date(this.now()).toISOString();
+    player.send(q.handIn || `${this.script.people[q.giver].name} nods. "Good work."`);
+    const r = q.reward || {};
+    if (r.coins) {
+      ch.coins = (ch.coins || 0) + r.coins;
+      player.send(`You are paid ${formatMoney(r.coins)}.`);
+    }
+    for (const it of r.items || []) {
+      const item = { t: it };
+      game.inventory.setUp(ch);
+      if (game.inventory.fits(ch, [item])) { ch.inventory.push(item); player.send(`You receive ${game.inventory.name(item)}.`); } else {
+        game.inventory.putOnFloor(ch.room, item);
+        player.send(`You have no room for ${game.inventory.name(item)}, so it is set on the ground.`);
+      }
+    }
+    if (r.xp) game.gainExperience(player, r.xp);
+    if (q.daily) player.send('(You can take this patrol again in a day.)');
+    game.save(player);
+  }
+
+  // ---------- The journal ----------
+
+  journal(player) {
+    const ch = player.character;
+    const st = this.state(ch);
+    const lines = [];
+    const active = Object.keys(st.active).filter((id) => this.quest(id));
+    if (!active.length) lines.push('Your journal is empty. Quest givers will have work for you.');
+    else {
+      lines.push('Your journal:');
+      for (const id of active) {
+        const q = this.quest(id);
+        const s = this.current(ch, id);
+        const a = st.active[id];
+        let next = s ? s.journal : `Go back to ${this.script.people[q.giver].name}.`;
+        if (s && s.type === 'kill') next += ` (${a.n} of ${s.count})`;
+        if (s && s.type === 'bring') next += ` (${Math.min(this.holding(ch, s.item), s.count)} of ${s.count})`;
+        lines.push(`  ${q.title} (${q.daily ? 'patrol' : 'story'}): ${next}`);
+      }
+    }
+    const resting = Object.entries(this.script.quests)
+      .filter(([id, q]) => q.daily && !st.active[id] && this.readyAt(ch, id) > this.now());
+    for (const [id, q] of resting) {
+      const hours = Math.ceil((this.readyAt(ch, id) - this.now()) / (60 * 60 * 1000));
+      lines.push(`  ${q.title}: done; ready again in ${hours} hour${hours === 1 ? '' : 's'}.`);
+    }
+    const stories = Object.keys(st.done).filter((id) => this.quest(id) && !this.quest(id).daily);
+    if (stories.length) lines.push(`Finished: ${stories.map((id) => this.quest(id).title).join(', ')}.`);
+    return player.send(lines.join('\n'));
+  }
+
+  // "abandon <quest>": a story quest can be taken again from the start; a
+  // patrol can be taken again straight away.
+  abandon(player, rest) {
+    const ch = player.character;
+    const st = this.state(ch);
+    const w = String(rest || '').trim().toLowerCase();
+    if (!w) return player.send('Abandon which quest? (See "journal".)');
+    const id = Object.keys(st.active).find((x) => x === w || this.quest(x).title.toLowerCase() === w)
+      || Object.keys(st.active).find((x) => this.quest(x).title.toLowerCase().includes(w));
+    if (!id) return player.send(`You have no quest called "${rest.trim()}". (See "journal".)`);
+    delete st.active[id];
+    this.game.save(player);
+    const q = this.quest(id);
+    return player.send(`You abandon ${q.title}. ${cap(q.daily ? 'you can take the patrol again whenever you like.' : `${this.script.people[q.giver].name} will offer it again, from the start.`)}`);
+  }
+}
+
+module.exports = { Quests, validate, DAILY_MS };

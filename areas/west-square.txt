@@ -171,11 +171,26 @@ room: gate-lane
 name: Gate Lane
 light: dim
 terrain: city
-exits: south=trainers-row, east=icebreak-powder
+exits: south=trainers-row, east=icebreak-powder, west=krakatal-temple
 description:
   A steep lane of worn steps climbing between tall stone houses towards
   Gate Square and the great gates of the hidden city. The buildings
-  lean so close that the sky is only a grey strip overhead.
+  lean so close that the sky is only a grey strip overhead. Warm air and
+  the ring of a hammer spill from a low doorway cut into the rock to
+  the west.
+
+# Build step 8, half A: the Temple of Krakatal, where Fire Master Harg is
+# found (the user's pick: "A new small temple"). Claude's draft.
+room: krakatal-temple
+name: The Forge-Shrine of Krakatal
+light: normal
+terrain: indoors
+exits: east=gate-lane
+description:
+  A low hall cut into the rock, as hot as a smithy. A forge burns where
+  an altar would be, and the walls are hung with hammers, tongs and
+  offerings of worked iron. Dwarves come and go to drop a nail or a
+  horseshoe into the coals and murmur a word to the Lord of Fire.
 
 room: harbour-road
 name: Harbour Road

@@ -13,9 +13,9 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 7 are done.** The last Drive backup is `ccb2ea4`
-  (verified: checksums, a clone of the bundle, the checker, both simulator
-  runs and all 172 tests).
+- **Build steps 1 to 7 are done.** The last Drive backup is `1523b93`
+  (the West Gate fix; verified: checksums, a clone of the bundle, the
+  checker, both simulator runs and all 174 tests).
 - **The fast start is built** (25 November 2026, fourth chat): on the cot,
   accounts with a level 5+ character (and GMs) can type `fast start`: six
   questions (one per task before the Fog) and a mentor question set the
@@ -31,16 +31,23 @@ packages.
   its streets lie east. Old saves are moved over on load
   (`config.currentRoom`). Tests in `test/step8-west.test.js` (174 in all).
 - **Step 8 (quests) is described and approved** (notes 5.7, "Open before
-  build step 8", all answered, plus the go-ahead). **Next: step 8 half
-  A**: `talk`/`accept`/`journal`/`abandon`, the Temple of Krakatal off
-  West Square with Fire Master Harg, Captain Vorta at the West Gate. Then
-  half B (about 10 rooms beyond the menhir, three patrols, Harg's story),
-  with rooms, monsters, quest text and reward numbers shown to the user
-  for approval before half B is built.
-- This handoff and the document corrections made with it (design doc,
-  notes, combat draft, classes draft) were committed after `3d4d137`, in
-  `ba1625b` and this line's fix. The latest Drive backup is `3d4d137`
-  (code unchanged since; only documents).
+  build step 8", all answered, plus the go-ahead).
+- **Step 8 half A is built:** `talk <giver>` offers work (a numbered list
+  if there's more than one), `accept [n]`, `journal` (also `j`,
+  `quests`), `abandon <quest>`; hand in by talking to the giver again.
+  Steps: kill, bring, go, talk, and tasks solved the zone's ways (kill,
+  sneak, say, pray, read). Daily patrols return 24 real hours after
+  hand-in. Captain Vorta stands at the West Gate; Fire Master Harg in the
+  new Forge-Shrine of Krakatal (west off Gate Lane). Code:
+  `server/quests.js` (engine, `validate`), `server/quest-script.js`
+  (people and quests, empty until half B); `npm run check-areas` also
+  checks the quests. Tests: `test/step8a.test.js` (practice quests in the
+  proving ground; 184 tests in all).
+- **Next: step 8 half B:** about 10 rooms beyond the menhir (levels 5 to
+  10, monsters 4 to 9), three daily patrols for Vorta, Harg's story
+  quest (about level 8, more than one way through). First show the user
+  the room list, monster list, all the quest text and the reward numbers
+  (with simulator results) for approval, then build.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -161,15 +168,17 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   menhirs, `recover`); `healing.js` (`heal`, `drink`); `zone.js` and
   `zone-script.js` (the grey zone); `classes.js`, `class-data.js`,
   `skills.js` (classes and their skills); `raises.js`; `stealth.js`;
+  `quests.js` and `quest-script.js` (quests, givers, the journal);
   `areas.js` (area-file reader, format at the top); `accounts.js`,
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
-  `config.js` (start room, arrival room, first menhir, starting kit).
+  `config.js` (start room, arrival room, first menhir, starting kit,
+  renamed rooms).
 - `public/`: the web page (plain text with colour markers like `{red}..{/}`).
-- `areas/`: `west-square.txt` (20 rooms: West Square and streets, 5 shops,
-  the menhir, the temple, the trainers), `grey-zone.txt` (13 rooms: the
+- `areas/`: `west-square.txt` (21 rooms: West Square and streets, 5 shops,
+  the menhir, the temple, the trainers, the Forge-Shrine of Krakatal), `grey-zone.txt` (13 rooms: the
   newbie zone), `common.txt` (standard items), `proving-ground.txt` (5
   rooms: hidden GM test area).
-- `test/`: `step1` to `step7g` and `step8-west`, 174 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west` and `step8a`, 184 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
