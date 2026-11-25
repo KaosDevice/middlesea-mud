@@ -13,15 +13,18 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 6 are done**, and **step 7 is done except the fast
-  start.** Latest commit `3d4d137`, backed up to Google Drive and verified
-  (checksums, a clone of the bundle, the checker, both simulator runs and
-  all 163 tests).
-- **Next:** the **fast start** for step 7 (a short questionnaire for
-  accounts that already have a level 5+ character; the user put it "Later,
-  after classes"). It must be **described to the user first**, with
-  questions for anything the notes don't settle. After that, **build step
-  8: quests**, also described first.
+- **Build steps 1 to 7 are done.** The last Drive backup is `71ddacc`
+  (verified: checksums, a clone of the bundle, the checker, both simulator
+  runs and the 163 tests of that time).
+- **The fast start is built** (25 November 2026, fourth chat): on the cot,
+  accounts with a level 5+ character (and GMs) can type `fast start`: six
+  questions (one per task before the Fog) and a mentor question set the
+  tally; you arrive at the Fog Gate at level 5 with the kit plus the
+  practice sword, a leather cap and a healing draught, and play the last
+  two tasks. Decisions in the notes ("Open before the fast start", now
+  answered). Code in `server/zone.js` and `server/zone-script.js`
+  (`fast:`); tests in `test/step7g.test.js` (172 tests in all).
+- **Next:** **build step 8: quests**, described to the user first.
 - This handoff and the document corrections made with it (design doc,
   notes, combat draft, classes draft) were committed after `3d4d137`, in
   `ba1625b` and this line's fix. The latest Drive backup is `3d4d137`
@@ -77,7 +80,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Grey zone timing:** tasks give 190 of the 400 experience needed for
   level 5; the rest comes from Wilds monsters. Real playing time (target
   about 30 minutes) hasn't been measured by a person playing.
-- **Not built yet:** the fast start; GM side of appeals; bind rings; folk
+- **Not built yet:** GM side of appeals; bind rings; folk
   beliefs; factions; generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
   used yet (anything costing credits needs the user's yes first).
@@ -91,9 +94,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 5. Items and money - done
 6. Death and healing - done (`e054723`)
 7. The newbie zone, classes and trainers, stat raises, sneaking - done
-   except the fast start (`8cd2c88`, `cf347fc`, `8ddacd1`, `97842fc`,
+   including the fast start (`8cd2c88`, `cf347fc`, `8ddacd1`, `97842fc`,
    `3d4d137`)
-8. Quests - next after the fast start
+8. Quests - next
 9. The wider world (old mines, tundra, tribe lands, beast wastes)
 10. Screens (map, bars, hotkeys; then the GM screen)
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
@@ -154,7 +157,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   the menhir, the temple, the trainers), `grey-zone.txt` (13 rooms: the
   newbie zone), `common.txt` (standard items), `proving-ground.txt` (5
   rooms: hidden GM test area).
-- `test/`: `step1` to `step7f`, 163 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, 172 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.

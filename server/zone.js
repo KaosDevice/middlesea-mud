@@ -81,19 +81,116 @@ class Zone {
     const ch = player.character;
     if (!this.hasZone()) return [];
     // Made before the zone existed: through the zone, keeping everything.
+    // (Never offered the fast start: "moved" marks them.)
     if (ch.zone === undefined) {
       this.state(ch);
       ch.room = S.HALL;
       ch.zone.started = true;
       ch.zone.lying = true;
+      ch.zone.moved = true;
       return S.wake;
     }
     const z = this.state(ch);
     if (!z.started) {
       z.started = true;
-      if (ch.room === S.HALL) { z.lying = true; return S.wake; }
+      if (ch.room === S.HALL) {
+        z.lying = true;
+        return this.canFastStart(player) === true ? [...S.wake, S.fast.offer] : S.wake;
+      }
     }
+    // Back again, still on the cot: the offer stands.
+    if (this.canFastStart(player) === true) return [S.fast.offer];
     return [];
+  }
+
+  // ---------- The fast start ----------
+
+  // True, or the reason this character can't take the fast start.
+  canFastStart(player) {
+    const ch = player.character;
+    const account = player.account;
+    if (!this.hasZone()) return S.fast.notFresh;
+    const z = ch.zone || {};
+    const fresh = ch.room === S.HALL && z.lying && !z.moved && !z.done && !z.mentor
+      && (ch.level || 1) === 1 && !(z.met || []).length && !Object.keys(z.tasks || {}).length;
+    if (!fresh) return S.fast.notFresh;
+    const others = (account && account.characters) || [];
+    const qualifies = (account && account.gm) || others.some((c) => c !== ch && (c.level || 1) >= S.fast.LEVEL);
+    return qualifies ? true : S.fast.notAccount;
+  }
+
+  // "fast start", and "fast start stop".
+  fastStart(player, rest) {
+    if (/^stop$/i.test(String(rest || '').trim())) {
+      if (!player.fastStart) return player.send('You aren\'t answering any questions.');
+      player.fastStart = null;
+      return player.send(S.fast.stopped);
+    }
+    const ok = this.canFastStart(player);
+    if (ok !== true) return player.send(ok);
+    player.fastStart = { step: 0, answers: [] };
+    player.send(S.fast.intro.join('\n'));
+    return this.askFast(player);
+  }
+
+  askFast(player) {
+    const q = player.fastStart;
+    const question = S.fast.questions[q.step];
+    const [ask, answers] = question
+      ? [question.ask, question.answers]
+      : [S.fast.mentorAsk, S.fast.mentorAnswers];
+    const total = S.fast.questions.length + 1;
+    const lines = [`Question ${q.step + 1} of ${total}. ${ask}`];
+    answers.forEach(([, text], i) => lines.push(`  ${i + 1}. ...${text}`));
+    return player.send(lines.join('\n'));
+  }
+
+  // Input while answering. Returns true if it was dealt with here.
+  fastInput(player, text) {
+    const q = player.fastStart;
+    if (!q) return false;
+    if (/^fast\s+start\s+stop$/i.test(text)) return false; // the command itself
+    if (/^quit$/i.test(text)) { player.fastStart = null; return false; }
+    const question = S.fast.questions[q.step];
+    const answers = question ? question.answers : S.fast.mentorAnswers;
+    const n = /^\d+$/.test(text) ? Number(text) : NaN;
+    if (!(n >= 1 && n <= answers.length)) {
+      player.send(S.fast.remind.replace('{n}', answers.length));
+      return true;
+    }
+    q.answers.push(answers[n - 1][0]);
+    q.step += 1;
+    if (q.step <= S.fast.questions.length) this.askFast(player);
+    else this.finishFast(player);
+    return true;
+  }
+
+  // The last answer: only now does anything change.
+  finishFast(player) {
+    const game = this.game;
+    const ch = player.character;
+    const { answers } = player.fastStart;
+    player.fastStart = null;
+    const z = this.state(ch);
+    S.fast.questions.forEach((question, i) => { z.tasks[question.task] = answers[i]; });
+    z.mentor = answers[S.fast.questions.length];
+    z.met = Object.keys(S.mentors);
+    z.lying = false;
+    z.fast = true;
+    game.setLevel(player, S.fast.LEVEL);
+    ch.xp = 0;
+    const full = pools(ch);
+    Object.assign(ch, { hits: full.hits, stamina: full.stamina, power: full.power });
+    game.inventory.setUp(ch);
+    for (const id of S.fast.rewards) {
+      const task = S.tasks.find((t) => t.id === id);
+      if (task && task.reward && game.inventory.templates[task.reward]) ch.inventory.push({ t: task.reward });
+    }
+    game.save(player);
+    player.send(S.fast.done.join('\n'));
+    const raise = game.raises.levelLine(ch);
+    if (raise) player.send(raise);
+    game.moveTo(player, null, `${ch.name} fades into the fog.`, S.fast.GATE, `${ch.name} steps out of the grey.`);
   }
 
   // ---------- Looking ----------
@@ -176,6 +273,7 @@ class Zone {
     player.send(S.startOverDone);
     player.send(S.wake.join('\n'));
     game.moveTo(player, null, `${ch.name} fades into the fog.`, S.HALL, `${ch.name} is lying on a cot.`);
+    if (this.canFastStart(player) === true) player.send(S.fast.offer);
     return undefined;
   }
 

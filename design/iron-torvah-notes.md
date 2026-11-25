@@ -502,6 +502,43 @@ November 2026, the user's picks)**
   areas; the tally is hidden and `score` shows only your mentor; until
   part 3, `sneak`, `pray` and `read` only work on zone tasks.
 
+**Open before the fast start (the last piece of build step 7; 25 November
+2026).** Already settled above: it's a questionnaire for accounts that
+already have a level 5+ character; a few "how would you handle this?"
+questions set your tally; you start at level 5 in the Fog. Not yet decided
+(all open, to ask the user):
+- **Where it's offered:** "On the cot": when a new character wakes in
+  the Grey Hall, a voice offers it; say no and you play the zone as normal.
+- **How many questions:** "8, one per task": each question mirrors one
+  zone task, so the tally works as in the zone.
+- **Choosing a mentor:** "Yes, a last question": "Whose advice would you
+  follow?" with the five mentors; it counts 2, as in the zone.
+- **Exactly where you start:** "The Fog Gate": you still meet the
+  gatekeeper and get the last lesson (the zone's final two tasks), and
+  those two count in your tally.
+- **How the questions and the two Fog tasks fit together:** "6 questions
+  + 2 played": the questions cover the 6 tasks before the Fog; you play
+  the gatekeeper and the last lesson for real, 8 in all as in the zone.
+  (This replaces "8, one per task" above.)
+- **Gear and money you start with:** "What a zone run gives": the starting
+  kit plus what a typical player leaves the zone with; Claude lists it for
+  the user's approval before building.
+- **Level and stat raises:** "Yes, as assumed": you start at the very
+  beginning of level 5 (400 experience) and get the usual level-5 raise,
+  which waits until you spend it.
+- **Go-ahead (25 November 2026):** "Yes, build it", to Claude's
+  description: "fast start" offered on waking; 6 questions (Gorm, the
+  practice sword, the chits, the grain, the wolf, the herder), five
+  numbered answers each, then the mentor question; level 5 at 400
+  experience with full pools; gear: the starting kit plus the practice
+  sword, a leather cap and one healing draught, no extra money; start at
+  the Fog Gate with your mentor. Including Claude's five additions:
+  "fast start stop" cancels mid-way and nothing changes until the last
+  answer; only offered to a fresh character (not after standing up or a
+  task, never to older characters moved into the Hall); GMs can always
+  take it; the tally-nudging items aren't handed out; the approaches come
+  in a different (fixed) order in each question.
+
 ### 4.4 What players mostly do
 
 - **Heart of the game:** fighting monsters.

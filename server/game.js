@@ -56,6 +56,7 @@ const HELP = [
   'talk <someone>: talk to a mentor. follow <someone>: choose your mentor (once).',
   'sneak, pray, read <something>: other ways to solve a problem in the grey zone.',
   'hide: (rogues and scouts) hide; your next "kill" is a strike from hiding. sneak <direction>: move while hidden.',
+  'fast start: on your cot, if this account already has a level 5+ character: a few questions, then on to the fog at level 5.',
   'start over: in the fog only, go back to level 1 and begin the grey zone again.',
   'join: at a trainer, take up their class (priests and holy warriors name a god: join krakatal).',
   'skills: what your class knows and can still learn. learn <skill>: at your trainer.',
@@ -148,7 +149,7 @@ class Game {
     // Everyone set up gets the starting kit once, including older characters.
     this.inventory.giveKit(character, this.kit);
     // The grey zone: waking on a cot, or older characters sent through it.
-    const zoneLines = this.zone.onEnter({ character });
+    const zoneLines = this.zone.onEnter({ character, account });
     const player = { account, character, send, close, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0 };
     this.players.set(key, player);
     this.save(player);
@@ -270,6 +271,8 @@ class Game {
   }
 
   runCommand(player, text) {
+    // Answering the fast-start questions: numbers go to the questionnaire.
+    if (this.zone.fastInput(player, text)) return undefined;
     if (text.startsWith("'")) return this.say(player, text.slice(1));
     const space = text.indexOf(' ');
     const verb = (space === -1 ? text : text.slice(0, space)).toLowerCase();
@@ -329,6 +332,9 @@ class Game {
       }
       case 'pray': return this.zone.pray(player);
       case 'read': return this.zone.read(player, rest);
+      case 'fast':
+        if (/^start\b/i.test(rest)) return this.zone.fastStart(player, rest.replace(/^start\s*/i, ''));
+        break;
       case 'start':
         if (/^over\b/i.test(rest)) return this.zone.startOver(player, rest.replace(/^over\s*/i, ''));
         break;

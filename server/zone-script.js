@@ -285,6 +285,108 @@ module.exports = {
   // {first} and {second} become "a warrior", "an ...", and so on.
   offered: 'You have the makings of {first}, or perhaps {second}. The trainers of this city will know what to do with you.',
 
+  // ---------- The fast start (build step 7, last piece) ----------
+  // For accounts that already have a level 5+ character: offered on the
+  // cot. Six questions, one per task before the Fog (each answer counts
+  // as solving that task that way), then the mentor. The approaches come
+  // in a different, fixed order in each question.
+  fast: {
+    GATE: 'grey/fog-gate',
+    LEVEL: 5,
+    offer: 'The voice adds, "Done this before, have you?" (Type "fast start" to answer seven quick questions and skip ahead to the edge of the fog at level 5. Or just "look" and "stand", and play the zone as normal.)',
+    notAccount: 'Only accounts that already have a character of level 5 or more can take the fast start.',
+    notFresh: 'The fast start is only for a new character still lying on their cot, before they have done anything else.',
+    intro: [
+      'The voice says, "Good. Tell me how you\'d handle a few things, and we\'ll skip the rest."',
+      '(Type the number of your answer. "fast start stop" stops; nothing changes until the last answer.)',
+    ],
+    remind: 'Answer with a number from 1 to {n}, or type "fast start stop".',
+    stopped: 'The voice says, "Suit yourself." Nothing has changed. You are still lying on your cot.',
+    questions: [
+      {
+        task: 'sparring',
+        ask: 'A grinning sparring partner blocks a gate and wants a bout before he\'ll let you through. You...',
+        answers: [
+          ['fight', 'give him his bout.'],
+          ['talk', 'ask him what he really wants.'],
+          ['study', 'read the notice nailed to the gatepost.'],
+          ['sneak', 'wait until he looks away, and slip past.'],
+          ['pray', 'bow your head and pray for patience.'],
+        ],
+      },
+      {
+        task: 'practice-sword',
+        ask: 'The practice sword you need is missing, and a fat rat by the fence has something wooden in its teeth. You...',
+        answers: [
+          ['sneak', 'slip into the ring-keeper\'s shed and borrow a spare.'],
+          ['fight', 'go after the rat.'],
+          ['pray', 'pray to find what was lost.'],
+          ['study', 'check the slate board to see who signed it out.'],
+          ['talk', 'ask around until someone owns up.'],
+        ],
+      },
+      {
+        task: 'chit',
+        ask: 'A tired quartermaster won\'t hand over your kit without a chit, and the chits have been stolen. You...',
+        answers: [
+          ['talk', 'talk the quartermaster round.'],
+          ['study', 'look for your own name in the ledger.'],
+          ['fight', 'flush out the thief hiding in a crate.'],
+          ['pray', 'say a quiet prayer at the counter.'],
+          ['sneak', 'lift what you need off the shelf while nobody\'s looking.'],
+        ],
+      },
+      {
+        task: 'grain',
+        ask: 'Rats are at the grain sacks. You...',
+        answers: [
+          ['pray', 'pray over the grain.'],
+          ['sneak', 'creep over and block their hole.'],
+          ['talk', 'ask the cat-keeper next door for a favour.'],
+          ['fight', 'deal with the rats yourself.'],
+          ['study', 'read the label on the tin by the door.'],
+        ],
+      },
+      {
+        task: 'wolf',
+        ask: 'A hungry young wolf keeps circling your campfire. You...',
+        answers: [
+          ['study', 'read the hunters\' notes hanging on the post.'],
+          ['pray', 'pray to whatever watches the wild places.'],
+          ['sneak', 'back away slowly, never turning your back.'],
+          ['talk', 'talk to it, low and steady.'],
+          ['fight', 'fight it.'],
+        ],
+      },
+      {
+        task: 'herder',
+        ask: 'A bad-tempered boar has a herder stuck up a thorn bush. You...',
+        answers: [
+          ['sneak', 'circle behind the boar and help the herder down.'],
+          ['talk', 'call up to the herder and ask what the boar hates.'],
+          ['pray', 'pray for the herder.'],
+          ['fight', 'fight the boar.'],
+          ['study', 'read the trail signs scratched on the stones.'],
+        ],
+      },
+    ],
+    mentorAsk: '"Last one. Whose advice would you follow?"',
+    mentorAnswers: [
+      ['oska', 'Oska Vranj, the big half-orc who listens.'],
+      ['sefira', 'Sefira, the dawn elf with ink-stained fingers.'],
+      ['bora', 'Bora Krenn, the scarred old sergeant.'],
+      ['teodor', 'Teodor Silvercoin, the dwarf with a candle for every god.'],
+      ['nix', 'Nix, the small halfling who walks past things.'],
+    ],
+    // The task rewards a zone run gives (the user's "What a zone run gives").
+    rewards: ['practice-sword', 'chit', 'herder'],
+    done: [
+      'The voice says, "That\'ll do."',
+      'The hall, the yard, the stores and the wilds go by like a dream half remembered, and you find yourself at the edge of the Wilds, where the fog begins.',
+      '(You are level 5. You have a wooden practice sword, a leather cap and a healing draught. Two tasks are left: the gatekeeper here, and the last lesson at the fog\'s edge, east.)',
+    ],
+  },
+
   // Messages for the task commands when nothing here needs them.
   nothing: {
     sneak: 'There\'s nothing here to sneak past.',
