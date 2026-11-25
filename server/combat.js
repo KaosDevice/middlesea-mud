@@ -186,7 +186,12 @@ class Combat {
     f.fleeTriedRound = f.rounds;
     const inMelee = [...f.foes.values()].filter((b) => b === 0).length;
     const chance = R.fleeChance(player.character.stats.dex, inMelee);
-    const exits = Object.keys(this.game.rooms[player.character.room].exits);
+    // Not through a way that's blocked (grey zone), nor out of the zone.
+    const here = player.character.room;
+    const zone = this.game.zone;
+    const exits = Object.entries(this.game.rooms[here].exits)
+      .filter(([dir, to]) => !zone || (!zone.blocked(player, dir) && !(zone.inZone(here) && !zone.inZone(to))))
+      .map(([dir]) => dir);
     if (!exits.length) return player.send('There is nowhere to run!');
     if (!this.rng.pct(chance)) {
       f.skipNext = true;

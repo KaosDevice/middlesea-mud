@@ -173,21 +173,28 @@ test('the tally: tasks count 1, your mentor 2, items a half; it offers your best
   assert.deepEqual(tally(s.ch.zone), { fight: 0, sneak: 3, talk: 0, pray: 0, study: 0 });
 });
 
-test('dying in the zone is gentler: you keep your gear, no penalty, and wake on your cot', () => {
+test('dying in the zone is gentler: you keep your gear, no penalty, and wake at the zone\'s standing stone', () => {
   const s = fresh({ at: 'grey/practice-ring' });
   s.ch.coins = 33;
   const carried = s.ch.inventory.length;
   s.seen.length = 0;
   s.game.combat.falls(s.player, { name: 'a fat yard rat' });
   const out = s.seen.join('\n');
-  assert.match(out, /You wake on your cot in the grey hall/);
+  assert.match(out, /You wake on the cold ground beside a standing stone/);
   assert.match(out, /you keep everything you carried/);
-  assert.equal(s.ch.room, 'grey/hall');
+  assert.equal(s.ch.room, 'grey/standing-stone');
   assert.equal(s.ch.coins, 33);
   assert.equal(s.ch.inventory.length, carried);
   assert.ok(!s.ch.corpses || !s.ch.corpses.length, 'no corpse');
   assert.ok(!s.ch.penaltyUntil, 'no experience penalty');
   assert.equal(s.ch.hits, 6);
+  // With no menhir in the zone at all, you wake on your cot instead.
+  const t = fresh({ at: 'grey/yard' });
+  t.game.rooms['grey/standing-stone'].menhir = false;
+  t.seen.length = 0;
+  t.game.combat.falls(t.player, { name: 'a fat yard rat' });
+  assert.match(t.seen.join('\n'), /You wake on your cot in the grey hall/);
+  assert.equal(t.ch.room, 'grey/hall');
 });
 
 test('characters made before the zone existed go through it, keeping everything', () => {

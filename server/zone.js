@@ -1,19 +1,23 @@
-// The grey newbie zone (build step 7, part 1, half A): waking in the Hall,
-// "stand", the five mentors ("talk", "follow"), the zone's tasks (solved
-// with kill, sneak, say, pray or read), the tally of approaches, and
-// moving characters made before the zone existed into the Hall.
+// The grey newbie zone (build step 7, part 1): waking in the Hall, "stand",
+// the five mentors ("talk", "follow"), the zone's eight tasks (solved with
+// kill, sneak, say, pray or read), items that nudge the tally, the tally
+// of approaches, the level-5 check, leaving through the fog (one way) and
+// the do-over ("start over"), and moving characters made before the zone
+// existed into the Hall.
 //
 // The words are in zone-script.js. A character's zone progress is saved
 // as character.zone:
 //   { started, lying, met: [mentor ids], mentor, tasks: { id: approach },
-//     items: [approach], done }
+//     items: [approach], itemIds: [item ids], done, offered: [classes] }
 // A character without "zone" was made before the zone existed.
 const R = require('./combat-rules');
 const S = require('./zone-script');
+const { pools } = require('./characters');
 
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
 // Which approaches open which class (the user's mapping). Mage is study
-// plus your best other approach.
+// plus your best other approach; that other approach counts no more than
+// study itself, so one study task can't turn a sneak into a mage.
 const CLASSES = [
   { name: 'warrior', from: ['fight'] },
   { name: 'rogue', from: ['sneak', 'talk'] },
@@ -38,7 +42,7 @@ function tally(zone) {
 function classesOffered(t) {
   const scored = CLASSES.map((c, i) => {
     let score = c.from.reduce((sum, a) => sum + t[a], 0);
-    if (c.plusBest) score += Math.max(...APPROACHES.filter((a) => a !== 'study').map((a) => t[a]));
+    if (c.plusBest) score += Math.min(score, Math.max(...APPROACHES.filter((a) => a !== 'study').map((a) => t[a])));
     return { name: c.name, score, i };
   });
   scored.sort((a, b) => b.score - a.score || a.i - b.i);
@@ -56,6 +60,7 @@ class Zone {
     if (!Array.isArray(z.met)) z.met = [];
     if (!z.tasks || typeof z.tasks !== 'object') z.tasks = {};
     if (!Array.isArray(z.items)) z.items = [];
+    if (!Array.isArray(z.itemIds)) z.itemIds = [];
     return z;
   }
 
@@ -107,6 +112,7 @@ class Zone {
       lines.push(task.hint);
       if (mentor && task.mentorHints[mentor.approach]) lines.push(task.mentorHints[mentor.approach]);
     }
+    if (roomId === S.FOG) lines.push(S.fogOffer);
     return lines;
   }
 
@@ -118,10 +124,70 @@ class Zone {
 
   // ---------- Lying down and standing ----------
 
-  // A reason the player can't walk off yet, or null.
-  blocked(player) {
-    const z = player.character.zone;
-    return z && z.lying ? S.lying : null;
+  // A reason the player can't walk that way yet, or null: still lying
+  // down, a task in the way, or not yet level 5 at the fog.
+  blocked(player, dir) {
+    const ch = player.character;
+    const z = ch.zone;
+    if (z && z.lying) return S.lying;
+    if (!this.inZone(ch.room)) return null;
+    const task = S.tasks.find((t) => t.room === ch.room && t.blocks && t.blocks.dir === dir && !this.state(ch).tasks[t.id]);
+    if (task) return task.blocks.text;
+    if (ch.room === S.FOG_EDGE && dir === 'east' && (ch.level || 1) < S.LEAVE_LEVEL) {
+      const mentor = z && z.mentor && S.mentors[z.mentor];
+      return mentor ? S.notReady.mentor.replace('{mentor}', mentor.name) : S.notReady.none;
+    }
+    return null;
+  }
+
+  // Walking out of the zone (east out of the fog): one way. The zone is
+  // done, and the classes on offer are worked out and saved.
+  beforeMove(player, from, to) {
+    if (!this.inZone(from) || this.inZone(to)) return;
+    const z = this.state(player.character);
+    z.done = true;
+    z.offered = classesOffered(tally(z));
+    const a = (w) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
+    const [first, second] = z.offered.map(a);
+    player.send([...S.arrive, S.offered.replace('{first}', first).replace('{second}', second)].join('\n'));
+    this.game.save(player);
+  }
+
+  // "start over" in the fog: back to level 1 and the cot, with only a
+  // starting kit. Asks first.
+  startOver(player, rest) {
+    const game = this.game;
+    const ch = player.character;
+    if (ch.room !== S.FOG) return player.send(S.startOverNotHere);
+    if (!/^yes$/i.test(String(rest || '').trim())) return player.send(S.startOverAsk);
+    game.combat.disengage(player);
+    game.setLevel(player, 1);
+    ch.xp = 0;
+    ch.inventory = [];
+    ch.equipment = {};
+    ch.coins = 0;
+    ch.kitGiven = false;
+    game.inventory.giveKit(ch, game.kit);
+    const full = pools(ch);
+    Object.assign(ch, { hits: full.hits, stamina: full.stamina, power: full.power });
+    ch.penaltyUntil = null;
+    ch.zone = { started: true, lying: true, met: [], tasks: {}, items: [], itemIds: [] };
+    player.send(S.startOverDone);
+    player.send(S.wake.join('\n'));
+    game.moveTo(player, null, `${ch.name} fades into the fog.`, S.HALL, `${ch.name} is lying on a cot.`);
+    return undefined;
+  }
+
+  // Picking up an item that nudges the tally (once per item, in the zone).
+  onPickUp(player, item) {
+    const ch = player.character;
+    const t = this.game.inventory.t(item);
+    if (!t || !t.nudges || !this.inZone(ch.room)) return;
+    const z = this.state(ch);
+    if (z.done || z.itemIds.includes(t.id)) return;
+    z.itemIds.push(t.id);
+    z.items.push(t.nudges);
+    this.game.save(player);
   }
 
   stand(player) {
@@ -199,7 +265,7 @@ class Zone {
       game.inventory.setUp(ch);
       if (game.inventory.fits(ch, [item])) {
         ch.inventory.push(item);
-        player.send(`You now have ${game.inventory.name(item)}.`);
+        player.send(task.rewardText || `You now have ${game.inventory.name(item)}.`);
       } else {
         game.inventory.putOnFloor(ch.room, item);
         player.send(`You have no room for ${game.inventory.name(item)}, so it lies on the ground.`);

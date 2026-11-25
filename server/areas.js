@@ -12,6 +12,7 @@
 //   rest: inn | campsite                          (optional: faster healing)
 //   menhir: yes                                   (optional: the dead return here)
 //   healer: <name>                                (optional: "heal" works here, for a fee)
+//   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
 //   shop: <shop name>                             (optional: this room is a shop)
 //   sells: common/sword, common/shot x30          (x30: a stock that refills daily)
 //   likes: weapon, armour                         (pays 40% for these)
@@ -44,6 +45,7 @@
 //   shield: small | large   (shields only)
 //   capacity: <number>      (bags only: extra items you can carry)
 //   heals: <number>         (potions only: Hits it restores when drunk)
+//   nudges: fight | sneak | talk | pray | study   (grey zone: picking it up nudges the tally)
 //   level: <number>         (item level, default 1)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
 //   value: 2 moons 5 bits   (what it's worth)
@@ -59,6 +61,7 @@ const LIGHT = ['sunlit', 'normal', 'dim', 'dark'];
 const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
 const REST = ['inn', 'campsite'];
 const MONSTER_KINDS = ['weak', 'ordinary', 'tough', 'named'];
+const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study']; // the grey zone's five
 // aggressive: attacks on sight. fast: closes two range bands a round.
 // hunter: may follow you when you flee. gun-shy: may run from firearms.
 // animal: carries no coins. harmless: never hits back (practice dummies).
@@ -106,7 +109,7 @@ function parseArea(text, file) {
     if (field === 'room') {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
-        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, exits: {}, exitLines: {}, description: [],
+        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
         shop: null, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0,
       };
       rooms.push(room);
@@ -119,7 +122,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -167,6 +170,10 @@ function parseArea(text, file) {
         }
         case 'keywords':
           item.keywords = value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+          break;
+        case 'nudges':
+          if (!APPROACHES.includes(value)) err(n, `Nudges must be one of: ${APPROACHES.join(', ')}.`);
+          else item.nudges = value;
           break;
         case 'description': inDescription = true; break;
         default: err(n, `Unknown field "${field}:" for an item.`);
@@ -248,6 +255,10 @@ function parseArea(text, file) {
         else room.menhir = value === 'yes';
         break;
       case 'healer': room.healer = value; break;
+      case 'floor':
+        room.floor = value.split(',').map((s) => s.trim()).filter(Boolean);
+        room.floorLine = n;
+        break;
       case 'shop':
         room.shop = value;
         room.shopLine = n;
@@ -356,6 +367,7 @@ function buildWorld(files, startRoom) {
         rest: r.rest,
         menhir: r.menhir,
         healer: r.healer,
+        floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
         description: r.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
         exits: {},
@@ -382,10 +394,21 @@ function buildWorld(files, startRoom) {
       const id = `${p.area.id}/${t.id}`;
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
-        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals,
+        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, nudges: t.nudges,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
+    }
+  }
+  // Items lying in rooms ("floor:"), resolved like exits.
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const r of p.rooms) {
+      for (const word of r.floor) {
+        const full = word.includes('/') ? word : `${p.area.id}/${word}`;
+        if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: r.floorLine, msg: `"${word}" on the floor of "${r.id}" isn't an item.` });
+        else rooms[`${p.area.id}/${r.id}`].floor.push(full);
+      }
     }
   }
   // Shops: a room with a "shop:" line. What it sells must be items; what
@@ -461,5 +484,5 @@ const formatError = (e) => (e.line ? `${e.file}, line ${e.line}: ${e.msg}` : `${
 
 module.exports = {
   parseArea, buildWorld, loadWorld, readAreaFiles, formatError,
-  DIRECTIONS, LIGHT, TERRAIN, REST, MONSTER_KINDS, MONSTER_FLAGS, AREA_EXT,
+  DIRECTIONS, LIGHT, TERRAIN, REST, MONSTER_KINDS, MONSTER_FLAGS, AREA_EXT, APPROACHES,
 };

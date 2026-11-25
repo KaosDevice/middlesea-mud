@@ -4,7 +4,7 @@ const { GameError } = require('./errors');
 const { STATS, STAT_NAMES, ANCESTRIES } = require('./ancestries');
 const { pools, isReady } = require('./characters');
 const { garble, languageName } = require('./languages');
-const { Combat } = require('./combat');
+const { Combat, AREA_RESET_SECONDS } = require('./combat');
 const { Inventory } = require('./inventory');
 const { Shops } = require('./shops');
 const { Death } = require('./death');
@@ -47,6 +47,7 @@ const HELP = [
   'stand: get up.',
   'talk <someone>: talk to a mentor. follow <someone>: choose your mentor (once).',
   'sneak, pray, read <something>: other ways to solve a problem in the grey zone.',
+  'start over: in the fog only, go back to level 1 and begin the grey zone again.',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
@@ -80,6 +81,8 @@ class Game {
     this.players = new Map(); // lower-case character name -> player
     this.inventory = new Inventory(this);
     this.inventory.setTemplates(items);
+    this.inventory.restock(rooms);
+    this.sinceRestock = 0;
     this.shops = new Shops(this, accounts.store, clock);
     this.combat = new Combat(this, rng);
     this.combat.setWorld(monsters, spawns);
@@ -135,6 +138,7 @@ class Game {
       this.inventory.setTemplates(world.items);
       this.combat.setWorld(world.monsters, world.spawns);
     }
+    this.inventory.restock(rooms);
     this.death.roomsReplaced();
     for (const player of this.players.values()) {
       if (!rooms[player.character.room]) {
@@ -165,6 +169,12 @@ class Game {
   // seconds). Handles regeneration.
   tick(seconds) {
     this.combat.tick(seconds);
+    // Items lying in rooms ("floor:") come back when areas refill.
+    this.sinceRestock += seconds;
+    if (this.sinceRestock >= AREA_RESET_SECONDS) {
+      this.sinceRestock = 0;
+      this.inventory.restock(this.rooms);
+    }
     for (const player of this.players.values()) {
       const ch = player.character;
       if (!isReady(ch)) continue;
@@ -263,6 +273,9 @@ class Game {
       case 'sneak': return this.zone.sneak(player);
       case 'pray': return this.zone.pray(player);
       case 'read': return this.zone.read(player, rest);
+      case 'start':
+        if (/^over\b/i.test(rest)) return this.zone.startOver(player, rest.replace(/^over\s*/i, ''));
+        break;
       case 'heal': return this.healing.heal(player);
       case 'drink':
       case 'quaff': return this.healing.drink(player, rest);
@@ -299,10 +312,15 @@ class Game {
   }
 
   move(player, dir) {
-    const lying = this.zone.blocked(player);
-    if (lying) return player.send(lying);
-    if (!this.rooms[player.character.room].exits[dir]) return player.send('You can\'t go that way.');
+    const from = player.character.room;
+    if (!this.rooms[from].exits[dir]) {
+      const lying = this.zone.blocked(player, dir);
+      return player.send(lying || 'You can\'t go that way.');
+    }
     if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
+    const blocked = this.zone.blocked(player, dir);
+    if (blocked) return player.send(blocked);
+    this.zone.beforeMove(player, from, this.rooms[from].exits[dir]);
     return this.moveTo(player, dir, `${player.character.name} leaves ${dir}.`);
   }
 

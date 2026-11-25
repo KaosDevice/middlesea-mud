@@ -9,6 +9,9 @@ module.exports = {
   AREA: 'grey',
   HALL: 'grey/hall',
   YARD: 'grey/yard',
+  FOG_EDGE: 'grey/fog-edge', // going east from here needs level 5
+  FOG: 'grey/fog', // the do-over is offered here; east leads out, one way
+  LEAVE_LEVEL: 5,
 
   // The first moment, for a new character on their cot.
   wake: [
@@ -110,6 +113,7 @@ module.exports = {
         study: 'Sefira taps the notice on the gatepost. "Read it."',
       },
       fight: { monster: 'grey/gorm' },
+      blocks: { dir: 'east', text: 'Gorm steps in front of the gate, grinning. "Not till we\'ve sorted out our bout!"' },
       sneak: 'You wait until Gorm turns to wave at someone across the yard, and slip along the wall behind him. By the time he turns back you are leaning on the gatepost.',
       talk: 'You ask Gorm what he wants. "A bout," he says, then sighs. "Mostly someone to say I\'m good at it." You tell him he looks very good at it. He beams and steps aside.',
       pray: 'You bow your head and pray for a way through. When you look up, Gorm has gone pink. "Can\'t fight someone who\'s praying," he mumbles, and steps aside.',
@@ -136,7 +140,150 @@ module.exports = {
       reward: 'grey/practice-sword',
       done: 'The practice sword rack has been sorted out.',
     },
+
+    // ---------- The Stores ----------
+    {
+      id: 'chit',
+      room: 'grey/stores',
+      worth: 'grey/crate-thief',
+      hint: 'The quartermaster won\'t hand out your free kit without a chit, and the chits have gone missing. A crate behind you is breathing. The ledger on the counter is open, and the quartermaster looks tired enough to be talked round.',
+      mentorHints: {
+        fight: 'Bora Krenn jerks a thumb at the breathing crate. "Thief. Flush him out."',
+        sneak: 'Nix murmurs, "Kit\'s on the shelf behind the counter. Sneak."',
+        talk: 'Oska Vranj says, "Say something to the quartermaster. Tired people want a reason to say yes."',
+        pray: 'Teodor Silvercoin says, "Pray. Quartermasters have consciences too."',
+        study: 'Sefira runs a finger down the open ledger. "Your name might be in here. Read it."',
+      },
+      fight: { monster: 'grey/crate-thief' },
+      sneak: 'While the quartermaster counts boots, you reach over the counter and lift a cap off the shelf. Nobody notices; the ledger will balance itself somehow.',
+      talk: 'You explain that the chits were stolen and that you\'ll vouch for yourself. The quartermaster sighs, writes "issued, no chit" in the ledger, and hands you a cap.',
+      pray: 'You murmur a prayer at the counter. The quartermaster glances up, looks embarrassed, and hands you a cap without another word.',
+      study: { read: ['ledger', 'book'], text: 'You read down the ledger and find your own name already there, marked "one cap, owed". You point at it. The quartermaster grunts and hands one over.' },
+      reward: 'common/leather-cap',
+      done: 'The quartermaster nods at you. Your kit has been issued. ("wear cap" to put it on.)',
+    },
+    {
+      id: 'grain',
+      room: 'grey/granary',
+      worth: 'grey/grain-rat',
+      hint: 'Rats have been at the grain sacks. You could deal with the rats, block their hole quietly, ask the cat-keeper next door for help, pray over the grain, or read the label on the tin by the door.',
+      mentorHints: {
+        fight: 'Bora Krenn says, "Rats. You know what to do."',
+        sneak: 'Nix points at a dark gap in the wall. "Their hole. Sneak over and block it."',
+        talk: 'Oska Vranj says, "The cat-keeper next door owes the quartermaster a favour. Say so."',
+        pray: 'Teodor Silvercoin says, "There\'s a saint for grain, I\'m sure. Pray."',
+        study: 'Sefira squints at the tin by the door. "There\'s a label. Read it."',
+      },
+      fight: { monster: 'grey/grain-rat' },
+      sneak: 'You creep along the sacks without a sound, find the rats\' hole, and wedge it shut with a brick. The scratching stops.',
+      talk: 'You call through to the cat-keeper next door. A moment later a large, bored cat strolls in, and the rats leave in a hurry.',
+      pray: 'You pray over the spilled grain. The rats go quiet, and when you look again, they have gone.',
+      study: { read: ['label', 'tin'], text: 'The label says: "Peppermint oil. Rats hate it. A few drops at the hole." You find the hole and do as it says. The rats leave in disgust.' },
+      done: 'The grain sacks are safe from the rats.',
+    },
+
+    // ---------- The Wilds ----------
+    {
+      id: 'wolf',
+      room: 'grey/campfire',
+      worth: 'grey/young-wolf',
+      hint: 'A young wolf keeps circling the campfire, too hungry to leave and too nervous to come close. You could fight it, slip away from it, talk to it calmly, pray, or read the hunters\' notes hanging on the post.',
+      mentorHints: {
+        fight: 'Bora Krenn says, "It\'s testing you. Show it teeth."',
+        sneak: 'Nix says, "Wolves follow what runs. Don\'t run. Sneak."',
+        talk: 'Oska Vranj says, "Animals hear the voice, not the words. Say something, low and steady."',
+        pray: 'Teodor Silvercoin says, "The wild has its gods too. Pray to them."',
+        study: 'Sefira taps the hunters\' notes. "Somebody has met this wolf before. Read them."',
+      },
+      fight: { monster: 'grey/young-wolf' },
+      sneak: 'You move away from the fire slowly, keeping low and never turning your back. The wolf loses interest and trots off into the grass.',
+      talk: 'You talk to the wolf, low and steady, about nothing at all. Its ears go back, then forward, and at last it lies down at the edge of the firelight and stays there, harmless.',
+      pray: 'You pray quietly to whatever watches the wild places. The wolf lifts its head as if it heard something else, and lopes off into the dark.',
+      study: { read: ['notes', 'hunters', 'book'], text: 'The hunters\' notes say: "Young wolves: throw them the pot scrapings. They come back, but they don\'t bite." You throw the scrapings. The wolf takes them and slinks off.' },
+      done: 'The young wolf keeps its distance from the fire now.',
+    },
+    {
+      id: 'herder',
+      room: 'grey/ridge',
+      worth: 'grey/boar',
+      hint: 'A herder is stuck up a thorn bush, held there by a bad-tempered boar. You could fight the boar, sneak the herder down behind it, call out to them, pray, or read the trail signs scratched on the stones.',
+      mentorHints: {
+        fight: 'Bora Krenn says, "Boar. Mind the tusks."',
+        sneak: 'Nix says, "Boars look forward. Sneak round behind."',
+        talk: 'Oska Vranj says, "The herder knows this boar. Say something to them and ask."',
+        pray: 'Teodor Silvercoin says, "Pray. Herders have been rescued by stranger things."',
+        study: 'Sefira crouches by the marked stones. "Trail signs. Read them."',
+      },
+      fight: { monster: 'grey/boar' },
+      sneak: 'You circle behind the boar while it glares at the bush, and help the herder down the far side without it noticing.',
+      talk: 'You call up to the herder, who shouts back that the boar hates whistling. You whistle. The boar snorts in disgust and wanders off.',
+      pray: 'You pray for the herder. The boar suddenly remembers something important elsewhere and trots away.',
+      study: { read: ['signs', 'marks', 'stones', 'trail'], text: 'The trail signs mark a boar\'s wallow to the east. You lead the boar there with a handful of acorns, and the herder climbs down.' },
+      reward: 'common/healing-draught',
+      rewardText: 'The grateful herder presses a healing draught into your hand.',
+      done: 'The herder is safe, and the boar has calmed down.',
+    },
+
+    // ---------- The Fog ----------
+    {
+      id: 'gatekeeper',
+      room: 'grey/fog-gate',
+      worth: 'grey/gatekeeper',
+      hint: 'The gatekeeper looks up from their slate. "Before the fog, everyone answers one question: who are you going to be?" You could prove it with a staff, slip past while they write, answer them, pray, or read what is chalked on the slate.',
+      mentorHints: {
+        fight: 'Bora Krenn says, "They\'ll want to see it. Show them."',
+        sneak: 'Nix says, "Gatekeepers write slowly. Sneak."',
+        talk: 'Oska Vranj says, "Just answer the question. Say it."',
+        pray: 'Teodor Silvercoin says, "Pray, and let them see you do it."',
+        study: 'Sefira cranes to see the slate. "The answer is written there. Read it."',
+      },
+      fight: { monster: 'grey/gatekeeper' },
+      sneak: 'You wait until the gatekeeper bends over the slate, then step past without a sound. "Hm," they say behind you, writing something down. "That\'s an answer too."',
+      talk: 'You tell the gatekeeper who you mean to be. They listen, nod, and write it on the slate. "Go on, then."',
+      pray: 'You bow your head and pray. The gatekeeper watches, then writes on the slate. "That\'s an answer," they say. "Go on."',
+      study: { read: ['slate'], text: 'The slate says: "Anyone who reads this has answered." The gatekeeper smiles and waves you on.' },
+      done: 'The gatekeeper nods to you as you pass.',
+    },
+    {
+      id: 'last-lesson',
+      room: 'grey/fog-edge',
+      worth: 'grey/shape',
+      hint: 'A shape stands in the path where the fog begins, and will not move. Your mentor watches to see what you do. A waystone by the path is carved with words.',
+      mentorHints: {
+        fight: 'Bora Krenn says, "Last lesson. Same as the first. Fists up."',
+        sneak: 'Nix says, "Last lesson. It can\'t stop what it can\'t see. Sneak."',
+        talk: 'Oska Vranj says, "Last lesson. Even this will listen. Say something."',
+        pray: 'Teodor Silvercoin says, "Last lesson. Pray, and mean it."',
+        study: 'Sefira says, "Last lesson. Read the waystone."',
+      },
+      fight: { monster: 'grey/shape' },
+      sneak: 'You step into the fog beside the path, and the shape stares at the place where you were. When you look back, it has gone.',
+      talk: 'You speak to the shape. It says nothing, but it listens, and when you finish it is no longer there.',
+      pray: 'You pray, and the shape thins like breath on a cold morning until there is nothing left.',
+      study: { read: ['waystone', 'stone', 'words'], text: 'The waystone reads: "What stands in the fog is what you bring to it." You read it aloud, and the shape is gone.' },
+      done: 'The path into the fog is clear.',
+    },
   ],
+
+  // ---------- Leaving through the fog ----------
+
+  // Walking east into the fog before level 5.
+  notReady: {
+    mentor: '{mentor} stops you with a hand on your arm. "Not yet. Back to the Wilds, and come back stronger. You need to be level 5."',
+    none: 'The fog pushes back at you like a wall. You are not ready. (You need to be level 5.)',
+  },
+  // Shown with "look" in the fog itself.
+  fogOffer: 'A voice in the fog asks, "Is this the life you want?" Walk on east into the city, one way only. Or type "start over" to go back to your cot at level 1 with nothing but a starting kit.',
+  startOverAsk: 'Starting over takes you back to level 1, empty-handed but for a starting kit, on your cot in the grey hall. Your tally starts again too. This can\'t be undone. Type "start over yes" if you are sure.',
+  startOverNotHere: 'Only in the fog can you start over.',
+  startOverDone: 'The fog closes in, and everything you were falls away like a dream.',
+  // Coming out of the fog into East Square.
+  arrive: [
+    'You walk on through the grey, and the grey thins. Cobbles appear under your feet, then walls, then a sky.',
+    'You are standing in a city square, with no fog anywhere behind you.',
+  ],
+  // {first} and {second} become "a warrior", "an ...", and so on.
+  offered: 'You have the makings of {first}, or perhaps {second}. The trainers of this city will know what to do with you.',
 
   // Messages for the task commands when nothing here needs them.
   nothing: {

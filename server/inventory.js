@@ -224,6 +224,7 @@ class Inventory {
       ch.inventory.push(item);
       player.send(`You pick up ${the(this.name(item))}.`);
       this.game.toRoom(ch.room, `${ch.name} picks up ${this.name(item)}.`, player);
+      if (this.game.zone) this.game.zone.onPickUp(player, item);
     }
     if (!here.length) this.floor.delete(ch.room);
     return this.game.save(player);
@@ -242,6 +243,17 @@ class Inventory {
     this.game.save(player);
     player.send(`You drop ${the(this.name(item))}.`);
     return this.game.toRoom(ch.room, `${ch.name} drops ${this.name(item)}.`, player);
+  }
+
+  // Put back any "floor:" item from the area files that is no longer
+  // lying in its room. Called when the world loads and when areas refill.
+  restock(rooms) {
+    for (const [id, room] of Object.entries(rooms)) {
+      for (const t of room.floor || []) {
+        const here = this.floor.get(id) || [];
+        if (!here.some((i) => i.t === t)) this.putOnFloor(id, { t });
+      }
+    }
   }
 
   putOnFloor(room, item) {

@@ -100,11 +100,14 @@ test('mistakes are caught, with the right file and line', () => {
 test('the real area files pass every check', () => {
   const { rooms, errors } = loadWorld(config.AREAS_DIR, config.START_ROOM);
   assert.deepEqual(errors, []);
-  assert.ok(rooms[config.START_ROOM], 'East Square exists');
-  // Every exit in the real files leads back the way it came.
+  assert.ok(rooms[config.START_ROOM], 'the starting room exists');
+  // Every exit in the real files leads back the way it came, except the
+  // way out through the fog, which is one way by design (step 7).
+  const oneWay = new Set(['grey/fog east']);
   const back = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
   for (const room of Object.values(rooms)) {
     for (const [dir, to] of Object.entries(room.exits)) {
+      if (oneWay.has(`${room.id} ${dir}`)) continue;
       assert.equal(rooms[to].exits[back[dir]], room.id, `${room.id} ${dir} leads back`);
     }
   }

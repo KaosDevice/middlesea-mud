@@ -2,8 +2,8 @@
 # explained. Claude's first draft of all the text, for the user to edit.
 # The mentors, the tasks and what people say live in server/zone-script.js.
 #
-# Half A: the Hall and the Yard. The Stores, the Wilds and the Fog come in
-# half B.
+# Five areas: the Hall, the Yard, the Stores, the Wilds and the Fog. The
+# fog leads out to East Square, one way only.
 
 area: grey
 name: The grey zone
@@ -49,11 +49,119 @@ room: yard-gate
 name: The Yard Gate
 light: normal
 terrain: city
-exits: west=yard
+exits: west=yard, east=stores
 description:
-  The yard narrows to a heavy wooden gate in the grey wall, closed for
-  now. A notice is nailed to the gatepost. Beyond the gate, people say,
-  are the Stores.
+  The yard narrows to a heavy wooden gate in the grey wall, standing
+  ajar. A notice is nailed to the gatepost. Beyond the gate, to the
+  east, are the Stores.
+
+# ---------- 3. The Stores ----------
+
+room: stores
+name: The Stores
+light: normal
+terrain: indoors
+exits: west=yard-gate, north=granary, east=wilds-path
+shop: the quartermaster's stores
+sells: common/dagger, common/club, common/staff, common/leather-cap, common/leather-boots, common/leather-jerkin, common/small-bag, common/healing-draught
+likes: thing
+refuses: ammo
+floor: whetstone, phrasebook
+description:
+  A long storeroom of grey shelves, stacked with folded blankets, boots
+  in pairs, caps, belts and plain weapons, all tagged and counted. A
+  quartermaster with spectacles on a string guards the counter and the
+  ledger that lies open on it. A door leads north to the granary, and a
+  wider one east, out to the Wilds.
+
+room: granary
+name: The Granary
+light: dim
+terrain: indoors
+exits: south=stores
+floor: lockpick
+description:
+  A dusty room of grain sacks stacked to the rafters, smelling of chaff
+  and mice. Several sacks have been chewed open and their grain spilled
+  across the floor. A tin by the door carries a painted label.
+
+# ---------- 4. The Wilds ----------
+
+room: wilds-path
+name: A Path into the Wilds
+light: sunlit
+terrain: wild
+exits: west=stores, east=campfire
+floor: primer
+description:
+  A path of beaten earth winds out across grey grassland under a grey
+  sky, between thorn bushes and lichen-covered stones. Hares bolt from
+  the grass as you pass.
+
+room: campfire
+name: The Campfire
+light: normal
+terrain: wild
+rest: campsite
+exits: west=wilds-path, north=ridge, south=standing-stone, east=fog-gate
+floor: prayer-book
+description:
+  A ring of stones around a fire that never quite goes out, with logs to
+  sit on and a blackened pot. A battered book of hunters' notes hangs
+  from a nail on a post. Resting here is quicker than anywhere else.
+
+room: ridge
+name: The Ridge
+light: sunlit
+terrain: wild
+exits: south=campfire
+description:
+  A low stony ridge with a long view over the grey grass. Bushes grow
+  thick along the top, and there are marks on the stones: someone has
+  been scratching trail signs here.
+
+room: standing-stone
+name: The Standing Stone
+light: normal
+terrain: wild
+menhir: yes
+exits: north=campfire
+description:
+  A single grey standing stone in a hollow of the grassland, taller than
+  a man and cold to the touch. Those who fall in the Wilds wake beside it.
+
+# ---------- 5. The Fog ----------
+
+room: fog-gate
+name: The Edge of the Wilds
+light: dim
+terrain: wild
+exits: west=campfire, east=fog-edge
+description:
+  The grass ends at a low stone arch with no wall on either side of it.
+  Beyond the arch, a bank of grey fog stands as still as a wall. A
+  gatekeeper in a grey cloak sits on a stool beneath it, a slate on
+  their knee.
+
+room: fog-edge
+name: The Fog's Edge
+light: dim
+terrain: wild
+exits: west=fog-gate, east=fog
+description:
+  The fog begins here, cold and close, swallowing the path a few steps
+  ahead. Shapes seem to move in it. A waystone carved with words stands
+  beside the path.
+
+room: fog
+name: In the Fog
+light: dark
+terrain: wild
+exits: west=fog-edge, east=east-square/east-square
+description:
+  Grey on every side, above and below. You can't see your own feet.
+  Somewhere ahead, faint and far, there are bells and the smell of wood
+  smoke and the sea. Once you walk on east, there is no coming back.
 
 # ---------- Monsters ----------
 
@@ -89,6 +197,87 @@ description:
   A rat grown fat on spilled porridge, with something wooden clamped in
   its teeth.
 
+monster: crate-thief
+name: a crate thief
+level: 2
+flags: yields
+keywords: thief, crate
+spawn: stores
+description:
+  A skinny young man hiding behind the crates with a fistful of paper
+  chits stuffed in his shirt, trying very hard to look like a crate.
+
+monster: grain-rat
+name: a grain rat
+level: 1
+kind: weak
+flags: animal
+keywords: rat, grain
+spawn: granary x2
+description:
+  A sleek brown rat, fat with stolen grain.
+
+monster: hare
+name: a scrawny hare
+level: 1
+kind: weak
+flags: animal
+keywords: hare
+spawn: wilds-path x3
+description:
+  A grey hare, all legs and ears, more bone than meat.
+
+monster: young-wolf
+name: a young wolf
+level: 3
+kind: weak
+flags: animal
+keywords: wolf, young
+spawn: campfire
+description:
+  A gangly young wolf circling the campfire, hungry and too curious for
+  its own good.
+
+monster: fox
+name: a grey fox
+level: 2
+flags: animal
+keywords: fox
+spawn: ridge x2
+description:
+  A grey fox with a white-tipped tail, watching you from the bushes.
+
+monster: boar
+name: a bad-tempered boar
+level: 3
+flags: animal
+keywords: boar
+spawn: ridge
+description:
+  A bristling boar with short tusks and a grudge, pawing the ground at
+  the foot of a thorn bush.
+
+monster: gatekeeper
+name: the gatekeeper
+level: 4
+flags: yields
+keywords: gatekeeper, keeper
+spawn: fog-gate
+description:
+  A gatekeeper in a grey cloak, hood up, with a slate on their knee and
+  a staff across their lap. Nobody gets past without being asked
+  something.
+
+monster: shape
+name: a shape in the fog
+level: 4
+flags: yields
+keywords: shape, fog
+spawn: fog-edge
+description:
+  Something tall and grey that is only half there, standing in the path
+  where the fog begins.
+
 # ---------- Items ----------
 
 item: practice-sword
@@ -101,3 +290,53 @@ keywords: sword, wooden, practice
 description:
   A sword-shaped piece of oak, darkened with handling and nicked all
   along its edge.
+
+# Items that nudge the tally (a half each) when picked up in the zone.
+
+item: whetstone
+name: a whetstone
+kind: thing
+nudges: fight
+value: 2 bits
+keywords: whetstone, stone
+description:
+  A flat grey stone worn hollow in the middle from sharpening blades.
+
+item: phrasebook
+name: a well-thumbed phrasebook
+kind: thing
+nudges: talk
+value: 3 bits
+keywords: phrasebook, book
+description:
+  "Greetings, Bargains and Apologies in Six Tongues." Many corners are
+  turned down, most of them in the apologies.
+
+item: lockpick
+name: a bent lockpick
+kind: thing
+nudges: sneak
+value: 3 bits
+keywords: lockpick, pick
+description:
+  A thin bent strip of steel. Someone dropped it in a hurry.
+
+item: primer
+name: a scholar's primer
+kind: thing
+nudges: study
+value: 3 bits
+keywords: primer, book
+description:
+  A small book of letters, numbers and the names of the stars, with
+  notes in the margins in three different hands.
+
+item: prayer-book
+name: a small prayer book
+kind: thing
+nudges: pray
+value: 3 bits
+keywords: prayer, book
+description:
+  A palm-sized book of prayers to many gods, its leather cover rubbed
+  smooth by thumbs.

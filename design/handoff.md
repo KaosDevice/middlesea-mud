@@ -20,13 +20,17 @@ packages.
 - **Build step 7 is split into three parts** (user agreed): 1 the zone
   and the tally, 2 classes and trainers, 3 stat raises and sneaking.
   **Part 1 was described and approved; half A (the Hall and the Yard) is
-  built and tested, not yet committed.** Decisions are in the notes,
+  built, tested, committed (`8cd2c88`) and backed up to Drive (verified).** Decisions are in the notes,
   section 4.3 ("Decided before build step 7, part 1") and 5.1 ("Decided
   before build step 7"). Code: `server/zone.js`, the zone's words in
   `server/zone-script.js`, rooms in `areas/grey-zone.txt`; new characters
-  start at `grey/hall` (config START_ROOM). Half B next: the Stores, the
-  Wilds (with the zone's menhir), the Fog, the other tasks (about 8 in
-  all), tally items, the level-5 check and the do-over.
+  start at `grey/hall` (config START_ROOM). **Half B (the Stores, the
+  Wilds with the zone's menhir, the Fog, eight tasks in all, tally items,
+  the level-5 check, the one-way exit to East Square and "start over") is
+  built and tested, not yet committed.** Classes offered are saved as
+  `zone.offered` when a character walks out of the fog; part 2 (classes
+  and trainers) uses them. Measured: tasks give 190 of the 400
+  experience needed for level 5; the rest comes from Wilds monsters.
 - Step 6: the user said "Go"
   on 24 November 2026, approved the healing prices ("Approve prices") and
   chose "Yes, costs the attack" for draughts in a fight. All in
@@ -112,7 +116,7 @@ packages.
   temple), `common.txt`
   (standard items), `proving-ground.txt` (hidden GM test area with a rat,
   wolf, bandit and beastman).
-- `test/`: `step1` to `step7a` tests, 111 in all, passing. Run `npm test`.
+- `test/`: `step1` to `step7b` tests, 122 in all, passing. Run `npm test`.
 - `sim/`: the combat simulator. `node sim/run.js --precast` must give
   fingerprint **77a0b5d6b593** unless combat numbers are deliberately
   changed. Also `diagnose.js`, `xp-curve.js`, `loot-money.js`, `pace.js`.
