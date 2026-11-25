@@ -490,16 +490,9 @@ class Combat {
     }
   }
 
-  // The stand-in for death until build step 6.
+  // Death itself (corpse, menhir, penalty) is in death.js.
   falls(player, killer) {
-    const ch = player.character;
-    player.send(`${cap(the(killer.name))} strikes you down. Everything goes dark...`);
-    this.game.toRoom(ch.room, `${ch.name} falls to ${the(killer.name)}!`, player);
-    this.disengage(player);
-    ch.hits = Math.ceil(pools(ch).hits / 2);
-    player.send('...and you wake in East Square, sore but alive, with half your Hits. (Proper death, at the menhirs, comes in build step 6.)');
-    this.game.moveTo(player, null, `${ch.name} is gone.`, this.game.startRoom);
-    this.game.prompt(player);
+    this.game.death.dies(player, killer);
   }
 
   // ---------- Time ----------

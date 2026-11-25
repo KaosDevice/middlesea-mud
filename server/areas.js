@@ -10,6 +10,8 @@
 //   light: sunlit | normal | dim | dark          (optional, default normal)
 //   terrain: city | indoors | wild | mine | tunnel  (optional, default city)
 //   rest: inn | campsite                          (optional: faster healing)
+//   menhir: yes                                   (optional: the dead return here)
+//   healer: <name>                                (optional: "heal" works here, for a fee)
 //   shop: <shop name>                             (optional: this room is a shop)
 //   sells: common/sword, common/shot x30          (x30: a stock that refills daily)
 //   likes: weapon, armour                         (pays 40% for these)
@@ -41,6 +43,7 @@
 //   armour: <number>        (armour value of one piece)
 //   shield: small | large   (shields only)
 //   capacity: <number>      (bags only: extra items you can carry)
+//   heals: <number>         (potions only: Hits it restores when drunk)
 //   level: <number>         (item level, default 1)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
 //   value: 2 moons 5 bits   (what it's worth)
@@ -102,7 +105,7 @@ function parseArea(text, file) {
     if (field === 'room') {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
-        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, exits: {}, exitLines: {}, description: [],
+        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, exits: {}, exitLines: {}, description: [],
         shop: null, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0,
       };
       rooms.push(room);
@@ -115,7 +118,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -148,6 +151,7 @@ function parseArea(text, file) {
           break;
         case 'armour':
         case 'level':
+        case 'heals':
         case 'capacity': {
           const v = Number(value);
           if (!Number.isInteger(v) || v < 0) err(n, `${field} must be a whole number, 0 or more.`);
@@ -238,6 +242,11 @@ function parseArea(text, file) {
         if (!REST.includes(value)) err(n, `Rest must be one of: ${REST.join(', ')}.`);
         else room.rest = value;
         break;
+      case 'menhir':
+        if (value !== 'yes' && value !== 'no') err(n, 'Menhir must be "yes" or "no".');
+        else room.menhir = value === 'yes';
+        break;
+      case 'healer': room.healer = value; break;
       case 'shop':
         room.shop = value;
         room.shopLine = n;
@@ -301,6 +310,7 @@ function parseArea(text, file) {
     if (t.kind === 'armour' && !t.slot) err(t.line, `Armour "${t.id}" needs a "slot:".`);
     if (t.kind === 'shield' && !t.shield) err(t.line, `Shield "${t.id}" needs "shield: small" or "shield: large".`);
     if (t.kind === 'bag' && !t.capacity) err(t.line, `Bag "${t.id}" needs a "capacity:".`);
+    if (t.kind === 'potion' && !t.heals) err(t.line, `Potion "${t.id}" needs a "heals:" number.`);
     while (t.description.length && t.description[t.description.length - 1] === '') t.description.pop();
     if (!t.description.length) err(t.line, `Item "${t.id}" has no description.`);
   }
@@ -343,6 +353,8 @@ function buildWorld(files, startRoom) {
         light: r.light,
         terrain: r.terrain,
         rest: r.rest,
+        menhir: r.menhir,
+        healer: r.healer,
         shop: null, // filled in below, once items are known
         description: r.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
         exits: {},
@@ -369,7 +381,7 @@ function buildWorld(files, startRoom) {
       const id = `${p.area.id}/${t.id}`;
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
-        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity,
+        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

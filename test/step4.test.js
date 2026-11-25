@@ -201,7 +201,7 @@ test('Will at 0 Hits keeps you up until the next hit; halflings get Lucky first'
   assert.equal(you.player.fight.atZero, true);
   a.dice.pcts.push(true); a.dice.ranges.push(2); // the next hit that lands drops you
   a.combat.monsterAttacks(beast, you.player);
-  assert.equal(you.player.character.room, 'east-square/east-square', 'the stand-in for death');
+  assert.equal(you.player.character.room, 'east-square/menhir', 'you die and wake at the first menhir');
 
   const b = arena('proving-ground/yard', { ancestry: 'halfling' });
   const me = b.join('Bor');
@@ -214,7 +214,10 @@ test('Will at 0 Hits keeps you up until the next hit; halflings get Lucky first'
   assert.equal(me.player.fight.luckyUsed, true);
 });
 
-test('the stand-in for death: wake in East Square with half your Hits', () => {
+// Step 6 replaced the stand-in (wake in East Square with half your Hits):
+// the proving ground has no route to a menhir, so you wake at the first
+// menhir, outside the East Gate, with a quarter. More in step6.test.js.
+test('falling in a fight: the fight ends and you wake at a menhir', () => {
   const a = arena('proving-ground/yard');
   const you = a.join('Ana');
   const beast = a.combat.spawn('proving-ground/beastman', 'proving-ground/yard');
@@ -223,12 +226,12 @@ test('the stand-in for death: wake in East Square with half your Hits', () => {
   you.player.character.hits = 1;
   a.dice.pcts.push(true, false); a.dice.ranges.push(5); // hit; the Will roll at 0 fails
   a.combat.monsterAttacks(beast, you.player);
-  assert.equal(you.player.character.room, 'east-square/east-square');
-  assert.equal(you.player.character.hits, 11, 'half of 22');
+  assert.equal(you.player.character.room, 'east-square/menhir');
+  assert.equal(you.player.character.hits, 6, 'a quarter of 22, rounded up');
   assert.equal(you.player.fight, null);
   assert.equal(beast.target, null);
   assert.equal(beast.hits, beast.maxHits, 'the monster catches its breath');
-  assert.match(you.text(), /wake in East Square/);
+  assert.match(you.text(), /You have died\.\nYou wake on the cold ground beside a standing stone/);
 });
 
 test('fleeing: a failed try costs your next action; success runs out an exit', () => {

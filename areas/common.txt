@@ -250,6 +250,18 @@ keywords: shield, kite
 description:
   A tall shield, painted with a clan mark worn half away.
 
+# ---------- Potions (build step 6; price approved by the user) ----------
+
+item: healing-draught
+name: a healing draught
+kind: potion
+heals: 10
+value: 2 moons
+keywords: draught, healing, potion
+description:
+  A stoppered clay vial of something green and bitter-smelling, sealed
+  with a dab of wax and a halfling's thumbprint.
+
 # ---------- Loot ----------
 
 item: wolf-pelt

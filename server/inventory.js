@@ -255,29 +255,46 @@ class Inventory {
     return this.getFromCorpse(player, 'all', word || 'corpse');
   }
 
+  // Your own corpse comes first; then a monster's. Another player's corpse
+  // can only be looted by its owner.
   getFromCorpse(player, what, from) {
     const ch = player.character;
     if (!/^corpse/.test(from.trim().toLowerCase())) return player.send(`You can only take things from a corpse.`);
+    const death = this.game.death;
+    const own = death.ownCorpsesHere(player)[0] || null;
     const corpses = this.game.combat.corpses.get(ch.room) || [];
-    const corpse = corpses.find((c) => c.coins || (c.items && c.items.length));
-    if (!corpses.length) return player.send('There is no corpse here.');
-    if (!corpse) return player.send(`${cap(corpses[0].name)} has nothing left on it.`);
+    const corpse = own || corpses.find((c) => c.coins || (c.items && c.items.length));
+    if (!corpse) {
+      const other = death.othersCorpseHere(player);
+      if (other) return player.send(`That is ${other.corpse.name}. Only ${other.owner.name} can loot it.`);
+      if (!corpses.length) return player.send('There is no corpse here.');
+      return player.send(`${cap(corpses[0].name)} has nothing left on it.`);
+    }
+    const result = this.takeFrom(player, corpse, what, own ? 'your corpse' : corpse.name);
+    if (own) death.tidy(player);
+    return result;
+  }
+
+  takeFrom(player, corpse, what, from) {
+    const ch = player.character;
     let took = false;
     if (what === 'all' && corpse.coins) {
       ch.coins += corpse.coins;
-      player.send(`You take ${I.formatMoney(corpse.coins)} from ${corpse.name}.`);
+      player.send(`You take ${I.formatMoney(corpse.coins)} from ${from}.`);
       corpse.coins = 0;
       took = true;
     }
-    const picks = what === 'all' ? [...corpse.items] : [this.findIn(corpse.items, what)].filter(Boolean);
+    // Bags first, so the room they give is there for everything else.
+    const isBag = (i) => { const t = this.t(i); return t && t.kind === 'bag' ? 0 : 1; };
+    const picks = what === 'all' ? [...corpse.items].sort((a, b) => isBag(a) - isBag(b)) : [this.findIn(corpse.items, what)].filter(Boolean);
     for (const item of picks) {
       if (!this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
       corpse.items.splice(corpse.items.indexOf(item), 1);
       ch.inventory.push(item);
-      player.send(`You take ${this.name(item)} from ${corpse.name}.`);
+      player.send(`You take ${this.name(item)} from ${from}.`);
       took = true;
     }
-    if (!took && what !== 'all') player.send(`${cap(corpse.name)} has no "${what}".`);
+    if (!took && what !== 'all') player.send(`${cap(from)} has no "${what}".`);
     if (took) this.game.toRoom(ch.room, `${ch.name} loots ${corpse.name}.`, player);
     return this.game.save(player);
   }
@@ -305,6 +322,7 @@ class Inventory {
     if (t.kind === 'armour') lines.push(`Armour ${I.armourValue(t)}, worn on the ${t.slot}.`);
     if (t.kind === 'shield') lines.push(`A ${t.shield} shield: +${I.SHIELDS[t.shield]} Defence.`);
     if (t.kind === 'bag') lines.push(`Lets you carry ${t.capacity} more items.`);
+    if (t.kind === 'potion') lines.push(`Heals ${t.heals} Hits when you "drink" it. In a fight, that costs your attack for the round.`);
     lines.push(`Item level ${t.level}, ${t.quality}. Worth about ${I.formatMoney(t.value * (t.kind === 'ammo' ? item.n || 1 : 1))}.`);
     return player.send(lines.join('\n'));
   }

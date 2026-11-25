@@ -7,6 +7,8 @@ const { garble, languageName } = require('./languages');
 const { Combat } = require('./combat');
 const { Inventory } = require('./inventory');
 const { Shops } = require('./shops');
+const { Death } = require('./death');
+const { Healing } = require('./healing');
 const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
@@ -38,6 +40,9 @@ const HELP = [
   'wear / wield / hold <item>: put it on or take it in hand. remove <item>: take it off.',
   'get <item>, get all: pick things up. drop <item>: put it down.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
+  'recover: once an hour, move your own corpse to East Square.',
+  'drink <potion>: drink a healing draught. In a fight it costs your attack that round.',
+  'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit.',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
@@ -66,12 +71,15 @@ class Game {
     this.rooms = rooms;
     this.startRoom = startRoom;
     this.kit = kit;
+    this.clock = clock;
     this.players = new Map(); // lower-case character name -> player
     this.inventory = new Inventory(this);
     this.inventory.setTemplates(items);
     this.shops = new Shops(this, accounts.store, clock);
     this.combat = new Combat(this, rng);
     this.combat.setWorld(monsters, spawns);
+    this.death = new Death(this);
+    this.healing = new Healing(this);
   }
 
   // Put a character into the world. send(text) delivers text to them;
@@ -110,6 +118,7 @@ class Game {
       this.inventory.setTemplates(world.items);
       this.combat.setWorld(world.monsters, world.spawns);
     }
+    this.death.roomsReplaced();
     for (const player of this.players.values()) {
       if (!rooms[player.character.room]) {
         player.character.room = this.startRoom;
@@ -230,6 +239,10 @@ class Game {
       case 'take': return this.inventory.get(player, rest);
       case 'drop': return this.inventory.drop(player, rest);
       case 'loot': return this.inventory.loot(player, rest);
+      case 'recover': return this.death.recover(player);
+      case 'heal': return this.healing.heal(player);
+      case 'drink':
+      case 'quaff': return this.healing.drink(player, rest);
       case 'exa':
       case 'examine': return this.inventory.examine(player, rest);
       case 'list': return this.shops.list(player);
@@ -253,8 +266,10 @@ class Game {
     const others = this.inRoom(player.character.room, player).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
+    lines.push(...this.healing.describeRoom(player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     lines.push(...this.combat.describeRoom(player, player.character.room));
+    lines.push(...this.death.describeRoom(player, player.character.room));
     lines.push(...this.inventory.describeFloor(player.character.room));
     player.send(lines.join('\n'));
   }
@@ -266,16 +281,16 @@ class Game {
   }
 
   // Move a player out of the room by an exit (or straight to a room), with
-  // the message the room they leave sees. Used by walking, fleeing and the
-  // stand-in for death.
-  moveTo(player, dir, leaveMessage, toRoom = null) {
+  // the message the room they leave sees (none if null) and, optionally,
+  // the one the room they reach sees. Used by walking, fleeing and dying.
+  moveTo(player, dir, leaveMessage, toRoom = null, arriveMessage = null) {
     const from = player.character.room;
     const to = toRoom || this.rooms[from].exits[dir];
-    this.toRoom(from, leaveMessage, player);
+    if (leaveMessage) this.toRoom(from, leaveMessage, player);
     player.character.room = to;
     this.save(player);
-    let arrival = `${player.character.name} arrives.`;
-    if (dir) {
+    let arrival = arriveMessage || `${player.character.name} arrives.`;
+    if (dir && !arriveMessage) {
       arrival = OPPOSITE[dir] === 'below' || OPPOSITE[dir] === 'above'
         ? `${player.character.name} arrives from ${OPPOSITE[dir]}.`
         : `${player.character.name} arrives from the ${OPPOSITE[dir]}.`;
@@ -290,10 +305,11 @@ class Game {
   gainExperience(player, amount) {
     const ch = player.character;
     if (!isReady(ch) || amount <= 0) return;
-    // Human Quick learners: +10% experience.
-    const total = ch.ancestry === 'human' ? Math.round(amount * 1.1) : amount;
+    // Halved for 30 minutes after dying; then human Quick learners: +10%.
+    const { amount: earned, halved } = this.death.experience(ch, amount);
+    const total = ch.ancestry === 'human' ? Math.round(earned * 1.1) : earned;
     ch.xp = (ch.xp || 0) + total;
-    player.send(`You gain ${total} experience.`);
+    player.send(`You gain ${total} experience${halved ? ' (halved: you died recently)' : ''}.`);
     while ((ch.level || 1) < R.LEVEL_CAP && ch.xp >= R.experienceToNext(ch.level || 1)) {
       ch.xp -= R.experienceToNext(ch.level || 1);
       this.setLevel(player, (ch.level || 1) + 1);
@@ -366,6 +382,7 @@ class Game {
       `Hits ${ch.hits}/${max.hits}${max.stamina ? `, Stamina ${ch.stamina}/${max.stamina}` : ''}${max.power ? `, Power ${ch.power}/${max.power}` : ''}`,
       `Traits: ${a.traits.map((t) => `${t.name} (${t.text})`).join('; ')}`,
       `Languages: ${(ch.languages || ['common']).map(languageName).join(', ')}. Speaking ${languageName(ch.speaking || 'common')}.`,
+      ...this.death.scoreLines(ch),
     ];
     return player.send(lines.join('\n'));
   }

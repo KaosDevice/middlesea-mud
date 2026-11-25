@@ -15,10 +15,21 @@ packages.
 
 - **Build steps 1 to 5 of 11 are built, tested and committed** (latest
   commit `6413df8`, backed up to Google Drive and verified).
-- **Build step 6 (death and healing) has been described to the user and is
-  waiting for their yes.** All eight of their step 6 decisions are saved in
-  `iron-torvah-notes.md` (search "Decided before build step 6"). That notes
-  change is **not yet committed**.
+- **Build step 6 (death and healing) is built and tested (both halves),
+  waiting for the user to try it and say "Commit".** The user said "Go"
+  on 24 November 2026, approved the healing prices ("Approve prices") and
+  chose "Yes, costs the attack" for draughts in a fight. All in
+  `iron-torvah-notes.md` (search "Decided before build step 6").
+- Built: `server/death.js` (corpses saved on the owner's character,
+  menhirs, half experience, `recover`), `server/healing.js` (`heal`,
+  `drink`/`quaff`), area-file lines `menhir: yes`, `healer: <name>` and
+  item `heals: <n>`, the menhir room east of the East Gate, the Temple of
+  Ilomadar **up** from East Square (all four flat exits were taken), and
+  healing draughts at Milena Kos's. Claude's small choices, told to the
+  user: no corpse if you carried nothing; one corpse per death; halving
+  and the quarter round up; `loot` takes bags first; `score` shows where
+  your corpse is; drinking at 0 Hits ends "standing by will alone"; if you
+  can't afford full temple healing you get what you can pay for.
 - The description given for step 6, in short: carried items and coins stay
   on your corpse (worn gear stays on you); the corpse never rots and only
   its owner can loot it; you return at the nearest menhir (counted in rooms
@@ -41,7 +52,7 @@ packages.
 3. Characters - done
 4. Combat - done (halves A and B)
 5. Items and money - done (halves A and B)
-6. **Death and healing - described, awaiting yes**
+6. **Death and healing - built and tested (halves A and B), not yet committed**
 7. The newbie zone (levels 1-5, mentors, the fog, classes and trainers;
    also the 2 stat raises every 5 levels, and sneaking for opening strikes)
 8. Quests
@@ -86,10 +97,11 @@ packages.
   `ancestries.js`, `languages.js`, `store.js`, `rng.js`, `config.js` (start
   room, starting kit).
 - `public/`: the web page (plain text with colour markers like `{red}..{/}`).
-- `areas/`: `east-square.txt` (17 rooms incl. 5 shops), `common.txt`
+- `areas/`: `east-square.txt` (19 rooms incl. 5 shops, the menhir and the
+  temple), `common.txt`
   (standard items), `proving-ground.txt` (hidden GM test area with a rat,
   wolf, bandit and beastman).
-- `test/`: `step1` to `step5b` tests, 77 in all, passing. Run `npm test`.
+- `test/`: `step1` to `step6b` tests, 98 in all, passing. Run `npm test`.
 - `sim/`: the combat simulator. `node sim/run.js --precast` must give
   fingerprint **77a0b5d6b593** unless combat numbers are deliberately
   changed. Also `diagnose.js`, `xp-curve.js`, `loot-money.js`, `pace.js`.

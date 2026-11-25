@@ -5,6 +5,7 @@
 # Exits to rooms in another area file are written area/room.
 # light: sunlit, normal, dim or dark. terrain: city, indoors, wild, mine or tunnel.
 # rest: inn or campsite (optional) makes healing three times as fast.
+# menhir: yes (optional) makes the room a menhir, where the dead return.
 
 area: east-square
 name: East Square and the east gate
@@ -13,23 +14,50 @@ room: east-square
 name: East Square
 light: sunlit
 terrain: city
-exits: north=trainers-row, east=east-gate, south=pig-and-shield, west=harbour-road
+exits: north=trainers-row, east=east-gate, south=pig-and-shield, west=harbour-road, up=temple
 description:
   A wide cobbled square just inside the low east wall of the lower city.
   Painted signs for trainers and traders hang from the stone houses
   around it, and carts of split firewood rattle through on their way in
   for the winter. Above the rooftops the mountain rises grey and close.
+  Worn steps climb from one corner to a small temple.
 
 room: east-gate
 name: The East Gate
 light: sunlit
 terrain: city
-exits: west=east-square
+exits: west=east-square, east=menhir
 description:
   The only gate in the east wall: a squat stone arch with heavy timber
   doors, folded back for the day. Militia in dark wool watch the road
   beyond, which runs out across the tundra towards the beast wastes.
   The wind through the arch smells of snow that hasn't fallen yet.
+
+# Build step 6: the first menhir. Claude's draft description.
+room: menhir
+name: The Menhir Outside the Gate
+light: sunlit
+terrain: wild
+menhir: yes
+exits: west=east-gate
+description:
+  A few dozen paces beyond the East Gate, a single standing stone rises
+  from the frozen turf beside the road, taller than two men and grey with
+  lichen. Nobody remembers who raised it. The militia on the gate keep a
+  wary eye on it, and on whoever stumbles away from it gasping.
+
+# Build step 6: paid healing. Claude's draft description.
+room: temple
+name: The Temple of Ilomadar
+light: dim
+terrain: indoors
+healer: Sister Hester
+exits: down=east-square
+description:
+  A small, plain hall at the top of the steps, cold despite the braziers.
+  Pallets line one wall for those too hurt to stand. Sister Hester moves
+  between them in grey robes, and a bowl by the door waits for coins:
+  the temple asks a copper bit for every wound it closes.
 
 room: pig-and-shield
 name: The Pig and Shield
@@ -146,9 +174,10 @@ light: normal
 terrain: indoors
 exits: north=net-menders-street
 shop: Milena Kos's apothecary
+sells: common/healing-draught
 likes: thing
 refuses: weapon, armour, shield, ammo, bag
 description:
   Bunches of drying herbs hang from every beam, and jars of murky
   liquids line the shelves. A small sign by the door reads: "Healing
-  and potions soon. Pelts and herbs bought now."
+  draughts sold. Pelts and herbs bought."

@@ -586,6 +586,17 @@ Deferred: come back to this later (after names and culture in 1.6).
     next level = 10 x level x kills, with 2, 3, 4, 5 kills for levels 1–4
     (about 30 minutes of kills to level 5), then 5 + 2 x level. Table in
     combat-numbers-draft.md, section 15.
+  - **Go-ahead for step 6 (24 November 2026):** "Go", in answer to the
+    summary that included Claude's addition: if no menhir can be reached
+    on foot from where you die (e.g. the GM proving ground), you return at
+    the first menhir, outside the East Gate.
+  - **Healing prices approved (24 November 2026, "Approve prices"):**
+    Sister Hester heals for 1 copper bit per Hit restored; Milena Kos's
+    healing draught heals 10 Hits at once, costs 2 silver moons and takes
+    one carrying slot.
+  - **Draughts in a fight (24 November 2026):** "Yes, costs the attack":
+    you can drink one mid-fight, and your basic attack is skipped that
+    round.
 
 ### 5.2 Classes or skills
 
