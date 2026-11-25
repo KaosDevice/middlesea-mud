@@ -27,6 +27,7 @@ function validate(script, world) {
   for (const [id, p] of Object.entries(script.people || {})) {
     if (!p.name || !Array.isArray(p.keywords) || !p.keywords.length) errors.push(`Person "${id}" needs a name and keywords.`);
     if (!rooms[p.room]) errors.push(`Person "${id}" stands in "${p.room}", which isn't a room.`);
+    if (p.onlyFor && !(script.quests || {})[p.onlyFor]) errors.push(`Person "${id}" is only there for quest "${p.onlyFor}", which doesn't exist.`);
   }
   for (const [id, q] of Object.entries(script.quests || {})) {
     const where = `Quest "${id}"`;
@@ -87,8 +88,12 @@ class Quests {
 
   // ---------- Looking ----------
 
-  peopleIn(roomId) {
-    return Object.entries(this.script.people).filter(([, p]) => p.room === roomId);
+  // People in a room. Someone with "onlyFor" is only there for characters
+  // on that quest (Dusa, waiting below the Serpent Stones).
+  peopleIn(roomId, ch = null) {
+    return Object.entries(this.script.people)
+      .filter(([, p]) => p.room === roomId)
+      .filter(([, p]) => !p.onlyFor || (ch && this.state(ch).active[p.onlyFor]));
   }
 
   // The step you're on in a quest, or null once it's time to go back.
@@ -109,9 +114,17 @@ class Quests {
   }
 
   describeRoom(player, roomId) {
-    const lines = this.peopleIn(roomId).map(([, p]) => p.here);
+    const lines = this.peopleIn(roomId, player.character).map(([, p]) => p.here);
     for (const { step } of this.tasksHere(player.character, roomId)) if (step.hint) lines.push(step.hint);
     return lines;
+  }
+
+  // A task that blocks a way ("blocks: { dir, text }") while it's the step
+  // you're on: the reason you can't go that way, or null.
+  blocked(player, dir) {
+    const ch = player.character;
+    const hit = this.tasksHere(ch, ch.room).find(({ step }) => step.blocks && step.blocks.dir === dir);
+    return hit ? hit.step.blocks.text : null;
   }
 
   // ---------- Offers and taking quests ----------
@@ -130,10 +143,10 @@ class Quests {
       .map(([id]) => id);
   }
 
-  findPerson(roomId, word) {
+  findPerson(roomId, word, ch = null) {
     const w = String(word || '').trim().toLowerCase();
     if (!w) return null;
-    const here = this.peopleIn(roomId);
+    const here = this.peopleIn(roomId, ch);
     const hit = here.find(([id, p]) => id === w || p.keywords.includes(w))
       || here.find(([, p]) => p.keywords.some((k) => k.startsWith(w)) || p.name.toLowerCase().startsWith(w));
     return hit ? hit[0] : null;
@@ -143,7 +156,7 @@ class Quests {
   // grey zone's mentors can answer instead.
   talk(player, word) {
     const ch = player.character;
-    const pid = this.findPerson(ch.room, word);
+    const pid = this.findPerson(ch.room, word, ch);
     if (!pid) return false;
     const person = this.script.people[pid];
     const st = this.state(ch);
@@ -151,12 +164,12 @@ class Quests {
     // Handing in: a quest of theirs with every step done.
     const ready = Object.keys(st.active).find((id) => this.quest(id).giver === pid && !this.current(ch, id));
     if (ready) { this.handIn(player, ready); return true; }
-    // A "talk to this person" step.
-    const talkStep = Object.keys(st.active).find((id) => {
+    // "Talk to this person" steps (one talk finishes all of them).
+    const talkSteps = Object.keys(st.active).filter((id) => {
       const s = this.current(ch, id);
       return s && s.type === 'talk' && s.person === pid;
     });
-    if (talkStep) { this.advance(player, talkStep); return true; }
+    if (talkSteps.length) { for (const id of talkSteps) this.advance(player, id); return true; }
     const offers = this.available(ch, pid);
     if (offers.length) {
       player.offer = { person: pid, room: ch.room, ids: offers };

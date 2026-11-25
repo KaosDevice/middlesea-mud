@@ -1,0 +1,188 @@
+# The western road, beyond the menhir outside the West Gate: the patrol
+# area for levels 5 to 10 (build step 8, half B). Claude's draft, approved
+# by the user on 25 November 2026 (design/quests-draft.md). Bandits closer
+# to town, beasts further out; the Serpent Stones for Fire Master Harg's
+# story. No menhir and no campsite out here.
+
+area: west-road
+name: The western road
+
+room: tundra-road
+name: The Tundra Road
+light: sunlit
+terrain: wild
+exits: east=west-square/menhir, north=shanties, south=frost-fields, west=waystation
+description:
+  The road runs west from the city in two frozen ruts, the low wall at
+  your back and open country ahead: grey grass, black rock and a sky
+  that goes on for ever. Huts lean against the wall to the north; to the
+  south lie the last farmed fields.
+
+room: shanties
+name: The Wallside Shanties
+light: sunlit
+terrain: wild
+exits: south=tundra-road
+description:
+  Huts and lean-tos of driftwood and old sailcloth crowd against the
+  outside of the wall, where people who can't pay city rent make do.
+  Smoke leaks from every gap. Somebody is always watching from a doorway.
+
+room: frost-fields
+name: Frost Fields
+light: sunlit
+terrain: wild
+exits: north=tundra-road, west=cliff-path
+description:
+  The last farmed strips before the tundra, ploughed into ridges and now
+  hard with frost. Fresh mounds of dark earth are dotted across them,
+  and in places a whole row of winter roots has been dragged under.
+
+room: waystation
+name: The Old Waystation
+light: sunlit
+terrain: wild
+exits: east=tundra-road, north=wolf-hollow, south=cliff-path, west=watchtower
+description:
+  A roofless stone waystation where carts once changed horses, its
+  trough cracked by frost. Paths leave it in every direction: north into
+  a hollow, south towards the sea, and west along the road.
+
+room: wolf-hollow
+name: Wolf Hollow
+light: normal
+terrain: wild
+exits: south=waystation, west=bandit-gully
+description:
+  A sheltered dip in the land, out of the wind, where the grass is
+  flattened into beds and the ground is scattered with gnawed bones.
+  Some of them are goat bones. Not all of them.
+
+room: cliff-path
+name: The Cliff Path
+light: sunlit
+terrain: wild
+exits: north=waystation, east=frost-fields, west=spider-scree
+description:
+  A path along the cliff top, high above the grey sea. Gulls hang in the
+  wind below you, and the turf at the edge is riddled with burrows.
+
+room: watchtower
+name: The Old Watchtower
+light: normal
+terrain: wild
+exits: east=waystation, north=bandit-gully, south=spider-scree, west=serpent-stones
+description:
+  An old stone tower, half its top fallen in, kept as a militia outpost.
+  A brazier burns at the door, and a slate nailed beside it lists who
+  has passed this way. West of here the road fades into the tundra.
+
+room: bandit-gully
+name: Bandit Gully
+light: normal
+terrain: wild
+exits: east=wolf-hollow, south=watchtower
+description:
+  A narrow gully out of sight of the road, with a cold campfire, a heap
+  of stolen sacks and a lookout rock at the top. Someone has carved a
+  rude picture of the militia into it.
+
+room: spider-scree
+name: Spider Scree
+light: normal
+terrain: wild
+exits: north=watchtower, east=cliff-path
+description:
+  A slope of loose grey stones strung from rock to rock with frosted
+  web, thick as rope in places. Things hang in the web, wrapped tight.
+
+room: serpent-stones
+name: The Serpent Stones
+light: sunlit
+terrain: wild
+exits: east=watchtower, down=serpent-vault
+description:
+  A ring of tall leaning pillars, older than the city, carved all over
+  with coiling shapes that are hard to look at for long. In the middle,
+  a stairway goes down into the dark under a carved arch.
+
+room: serpent-vault
+name: Under the Serpent Stones
+light: dark
+terrain: tunnel
+exits: up=serpent-stones
+description:
+  A low vault cut from the rock, cold as a cellar in winter. In the
+  middle stands a stone altar with a shallow fire-bowl in its top and a
+  ring of runes round its rim. The bowl is full of grey ash.
+
+# ---------- Monsters (all wait to be attacked; see design/quests-draft.md) ----------
+
+monster: footpad
+name: a footpad
+level: 4
+keywords: footpad, thief
+loot: common/dagger 10%
+spawn: shanties x3
+description:
+  A thin figure in a patched hood, one hand never far from a knife.
+
+monster: burrower
+name: a frost burrower
+level: 5
+flags: animal
+keywords: burrower
+spawn: frost-fields x2, cliff-path x2
+description:
+  A fat, pale, blind thing the size of a dog, with digging claws and a
+  mouth full of flat yellow teeth, half out of a fresh mound of earth.
+
+monster: grey-wolf
+name: a grey wolf
+level: 6
+flags: fast, hunter, gun-shy, animal
+keywords: wolf, grey
+loot: common/wolf-pelt 50%
+spawn: wolf-hollow x2
+description:
+  A big grey wolf in its full winter coat, watching you without blinking.
+
+monster: tundra-bandit
+name: a tundra bandit
+level: 7
+keywords: bandit
+loot: common/dagger 15%, common/leather-jerkin 10%
+spawn: bandit-gully x2
+description:
+  A hard-faced bandit in layers of stolen furs, with a short axe in one
+  hand and a bow across the back.
+
+monster: tundra-spider
+name: a tundra spider
+level: 8
+flags: animal
+keywords: spider
+spawn: spider-scree x2
+description:
+  A spider with a body the size of a shield, white-furred against the
+  frost, hanging very still in its web.
+
+monster: web-mother
+name: the web-mother
+level: 8
+flags: animal
+keywords: web-mother, spider, mother
+spawn: serpent-stones
+description:
+  A spider as big as a pony, squatting in a nest of web that fills the
+  stairway down. Smaller spiders crawl over its back.
+
+monster: cinder-wight
+name: a cinder-wight
+level: 9
+keywords: wight, cinder
+spawn: serpent-vault
+description:
+  A crouching shape of grey ash and frost, the size of a man, that
+  smells of cold smoke. Where it touches the altar, the stone is rimed
+  with ice.

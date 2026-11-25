@@ -395,7 +395,7 @@ class Game {
       return player.send(lying || 'You can\'t go that way.');
     }
     if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
-    const blocked = this.zone.blocked(player, dir);
+    const blocked = this.zone.blocked(player, dir) || this.quests.blocked(player, dir);
     if (blocked) return player.send(blocked);
     // Walking normally gives you away (use "sneak <direction>").
     this.stealth.reveal(player, 'You step out of hiding.');

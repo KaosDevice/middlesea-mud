@@ -972,6 +972,14 @@ Square and tribe lands aren't built (step 9). Not yet decided (all open):
   story quest restarts from the beginning and abandoning a patrol doesn't
   start its wait; new monsters use the existing level and kind rules,
   measured in the simulator first; "talk" works on quest givers anywhere.
+- **Half B draft approved (25 November 2026):** "Approve, build it", to
+  `design/quests-draft.md` as drafted: the 11 rooms west of the menhir,
+  the 7 monsters (all waiting to be attacked), Vorta's three patrols (100
+  experience and 5, 6 and 7 silver moons), Harg's story "The Cold Altar"
+  (500 experience, 3 gold towers, a mail shirt), and Claude's five
+  additions listed there. Measured with `node sim/half-b.js`.
+- **Shanties' name (25 November 2026):** the user questioned "Wall-Foot"
+  and picked "The Wallside Shanties".
 - **Where Fire Master Harg is found:** "A new small temple": a Temple of
   Krakatal (a forge-shrine) near West Square, one or two rooms.
 

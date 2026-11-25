@@ -115,15 +115,16 @@ test('the practice quests check out, and mistakes are caught', () => {
   assert.match(errors, /stands in "nowhere\/at-all", which isn't a room/);
 });
 
-test('Vorta and Harg in the real game: seen with "look", and nothing to offer until half B', () => {
+test('Vorta and Harg in the real game: seen with "look", and only answer where they stand', () => {
+  // (Until half B they had nothing to offer; their quests are tested in step8b.)
   const w = world();
   w.game.quests.setScript(realScript);
   w.ch.room = 'west-square/west-gate';
   assert.match(w.say('look'), /Captain Tyrus Vorta of the militia stands in the gateway/);
-  assert.match(w.say('talk vorta'), /"Nothing for you today," says Captain Vorta/);
+  assert.match(w.say('talk vorta'), /Captain Vorta looks you over/);
   w.ch.room = 'west-square/krakatal-temple';
   assert.match(w.say('look'), /The Forge-Shrine of Krakatal[\s\S]*Fire Master Harg, high priest of Krakatal/);
-  assert.match(w.say('talk harg'), /The fire will tell me when I need you/);
+  assert.match(w.say('talk harg'), /Krakatal's fire burns for anyone willing to work/);
   assert.match(w.say('talk vorta'), /no one here called "vorta"/, 'givers only answer where they stand');
 });
 

@@ -13,9 +13,9 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 7 are done.** The last Drive backup is `1523b93`
-  (the West Gate fix; verified: checksums, a clone of the bundle, the
-  checker, both simulator runs and all 174 tests).
+- **Build steps 1 to 8 are done.** The last Drive backup is `8ccf21d`
+  (step 8 half A; verified: checksums, a clone of the bundle, the
+  checker, both simulator runs and all 184 tests).
 - **The fast start is built** (25 November 2026, fourth chat): on the cot,
   accounts with a level 5+ character (and GMs) can type `fast start`: six
   questions (one per task before the Fog) and a mentor question set the
@@ -43,11 +43,21 @@ packages.
   (people and quests, empty until half B); `npm run check-areas` also
   checks the quests. Tests: `test/step8a.test.js` (practice quests in the
   proving ground; 184 tests in all).
-- **Next: step 8 half B:** about 10 rooms beyond the menhir (levels 5 to
-  10, monsters 4 to 9), three daily patrols for Vorta, Harg's story
-  quest (about level 8, more than one way through). First show the user
-  the room list, monster list, all the quest text and the reward numbers
-  (with simulator results) for approval, then build.
+- **Step 8 half B is built** (so step 8 is done), as approved in
+  `design/quests-draft.md`: `areas/west-road.txt`, 11 rooms west of the
+  menhir (Tundra Road, the Wallside Shanties, Frost Fields, Old Waystation,
+  Wolf Hollow, Cliff Path, Old Watchtower, Bandit Gully, Spider Scree,
+  the Serpent Stones and the vault under them); 7 monsters, levels 4 to
+  9, none attacking on sight (two at once win only 7-10% in the
+  simulator). Vorta's daily patrols: The Shanty Watch, Burrowers in the
+  Frost Fields, The Western Round (100 xp and 5/6/7 moons). Harg's story,
+  The Cold Altar (500 xp, 3 towers, a mail shirt), with Corporal Danek
+  and Dusa Broznez (only there while you're on the quest). Engine
+  additions: `onlyFor` people, one talk finishing every talk step for
+  that person, and task `blocks` (the web stops you going down until the
+  stairway task is done). Measured with `node sim/half-b.js`. Tests:
+  `test/step8b.test.js` (192 tests in all).
+- **Next: build step 9, the wider world**, described to the user first.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -115,7 +125,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 7. The newbie zone, classes and trainers, stat raises, sneaking - done
    including the fast start (`8cd2c88`, `cf347fc`, `8ddacd1`, `97842fc`,
    `3d4d137`)
-8. Quests - next
+8. Quests - done
 9. The wider world (old mines, tundra, tribe lands, beast wastes)
 10. Screens (map, bars, hotkeys; then the GM screen)
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
@@ -162,6 +172,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   tuning log, known gaps (14), experience curve (15), loot money (16), the
   full skill lists measured (18), fixes tried (19) and chosen (20), hiding
   (21).
+- `design/quests-draft.md`: step 8 half B as approved (rooms, monsters,
+  quest text, rewards, simulator results).
 - `server/`: the game. `index.js` web server; `game.js` commands;
   `combat.js` fights; `combat-rules.js` shared formulas (with the
   simulator); `inventory.js`, `items.js`, `shops.js`; `death.js` (corpses,
@@ -175,18 +187,20 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   renamed rooms).
 - `public/`: the web page (plain text with colour markers like `{red}..{/}`).
 - `areas/`: `west-square.txt` (21 rooms: West Square and streets, 5 shops,
-  the menhir, the temple, the trainers, the Forge-Shrine of Krakatal), `grey-zone.txt` (13 rooms: the
-  newbie zone), `common.txt` (standard items), `proving-ground.txt` (5
-  rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west` and `step8a`, 184 tests, all passing. `npm test`.
+  the menhir, the temple, the trainers, the Forge-Shrine of Krakatal),
+  `west-road.txt` (11 rooms beyond the menhir: the patrol area, levels
+  5 to 10), `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
+  (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a` and `step8b`, 192 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
   - `node sim/run.js --precast --skills` (full class skills, holy
     warriors, the four fixes) gives **c7e9389a5421**.
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
-    measures hiding; also `diagnose.js`, `xp-curve.js`, `loot-money.js`,
-    `pace.js`.
+    measures hiding; `node sim/half-b.js` measures the western road's
+    monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
+    `loot-money.js`, `pace.js`.
 - `data/` (not in git): save files with password hashes; `shops.json`.
 
 ## Commands for the user

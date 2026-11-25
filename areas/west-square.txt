@@ -41,7 +41,7 @@ name: The Menhir Outside the Gate
 light: sunlit
 terrain: wild
 menhir: yes
-exits: east=west-gate
+exits: east=west-gate, west=west-road/tundra-road
 description:
   A few dozen paces beyond the West Gate, a single standing stone rises
   from the frozen turf beside the road, taller than two men and grey with

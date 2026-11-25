@@ -22,4 +22,4 @@ if (questErrors.length) {
 }
 const files = require('../server/areas').readAreaFiles(dir);
 const count = (o) => Object.keys(o).length;
-console.log(`All good: ${count(files)} area file(s), ${count(rooms)} rooms, ${count(monsters)} monsters, ${count(items)} items, ${count(questScript.people)} quest givers, ${count(questScript.quests)} quests.`);
+console.log(`All good: ${count(files)} area file(s), ${count(rooms)} rooms, ${count(monsters)} monsters, ${count(items)} items, ${count(questScript.people)} quest people, ${count(questScript.quests)} quests.`);
