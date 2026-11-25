@@ -23,8 +23,9 @@ packages.
   questions for anything the notes don't settle. After that, **build step
   8: quests**, also described first.
 - This handoff and the document corrections made with it (design doc,
-  notes, combat draft, classes draft) were written after `3d4d137` and are
-  **not committed yet**; they go in with the next "Commit".
+  notes, combat draft, classes draft) were committed after `3d4d137`, in
+  `ba1625b` and this line's fix. The latest Drive backup is `3d4d137`
+  (code unchanged since; only documents).
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
