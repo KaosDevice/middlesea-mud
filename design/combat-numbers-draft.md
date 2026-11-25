@@ -582,3 +582,30 @@ even goal (80%), since halving their first new skill costs them there;
 warriors and scouts beat tougher monsters too often at high levels (as
 in the tuned run before any new skills); mages stay weak; priests dip
 around level 25.
+
+## 21. Hiding, measured (25 November 2026)
+
+Build step 7, part 3. `node sim/hide.js`: rogues and scouts with their
+full skills, fighting seen (starting at far) or from hiding (the opening
+strike: +20% to hit, double damage), starting at melee or at close. Win %
+against even / yellow / red (2000 fights each, seed 12345):
+
+| | Seen | Hidden, start in melee | Hidden, start at close |
+|---|---|---|---|
+| Rogue, level 5 | 94 / 18 / 0 | 97 / 28 / 1 | 94 / 18 / 0 |
+| Rogue, level 15 | 80 / 32 / 4 | 87 / 42 / 8 | 77 / 29 / 5 |
+| Rogue, level 25 | 89 / 59 / 26 | 93 / 69 / 36 | 89 / 58 / 27 |
+| Rogue, level 40 | 99 / 92 / 79 | 99 / 94 / 86 | 98 / 91 / 79 |
+| Scout, level 5 | 100 / 89 / 36 | 100 / 81 / 30 | 100 / 91 / 42 |
+| Scout, level 15 | 97 / 70 / 32 | 93 / 60 / 23 | 97 / 74 / 34 |
+| Scout, level 25 | 98 / 86 / 62 | 97 / 80 / 53 | 99 / 88 / 69 |
+| Scout, level 40 | 99 / 97 / 91 | 98 / 93 / 86 | 99 / 97 / 91 |
+
+- A hand-weapon fighter gains from starting in melee; a bow user loses
+  their range there, and gains from starting at close instead.
+- Claude's draft hide chance, **40% + 3% per Dexterity point over 10 +
+  your level (5% to 95%), +15% with an ancestry bonus where it applies**,
+  gives the test rogue and scout 63% at level 5, 82% at 15 and 95% from
+  25 on (78%, 95%, 95% with an ancestry bonus). Approved by the user on
+  25 November 2026 ("Yes, build part 3"), with the opening strike starting
+  in melee with a hand weapon and at close with a bow or gun.

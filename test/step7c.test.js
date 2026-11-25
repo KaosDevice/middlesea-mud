@@ -137,7 +137,7 @@ test('skills: what you know, and what is still to learn with prices', () => {
   assert.match(out, /Level 35: Iron stance, for 12 gold towers\./);
   const r = arrived('east-square/sokol-locks', { offered: ['rogue', 'scout'] });
   r.say('join');
-  assert.match(r.say('skills'), /Hide \(none\): .*\(Not usable yet\.\)/);
+  assert.match(r.say('skills'), /Hide \(none\): .* Type "hide"\./, 'usable since step 7, part 3');
 });
 
 test('learn: at your own trainer, at the right level, for the price', () => {

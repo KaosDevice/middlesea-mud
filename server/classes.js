@@ -100,7 +100,6 @@ class Classes {
     ch.stamina = Math.min(ch.stamina || 0, max.stamina);
     const lines = [c.welcome, `You are now ${a(c.name)}${god ? ` of ${GODS[god].name}` : ''}.`];
     lines.push(`You learn: ${list(learned.map((s) => SKILLS[s].name), 'and')}.`);
-    if (learned.some((s) => SKILLS[s].soon)) lines.push('(Hide can\'t be used yet: sneaking comes soon.)');
     lines.push('Type "skills" to see them and how to use them.');
 
     // A god's faithful put away any melee weapon their god doesn't allow.
@@ -135,6 +134,7 @@ class Classes {
       let how = '';
       if (k.soon) how = ' (Not usable yet.)';
       else if (k.timing === 'passive') how = ' (Always on.)';
+      else if (k.timing === 'command') how = ` Type "${k.verb}".`;
       else how = k.pool === 'power' ? ` Type "cast ${k.verb}".` : ` Type "${k.verb}".`;
       lines.push(`  ${k.name} (${k.cost}): ${k.effect}${how}`);
     }

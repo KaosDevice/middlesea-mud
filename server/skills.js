@@ -89,6 +89,7 @@ class Skills {
     const id = this.find(ch, word);
     if (!id) return player.send(`You don't know a skill called "${word}".`);
     const skill = SKILLS[id];
+    if (id === 'hide') return this.game.stealth.hide(player);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
     if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));

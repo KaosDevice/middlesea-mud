@@ -51,7 +51,21 @@ packages.
   Evade and Dirty trick take your round at 10% each, Quick shot once per
   fight, holy warriors' Spirit bonus to Defence, Kindle free. Skills-run
   fingerprint now `c7e9389a5421`. Known gaps left: rogues at 15, high-level
-  warriors and scouts, mages, priests around 25. Classes offered are saved as
+  warriors and scouts, mages, priests around 25. **Part 2 is committed
+  (`97842fc`) and backed up to Drive.**
+- **Step 7, part 3 (stat raises and sneaking): the user's eight answers
+  are in the notes (5.2, "Decided before build step 7, part 3"). Hiding
+  measured with `node sim/hide.js` (combat draft section 21). The user
+  said "Yes, build part 3" (hide chance and Claude's five additions in
+  the notes). **Both halves are built and tested, not committed:** half A
+  stat raises (`raise <stat> <stat>`, `server/raises.js`); half B hiding
+  and sneaking (`hide`, `sneak <direction>`, `server/stealth.js`; opening
+  strike starts in melee with a hand weapon, at close with a bow or gun;
+  attack-on-sight monsters ignore the hidden; speaking or walking
+  normally gives you away).
+- **Left in step 7:** the fast start (a short questionnaire for accounts
+  with a level 5+ character), which the user put "Later, after classes".
+  It needs describing first. Classes offered are saved as
   `zone.offered` when a character walks out of the fog; part 2 (classes
   and trainers) uses them. Measured: tasks give 190 of the 400
   experience needed for level 5; the rest comes from Wilds monsters.
@@ -140,7 +154,7 @@ packages.
   temple), `common.txt`
   (standard items), `proving-ground.txt` (hidden GM test area with a rat,
   wolf, bandit and beastman).
-- `test/`: `step1` to `step7d` tests, 150 in all, passing. Run `npm test`.
+- `test/`: `step1` to `step7f` tests, 163 in all, passing. Run `npm test`.
 - `sim/`: the combat simulator. `node sim/run.js --precast` must give
   fingerprint **77a0b5d6b593** unless combat numbers are deliberately
   changed. `node sim/run.js --precast --skills` (full class skills, holy

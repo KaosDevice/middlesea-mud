@@ -161,6 +161,7 @@ class Zone {
     if (ch.room !== S.FOG) return player.send(S.startOverNotHere);
     if (!/^yes$/i.test(String(rest || '').trim())) return player.send(S.startOverAsk);
     game.combat.disengage(player);
+    if (game.raises) game.raises.undoAll(ch); // spent stat raises are taken back
     game.setLevel(player, 1);
     ch.xp = 0;
     ch.inventory = [];

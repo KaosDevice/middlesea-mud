@@ -159,7 +159,10 @@ function fight(player, monsters, rng, opts = {}) {
         let mod = t.dist === 2 ? 10 : 0;
         const quick = p.cls === 'scout' && has(25) && stam(T.quickCost) && !(T.quickOnce && quickUsed);
         if (p.cls === 'scout' && stam(3) && !(quick && T.quickNoAim)) { p.stam -= 3; mod += 15; }
-        playerHits(t, w, mod, 1);
+        // An opening strike from hiding works with a bow too (as in the game).
+        let mult = 1;
+        if (opening) { mod += 20; mult = 2; opening = false; }
+        playerHits(t, w, mod, mult);
         if (quick && t.hits > 0 && stam(T.quickCost)) { p.stam -= T.quickCost; quickUsed = true; playerHits(t, w, (t.dist === 2 ? 10 : 0) + T.quickMod, 1); }
       } else if (t.dist > 0) {
         t.dist--;

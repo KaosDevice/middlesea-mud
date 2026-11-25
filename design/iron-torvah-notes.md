@@ -685,6 +685,34 @@ November 2026, the user's picks)**
   - Holy warriors add their Spirit bonus to Defence, as priests do.
   - Krakatal's Kindle doesn't use your round.
 
+**Decided before build step 7, part 3 (stat raises and sneaking; 25
+November 2026, the user's picks)**
+- **Same stat twice:** "Two different stats": each raise is +1 to two
+  different stats.
+- **Highest a stat can go:** "25".
+- **Saving raises:** "Save them; back-pay owed ones": raises wait until
+  you spend them, and characters already at level 5 or more get the
+  raises they're owed.
+- **Who can hide:** "Rogues and scouts only": those with the Hide skill.
+  The ancestry +15% bonuses apply to them.
+
+- **Hide chance:** "Claude drafts, sim-tests": a Dexterity-based chance,
+  checked in the simulator and shown to the user before building.
+- **What breaks hiding:** attacking, speaking, and walking normally (all
+  three picked). Not picked: others noticing you as they come in.
+- **Attack-on-sight monsters:** "Yes, they don't see you": they leave a
+  hidden player alone.
+- **Sneaking:** "A roll each move": each "sneak <direction>" step rolls the
+  same chance as hiding; fail and you're seen.
+- **Part 3 go-ahead (25 November 2026):** "Yes, build part 3", including
+  Claude's hide chance (40% + 3% per Dexterity point over 10 + your
+  level, 5% to 95%, +15% with an ancestry bonus where it applies) and
+  Claude's five additions: an opening strike starts in melee with a hand
+  weapon and at close with a bow or gun; a failed "hide" can be tried
+  again; other players don't see you while you're hidden; "start over"
+  undoes spent stat raises; in the grey zone a plain "sneak" still
+  solves tasks for everyone.
+
 ### 5.3 Combat
 
 Interview started 24 November 2026.

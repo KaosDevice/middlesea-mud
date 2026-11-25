@@ -12,6 +12,8 @@ const { Healing } = require('./healing');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Classes } = require('./classes');
 const { Skills } = require('./skills');
+const { Raises } = require('./raises');
+const { Stealth } = require('./stealth');
 const { SKILLS } = require('./class-data');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
@@ -53,9 +55,11 @@ const HELP = [
   'stand: get up.',
   'talk <someone>: talk to a mentor. follow <someone>: choose your mentor (once).',
   'sneak, pray, read <something>: other ways to solve a problem in the grey zone.',
+  'hide: (rogues and scouts) hide; your next "kill" is a strike from hiding. sneak <direction>: move while hidden.',
   'start over: in the fog only, go back to level 1 and begin the grey zone again.',
   'join: at a trainer, take up their class (priests and holy warriors name a god: join krakatal).',
   'skills: what your class knows and can still learn. learn <skill>: at your trainer.',
+  'raise <stat> <stat>: spend a stat raise (every 5 levels): +1 to two different stats.',
   'cast <spell> [target]: cast a spell (cast firebolt rat). Moves use their own word: heavy, bash, aim...',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
@@ -100,6 +104,8 @@ class Game {
     this.zone = new Zone(this);
     this.classes = new Classes(this);
     this.skills = new Skills(this);
+    this.raises = new Raises(this);
+    this.stealth = new Stealth(this);
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -149,6 +155,8 @@ class Game {
     if (!old) this.toRoom(character.room, `${character.name} appears.`, player);
     send(`Welcome to Iron Torvah, ${character.name}. Type "help" for commands.`);
     if (zoneLines.length) send(zoneLines.join('\n'));
+    // Stat raises waiting to be spent, including older characters' back pay.
+    for (const line of this.raises.scoreLines(character)) send(line);
     this.look(player);
     this.prompt(player);
     return player;
@@ -303,13 +311,22 @@ class Game {
       case 'recover': return this.death.recover(player);
       case 'cast':
       case 'use': return this.useSkill(player, rest);
+      case 'raise': return this.raises.raise(player, rest);
       case 'join': return this.classes.join(player, rest);
       case 'skills': return this.classes.skills(player);
       case 'learn': return this.classes.learn(player, rest);
       case 'stand': return this.zone.stand(player);
       case 'talk': return this.zone.talk(player, rest.replace(/^to\s+/i, ''));
       case 'follow': return this.zone.follow(player, rest);
-      case 'sneak': return this.zone.sneak(player);
+      case 'hide': return this.stealth.hide(player);
+      case 'sneak': {
+        // "sneak <direction>" moves hidden; a plain "sneak" solves grey-zone
+        // tasks, for everyone.
+        const d = DIR_ALIASES[rest.toLowerCase()] || (DIRECTIONS.includes(rest.toLowerCase()) ? rest.toLowerCase() : null);
+        if (d) return this.stealth.sneak(player, d);
+        if (rest) return player.send(`"${rest}" isn't a direction. Sneak north, east, south, west, up or down.`);
+        return this.zone.sneak(player);
+      }
       case 'pray': return this.zone.pray(player);
       case 'read': return this.zone.read(player, rest);
       case 'start':
@@ -338,13 +355,15 @@ class Game {
   look(player) {
     const room = this.rooms[player.character.room];
     const exits = DIRECTIONS.filter((d) => room.exits[d]);
-    const others = this.inRoom(player.character.room, player).map((p) => p.character.name);
+    // Hidden players aren't seen by others.
+    const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
     lines.push(...this.healing.describeRoom(player.character.room));
     lines.push(...this.classes.describeRoom(player, player.character.room));
     lines.push(...this.zone.describeRoom(player, player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
+    if (player.hidden) lines.push('You are hidden.');
     lines.push(...this.combat.describeRoom(player, player.character.room));
     lines.push(...this.death.describeRoom(player, player.character.room));
     lines.push(...this.inventory.describeFloor(player.character.room));
@@ -360,6 +379,8 @@ class Game {
     if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
     const blocked = this.zone.blocked(player, dir);
     if (blocked) return player.send(blocked);
+    // Walking normally gives you away (use "sneak <direction>").
+    this.stealth.reveal(player, 'You step out of hiding.');
     this.zone.beforeMove(player, from, this.rooms[from].exits[dir]);
     return this.moveTo(player, dir, `${player.character.name} leaves ${dir}.`);
   }
@@ -367,12 +388,17 @@ class Game {
   // Move a player out of the room by an exit (or straight to a room), with
   // the message the room they leave sees (none if null) and, optionally,
   // the one the room they reach sees. Used by walking, fleeing and dying.
-  moveTo(player, dir, leaveMessage, toRoom = null, arriveMessage = null) {
+  // quiet: nobody sees you go or come (sneaking).
+  moveTo(player, dir, leaveMessage, toRoom = null, arriveMessage = null, { quiet = false } = {}) {
     const from = player.character.room;
     const to = toRoom || this.rooms[from].exits[dir];
-    if (leaveMessage) this.toRoom(from, leaveMessage, player);
+    if (leaveMessage && !quiet) this.toRoom(from, leaveMessage, player);
     player.character.room = to;
     this.save(player);
+    if (quiet) {
+      this.look(player);
+      return this.combat.onEnter(player);
+    }
     let arrival = arriveMessage || `${player.character.name} arrives.`;
     if (dir && !arriveMessage) {
       arrival = OPPOSITE[dir] === 'below' || OPPOSITE[dir] === 'above'
@@ -398,6 +424,8 @@ class Game {
       ch.xp -= R.experienceToNext(ch.level || 1);
       this.setLevel(player, (ch.level || 1) + 1);
       player.send(`You have reached level ${ch.level}!`);
+      const raise = this.raises.levelLine(ch);
+      if (raise) player.send(raise);
     }
     this.save(player);
   }
@@ -424,6 +452,7 @@ class Game {
   say(player, words) {
     const said = String(words || '').trim();
     if (!said) return player.send('Say what?');
+    this.stealth.reveal(player, 'Speaking gives you away. You are no longer hidden.');
     const lang = player.character.speaking || 'common';
     const name = player.character.name;
     if (lang === 'common') {
@@ -467,6 +496,7 @@ class Game {
       `Hits ${ch.hits}/${max.hits}${max.stamina ? `, Stamina ${ch.stamina}/${max.stamina}` : ''}${max.power ? `, Power ${ch.power}/${max.power}` : ''}`,
       `Traits: ${a.traits.map((t) => `${t.name} (${t.text})`).join('; ')}`,
       `Languages: ${(ch.languages || ['common']).map(languageName).join(', ')}. Speaking ${languageName(ch.speaking || 'common')}.`,
+      ...this.raises.scoreLines(ch),
       ...this.classes.scoreLines(ch, player),
       ...this.zone.scoreLines(ch),
       ...this.death.scoreLines(ch),

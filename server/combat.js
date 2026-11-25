@@ -71,9 +71,10 @@ class Combat {
       room: roomId, target: null, slot,
     };
     this.monsters.add(m);
-    // An aggressive monster appearing next to someone attacks them.
+    // An aggressive monster appearing next to someone attacks them (not
+    // anyone hidden: they don't see them).
     if (t.flags.includes('aggressive')) {
-      const victim = this.game.inRoom(roomId).find((p) => isReady(p.character));
+      const victim = this.game.inRoom(roomId).find((p) => isReady(p.character) && !p.hidden);
       if (victim) this.ambush(victim, m);
     }
     return m;
@@ -130,9 +131,10 @@ class Combat {
     if (!wasFighting) player.fight.roundIn = 2; // a moment to react
   }
 
-  // A player arrives in a room: aggressive monsters there attack.
+  // A player arrives in a room: aggressive monsters there attack, unless
+  // the player is hidden (the user's choice: they don't see you).
   onEnter(player) {
-    if (!isReady(player.character)) return;
+    if (!isReady(player.character) || player.hidden) return;
     for (const m of this.monstersIn(player.character.room)) {
       if (m.flags.includes('aggressive') && !m.target) this.ambush(player, m);
     }
@@ -158,12 +160,16 @@ class Combat {
     const m = this.find(player.character.room, word);
     if (!m) return player.send(`You don't see "${word}" here.`);
     const wasFighting = this.inFight(player);
-    // Opening strike from hiding: the fight starts in melee, and the first
-    // blow gets +20% to hit and double damage. Nothing makes a player
-    // hidden yet; sneaking comes with classes (rogues and scouts, step 7).
+    // Opening strike from hiding ("hide", rogues and scouts): the first
+    // blow gets +20% to hit and double damage. The fight starts in melee
+    // with a hand weapon, at close with a bow or a loaded gun (the user's
+    // choice; a bow loses its range in melee). Fights you start otherwise
+    // begin at far.
     const fromHiding = !wasFighting && player.hidden;
     player.hidden = false;
-    this.engage(player, m, fromHiding ? 0 : 2); // fights you start begin at far
+    const ranged = this.game.inventory.weapon(player.character, 'ranged');
+    const shooting = ranged && (!ranged.firearm || this.game.inventory.shots(player.character) > 0);
+    this.engage(player, m, fromHiding ? (shooting ? 1 : 0) : 2);
     player.fight.target = m;
     if (setup) setup(player.fight);
     if (wasFighting) return player.send(`You turn your attention to ${the(m.name)}.`);

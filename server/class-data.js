@@ -12,8 +12,8 @@
 //   long   - takes your turn and lands at the end of the round; a hit
 //            while you're casting may spoil it (the Power is spent)
 //   passive - always on
-// precast: may be used outside a fight. "soon" marks a skill that isn't
-// built yet (Hide comes with sneaking, in part 3).
+//   command - has its own command (Hide: "hide", "sneak <direction>")
+// precast: may be used outside a fight.
 
 const SKILLS = {
   'heavy-blow': { name: 'Heavy blow', pool: 'stamina', amount: 4, verb: 'heavy', timing: 'next', effect: 'Your next attack does +50% damage, at -10% to hit.' },
@@ -21,7 +21,7 @@ const SKILLS = {
   'two-weapons': { name: 'Two weapons', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'An off-hand attack each round with a second one-handed weapon (no shield).' },
   cleave: { name: 'Cleave', pool: 'stamina', amount: 5, verb: 'cleave', timing: 'next', effect: 'Your next hit also strikes a second foe in melee.' },
   'iron-stance': { name: 'Iron stance', pool: 'stamina', amount: 6, verb: 'stance', timing: 'free', effect: 'Blows against you are reduced by 2 more for 5 rounds.' },
-  hide: { name: 'Hide', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'Hide, and open a fight with a strike from hiding.', soon: true },
+  hide: { name: 'Hide', pool: null, amount: 0, verb: 'hide', timing: 'command', effect: 'Hide out of a fight; your next "kill" is a strike from hiding (+20% to hit, double damage). "sneak <direction>" moves you hidden.' },
   'dirty-trick': { name: 'Dirty trick', pool: 'stamina', amount: 3, verb: 'trick', timing: 'action', effect: 'Your target is -10% to hit for 3 rounds. Takes your round; in melee.' },
   evade: { name: 'Evade', pool: 'stamina', amount: 5, verb: 'evade', timing: 'action', effect: '+10% to your Defence for 3 rounds. Takes your round.' },
   'precise-strike': { name: 'Precise strike', pool: 'stamina', amount: 4, verb: 'precise', timing: 'next', effect: 'Your next attack has +20% chance of a critical blow.' },
