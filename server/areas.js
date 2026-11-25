@@ -13,6 +13,7 @@
 //   menhir: yes                                   (optional: the dead return here)
 //   healer: <name>                                (optional: "heal" works here, for a fee)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
+//   trainer: warrior | rogue | scout | mage | priest | holy warrior   (optional: that class's trainer is here)
 //   shop: <shop name>                             (optional: this room is a shop)
 //   sells: common/sword, common/shot x30          (x30: a stock that refills daily)
 //   likes: weapon, armour                         (pays 40% for these)
@@ -62,6 +63,7 @@ const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
 const REST = ['inn', 'campsite'];
 const MONSTER_KINDS = ['weak', 'ordinary', 'tough', 'named'];
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study']; // the grey zone's five
+const CLASS_IDS = Object.keys(require('./class-data').CLASSES);
 // aggressive: attacks on sight. fast: closes two range bands a round.
 // hunter: may follow you when you flee. gun-shy: may run from firearms.
 // animal: carries no coins. harmless: never hits back (practice dummies).
@@ -109,7 +111,7 @@ function parseArea(text, file) {
     if (field === 'room') {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
-        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
+        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
         shop: null, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0,
       };
       rooms.push(room);
@@ -255,6 +257,10 @@ function parseArea(text, file) {
         else room.menhir = value === 'yes';
         break;
       case 'healer': room.healer = value; break;
+      case 'trainer':
+        if (!CLASS_IDS.includes(value)) err(n, `Trainer must be one of: ${CLASS_IDS.join(', ')}.`);
+        else room.trainer = value;
+        break;
       case 'floor':
         room.floor = value.split(',').map((s) => s.trim()).filter(Boolean);
         room.floorLine = n;
@@ -367,6 +373,7 @@ function buildWorld(files, startRoom) {
         rest: r.rest,
         menhir: r.menhir,
         healer: r.healer,
+        trainer: r.trainer,
         floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
         description: r.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),

@@ -1,0 +1,189 @@
+// Classes and trainers (build step 7, part 2, half A): "join" at a
+// trainer (with a god for priests and holy warriors), "skills", "learn",
+// and the gods' weapon rules. Using the moves and spells in a fight comes
+// in half B. The data is in class-data.js.
+//
+// A character's class is saved as className ("warrior"), god ("krakatal",
+// priests and holy warriors only), caster (arcane, divine or holy: which
+// pools they have) and skills (a list of skill ids).
+const { CLASSES, GODS, SKILLS, PRICES, JOIN_LEVEL } = require('./class-data');
+const { pools } = require('./characters');
+const I = require('./items');
+
+const a = (w) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
+const list = (words, joiner = 'or') => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} ${joiner} ${words[words.length - 1]}`);
+
+class Classes {
+  constructor(game) {
+    this.game = game;
+  }
+
+  trainerHere(roomId) {
+    const room = this.game.rooms[roomId];
+    return room && room.trainer && CLASSES[room.trainer] ? room.trainer : null;
+  }
+
+  // The classes this character may join: the two offered when they came
+  // out of the fog. GMs may join any (for testing).
+  offered(player) {
+    if (player.account && player.account.gm) return Object.keys(CLASSES);
+    const z = player.character.zone;
+    return (z && Array.isArray(z.offered)) ? z.offered : [];
+  }
+
+  // A class's skills, in order, with the god's gift filled in.
+  skillsFor(classId, godId) {
+    const c = CLASSES[classId];
+    if (!c) return [];
+    return c.skills
+      .map(([level, id]) => ({ level, id: id === 'gift' ? (GODS[godId] ? GODS[godId].gift : null) : id }))
+      .filter((s) => s.id && SKILLS[s.id]);
+  }
+
+  // ---------- Looking ----------
+
+  describeRoom(player, roomId) {
+    const id = this.trainerHere(roomId);
+    if (!id) return [];
+    const c = CLASSES[id];
+    const ch = player.character;
+    const lines = [`${c.trainer} trains ${c.name}s here.`];
+    if (ch.className === id) lines.push('Type "skills" to see what you know, and "learn <skill>" when you\'re ready for more.');
+    else if (!ch.className && this.offered(player).includes(id)) lines.push(c.god ? this.godHint() : `Type "join" to become ${a(c.name)}.`);
+    return lines;
+  }
+
+  godHint() {
+    const gods = Object.entries(GODS).map(([gid, g]) => `"join ${gid}" (${g.of})`);
+    return `To join, name the god you will serve: ${list(gods)}.`;
+  }
+
+  scoreLines(ch, player) {
+    if (ch.className) {
+      const g = ch.god && GODS[ch.god];
+      return g ? [`You serve ${g.name}, god of ${g.of}.`] : [];
+    }
+    const offer = player ? this.offered(player) : [];
+    if (!offer.length || (player && player.account && player.account.gm && !(ch.zone && ch.zone.offered))) return [];
+    return [`No class yet. You could become ${list(offer.map(a))}: find ${offer.length > 1 ? 'their trainers' : 'the trainer'} near East Square.`];
+  }
+
+  // ---------- join ----------
+
+  join(player, rest) {
+    const game = this.game;
+    const ch = player.character;
+    const id = this.trainerHere(ch.room);
+    if (!id) return player.send('There\'s no trainer here to join.');
+    const c = CLASSES[id];
+    if (ch.className) return player.send(ch.className === id ? `You are already ${a(c.name)}.` : `You are ${a(ch.className)}, and that's for life.`);
+    if ((ch.level || 1) < JOIN_LEVEL) return player.send(`${c.trainer} shakes their head. "Come back at level ${JOIN_LEVEL}."`);
+    const offer = this.offered(player);
+    if (!offer.includes(id)) {
+      return player.send(`${c.trainer} looks you over. "Not for you, I think."${offer.length ? ` (You could become ${list(offer.map(a))}.)` : ''}`);
+    }
+    let god = null;
+    if (c.god) {
+      const w = String(rest || '').trim().toLowerCase();
+      god = Object.keys(GODS).find((g) => g === w || GODS[g].name.toLowerCase() === w);
+      if (!god) return player.send(this.godHint());
+    }
+
+    // Join, for good.
+    ch.className = id;
+    ch.god = god;
+    ch.caster = c.caster;
+    const learned = this.skillsFor(id, god).filter((s) => s.level <= JOIN_LEVEL).map((s) => s.id);
+    ch.skills = learned;
+    const max = pools(ch);
+    ch.power = max.power; // a new caster starts with a full Power pool
+    ch.stamina = Math.min(ch.stamina || 0, max.stamina);
+    const lines = [c.welcome, `You are now ${a(c.name)}${god ? ` of ${GODS[god].name}` : ''}.`];
+    lines.push(`You learn: ${list(learned.map((s) => SKILLS[s].name), 'and')}.`);
+    if (learned.some((s) => SKILLS[s].soon)) lines.push('(Hide can\'t be used yet: sneaking comes soon.)');
+    lines.push('Using your skills in a fight comes soon. Type "skills" to see them.');
+
+    // A god's faithful put away any melee weapon their god doesn't allow.
+    for (const slot of ['main', 'off']) {
+      const item = ch.equipment && ch.equipment[slot];
+      const t = item && game.inventory.t(item);
+      if (t && !this.mayWield(ch, t)) {
+        delete ch.equipment[slot];
+        if (game.inventory.fits(ch, [item])) ch.inventory.push(item);
+        else game.inventory.putOnFloor(ch.room, item);
+        lines.push(`${GODS[god].name}'s faithful don't fight with ${game.inventory.name(item)}, so you put it away.`);
+      }
+    }
+    game.save(player);
+    game.toRoom(ch.room, `${ch.name} joins ${c.trainer} as ${a(c.name)}.`, player);
+    return player.send(lines.join('\n'));
+  }
+
+  // ---------- skills and learn ----------
+
+  skills(player) {
+    const ch = player.character;
+    if (!ch.className) {
+      const offer = this.offered(player);
+      return player.send(`You have no class yet, so no skills.${offer.length ? ` You could become ${list(offer.map(a))}.` : ''}`);
+    }
+    const known = ch.skills || [];
+    const all = this.skillsFor(ch.className, ch.god);
+    const lines = [`Your skills as ${a(ch.className)}:`];
+    for (const s of all.filter((x) => known.includes(x.id))) {
+      const k = SKILLS[s.id];
+      lines.push(`  ${k.name} (${k.cost}): ${k.effect}${k.soon ? ' (Not usable yet.)' : ''}`);
+    }
+    const later = all.filter((x) => !known.includes(x.id));
+    if (later.length) {
+      lines.push(`Still to learn, from ${CLASSES[ch.className].trainer}:`);
+      for (const s of later) {
+        const k = SKILLS[s.id];
+        lines.push(`  Level ${s.level}: ${k.name}, for ${I.formatMoney(PRICES[s.level] || 0)}. ${k.effect}`);
+      }
+    }
+    return player.send(lines.join('\n'));
+  }
+
+  learn(player, word) {
+    const game = this.game;
+    const ch = player.character;
+    if (!ch.className) return player.send('You have no class yet. Find a trainer and "join" first.');
+    if (this.trainerHere(ch.room) !== ch.className) return player.send(`Only ${CLASSES[ch.className].trainer} can teach you, at their own place.`);
+    const w = String(word || '').trim().toLowerCase();
+    if (!w) return player.send('Learn what? Type "skills" to see what\'s left.');
+    const known = ch.skills || [];
+    const all = this.skillsFor(ch.className, ch.god);
+    const s = all.find((x) => x.id === w || SKILLS[x.id].name.toLowerCase() === w)
+      || all.find((x) => x.id.startsWith(w) || SKILLS[x.id].name.toLowerCase().startsWith(w));
+    if (!s) return player.send(`${a(ch.className).replace(/^./, (x) => x.toUpperCase())} has no skill called "${word}".`);
+    const k = SKILLS[s.id];
+    if (known.includes(s.id)) return player.send(`You already know ${k.name}.`);
+    if ((ch.level || 1) < s.level) return player.send(`${k.name} is taught from level ${s.level}.`);
+    const price = PRICES[s.level] || 0;
+    game.inventory.setUp(ch);
+    if (ch.coins < price) return player.send(`${k.name} costs ${I.formatMoney(price)}, and you have ${I.formatMoney(ch.coins)}.`);
+    ch.coins -= price;
+    ch.skills = [...known, s.id];
+    game.save(player);
+    return player.send(`${CLASSES[ch.className].trainer} teaches you ${k.name}${price ? `, for ${I.formatMoney(price)}` : ''}. ${k.effect}`);
+  }
+
+  // ---------- The gods' weapon rules ----------
+
+  // May this character hold this item? Priests and holy warriors may only
+  // fight hand to hand with their god's weapons; bows and firearms are
+  // open to everyone.
+  mayWield(ch, t) {
+    if (!ch.god || !GODS[ch.god] || !t || t.kind !== 'weapon') return true;
+    if (I.WEAPON_TYPES[t.weapon] && I.WEAPON_TYPES[t.weapon].place === 'ranged') return true;
+    return GODS[ch.god].weapons.includes(t.weapon);
+  }
+
+  godWeaponsText(ch) {
+    const g = GODS[ch.god];
+    return `${g.name}'s faithful fight only with ${list(g.weapons.map((w) => `${w}s`), 'and')} (or bows and guns).`;
+  }
+}
+
+module.exports = { Classes };

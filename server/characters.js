@@ -79,15 +79,22 @@ function buildCharacter(build) {
 }
 
 // Pools. Before a class is chosen (level 5) everyone has Hits and Stamina;
-// casters swap Stamina for Power when they choose their class.
+// casters (mages: arcane, priests: divine) swap Stamina for Power when they
+// choose their class. Holy warriors keep full Stamina and get a smaller
+// Power pool: half of (Spirit + level), rounded down (the user's choice).
 function pools(ch) {
   const level = ch.level || 1;
   const caster = ch.caster === 'arcane' || ch.caster === 'divine';
+  const holy = ch.caster === 'holy';
+  // Dawn elves' City arcana: +2 Power once they have a Power pool.
+  const arcana = ch.ancestry === 'dawn-elf' ? 2 : 0;
+  let power = 0;
+  if (caster) power = (ch.caster === 'arcane' ? ch.stats.int : ch.stats.spi) + level + arcana;
+  else if (holy) power = Math.floor((ch.stats.spi + level) / 2) + arcana;
   return {
     hits: ch.stats.str + ch.stats.hea + level,
     stamina: caster ? 0 : ch.stats.str + ch.stats.hea + level,
-    // Dawn elves' City arcana: +2 Power once they become casters.
-    power: !caster ? 0 : (ch.caster === 'arcane' ? ch.stats.int : ch.stats.spi) + level + (ch.ancestry === 'dawn-elf' ? 2 : 0),
+    power,
   };
 }
 

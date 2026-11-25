@@ -10,6 +10,7 @@ const { Shops } = require('./shops');
 const { Death } = require('./death');
 const { Healing } = require('./healing');
 const { Zone, tally, classesOffered } = require('./zone');
+const { Classes } = require('./classes');
 const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
@@ -48,6 +49,8 @@ const HELP = [
   'talk <someone>: talk to a mentor. follow <someone>: choose your mentor (once).',
   'sneak, pray, read <something>: other ways to solve a problem in the grey zone.',
   'start over: in the fog only, go back to level 1 and begin the grey zone again.',
+  'join: at a trainer, take up their class (priests and holy warriors name a god: join krakatal).',
+  'skills: what your class knows and can still learn. learn <skill>: at your trainer.',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
@@ -89,6 +92,7 @@ class Game {
     this.death = new Death(this);
     this.healing = new Healing(this);
     this.zone = new Zone(this);
+    this.classes = new Classes(this);
   }
 
   // Where someone stranded (their room gone) is put: the Hall while in
@@ -267,6 +271,9 @@ class Game {
       case 'drop': return this.inventory.drop(player, rest);
       case 'loot': return this.inventory.loot(player, rest);
       case 'recover': return this.death.recover(player);
+      case 'join': return this.classes.join(player, rest);
+      case 'skills': return this.classes.skills(player);
+      case 'learn': return this.classes.learn(player, rest);
       case 'stand': return this.zone.stand(player);
       case 'talk': return this.zone.talk(player, rest.replace(/^to\s+/i, ''));
       case 'follow': return this.zone.follow(player, rest);
@@ -303,6 +310,7 @@ class Game {
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
     lines.push(...this.healing.describeRoom(player.character.room));
+    lines.push(...this.classes.describeRoom(player, player.character.room));
     lines.push(...this.zone.describeRoom(player, player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     lines.push(...this.combat.describeRoom(player, player.character.room));
@@ -422,11 +430,12 @@ class Game {
     const level = ch.level || 1;
     const progress = level >= R.LEVEL_CAP ? 'the highest level' : `${ch.xp || 0}/${R.experienceToNext(level)} experience to level ${level + 1}`;
     const lines = [
-      `${ch.name}, ${a.name}, level ${level}${ch.className ? ` ${ch.className}` : ' (class chosen at level 5)'}; ${progress}`,
+      `${ch.name}, ${a.name}, level ${level}${ch.className ? ` ${ch.className}` : ' (no class yet)'}; ${progress}`,
       STATS.map((s) => `${STAT_NAMES[s]} ${ch.stats[s]}`).join(', '),
       `Hits ${ch.hits}/${max.hits}${max.stamina ? `, Stamina ${ch.stamina}/${max.stamina}` : ''}${max.power ? `, Power ${ch.power}/${max.power}` : ''}`,
       `Traits: ${a.traits.map((t) => `${t.name} (${t.text})`).join('; ')}`,
       `Languages: ${(ch.languages || ['common']).map(languageName).join(', ')}. Speaking ${languageName(ch.speaking || 'common')}.`,
+      ...this.classes.scoreLines(ch, player),
       ...this.zone.scoreLines(ch),
       ...this.death.scoreLines(ch),
     ];

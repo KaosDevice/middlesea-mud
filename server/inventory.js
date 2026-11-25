@@ -171,6 +171,7 @@ class Inventory {
     const places = t ? I.slotsFor(t) : [];
     if (!places.length) return player.send(`You can't wear or wield ${the(this.name(item))}.`);
     if (this.game.combat.inFight(player) && t.kind !== 'weapon') return player.send('Not in the middle of a fight!');
+    if (this.game.classes && !this.game.classes.mayWield(ch, t)) return player.send(this.game.classes.godWeaponsText(ch));
 
     // Hands: a two-handed weapon (including bows and long guns) and a
     // shield can't be used together.

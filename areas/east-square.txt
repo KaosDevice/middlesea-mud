@@ -52,6 +52,7 @@ name: The Temple of Ilomadar
 light: dim
 terrain: indoors
 healer: Sister Hester
+trainer: priest
 exits: down=east-square
 description:
   A small, plain hall at the top of the steps, cold despite the braziers.
@@ -74,11 +75,81 @@ room: trainers-row
 name: Trainers' Row
 light: normal
 terrain: city
-exits: south=east-square, north=gate-lane, west=ivas-goods
+exits: south=east-square, north=gate-lane, west=ivas-goods, east=row-east, up=orlov-workshop
 description:
   A short street of workshops and yards where the city's trainers teach
-  for coin. The clack of practice staves comes from one yard, the smell
-  of lamp oil and old paper from a cramped doorway opposite.
+  for coin. The clack of practice staves comes from further east, and a
+  narrow stair climbs to a cramped doorway that smells of lamp oil and
+  old paper.
+
+# ---------- Trainers (build step 7, part 2). Claude's draft descriptions. ----------
+
+room: orlov-workshop
+name: Velimir Orlov's Workshop
+light: normal
+terrain: indoors
+trainer: mage
+exits: down=trainers-row
+description:
+  A cramped room above the street, full of books, jars, scorched tables
+  and two tired apprentices. Velimir Orlov teaches magic here like any
+  other trade: for coin, by the hour, and with a lot of shouting about
+  the cost of candles.
+
+room: row-east
+name: Trainers' Row, East End
+light: normal
+terrain: city
+exits: west=trainers-row, north=hammerfall-yard, east=dalan-chapel, south=two-rivers-yard, down=sokol-locks
+description:
+  The far end of Trainers' Row widens into a little yard of its own,
+  with gates and doors on every side: a sand yard to the north, a chapel
+  door to the east, a yard with archery butts to the south, and cellar
+  steps going down beneath a locksmith's sign.
+
+room: hammerfall-yard
+name: Hammerfall's Yard
+light: sunlit
+terrain: city
+trainer: warrior
+exits: south=row-east
+description:
+  A yard of raked sand with practice posts, a rack of blunted blades and
+  battered shields hung along the wall. Dobran Hammerfall, a retired gate
+  guard with a bad knee, shouts at whoever is in it.
+
+room: two-rivers-yard
+name: The Butts Yard
+light: sunlit
+terrain: city
+trainer: scout
+exits: north=row-east
+description:
+  A long yard with straw archery butts at one end and a smoking rack of
+  hides at the other. Urza Two-Rivers, a half-orc guide who winters in
+  the city, sits on a barrel restringing a bow.
+
+room: sokol-locks
+name: Sokol's Locks
+light: dim
+terrain: indoors
+trainer: rogue
+exits: up=row-east
+description:
+  A cellar workshop lined with locks of every size, many of them open.
+  Lida Sokol, a locksmith who knows more about locks than an honest one
+  should, looks up from a vice without seeming surprised to see you.
+
+room: dalan-chapel
+name: The Chapel of Praxas
+light: normal
+terrain: indoors
+trainer: holy warrior
+exits: west=row-east
+description:
+  A small stone chapel with a scale carved over the altar and a sword
+  laid across it. Mirko Dalan, sworn to Praxas, drills holy warriors in
+  the yard behind and hears their oaths at the altar.
 
 room: ivas-goods
 name: Ivas' Goods

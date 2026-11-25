@@ -648,6 +648,35 @@ November 2026, the user's picks)**
 - **Priests choosing a god:** "sort of". The god affects which spells are
   available and which weapons they can use (see 6.2).
 
+**Decided before build step 7, part 2 (classes and trainers; 25 November
+2026, the user's picks)**
+- **Taking a class:** "At the trainer": after the fog you visit the
+  trainer of one of your offered classes and "join"; until then you're
+  classless.
+- **Skills and spells per class:** "About 5 each": two or three at level
+  5, then a new one every 10 levels or so, up to level 40.
+- **Weapon skill:** "Grows by itself": half your level, up to 20, as the
+  combat simulator assumes. Trainers sell moves and spells.
+- **Holy warrior pools:** "Both, smaller Power": full Stamina for
+  fighting moves, plus a small Spirit-based Power pool for a few prayers.
+- **Gods to choose from:** "Three to start": Ilomadar, Krakatal and
+  Praxas (tied to Sister Hester, Fire Master Harg and Mirko Dalan). The
+  other gods come later.
+- **What a god changes:** "One spell, plus weapons": most spells are
+  shared; each god adds one signature spell and sets which weapons you
+  may use.
+- **Training prices:** "Claude drafts, you approve".
+- **Priest self-healing:** "Yes, uses the round" (settles the open point
+  in 5.3).
+
+- **Two-weapon fighting:** "In part 2": one of the rogue, scout and
+  warrior skills.
+- **The skill and spell lists:** "Claude drafts, you approve", from the
+  combat draft's examples, shown with the prices before anything is built.
+- **Draft approved (25 November 2026):** "Approve the draft": the lists,
+  the three gods' gifts and weapons, the trainers' places, joining (level-5
+  skills free) and the training prices in `design/classes-draft.md`.
+
 ### 5.3 Combat
 
 Interview started 24 November 2026.
@@ -705,8 +734,8 @@ Interview started 24 November 2026.
   chose "Build + Spirit bonus"; the build part is how the test priest raises
   its stats: Spirit, Dexterity, Health).
 - **Priests can self heal** (user's words: "priests can self heal").
-  Whether self-healing should keep using the priest's round: open (asked;
-  no preference given).
+  Whether self-healing uses the priest's round: yes ("Yes, uses the
+  round", 25 November 2026; see 5.2).
 - **No "gunner" class.** The user never approved one; it was Claude's label
   for a warrior test build carrying an arquebus, now renamed in the
   simulator.

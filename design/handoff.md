@@ -27,7 +27,19 @@ packages.
   start at `grey/hall` (config START_ROOM). **Half B (the Stores, the
   Wilds with the zone's menhir, the Fog, eight tasks in all, tally items,
   the level-5 check, the one-way exit to East Square and "start over") is
-  built and tested, not yet committed.** Classes offered are saved as
+  built, tested, committed (`cf347fc`) and backed up to Drive (verified).
+  Part 1 is done.** Part 2 (classes and trainers): the user's ten answers
+  are in the notes (5.2, "Decided before build step 7, part 2"); Claude's
+  draft lists, gods and prices are in `design/classes-draft.md`,
+  **approved ("Approve the draft")**. **Part 2 half A is built and tested,
+  not yet committed:** trainer rooms (Trainers' Row east end, Orlov's
+  workshop up the stair, the temple for priests; area-file line
+  `trainer:`), `join` (god for priests and holy warriors), `skills`,
+  `learn` with the approved prices, pools for each class (holy warriors:
+  half of Spirit + level), and the gods' weapon rules. Code:
+  `server/classes.js`, data in `server/class-data.js`. **Half B next:**
+  using the moves and spells in fights, then a full simulator run with
+  all six classes. Classes offered are saved as
   `zone.offered` when a character walks out of the fog; part 2 (classes
   and trainers) uses them. Measured: tasks give 190 of the 400
   experience needed for level 5; the rest comes from Wilds monsters.
@@ -116,7 +128,7 @@ packages.
   temple), `common.txt`
   (standard items), `proving-ground.txt` (hidden GM test area with a rat,
   wolf, bandit and beastman).
-- `test/`: `step1` to `step7b` tests, 122 in all, passing. Run `npm test`.
+- `test/`: `step1` to `step7c` tests, 132 in all, passing. Run `npm test`.
 - `sim/`: the combat simulator. `node sim/run.js --precast` must give
   fingerprint **77a0b5d6b593** unless combat numbers are deliberately
   changed. Also `diagnose.js`, `xp-curve.js`, `loot-money.js`, `pace.js`.
