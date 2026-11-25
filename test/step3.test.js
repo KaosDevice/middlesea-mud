@@ -227,6 +227,9 @@ test('one shared copy of each account: two characters never save over each other
   for (const n of ['Ana', 'Bor']) {
     made.accounts.createCharacter(acc, n);
     made.accounts.finishCharacter(acc, n, { ancestry: 'dwarf', spend: { ...EVEN } });
+    // New characters start in the grey zone (step 7); this test walks
+    // around East Square.
+    made.accounts.findCharacter(acc, n).room = 'east-square/east-square';
   }
   // Two tabs: each loads the account the way the web server does.
   const ana = made.game.enter(made.accounts.load('tester'), 'Ana', () => {}, () => {});

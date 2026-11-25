@@ -81,7 +81,9 @@ class Accounts {
       throw new GameError(`An account can have up to ${MAX_CHARACTERS} characters.`);
     }
     if (this.characterOwner.has(name.toLowerCase())) throw new GameError('That character name is already taken.');
-    const character = { name: capitalise(name), room: this.startRoom, created: new Date().toISOString() };
+    // zone: progress through the grey zone (step 7); its presence marks a
+    // character made after the zone existed.
+    const character = { name: capitalise(name), room: this.startRoom, created: new Date().toISOString(), zone: {} };
     account.characters.push(character);
     this.save(account);
     this.characterOwner.set(name.toLowerCase(), account.key);

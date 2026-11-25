@@ -114,6 +114,11 @@ class Death {
     game.toRoom(where, `${ch.name} falls to ${the(killer.name)} and dies!`, player);
     game.combat.disengage(player);
 
+    // In the grey zone death is gentler (the user's choice): you keep your
+    // gear and get no experience penalty, and wake at the zone's menhir
+    // (or, with none in reach, on your cot in the Hall).
+    if (game.zone && game.zone.inZone(where)) return this.diesInZone(player, where);
+
     // What you carry, coins included, stays on your corpse. Carrying
     // nothing leaves no corpse (it would only lie there for ever).
     game.inventory.setUp(ch);
@@ -144,6 +149,25 @@ class Death {
       'For the next 30 minutes you earn half experience.',
     ].join('\n'));
     game.moveTo(player, null, null, menhir, atMenhir ? `${ch.name} stumbles away from the menhir, gasping.` : `${ch.name} arrives, gasping.`);
+    game.prompt(player);
+  }
+
+  diesInZone(player, where) {
+    const game = this.game;
+    const ch = player.character;
+    ch.hits = Math.ceil(pools(ch).hits / 4);
+    player.regen.hits = 0;
+    const menhir = this.nearestMenhir(where);
+    const atMenhir = game.zone.inZone(menhir) && game.rooms[menhir].menhir;
+    const to = atMenhir ? menhir : game.startRoom;
+    player.send([
+      'You have died.',
+      atMenhir
+        ? 'You wake on the cold ground beside a standing stone, gasping, with a quarter of your Hits.'
+        : 'You wake on your cot in the grey hall, gasping, with a quarter of your Hits.',
+      'Here, you keep everything you carried, and nothing else is lost. Out in the world, death costs more.',
+    ].join('\n'));
+    game.moveTo(player, null, null, to, `${ch.name} wakes with a gasp.`);
     game.prompt(player);
   }
 

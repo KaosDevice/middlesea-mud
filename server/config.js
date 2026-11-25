@@ -2,9 +2,11 @@
 const path = require('path');
 
 module.exports = {
-  // Where new characters start, and where anyone stranded by a removed room
-  // is moved. (Step 7 moves new characters to the newbie zone.)
-  START_ROOM: 'east-square/east-square',
+  // Where new characters start: a cot in the grey zone's Hall (step 7).
+  // Anyone stranded by a removed room goes back there, or, once through
+  // the fog, to East Square (ARRIVAL_ROOM).
+  START_ROOM: 'grey/hall',
+  ARRIVAL_ROOM: 'east-square/east-square',
   AREAS_DIR: path.join(__dirname, '..', 'areas'),
   // Death (build step 6). If no menhir can be reached on foot from where
   // you die, you return at the first menhir, outside the East Gate.

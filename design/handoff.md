@@ -15,8 +15,19 @@ packages.
 
 - **Build steps 1 to 5 of 11 are built, tested and committed** (latest
   commit `6413df8`, backed up to Google Drive and verified).
-- **Build step 6 (death and healing) is built and tested (both halves),
-  waiting for the user to try it and say "Commit".** The user said "Go"
+- **Build step 6 (death and healing) is built, tested, committed
+  (`e054723`) and backed up to Drive (verified).
+- **Build step 7 is split into three parts** (user agreed): 1 the zone
+  and the tally, 2 classes and trainers, 3 stat raises and sneaking.
+  **Part 1 was described and approved; half A (the Hall and the Yard) is
+  built and tested, not yet committed.** Decisions are in the notes,
+  section 4.3 ("Decided before build step 7, part 1") and 5.1 ("Decided
+  before build step 7"). Code: `server/zone.js`, the zone's words in
+  `server/zone-script.js`, rooms in `areas/grey-zone.txt`; new characters
+  start at `grey/hall` (config START_ROOM). Half B next: the Stores, the
+  Wilds (with the zone's menhir), the Fog, the other tasks (about 8 in
+  all), tally items, the level-5 check and the do-over.
+- Step 6: the user said "Go"
   on 24 November 2026, approved the healing prices ("Approve prices") and
   chose "Yes, costs the attack" for draughts in a fight. All in
   `iron-torvah-notes.md` (search "Decided before build step 6").
@@ -52,7 +63,7 @@ packages.
 3. Characters - done
 4. Combat - done (halves A and B)
 5. Items and money - done (halves A and B)
-6. **Death and healing - built and tested (halves A and B), not yet committed**
+6. Death and healing - done (halves A and B; commit `e054723`)
 7. The newbie zone (levels 1-5, mentors, the fog, classes and trainers;
    also the 2 stat raises every 5 levels, and sneaking for opening strikes)
 8. Quests
@@ -101,7 +112,7 @@ packages.
   temple), `common.txt`
   (standard items), `proving-ground.txt` (hidden GM test area with a rat,
   wolf, bandit and beastman).
-- `test/`: `step1` to `step6b` tests, 98 in all, passing. Run `npm test`.
+- `test/`: `step1` to `step7a` tests, 111 in all, passing. Run `npm test`.
 - `sim/`: the combat simulator. `node sim/run.js --precast` must give
   fingerprint **77a0b5d6b593** unless combat numbers are deliberately
   changed. Also `diagnose.js`, `xp-curve.js`, `loot-money.js`, `pace.js`.
@@ -134,7 +145,7 @@ After a commit and the user's yes: upload `iron-torvah-files-<commit>.zip`
 (git archive) and `iron-torvah-history-<commit>.bundle` (git bundle --all)
 by file reference, a `README-<commit>.txt` with restore steps and SHA-256
 checksums, then **move the previous README to the Drive trash** (current
-README id kept out of the files). Verify by downloading both,
+README is README-e054723.txt; search the folder for untrashed "README" files rather than trusting an id here). Verify by downloading both,
 comparing checksums, cloning the bundle into the scratchpad and running the
 checker, the simulator and the tests there.
 

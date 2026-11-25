@@ -452,7 +452,7 @@ Deferred: come back to this later (after names and culture in 1.6).
   "fast start" option: a short version of the zone.
   - **What the fast start is:** a questionnaire. A few questions ("how
     would you handle this?") set your tally; you start at level 5 at the
-    gate.
+    gate (now The Fog, the zone's last area).
 - **Items:** a small nudge to the tally (a prayer book to pray, a lockpick
   to sneak), less than solving tasks.
 - **The five areas** (Claude's draft, approved "as drafted"):
@@ -461,7 +461,9 @@ Deferred: come back to this later (after names and culture in 1.6).
   3. The Stores: gear, equipping, a shop, money.
   4. The Wilds: very weak monsters, resting, a campfire, a first death and
      menhir lesson.
-  5. The Gate: a final task solved by your chosen approach; then the fog.
+  5. The Fog (renamed from "The Gate" by the user, 24 November 2026:
+     "Rename to The Fog"): a final task solved by your chosen approach;
+     then out through the fog, one way.
 - **Mentors' names and character:** Claude drafted five (in cast-draft.md);
   the user approved them: "the mentors are fine".
 - **On length, later (user's words):** "honestly if this whole starting
@@ -473,6 +475,31 @@ Deferred: come back to this later (after names and culture in 1.6).
 - **Length (user's words):** "45 minutes but an option to move through it
   more quickly if they are getting the hang of things and want to move
   along. Good for people making 2nd+ characters."
+
+**Decided before build step 7, part 1 (the zone and the tally; 24
+November 2026, the user's picks)**
+- **How many tasks feed the tally:** "About 8" (roughly two per area
+  after the Hall).
+- **Weights:** "Mentor 2, item 1/2": following a mentor counts like two
+  tasks in their approach; each nudging item counts half a task.
+- **How a task shows its approaches:** "Commands, with hints": ordinary
+  commands (kill, sneak, say, pray, read); room text and your mentor hint
+  at what might work.
+- (Characters made before the zone exists: already decided, see "Decided
+  before build step 7" in 5.1.)
+- **Experience for tasks:** "Yes, same as a fight": each task gives about
+  what fighting through it would, whatever the approach, so every style
+  reaches level 5 in about 30 minutes.
+- **Dying in the zone:** "Gentler in the zone": you wake at the zone's
+  menhir and learn how it works, but keep your gear and get no experience
+  penalty.
+- **Fast start:** "Later, after classes" (part 2 or after), not part 1.
+- **Part 1 go-ahead (24 November 2026):** "yes" to the part 1
+  description, including Claude's four additions: you must be level 5 to
+  pass through the fog (otherwise your mentor sends you back to the
+  Wilds); the mentor you follow is final and their hints appear in later
+  areas; the tally is hidden and `score` shows only your mentor; until
+  part 3, `sneak`, `pray` and `read` only work on zone tasks.
 
 ### 4.4 What players mostly do
 
@@ -597,6 +624,19 @@ Deferred: come back to this later (after names and culture in 1.6).
   - **Draughts in a fight (24 November 2026):** "Yes, costs the attack":
     you can drink one mid-fight, and your basic attack is skipped that
     round.
+- **Decided before build step 7 (24 November 2026), user's words:**
+  - **Stat raises:** "stat raises are automatic at level, PC chooses how
+    to use them."
+  - **Characters made before the newbie zone exists:** "parked and can't
+    enter play until it does." Once the zone exists, they go "Through
+    the zone" (the user's answer), starting in the Hall like a new
+    character.
+  - **Keeping what they have:** "Keep everything": those characters keep
+    their level, experience and gear going through the zone.
+  - **The way out (user's words):** "it's really 'the fog' newbies come
+    out, once you go out through the fog you can't get back into the
+    newbie zone. it's one way only." (Asked whether "the gate" meant the
+    East Gate: it doesn't; the exit is the fog.)
 
 ### 5.2 Classes or skills
 

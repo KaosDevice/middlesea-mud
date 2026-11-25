@@ -9,6 +9,7 @@ const { Inventory } = require('./inventory');
 const { Shops } = require('./shops');
 const { Death } = require('./death');
 const { Healing } = require('./healing');
+const { Zone, tally, classesOffered } = require('./zone');
 const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
@@ -43,6 +44,9 @@ const HELP = [
   'recover: once an hour, move your own corpse to East Square.',
   'drink <potion>: drink a healing draught. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit.',
+  'stand: get up.',
+  'talk <someone>: talk to a mentor. follow <someone>: choose your mentor (once).',
+  'sneak, pray, read <something>: other ways to solve a problem in the grey zone.',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
@@ -60,6 +64,7 @@ const GM_HELP = [
   'gm give <item> [count]: give yourself an item, e.g. gm give sword, gm give shot 20.',
   'gm hide: your next "kill" is an opening strike from hiding (test hook).',
   'gm scare <monster>: as if shot by a firearm; gun-shy monsters may run (test hook).',
+  'gm tally: your grey-zone tally and the classes it would offer.',
 ].join('\n');
 
 class Game {
@@ -80,6 +85,15 @@ class Game {
     this.combat.setWorld(monsters, spawns);
     this.death = new Death(this);
     this.healing = new Healing(this);
+    this.zone = new Zone(this);
+  }
+
+  // Where someone stranded (their room gone) is put: the Hall while in
+  // the grey zone, East Square once through the fog.
+  homeRoom(ch) {
+    const out = config.ARRIVAL_ROOM;
+    if (ch.zone && ch.zone.done && this.rooms[out]) return out;
+    return this.startRoom;
   }
 
   // Put a character into the world. send(text) delivers text to them;
@@ -97,14 +111,17 @@ class Game {
       old.close();
     }
 
-    if (!this.rooms[character.room]) character.room = this.startRoom;
+    if (!this.rooms[character.room]) character.room = this.homeRoom(character);
     // Everyone set up gets the starting kit once, including older characters.
     this.inventory.giveKit(character, this.kit);
+    // The grey zone: waking on a cot, or older characters sent through it.
+    const zoneLines = this.zone.onEnter({ character });
     const player = { account, character, send, close, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0 };
     this.players.set(key, player);
     this.save(player);
     if (!old) this.toRoom(character.room, `${character.name} appears.`, player);
     send(`Welcome to Iron Torvah, ${character.name}. Type "help" for commands.`);
+    if (zoneLines.length) send(zoneLines.join('\n'));
     this.look(player);
     this.prompt(player);
     return player;
@@ -121,7 +138,7 @@ class Game {
     this.death.roomsReplaced();
     for (const player of this.players.values()) {
       if (!rooms[player.character.room]) {
-        player.character.room = this.startRoom;
+        player.character.room = this.homeRoom(player.character);
         this.save(player);
         player.send('The world shifts around you, and you find yourself somewhere familiar.');
         this.look(player);
@@ -240,6 +257,12 @@ class Game {
       case 'drop': return this.inventory.drop(player, rest);
       case 'loot': return this.inventory.loot(player, rest);
       case 'recover': return this.death.recover(player);
+      case 'stand': return this.zone.stand(player);
+      case 'talk': return this.zone.talk(player, rest.replace(/^to\s+/i, ''));
+      case 'follow': return this.zone.follow(player, rest);
+      case 'sneak': return this.zone.sneak(player);
+      case 'pray': return this.zone.pray(player);
+      case 'read': return this.zone.read(player, rest);
       case 'heal': return this.healing.heal(player);
       case 'drink':
       case 'quaff': return this.healing.drink(player, rest);
@@ -267,6 +290,7 @@ class Game {
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
     lines.push(...this.healing.describeRoom(player.character.room));
+    lines.push(...this.zone.describeRoom(player, player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     lines.push(...this.combat.describeRoom(player, player.character.room));
     lines.push(...this.death.describeRoom(player, player.character.room));
@@ -275,6 +299,8 @@ class Game {
   }
 
   move(player, dir) {
+    const lying = this.zone.blocked(player);
+    if (lying) return player.send(lying);
     if (!this.rooms[player.character.room].exits[dir]) return player.send('You can\'t go that way.');
     if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
     return this.moveTo(player, dir, `${player.character.name} leaves ${dir}.`);
@@ -344,7 +370,8 @@ class Game {
     const name = player.character.name;
     if (lang === 'common') {
       player.send(`You say, "${said}"`);
-      return this.toRoom(player.character.room, `${name} says, "${said}"`, player);
+      this.toRoom(player.character.room, `${name} says, "${said}"`, player);
+      return this.zone.onSay(player);
     }
     const langName = languageName(lang);
     player.send(`You say in ${langName}, "${said}"`);
@@ -382,6 +409,7 @@ class Game {
       `Hits ${ch.hits}/${max.hits}${max.stamina ? `, Stamina ${ch.stamina}/${max.stamina}` : ''}${max.power ? `, Power ${ch.power}/${max.power}` : ''}`,
       `Traits: ${a.traits.map((t) => `${t.name} (${t.text})`).join('; ')}`,
       `Languages: ${(ch.languages || ['common']).map(languageName).join(', ')}. Speaking ${languageName(ch.speaking || 'common')}.`,
+      ...this.zone.scoreLines(ch),
       ...this.death.scoreLines(ch),
     ];
     return player.send(lines.join('\n'));
@@ -450,6 +478,10 @@ class Game {
       // As if a firearm shot took a third of its Hits: 60% it runs.
       const ran = this.combat.moraleCheck(m, Math.ceil(m.maxHits / 3));
       return player.send(ran ? 'GM: it ran.' : 'GM: it held its nerve.');
+    }
+    if (what === 'tally') {
+      const t = tally(ch.zone);
+      return player.send(`GM: tally ${Object.entries(t).map(([k, v]) => `${k} ${v}`).join(', ')}. Classes offered: ${classesOffered(t).join(', ')}.`);
     }
     if (what === 'level' && a) {
       const n = Number(a);

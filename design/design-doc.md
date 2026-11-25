@@ -72,7 +72,7 @@ generated dungeons and areas, telnet and phones, Sea elves.
 - **The newbie zone:** about 30 minutes. You wake on a cot in a grey hall
   (never explained), meet five mentors (fight, sneak, talk, pray, study)
   and follow one through five areas: the Hall, the Yard, the Stores, the
-  Wilds and the Gate. How you solve tasks decides which classes you're
+  Wilds and the Fog. How you solve tasks decides which classes you're
   offered (always at least two). Returning accounts can take a short
   questionnaire and start at level 5 instead.
 - **Gods:** only priests and holy warriors pray. Their god shapes their spells

@@ -26,7 +26,7 @@
 //   name: <name, e.g. "a mine rat">
 //   level: <number>
 //   kind: weak | ordinary | tough | named         (optional, default ordinary)
-//   flags: aggressive, fast, hunter, gun-shy      (optional)
+//   flags: aggressive, fast, hunter, gun-shy, animal, harmless, yields  (optional)
 //   keywords: rat, vermin                         (optional; default: words of the name)
 //   spawn: <room> x2, <room>                      (optional; rooms it appears in)
 //   loot: <item> 50%, <area>/<item> 10%           (optional; items it may drop)
@@ -61,8 +61,9 @@ const REST = ['inn', 'campsite'];
 const MONSTER_KINDS = ['weak', 'ordinary', 'tough', 'named'];
 // aggressive: attacks on sight. fast: closes two range bands a round.
 // hunter: may follow you when you flee. gun-shy: may run from firearms.
-// animal: carries no coins.
-const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy', 'animal'];
+// animal: carries no coins. harmless: never hits back (practice dummies).
+// yields: at 0 Hits it gives up instead of dying, leaving no corpse.
+const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy', 'animal', 'harmless', 'yields'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const AREA_EXT = '.txt';
 

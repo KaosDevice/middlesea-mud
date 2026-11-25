@@ -330,6 +330,7 @@ class Combat {
         continue;
       }
       if (attackers >= R.MAX_ATTACKERS) continue;
+      if (m.flags.includes('harmless')) continue; // practice dummies never hit back
       attackers++;
       this.monsterAttacks(m, player);
     }
@@ -471,21 +472,29 @@ class Combat {
     const room = m.room;
     this.monsters.delete(m);
     if (m.slot) { m.slot.instance = null; m.slot.diedAt = this.now; }
-    // What it leaves: coins (animals carry none) and any loot it rolls.
-    const t = this.templates[m.template] || { loot: [] };
-    const coins = m.flags.includes('animal') ? 0 : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
-    const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
-    const list = this.corpses.get(room) || [];
-    list.push({ name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items });
-    this.corpses.set(room, list);
-    killer.send(`${cap(the(m.name))} dies.`);
-    this.game.toRoom(room, `${cap(the(m.name))} dies.`, killer);
-    // Everyone who was fighting it earns the experience.
+    if (m.flags.includes('yields')) {
+      // Sparring partners and dummies give up: no corpse, no loot.
+      killer.send(`${cap(the(m.name))} is beaten.`);
+      this.game.toRoom(room, `${cap(the(m.name))} is beaten.`, killer);
+    } else {
+      // What it leaves: coins (animals carry none) and any loot it rolls.
+      const t = this.templates[m.template] || { loot: [] };
+      const coins = m.flags.includes('animal') ? 0 : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
+      const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
+      const list = this.corpses.get(room) || [];
+      list.push({ name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items });
+      this.corpses.set(room, list);
+      killer.send(`${cap(the(m.name))} dies.`);
+      this.game.toRoom(room, `${cap(the(m.name))} dies.`, killer);
+    }
+    // Everyone who was fighting it earns the experience (and, in the grey
+    // zone, may solve a task by fighting).
     for (const p of this.game.players.values()) {
       if (p.fight && p.fight.foes.has(m)) {
         p.fight.foes.delete(m);
         if (p.fight.target === m) p.fight.target = null;
         this.game.gainExperience(p, R.experienceFor(p.character.level || 1, m));
+        if (this.game.zone) this.game.zone.onKill(p, m, room);
       }
     }
   }

@@ -1,0 +1,103 @@
+# The grey newbie zone (build step 7, part 1). Levels 1 to 5. Never
+# explained. Claude's first draft of all the text, for the user to edit.
+# The mentors, the tasks and what people say live in server/zone-script.js.
+#
+# Half A: the Hall and the Yard. The Stores, the Wilds and the Fog come in
+# half B.
+
+area: grey
+name: The grey zone
+
+# ---------- 1. The Hall ----------
+
+room: hall
+name: The Grey Hall
+light: dim
+terrain: indoors
+exits: east=yard
+description:
+  A long, plain hall of grey stone, lined with rows of narrow cots. Most
+  are empty and neatly made. Thin daylight comes through high windows,
+  and somewhere a kettle is beginning to sing. A door stands open to the
+  east, onto a yard.
+
+# ---------- 2. The Yard ----------
+
+room: yard
+name: The Yard
+light: normal
+terrain: city
+exits: west=hall, north=practice-ring, east=yard-gate
+description:
+  A wide yard of packed earth inside grey walls, under a grey sky. Five
+  people wait here as if they expected you: an old soldier, a small
+  figure perched on a barrel, a big half-orc leaning on the wall, a dwarf
+  beside a little shrine of candles, and an elf reading in the doorway.
+  A practice ring lies to the north, and a gate to the east.
+
+room: practice-ring
+name: The Practice Ring
+light: normal
+terrain: city
+exits: south=yard
+description:
+  A ring of trampled sawdust fenced with rope. Straw dummies stand on
+  posts at one side, and an empty rack for practice swords leans against
+  the fence. A slate board hangs by the rack, chalked with names.
+
+room: yard-gate
+name: The Yard Gate
+light: normal
+terrain: city
+exits: west=yard
+description:
+  The yard narrows to a heavy wooden gate in the grey wall, closed for
+  now. A notice is nailed to the gatepost. Beyond the gate, people say,
+  are the Stores.
+
+# ---------- Monsters ----------
+
+monster: dummy
+name: a straw practice dummy
+level: 1
+kind: weak
+flags: harmless, yields, animal
+keywords: dummy, straw
+spawn: practice-ring x2
+description:
+  A sack of straw tied to a post, with a painted face that has been
+  punched flat many times.
+
+monster: gorm
+name: Gorm
+level: 1
+flags: yields, animal
+keywords: gorm, lad
+spawn: yard-gate
+description:
+  A big, cheerful yard hand with arms like hams, standing square in
+  front of the gate. He would very much like someone to have a bout with.
+
+monster: yard-rat
+name: a fat yard rat
+level: 1
+kind: weak
+flags: animal
+keywords: rat
+spawn: practice-ring
+description:
+  A rat grown fat on spilled porridge, with something wooden clamped in
+  its teeth.
+
+# ---------- Items ----------
+
+item: practice-sword
+name: a wooden practice sword
+kind: weapon
+weapon: sword
+quality: shoddy
+value: 2 bits
+keywords: sword, wooden, practice
+description:
+  A sword-shaped piece of oak, darkened with handling and nicked all
+  along its edge.
