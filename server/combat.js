@@ -3,6 +3,7 @@
 // the simulator. Build step 4, half A.
 const R = require('./combat-rules');
 const { pools, isReady } = require('./characters');
+const { SKILLS } = require('./class-data');
 
 const AREA_RESET_SECONDS = 600; // areas refill every 10 minutes
 const NAMED_RESET_SECONDS = 3600; // named monsters take an hour
@@ -144,7 +145,14 @@ class Combat {
 
   // ---------- Commands ----------
 
-  kill(player, word) {
+  // A monster's name for fight messages ("the wolf", red when nearly dead).
+  name(m, capital = false) {
+    return fightName(m, capital);
+  }
+
+  // setup(fight): optional; readies a move or spell before the first round
+  // (e.g. "firebolt rat" starts a fight with a Firebolt).
+  kill(player, word, setup = null) {
     if (!isReady(player.character)) return player.send('Set up this character first.');
     if (!word) return player.send('Kill what?');
     const m = this.find(player.character.room, word);
@@ -157,6 +165,7 @@ class Combat {
     player.hidden = false;
     this.engage(player, m, fromHiding ? 0 : 2); // fights you start begin at far
     player.fight.target = m;
+    if (setup) setup(player.fight);
     if (wasFighting) return player.send(`You turn your attention to ${the(m.name)}.`);
     if (fromHiding) {
       player.fight.opening = true;
@@ -309,17 +318,24 @@ class Combat {
       f.skipNext = false;
     } else {
       if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
-      const t = f.target;
-      const band = f.foes.get(t);
-      const w = this.chooseWeapon(player, band);
-      if (w && w.firearm && f.reloading) {
-        f.reloadingNow = true; // a hit this round means reloading again
-        player.send('You reload.');
-      } else if (!w) {
-        f.foes.set(t, band - 1);
-        player.send(band - 1 === 0 ? `You close to melee with ${fightName(t)}.` : `You close in on ${fightName(t)}.`);
-      } else {
-        this.playerAttacks(player, t, w, band);
+      // A move or spell waiting for your turn goes first (build step 7).
+      const q = f.queued;
+      f.queued = null;
+      const skills = this.game.skills;
+      if (!(q && skills && skills.takeTurn(player, q)) && f.foes.size) {
+        if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
+        const t = f.target;
+        const band = f.foes.get(t);
+        const w = this.chooseWeapon(player, band);
+        if (w && w.firearm && f.reloading) {
+          f.reloadingNow = true; // a hit this round means reloading again
+          player.send('You reload.');
+        } else if (!w) {
+          f.foes.set(t, band - 1);
+          player.send(band - 1 === 0 ? `You close to melee with ${fightName(t)}.` : `You close in on ${fightName(t)}.`);
+        } else {
+          this.attackRound(player, t, w, band);
+        }
       }
     }
 
@@ -329,6 +345,10 @@ class Combat {
       if (!player.fight) break; // the player fell
       if (m.target !== player || !this.monsters.has(m)) continue;
       if (band > 0) {
+        if (m.effects && m.effects.frost > 0) { // Frost grip: it can't move closer
+          player.send(`${fightName(m, true)} struggles against the frost.`);
+          continue;
+        }
         const next = Math.max(0, band - m.speed);
         f.foes.set(m, next);
         player.send(next === 0 ? `${fightName(m, true)} closes to melee with you.` : `${fightName(m, true)} closes in.`);
@@ -336,11 +356,21 @@ class Combat {
       }
       if (attackers >= R.MAX_ATTACKERS) continue;
       if (m.flags.includes('harmless')) continue; // practice dummies never hit back
+      if (m.stunned) { // Shield bash
+        m.stunned = false;
+        player.send(`${fightName(m, true)} is still reeling.`);
+        continue;
+      }
       attackers++;
       this.monsterAttacks(m, player);
     }
 
     if (!player.fight) return;
+    // A long spell that wasn't spoiled lands; effects count down a round.
+    if (this.game.skills) {
+      this.game.skills.finishCasting(player);
+      this.game.skills.tickRound(player);
+    }
     // A reload takes the round after firing; a hit during it means
     // reloading again next round.
     if (f.reloadingNow) {
@@ -383,44 +413,123 @@ class Combat {
     return main || ranged || R.UNARMED;
   }
 
-  playerAttacks(player, m, w = this.chooseWeapon(player, 0), band = 0) {
+  // Weapon skill grows by itself: half your level, up to 20 (the user's
+  // choice; as the combat simulator assumes). It adds to attack and
+  // defence, and a point of damage for every 5.
+  weaponSkill(ch) {
+    return Math.min(20, Math.floor((ch.level || 1) / 2));
+  }
+
+  attackValue(ch) {
+    return ch.stats.dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2);
+  }
+
+  // Defence: Dexterity, weapon skill, half your level and a shield;
+  // priests and holy warriors add their Spirit bonus.
+  defenceValue(ch) {
+    let d = ch.stats.dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2) + this.game.inventory.shieldBonus(ch);
+    if (ch.className === 'priest' || ch.className === 'holy warrior') d += Math.max(0, R.statBonus(ch.stats.spi));
+    return d;
+  }
+
+  // Your basic attack for the round, with any moves readied for it (Heavy
+  // blow, Aimed shot, Precise strike, Cleave, Quick shot), then Divine
+  // Inspiration's extra blow and your off-hand weapon.
+  attackRound(player, t, w, band) {
+    const ch = player.character;
+    const f = player.fight;
+    const skills = this.game.skills;
+    const e = (skills && skills.effects(player)) || {};
+    const next = f.next || {};
+    const melee = w.place !== 'ranged';
+    const opts = { mod: 0, mult: 1, critExtra: 0 };
+    // Use a readied move if it fits this attack and can be paid for.
+    const useMove = (id, fits) => {
+      if (!next[id] || !fits) return false;
+      delete next[id];
+      const skill = SKILLS[id];
+      if ((ch[skill.pool] || 0) < skill.amount) { player.send(skills.short(ch, skill)); return false; }
+      ch[skill.pool] -= skill.amount;
+      return true;
+    };
+    const opening = Boolean(f.opening);
+    if (!opening && useMove('heavy-blow', melee)) { opts.mod -= 10; opts.mult = 1.5; }
+    if (useMove('aimed-shot', !melee)) opts.mod += 15;
+    if (useMove('precise-strike', true)) opts.critExtra += 20;
+    const cleave = useMove('cleave', melee);
+    const quick = !f.quickUsed && useMove('quick-shot', !melee && !w.firearm);
+    if (quick) f.quickUsed = true; // once per fight
+
+    const hit = this.playerAttacks(player, t, w, band, opts);
+    if (!player.fight) return;
+    // Cleave: a hit also strikes a second foe in melee.
+    if (cleave && hit) {
+      const other = [...f.foes.entries()].find(([m, b]) => m !== t && b === 0 && this.monsters.has(m));
+      if (other) { player.send('You carry the blow through!'); this.playerAttacks(player, other[0], w, 0); }
+    }
+    // Quick shot: a second arrow.
+    if (quick && this.monsters.has(t) && t.hits > 0) this.playerAttacks(player, t, w, f.foes.get(t));
+    // Divine Inspiration: an extra melee blow each round.
+    if (melee && band === 0 && e.inspire > 0 && this.monsters.has(t) && t.hits > 0) this.playerAttacks(player, t, w, 0);
+    // Two weapons: an off-hand blow in melee.
+    if (melee && band === 0 && this.monsters.has(t) && t.hits > 0) {
+      const off = this.game.inventory.weapon(ch, 'off');
+      if (off && (ch.skills || []).includes('two-weapons')) this.playerAttacks(player, t, off, 0, { offhand: true });
+    }
+  }
+
+  // One blow. Returns true if it hit. opts: mod (to hit), mult (damage),
+  // critExtra, offhand (the second weapon: -20% to hit, half Strength
+  // bonus, +5% critical chance; as in the simulator).
+  playerAttacks(player, m, w = this.chooseWeapon(player, 0), band = 0, opts = {}) {
     const ch = player.character;
     const s = ch.stats;
-    const half = Math.floor((ch.level || 1) / 2);
-    const attack = s.dex + half; // + weapon skill once classes exist
+    const attack = this.attackValue(ch);
     const f = player.fight;
-    const opening = Boolean(f && f.opening);
-    if (f) f.opening = false;
+    const skills = this.game.skills;
+    const e = (skills && player.effects) || {};
+    const opening = Boolean(f && f.opening) && !opts.offhand;
+    if (f && !opts.offhand) f.opening = false;
     if (w.firearm) {
       this.game.inventory.useShot(ch);
       if (f) f.reloading = true;
     }
     // Range: ranged weapons +10% at far; long guns -10% in melee.
-    let mod = opening ? 20 : 0;
+    let mod = (opening ? 20 : 0) + (opts.mod || 0) + (e.bless > 0 ? 10 : 0) + (opts.offhand ? -20 : 0);
     if (w.place === 'ranged' && band === 2) mod += 10;
     if (w.firearm && w.twoHanded && band === 0) mod -= 10;
     const shot = w.firearm ? 'Your shot misses' : null;
     if (!this.rng.pct(R.hitChance(attack, m.defence, mod))) {
-      player.send(shot ? `${shot} ${fightName(m)}.` : `You miss ${fightName(m)}.`);
-      return;
+      player.send(shot ? `${shot} ${fightName(m)}.` : `You miss ${fightName(m)}${opts.offhand ? ' with your off hand' : ''}.`);
+      return false;
     }
-    // Damage: the weapon, plus Strength (Dexterity for bows; nothing for guns).
-    const bonus = w.firearm ? 0 : w.dexBonus ? R.statBonus(s.dex) : R.statBonus(s.str);
+    // Damage: the weapon, plus Strength (Dexterity for bows; nothing for
+    // guns; half Strength for the off hand), plus weapon skill.
+    let bonus = w.firearm ? 0 : w.dexBonus ? R.statBonus(s.dex) : R.statBonus(s.str);
+    if (opts.offhand) bonus = Math.floor(R.statBonus(s.str) / 2);
     const close = w.closeBonus && band <= 1 ? w.closeBonus : 0; // blunderbuss
-    let dmg = (this.rng.range(w.min, w.max) + bonus + close) * (opening ? 2 : 1);
-    const crit = this.rng.pct(R.critChance(s.dex));
+    const skillDmg = Math.floor(this.weaponSkill(ch) / 5);
+    let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg) * (opening ? 2 : 1);
+    dmg = Math.floor(dmg * (opts.mult || 1));
+    // Critical blows: rogues get a dagger's extra chance (as in the
+    // simulator); the off hand +5%; Precise strike +20%.
+    const weaponCrit = (ch.className === 'rogue' && w.crit) ? w.crit : 0;
+    const crit = this.rng.pct(R.critChance(s.dex, weaponCrit + (opts.offhand ? 5 : 0) + (opts.critExtra || 0)));
     if (crit) dmg = Math.floor(dmg * 1.5);
     // Half-orc Fierce: +10% damage when below half Hits.
     if (ch.ancestry === 'half-orc' && ch.hits < pools(ch).hits / 2) dmg = Math.round(dmg * 1.1);
+    // Kindle: +1-3 fire. Mark prey: +2 on your marked target.
+    if (e.kindle > 0) dmg += this.rng.range(1, 3);
+    if (m.effects && m.effects.mark && m.effects.mark.by === player) dmg += 2;
     dmg = Math.max(1, dmg - m.armourRed);
     m.hits -= dmg;
     const [verb, , extra] = this.hitWords(dmg, m.maxHits);
     const num = ch.numbers ? ` (${dmg})` : '';
-    const how = w.firearm ? `Your shot ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}`;
+    const how = w.firearm ? `Your shot ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${opts.offhand ? ' with your off hand' : ''}`;
     player.send(`${crit ? 'A critical blow! ' : ''}${how}.${num}`);
-    if (m.hits <= 0) return this.monsterDies(m, player);
+    if (m.hits <= 0) { this.monsterDies(m, player); return true; }
     if (w.firearm) this.moraleCheck(m, dmg); // gun-shy monsters may run
-    return undefined;
+    return true;
   }
 
   monsterAttacks(m, player) {
@@ -428,18 +537,34 @@ class Combat {
     const f = player.fight;
     const name = fightName(m, true);
     const inv = this.game.inventory;
-    // Defence: Dexterity, half your level and a shield (+ skill with classes).
-    const defence = ch.stats.dex + Math.floor((ch.level || 1) / 2) + inv.shieldBonus(ch);
-    if (!this.rng.pct(R.hitChance(m.attack, defence))) {
+    const e = player.effects || {};
+    const me = m.effects || {};
+    const defence = this.defenceValue(ch);
+    // Evade, Dirty trick and Rebuke make it harder to hit you.
+    const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0);
+    if (!this.rng.pct(R.hitChance(m.attack, defence, mod))) {
       player.send(`${name} misses you.`);
       return;
     }
     if (f.reloadingNow) f.reloadSpoiled = true; // any hit spoils a reload
-    // Armour takes a quarter of its total off every blow; at least 1 gets through.
-    const dmg = Math.max(1, this.rng.range(m.min, m.max) - Math.floor(inv.armourTotal(ch) / 4));
+    // Armour takes a quarter of its total off every blow; Mage Armour,
+    // Iron stance and Rebuke take off more. At least 1 gets through.
+    let reduce = Math.floor(inv.armourTotal(ch) / 4);
+    if (e.armour > 0 && this.game.skills) reduce += this.game.skills.mageArmour(ch);
+    if (e.stance > 0) reduce += 2;
+    if (me.rebuke > 0) reduce += 2;
+    const dmg = Math.max(1, this.rng.range(m.min, m.max) - reduce);
     const max = pools(ch).hits;
+    if (this.game.skills) this.game.skills.maybeSpoil(player); // a hit may spoil a spell
 
     if (f.atZero) return this.falls(player, m); // the next hit after staying up drops you
+    // Endure (Ilomadar): once, a blow that would drop you leaves you at 1.
+    if (ch.hits - dmg <= 0 && e.endure > 0 && !e.endureUsed) {
+      e.endureUsed = true;
+      ch.hits = 1;
+      player.send(`${name}'s blow should have dropped you, but you endure! (1 Hit left.)`);
+      return undefined;
+    }
     if (ch.hits - dmg <= 0) {
       // Halfling Lucky: once per fight, that hit misses instead.
       if (ch.ancestry === 'halfling' && !f.luckyUsed) {

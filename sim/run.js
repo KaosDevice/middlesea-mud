@@ -1,19 +1,28 @@
 // Runs seeded fights for each test class, level and matchup, and compares
 // them with the goals in section 1 of design/combat-numbers-draft.md.
-// Usage: node sim/run.js [fightsPerMatchup] [seed]
+// Usage: node sim/run.js [fightsPerMatchup] [seed] [--precast] [--skills]
 const crypto = require('crypto');
 const R = require('./rules');
-const { makeRng, fight } = require('./fight');
 
 // Option: --precast (buffs cast before the fight starts)
 const PRECAST = process.argv.includes('--precast');
+// Option: --skills (step 7, part 2): the full class skill lists, the gods'
+// gifts and holy warriors, from fight-skills.js. Without it, the run is
+// exactly the tuned one, and its fingerprint must not change.
+const SKILLS = process.argv.includes('--skills');
+const { makeRng, fight } = require(SKILLS ? './fight-skills' : './fight');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const N = Number(args[0] || 2000);
 const SEED = Number(args[1] || 12345);
-const LEVELS = [1, 5, 10, 20, 40];
-// The six-class list from the notes, minus holy warrior (not built yet), plus
-// 'warrior-arquebus': a warrior test build carrying a firearm, not a class.
-const CLASSES = ['warrior', 'warrior-arquebus', 'rogue', 'scout', 'mage', 'priest'];
+const LEVELS = SKILLS ? [5, 15, 25, 35, 40] : [1, 5, 10, 20, 40];
+// The tuned run: the six-class list from the notes, minus holy warrior,
+// plus 'warrior-arquebus': a warrior test build carrying a firearm, not a
+// class. The skills run: every class, priests and holy warriors once per
+// god (Praxas allows swords; the others use a mace).
+const CLASSES = SKILLS
+  ? ['warrior', 'rogue', 'scout', 'mage', 'priest:ilomadar', 'priest:krakatal', 'priest:praxas',
+    'holy warrior:ilomadar', 'holy warrior:krakatal', 'holy warrior:praxas']
+  : ['warrior', 'warrior-arquebus', 'rogue', 'scout', 'mage', 'priest'];
 
 // Goals: [low, high] for rounds and Hits lost (wins only); win rate range.
 const MATCHUPS = [
@@ -31,14 +40,16 @@ const padL = (s, n) => String(s).padStart(n);
 
 const results = [];
 let seed = SEED;
-console.log(`Iron Torvah combat sim: ${N} fights per line, seed ${SEED}${PRECAST ? ', buffs cast before the fight' : ''}`);
+console.log(`Iron Torvah combat sim: ${N} fights per line, seed ${SEED}${PRECAST ? ', buffs cast before the fight' : ''}${SKILLS ? ', full skill lists' : ''}`);
 console.log('Marks: ok = inside goal, lo = below, HI = above.\n');
 
-for (const cls of CLASSES) {
-  console.log(`== ${cls} ==`);
+for (const entry of CLASSES) {
+  const [cls, god] = entry.split(':');
+  console.log(`== ${entry} ==`);
   console.log(`${pad('lvl', 4)}${pad('vs', 10)}${padL('win%', 7)}    ${padL('rounds', 7)}    ${padL('lost%', 6)}    ${padL('stun%', 6)}`);
   for (const L of LEVELS) {
-    const player = R.makePlayer(cls, L);
+    const weapon = god && god !== 'praxas' ? 'mace' : undefined;
+    const player = R.makePlayer(cls, L, { weapon });
     for (const mu of MATCHUPS) {
       const mL = L + mu.diff;
       if (mL < 1) continue;
@@ -46,7 +57,7 @@ for (const cls of CLASSES) {
       let wins = 0, rounds = 0, lost = 0, stunFights = 0, timeouts = 0;
       for (let i = 0; i < N; i++) {
         const mons = Array.from({ length: mu.count }, () => R.monsterAtLevel(mL));
-        const r = fight(player, mons, rng, { precast: PRECAST });
+        const r = fight(player, mons, rng, { precast: PRECAST, god });
         if (r.timedOut) timeouts++;
         if (r.stuns) stunFights++;
         if (r.won) { wins++; rounds += r.rounds; lost += r.lostPct; }
@@ -55,7 +66,7 @@ for (const cls of CLASSES) {
       const avgR = wins ? Math.round((rounds / wins) * 10) / 10 : 0;
       const avgL = wins ? Math.round(lost / wins) : 0;
       const stun = Math.round((stunFights / N) * 100);
-      results.push({ cls, L, vs: mu.name, win, avgR, avgL, stun, timeouts });
+      results.push({ cls: entry, L, vs: mu.name, win, avgR, avgL, stun, timeouts });
       // Firearms are meant to be a trap (the user's decision): no goal marks.
       const g = cls === 'warrior-arquebus' ? {} : mu;
       console.log(

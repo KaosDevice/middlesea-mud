@@ -1,0 +1,366 @@
+// Using moves and spells (build step 7, part 2, half B). The skill data is
+// in class-data.js; the numbers are the approved draft (design/
+// classes-draft.md), and the ones the combat simulator tuned (Heavy blow,
+// Aimed shot, Firebolt, Mage Armour, Mend, Blessing, Divine Inspiration)
+// work exactly as they do there.
+//
+// Typing a move or spell:
+//   next   - readies it for your next basic attack (paid when it lands)
+//   free   - paid and done at once; doesn't use your round
+//   action - queued for your turn, instead of your attack (paid then)
+//   long   - queued for your turn; lands at the end of the round, unless a
+//            hit spoils it (paid when you start casting)
+// Effects last a number of rounds. Out of a fight, a round passes every
+// 6 seconds, so a spell cast before a fight soon wears off.
+//
+// Player effects live on player.effects (not saved); monster effects on
+// monster.effects. Moves readied for the next attack are fight.next; an
+// action or spell waiting for your turn is fight.queued; a long spell
+// being cast is fight.casting.
+const R = require('./combat-rules');
+const { SKILLS } = require('./class-data');
+const { pools } = require('./characters');
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
+
+// How long effects last, in rounds (the approved draft).
+const ROUNDS = {
+  bless: 5, armour: 10, inspire: 5, stance: 5, evade: 3, kindle: 5, endure: 5,
+  trick: 3, rebuke: 5, frost: 2, mark: 5,
+};
+// Sim: Blessing and Mage Armour are cast on your turn and the round they
+// are cast in doesn't count, so they are set one higher.
+const SET_ON_TURN = { bless: 1, armour: 1 };
+
+class Skills {
+  constructor(game) {
+    this.game = game;
+  }
+
+  get combat() { return this.game.combat; }
+
+  get rng() { return this.game.combat.rng; }
+
+  effects(player) {
+    if (!player.effects) player.effects = {};
+    return player.effects;
+  }
+
+  // ---------- Finding a skill ----------
+
+  // A known skill by the word typed (its command word or its name).
+  find(ch, word) {
+    const w = String(word || '').trim().toLowerCase();
+    if (!w) return null;
+    const known = (ch.skills || []).filter((id) => SKILLS[id]);
+    return known.find((id) => SKILLS[id].verb === w || id === w || SKILLS[id].name.toLowerCase() === w)
+      || known.find((id) => (SKILLS[id].verb || '').startsWith(w) || SKILLS[id].name.toLowerCase().startsWith(w))
+      || null;
+  }
+
+  // Is this word a skill's command word (for the command list)?
+  static isVerb(word) {
+    return Object.values(SKILLS).some((s) => s.verb && s.verb !== 'cast' && s.verb === word);
+  }
+
+  canPay(ch, skill) {
+    if (!skill.pool) return true;
+    return (ch[skill.pool] || 0) >= skill.amount;
+  }
+
+  pay(ch, skill) {
+    if (skill.pool) ch[skill.pool] = Math.max(0, (ch[skill.pool] || 0) - skill.amount);
+  }
+
+  short(ch, skill) {
+    return `You haven't the ${skill.pool === 'power' ? 'Power' : 'Stamina'} for ${skill.name} (${skill.cost}; you have ${ch[skill.pool] || 0}).`;
+  }
+
+  // ---------- Typing a move or spell ----------
+
+  // "cast <spell> [target]", "use <skill> [target]", or a move's own word
+  // ("heavy", "bash rat").
+  use(player, word, targetWord = '') {
+    const ch = player.character;
+    const combat = this.combat;
+    if (!ch.className) return player.send('You have no class yet, so no skills to use.');
+    if (!word) return player.send('Use what? Type "skills" to see yours.');
+    const id = this.find(ch, word);
+    if (!id) return player.send(`You don't know a skill called "${word}".`);
+    const skill = SKILLS[id];
+    if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
+    if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+
+    if (!combat.inFight(player)) {
+      if (skill.precast) return this.precast(player, id);
+      // Starting a fight with a move or spell: "firebolt rat".
+      if (!targetWord) return player.send(`You're not fighting anyone. (Name a target to start a fight with it: "${skill.verb} rat".)`);
+      if (!combat.find(ch.room, targetWord)) return player.send(`You don't see "${targetWord}" here.`);
+      return combat.kill(player, targetWord, (f) => this.ready(player, f, id, null, true));
+    }
+    const f = player.fight;
+    let target = null;
+    if (targetWord) {
+      target = combat.find(ch.room, targetWord);
+      if (!target || !f.foes.has(target)) return player.send(`You aren't fighting "${targetWord}".`);
+      f.target = target;
+    }
+    return this.ready(player, f, id, target, false);
+  }
+
+  // Ready a move or spell in a fight. quiet: the fight's opening message
+  // says enough.
+  ready(player, f, id, target, quiet) {
+    const skill = SKILLS[id];
+    const say = (text) => { if (!quiet) player.send(text); };
+    if (skill.timing === 'free') return this.free(player, f, id);
+    if (id === 'quick-shot' && f.quickUsed) return player.send('You have already used Quick shot in this fight.');
+    if (skill.timing === 'next') {
+      f.next = f.next || {};
+      f.next[id] = true;
+      return say(`You ready a ${skill.name.toLowerCase()}.`);
+    }
+    // action or long: on your turn.
+    if (f.stunned || f.skipNext) return player.send('You have no time for that this round. Wait for the next one.');
+    if (f.queued && f.queued.id !== id) say(`You change your mind about ${SKILLS[f.queued.id].name}.`);
+    f.queued = { id, target: target || null };
+    return say(skill.pool === 'power' ? `You prepare to cast ${skill.name}.` : `You get ready to ${skill.name.toLowerCase()}.`);
+  }
+
+  // Spells that may be cast outside a fight: Mage Armour, Blessing, Mend.
+  precast(player, id) {
+    const ch = player.character;
+    const skill = SKILLS[id];
+    this.pay(ch, skill);
+    if (id === 'mend') {
+      const healed = this.heal(player);
+      player.send(`You cast Mend. It heals ${healed} Hit${healed === 1 ? '' : 's'}.`);
+    } else {
+      this.applySelf(player, id);
+    }
+    this.game.save(player);
+  }
+
+  // ---------- Free moves (no round used) ----------
+
+  free(player, f, id) {
+    const ch = player.character;
+    const skill = SKILLS[id];
+    const e = this.effects(player);
+    const t = f.target && f.foes.has(f.target) ? f.target : null;
+    if (id === 'mark-prey' && !t) return player.send('You need a target.');
+    this.pay(ch, skill);
+    if (id === 'iron-stance') { e.stance = ROUNDS.stance; return player.send('You plant your feet and set your guard. (Iron stance, 5 rounds.)'); }
+    if (id === 'divine-inspiration') { e.inspire = ROUNDS.inspire; return player.send('Divine strength fills your arms. (Divine Inspiration, 5 rounds.)'); }
+    if (id === 'kindle') return this.applySelf(player, 'kindle');
+    if (id === 'mark-prey') { this.monsterEffects(t).mark = { by: player, rounds: ROUNDS.mark }; return player.send(`You mark ${the(t.name)} as your prey. (+2 damage for 5 rounds.)`); }
+    return undefined;
+  }
+
+  monsterEffects(m) {
+    if (!m.effects) m.effects = {};
+    return m.effects;
+  }
+
+  // ---------- Effects on yourself ----------
+
+  applySelf(player, id) {
+    const e = this.effects(player);
+    const ch = player.character;
+    if (id === 'mage-armour') {
+      e.armour = ROUNDS.armour + (this.combat.inFight(player) ? SET_ON_TURN.armour : 0);
+      return player.send(`A shimmer of force settles around you. (Mage Armour: blows reduced by ${this.mageArmour(ch)}, 10 rounds.)`);
+    }
+    if (id === 'blessing') {
+      e.bless = ROUNDS.bless + (this.combat.inFight(player) ? SET_ON_TURN.bless : 0);
+      return player.send('You feel blessed. (+10% to hit, 5 rounds.)');
+    }
+    if (id === 'endure') {
+      e.endure = ROUNDS.endure;
+      e.endureUsed = false;
+      return player.send('Ilomadar\'s patience settles on you. (Endure, 5 rounds.)');
+    }
+    if (id === 'kindle') {
+      e.kindle = ROUNDS.kindle;
+      return player.send('Your weapon bursts into Krakatal\'s flame! (Kindle, 5 rounds.)');
+    }
+    return undefined;
+  }
+
+  mageArmour(ch) {
+    return 3 + Math.floor((ch.level || 1) / 5);
+  }
+
+  heal(player) {
+    const ch = player.character;
+    const s = R.spellAtLevel(4, 8, ch.level || 1);
+    const max = pools(ch).hits;
+    const before = ch.hits;
+    ch.hits = Math.min(max, ch.hits + this.rng.range(s.min, s.max) + R.statBonus(ch.stats.spi));
+    if (player.fight && ch.hits > 0) player.fight.atZero = false;
+    return ch.hits - before;
+  }
+
+  // ---------- On your turn ----------
+
+  // Resolve an action or start a long spell on the player's turn. Returns
+  // true if it used the turn; false to fall back to a normal attack.
+  takeTurn(player, q) {
+    const combat = this.combat;
+    const ch = player.character;
+    const f = player.fight;
+    const skill = SKILLS[q.id];
+    const t = q.target && f.foes.has(q.target) ? q.target : (f.target && f.foes.has(f.target) ? f.target : null);
+    if (!this.canPay(ch, skill)) { player.send(this.short(ch, skill)); return false; }
+    const band = t ? f.foes.get(t) : null;
+    switch (q.id) {
+      case 'shield-bash': {
+        if (!this.game.inventory.shieldBonus(ch)) { player.send('You need a shield to bash with.'); return false; }
+        if (!t || band > 0) { player.send('You need to be in melee to bash.'); return false; }
+        this.pay(ch, skill);
+        const dmg = Math.max(1, this.rng.range(1, 3) - t.armourRed);
+        t.hits -= dmg;
+        const stun = this.rng.pct(30);
+        player.send(`You slam your shield into ${combat.name(t)}${stun && t.hits > 0 ? ' and leave it reeling!' : '.'}${ch.numbers ? ` (${dmg})` : ''}`);
+        if (t.hits <= 0) combat.monsterDies(t, player);
+        else if (stun) t.stunned = true;
+        return true;
+      }
+      case 'frost-grip': {
+        if (!t) return false;
+        this.pay(ch, skill);
+        player.send(`Frost grips ${combat.name(t)}!`);
+        this.monsterEffects(t).frost = ROUNDS.frost;
+        this.spellDamage(player, t, 2, 6, null);
+        return true;
+      }
+      case 'blink': {
+        this.pay(ch, skill);
+        const room = this.game.rooms[ch.room];
+        const most = room && room.terrain === 'tunnel' ? 1 : 2;
+        for (const [m, b] of f.foes) f.foes.set(m, Math.min(most, b + 1));
+        player.send('You blink out of reach and reappear a few paces back.');
+        return true;
+      }
+      case 'dirty-trick': {
+        if (!t || band > 0) { player.send('You need to be in melee for a dirty trick.'); return false; }
+        this.pay(ch, skill);
+        this.monsterEffects(t).trick = ROUNDS.trick + 1; // counted down at the end of this round
+        player.send(`You throw grit in ${the(t.name)}'s eyes! (It is -10% to hit for 3 rounds.)`);
+        return true;
+      }
+      case 'evade':
+        this.pay(ch, skill);
+        this.effects(player).evade = ROUNDS.evade + 1; // counted down at the end of this round
+        player.send('You start weaving and ducking. (Evade, 3 rounds.)');
+        return true;
+      case 'rebuke': {
+        if (!t) return false;
+        this.pay(ch, skill);
+        this.monsterEffects(t).rebuke = ROUNDS.rebuke;
+        player.send(`You rebuke ${combat.name(t)} in the name of Praxas! (It is -10% to hit and does 2 less damage for 5 rounds.)`);
+        return true;
+      }
+      case 'mage-armour':
+      case 'blessing':
+      case 'endure':
+        this.pay(ch, skill);
+        this.applySelf(player, q.id);
+        return true;
+      // Long spells: start casting now, land at the end of the round.
+      case 'firebolt':
+      case 'smite':
+        if (!t) return false;
+        if (q.id === 'smite' && band > 1) { player.send(`${cap(the(t.name))} is too far away to smite.`); return false; }
+        this.pay(ch, skill);
+        f.casting = { id: q.id, target: t };
+        player.send(`You begin to cast ${skill.name}...`);
+        return true;
+      case 'thunderclap':
+      case 'mend':
+        this.pay(ch, skill);
+        f.casting = { id: q.id, target: null };
+        player.send(`You begin to cast ${skill.name}...`);
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  // Spell damage: no hit roll (as in the simulator); grows with level.
+  spellDamage(player, m, min, max, stat) {
+    const ch = player.character;
+    const s = R.spellAtLevel(min, max, ch.level || 1);
+    const dmg = Math.max(1, this.rng.range(s.min, s.max) + (stat ? R.statBonus(ch.stats[stat]) : 0) - m.armourRed);
+    m.hits -= dmg;
+    player.send(`It strikes ${this.combat.name(m)}.${ch.numbers ? ` (${dmg})` : ''}`);
+    if (m.hits <= 0) this.combat.monsterDies(m, player);
+  }
+
+  // At the end of the round: a long spell that wasn't spoiled lands.
+  finishCasting(player) {
+    const f = player.fight;
+    const c = f && f.casting;
+    if (!c) return;
+    f.casting = null;
+    const name = SKILLS[c.id].name;
+    if (c.id === 'mend') {
+      const healed = this.heal(player);
+      player.send(`Your ${name} heals ${healed} Hit${healed === 1 ? '' : 's'}.`);
+      return;
+    }
+    if (c.id === 'thunderclap') {
+      player.send('Thunder cracks around you!');
+      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 2, 6, null);
+      return;
+    }
+    if (!c.target || !this.combat.monsters.has(c.target) || c.target.hits <= 0) return;
+    player.send(`Your ${name} flies!`);
+    if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int');
+    if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi');
+  }
+
+  // A hit while casting may spoil the spell (Will lowers the chance; a
+  // shield raises it). The Power is spent either way.
+  maybeSpoil(player) {
+    const f = player.fight;
+    if (!f || !f.casting) return;
+    const ch = player.character;
+    if (this.rng.pct(R.spoilChance(ch.stats.wil, Boolean(this.game.inventory.shieldBonus(ch))))) {
+      player.send(`The blow spoils your ${SKILLS[f.casting.id].name}!`);
+      f.casting = null;
+    }
+  }
+
+  // ---------- Counting down ----------
+
+  // One round passes for a player's own effects, and for the effects on
+  // monsters fighting them.
+  tickRound(player) {
+    const e = this.effects(player);
+    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) {
+      if (e[k] > 0 && --e[k] === 0) player.send(`(${WEARS_OFF[k]})`);
+    }
+    if (player.fight) {
+      for (const m of player.fight.foes.keys()) {
+        if (m.target !== player || !m.effects) continue;
+        for (const k of ['trick', 'rebuke', 'frost']) if (m.effects[k] > 0) m.effects[k]--;
+        if (m.effects.mark && m.effects.mark.by === player && --m.effects.mark.rounds <= 0) m.effects.mark = null;
+      }
+    }
+  }
+}
+
+const WEARS_OFF = {
+  bless: 'Your blessing fades.',
+  armour: 'Your Mage Armour fades.',
+  inspire: 'Your Divine Inspiration fades.',
+  stance: 'You ease out of your iron stance.',
+  evade: 'You stop evading.',
+  kindle: 'The flames on your weapon die down.',
+  endure: 'Ilomadar\'s patience leaves you.',
+};
+
+module.exports = { Skills, ROUNDS };

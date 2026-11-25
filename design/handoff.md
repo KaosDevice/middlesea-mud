@@ -31,15 +31,27 @@ packages.
   Part 1 is done.** Part 2 (classes and trainers): the user's ten answers
   are in the notes (5.2, "Decided before build step 7, part 2"); Claude's
   draft lists, gods and prices are in `design/classes-draft.md`,
-  **approved ("Approve the draft")**. **Part 2 half A is built and tested,
-  not yet committed:** trainer rooms (Trainers' Row east end, Orlov's
+  **approved ("Approve the draft")**. **Part 2 half A is committed
+  (`8ddacd1`) and backed up to Drive.** It added trainer rooms (Trainers' Row east end, Orlov's
   workshop up the stair, the temple for priests; area-file line
   `trainer:`), `join` (god for priests and holy warriors), `skills`,
   `learn` with the approved prices, pools for each class (holy warriors:
   half of Spirit + level), and the gods' weapon rules. Code:
-  `server/classes.js`, data in `server/class-data.js`. **Half B next:**
-  using the moves and spells in fights, then a full simulator run with
-  all six classes. Classes offered are saved as
+  `server/classes.js`, data in `server/class-data.js`. **Half B is built
+  and tested, not yet committed:** moves and spells in fights
+  (`server/skills.js`; `cast <spell>`, moves by their own word, e.g.
+  `heavy`), weapon skill now in attack/defence/damage as the simulator
+  assumes, priests' Spirit bonus to Defence, rogues' dagger criticals,
+  off-hand weapons with Two weapons. **Measured** with the new
+  `node sim/run.js --precast --skills` (combat draft section 18): rogues
+  and scouts from 25 far too strong, holy warriors too weak from 15,
+  mages still weak. Fixes tried in the simulator only
+  (`node sim/tune-skills.js`, combat draft section 19); **the user chose
+  four ("Yes, apply them") and they are built** (section 20; notes 5.2):
+  Evade and Dirty trick take your round at 10% each, Quick shot once per
+  fight, holy warriors' Spirit bonus to Defence, Kindle free. Skills-run
+  fingerprint now `c7e9389a5421`. Known gaps left: rogues at 15, high-level
+  warriors and scouts, mages, priests around 25. Classes offered are saved as
   `zone.offered` when a character walks out of the fog; part 2 (classes
   and trainers) uses them. Measured: tasks give 190 of the 400
   experience needed for level 5; the rest comes from Wilds monsters.
@@ -128,10 +140,11 @@ packages.
   temple), `common.txt`
   (standard items), `proving-ground.txt` (hidden GM test area with a rat,
   wolf, bandit and beastman).
-- `test/`: `step1` to `step7c` tests, 132 in all, passing. Run `npm test`.
+- `test/`: `step1` to `step7d` tests, 150 in all, passing. Run `npm test`.
 - `sim/`: the combat simulator. `node sim/run.js --precast` must give
   fingerprint **77a0b5d6b593** unless combat numbers are deliberately
-  changed. Also `diagnose.js`, `xp-curve.js`, `loot-money.js`, `pace.js`.
+  changed. `node sim/run.js --precast --skills` (full class skills, holy
+  warriors) gives **c7e9389a5421**; `node sim/tune-skills.js` tries fixes. Also `diagnose.js`, `xp-curve.js`, `loot-money.js`, `pace.js`.
 - `data/` (not in git): save files with password hashes; `shops.json`.
 
 ## Commands for the user

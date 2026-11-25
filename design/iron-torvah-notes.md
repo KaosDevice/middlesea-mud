@@ -676,6 +676,14 @@ November 2026, the user's picks)**
 - **Draft approved (25 November 2026):** "Approve the draft": the lists,
   the three gods' gifts and weapons, the trainers' places, joining (level-5
   skills free) and the training prices in `design/classes-draft.md`.
+- **Skill fixes after simulating (25 November 2026):** "Yes, apply them",
+  to the four fixes Claude found in the simulator (combat draft, section
+  19):
+  - Rogues' Evade and Dirty trick take your round, and are halved (+10%
+    to your Defence; the target -10% to hit).
+  - Scouts' Quick shot can be used once per fight.
+  - Holy warriors add their Spirit bonus to Defence, as priests do.
+  - Krakatal's Kindle doesn't use your round.
 
 ### 5.3 Combat
 

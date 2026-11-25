@@ -11,6 +11,11 @@ const { Death } = require('./death');
 const { Healing } = require('./healing');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Classes } = require('./classes');
+const { Skills } = require('./skills');
+const { SKILLS } = require('./class-data');
+
+// Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
+const MOVE_VERBS = Object.values(SKILLS).filter((s) => s.verb && s.pool === 'stamina').map((s) => s.verb);
 const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
@@ -51,6 +56,7 @@ const HELP = [
   'start over: in the fog only, go back to level 1 and begin the grey zone again.',
   'join: at a trainer, take up their class (priests and holy warriors name a god: join krakatal).',
   'skills: what your class knows and can still learn. learn <skill>: at your trainer.',
+  'cast <spell> [target]: cast a spell (cast firebolt rat). Moves use their own word: heavy, bash, aim...',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
@@ -93,6 +99,20 @@ class Game {
     this.healing = new Healing(this);
     this.zone = new Zone(this);
     this.classes = new Classes(this);
+    this.skills = new Skills(this);
+  }
+
+  // "cast mage armour rat": the longest run of words naming one of your
+  // skills, then the target.
+  useSkill(player, text) {
+    const words = text.split(/\s+/).filter(Boolean);
+    for (let k = Math.min(3, words.length); k >= 1; k--) {
+      const name = words.slice(0, k).join(' ');
+      const id = this.skills.find(player.character, name);
+      const exact = id && (SKILLS[id].verb === name || SKILLS[id].name.toLowerCase() === name || id === name);
+      if (exact) return this.skills.use(player, name, words.slice(k).join(' '));
+    }
+    return this.skills.use(player, words[0] || '', words.slice(1).join(' '));
   }
 
   // Where someone stranded (their room gone) is put: the Hall while in
@@ -183,6 +203,15 @@ class Game {
       const ch = player.character;
       if (!isReady(ch)) continue;
       if (this.combat.inFight(player)) continue; // only Stamina, per round, mid-fight
+      // Out of a fight, a round passes every 6 seconds for spells cast
+      // beforehand (Mage Armour, Blessing).
+      if (player.effects) {
+        player.effectClock = (player.effectClock || 0) + seconds;
+        while (player.effectClock >= R.ROUND_SOLO) {
+          player.effectClock -= R.ROUND_SOLO;
+          this.skills.tickRound(player);
+        }
+      }
       const max = pools(ch);
       const room = this.rooms[ch.room];
       const rate = room && room.rest ? REGEN.restMultiplier : 1;
@@ -240,6 +269,7 @@ class Game {
 
     const dir = DIR_ALIASES[verb] || (DIRECTIONS.includes(verb) ? verb : null);
     if (dir) return this.move(player, dir);
+    if (MOVE_VERBS.includes(verb)) return this.skills.use(player, verb, rest);
 
     switch (verb) {
       case 'l':
@@ -271,6 +301,8 @@ class Game {
       case 'drop': return this.inventory.drop(player, rest);
       case 'loot': return this.inventory.loot(player, rest);
       case 'recover': return this.death.recover(player);
+      case 'cast':
+      case 'use': return this.useSkill(player, rest);
       case 'join': return this.classes.join(player, rest);
       case 'skills': return this.classes.skills(player);
       case 'learn': return this.classes.learn(player, rest);

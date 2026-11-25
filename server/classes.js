@@ -101,7 +101,7 @@ class Classes {
     const lines = [c.welcome, `You are now ${a(c.name)}${god ? ` of ${GODS[god].name}` : ''}.`];
     lines.push(`You learn: ${list(learned.map((s) => SKILLS[s].name), 'and')}.`);
     if (learned.some((s) => SKILLS[s].soon)) lines.push('(Hide can\'t be used yet: sneaking comes soon.)');
-    lines.push('Using your skills in a fight comes soon. Type "skills" to see them.');
+    lines.push('Type "skills" to see them and how to use them.');
 
     // A god's faithful put away any melee weapon their god doesn't allow.
     for (const slot of ['main', 'off']) {
@@ -132,7 +132,11 @@ class Classes {
     const lines = [`Your skills as ${a(ch.className)}:`];
     for (const s of all.filter((x) => known.includes(x.id))) {
       const k = SKILLS[s.id];
-      lines.push(`  ${k.name} (${k.cost}): ${k.effect}${k.soon ? ' (Not usable yet.)' : ''}`);
+      let how = '';
+      if (k.soon) how = ' (Not usable yet.)';
+      else if (k.timing === 'passive') how = ' (Always on.)';
+      else how = k.pool === 'power' ? ` Type "cast ${k.verb}".` : ` Type "${k.verb}".`;
+      lines.push(`  ${k.name} (${k.cost}): ${k.effect}${how}`);
     }
     const later = all.filter((x) => !known.includes(x.id));
     if (later.length) {

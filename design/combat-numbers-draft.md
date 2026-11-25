@@ -449,3 +449,136 @@ type thousands of times with a fixed seed, at levels 1, 5, 10, 20 and 40, and
 reports rounds, Hits lost and win rate against the targets in section 1.
 Up to 5 Haiku agents could then each play a different class against the same
 monsters and report what feels wrong.
+
+## 18. The full skill lists, measured (25 November 2026)
+
+Build step 7, part 2, half B. `node sim/run.js --precast --skills` runs
+every class with its approved skills (`design/classes-draft.md`), priests
+and holy warriors once per god, at levels 5, 15, 25, 35 and 40 (2000
+fights a line, seed 12345; fingerprint `d40723d717a5`). The tuned run
+without `--skills` is unchanged (`77a0b5d6b593`). The test characters'
+tactics are Claude's (listed at the top of `sim/fight-skills.js`); the
+numbers measure that way of playing.
+
+Win % against even / yellow / red monsters (goals: about 95 / about 65 /
+under 20):
+
+| Class | Level 15 | Level 25 | Level 40 |
+|---|---|---|---|
+| Warrior | 97 / 73 / 35 | 99 / 84 / 61 | 100 / 99 / 95 |
+| Rogue | 93 / 62 / 17 | 100 / 99 / 95 | 100 / 100 / 100 |
+| Scout | 96 / 70 / 29 | 100 / 100 / 98 | 100 / 100 / 100 |
+| Mage | 87 / 40 / 2 | 89 / 47 / 12 | 34 / 11 / 2 |
+| Priest (Ilomadar) | 90 / 49 / 8 | 78 / 32 / 8 | 94 / 79 / 58 |
+| Priest (Krakatal) | 87 / 43 / 9 | 68 / 21 / 4 | 89 / 68 / 38 |
+| Priest (Praxas) | 92 / 52 / 9 | 85 / 46 / 15 | 97 / 86 / 65 |
+| Holy warrior (Ilomadar) | 86 / 42 / 12 | 84 / 41 / 17 | 70 / 40 / 20 |
+| Holy warrior (Krakatal) | 73 / 22 / 5 | 77 / 33 / 11 | 72 / 42 / 23 |
+| Holy warrior (Praxas) | 88 / 42 / 10 | 87 / 45 / 19 | 82 / 54 / 31 |
+
+What it shows, before any changes:
+- **Rogues (Evade + Dirty trick, from 25) and scouts (Quick shot, from 25;
+  Mark prey, 35) are far too strong:** they win nearly every fight, even
+  against red monsters. Evade and Dirty trick are free and stack to -35%
+  on the monster's hit chance; Quick shot doubles a scout's damage.
+- **Holy warriors are too weak from level 15** (73-88% of even fights).
+- **Mages stay weak** (the known gap from section 14); the new spells
+  don't fix it.
+- **Priests** lose a little to the time spent on their god's gift and
+  Smite; Krakatal's Kindle is the weakest gift.
+- Warriors look much as in the tuned run (strong against tougher monsters
+  at high levels, the known gap).
+- Two found in the tactics, not the skills, and fixed before these
+  numbers: Shield bash every third round cost warriors more than it gave
+  (now once per fight), and the mage re-cast Frost grip on a foe it was
+  holding at a distance (now once per foe).
+
+Nothing here has been changed in the approved numbers; tuning is the
+user's call.
+
+## 19. Fixes tried in the simulator (25 November 2026)
+
+The user asked Claude to try fixes, simulator only. `node sim/tune-skills.js`
+(2000 fights per number, seed 12345, the same dice for every line). Win %
+against even / yellow / red (goals about 95 / about 65 / under 20). With
+every switch off, the skills run's fingerprint is unchanged
+(`d40723d717a5`).
+
+**Rogue**
+
+| Fix | Level 15 | Level 25 | Level 40 |
+|---|---|---|---|
+| Approved draft (Evade, Dirty trick free) | 95 / 60 / 17 | 100 / 99 / 95 | 100 / 100 / 100 |
+| Both take your round | 82 / 34 / 3 | 97 / 76 / 45 | 100 / 97 / 91 |
+| Free, but halved (10% each) | 91 / 50 / 12 | 100 / 93 / 74 | 100 / 99 / 98 |
+| Take your round and halved | 80 / 29 / 4 | 90 / 56 / 29 | 99 / 92 / 78 |
+
+**Scout** (a scout has far more Stamina than a fight uses, so a dearer
+Quick shot still fires every round)
+
+| Fix | Level 15 | Level 25 | Level 40 |
+|---|---|---|---|
+| Approved draft (Quick shot 5 Stamina) | 97 / 68 / 30 | 100 / 100 / 98 | 100 / 100 / 100 |
+| 8 Stamina | same | 100 / 100 / 96 | 100 / 100 / 100 |
+| Second arrow -20% to hit | same | 100 / 99 / 95 | 100 / 100 / 100 |
+| 12 Stamina | same | 100 / 98 / 86 | 100 / 100 / 100 |
+| Once per fight | same | 98 / 86 / 62 | 99 / 97 / 91 |
+| Replaces Aimed shot, both -20% | same | 100 / 99 / 95 | 100 / 100 / 100 |
+| No Quick shot at all (comparison) | same | 96 / 76 / 51 | 99 / 94 / 84 |
+
+**Holy warrior (Praxas)**
+
+| Fix | Level 15 | Level 25 | Level 40 |
+|---|---|---|---|
+| Approved draft | 88 / 41 / 10 | 84 / 44 / 19 | 83 / 55 / 31 |
+| Stronger test build (a player's choice of stats) | 93 / 52 / 16 | 88 / 49 / 23 | 86 / 64 / 39 |
+| Spirit bonus to Defence, like priests | 92 / 52 / 17 | 92 / 61 / 34 | 95 / 81 / 62 |
+| Full Power (Spirit + level) | 88 / 41 / 10 | 84 / 43 / 17 | 79 / 50 / 26 |
+| Stronger build + Spirit to Defence | 94 / 57 / 20 | 93 / 63 / 35 | 97 / 83 / 67 |
+
+**Kindle (Krakatal)**
+
+| Fix | Level 15 | Level 25 | Level 40 |
+|---|---|---|---|
+| Holy warrior, approved (Kindle takes your round) | 74 / 24 / 6 | 77 / 32 / 11 | 72 / 44 / 22 |
+| Holy warrior, Kindle doesn't use your round | 88 / 47 / 16 | 85 / 47 / 21 | 75 / 44 / 23 |
+| Priest, approved | 86 / 44 / 8 | 69 / 21 / 4 | 90 / 70 / 38 |
+| Priest, Kindle doesn't use your round | 94 / 63 / 22 | 76 / 31 / 9 | 93 / 76 / 52 |
+
+What these suggest (Claude's reading, for the user to decide):
+- **Rogue:** "take your round and halved" brings rogues back to about
+  where the tuned run had them before the new skills (that run: 98 / 92 /
+  79 at level 40).
+- **Scout:** only "once per fight" really works; scouts were already over
+  the goals at high levels before Quick shot (the known gap).
+- **Holy warrior:** "Spirit bonus to Defence" is the one rule change that
+  helps; giving them more Power makes them slightly worse (more turns on
+  prayers).
+- **Kindle:** not using your round helps both priests and holy warriors.
+- Not tried: mages (the known gap from section 14).
+
+## 20. The four fixes, applied (25 November 2026)
+
+The user: "Yes, apply them". Built into the game and made the
+simulator's defaults: Evade and Dirty trick take your round and are 10%
+each; Quick shot once per fight; holy warriors add their Spirit bonus to
+Defence; Kindle doesn't use your round. `node sim/run.js --precast
+--skills` now gives fingerprint `c7e9389a5421` (deliberately changed from
+`d40723d717a5`); the tuned run is still `77a0b5d6b593`.
+
+Win % against even / yellow / red after the fixes:
+
+| Class | Level 15 | Level 25 | Level 40 |
+|---|---|---|---|
+| Rogue | 80 / 30 / 3 | 91 / 58 / 27 | 98 / 92 / 79 |
+| Scout | 96 / 70 / 29 | 98 / 86 / 66 | 100 / 97 / 92 |
+| Holy warrior (Ilomadar) | 91 / 53 / 18 | 91 / 59 / 32 | 91 / 70 / 50 |
+| Holy warrior (Krakatal) | 92 / 54 / 22 | 92 / 61 / 37 | 92 / 71 / 52 |
+| Holy warrior (Praxas) | 94 / 50 / 16 | 94 / 61 / 33 | 95 / 82 / 61 |
+| Priest (Krakatal) | 94 / 62 / 21 | 75 / 32 / 8 | 94 / 76 / 50 |
+
+Still open (known gaps, not changed): rogues at level 15 are below the
+even goal (80%), since halving their first new skill costs them there;
+warriors and scouts beat tougher monsters too often at high levels (as
+in the tuned run before any new skills); mages stay weak; priests dip
+around level 25.

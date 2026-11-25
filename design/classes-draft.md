@@ -1,8 +1,9 @@
 # Iron Torvah: classes, skills and training (draft)
 
 Claude's draft for build step 7, part 2, **approved by the user on 25
-November 2026 ("Approve the draft")**. New skills' numbers still get
-simulated before they're kept. Built on the
+November 2026 ("Approve the draft")**. After simulating, the user chose
+four fixes ("Yes, apply them", 25 November 2026), marked "fixed 25 Nov"
+below; see `combat-numbers-draft.md`, sections 18 to 20. Built on the
 user's decisions in `iron-torvah-notes.md` (5.2, "Decided before build step
 7, part 2") and on the examples in `combat-numbers-draft.md` section 6.
 
@@ -67,8 +68,8 @@ to be simulated.
 |---|---|---|---|
 | 5 | Two weapons | - | As above (the simulator's rogue already fights with two daggers) |
 | 5 | Hide | - | Hide, and open a fight with a strike from hiding (**built in part 3**) |
-| 15 | Dirty trick | 3 St | Target -15% to hit for 3 rounds |
-| 25 | Evade | 5 St | +20% to your Defence for 3 rounds |
+| 15 | Dirty trick | 3 St | Target -10% to hit for 3 rounds; takes your round; in melee (fixed 25 Nov) |
+| 25 | Evade | 5 St | +10% to your Defence for 3 rounds; takes your round (fixed 25 Nov) |
 | 35 | Precise strike | 4 St | Next attack: critical chance +20% |
 
 ### Scout (Stamina)
@@ -78,7 +79,7 @@ to be simulated.
 | 5 | Aimed shot | 3 St | Next ranged attack +15% to hit |
 | 5 | Hide | - | As the rogue's (**built in part 3**) |
 | 15 | Two weapons | - | As above |
-| 25 | Quick shot | 5 St | A second bow shot this round |
+| 25 | Quick shot | 5 St | A second bow shot this round; once per fight (fixed 25 Nov) |
 | 35 | Mark prey | 4 St | Your attacks on the target do +2 damage for 5 rounds |
 
 ### Mage (Power from Intellect)
@@ -104,6 +105,7 @@ to be simulated.
 ### Holy warrior (Stamina, plus a small Power pool)
 
 Power = half of (Spirit + level), rounded down: about half a priest's.
+Holy warriors add their Spirit bonus to Defence, as priests do (fixed 25 Nov).
 
 | Level | Skill or prayer | Cost | Effect |
 |---|---|---|---|
@@ -122,7 +124,7 @@ everyone.
 | God | Gift (4 P, instant) | Melee weapons allowed |
 |---|---|---|
 | Ilomadar (Suffering, Healing) | **Endure**: for 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once) | staff, club, mace |
-| Krakatal (Fire) | **Kindle**: your weapon burns for 5 rounds, +1-3 fire damage on each hit | mace, axe, maul, greataxe |
+| Krakatal (Fire) | **Kindle**: your weapon burns for 5 rounds, +1-3 fire damage on each hit; doesn't use your round (fixed 25 Nov) | mace, axe, maul, greataxe |
 | Praxas (Justice) | **Rebuke**: the target is -10% to hit and does 2 less damage for 5 rounds | sword, spear, mace |
 
 ## Training prices (to approve)

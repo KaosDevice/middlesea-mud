@@ -3,36 +3,47 @@
 // draft"; see design/classes-draft.md). The trainers' words are Claude's
 // draft, for the user to edit. (Build step 7, part 2.)
 //
-// Using the moves and spells in a fight comes in half B; "soon" marks a
-// skill that isn't built yet (Hide comes with sneaking, in part 3).
+// Each skill: its pool and cost (stamina or power; none for Two weapons
+// and Hide), the word you type to use it (cast <word> for spells), and
+// when it happens (half B):
+//   next   - rides on your next basic attack (the attack still happens)
+//   free   - happens at once and doesn't use your round
+//   action - happens on your turn instead of your attack
+//   long   - takes your turn and lands at the end of the round; a hit
+//            while you're casting may spoil it (the Power is spent)
+//   passive - always on
+// precast: may be used outside a fight. "soon" marks a skill that isn't
+// built yet (Hide comes with sneaking, in part 3).
 
 const SKILLS = {
-  'heavy-blow': { name: 'Heavy blow', cost: '4 Stamina', effect: 'Your next attack does +50% damage, at -10% to hit.' },
-  'shield-bash': { name: 'Shield bash', cost: '3 Stamina', effect: '1-3 damage, and a 30% chance to stun for a round. Needs a shield.' },
-  'two-weapons': { name: 'Two weapons', cost: 'none', effect: 'An off-hand attack each round with a second one-handed weapon (no shield).' },
-  cleave: { name: 'Cleave', cost: '5 Stamina', effect: 'Your next hit also strikes a second foe in melee.' },
-  'iron-stance': { name: 'Iron stance', cost: '6 Stamina', effect: 'Blows against you are reduced by 2 more for 5 rounds.' },
-  hide: { name: 'Hide', cost: 'none', effect: 'Hide, and open a fight with a strike from hiding.', soon: true },
-  'dirty-trick': { name: 'Dirty trick', cost: '3 Stamina', effect: 'Your target is -15% to hit for 3 rounds.' },
-  evade: { name: 'Evade', cost: '5 Stamina', effect: '+20% to your Defence for 3 rounds.' },
-  'precise-strike': { name: 'Precise strike', cost: '4 Stamina', effect: 'Your next attack has +20% chance of a critical blow.' },
-  'aimed-shot': { name: 'Aimed shot', cost: '3 Stamina', effect: 'Your next ranged attack is +15% to hit.' },
-  'quick-shot': { name: 'Quick shot', cost: '5 Stamina', effect: 'A second bow shot this round.' },
-  'mark-prey': { name: 'Mark prey', cost: '4 Stamina', effect: 'Your attacks on the target do +2 damage for 5 rounds.' },
-  firebolt: { name: 'Firebolt', cost: '4 Power', effect: '3-8 fire damage plus your Intellect bonus. Reaches far; takes the round to cast.' },
-  'mage-armour': { name: 'Mage Armour', cost: '5 Power', effect: 'Blows against you are reduced by 3 (+1 per 5 levels) for 10 rounds. Instant; can be cast before a fight.' },
-  'frost-grip': { name: 'Frost grip', cost: '5 Power', effect: '2-6 damage, and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
-  thunderclap: { name: 'Thunderclap', cost: '8 Power', effect: '2-6 damage to every foe fighting you. Takes the round to cast.' },
-  blink: { name: 'Blink', cost: '6 Power', effect: 'Step back one range band at once. Instant.' },
-  mend: { name: 'Mend', cost: '4 Power', effect: 'Heal 4-8 Hits plus your Spirit bonus. Touch; takes the round to cast.' },
-  blessing: { name: 'Blessing', cost: '3 Power', effect: '+10% to hit for 5 rounds. Instant; can be cast before a fight.' },
-  'divine-inspiration': { name: 'Divine Inspiration', cost: '5 Power', effect: 'One extra melee attack each round for 5 rounds. Doesn\'t use your round.' },
-  smite: { name: 'Smite', cost: '6 Power', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast.' },
+  'heavy-blow': { name: 'Heavy blow', pool: 'stamina', amount: 4, verb: 'heavy', timing: 'next', effect: 'Your next attack does +50% damage, at -10% to hit.' },
+  'shield-bash': { name: 'Shield bash', pool: 'stamina', amount: 3, verb: 'bash', timing: 'action', effect: '1-3 damage, and a 30% chance to stun for a round. Needs a shield, in melee.' },
+  'two-weapons': { name: 'Two weapons', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'An off-hand attack each round with a second one-handed weapon (no shield).' },
+  cleave: { name: 'Cleave', pool: 'stamina', amount: 5, verb: 'cleave', timing: 'next', effect: 'Your next hit also strikes a second foe in melee.' },
+  'iron-stance': { name: 'Iron stance', pool: 'stamina', amount: 6, verb: 'stance', timing: 'free', effect: 'Blows against you are reduced by 2 more for 5 rounds.' },
+  hide: { name: 'Hide', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'Hide, and open a fight with a strike from hiding.', soon: true },
+  'dirty-trick': { name: 'Dirty trick', pool: 'stamina', amount: 3, verb: 'trick', timing: 'action', effect: 'Your target is -10% to hit for 3 rounds. Takes your round; in melee.' },
+  evade: { name: 'Evade', pool: 'stamina', amount: 5, verb: 'evade', timing: 'action', effect: '+10% to your Defence for 3 rounds. Takes your round.' },
+  'precise-strike': { name: 'Precise strike', pool: 'stamina', amount: 4, verb: 'precise', timing: 'next', effect: 'Your next attack has +20% chance of a critical blow.' },
+  'aimed-shot': { name: 'Aimed shot', pool: 'stamina', amount: 3, verb: 'aim', timing: 'next', effect: 'Your next ranged attack is +15% to hit.' },
+  'quick-shot': { name: 'Quick shot', pool: 'stamina', amount: 5, verb: 'quickshot', timing: 'next', effect: 'A second bow shot this round. Once per fight.' },
+  'mark-prey': { name: 'Mark prey', pool: 'stamina', amount: 4, verb: 'mark', timing: 'free', effect: 'Your attacks on the target do +2 damage for 5 rounds.' },
+  firebolt: { name: 'Firebolt', pool: 'power', amount: 4, verb: 'firebolt', timing: 'long', effect: '3-8 fire damage plus your Intellect bonus. Reaches far; takes the round to cast.' },
+  'mage-armour': { name: 'Mage Armour', pool: 'power', amount: 5, verb: 'armour', timing: 'action', precast: true, effect: 'Blows against you are reduced by 3 (+1 per 5 levels) for 10 rounds. Instant; can be cast before a fight.' },
+  'frost-grip': { name: 'Frost grip', pool: 'power', amount: 5, verb: 'frost', timing: 'action', effect: '2-6 damage, and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
+  thunderclap: { name: 'Thunderclap', pool: 'power', amount: 8, verb: 'thunderclap', timing: 'long', effect: '2-6 damage to every foe fighting you. Takes the round to cast.' },
+  blink: { name: 'Blink', pool: 'power', amount: 6, verb: 'blink', timing: 'action', effect: 'Step back one range band at once. Instant.' },
+  mend: { name: 'Mend', pool: 'power', amount: 4, verb: 'mend', timing: 'long', precast: true, effect: 'Heal 4-8 Hits plus your Spirit bonus. Touch; takes the round to cast.' },
+  blessing: { name: 'Blessing', pool: 'power', amount: 3, verb: 'blessing', timing: 'action', precast: true, effect: '+10% to hit for 5 rounds. Instant; can be cast before a fight.' },
+  'divine-inspiration': { name: 'Divine Inspiration', pool: 'power', amount: 5, verb: 'inspiration', timing: 'free', effect: 'One extra melee attack each round for 5 rounds. Doesn\'t use your round.' },
+  smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast.' },
   // The gods' gifts.
-  endure: { name: 'Endure', cost: '4 Power', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
-  kindle: { name: 'Kindle', cost: '4 Power', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit. Instant.' },
-  rebuke: { name: 'Rebuke', cost: '4 Power', effect: 'Your target is -10% to hit and does 2 less damage for 5 rounds. Instant.' },
+  endure: { name: 'Endure', pool: 'power', amount: 4, verb: 'endure', timing: 'action', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
+  kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit. Doesn\'t use your round.' },
+  rebuke: { name: 'Rebuke', pool: 'power', amount: 4, verb: 'rebuke', timing: 'action', effect: 'Your target is -10% to hit and does 2 less damage for 5 rounds. Instant.' },
 };
+// The cost as words, e.g. "4 Stamina".
+for (const s of Object.values(SKILLS)) s.cost = s.pool ? `${s.amount} ${s.pool === 'stamina' ? 'Stamina' : 'Power'}` : 'none';
 
 // Each class: its trainer, its pools (caster: arcane = Power from
 // Intellect, divine = Power from Spirit, holy = Stamina plus a small

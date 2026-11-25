@@ -168,7 +168,11 @@ class Inventory {
     const item = this.findIn(ch.inventory, word);
     if (!item) return player.send(`You aren't carrying "${word}".`);
     const t = this.t(item);
-    const places = t ? I.slotsFor(t) : [];
+    let places = t ? I.slotsFor(t) : [];
+    // Two weapons (a trained skill): a second one-handed weapon goes in the
+    // off hand.
+    const oneHanded = t && t.kind === 'weapon' && I.WEAPON_TYPES[t.weapon].place === 'main';
+    if (oneHanded && (ch.skills || []).includes('two-weapons')) places = ['main', 'off'];
     if (!places.length) return player.send(`You can't wear or wield ${the(this.name(item))}.`);
     if (this.game.combat.inFight(player) && t.kind !== 'weapon') return player.send('Not in the middle of a fight!');
     if (this.game.classes && !this.game.classes.mayWield(ch, t)) return player.send(this.game.classes.godWeaponsText(ch));
@@ -184,6 +188,7 @@ class Inventory {
     }
 
     const slot = places.find((s) => !ch.equipment[s]) || places[0];
+    if (slot === 'off' && twoHanded(ch.equipment.main)) return player.send(`You can't hold a second weapon with ${the(this.name(ch.equipment.main))}.`);
     const old = ch.equipment[slot] || null;
     if (old && !this.fits(ch, [old], [item])) return player.send(`You have no room to put away ${the(this.name(old))}.`);
     ch.inventory.splice(ch.inventory.indexOf(item), 1);

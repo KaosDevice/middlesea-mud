@@ -26,11 +26,15 @@ const CLASSES = {
              weapon: 'staff', shield: 0, armour: (L) => 1 + Math.floor(L / 4), power: 'int' },
   priest:  { stats: { str: 10, dex: 9, hea: 11, int: 5, spi: 14, wil: 11 }, grow: ['spi', 'dex', 'hea'],
              weapon: 'mace', shield: 3, armour: (L) => 4 + Math.floor((3 * L) / 4), power: 'spi' },
+  // SIM-ONLY (step 7, part 2): a holy warrior test build. Full Stamina plus
+  // a small Power pool: half of (Spirit + level). Not used by the main run.
+  'holy warrior': { stats: { str: 12, dex: 10, hea: 12, int: 5, spi: 12, wil: 9 }, grow: ['str', 'spi', 'hea'],
+             weapon: 'sword', shield: 5, armour: (L) => 4 + L, holy: true },
 };
 
 function makePlayer(cls, level, opts = {}) {
   const c = CLASSES[cls];
-  const s = { ...c.stats };
+  const s = { ...(opts.stats || c.stats) };
   // User's rule: every 5 levels, raise two stats by 1 each.
   for (let i = 0; i < Math.floor(level / 5); i++) {
     s[c.grow[(2 * i) % c.grow.length]]++;
@@ -44,14 +48,15 @@ function makePlayer(cls, level, opts = {}) {
   const p = {
     cls, level, s, maxHits, hits: maxHits,
     maxStam: c.power ? 0 : s.str + s.hea + level,
-    maxPower: c.power ? s[c.power] + level : 0,
+    maxPower: c.power ? s[c.power] + level : c.holy ? (opts.holyFullPower ? s.spi + level : Math.floor((s.spi + level) / 2)) : 0,
     attack: s.dex + skill + half,
-    // Priests add their Spirit bonus (never negative) to Defence.
-    defence: s.dex + skill + half + c.shield + (cls === 'priest' ? Math.max(0, statBonus(s.spi)) : 0),
+    // Priests and holy warriors add their Spirit bonus (never negative) to
+    // Defence (holy warriors from 25 November 2026, the user's choice).
+    defence: s.dex + skill + half + c.shield + ((cls === 'priest' || (c.holy && opts.holySpiritDefence !== false)) ? Math.max(0, statBonus(s.spi)) : 0),
     skillDmg: Math.floor(skill / 5),
     shield: c.shield > 0,
     armourRed: Math.floor(c.armour(level) / 4),
-    weapon: weaponAtLevel(c.weapon, level),
+    weapon: weaponAtLevel(opts.weapon || c.weapon, level),
     offhand: c.offhand ? weaponAtLevel(c.offhand, level) : null,
     hidden: !!opts.hidden,
   };
