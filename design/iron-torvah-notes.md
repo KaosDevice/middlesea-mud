@@ -569,6 +569,19 @@ Deferred: come back to this later (after names and culture in 1.6).
     "shop:" lines on rooms listing what each sells).
   - **Selling out:** the powder shop has a fixed stock that refills once
     a day; when it's gone, it's gone until then.
+- **Decided before build step 6 (24 November 2026):**
+  - **Left behind at death:** what you carry, coins included, stays on
+    your corpse ("carried only"; coins count as carried). What you wear
+    comes with you.
+  - **Your corpse:** lasts until you collect it; only you can loot it.
+  - **Restart for stuck gear:** a "recover" command moves your corpse to
+    East Square, once an hour.
+  - **Experience after dying:** halved for 30 minutes of real time.
+  - **First menhir:** outside the East Gate.
+  - **Hits on coming back:** a quarter.
+  - **Paid healing and potions:** a Temple of Ilomadar off East Square
+    where Sister Hester heals for a fee; Milena Kos sells healing
+    draughts anyone can drink. Claude drafts prices for approval.
   - **Experience curve approved** ("Approve the curve"): experience to the
     next level = 10 x level x kills, with 2, 3, 4, 5 kills for levels 1–4
     (about 30 minutes of kills to level 5), then 5 + 2 x level. Table in
