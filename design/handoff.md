@@ -13,9 +13,9 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 7 are done.** The last Drive backup is `71ddacc`
+- **Build steps 1 to 7 are done.** The last Drive backup is `ccb2ea4`
   (verified: checksums, a clone of the bundle, the checker, both simulator
-  runs and the 163 tests of that time).
+  runs and all 172 tests). Commits after it are documents only.
 - **The fast start is built** (25 November 2026, fourth chat): on the cot,
   accounts with a level 5+ character (and GMs) can type `fast start`: six
   questions (one per task before the Fog) and a mentor question set the
@@ -190,7 +190,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   the server can't read it), restart, then log in through the page. Keep
   the generated test password in the scratchpad, never in chat or git.
   Delete `data-browser-test` and the password file afterwards.
-- Check phone, tablet and desktop sizes.
+- Check desktop size only for now (the user, 25 November 2026: "we
+  aren't doing phone and tablet sizes now").
 - The browser batch tool takes at most 25 actions per call.
 
 ## Tool notes from this chat
@@ -211,6 +212,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-3d4d137.txt`). Verify by downloading both, comparing checksums,
+`README-ccb2ea4.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.
