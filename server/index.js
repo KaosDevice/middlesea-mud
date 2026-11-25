@@ -36,7 +36,7 @@ const PUBLIC_FILES = {
 };
 const MAX_BODY = 10 * 1024;
 
-function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log, rng }) {
+function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log, rng, clock }) {
   const first = loadWorld(areasDir, startRoom);
   if (first.errors.length) {
     throw new Error(`The area files have problems, so the game can't start:\n${first.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
@@ -49,7 +49,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   if (missingKit.length) throw new Error(`The starting kit names items that don't exist: ${missingKit.join(', ')}.`);
   const accounts = new Accounts(new Store(dataDir), startRoom);
   const game = new Game({
-    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, items: first.items, kit, ...(rng ? { rng } : {}),
+    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, items: first.items, kit, ...(rng ? { rng } : {}), ...(clock ? { clock } : {}),
   });
 
   // Live reload: re-read every area file. If anything is wrong, keep the

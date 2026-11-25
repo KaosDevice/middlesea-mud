@@ -10,6 +10,12 @@
 //   light: sunlit | normal | dim | dark          (optional, default normal)
 //   terrain: city | indoors | wild | mine | tunnel  (optional, default city)
 //   rest: inn | campsite                          (optional: faster healing)
+//   shop: <shop name>                             (optional: this room is a shop)
+//   sells: common/sword, common/shot x30          (x30: a stock that refills daily)
+//   likes: weapon, armour                         (pays 40% for these)
+//   dislikes: thing                               (pays 10% for these)
+//   refuses: ammo, shoddy                         (won't buy these)
+//     likes/dislikes/refuses take item kinds, qualities or items.
 //   exits: north=<room>, east=<other-area>/<room>
 //   description:
 //     Indented lines, as many as you like.
@@ -95,7 +101,10 @@ function parseArea(text, file) {
     }
     if (field === 'room') {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
-      room = { id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, exits: {}, exitLines: {}, description: [] };
+      room = {
+        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, exits: {}, exitLines: {}, description: [],
+        shop: null, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0,
+      };
       rooms.push(room);
       monster = null;
       item = null;
@@ -229,6 +238,24 @@ function parseArea(text, file) {
         if (!REST.includes(value)) err(n, `Rest must be one of: ${REST.join(', ')}.`);
         else room.rest = value;
         break;
+      case 'shop':
+        room.shop = value;
+        room.shopLine = n;
+        break;
+      case 'sells':
+        // e.g. "sells: common/sword, common/shot x30" - x30 is a daily stock
+        // (it runs out and refills each day); without it, never runs out.
+        for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
+          const s = /^(\S+?)(?:\s+x(\d+))?$/.exec(part);
+          if (!s) { err(n, `Can't read "${part}". Write it like common/shot x30.`); continue; }
+          room.sells.push({ item: s[1], stock: s[2] ? Number(s[2]) : null, line: n });
+        }
+        break;
+      case 'likes':
+      case 'dislikes':
+      case 'refuses':
+        room[field] = value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean).map((w) => ({ word: w, line: n }));
+        break;
       case 'exits':
         for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
           const e = /^([a-z]+)\s*=\s*(\S+)$/.exec(part);
@@ -316,6 +343,7 @@ function buildWorld(files, startRoom) {
         light: r.light,
         terrain: r.terrain,
         rest: r.rest,
+        shop: null, // filled in below, once items are known
         description: r.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
         exits: {},
       };
@@ -345,6 +373,33 @@ function buildWorld(files, startRoom) {
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
+    }
+  }
+  // Shops: a room with a "shop:" line. What it sells must be items; what
+  // it likes, dislikes or refuses are item kinds, qualities or items.
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const r of p.rooms) {
+      const hasShopLines = r.sells.length || r.likes.length || r.dislikes.length || r.refuses.length;
+      if (!r.shop) {
+        if (hasShopLines) errors.push({ file: areaFiles.get(p.area.id), line: r.line, msg: `Room "${r.id}" has shop lines but no "shop:" name.` });
+        continue;
+      }
+      const shop = { name: r.shop, sells: [], likes: [], dislikes: [], refuses: [] };
+      for (const s of r.sells) {
+        const full = s.item.includes('/') ? s.item : `${p.area.id}/${s.item}`;
+        if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `The shop in "${r.id}" sells "${s.item}", which isn't an item.` });
+        else shop.sells.push({ item: full, stock: s.stock });
+      }
+      for (const list of ['likes', 'dislikes', 'refuses']) {
+        for (const { word, line } of r[list]) {
+          const full = word.includes('/') ? word : `${p.area.id}/${word}`;
+          if (ITEMS.KINDS.includes(word) || ITEMS.QUALITIES.includes(word)) shop[list].push(word);
+          else if (items[full]) shop[list].push(full);
+          else errors.push({ file: areaFiles.get(p.area.id), line, msg: `"${word}" in ${list} isn't an item kind, a quality or an item.` });
+        }
+      }
+      rooms[`${p.area.id}/${r.id}`].shop = shop;
     }
   }
   // Monsters: keyed "<area>/<monster>", with spawn rooms resolved like exits.

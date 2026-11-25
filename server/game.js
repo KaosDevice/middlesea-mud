@@ -6,6 +6,7 @@ const { pools, isReady } = require('./characters');
 const { garble, languageName } = require('./languages');
 const { Combat } = require('./combat');
 const { Inventory } = require('./inventory');
+const { Shops } = require('./shops');
 const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
@@ -38,6 +39,7 @@ const HELP = [
   'get <item>, get all: pick things up. drop <item>: put it down.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
   'examine <item or monster> (exa): look closely.',
+  'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
   'who: see who is in the world.',
   'help: this list.',
@@ -56,7 +58,10 @@ const GM_HELP = [
 ].join('\n');
 
 class Game {
-  constructor({ accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT, rng = makeRng(Date.now() >>> 0) }) {
+  constructor({
+    accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT,
+    rng = makeRng(Date.now() >>> 0), clock = () => new Date(),
+  }) {
     this.accounts = accounts;
     this.rooms = rooms;
     this.startRoom = startRoom;
@@ -64,6 +69,7 @@ class Game {
     this.players = new Map(); // lower-case character name -> player
     this.inventory = new Inventory(this);
     this.inventory.setTemplates(items);
+    this.shops = new Shops(this, accounts.store, clock);
     this.combat = new Combat(this, rng);
     this.combat.setWorld(monsters, spawns);
   }
@@ -226,6 +232,10 @@ class Game {
       case 'loot': return this.inventory.loot(player, rest);
       case 'exa':
       case 'examine': return this.inventory.examine(player, rest);
+      case 'list': return this.shops.list(player);
+      case 'buy': return this.shops.buy(player, rest);
+      case 'sell': return this.shops.sell(player, rest);
+      case 'value': return this.shops.value(player, rest);
       case 'help': return player.send(player.account.gm ? `${HELP}\n\n${GM_HELP}` : HELP);
       case 'gm': if (player.account.gm) return this.gm(player, rest); break;
       case 'quit':
@@ -242,6 +252,7 @@ class Game {
     const exits = DIRECTIONS.filter((d) => room.exits[d]);
     const others = this.inRoom(player.character.room, player).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
+    if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     lines.push(...this.combat.describeRoom(player, player.character.room));
     lines.push(...this.inventory.describeFloor(player.character.room));

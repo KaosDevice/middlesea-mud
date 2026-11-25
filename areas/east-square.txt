@@ -57,6 +57,10 @@ name: Ivas' Goods
 light: normal
 terrain: indoors
 exits: east=trainers-row
+shop: Ivas' Goods
+sells: common/small-bag, common/pack, common/dagger, common/club, common/staff, common/leather-cap, common/leather-boots
+likes: thing
+refuses: ammo
 description:
   A narrow shop packed to the rafters: coils of rope, lamps, sacks,
   tools, warm socks and a hundred things in between. Everything but
@@ -66,7 +70,7 @@ room: gate-lane
 name: Gate Lane
 light: dim
 terrain: city
-exits: south=trainers-row
+exits: south=trainers-row, east=icebreak-powder
 description:
   A steep lane of worn steps climbing between tall stone houses towards
   Gate Square and the great gates of the hidden city. The buildings
@@ -76,7 +80,7 @@ room: harbour-road
 name: Harbour Road
 light: sunlit
 terrain: city
-exits: east=east-square, west=net-menders-street
+exits: east=east-square, west=net-menders-street, north=broznez-smithy, south=pell-tailor
 description:
   A broad road sloping west and down towards the harbour, busy with
   porters and handcarts. Gulls wheel overhead, and the wind brings the
@@ -86,8 +90,65 @@ room: net-menders-street
 name: Net-Menders' Street
 light: normal
 terrain: city
-exits: east=harbour-road
+exits: east=harbour-road, south=kos-apothecary
 description:
   Nets hang drying from poles along both sides of the street, and old
   men and women sit mending them on upturned crates, talking in the
   city's patois. Further west the street runs on towards Sea Square.
+
+# ---------- Shops (build step 5). Claude's draft descriptions and stock. ----------
+
+room: broznez-smithy
+name: Ondra Broznez's Smithy
+light: normal
+terrain: indoors
+exits: south=harbour-road
+shop: Ondra Broznez's smithy
+sells: common/dagger, common/sword, common/axe, common/mace, common/spear, common/greataxe, common/maul, common/leather-jerkin, common/mail-shirt, common/buckler, common/kite-shield
+likes: weapon, armour, shield
+refuses: shoddy, thing, ammo, bag
+description:
+  Heat rolls out of the forge at the back, where a dwarf in a scorched
+  apron works a bellows without looking up. Finished blades hang along
+  one wall; mail shirts sag on wooden frames along the other.
+
+room: pell-tailor
+name: Zora Pell, Tailor
+light: normal
+terrain: indoors
+exits: north=harbour-road
+shop: Zora Pell's tailoring
+sells: common/small-bag, common/pack, common/big-pack, common/worn-clothes
+likes: bag
+refuses: weapon, ammo, shield
+description:
+  Bolts of dark wool and oiled canvas fill the shelves of this small
+  shop, with a single strip of bright red braid pinned up by the window
+  like a promise. A halfling sits cross-legged on the counter, sewing.
+
+room: icebreak-powder
+name: Taras Icebreak's Powder Shop
+light: dim
+terrain: indoors
+exits: west=gate-lane
+shop: Taras Icebreak's powder shop
+sells: common/shot x30, common/pistol x1, common/arquebus x1, common/blunderbuss x1
+likes: ammo
+refuses: thing, armour, shield, bag, shoddy
+description:
+  A stone room with no fire and no lamp but one, shielded behind thick
+  glass. A royal licence hangs framed behind the counter. Kegs are stacked
+  in the back, chalked with a crown mark and a count that is often short.
+
+room: kos-apothecary
+name: Milena Kos's Apothecary
+light: normal
+terrain: indoors
+exits: north=net-menders-street
+shop: Milena Kos's apothecary
+likes: thing
+refuses: weapon, armour, shield, ammo, bag
+description:
+  Bunches of drying herbs hang from every beam, and jars of murky
+  liquids line the shelves. A small sign by the door reads: "Healing
+  and potions soon. Pelts and herbs bought now."

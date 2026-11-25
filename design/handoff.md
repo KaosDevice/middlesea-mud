@@ -142,7 +142,16 @@ for originality: "Heart of the Mountain" became the **Heart of Fire**.
   melee; guns use shot and powder and reload), coins and loot from
   corpses (`loot`), get/drop/examine, and `gm give`. The loot-money rule
   is approved by the user (section 16 of the combat draft;
-  `node sim/loot-money.js`). Half B (shops and money) comes next.
+  `node sim/loot-money.js`). 
+- **Build step 5, half B (shops) is built**: `shop:`, `sells:`, `likes:`,
+  `dislikes:` and `refuses:` lines on rooms; list, buy, sell, value;
+  selling at a quarter (40% liked, 10% disliked, or refused); limited
+  stock (`x30`) that refills each calendar day, saved in
+  `data/shops.json`. Five shops around East Square: Ivas' Goods, Ondra
+  Broznez's smithy, Zora Pell's tailoring, Taras Icebreak's powder shop
+  and Milena Kos's apothecary (buys pelts; potions wait for step 6).
+  Build step 5 is complete. Next is build step 6 (death and healing),
+  to be described to the user first.
 - The user added red monster names at 25% Hits in fights (with a test);
   that change was not yet committed when half A was built.
 - Smaller things still to decide: the opening moment and newbie-zone mentors
