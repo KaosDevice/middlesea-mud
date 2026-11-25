@@ -7,6 +7,7 @@
 // day by the real calendar, saved in data/shops.json so the day is right
 // even after the server has been off.
 const I = require('./items');
+const { currentRoom } = require('./config');
 
 const SELL_SHARE = { normal: 0.25, likes: 0.4, dislikes: 0.1 };
 const DEFAULT_AMMO_BUY = 10;
@@ -24,7 +25,9 @@ class Shops {
     this.game = game;
     this.store = store;
     this.clock = clock;
-    this.state = (store && store.loadJson('shops')) || {}; // room -> { day, left: { item: n } }
+    const saved = (store && store.loadJson('shops')) || {}; // room -> { day, left: { item: n } }
+    // Rooms renamed since the save was written (e.g. East Square, now West Square).
+    this.state = Object.fromEntries(Object.entries(saved).map(([room, s]) => [currentRoom(room), s]));
   }
 
   shopHere(player) {

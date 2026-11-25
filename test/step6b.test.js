@@ -36,15 +36,15 @@ function town(room, dice = scripted()) {
   return { ...made, dice, player, ch: player.character, say, seen };
 }
 
-test('the temple is up the steps from East Square, and says what healing costs', () => {
-  const s = town('east-square/east-square');
+test('the temple is up the steps from West Square, and says what healing costs', () => {
+  const s = town('west-square/west-square');
   assert.match(s.say('up'), /The Temple of Ilomadar/);
   assert.match(s.say('look'), /Sister Hester heals wounds for 1 copper bit a Hit\. Type "heal"\./);
-  assert.match(s.say('down'), /East Square/);
+  assert.match(s.say('down'), /West Square/);
 });
 
 test('heal: 1 copper bit for each Hit restored', () => {
-  const s = town('east-square/temple');
+  const s = town('west-square/temple');
   assert.match(s.say('heal'), /You're not hurt/);
   s.ch.hits = 7;
   s.ch.coins = 50;
@@ -56,7 +56,7 @@ test('heal: 1 copper bit for each Hit restored', () => {
 });
 
 test('heal: short of money, you get as many Hits as you can pay for', () => {
-  const s = town('east-square/temple');
+  const s = town('west-square/temple');
   s.ch.hits = 2;
   s.ch.coins = 6;
   const out = s.say('heal');
@@ -69,13 +69,13 @@ test('heal: short of money, you get as many Hits as you can pay for', () => {
 });
 
 test('heal only works where there is a healer', () => {
-  const s = town('east-square/east-square');
+  const s = town('west-square/west-square');
   s.ch.hits = 5;
   assert.match(s.say('heal'), /There is no one here to heal you\./);
 });
 
 test('Milena Kos sells healing draughts for 2 silver moons', () => {
-  const s = town('east-square/kos-apothecary');
+  const s = town('west-square/kos-apothecary');
   assert.match(s.say('list'), /a healing draught: 2 silver moons/);
   assert.match(s.say('buy draught'), /You buy a healing draught for 2 silver moons\./);
   assert.equal(s.ch.coins, 30);
@@ -83,7 +83,7 @@ test('Milena Kos sells healing draughts for 2 silver moons', () => {
 });
 
 test('drinking a draught out of a fight: 10 Hits, never above your maximum', () => {
-  const s = town('east-square/east-square');
+  const s = town('west-square/west-square');
   s.ch.inventory.push({ t: 'common/healing-draught' }, { t: 'common/healing-draught' }, { t: 'common/dagger' });
   assert.match(s.say('drink draught'), /You aren't hurt\./);
   assert.equal(s.ch.inventory.length, 4, 'not used up');

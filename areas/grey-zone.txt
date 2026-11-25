@@ -3,7 +3,7 @@
 # The mentors, the tasks and what people say live in server/zone-script.js.
 #
 # Five areas: the Hall, the Yard, the Stores, the Wilds and the Fog. The
-# fog leads out to East Square, one way only.
+# fog leads out to West Square, one way only.
 
 area: grey
 name: The grey zone
@@ -157,7 +157,7 @@ room: fog
 name: In the Fog
 light: dark
 terrain: wild
-exits: west=fog-edge, east=east-square/east-square
+exits: west=fog-edge, east=west-square/west-square
 description:
   Grey on every side, above and below. You can't see your own feet.
   Somewhere ahead, faint and far, there are bells and the smell of wood

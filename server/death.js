@@ -5,7 +5,7 @@
 // where you fell; what you wear stays on you. The corpse never rots and
 // only you can loot it. You come back at the nearest menhir (counted in
 // rooms walked) with a quarter of your Hits, and earn half experience for
-// 30 minutes of real time. "recover" moves your corpse to East Square,
+// 30 minutes of real time. "recover" moves your corpse to West Square,
 // once an hour.
 //
 // A corpse is saved on its owner's character, as
@@ -85,7 +85,7 @@ class Death {
   // ---------- Menhirs ----------
 
   // The nearest menhir in rooms walked, following exits. With no walking
-  // route to any menhir, the first menhir (outside the East Gate); in a
+  // route to any menhir, the first menhir (outside the West Gate); in a
   // world without that room, the starting room.
   nearestMenhir(from) {
     const rooms = this.game.rooms;
@@ -222,7 +222,7 @@ class Death {
   }
 
   // After the area files reload: a corpse in a room that no longer exists
-  // moves to East Square.
+  // moves to West Square.
   roomsReplaced() {
     const game = this.game;
     const to = game.rooms[this.recoverRoom] ? this.recoverRoom : game.startRoom;

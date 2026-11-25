@@ -114,8 +114,8 @@ test('items that nudge the tally: a half each, once per item, only in the zone; 
   s.game.tick(AREA_RESET_SECONDS);
   assert.match(s.say('look'), /A well-thumbed phrasebook lies on the ground\./);
   // Outside the zone, picking one up doesn't count.
-  const c = at('east-square/east-square');
-  c.game.inventory.putOnFloor('east-square/east-square', { t: 'grey/primer' });
+  const c = at('west-square/west-square');
+  c.game.inventory.putOnFloor('west-square/west-square', { t: 'grey/primer' });
   c.say('get primer');
   assert.equal(tally(c.ch.zone).study, 0);
 });
@@ -132,17 +132,17 @@ test('the fog: level 5 to enter; your mentor sends you back before that', () => 
   assert.equal(t.ch.zone.done, undefined, 'still in the zone');
 });
 
-test('walking out of the fog: East Square, one way, and the classes on offer are saved', () => {
+test('walking out of the fog: West Square, one way, and the classes on offer are saved', () => {
   const s = at('grey/fog', { level: 5, mentor: 'bora' });
   s.ch.zone.tasks = { sparring: 'fight', wolf: 'talk' };
   const out = s.say('east');
   assert.match(out, /You are standing in a city square, with no fog anywhere behind you\./);
   assert.match(out, /You have the makings of a warrior, or perhaps a scout\./);
-  assert.match(out, /East Square/);
-  assert.equal(s.ch.room, 'east-square/east-square');
+  assert.match(out, /West Square/);
+  assert.equal(s.ch.room, 'west-square/west-square');
   assert.equal(s.ch.zone.done, true);
   assert.deepEqual(s.ch.zone.offered, ['warrior', 'scout']);
-  assert.ok(!Object.values(s.game.rooms['east-square/east-square'].exits).some((r) => r.startsWith('grey/')), 'no way back');
+  assert.ok(!Object.values(s.game.rooms['west-square/west-square'].exits).some((r) => r.startsWith('grey/')), 'no way back');
   const h = at('grey/fog', { level: 5, mentor: 'teodor' });
   h.ch.zone.tasks = { a: 'pray', b: 'pray', c: 'fight' };
   assert.match(h.say('east'), /the makings of a holy warrior, or perhaps a priest\./);

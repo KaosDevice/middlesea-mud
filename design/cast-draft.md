@@ -22,7 +22,7 @@ a Common or tribal name. Slavic-coded throughout.
   numbers. Sells anything that isn't powder, haggles hard but fairly, and
   trades in rumours as readily as rope.
 
-## Trainers (one per starting class, near East Square) — approved
+## Trainers (one per starting class, near West Square) — approved
 
 | Class | Name | Who they are |
 | --- | --- | --- |

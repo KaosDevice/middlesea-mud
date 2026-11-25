@@ -286,7 +286,7 @@ function parseArea(text, file) {
       case 'exits':
         for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
           const e = /^([a-z]+)\s*=\s*(\S+)$/.exec(part);
-          if (!e) { err(n, `Can't read exit "${part}". Write it like north=east-square.`); continue; }
+          if (!e) { err(n, `Can't read exit "${part}". Write it like north=west-square.`); continue; }
           const [, dir, target] = e;
           if (!DIRECTIONS.includes(dir)) { err(n, `"${dir}" isn't a direction. Use: ${DIRECTIONS.join(', ')}.`); continue; }
           if (room.exits[dir]) { err(n, `Two exits ${dir} from room "${room.id}".`); continue; }

@@ -277,7 +277,7 @@ module.exports = {
   startOverAsk: 'Starting over takes you back to level 1, empty-handed but for a starting kit, on your cot in the grey hall. Your tally starts again too. This can\'t be undone. Type "start over yes" if you are sure.',
   startOverNotHere: 'Only in the fog can you start over.',
   startOverDone: 'The fog closes in, and everything you were falls away like a dream.',
-  // Coming out of the fog into East Square.
+  // Coming out of the fog into West Square.
   arrive: [
     'You walk on through the grey, and the grey thins. Cobbles appear under your feet, then walls, then a sky.',
     'You are standing in a city square, with no fog anywhere behind you.',

@@ -40,7 +40,7 @@ const die = (w, p) => { p.seen.length = 0; w.game.combat.falls(p.player, killer)
 
 test('dying: what you carry and your coins stay on your corpse; what you wear comes with you', () => {
   const w = world();
-  const ana = w.join('Ana', 'east-square/harbour-road');
+  const ana = w.join('Ana', 'west-square/harbour-road');
   ana.ch.inventory.push({ t: 'common/dagger' }, { t: 'common/shot', n: 7 });
   ana.ch.coins = 123;
   const worn = JSON.stringify(ana.ch.equipment);
@@ -53,17 +53,17 @@ test('dying: what you carry and your coins stay on your corpse; what you wear co
   assert.equal(JSON.stringify(ana.ch.equipment), worn, 'worn gear stays on you');
   assert.equal(ana.ch.corpses.length, 1);
   const corpse = ana.ch.corpses[0];
-  assert.equal(corpse.room, 'east-square/harbour-road');
+  assert.equal(corpse.room, 'west-square/harbour-road');
   assert.equal(corpse.coins, 123);
   assert.deepEqual(corpse.items.map((i) => i.t), ['common/small-bag', 'common/dagger', 'common/shot']);
   assert.equal(ana.ch.hits, 6, 'a quarter of 22 Hits, rounded up');
-  assert.equal(ana.ch.room, 'east-square/menhir');
+  assert.equal(ana.ch.room, 'west-square/menhir');
 });
 
 test('the corpse shows in the room; only its owner can loot it, bags first', () => {
   const w = world();
-  const ana = w.join('Ana', 'east-square/harbour-road');
-  const bor = w.join('Bor', 'east-square/harbour-road');
+  const ana = w.join('Ana', 'west-square/harbour-road');
+  const bor = w.join('Bor', 'west-square/harbour-road');
   // Fill Ana's 10 + 4 slots, so the small bag must come off the corpse first.
   for (let i = 0; i < 13; i++) ana.ch.inventory.push({ t: 'common/dagger' });
   ana.ch.coins = 40;
@@ -73,7 +73,7 @@ test('the corpse shows in the room; only its owner can loot it, bags first', () 
   assert.match(bor.say('get dagger from corpse'), /Only Ana can loot it/);
   assert.equal(ana.ch.corpses[0].items.length, 14, 'nothing taken');
 
-  ana.ch.room = 'east-square/harbour-road';
+  ana.ch.room = 'west-square/harbour-road';
   assert.match(ana.say('look'), /Your corpse lies here\./);
   const out = ana.say('loot');
   assert.match(out, /You take 4 silver moons from your corpse\./);
@@ -101,24 +101,24 @@ test('looting a single item from your corpse, with a monster corpse in the room 
 test('the nearest menhir, in rooms walked; with no route, the first menhir', () => {
   const w = world();
   const d = w.game.death;
-  assert.equal(d.nearestMenhir('east-square/harbour-road'), 'east-square/menhir', 'three rooms away');
-  w.game.rooms['east-square/net-menders-street'].menhir = true;
-  assert.equal(d.nearestMenhir('east-square/harbour-road'), 'east-square/net-menders-street', 'one room away wins');
-  assert.equal(d.nearestMenhir('east-square/east-gate'), 'east-square/menhir');
-  assert.equal(d.nearestMenhir('east-square/menhir'), 'east-square/menhir', 'dying at a menhir');
-  assert.equal(d.nearestMenhir('proving-ground/beast-tunnel'), 'east-square/menhir', 'no walking route: the first menhir');
+  assert.equal(d.nearestMenhir('west-square/harbour-road'), 'west-square/menhir', 'three rooms away');
+  w.game.rooms['west-square/net-menders-street'].menhir = true;
+  assert.equal(d.nearestMenhir('west-square/harbour-road'), 'west-square/net-menders-street', 'one room away wins');
+  assert.equal(d.nearestMenhir('west-square/west-gate'), 'west-square/menhir');
+  assert.equal(d.nearestMenhir('west-square/menhir'), 'west-square/menhir', 'dying at a menhir');
+  assert.equal(d.nearestMenhir('proving-ground/beast-tunnel'), 'west-square/menhir', 'no walking route: the first menhir');
 
-  const ana = w.join('Ana', 'east-square/harbour-road');
-  const bor = w.join('Bor', 'east-square/net-menders-street');
+  const ana = w.join('Ana', 'west-square/harbour-road');
+  const bor = w.join('Bor', 'west-square/net-menders-street');
   die(w, ana);
-  assert.equal(ana.ch.room, 'east-square/net-menders-street');
+  assert.equal(ana.ch.room, 'west-square/net-menders-street');
   assert.match(bor.text(), /Ana stumbles away from the menhir, gasping\./);
   assert.match(ana.text(), /Net-Menders' Street/, 'you see where you woke');
 });
 
 test('dying with nothing carried leaves no corpse', () => {
   const w = world();
-  const ana = w.join('Ana', 'east-square/harbour-road');
+  const ana = w.join('Ana', 'west-square/harbour-road');
   ana.ch.inventory = [];
   ana.ch.coins = 0;
   assert.match(die(w, ana), /You carried nothing, so nothing was left behind\./);
@@ -143,7 +143,7 @@ test('a world with no menhir at all: you wake in the starting room', () => {
 
 test('half experience for 30 minutes of real time, shown in score', () => {
   const w = world();
-  const ana = w.join('Ana', 'east-square/east-square');
+  const ana = w.join('Ana', 'west-square/west-square');
   w.game.gainExperience(ana.player, 10);
   assert.match(ana.text(), /You gain 10 experience\./);
   die(w, ana);
@@ -151,7 +151,7 @@ test('half experience for 30 minutes of real time, shown in score', () => {
   w.game.gainExperience(ana.player, 11);
   assert.match(ana.text(), /You gain 6 experience \(halved: you died recently\)\./, 'rounded up');
   assert.match(ana.say('score'), /You died recently: half experience for 30 more minutes\./);
-  assert.match(ana.say('score'), /Your corpse lies in East Square\./);
+  assert.match(ana.say('score'), /Your corpse lies in West Square\./);
   w.later(29);
   assert.match(ana.say('score'), /half experience for 1 more minute\./);
   w.later(1);
@@ -165,7 +165,7 @@ test('the penalty runs while you are logged out, and dying again starts it over'
   const dataDir = tempDir();
   const clock = { now: new Date(2026, 10, 24, 12) };
   const first = world({ dataDir, clock });
-  const ana = first.join('Ana', 'east-square/east-square');
+  const ana = first.join('Ana', 'west-square/west-square');
   die(first, ana);
   first.game.leave(ana.player);
   clock.now = new Date(2026, 10, 24, 12, 20);
@@ -178,27 +178,27 @@ test('the penalty runs while you are logged out, and dying again starts it over'
   assert.equal(back.ch.corpses.length, 2, 'two deaths, two corpses');
 });
 
-test('recover: moves your corpse to East Square, once an hour', () => {
+test('recover: moves your corpse to West Square, once an hour', () => {
   const w = world();
-  const ana = w.join('Ana', 'east-square/east-square');
+  const ana = w.join('Ana', 'west-square/west-square');
   assert.match(ana.say('recover'), /You have no corpse to recover\./);
   ana.ch.room = 'proving-ground/beast-tunnel';
   die(w, ana);
-  const watcher = w.join('Cyr', 'east-square/east-square');
-  assert.match(ana.say('recover'), /Your corpse is carried to East Square\. Go there and "loot" it\./);
-  assert.equal(ana.ch.corpses[0].room, 'east-square/east-square');
+  const watcher = w.join('Cyr', 'west-square/west-square');
+  assert.match(ana.say('recover'), /Your corpse is carried to West Square\. Go there and "loot" it\./);
+  assert.equal(ana.ch.corpses[0].room, 'west-square/west-square');
   assert.match(watcher.text(), /The corpse of Ana appears\./);
-  assert.match(ana.say('recover'), /already in East Square/);
+  assert.match(ana.say('recover'), /already in West Square/);
   // Die again somewhere else: the hour isn't up yet.
-  ana.ch.room = 'east-square/harbour-road';
+  ana.ch.room = 'west-square/harbour-road';
   ana.ch.inventory.push({ t: 'common/dagger' });
   die(w, ana);
   w.later(59);
   assert.match(ana.say('recover'), /once an hour\. Try again in 1 minute\./);
   w.later(1);
-  assert.match(ana.say('recover'), /carried to East Square/);
-  assert.deepEqual(ana.ch.corpses.map((c) => c.room), ['east-square/east-square', 'east-square/east-square']);
-  ana.ch.room = 'east-square/east-square';
+  assert.match(ana.say('recover'), /carried to West Square/);
+  assert.deepEqual(ana.ch.corpses.map((c) => c.room), ['west-square/west-square', 'west-square/west-square']);
+  ana.ch.room = 'west-square/west-square';
   ana.say('loot');
   ana.say('loot');
   assert.deepEqual(ana.ch.corpses, [], 'both looted');
@@ -208,27 +208,27 @@ test('corpses are saved: after a restart they are still there, logged in or not'
   const dataDir = tempDir();
   const clock = { now: new Date(2026, 10, 24, 12) };
   const first = world({ dataDir, clock });
-  const ana = first.join('Ana', 'east-square/harbour-road');
+  const ana = first.join('Ana', 'west-square/harbour-road');
   ana.ch.coins = 77;
   die(first, ana);
   first.game.leave(ana.player);
   // A fresh server: Bor sees Ana's corpse though Ana is not logged in.
   const again = world({ dataDir, clock });
-  const bor = again.join('Bor', 'east-square/harbour-road');
+  const bor = again.join('Bor', 'west-square/harbour-road');
   assert.match(bor.say('look'), /The corpse of Ana lies here\./);
   assert.match(bor.say('loot'), /Only Ana can loot it/);
-  const back = again.join('Ana', 'east-square/harbour-road');
+  const back = again.join('Ana', 'west-square/harbour-road');
   assert.match(back.say('loot'), /You take 7 silver moons, 7 copper bits from your corpse\./);
 });
 
-test('a corpse in a room removed by an area reload moves to East Square', () => {
+test('a corpse in a room removed by an area reload moves to West Square', () => {
   const w = world();
   const ana = w.join('Ana', 'proving-ground/wolf-run');
   die(w, ana);
   const rooms = { ...w.game.rooms };
   delete rooms['proving-ground/wolf-run'];
   w.game.replaceRooms(rooms);
-  assert.equal(ana.ch.corpses[0].room, 'east-square/east-square');
+  assert.equal(ana.ch.corpses[0].room, 'west-square/west-square');
 });
 
 test('area files: "menhir: yes" marks a menhir; anything else is caught', () => {
@@ -238,8 +238,8 @@ test('area files: "menhir: yes" marks a menhir; anything else is caught', () => 
   const bad = build('menhir: maybe').errors;
   assert.match(bad[0].msg, /Menhir must be "yes" or "no"/);
   assert.equal(bad[0].line, 4);
-  assert.equal(w0().rooms['east-square/menhir'].menhir, true, 'the first menhir, outside the East Gate');
-  assert.equal(w0().rooms['east-square/east-gate'].exits.east, 'east-square/menhir');
+  assert.equal(w0().rooms['west-square/menhir'].menhir, true, 'the first menhir, outside the West Gate');
+  assert.equal(w0().rooms['west-square/west-gate'].exits.west, 'west-square/menhir');
 });
 
 function w0() {

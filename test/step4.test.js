@@ -201,7 +201,7 @@ test('Will at 0 Hits keeps you up until the next hit; halflings get Lucky first'
   assert.equal(you.player.fight.atZero, true);
   a.dice.pcts.push(true); a.dice.ranges.push(2); // the next hit that lands drops you
   a.combat.monsterAttacks(beast, you.player);
-  assert.equal(you.player.character.room, 'east-square/menhir', 'you die and wake at the first menhir');
+  assert.equal(you.player.character.room, 'west-square/menhir', 'you die and wake at the first menhir');
 
   const b = arena('proving-ground/yard', { ancestry: 'halfling' });
   const me = b.join('Bor');
@@ -214,9 +214,9 @@ test('Will at 0 Hits keeps you up until the next hit; halflings get Lucky first'
   assert.equal(me.player.fight.luckyUsed, true);
 });
 
-// Step 6 replaced the stand-in (wake in East Square with half your Hits):
+// Step 6 replaced the stand-in (wake in West Square with half your Hits):
 // the proving ground has no route to a menhir, so you wake at the first
-// menhir, outside the East Gate, with a quarter. More in step6.test.js.
+// menhir, outside the West Gate, with a quarter. More in step6.test.js.
 test('falling in a fight: the fight ends and you wake at a menhir', () => {
   const a = arena('proving-ground/yard');
   const you = a.join('Ana');
@@ -226,7 +226,7 @@ test('falling in a fight: the fight ends and you wake at a menhir', () => {
   you.player.character.hits = 1;
   a.dice.pcts.push(true, false); a.dice.ranges.push(5); // hit; the Will roll at 0 fails
   a.combat.monsterAttacks(beast, you.player);
-  assert.equal(you.player.character.room, 'east-square/menhir');
+  assert.equal(you.player.character.room, 'west-square/menhir');
   assert.equal(you.player.character.hits, 6, 'a quarter of 22, rounded up');
   assert.equal(you.player.fight, null);
   assert.equal(beast.target, null);

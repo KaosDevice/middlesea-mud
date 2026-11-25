@@ -65,7 +65,7 @@ class Classes {
     }
     const offer = player ? this.offered(player) : [];
     if (!offer.length || (player && player.account && player.account.gm && !(ch.zone && ch.zone.offered))) return [];
-    return [`No class yet. You could become ${list(offer.map(a))}: find ${offer.length > 1 ? 'their trainers' : 'the trainer'} near East Square.`];
+    return [`No class yet. You could become ${list(offer.map(a))}: find ${offer.length > 1 ? 'their trainers' : 'the trainer'} near West Square.`];
   }
 
   // ---------- join ----------

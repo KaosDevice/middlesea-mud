@@ -29,18 +29,18 @@ function town(room, { dataDir = tempDir(), day = new Date(2026, 10, 24, 12) } = 
 }
 
 test('look and list show the shop, its prices and its stock', () => {
-  const s = town('east-square/icebreak-powder');
+  const s = town('west-square/icebreak-powder');
   assert.match(s.say('look'), /This is Taras Icebreak's powder shop\. Type "list"/);
   const list = s.say('list');
   assert.match(list, /shot and powder: 5 copper bits a shot {2}\(30 left today\)/);
   assert.match(list, /an arquebus: 8 gold towers {2}\(1 left today\)/);
   assert.match(list, /You have 5 silver moons\./);
-  const out = town('east-square/east-square');
+  const out = town('west-square/west-square');
   assert.match(out.say('list'), /There's no shop here/);
 });
 
 test('buying: full price, money and room checked, shot joins your stack', () => {
-  const s = town('east-square/broznez-smithy');
+  const s = town('west-square/broznez-smithy');
   assert.match(s.say('buy sword'), /costs 8 silver moons, and you have 5 silver moons/);
   s.ch.coins = 200;
   assert.match(s.say('buy sword'), /You buy a short sword for 8 silver moons\. You have 1 gold tower, 2 silver moons left\./);
@@ -48,7 +48,7 @@ test('buying: full price, money and room checked, shot joins your stack', () => 
   assert.ok(s.ch.inventory.some((i) => i.t === 'common/sword'));
   assert.match(s.say('buy wand'), /doesn't sell "wand"/);
 
-  s.ch.room = 'east-square/icebreak-powder';
+  s.ch.room = 'west-square/icebreak-powder';
   s.ch.coins = 500;
   s.say('buy shot 12');
   s.say('buy shot 8');
@@ -64,7 +64,7 @@ test('buying: full price, money and room checked, shot joins your stack', () => 
 });
 
 test('selling: a quarter, 40% for what a shop likes, 10% for dislikes, refusals', () => {
-  const s = town('east-square/broznez-smithy');
+  const s = town('west-square/broznez-smithy');
   s.ch.inventory.push({ t: 'common/sword' }, { t: 'common/wolf-pelt' });
   // The smithy likes weapons: 40% of 80 bits = 32.
   assert.match(s.say('value sword'), /would pay 3 silver moons, 2 copper bits/);
@@ -77,23 +77,23 @@ test('selling: a quarter, 40% for what a shop likes, 10% for dislikes, refusals'
   assert.ok(!s.ch.inventory.some((i) => i.t === 'common/sword'));
 
   // Ivas likes "things": 40% of a pelt's 8 bits = 3. A pack sells at a quarter.
-  s.ch.room = 'east-square/ivas-goods';
+  s.ch.room = 'west-square/ivas-goods';
   assert.match(s.say('value pelt'), /would pay 3 copper bits/);
   s.ch.inventory.push({ t: 'common/pack' });
   assert.match(s.say('value pack'), /would pay 1 silver moon/, '25% of 4 moons');
   // A shop that dislikes something pays 10%.
-  const t = s.game.rooms['east-square/ivas-goods'].shop;
+  const t = s.game.rooms['west-square/ivas-goods'].shop;
   t.dislikes.push('armour');
   s.ch.inventory.push({ t: 'common/leather-jerkin' });
   assert.match(s.say('value jerkin'), /would pay 4 copper bits/, '10% of 4 moons');
   // Shot and powder sells by the shot.
-  s.ch.room = 'east-square/icebreak-powder';
+  s.ch.room = 'west-square/icebreak-powder';
   s.ch.inventory.push({ t: 'common/shot', n: 10 });
   assert.match(s.say('value shot'), /would pay 2 silver moons/, '40% of 10 x 5 bits');
 });
 
 test('limited stock: sells out, refills on a new calendar day', () => {
-  const s = town('east-square/icebreak-powder');
+  const s = town('west-square/icebreak-powder');
   s.ch.coins = 100000;
   s.say('buy arquebus');
   assert.match(s.say('buy arquebus'), /sold out until tomorrow/);
@@ -108,7 +108,7 @@ test('limited stock: sells out, refills on a new calendar day', () => {
 test('stock is saved: a restart on the same day keeps it sold out', () => {
   const dataDir = tempDir();
   const day = new Date(2026, 10, 24, 12);
-  const first = town('east-square/icebreak-powder', { dataDir, day });
+  const first = town('west-square/icebreak-powder', { dataDir, day });
   first.ch.coins = 100000;
   first.say('buy pistol');
   // A fresh server reading the same save folder, the same day.
@@ -121,7 +121,7 @@ test('stock is saved: a restart on the same day keeps it sold out', () => {
   again.game.command(p, 'list');
   assert.match(seen[seen.length - 1], /a pistol: 5 gold towers {2}\(sold out until tomorrow\)/);
   const saved = JSON.parse(fs.readFileSync(path.join(dataDir, 'shops.json'), 'utf8'));
-  assert.equal(saved['east-square/icebreak-powder'].day, '2026-11-24');
+  assert.equal(saved['west-square/icebreak-powder'].day, '2026-11-24');
 });
 
 test('shop mistakes in area files are caught with their line', () => {

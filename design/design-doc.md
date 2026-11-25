@@ -23,14 +23,14 @@ due, the city knows what became of its 200 mercenaries and grieves, and life
 goes on.
 Beastmen are tunnelling through abandoned mines towards the city, and the
 tribes talk of something strange in the deep ice. You start as a nobody in a
-grey starter zone, pass through the fog into East Square at level 5, and from
+grey starter zone, pass through the fog into West Square at level 5, and from
 there fight, explore and loot your way across the lower city, the old mines,
 the tundra and the beast wastes.
 
 ## 2. What's in the first version
 
 **Places**
-- The parts of the lower city that matter to play: East Square (where players
+- The parts of the lower city that matter to play: West Square (where players
   arrive), Sea Square, Gate Square, shops, inns, trainers, temples and quest
   givers.
 - The grey newbie zone (levels 1–5).
@@ -188,7 +188,7 @@ each step involves before starting it.
 
 1. **Bare world:** log in, make a character, walk between a few rooms, look,
    say, autosave.
-2. **Area files:** East Square and a few streets loaded from text files, with
+2. **Area files:** West Square and a few streets loaded from text files, with
    live reload.
 3. **Characters:** ancestry, point buy, attributes, Hits/Power/Stamina,
    regeneration, languages.

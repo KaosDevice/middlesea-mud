@@ -15,7 +15,7 @@ packages.
 
 - **Build steps 1 to 7 are done.** The last Drive backup is `ccb2ea4`
   (verified: checksums, a clone of the bundle, the checker, both simulator
-  runs and all 172 tests). Commits after it are documents only.
+  runs and all 172 tests).
 - **The fast start is built** (25 November 2026, fourth chat): on the cot,
   accounts with a level 5+ character (and GMs) can type `fast start`: six
   questions (one per task before the Fog) and a mentor question set the
@@ -23,8 +23,20 @@ packages.
   practice sword, a leather cap and a healing draught, and play the last
   two tasks. Decisions in the notes ("Open before the fast start", now
   answered). Code in `server/zone.js` and `server/zone-script.js`
-  (`fast:`); tests in `test/step7g.test.js` (172 tests in all).
-- **Next:** **build step 8: quests**, described to the user first.
+  (`fast:`); tests in `test/step7g.test.js`.
+- **The West Gate fix** (25 November 2026, the user: "there is no gate to
+  the east"): East Square and the East Gate are now **West Square** and
+  the **West Gate** (`areas/west-square.txt`, room ids `west-square/...`).
+  The gate and the first menhir lie west of the square; Harbour Road and
+  its streets lie east. Old saves are moved over on load
+  (`config.currentRoom`). Tests in `test/step8-west.test.js` (174 in all).
+- **Step 8 (quests) is described and approved** (notes 5.7, "Open before
+  build step 8", all answered, plus the go-ahead). **Next: step 8 half
+  A**: `talk`/`accept`/`journal`/`abandon`, the Temple of Krakatal off
+  West Square with Fire Master Harg, Captain Vorta at the West Gate. Then
+  half B (about 10 rooms beyond the menhir, three patrols, Harg's story),
+  with rooms, monsters, quest text and reward numbers shown to the user
+  for approval before half B is built.
 - This handoff and the document corrections made with it (design doc,
   notes, combat draft, classes draft) were committed after `3d4d137`, in
   `ba1625b` and this line's fix. The latest Drive backup is `3d4d137`
@@ -42,7 +54,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   Wilds and Fog, each solvable with `kill`, `sneak`, `say`, `pray` or
   `read`; a hidden tally (task 1, mentor 2, item 1/2) picks the two classes
   offered. Level 5 to enter the fog; `start over` there; the fog leads one
-  way to East Square. Dying in the zone is gentler (keep everything).
+  way to West Square. Dying in the zone is gentler (keep everything).
   Older characters are moved into the Hall and keep everything. Code:
   `server/zone.js`, words in `server/zone-script.js`, rooms in
   `areas/grey-zone.txt`.
@@ -153,11 +165,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
   `config.js` (start room, arrival room, first menhir, starting kit).
 - `public/`: the web page (plain text with colour markers like `{red}..{/}`).
-- `areas/`: `east-square.txt` (20 rooms: East Square and streets, 5 shops,
+- `areas/`: `west-square.txt` (20 rooms: West Square and streets, 5 shops,
   the menhir, the temple, the trainers), `grey-zone.txt` (13 rooms: the
   newbie zone), `common.txt` (standard items), `proving-ground.txt` (5
   rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, 172 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g` and `step8-west`, 174 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.

@@ -34,7 +34,7 @@ function arrived(room, { offered = ['warrior', 'scout'], level = 5, gm = false, 
 }
 
 test('the trainers are on Trainers\' Row and at the temple, and say how to join', () => {
-  const s = arrived('east-square/trainers-row');
+  const s = arrived('west-square/trainers-row');
   assert.match(s.say('east'), /Trainers' Row, East End/);
   const yard = s.say('north');
   assert.match(yard, /Dobran Hammerfall trains warriors here\./);
@@ -45,24 +45,24 @@ test('the trainers are on Trainers\' Row and at the temple, and say how to join'
   const rooms = s.game.rooms;
   const trainers = Object.values(rooms).filter((r) => r.trainer).map((r) => r.trainer).sort();
   assert.deepEqual(trainers, ['holy warrior', 'mage', 'priest', 'rogue', 'scout', 'warrior']);
-  assert.equal(rooms['east-square/temple'].trainer, 'priest');
+  assert.equal(rooms['west-square/temple'].trainer, 'priest');
 });
 
 test('score before a class says what you could become', () => {
-  const s = arrived('east-square/east-square');
+  const s = arrived('west-square/west-square');
   const score = s.say('score');
   assert.match(score, /level 5 \(no class yet\)/);
-  assert.match(score, /No class yet\. You could become a warrior or a scout: find their trainers near East Square\./);
+  assert.match(score, /No class yet\. You could become a warrior or a scout: find their trainers near West Square\./);
   assert.match(s.say('skills'), /You have no class yet, so no skills\. You could become a warrior or a scout\./);
 });
 
 test('join: at an offered class\'s trainer, at level 5, once and for good', () => {
-  const s = arrived('east-square/east-square');
+  const s = arrived('west-square/west-square');
   assert.match(s.say('join'), /There's no trainer here to join\./);
-  s.ch.room = 'east-square/sokol-locks';
+  s.ch.room = 'west-square/sokol-locks';
   assert.match(s.say('join'), /Lida Sokol looks you over\. "Not for you, I think\." \(You could become a warrior or a scout\.\)/);
-  s.ch.room = 'east-square/hammerfall-yard';
-  const low = arrived('east-square/hammerfall-yard', { level: 4 });
+  s.ch.room = 'west-square/hammerfall-yard';
+  const low = arrived('west-square/hammerfall-yard', { level: 4 });
   assert.match(low.say('join'), /Come back at level 5\./);
   const out = s.say('join');
   assert.match(out, /Dobran Hammerfall claps you on the shoulder/);
@@ -72,12 +72,12 @@ test('join: at an offered class\'s trainer, at level 5, once and for good', () =
   assert.deepEqual(s.ch.skills, ['heavy-blow', 'shield-bash']);
   assert.match(s.say('score'), /level 5 warrior;/);
   assert.match(s.say('join'), /You are already a warrior\./);
-  s.ch.room = 'east-square/two-rivers-yard';
+  s.ch.room = 'west-square/two-rivers-yard';
   assert.match(s.say('join'), /You are a warrior, and that's for life\./);
 });
 
 test('priests and holy warriors name a god; casters swap Stamina for Power', () => {
-  const p = arrived('east-square/temple', { offered: ['priest', 'holy warrior'] });
+  const p = arrived('west-square/temple', { offered: ['priest', 'holy warrior'] });
   assert.match(p.say('join'), /name the god you will serve: "join ilomadar" \(Suffering and Healing\), "join krakatal" \(Fire\) or "join praxas" \(Justice\)\./);
   assert.match(p.say('join grond'), /name the god you will serve/, 'not one of the three yet');
   const out = p.say('join krakatal');
@@ -90,20 +90,20 @@ test('priests and holy warriors name a god; casters swap Stamina for Power', () 
   assert.equal(p.ch.stamina, 0);
   assert.match(p.say('score'), /You serve Krakatal, god of Fire\./);
 
-  const h = arrived('east-square/dalan-chapel', { offered: ['holy warrior', 'warrior'] });
+  const h = arrived('west-square/dalan-chapel', { offered: ['holy warrior', 'warrior'] });
   h.say('join praxas');
   assert.equal(h.ch.className, 'holy warrior');
   assert.deepEqual(h.ch.skills, ['heavy-blow', 'rebuke']);
   assert.deepEqual(pools(h.ch), { hits: 26, stamina: 26, power: 7 }, 'full Stamina; Power half of (10 + 5)');
 
-  const m = arrived('east-square/orlov-workshop', { offered: ['mage', 'warrior'] });
+  const m = arrived('west-square/orlov-workshop', { offered: ['mage', 'warrior'] });
   m.say('join');
   assert.deepEqual(m.ch.skills, ['firebolt', 'mage-armour']);
   assert.deepEqual(pools(m.ch), { hits: 26, stamina: 0, power: 14 }, 'Intellect 9 + level 5');
 });
 
 test('the gods\' weapons: put away on joining, refused afterwards; bows always allowed', () => {
-  const p = arrived('east-square/temple', { offered: ['priest', 'mage'] });
+  const p = arrived('west-square/temple', { offered: ['priest', 'mage'] });
   assert.equal(p.ch.equipment.main.t, 'common/club-shoddy');
   const out = p.say('join krakatal');
   assert.match(out, /Krakatal's faithful don't fight with a knotted club \(shoddy\), so you put it away\./);
@@ -115,18 +115,18 @@ test('the gods\' weapons: put away on joining, refused afterwards; bows always a
   assert.match(p.say('wield bow'), /^You hold the /);
   assert.equal(p.ch.equipment.ranged.t, 'common/bow');
   // Ilomadar keeps the club.
-  const i = arrived('east-square/temple', { offered: ['priest', 'mage'] });
+  const i = arrived('west-square/temple', { offered: ['priest', 'mage'] });
   assert.doesNotMatch(i.say('join ilomadar'), /put it away/);
   assert.equal(i.ch.equipment.main.t, 'common/club-shoddy');
   // Other classes may hold anything.
-  const w = arrived('east-square/hammerfall-yard');
+  const w = arrived('west-square/hammerfall-yard');
   w.say('join');
   w.ch.inventory.push({ t: 'common/dagger' });
   assert.match(w.say('wield dagger'), /You put away the knotted club \(shoddy\) and hold the dagger\./);
 });
 
 test('skills: what you know, and what is still to learn with prices', () => {
-  const s = arrived('east-square/hammerfall-yard');
+  const s = arrived('west-square/hammerfall-yard');
   s.say('join');
   const out = s.say('skills');
   assert.match(out, /Your skills as a warrior:/);
@@ -135,13 +135,13 @@ test('skills: what you know, and what is still to learn with prices', () => {
   assert.match(out, /Level 15: Two weapons, for 2 gold towers\./);
   assert.match(out, /Level 25: Cleave, for 6 gold towers\./);
   assert.match(out, /Level 35: Iron stance, for 12 gold towers\./);
-  const r = arrived('east-square/sokol-locks', { offered: ['rogue', 'scout'] });
+  const r = arrived('west-square/sokol-locks', { offered: ['rogue', 'scout'] });
   r.say('join');
   assert.match(r.say('skills'), /Hide \(none\): .* Type "hide"\./, 'usable since step 7, part 3');
 });
 
 test('learn: at your own trainer, at the right level, for the price', () => {
-  const s = arrived('east-square/hammerfall-yard', { level: 16 });
+  const s = arrived('west-square/hammerfall-yard', { level: 16 });
   s.say('join');
   s.ch.coins = 150;
   assert.match(s.say('learn'), /Learn what\?/);
@@ -153,20 +153,20 @@ test('learn: at your own trainer, at the right level, for the price', () => {
   assert.match(s.say('learn two weapons'), /Dobran Hammerfall teaches you Two weapons, for 2 gold towers\./);
   assert.equal(s.ch.coins, 50);
   assert.ok(s.ch.skills.includes('two-weapons'));
-  s.ch.room = 'east-square/two-rivers-yard';
+  s.ch.room = 'west-square/two-rivers-yard';
   assert.match(s.say('learn cleave'), /Only Dobran Hammerfall can teach you, at their own place\./);
-  const none = arrived('east-square/hammerfall-yard');
+  const none = arrived('west-square/hammerfall-yard');
   assert.match(none.say('learn heavy'), /You have no class yet/);
 });
 
 test('GMs can join any class, for testing', () => {
-  const g = arrived('east-square/orlov-workshop', { offered: [], gm: true });
+  const g = arrived('west-square/orlov-workshop', { offered: [], gm: true });
   assert.match(g.say('join'), /You are now a mage\./);
 });
 
 test('dawn elves get +2 Power as holy warriors too', () => {
   const choices = { choice: undefined };
-  const e = arrived('east-square/dalan-chapel', { offered: ['holy warrior', 'priest'], ancestry: 'dawn-elf', extra: choices });
+  const e = arrived('west-square/dalan-chapel', { offered: ['holy warrior', 'priest'], ancestry: 'dawn-elf', extra: choices });
   e.say('join ilomadar');
   const ch = e.ch;
   assert.equal(pools(ch).power, Math.floor((ch.stats.spi + 5) / 2) + 2);

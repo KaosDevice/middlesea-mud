@@ -201,7 +201,7 @@ test('characters made before the zone existed go through it, keeping everything'
   const s = fresh({
     prepare: (ch) => {
       delete ch.zone; // as saved before step 7
-      ch.room = 'east-square/harbour-road';
+      ch.room = 'west-square/harbour-road';
       ch.level = 4;
       ch.xp = 17;
       ch.coins = 999;
@@ -216,17 +216,17 @@ test('characters made before the zone existed go through it, keeping everything'
   assert.equal(s.ch.zone.lying, true);
 });
 
-test('someone stranded by a removed room: the Hall in the zone, East Square once through the fog', () => {
+test('someone stranded by a removed room: the Hall in the zone, West Square once through the fog', () => {
   const s = fresh({ at: 'grey/practice-ring' });
   const rooms = { ...s.game.rooms };
   delete rooms['grey/practice-ring'];
   s.game.replaceRooms(rooms);
   assert.equal(s.ch.room, 'grey/hall');
-  const t = fresh({ at: 'east-square/harbour-road', prepare: (ch) => { ch.zone.done = true; } });
+  const t = fresh({ at: 'west-square/harbour-road', prepare: (ch) => { ch.zone.done = true; } });
   const rooms2 = { ...t.game.rooms };
-  delete rooms2['east-square/harbour-road'];
+  delete rooms2['west-square/harbour-road'];
   t.game.replaceRooms(rooms2);
-  assert.equal(t.ch.room, 'east-square/east-square');
+  assert.equal(t.ch.room, 'west-square/west-square');
 });
 
 test('area files: "harmless" and "yields" are monster flags', () => {

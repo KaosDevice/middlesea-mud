@@ -34,7 +34,7 @@ before it's built.
 
 ## Where the trainers are
 
-From the approved cast. All on or near Trainers' Row, north of East Square,
+From the approved cast. All on or near Trainers' Row, north of West Square,
 except Sister Hester, who teaches priests at the Temple of Ilomadar.
 
 | Class | Trainer | Where |

@@ -122,7 +122,7 @@ test('regeneration: Stamina every 4 seconds, Hits every 8, three times as fast a
   assert.equal(ch.hits, 22, 'never above the maximum');
   assert.equal(ch.stamina, 22);
 
-  ch.room = 'east-square/pig-and-shield';
+  ch.room = 'west-square/pig-and-shield';
   ch.hits = 10; ch.stamina = 10;
   w.game.tick(8);
   assert.equal(ch.hits, 13, 'inn: 3 Hits in 8 seconds');
@@ -209,8 +209,8 @@ test('GM cheats: only for GM accounts', () => {
   assert.equal(gm.player.character.hits, 3);
   gmWorld.game.command(gm.player, 'gm set stamina 999');
   assert.equal(gm.player.character.stamina, 22, 'never above the maximum');
-  gmWorld.game.command(gm.player, 'gm goto east-square/pig-and-shield');
-  assert.equal(gm.player.character.room, 'east-square/pig-and-shield');
+  gmWorld.game.command(gm.player, 'gm goto west-square/pig-and-shield');
+  assert.equal(gm.player.character.room, 'west-square/pig-and-shield');
   assert.match(gm.last(), /^The Pig and Shield/);
   gmWorld.game.command(gm.player, 'gm goto nowhere/at-all');
   assert.match(gm.last(), /no room/);
@@ -228,20 +228,20 @@ test('one shared copy of each account: two characters never save over each other
     made.accounts.createCharacter(acc, n);
     made.accounts.finishCharacter(acc, n, { ancestry: 'dwarf', spend: { ...EVEN } });
     // New characters start in the grey zone (step 7); this test walks
-    // around East Square.
-    made.accounts.findCharacter(acc, n).room = 'east-square/east-square';
+    // around West Square.
+    made.accounts.findCharacter(acc, n).room = 'west-square/west-square';
   }
   // Two tabs: each loads the account the way the web server does.
   const ana = made.game.enter(made.accounts.load('tester'), 'Ana', () => {}, () => {});
   const bor = made.game.enter(made.accounts.load('tester'), 'Bor', () => {}, () => {});
-  made.game.command(bor, 'west');
+  made.game.command(bor, 'east');
   made.game.command(ana, 'north');
   made.accounts.createCharacter(made.accounts.load('tester'), 'Cyr'); // a third tab makes a character
   made.game.command(ana, 'south');
   const fresh = new Accounts(new Store(made.accounts.store.dir), config.START_ROOM).load('tester');
   const where = Object.fromEntries(fresh.characters.map((c) => [c.name, c.room]));
-  assert.equal(where.Bor, 'east-square/harbour-road', 'Bor\'s move was not lost');
-  assert.equal(where.Ana, 'east-square/east-square');
+  assert.equal(where.Bor, 'west-square/harbour-road', 'Bor\'s move was not lost');
+  assert.equal(where.Ana, 'west-square/west-square');
   assert.ok(where.Cyr, 'the new character was not lost');
 });
 

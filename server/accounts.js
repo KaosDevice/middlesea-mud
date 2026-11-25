@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const { GameError } = require('./errors');
 const { buildCharacter, pools, isReady } = require('./characters');
+const { currentRoom } = require('./config');
 
 const NAME_RE = /^[A-Za-z]{3,16}$/;
 const MAX_CHARACTERS = 10;
@@ -65,7 +66,14 @@ class Accounts {
   load(key) {
     if (this.cache.has(key)) return this.cache.get(key);
     const account = this.store.loadAccount(key);
-    if (account) this.cache.set(key, account);
+    if (account) {
+      // Rooms renamed since the save was written (e.g. East Square, now West Square).
+      for (const ch of account.characters || []) {
+        if (ch.room) ch.room = currentRoom(ch.room);
+        for (const c of ch.corpses || []) c.room = currentRoom(c.room);
+      }
+      this.cache.set(key, account);
+    }
     return account;
   }
 

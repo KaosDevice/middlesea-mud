@@ -38,7 +38,8 @@ questions are marked.
 - **Lower city (above ground):** docks, warehouses, markets, inns, the airship
   mooring, temples, walls, and residences.
 - **Walls and gates:** a pair of low walls closes the lower city on the west
-  and east, with a gate in the east wall.
+  and east, with a gate in the west wall. *(Corrected 25 November 2026:
+  the user said "there is no gate to the east"; see "The gate" in 5.7.)*
 - **The great gates:** the hidden city lies behind massive gates of iron and
   stone, engineered so they can be pulled closed quickly. Towers carved into
   the mountain, reached from inside, look down on the gates.
@@ -325,7 +326,8 @@ Deferred: come back to this later (after names and culture in 1.6).
 
 - **Arrival square:** yes, it's in the lower city. There are three city
   squares:
-  - **East Square:** near the east gate. Players arrive here.
+  - **West Square** (called East Square until 25 November 2026): near the
+    west gate. Players arrive here.
   - **Sea Square:** by the docks.
   - **Gate Square:** outside the great gates of the hidden city.
 
@@ -607,7 +609,7 @@ questions set your tally; you start at level 5 in the Fog. Not yet decided
     fights with a plain club (2–6 damage) and no armour; real weapons,
     shields, firearms and armour plug in at step 5.
   - **0 Hits before death exists:** a simple stand-in. You fall, wake in
-    East Square with half your Hits, and see a note that proper death
+    West Square with half your Hits, and see a note that proper death
     comes in step 6. No penalty.
   - **Experience per level:** Claude drafts a curve (levels 1–5 in about
     the 30-minute newbie zone, then slower) and the simulator estimates
@@ -640,11 +642,11 @@ questions set your tally; you start at level 5 in the Fog. Not yet decided
     comes with you.
   - **Your corpse:** lasts until you collect it; only you can loot it.
   - **Restart for stuck gear:** a "recover" command moves your corpse to
-    East Square, once an hour.
+    West Square, once an hour.
   - **Experience after dying:** halved for 30 minutes of real time.
-  - **First menhir:** outside the East Gate.
+  - **First menhir:** outside the West Gate.
   - **Hits on coming back:** a quarter.
-  - **Paid healing and potions:** a Temple of Ilomadar off East Square
+  - **Paid healing and potions:** a Temple of Ilomadar off West Square
     where Sister Hester heals for a fee; Milena Kos sells healing
     draughts anyone can drink. Claude drafts prices for approval.
   - **Experience curve approved** ("Approve the curve"): experience to the
@@ -654,7 +656,7 @@ questions set your tally; you start at level 5 in the Fog. Not yet decided
   - **Go-ahead for step 6 (24 November 2026):** "Go", in answer to the
     summary that included Claude's addition: if no menhir can be reached
     on foot from where you die (e.g. the GM proving ground), you return at
-    the first menhir, outside the East Gate.
+    the first menhir, outside the West Gate.
   - **Healing prices approved (24 November 2026, "Approve prices"):**
     Sister Hester heals for 1 copper bit per Hit restored; Milena Kos's
     healing draught heals 10 Hits at once, costs 2 silver moons and takes
@@ -918,6 +920,60 @@ Interview started 24 November 2026.
 - **Rewards:** a mix.
 - **Quest log:** a quest journal.
 - **Mercenary contracts:** later.
+
+**Open before build step 8, quests (25 November 2026).** Already settled:
+the points above; the design doc's step 8 is "quest givers, the journal,
+daily patrols"; the approved quest givers are Captain Tyrus Vorta (daily
+patrols around the lower city and the near tundra), Fire Master Harg,
+Bogdan Mardelve (the mines), Petr Solny (Sea Square docks) and Kesh (the
+tribes). A fact Claude found: outside the grey zone and the GM-only
+proving ground there are no monsters yet, and the mines, tundra, Sea
+Square and tribe lands aren't built (step 9). Not yet decided (all open):
+- **Where step 8's quests take place:** "A small patrol area": step 8
+  adds a few rooms just outside the city for Captain Vorta's patrols, with
+  a handful of monsters; step 9 grows the world from there.
+- **Which quest givers appear in step 8:** "Captain Tyrus Vorta" and "Fire
+  Master Harg".
+- **Whether quests can be solved in more than one way:** "Some quests,
+  not all": story quests often have more than one way through; patrols
+  are plain.
+- **How many quests in the first batch:** "3 patrols + 1 story".
+- **Rewards:** "Coins, XP, items; reputation later": patrols give small
+  coins and experience; the story quest more, plus an item. Reputation
+  waits for its own step.
+- **When daily patrols reset:** "A day after you finish": 24 real hours
+  after you last handed it in.
+- **Quests from scrolls and described items:** "Later": step 8 sticks to
+  quests from people.
+- **How quests are taken and tracked:** "Talk, accept, journal": "talk
+  <giver>" tells you what's on offer; "accept" takes it; "journal" lists
+  your quests and the next step of each; "abandon <quest>" drops one; you
+  hand in by talking to the giver again.
+- **Who writes the quest text:** "Claude drafts, you approve".
+- **What levels the patrol area is for:** "Levels 5 to 10": monsters
+  level 4 to 9; Harg's story quest aimed at about level 8.
+- **How big the patrol area is:** "About 10 rooms": the lower city's edge
+  and the first stretch of tundra outside the city gate.
+- **The gate (user's words, 25 November 2026):** "East gate should be West
+  gate, that's my mistake and I should have caught it a long time ago,
+  there is no gate to the east." The tundra lies west. How far it goes:
+  "Move it west too": the West Gate goes on the west side of the square,
+  with the menhir beyond it. East Square: "Rename it too", to "West
+  Square".
+- **Go-ahead (25 November 2026):** "Yes, go ahead", to Claude's
+  description: first the West Gate and West Square fix (its own commit;
+  Harbour Road and its streets move to the square's east side), then step
+  8 half A (talk, accept, journal, abandon; the Temple of Krakatal off
+  West Square with Harg; Vorta at the West Gate), then half B (about 10
+  rooms beyond the menhir, three patrols, Harg's story), with the rooms,
+  monsters, quest text and reward numbers shown for approval before half
+  B is built. Including Claude's five additions: internal room names
+  change too (old saves moved over); Vorta at the West Gate; an abandoned
+  story quest restarts from the beginning and abandoning a patrol doesn't
+  start its wait; new monsters use the existing level and kind rules,
+  measured in the simulator first; "talk" works on quest givers anywhere.
+- **Where Fire Master Harg is found:** "A new small temple": a Temple of
+  Krakatal (a forge-shrine) near West Square, one or two rooms.
 
 ## 6. Middle Sea mechanics
 

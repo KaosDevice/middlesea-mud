@@ -15,7 +15,7 @@ const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
 const plain = (t) => t.replace(/\{[a-z]+\}|\{\/\}/g, '');
 
 // A dwarf (Str 10, Dex 9, Hea 11, Int 9, Spi 10, Wil 11) at a level.
-function dwarf({ level = 1, room = 'east-square/east-square', prepare = null } = {}) {
+function dwarf({ level = 1, room = 'west-square/west-square', prepare = null } = {}) {
   const made = createServer({ dataDir: tempDir(), log: () => {} });
   const acc = made.accounts.register('Tester', 'secret1');
   made.accounts.createCharacter(acc, 'Ana');
@@ -87,7 +87,7 @@ test('raises are saved with the character', () => {
   made.accounts.createCharacter(acc, 'Ana');
   made.accounts.finishCharacter(acc, 'Ana', { ancestry: 'dwarf', spend: { ...EVEN } });
   acc.characters[0].zone = { started: true, done: true };
-  acc.characters[0].room = 'east-square/east-square';
+  acc.characters[0].room = 'west-square/west-square';
   const p = made.game.enter(acc, 'Ana', () => {}, () => {});
   made.game.setLevel(p, 5);
   made.game.command(p, 'raise int spi');

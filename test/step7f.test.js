@@ -69,9 +69,9 @@ test('the hide chance: Dexterity, level and the ancestry bonuses', () => {
 
 test('only rogues and scouts hide; a failed try can be tried again', () => {
   const w = world();
-  const war = w.join('Bor', 'warrior', 'east-square/east-square');
+  const war = w.join('Bor', 'warrior', 'west-square/west-square');
   assert.match(war.say('hide'), /You don't know how to hide\. \(Rogues and scouts learn it\.\)/);
-  const r = w.join('Ana', 'rogue', 'east-square/east-square');
+  const r = w.join('Ana', 'rogue', 'west-square/west-square');
   w.dice.pcts.push(false);
   assert.match(r.say('hide'), /You can't find anywhere to hide\. \(You can try again\.\)/);
   assert.equal(r.player.hidden, undefined);
@@ -81,14 +81,14 @@ test('only rogues and scouts hide; a failed try can be tried again', () => {
   assert.match(r.say('hide'), /You are already hidden\./);
   assert.match(r.say('look'), /You are hidden\./);
   assert.doesNotMatch(war.say('look'), /Ana/, 'other players don\'t see you');
-  const s = w.join('Cyr', 'scout', 'east-square/east-square');
+  const s = w.join('Cyr', 'scout', 'west-square/west-square');
   w.dice.pcts.push(true);
   assert.match(s.say('use hide'), /You are hidden\./, '"use hide" works too');
 });
 
 test('speaking and walking normally give you away', () => {
   const w = world();
-  const r = w.join('Ana', 'rogue', 'east-square/east-square');
+  const r = w.join('Ana', 'rogue', 'west-square/west-square');
   r.player.hidden = true;
   assert.match(r.say('say psst'), /Speaking gives you away\. You are no longer hidden\./);
   assert.equal(r.player.hidden, false);
@@ -99,16 +99,16 @@ test('speaking and walking normally give you away', () => {
 
 test('sneak: a roll each step; nobody sees you go or come, unless you stumble', () => {
   const w = world();
-  const r = w.join('Ana', 'rogue', 'east-square/east-square');
-  const here = w.join('Bor', null, 'east-square/east-square');
-  const there = w.join('Cyr', null, 'east-square/trainers-row');
+  const r = w.join('Ana', 'rogue', 'west-square/west-square');
+  const here = w.join('Bor', null, 'west-square/west-square');
+  const there = w.join('Cyr', null, 'west-square/trainers-row');
   assert.match(r.say('sneak north'), /You need to hide first\./);
   r.player.hidden = true;
   here.seen.length = 0; there.seen.length = 0;
   w.dice.pcts.push(true);
   const out = r.say('sneak north');
   assert.match(out, /You sneak north\.[\s\S]*Trainers' Row/);
-  assert.equal(r.ch.room, 'east-square/trainers-row');
+  assert.equal(r.ch.room, 'west-square/trainers-row');
   assert.equal(r.player.hidden, true);
   assert.equal(here.text(), '', 'nobody saw you leave');
   assert.equal(there.text(), '', 'nobody saw you arrive');

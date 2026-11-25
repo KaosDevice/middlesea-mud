@@ -49,7 +49,7 @@ const HELP = [
   'wear / wield / hold <item>: put it on or take it in hand. remove <item>: take it off.',
   'get <item>, get all: pick things up. drop <item>: put it down.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
-  'recover: once an hour, move your own corpse to East Square.',
+  'recover: once an hour, move your own corpse to West Square.',
   'drink <potion>: drink a healing draught. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit.',
   'stand: get up.',
@@ -123,7 +123,7 @@ class Game {
   }
 
   // Where someone stranded (their room gone) is put: the Hall while in
-  // the grey zone, East Square once through the fog.
+  // the grey zone, West Square once through the fog.
   homeRoom(ch) {
     const out = config.ARRIVAL_ROOM;
     if (ch.zone && ch.zone.done && this.rooms[out]) return out;
@@ -534,7 +534,7 @@ class Game {
       return player.send(`GM: ${a} set to ${ch[a]}/${max}.`);
     }
     if (what === 'goto' && a) {
-      if (!this.rooms[a]) return player.send(`GM: no room "${a}". Rooms are written area/room, e.g. east-square/pig-and-shield.`);
+      if (!this.rooms[a]) return player.send(`GM: no room "${a}". Rooms are written area/room, e.g. west-square/pig-and-shield.`);
       if (this.combat.inFight(player)) this.combat.disengage(player);
       this.toRoom(ch.room, `${ch.name} vanishes.`, player);
       ch.room = a;
