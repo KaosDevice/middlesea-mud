@@ -67,7 +67,7 @@ to be simulated.
 | Level | Skill | Cost | Effect |
 |---|---|---|---|
 | 5 | Two weapons | - | As above (the simulator's rogue already fights with two daggers) |
-| 5 | Hide | - | Hide, and open a fight with a strike from hiding (**built in part 3**) |
+| 5 | Hide | - | Hide, and open a fight with a strike from hiding (built in part 3, commit `3d4d137`) |
 | 15 | Dirty trick | 3 St | Target -10% to hit for 3 rounds; takes your round; in melee (fixed 25 Nov) |
 | 25 | Evade | 5 St | +10% to your Defence for 3 rounds; takes your round (fixed 25 Nov) |
 | 35 | Precise strike | 4 St | Next attack: critical chance +20% |
@@ -77,7 +77,7 @@ to be simulated.
 | Level | Skill | Cost | Effect |
 |---|---|---|---|
 | 5 | Aimed shot | 3 St | Next ranged attack +15% to hit |
-| 5 | Hide | - | As the rogue's (**built in part 3**) |
+| 5 | Hide | - | As the rogue's (built in part 3) |
 | 15 | Two weapons | - | As above |
 | 25 | Quick shot | 5 St | A second bow shot this round; once per fight (fixed 25 Nov) |
 | 35 | Mark prey | 4 St | Your attacks on the target do +2 damage for 5 rounds |
@@ -140,7 +140,7 @@ at 40.
 | 25 | 6 gold towers | 1 hour |
 | 35 | 12 gold towers | 1 hour 30 minutes |
 
-## Building it (two halves, each shown to the user)
+## Building it (two halves, each shown to the user; both built: `8ddacd1`, `97842fc`)
 
 - **Half A:** trainer rooms and the trainers, `join` (with a god for
   priests and holy warriors), classes in `score`, Power pools for

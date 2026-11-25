@@ -56,19 +56,25 @@ generated dungeons and areas, telnet and phones, Sea elves.
 - **Attributes:** Strength, Dexterity, Health, Intellect, Spirit, Will. Each
   starts at 5, you spread 30 points, then ancestry adds or takes away. Range
   1–20 at first, going higher later. Every 5 levels you raise two stats by 1
-  each.
+  each. *(Later decisions, 25 November 2026: two different stats, never above
+  25; raises wait until you spend them.)*
 - **Pools:**
   - Hits = Strength + Health + 1 per level.
   - Power = Intellect + 1 per level (arcane) or Spirit + 1 per level (divine).
   - Stamina (non-casters) = Strength + Health + 1 per level. Most attacks cost
     Stamina; a few basic ones are free.
+  - *(Later decision, 25 November 2026: holy warriors have full Stamina plus
+    a small Power pool, half of Spirit + level.)*
   - Power and Stamina regenerate at the same speed; Hits more slowly. All
     regenerate faster at campsites and inns.
 - **Will:** resists fear and mind effects, and keeps you standing after a
   huge loss of Hits.
 - **Classes (chosen at level 5):** mage, warrior, rogue, priest, scout, holy
   warrior. Choices in the newbie zone unlock them. Fixed skill lists from
-  trainers, paid in coin. No multi-classing, no changing class.
+  trainers, paid in coin. No multi-classing, no changing class. *(Later
+  decisions, 25 November 2026: you "join" at a trainer after the fog; about
+  five skills each, listed in `classes-draft.md`; weapon skill grows by
+  itself.)*
 - **The newbie zone:** about 30 minutes. You wake on a cot in a grey hall
   (never explained), meet five mentors (fight, sneak, talk, pray, study)
   and follow one through five areas: the Hall, the Yard, the Stores, the
@@ -76,7 +82,8 @@ generated dungeons and areas, telnet and phones, Sea elves.
   offered (always at least two). Returning accounts can take a short
   questionnaire and start at level 5 instead.
 - **Gods:** only priests and holy warriors pray. Their god shapes their spells
-  and weapons.
+  and weapons. *(Later decision, 25 November 2026: three to start, Ilomadar,
+  Krakatal and Praxas, each giving one spell and a list of weapons.)*
 - **Magic:** learned from a teacher, like a trade, or from scrolls and books.
   Spells are themed by tradition, god and element. Potions are for anyone;
   wands and scrolls for casters only.
@@ -113,7 +120,9 @@ generated dungeons and areas, telnet and phones, Sea elves.
     Power is spent.
   - Shields for anyone, but not with two-handed weapons, bows or big
     blunderbusses. Two-weapon fighting is a trained skill. Rogues and scouts
-    get an opening strike from hiding.
+    get an opening strike from hiding. *(Later decisions, 25 November 2026:
+    only they can hide; the chance comes from Dexterity and level; speaking,
+    walking or attacking gives you away; "sneak" rolls each step.)*
   - Only Stamina regenerates mid-fight, slowly. Flee with a Dexterity roll
     out a random exit; some monsters follow.
   - Corpses to loot, which rot after a few minutes. Areas refill on a timer.
@@ -133,7 +142,9 @@ generated dungeons and areas, telnet and phones, Sea elves.
 - **Death:** you come back at the nearest menhir (or at the entrance of a
   generated dungeon). Your gear stays where you fell, so you go back for it. You
   earn less experience for 30 minutes of real time. Stuck gear: a GM appeal,
-  or an automatic restart in the town square.
+  or an automatic restart in the town square. *(Later decisions: what you
+  carry stays on your corpse, which never rots; half experience; "recover"
+  once an hour. In the grey zone, death is gentler: you keep everything.)*
 - **Healing:** over time, faster at campsites and inns; temples and healers
   will patch you up for a fee.
 - **Quests:** from people, and from scrolls and described items. Any kind

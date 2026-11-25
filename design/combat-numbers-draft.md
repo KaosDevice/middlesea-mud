@@ -1,5 +1,12 @@
 # Iron Torvah: combat numbers (Claude's draft)
 
+**Status (25 November 2026):** the game plays with these numbers. Parts the
+user approved are marked where they appear (the tuning changes the user
+chose in section 13, the experience curve in 15, loot money in 16, the
+skill fixes in 20, the hide chance in 21). The rest has not been formally
+approved: the user paused tuning at level 40 "while we get the rest of the
+world sorted" (section 14). The original note follows.
+
 **Every number here is Claude's proposal, waiting for the user's approval.**
 They are starting guesses, built on the combat rules in
 `iron-torvah-notes.md` (section 5.3). Once approved, a seeded simulator will
@@ -442,6 +449,9 @@ Notes:
   quality) would need higher prices, set item by item.
 
 ## 17. What the simulator would check
+
+(Since built: `sim/run.js` and the other tools in `sim/`. The Haiku
+playtesting agents have not been used yet.)
 
 Once you approve these, and only after you say yes to building it:
 a small command-line tool that fights a test character against each monster

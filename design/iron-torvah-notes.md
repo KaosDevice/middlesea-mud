@@ -424,7 +424,8 @@ Deferred: come back to this later (after names and culture in 1.6).
 
 ### 4.3 The opening
 
-- **First moment:** undecided; to workshop together.
+- **First moment:** undecided; to workshop together. (Decided later; see
+  "First moment" under "Opening and newbie zone" below.)
 - **The newbie zone as a place:** a guided series of areas.
 - **Who's there:** trainer types, practice dummies, a few very weak monsters.
 - **Hand-holding:** a lot, though players will probably get through it
@@ -757,7 +758,8 @@ Interview started 24 November 2026.
   Claude drafts the numbers for the user's approval; then a small test tool
   runs many seeded fights to check balance by measurement.
 - **Draft numbers:** in `combat-numbers-draft.md` (Claude's proposal; not yet
-  approved).
+  approved as a whole. Parts the user approved are marked there; the user
+  paused tuning at level 40 — see its status note and section 14).
 - **Mage Armour** (mage spell, the user's idea). The user asked to boost it by
   1 point (Claude read this as +1 armour reduction).
 - **Divine Inspiration** (priest): lets priests briefly attack faster; lasts
