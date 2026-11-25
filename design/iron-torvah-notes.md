@@ -980,6 +980,13 @@ Square and tribe lands aren't built (step 9). Not yet decided (all open):
   additions listed there. Measured with `node sim/half-b.js`.
 - **Shanties' name (25 November 2026):** the user questioned "Wall-Foot"
   and picked "The Wallside Shanties".
+- **A master monster reference (25 November 2026):** the user asked for
+  one, then asked about "a scheduled task for the MUD that goes and
+  compares areas to the monster doc and corrects differences". Claude
+  advised against a scheduled task (it uses credits every run and would
+  edit files unattended) and suggested generating the document from the
+  area files instead, with a check that fails when it's out of date. The
+  user: "Yes, build it". `npm run monsters` writes `design/monsters.md`.
 - **Where Fire Master Harg is found:** "A new small temple": a Temple of
   Krakatal (a forge-shrine) near West Square, one or two rooms.
 

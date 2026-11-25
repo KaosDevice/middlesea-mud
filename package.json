@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server/index.js",
     "test": "node --test test/",
-    "check-areas": "node scripts/check-areas.js"
+    "check-areas": "node scripts/check-areas.js",
+    "monsters": "node scripts/monsters.js"
   },
   "engines": {
     "node": ">=22"

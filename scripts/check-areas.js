@@ -1,5 +1,6 @@
-// Checks every area file, and the quests (server/quest-script.js) against
-// them, without starting the game.
+// Checks every area file, the quests (server/quest-script.js) against
+// them, and that design/monsters.md is up to date, without starting the
+// game.
 // Usage: npm run check-areas
 const path = require('path');
 const { loadWorld, formatError } = require('../server/areas');
@@ -21,5 +22,10 @@ if (questErrors.length) {
   process.exit(1);
 }
 const files = require('../server/areas').readAreaFiles(dir);
+// The master monster reference must match the area files.
+if (!require('./monsters').upToDate(files)) {
+  console.log('design/monsters.md is out of date. Run: npm run monsters');
+  process.exit(1);
+}
 const count = (o) => Object.keys(o).length;
 console.log(`All good: ${count(files)} area file(s), ${count(rooms)} rooms, ${count(monsters)} monsters, ${count(items)} items, ${count(questScript.people)} quest people, ${count(questScript.quests)} quests.`);
