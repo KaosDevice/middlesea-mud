@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-43 monsters in 5 areas.
+55 monsters in 6 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -70,6 +70,23 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a beastman raider | `proving-ground/beastman` | 6 | ordinary | 40 | 4-8 | 14 / 13 | attacks on sight, fast, chases you when you flee | The Beast Tunnel | a hand axe 10% | 6 copper bits to 1 silver moon, 8 copper bits | 60 | - |
 | a frost wisp | `proving-ground/frost-wisp` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, weak to fire, resists frost | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
 
+## The tribe lands (`areas/tribe-lands.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a tusked walrus | `tribe-lands/walrus` | 20 | ordinary | 96 | 11-19 | 28 / 27 | animal (no coins) | The Shingle Beach x2 | a walrus tusk 50% | none | 200 | Walrus on the Weir |
+| a great elk | `tribe-lands/great-elk` | 21 | ordinary | 100 | 11-19 | 29 / 28 | animal (no coins) | The Reindeer Plain x2 | an elk hide 50% | none | 210 | - |
+| a frost wolf | `tribe-lands/frost-wolf` | 22 | ordinary | 104 | 12-20 | 30 / 29 | attacks on sight, fast, animal (no coins), resists frost | The Windward Slope | a frost wolf pelt 50% | none | 220 | The Hunters' Trail |
+| an old mammoth | `tribe-lands/old-mammoth` | 22 | tough | 208 | 15-25 | 30 / 29 | animal (no coins) | The Frozen Falls | a mammoth tusk 100% | none | 440 | - |
+| a frost spider | `tribe-lands/frost-spider` | 23 | ordinary | 108 | 12-21 | 31 / 30 | animal (no coins), weak to fire, resists frost | The Whale Bones x2 | none | none | 230 | The Silent Drum |
+| a cave bear | `tribe-lands/cave-bear` | 24 | ordinary | 112 | 13-22 | 32 / 31 | attacks on sight, animal (no coins) | The Bear Gorge | a bear hide 50% | none | 240 | The Hunters' Trail |
+| a woolly rhinoceros | `tribe-lands/woolly-rhino` | 25 | ordinary | 116 | 13-22 | 33 / 32 | animal (no coins) | The Mammoth Trail | a rhinoceros hide 50% | none | 250 | - |
+| a blood-cult raider | `tribe-lands/cult-raider` | 26 | ordinary | 120 | 14-23 | 34 / 33 | waits to be attacked | The Burnt Camp x2 | none | 2 silver moons, 6 copper bits to 7 silver moons, 8 copper bits | 260 | The Burnt Camp |
+| the blood-cult warlord | `tribe-lands/warlord` | 26 | named | 360 | 21-34 | 34 / 33 | waits to be attacked | The Skull Ring | the warlord's bone maul 50% | 1 gold tower, 3 silver moons to 3 gold towers, 9 silver moons | 1300 | The Burnt Camp |
+| a cult hunter | `tribe-lands/cult-hunter` | 27 | ordinary | 124 | 14-24 | 35 / 34 | attacks on sight, fast, chases you when you flee | The Ash Fields | none | 2 silver moons, 7 copper bits to 8 silver moons, 1 copper bit | 270 | - |
+| a blood-cult bonecaller | `tribe-lands/bonecaller` | 28 | ordinary | 128 | 15-25 | 36 / 35 | attacks on sight | The Red Cairns | none | 2 silver moons, 8 copper bits to 8 silver moons, 4 copper bits | 280 | - |
+| a tundra troll | `tribe-lands/tundra-troll` | 30 | ordinary | 136 | 16-26 | 38 / 37 | waits to be attacked, weak to fire | The High Moor | none | 3 silver moons to 9 silver moons | 300 | - |
+
 ## The western road (`areas/west-road.txt`)
 
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
@@ -120,6 +137,18 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a bandit** (`proving-ground/bandit`): A hard-faced woman in patched furs, a cudgel in one hand.
 - **a beastman raider** (`proving-ground/beastman`): A man's body with a boar's head, tusks yellowed and chipped, breathing hard through a snout that drips in the cold.
 - **a frost wisp** (`proving-ground/frost-wisp`): A drifting knot of freezing mist with a cold blue light at its heart.
+- **a tusked walrus** (`tribe-lands/walrus`): A huge brown walrus, wrinkled and scarred, propped on its flippers on the shingle. Its long tusks are yellow and chipped.
+- **a great elk** (`tribe-lands/great-elk`): An elk taller than a horse, with antlers spread wide as a sledge, pawing the snow for grazing.
+- **a frost wolf** (`tribe-lands/frost-wolf`): A long, pale wolf with rime frozen in its fur and eyes like chips of ice. It has your scent.
+- **an old mammoth** (`tribe-lands/old-mammoth`): An old mammoth with a coat gone grey and patchy, standing below the frozen falls as if waiting for them to run again. One great tusk curls almost to the ground.
+- **a frost spider** (`tribe-lands/frost-spider`): A spider the size of a dog, glassy and white, crouched high in the whale's ribs among its webs.
+- **a cave bear** (`tribe-lands/cave-bear`): A huge brown bear with a scarred hump of muscle at the shoulder, come out of its cave to see what's in its gorge.
+- **a woolly rhinoceros** (`tribe-lands/woolly-rhino`): A shaggy, red-brown beast as big as a cart, with a great curved horn on its nose. It snorts and lowers its head.
+- **a blood-cult raider** (`tribe-lands/cult-raider`): A raider in furs stiff with old blood, red hand-marks painted across the face, picking through the ashes for anything left to take.
+- **the blood-cult warlord** (`tribe-lands/warlord`): A huge figure in a cloak of human hair, painted red from crown to heel, with a bone maul across the shoulders. The warlord stands in the middle of the Skull Ring, chanting to the north.
+- **a cult hunter** (`tribe-lands/cult-hunter`): A lean cultist with a bone-tipped spear, painted red to the elbows, who moves through the ash without a sound.
+- **a blood-cult bonecaller** (`tribe-lands/bonecaller`): A stooped figure hung with rattling bones, chanting in a voice that doesn't sound like one person.
+- **a tundra troll** (`tribe-lands/tundra-troll`): A grey-skinned troll half again the height of a man, with moss growing on its shoulders and a club made from a whole tree trunk.
 - **a footpad** (`west-road/footpad`): A thin figure in a patched hood, one hand never far from a knife.
 - **a frost burrower** (`west-road/burrower`): A fat, pale, blind thing the size of a dog, with digging claws and a mouth full of flat yellow teeth, half out of a fresh mound of earth.
 - **a grey wolf** (`west-road/grey-wolf`): A big grey wolf in its full winter coat, watching you without blinking.

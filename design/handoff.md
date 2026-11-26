@@ -13,19 +13,23 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 8 are done; step 9 (the wider world) is half done:**
-  the gear step, the near tundra (10-15), and darkness with the old mines
-  (15-25) are built. **Next: the tribe lands (20-30)**, then the beast
-  wastes (30-40). Each region starts with questions saved to the notes,
+- **Build steps 1 to 8 are done; step 9 (the wider world) is nearly
+  done:** the gear step, the near tundra (10-15), darkness with the old
+  mines (15-25) and the tribe lands (20-30, with barter) are built.
+  **Next: the beast wastes (30-40)**, the last region. Each region starts with questions saved to the notes,
   a few multiple-choice questions, a draft document with simulator
   results, the user's yes, then the build.
-- **Latest commit `0c24376`, backed up to Google Drive and verified**
-  (checksums, a clone of the bundle, the checker, both simulator runs and
-  all 231 tests). This handoff update was made after that commit: check
-  `git status` at the start of the next chat; if it isn't committed yet,
-  say so before anything else.
-- The world now: 8 area files, 85 rooms, 43 monsters, 326 items, 9 quest
-  people, 11 quests.
+- **Latest commits:** barter (`aba83bc`) and the tribe lands region (the
+  commit after it, with this handoff). The Drive backup of the region
+  commit was made straight after it (see the backup routine below for the
+  current README). Check `git status` at the start of the next chat; if
+  anything isn't committed, say so before anything else.
+- **Fifth chat (26 November 2026):** the handoff update was committed
+  (`8d97616`); the tribe lands were asked about, drafted, approved
+  ("Approve, build it") and built in two halves (barter, then the region).
+  Committed: barter `aba83bc`, then the region.
+- The world now: 9 area files, 106 rooms, 55 monsters, 338 items, 11 quest
+  people, 15 quests.
 
 ## Built in the fourth chat (25-26 November 2026)
 
@@ -145,8 +149,37 @@ the end of section 3).
   Bogdan's ring, +3 Str). The Beast Tunnel is a rubble dead end, for the
   way to the beast wastes later. Measured: `node sim/old-mines.js`. Tests:
   `test/step9-dark.test.js`, `test/step9-mines.test.js` (231 in all).
-- **Next: the tribe lands** (levels 20 to 30), questions then a draft for
-  the user's approval (the tribes: camps, trade, who lives there; Kesh).
+- **The tribe lands are built** (fifth chat; step 9's third region, levels
+  20 to 30), as approved in `design/tribe-lands-draft.md` (notes, end of
+  section 3, "The tribe lands"):
+  - **Half A, barter:** a shop with `barter: goods` takes trade goods
+    (items with `trade: yes`) instead of coins; any trade good counts as
+    one; a weapon or chest piece costs 5 goods, head and legs 3, other
+    armour 2, a potion 1 (`goodsPrice` in `server/shops.js`). "list"
+    shows prices in goods and how many you carry; barter shops won't
+    "sell" or "value" for coins. A practice barter post for GMs west of
+    the Proving Yard. Tests: `test/step9-barter.test.js`.
+  - **Half B, the region:** `areas/tribe-lands.txt`, 20 rooms reached by
+    `travel tribes` from the near tundra's Tundra's Edge (`travel tundra`
+    back); four small camps, no tribe named (Fish-weir, Crossing, Antler,
+    Sledge); the Crossing Camp is the campsite and Brannoc Many-Knots'
+    barter; the Weeping Stone (menhir) three rooms away; 12 monsters,
+    levels 20 to 30, the four that attack on sight alone and never in or
+    next to a camp; the tough old mammoth (22) and the named blood-cult
+    warlord (26, the warlord's bone maul, rare, frost, 50%). The animals
+    drop trade goods half the time. Brannoc's list is written by
+    `npm run make-gear` (item levels 20, 25, 30: light and medium armour,
+    spears, axes, bows; a healing remedy). Quests: Elder Mirka Grey-Gull
+    (Walrus on the Weir, daily; The Silent Drum, Mirka's bone amulet +3
+    Will) and Hunt-leader Toruk Far-Spear (The Hunters' Trail, daily; The
+    Burnt Camp, Toruk's fur cloak +3 Health). Deep-ice hints in the Sledge
+    Camp, the North Lookout and Mirka's hand-in line only. Measured:
+    `node sim/tribe-lands.js`. Tests: `test/step9-tribes.test.js` (249 in
+    all). Browser-checked at desktop size (journey, Mirka, Brannoc's list
+    and a trade, a cave bear attacking on sight).
+- **Next: the beast wastes** (levels 30 to 40), questions then a draft for
+  the user's approval (which ways in get built: round by the tundra,
+  through the old mines' Beast Tunnel, by sea, or down the east wall).
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -203,10 +236,16 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   (the known balance gap above).
 - **Torches** only burn between fights, so they last a little longer than
   30 minutes of real play.
+- **Editing an area file while the server runs** (found in the fifth
+  chat's browser check): the live reload (`reloadAreas` in
+  `server/index.js`, `combat.setWorld`) keeps monsters that are in a
+  fight and also spawns fresh ones, so a hunter's room can briefly hold
+  two. Only happens when someone edits areas mid-fight; not decided
+  either way.
 - **Grey zone timing:** tasks give 190 of the 400 experience needed for
   level 5; the rest comes from Wilds monsters. Real playing time (target
   about 30 minutes) hasn't been measured by a person playing.
-- **Not built yet:** the tribe lands and the beast wastes (step 9); GM
+- **Not built yet:** the beast wastes (step 9); GM
   side of appeals; bind rings; folk beliefs; factions; reputation;
   generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
@@ -225,8 +264,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
    `3d4d137`)
 8. Quests - done (`8ccf21d`, `c8464c6`)
 9. The wider world - in progress: the gear step (`5013058`, `356e19e`),
-   the near tundra (`0d2cd8e`), darkness and the old mines (`0c24376`)
-   done; the tribe lands and the beast wastes to come
+   the near tundra (`0d2cd8e`), darkness and the old mines (`0c24376`),
+   the tribe lands (`aba83bc` and the region commit after it) done; the beast wastes to come
 10. Screens (map, bars, hotkeys; then the GM screen)
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
 
@@ -277,6 +316,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   shops, drops, measurements).
 - `design/near-tundra-draft.md`: the near tundra as approved.
 - `design/old-mines-draft.md`: darkness and the old mines as approved.
+- `design/tribe-lands-draft.md`: the tribe lands and barter as approved.
 - `design/quests-draft.md`: step 8 half B as approved (rooms, monsters,
   quest text, rewards, simulator results).
 - `server/`: the game. `index.js` web server; `game.js` commands;
@@ -297,9 +337,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   hand), `west-road.txt` (11 rooms beyond the menhir: the patrol area, levels
   5 to 10), `near-tundra.txt` (15 rooms: the near tundra, levels 10 to 15),
   `old-mines.txt` (20 rooms: the old mines, levels 15 to 25),
+  `tribe-lands.txt` (20 rooms: the tribe lands, levels 20 to 30; Brannoc's
+  list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark` and `step9-mines`, 231 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter` and `step9-tribes`, 249 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
@@ -308,7 +350,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
     measures hiding; `node sim/effects.js` measures weapon effects;
     `node sim/gear.js` and `gear-tables.js` the gear list; `near-tundra.js`
-    and `old-mines.js` the regions (with a darkness option);
+    `old-mines.js` and `tribe-lands.js` the regions (the mines with a darkness option; the tribe lands with barter goods per hour);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.
@@ -322,7 +364,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `design/monsters.md` (the master monster reference, generated from the
   area files; never edit it by hand) after any monster change;
   `npm run make-gear` rewrites `areas/gear.txt` and the four shops' gear
-  lists from the approved formulas (never edit those by hand either).
+  lists and Brannoc's barter list from the approved formulas (never edit
+  those by hand either).
 - **To make an account a GM:** stop the server, open
   `data/accounts/<login>.json`, add `"gm": true,` under the `"key"` line,
   start again (save it without a byte-order mark). GM commands: `gm set`,

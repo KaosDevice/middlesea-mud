@@ -23,6 +23,13 @@ description:
   You walk east until the ground hardens into a track and the track into
   a road. By the time the light fails, the brazier of the old watchtower
   is in sight.
+journey: tribes
+to: tribe-lands/shoulder-pass
+description:
+  You follow the coast west for two days, the sea grey on your left, then
+  climb round the shoulder of the mountains on an old sledge track. On the
+  far side the land opens out, wide and white, and you see the smoke of
+  camps.
 
 room: wolf-ridge
 name: Wolf Ridge

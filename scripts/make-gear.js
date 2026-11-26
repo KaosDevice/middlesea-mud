@@ -1,7 +1,8 @@
 // Writes the gear list (gear step, half B; approved by the user on 26
 // November 2026, design/gear-draft.md): areas/gear.txt with every tier's
 // weapons, armour and jewellery, and the four shops' "sells:" lines in
-// areas/west-square.txt. Built from the approved formulas, never typed by
+// areas/west-square.txt, plus Brannoc's barter list in areas/tribe-lands.txt
+// (the tribe lands, approved 26 November 2026). Built from the approved formulas, never typed by
 // hand.
 // Usage: npm run make-gear          rewrite both
 //        node scripts/make-gear.js --check   exit 1 if either is out of date
@@ -12,6 +13,7 @@ const { formatMoney } = require('../server/items');
 const AREAS = path.join(__dirname, '..', 'areas');
 const GEAR_FILE = path.join(AREAS, 'gear.txt');
 const SHOP_FILE = path.join(AREAS, 'west-square.txt');
+const TRIBE_FILE = path.join(AREAS, 'tribe-lands.txt');
 
 const TIERS = [5, 10, 15, 20, 25, 30, 35, 40];
 const WORD = { 5: 'sturdy', 10: 'fine', 15: 'dwarf-made', 20: 'guild-marked', 25: 'Hammerfall', 30: 'deep-forged', 35: 'star-touched', 40: 'Heart-forged' };
@@ -149,17 +151,24 @@ const SHOPS = {
   'ivas-goods': (it) => it.kind === 'weapon' && ['dagger', 'staff', 'bow'].includes(it.weapon),
   'icebreak-powder': (it) => it.kind === 'weapon' && ['pistol', 'arquebus', 'blunderbuss'].includes(it.weapon),
 };
+// Brannoc Many-Knots' barter (the tribe lands): item levels 20, 25 and 30;
+// light and medium armour, spears, axes and bows (design/tribe-lands-draft.md).
+const TRIBE_SHOPS = {
+  'crossing-camp': (it) => [20, 25, 30].includes(it.T)
+    && ((it.kind === 'armour' && ['medium', 'light'].includes(it.weight))
+      || (it.kind === 'weapon' && ['axe', 'spear', 'bow'].includes(it.weapon))),
+};
 
 // The shop file with each of the four shops' "sells:" line given its gear
 // (today's own items kept first, any old gear entries replaced).
-function buildShopFile(text = fs.readFileSync(SHOP_FILE, 'utf8')) {
+function buildShopFile(text = fs.readFileSync(SHOP_FILE, 'utf8'), shops = SHOPS) {
   const nl = text.includes('\r\n') ? '\r\n' : '\n';
   const all = items();
   let out = text;
-  for (const [room, sells] of Object.entries(SHOPS)) {
+  for (const [room, sells] of Object.entries(shops)) {
     const re = new RegExp(`(room: ${room}(?:${nl}(?!room:)[^\\n]*)*?${nl}sells: )([^\\r\\n]*)`);
     const m = re.exec(out);
-    if (!m) throw new Error(`No "sells:" line for ${room} in west-square.txt.`);
+    if (!m) throw new Error(`No "sells:" line for ${room}.`);
     const own = m[2].split(',').map((s) => s.trim()).filter((s) => s && !s.startsWith('gear/'));
     const gear = all.filter((it) => sells(it)).map((it) => `gear/${it.id}${stock(it.T)}`);
     out = out.replace(re, `$1${[...own, ...gear].join(', ')}`);
@@ -170,7 +179,8 @@ function buildShopFile(text = fs.readFileSync(SHOP_FILE, 'utf8')) {
 function upToDate() {
   const gear = fs.existsSync(GEAR_FILE) ? fs.readFileSync(GEAR_FILE, 'utf8').replace(/\r\n/g, '\n') : '';
   const shops = fs.readFileSync(SHOP_FILE, 'utf8');
-  return gear === buildGearFile() && shops === buildShopFile(shops);
+  const tribe = fs.readFileSync(TRIBE_FILE, 'utf8');
+  return gear === buildGearFile() && shops === buildShopFile(shops) && tribe === buildShopFile(tribe, TRIBE_SHOPS);
 }
 
 if (require.main === module) {
@@ -180,7 +190,8 @@ if (require.main === module) {
   } else {
     fs.writeFileSync(GEAR_FILE, buildGearFile());
     fs.writeFileSync(SHOP_FILE, buildShopFile());
-    console.log(`Wrote areas/gear.txt (${items().length} items) and the four shops' lists in areas/west-square.txt.`);
+    fs.writeFileSync(TRIBE_FILE, buildShopFile(fs.readFileSync(TRIBE_FILE, 'utf8'), TRIBE_SHOPS));
+    console.log(`Wrote areas/gear.txt (${items().length} items), the four shops' lists in areas/west-square.txt and Brannoc's list in areas/tribe-lands.txt.`);
   }
 }
 

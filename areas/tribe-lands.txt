@@ -1,0 +1,472 @@
+# The tribe lands: the third region of step 9, for levels 20 to 30.
+# Claude's draft, approved by the user on 26 November 2026
+# (design/tribe-lands-draft.md). Reached by "travel tribes" from the near
+# tundra's Tundra's Edge. Four small camps, no tribe named. The Crossing
+# Camp is the campsite (and Brannoc's barter); the Weeping Stone is the
+# menhir, three rooms away, and nothing lives there. Nothing that attacks
+# on sight is in, or next to, a camp.
+
+area: tribe-lands
+name: The tribe lands
+
+# ---------- The coast and the pass (levels 20-23) ----------
+
+room: shoulder-pass
+name: The Shoulder Pass
+light: sunlit
+terrain: wild
+exits: north=crossing-camp, east=windward-slope, south=fish-weir-camp
+description:
+  An old sledge track crosses the mountain's shoulder here and drops
+  away west into a wide white country. A cairn by the track is hung with
+  bone charms that click in the wind. Smoke rises from camps to the north
+  and south.
+journey: tundra
+to: near-tundra/tundra-edge
+description:
+  You climb back round the shoulder of the mountains and follow the coast
+  east for two days, the sea grey on your right, until the open grass of
+  the near tundra rolls out ahead of you.
+
+room: fish-weir-camp
+name: The Fish-weir Camp
+light: normal
+terrain: wild
+exits: north=shoulder-pass, west=shingle-beach
+description:
+  Hide tents stand on the shore above a stone weir built across the mouth
+  of a stream. Fish split and drying hang on racks in rows, and gulls
+  scream over them. The fishers mend nets by the fire and watch the sea.
+
+room: shingle-beach
+name: The Shingle Beach
+light: sunlit
+terrain: wild
+exits: east=fish-weir-camp, west=whale-bones
+description:
+  A long grey beach of rounded stones that rattle as the waves draw back.
+  The shingle is gouged and flattened where something heavy has hauled
+  itself up out of the sea.
+
+room: whale-bones
+name: The Whale Bones
+light: sunlit
+terrain: wild
+exits: east=shingle-beach
+description:
+  The ribs of a great whale curve out of the ice like the timbers of a
+  ship, taller than a tent. Among them lies a broken sledge, its runners
+  snapped, wrapped round and round in frosted web.
+
+room: windward-slope
+name: The Windward Slope
+light: sunlit
+terrain: wild
+exits: west=shoulder-pass, north=bear-gorge
+description:
+  A bare slope where the wind never stops, scouring the snow down to the
+  rock. Tracks of something big and pale circle the slope, and a few are
+  fresh.
+
+# ---------- The middle land (levels 21-26) ----------
+
+room: crossing-camp
+name: The Crossing Camp
+light: normal
+terrain: wild
+rest: campsite
+shop: Brannoc Many-Knots
+barter: goods
+sells: tribe-lands/healing-remedy, gear/t20-axe x2, gear/t20-spear x2, gear/t20-bow x2, gear/t20-medium-chest x2, gear/t20-medium-legs x2, gear/t20-medium-head x2, gear/t20-medium-hands x2, gear/t20-medium-feet x2, gear/t20-light-chest x2, gear/t20-light-legs x2, gear/t20-light-head x2, gear/t20-light-hands x2, gear/t20-light-feet x2, gear/t25-axe x2, gear/t25-spear x2, gear/t25-bow x2, gear/t25-medium-chest x2, gear/t25-medium-legs x2, gear/t25-medium-head x2, gear/t25-medium-hands x2, gear/t25-medium-feet x2, gear/t25-light-chest x2, gear/t25-light-legs x2, gear/t25-light-head x2, gear/t25-light-hands x2, gear/t25-light-feet x2, gear/t30-axe x1, gear/t30-spear x1, gear/t30-bow x1, gear/t30-medium-chest x1, gear/t30-medium-legs x1, gear/t30-medium-head x1, gear/t30-medium-hands x1, gear/t30-medium-feet x1, gear/t30-light-chest x1, gear/t30-light-legs x1, gear/t30-light-head x1, gear/t30-light-hands x1, gear/t30-light-feet x1
+exits: south=shoulder-pass, west=reindeer-plain, north=frozen-falls
+description:
+  Sledge tracks from every direction meet here round a big fire. Trade
+  blankets are spread on the snow, heaped with furs, bone and good
+  iron, and families from all the camps haggle over them while the dogs
+  sleep. Old Brannoc Many-Knots sits on a sledge with a string of
+  knotted cords, counting.
+
+room: reindeer-plain
+name: The Reindeer Plain
+light: sunlit
+terrain: wild
+exits: east=crossing-camp, north=antler-camp
+description:
+  An open plain churned to slush by hooves, with the herd's droppings
+  everywhere. Big antlered shapes graze in the distance and lift their
+  heads at every sound.
+
+room: antler-camp
+name: The Antler Camp
+light: normal
+terrain: wild
+exits: south=reindeer-plain, north=mammoth-trail
+description:
+  A ring of tents behind a fence of antlers lashed together, points
+  outward. Meat dries on racks in the smoke, spears stand stacked by
+  every door, and the hunters sharpen and talk.
+
+room: mammoth-trail
+name: The Mammoth Trail
+light: sunlit
+terrain: wild
+exits: south=antler-camp, north=sledge-camp
+description:
+  A trail trodden deep and wide through the snow by heavy feet, running
+  north between low hills. The prints are as big as cooking pots.
+
+room: sledge-camp
+name: The Sledge Camp
+light: normal
+terrain: wild
+exits: south=mammoth-trail
+description:
+  The herders' sledges are drawn up in a circle round a low fire, with
+  the dogs inside it. The old herders sit wrapped in furs and talk, in
+  the tribal tongue and then in Common for your sake, about the ice far
+  to the north: how the reindeer won't go near it now, and how on still
+  nights it sounds as if something out there is singing.
+
+room: frozen-falls
+name: The Frozen Falls
+light: sunlit
+terrain: wild
+exits: south=crossing-camp, east=bear-gorge, north=thaw-pools
+description:
+  A waterfall frozen solid in mid-fall, a wall of blue-white ice with
+  dark water still moving deep inside it. The snow below is trampled flat
+  by something that stands here and will not move.
+
+room: bear-gorge
+name: The Bear Gorge
+light: normal
+terrain: wild
+exits: south=windward-slope, west=frozen-falls, north=weeping-stone
+description:
+  A narrow gorge between black rocks, out of the wind. Bones lie
+  scattered round the mouth of a cave, gnawed and split for the marrow.
+
+room: thaw-pools
+name: The Thaw Pools
+light: sunlit
+terrain: wild
+exits: south=frozen-falls, east=weeping-stone, north=burnt-camp
+description:
+  Warm springs bubble up through the snow into shallow pools, steaming in
+  the cold air. Moss grows green at their edges. It is a quiet place, and
+  smells faintly of eggs.
+
+room: weeping-stone
+name: The Weeping Stone
+light: sunlit
+terrain: wild
+menhir: yes
+exits: west=thaw-pools, south=bear-gorge
+description:
+  A lone standing stone tops a bare rise, streaked from top to bottom
+  with frozen water like tears that never fall. No tracks come
+  near it, and the tribes will not camp within sight of it.
+
+# ---------- The cult lands (levels 26-30) ----------
+
+room: burnt-camp
+name: The Burnt Camp
+light: sunlit
+terrain: wild
+exits: south=thaw-pools, east=ash-fields
+description:
+  A hunters' camp, burned last month: black tent poles stand in the snow
+  like burnt fingers, and a scorched drum lies on its side by the old
+  fire. Red hand-marks are pressed on the stones, leading north and east.
+
+room: ash-fields
+name: The Ash Fields
+light: sunlit
+terrain: wild
+exits: west=burnt-camp, north=red-cairns
+description:
+  Grey ash lies over the snow here, blown from the cult's fires, and the
+  wind lifts it in little whirls. Footprints cross and recross it.
+
+room: red-cairns
+name: The Red Cairns
+light: sunlit
+terrain: wild
+exits: south=ash-fields, west=high-moor
+description:
+  A field of cairns, every one daubed red, with skulls and long bones
+  set on top. The paint is fresh on some of them.
+
+room: high-moor
+name: The High Moor
+light: sunlit
+terrain: wild
+exits: east=red-cairns, west=skull-ring, north=north-lookout
+description:
+  A high, windswept moor of rock and old snow. A dark cave mouth opens in
+  a tumble of boulders, and the stink of something large drifts out of
+  it.
+
+room: skull-ring
+name: The Skull Ring
+light: normal
+terrain: wild
+exits: east=high-moor
+description:
+  A camp defiled: a ring of skulls on poles stands round a fire pit, all
+  of them turned to face north. The fire pit is ringed with painted
+  stones, and the snow round it is trodden red.
+
+room: north-lookout
+name: The North Lookout
+light: sunlit
+terrain: wild
+exits: south=high-moor
+description:
+  A high cairn on the last ridge, with a view north over endless white.
+  On a clear day, very far off on the ice, something glints, and then
+  is gone.
+
+# ---------- Monsters (approved: safe camps, harsh wilds) ----------
+
+monster: walrus
+name: a tusked walrus
+level: 20
+flags: animal
+keywords: walrus, tusked
+loot: walrus-tusk 50%
+spawn: shingle-beach x2
+description:
+  A huge brown walrus, wrinkled and scarred, propped on its flippers on
+  the shingle. Its long tusks are yellow and chipped.
+
+monster: great-elk
+name: a great elk
+level: 21
+flags: animal
+keywords: elk, great
+loot: elk-hide 50%
+spawn: reindeer-plain x2
+description:
+  An elk taller than a horse, with antlers spread wide as a sledge,
+  pawing the snow for grazing.
+
+monster: frost-wolf
+name: a frost wolf
+level: 22
+flags: aggressive, fast, animal
+resists: frost
+keywords: wolf, frost
+loot: frost-wolf-pelt 50%
+spawn: windward-slope
+description:
+  A long, pale wolf with rime frozen in its fur and eyes like chips of
+  ice. It has your scent.
+
+monster: frost-spider
+name: a frost spider
+level: 23
+flags: animal
+weak: fire
+resists: frost
+keywords: spider, frost
+spawn: whale-bones x2
+description:
+  A spider the size of a dog, glassy and white, crouched high in the
+  whale's ribs among its webs.
+
+monster: cave-bear
+name: a cave bear
+level: 24
+flags: aggressive, animal
+keywords: bear, cave
+loot: bear-hide 50%
+spawn: bear-gorge
+description:
+  A huge brown bear with a scarred hump of muscle at the shoulder, come
+  out of its cave to see what's in its gorge.
+
+monster: woolly-rhino
+name: a woolly rhinoceros
+level: 25
+flags: animal
+keywords: rhinoceros, rhino, woolly
+loot: rhino-hide 50%
+spawn: mammoth-trail
+description:
+  A shaggy, red-brown beast as big as a cart, with a great curved horn
+  on its nose. It snorts and lowers its head.
+
+monster: old-mammoth
+name: an old mammoth
+level: 22
+kind: tough
+flags: animal
+keywords: mammoth, old
+loot: mammoth-tusk 100%
+spawn: frozen-falls
+description:
+  An old mammoth with a coat gone grey and patchy, standing below the
+  frozen falls as if waiting for them to run again. One great tusk curls
+  almost to the ground.
+
+monster: cult-raider
+name: a blood-cult raider
+level: 26
+keywords: raider, cultist, blood-cult
+spawn: burnt-camp x2
+description:
+  A raider in furs stiff with old blood, red hand-marks painted across
+  the face, picking through the ashes for anything left to take.
+
+monster: cult-hunter
+name: a cult hunter
+level: 27
+flags: aggressive, fast, hunter
+keywords: hunter, cultist
+spawn: ash-fields
+description:
+  A lean cultist with a bone-tipped spear, painted red to the elbows,
+  who moves through the ash without a sound.
+
+monster: bonecaller
+name: a blood-cult bonecaller
+level: 28
+flags: aggressive
+keywords: bonecaller, cultist
+spawn: red-cairns
+description:
+  A stooped figure hung with rattling bones, chanting in a voice that
+  doesn't sound like one person.
+
+monster: tundra-troll
+name: a tundra troll
+level: 30
+weak: fire
+keywords: troll
+spawn: high-moor
+description:
+  A grey-skinned troll half again the height of a man, with moss growing
+  on its shoulders and a club made from a whole tree trunk.
+
+monster: warlord
+name: the blood-cult warlord
+level: 26
+kind: named
+keywords: warlord, blood-cult, cultist
+loot: bone-maul 50%
+spawn: skull-ring
+description:
+  A huge figure in a cloak of human hair, painted red from crown to
+  heel, with a bone maul across the shoulders. The warlord stands in the
+  middle of the Skull Ring, chanting to the north.
+
+# ---------- Items ----------
+# Trade goods: Brannoc takes them in barter; city shops pay little.
+
+item: walrus-tusk
+name: a walrus tusk
+kind: thing
+trade: yes
+value: 8 bits
+keywords: tusk, walrus
+description:
+  A long yellow tusk, heavy as a club. The tribes carve them.
+
+item: elk-hide
+name: an elk hide
+kind: thing
+trade: yes
+value: 8 bits
+keywords: hide, elk
+description:
+  A big, soft hide, brown and grey. Good for tents and boots.
+
+item: frost-wolf-pelt
+name: a frost wolf pelt
+kind: thing
+trade: yes
+value: 8 bits
+keywords: pelt, wolf, frost
+description:
+  A pale, thick winter pelt, still stiff with frost.
+
+item: bear-hide
+name: a bear hide
+kind: thing
+trade: yes
+value: 8 bits
+keywords: hide, bear
+description:
+  A heavy brown hide with the claws still on. The tribes prize these.
+
+item: rhino-hide
+name: a rhinoceros hide
+kind: thing
+trade: yes
+value: 8 bits
+keywords: hide, rhinoceros, rhino
+description:
+  A thick, shaggy hide, tough as boot leather.
+
+item: mammoth-tusk
+name: a mammoth tusk
+kind: thing
+trade: yes
+value: 8 bits
+keywords: tusk, mammoth
+description:
+  A great curved tusk of old ivory, as long as your arm.
+
+item: healing-remedy
+name: a healing remedy
+kind: potion
+heals: 10
+value: 2 moons
+keywords: remedy, healing, potion
+description:
+  A little bone pot of grey salve that smells of smoke and pine, sealed
+  with a plug of wax.
+
+item: bone-maul
+name: the warlord's bone maul
+kind: weapon
+weapon: maul
+level: 30
+quality: rare
+effect: frost
+value: 35 towers
+keywords: maul, bone, warlord
+description:
+  A two-handed maul with a head made from the knee bone of something
+  enormous, bound in iron. It is always cold to the touch, and frost
+  creeps over it in the warm.
+
+item: bone-amulet
+name: Mirka's bone amulet
+kind: armour
+slot: neck
+armour: 0
+level: 23
+quality: rare
+bonus: wil +3
+value: 12 towers
+keywords: amulet, bone, mirka
+description:
+  An amulet of carved whalebone on a sinew cord, worn smooth by many
+  hands: a drum with a gull above it.
+
+item: fur-cloak
+name: Toruk's fur cloak
+kind: armour
+slot: back
+weight: cloth
+armour: 1
+level: 28
+quality: rare
+bonus: hea +3
+value: 14 towers
+keywords: cloak, fur, toruk
+description:
+  A heavy cloak of white bear fur, old but well kept, that smells of
+  smoke and snow.
