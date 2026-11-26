@@ -1,6 +1,6 @@
 # Iron Torvah MUD: handoff
 
-Rewritten at the end of the third long chat (24-25 November 2026), so the
+Updated at the end of the fourth long chat (25-26 November 2026), so the
 next chat can pick up cleanly. Read this first, then the files it points to.
 
 ## The project
@@ -13,9 +13,26 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 8 are done.** The last Drive backup is `0d2cd8e`
-  (the near tundra; verified: checksums, a clone of the bundle, the
-  checker, both simulator runs and all 218 tests).
+- **Build steps 1 to 8 are done; step 9 (the wider world) is half done:**
+  the gear step, the near tundra (10-15), and darkness with the old mines
+  (15-25) are built. **Next: the tribe lands (20-30)**, then the beast
+  wastes (30-40). Each region starts with questions saved to the notes,
+  a few multiple-choice questions, a draft document with simulator
+  results, the user's yes, then the build.
+- **Latest commit `0c24376`, backed up to Google Drive and verified**
+  (checksums, a clone of the bundle, the checker, both simulator runs and
+  all 231 tests). This handoff update was made after that commit: check
+  `git status` at the start of the next chat; if it isn't committed yet,
+  say so before anything else.
+- The world now: 8 area files, 85 rooms, 43 monsters, 326 items, 9 quest
+  people, 11 quests.
+
+## Built in the fourth chat (25-26 November 2026)
+
+In order. Every decision is in `iron-torvah-notes.md` (the fast start in
+4.3; the gate and step 8 in 5.7; step 9, the gear step and each region at
+the end of section 3).
+
 - **The fast start is built** (25 November 2026, fourth chat): on the cot,
   accounts with a level 5+ character (and GMs) can type `fast start`: six
   questions (one per task before the Fog) and a mentor question set the
@@ -174,15 +191,24 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   without the user's choice.
 - **Hidden players** still show "Ana picks up..." to the room when they get
   or drop things (not decided either way).
-- **Gear:** prices are for level 1 gear; better gear needs its own prices.
-  An earlier finding (a level 5 character with only the starting kit loses
+- **Gear:** the gear list is built; how quickly mastercrafted drops
+  really fill a character's slots hasn't been played by a person. An
+  earlier finding (a level 5 character with only the starting kit loses
   to a level 4 bandit) hasn't been re-checked since classes and weapon
   skill arrived.
+- **Named monsters** (the mastodon at 12, the war-leader at 21) are set so
+  a well-geared character a few levels above wins about 4 times in 10
+  alone; groups can't be simulated yet.
+- **Rogues and mages** come out weakest in every region's measurements
+  (the known balance gap above).
+- **Torches** only burn between fights, so they last a little longer than
+  30 minutes of real play.
 - **Grey zone timing:** tasks give 190 of the 400 experience needed for
   level 5; the rest comes from Wilds monsters. Real playing time (target
   about 30 minutes) hasn't been measured by a person playing.
-- **Not built yet:** GM side of appeals; bind rings; folk
-  beliefs; factions; generated dungeons; telnet; the other gods.
+- **Not built yet:** the tribe lands and the beast wastes (step 9); GM
+  side of appeals; bind rings; folk beliefs; factions; reputation;
+  generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
   used yet (anything costing credits needs the user's yes first).
 
@@ -197,8 +223,10 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 7. The newbie zone, classes and trainers, stat raises, sneaking - done
    including the fast start (`8cd2c88`, `cf347fc`, `8ddacd1`, `97842fc`,
    `3d4d137`)
-8. Quests - done
-9. The wider world (old mines, tundra, tribe lands, beast wastes)
+8. Quests - done (`8ccf21d`, `c8464c6`)
+9. The wider world - in progress: the gear step (`5013058`, `356e19e`),
+   the near tundra (`0d2cd8e`), darkness and the old mines (`0c24376`)
+   done; the tribe lands and the beast wastes to come
 10. Screens (map, bars, hotkeys; then the GM screen)
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
 
@@ -292,7 +320,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - `npm test` runs all tests; `npm run check-areas` checks the area files,
   the quests and the monster document; `npm run monsters` rewrites
   `design/monsters.md` (the master monster reference, generated from the
-  area files; never edit it by hand) after any monster change.
+  area files; never edit it by hand) after any monster change;
+  `npm run make-gear` rewrites `areas/gear.txt` and the four shops' gear
+  lists from the approved formulas (never edit those by hand either).
 - **To make an account a GM:** stop the server, open
   `data/accounts/<login>.json`, add `"gm": true,` under the `"key"` line,
   start again (save it without a byte-order mark). GM commands: `gm set`,
@@ -315,7 +345,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   aren't doing phone and tablet sizes now").
 - The browser batch tool takes at most 25 actions per call.
 
-## Tool notes from this chat
+## Tool notes
 
 - Python isn't installed; use Node for scripted edits.
 - PowerShell breaks multi-line `git commit -m` messages with quotes in
@@ -323,6 +353,15 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   -F <file>`.
 - Scripted replacements with Node: apostrophes inside JavaScript strings
   need escaping (`\'`); after editing a server file, `node --check` it.
+- Write edit scripts to the scratchpad and run them with the PowerShell
+  tool (after refreshing PATH); one-line `node -e` with quotes breaks.
+  Have each script check that every text it replaces is found exactly once.
+- Test characters for darkness must not be dwarves (Darksight); the test
+  helpers make a human with `choices: { plus, minus }` and
+  `extraLanguage`.
+- Region tests check every exit leads back, the menhir is apart from the
+  campsite and empty, and hunters (monsters that attack on sight) are
+  alone in their room.
 
 ## Google Drive backup routine (also in Claude's memory)
 
@@ -333,6 +372,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-ccb2ea4.txt`). Verify by downloading both, comparing checksums,
+`README-0c24376.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.
