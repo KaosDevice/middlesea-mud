@@ -17,6 +17,8 @@ description:
   Open grass runs to the horizon in every direction, grey-green and
   rippling in the wind. A last cairn of stacked stones marks where the
   road from the city gives out. Smoke rises from a camp to the west.
+  Far beyond it, an old sledge track follows the coast round the
+  shoulder of the mountains, towards the tribes' own lands.
 journey: city
 to: west-road/watchtower
 description:

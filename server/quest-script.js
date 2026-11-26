@@ -72,7 +72,7 @@ module.exports = {
       room: 'near-tundra/winter-camp',
       here: 'Kesh, the half-orc go-between for the tribes, stands by the empty hole in the middle of the camp.',
       greet: 'Kesh looks at you for a long moment before speaking.',
-      nothing: '"The camp is grateful," says Kesh. "Go well."',
+      nothing: '"The camp is grateful," says Kesh. "Go well. When you are stronger, the tribes\' own camps lie far to the west, round the shoulder of the mountains. Travel there from the Tundra\'s Edge, east of here."',
     },
     // ---------- The old mines (step 9; approved 26 November 2026) ----------
     bogdan: {

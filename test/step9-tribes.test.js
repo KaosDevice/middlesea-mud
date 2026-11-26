@@ -208,3 +208,17 @@ test('the rewards are the approved numbers', () => {
   assert.deepEqual(S.quests['silent-drum'].reward, { coins: 1100, xp: 3500, items: ['tribe-lands/bone-amulet'] });
   assert.deepEqual(S.quests['burnt-camp'].reward, { coins: 1400, xp: 5100, items: ['tribe-lands/fur-cloak'] });
 });
+
+test('players are told about travel and barter (the user\'s pick: "All of them")', () => {
+  const w = world({ at: 'near-tundra/tundra-edge' });
+  const look = w.say('look');
+  assert.match(look, /towards the tribes' own lands/);
+  assert.match(look, /From here you can travel: city, tribes\. \(Type "travel city" or "travel tribes"\.\)/);
+  const help = w.say('help');
+  assert.match(help, /The journey is instant and free\. travel on its own lists the places from here\./);
+  assert.match(help, /Journeys so far: the Old Watchtower .* to the near tundra; the near tundra's Tundra's Edge on to the tribe lands\./);
+  assert.match(help, /Barter: some traders out in the regions \(Brannoc, in the tribe lands\) take trade goods, not coins\./);
+  w.ch.room = 'near-tundra/winter-camp';
+  w.ch.quests = { active: {}, done: { 'stolen-post': Date.now() } };
+  assert.match(w.say('talk kesh'), /the tribes' own camps lie far to the west[\s\S]*Travel there from the Tundra's Edge, east of here\./);
+});

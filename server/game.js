@@ -67,8 +67,10 @@ const HELP = [
   'cast <spell> [target]: cast a spell (cast firebolt rat). Moves use their own word: heavy, bash, aim...',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells; list all for older tiers too), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
+  'Barter: some traders out in the regions (Brannoc, in the tribe lands) take trade goods, not coins. Hides, pelts and tusks from the animals there are trade goods (examine shows it); each counts as one. list shows prices in goods, and buy takes them from your pack.',
   'prompt on / prompt off: show or hide the status line.',
-  'travel <place>: make a journey from here to another region (look shows where).',
+  'travel <place>: some rooms start a journey to another region (look tells you where you can go). The journey is instant and free. travel on its own lists the places from here.',
+  'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands.',
   'who: see who is in the world.',
   'help: this list.',
   'quit: leave the world. Your place is saved.',
@@ -448,7 +450,11 @@ class Game {
     const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
-    if ((room.journeys || []).length) lines.push(`From here you can travel: ${room.journeys.map((j) => j.word).join(', ')}. (Type "travel ${room.journeys[0].word}".)`);
+    if ((room.journeys || []).length) {
+      const words = room.journeys.map((j) => `"travel ${j.word}"`);
+      const typed = words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words[words.length - 1]}` : words[0];
+      lines.push(`From here you can travel: ${room.journeys.map((j) => j.word).join(', ')}. (Type ${typed}.)`);
+    }
     lines.push(...this.healing.describeRoom(player.character.room));
     lines.push(...this.classes.describeRoom(player, player.character.room));
     lines.push(...this.zone.describeRoom(player, player.character.room));

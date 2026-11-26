@@ -556,6 +556,14 @@ open):
     Brannoc Many-Knots, Mirka's and Toruk's dailies and stories, and
     Claude's 11 additions), built in two halves: barter first, then the
     region.
+  - **Telling players about travel and barter (26 November 2026).** The
+    user asked whether travel is made clear to players. Facts Claude
+    found: the room line only named the first journey ("Type travel
+    city"); nothing in the world pointed to the tribe lands; help had one
+    line on travel and nothing on barter. Claude offered: name every
+    journey in the room hint; a line in the Tundra's Edge description;
+    Kesh mentioning the tribe lands; a travel explainer in help; a barter
+    line in help. The user's pick: "All of them".
 - **Still open, for each region's draft:** quest givers and how many
   quests, how much of the beastmen storyline, the tribes (camps, trade,
   who lives there), which ways to the beast wastes get built.
