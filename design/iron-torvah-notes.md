@@ -1417,3 +1417,33 @@ explained. The user said to start ("Yes, start"). The user's picks:
   Guide should be under all the login in stuff on the front page not
   above it". Moved to the bottom of the page: under the login form, and
   under the command box while playing.
+
+### 7.6 The game screen (status bar and buttons)
+
+The user asked (26 November 2026): "do we want to at least have a
+rudimentary player facing html front end to look at or is that too much
+do you thing, honest options please." Claude gave three options: leave
+it for now (Claude's recommendation), small additions to the game
+screen, or a full panel client (Claude advised against it for now). The
+user said "Describe option 2", then "Yes, ask me".
+
+Option 2 as Claude described it (not yet approved): a status bar above
+the command box (name, level, Hits/Stamina/Power, xp toward the next
+level, bits, room name); a button per exit; a few quick buttons that
+type a command; and, as Claude's addition, up/down arrow command
+history. Typing still works for everything; no rules change; the status
+data goes to the browser only, so telnet later is unaffected.
+
+The user's picks (26 November 2026, in the question box):
+- **The text status line:** "Drop it (Recommended)": the bar replaces it
+  on the web page; "prompt on" still brings it back, and telnet keeps it.
+- **How the pools look:** "Bars and numbers (Recommended)": a thin
+  coloured bar for each, with the numbers beside it.
+- **Quick buttons:** "Look", "Inventory and Equipment", "Help" (Score
+  and Quests not picked).
+- **Up/down command history:** "Yes (Recommended)".
+- **Approved (26 November 2026):** "Yes, build it", to the plan as
+  summed up with these picks.
+- **Built (26 November 2026).** One change found in the browser check
+  (Claude's, not asked about): the bar shows money the way "inventory"
+  writes it ("5 silver moons"), not as a number of bits.

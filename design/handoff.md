@@ -203,6 +203,20 @@ the end of section 3).
   `npm run check-areas`); tests `test/shop-talk.test.js` (263 in all).
   The guide link sits under the login form and the command box (the
   user's choice).
+- **The game screen's status bar** (notes 7.6; the user picked option 2
+  of three, then "Yes, build it"): above the command box, name, level,
+  room ("Darkness" when you can't see), xp toward the next level, money
+  (written as "inventory" writes it), and Hits/Stamina/Power as bars with
+  numbers; a button per exit (the exits "look" gives, even in the dark);
+  Look, Inventory, Equipment and Help buttons that just type the command;
+  up/down arrows recall earlier commands. The server sends the data as a
+  separate `status` event (`statusData`/`sendStatus` in `server/game.js`)
+  wherever the text status line went, and after regeneration ticks. On
+  the web page the text line is off unless "prompt on" is typed there
+  (`webPrompt`); without a status bar (tests, telnet later) it works as
+  before. Tests `test/status-bar.test.js` (270 in all). The user was
+  about to walk around the game to check descriptions, fights and
+  character creation; write down what they find.
 - **Next: the beast wastes** (levels 30 to 40), questions then a draft for
   the user's approval (which ways in get built: round by the tundra,
   through the old mines' Beast Tunnel, by sea, or down the east wall).
@@ -355,7 +369,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `skills.js` (classes and their skills); `raises.js`; `stealth.js`;
   `quests.js` and `quest-script.js` (quests, givers, the journal);
   `help.js` and `help-topics.js` (help topics and the /guide page);
-  `shop-talk.js` (what shopkeepers say);
+  `shop-talk.js` (what shopkeepers say); the status bar data is in `game.js` (`statusData`);
   `areas.js` (area-file reader, format at the top); `accounts.js`,
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
   `config.js` (start room, arrival room, first menhir, starting kit,
@@ -371,7 +385,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help` and `shop-talk`, 263 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk` and `status-bar`, 270 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
@@ -445,6 +459,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-ceb2f32.txt`). Verify by downloading both, comparing checksums,
+`README-037b186.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.

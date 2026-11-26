@@ -176,7 +176,9 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       const send = (text) => res.write(`data: ${JSON.stringify(text)}\n\n`);
       let closed = false;
       const close = () => { if (!closed) { closed = true; res.end(); } };
-      const player = game.enter(account, url.searchParams.get('character'), send, close);
+      // The status bar's data goes as its own event type, so it never shows as text.
+      const status = (data) => { if (!closed) res.write(`event: status\ndata: ${JSON.stringify(data)}\n\n`); };
+      const player = game.enter(account, url.searchParams.get('character'), send, close, status);
       session.player = player;
       const ping = setInterval(() => res.write(': ping\n\n'), 25000);
       req.on('close', () => {

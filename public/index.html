@@ -75,6 +75,23 @@
     <!-- Playing -->
     <section id="game-screen" hidden>
       <div id="output" aria-live="polite"></div>
+      <!-- The status bar (notes 7.6): filled from the server's status data -->
+      <div id="status-bar" hidden>
+        <div class="status-line">
+          <span id="st-who"></span><span id="st-room"></span>
+          <span class="status-right"><span id="st-xp"></span><span id="st-coins"></span></span>
+        </div>
+        <div class="status-pools" id="st-pools"></div>
+        <div class="status-buttons">
+          <span class="status-label">Exits</span><span id="st-exits"></span>
+          <span class="status-quick">
+            <button type="button" data-command="look">Look</button>
+            <button type="button" data-command="inventory">Inventory</button>
+            <button type="button" data-command="equipment">Equipment</button>
+            <button type="button" data-command="help">Help</button>
+          </span>
+        </div>
+      </div>
       <form id="command-form">
         <input id="command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a command, e.g. look" aria-label="Command">
         <button type="submit">Send</button>

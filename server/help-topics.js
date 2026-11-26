@@ -20,7 +20,7 @@ module.exports = [
       'A few things worth knowing from the start:',
       [
         'Type commands in the box at the bottom and press Enter. "look" (or "l") is always a good first step, and "help" (or just "?") lists the help topics.',
-        'The line in brackets, [Hits 22/22 Stamina 22/22], shows how you\'re doing. "prompt off" hides it.',
+        'The bar above the command box shows how you\'re doing: Hits, Stamina, Power, experience and coins, with the exits as buttons. "prompt on" also prints the numbers in brackets after each reply, [Hits 22/22 Stamina 22/22]; "prompt off" stops that.',
         'The game saves as you play. "quit" leaves; you come back where you left off.',
         'At level 5 you choose a class at a trainer in West Square (see Classes and gods).',
         'If an account already has a character of level 5 or more, a new character can type "fast start" on the cot to answer a few questions and skip ahead.',

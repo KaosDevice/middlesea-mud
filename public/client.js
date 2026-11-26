@@ -225,12 +225,62 @@
     out.scrollTop = out.scrollHeight;
   }
 
+  // ---------- The status bar (notes 7.6) ----------
+  // Filled from the server's "status" events. The buttons only type
+  // commands; everything still works by typing.
+  const DIR_LABEL = { north: 'North', east: 'East', south: 'South', west: 'West', up: 'Up', down: 'Down' };
+
+  function pool(cls, label, now, max) {
+    const box = make('span', undefined, `pool ${cls}`);
+    box.appendChild(make('span', label));
+    const bar = make('span', undefined, 'bar');
+    const fill = make('span', undefined, 'fill');
+    fill.style.display = 'block';
+    fill.style.width = `${Math.max(0, Math.min(100, (100 * now) / max))}%`;
+    bar.appendChild(fill);
+    bar.setAttribute('aria-hidden', 'true');
+    box.appendChild(bar);
+    box.appendChild(make('span', `${now}/${max}`));
+    return box;
+  }
+
+  function showStatus(s) {
+    $('status-bar').hidden = false;
+    $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}`;
+    $('st-room').textContent = s.room;
+    $('st-xp').textContent = s.xpNext === null ? 'Highest level' : `XP ${s.xp}/${s.xpNext}`;
+    $('st-coins').textContent = s.coins ? s.money : 'No coins';
+    const pools = $('st-pools');
+    pools.textContent = '';
+    pools.appendChild(pool('hits', 'Hits', s.hits, s.maxHits));
+    if (s.maxStamina) pools.appendChild(pool('stamina', 'Stamina', s.stamina, s.maxStamina));
+    if (s.maxPower) pools.appendChild(pool('power', 'Power', s.power, s.maxPower));
+    const exits = $('st-exits');
+    exits.textContent = '';
+    if (!s.exits.length) exits.appendChild(make('span', 'none', 'status-none'));
+    for (const dir of s.exits) {
+      const b = make('button', DIR_LABEL[dir] || dir);
+      b.type = 'button';
+      b.dataset.command = dir;
+      exits.appendChild(b);
+    }
+  }
+
+  $('status-bar').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-command]');
+    if (!b) return;
+    sendCommand(b.dataset.command);
+    $('command').focus();
+  });
+
   function play(name) {
     $('output').textContent = '';
+    $('status-bar').hidden = true;
     show('game-screen');
     const url = `/api/stream?token=${encodeURIComponent(token)}&character=${encodeURIComponent(name)}`;
     stream = new EventSource(url);
     stream.onmessage = (e) => print(JSON.parse(e.data));
+    stream.addEventListener('status', (e) => showStatus(JSON.parse(e.data)));
     stream.onerror = () => {
       // The server closed the stream (quit, or logged in elsewhere).
       stream.close();
@@ -273,16 +323,41 @@
     }
   });
 
-  $('command-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const text = $('command').value;
-    $('command').value = '';
-    if (!text.trim()) return;
+  async function sendCommand(text) {
     print(`> ${text}`);
     try {
       await post('/api/command', { token, text });
     } catch (err) {
       print(`[${err.message}]`);
     }
+  }
+
+  // Command history: up and down arrows bring back what was typed before
+  // (the user's yes to Claude's addition, notes 7.6).
+  const history = [];
+  let historyAt = 0; // history.length means "the line being typed"
+  let typing = '';
+
+  $('command-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = $('command').value;
+    $('command').value = '';
+    if (!text.trim()) return;
+    if (history[history.length - 1] !== text) history.push(text);
+    if (history.length > 100) history.shift();
+    historyAt = history.length;
+    typing = '';
+    sendCommand(text);
+  });
+
+  $('command').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    if (!history.length) return;
+    e.preventDefault();
+    if (historyAt === history.length) typing = $('command').value;
+    historyAt = e.key === 'ArrowUp' ? Math.max(0, historyAt - 1) : Math.min(history.length, historyAt + 1);
+    $('command').value = historyAt === history.length ? typing : history[historyAt];
+    const end = $('command').value.length;
+    $('command').setSelectionRange(end, end);
   });
 })();

@@ -104,5 +104,32 @@ select {
   border-radius: 4px;
 }
 #output pre { margin: 0 0 10px; white-space: pre-wrap; word-wrap: break-word; font: inherit; }
+/* The status bar above the command box (notes 7.6) */
+#status-bar[hidden] { display: none; }
+#status-bar {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: #1b1e22;
+  border: 1px solid #2c3036;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+.status-line { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+#st-who { color: #e8b86a; font-weight: bold; }
+#st-room { color: #d8d4cc; }
+.status-right { margin-left: auto; display: flex; gap: 14px; color: #a9a49a; }
+.status-pools { display: flex; gap: 18px; margin: 6px 0; flex-wrap: wrap; }
+.pool { display: flex; align-items: center; gap: 6px; }
+.pool .bar { width: 110px; height: 8px; background: #0e0f11; border: 1px solid #2c3036; border-radius: 4px; overflow: hidden; }
+.pool .fill { height: 100%; }
+.pool.hits .fill { background: #c9564a; }
+.pool.stamina .fill { background: #d9a441; }
+.pool.power .fill { background: #5a8fd0; }
+.status-buttons { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.status-label { color: #a9a49a; margin-right: 2px; }
+#st-exits { display: flex; gap: 6px; flex-wrap: wrap; }
+.status-quick { margin-left: auto; display: flex; gap: 6px; }
+#status-bar button { min-height: 30px; padding: 3px 10px; font-size: 0.85rem; }
+.status-none { color: #6f6b64; }
 #command-form { display: flex; gap: 8px; margin-top: 8px; }
 #command-form input { max-width: none; margin: 0; flex: 1; }

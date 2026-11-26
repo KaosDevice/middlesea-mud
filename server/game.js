@@ -141,8 +141,9 @@ class Game {
   }
 
   // Put a character into the world. send(text) delivers text to them;
-  // close() ends their connection.
-  enter(account, characterName, send, close = () => {}) {
+  // close() ends their connection; status(data), if given, feeds the web
+  // page's status bar.
+  enter(account, characterName, send, close = () => {}, status = null) {
     const character = this.accounts.findCharacter(account, characterName);
     if (!character) throw new GameError('No character by that name on this account.');
     const key = character.name.toLowerCase();
@@ -160,7 +161,7 @@ class Game {
     this.inventory.giveKit(character, this.kit);
     // The grey zone: waking on a cot, or older characters sent through it.
     const zoneLines = this.zone.onEnter({ character, account });
-    const player = { account, character, send, close, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0 };
+    const player = { account, character, send, close, status, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0 };
     this.players.set(key, player);
     this.save(player);
     if (!old) this.toRoom(character.room, `${character.name} appears.`, player);
@@ -246,7 +247,7 @@ class Game {
         }
       }
       player.sinceSave += seconds;
-      if (changed) player.dirty = true;
+      if (changed) { player.dirty = true; this.sendStatus(player); }
       this.burnTorches(player, seconds);
       if (player.dirty && player.sinceSave >= SAVE_EVERY_SECONDS) {
         player.dirty = false;
@@ -263,10 +264,45 @@ class Game {
     for (const p of this.inRoom(roomId, except)) p.send(text);
   }
 
-  // The status line after each reply, for set-up characters with it on.
+  // What the web page's status bar shows (approved 26 November 2026, notes
+  // 7.6). Exits are the same ones "look" gives, even in the dark; the room
+  // name is only shown when you can see.
+  statusData(player) {
+    const ch = player.character;
+    const max = pools(ch);
+    const level = ch.level || 1;
+    const room = this.rooms[ch.room];
+    return {
+      name: ch.name,
+      level,
+      className: ch.className || null,
+      hits: ch.hits, maxHits: max.hits,
+      stamina: ch.stamina || 0, maxStamina: max.stamina || 0,
+      power: ch.power || 0, maxPower: max.power || 0,
+      xp: ch.xp || 0,
+      xpNext: level >= R.LEVEL_CAP ? null : R.experienceToNext(level),
+      coins: ch.coins || 0,
+      money: I.formatMoney(ch.coins || 0), // as "inventory" writes it
+      room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
+      exits: room ? DIRECTIONS.filter((d) => room.exits[d]) : [],
+    };
+  }
+
+  // Sends the status bar's data, for connections that have one (the web page).
+  sendStatus(player) {
+    const ch = player.character;
+    if (!player.status || !isReady(ch) || !this.players.has(ch.name.toLowerCase())) return;
+    player.status(this.statusData(player));
+  }
+
+  // After each reply: the status bar's data, then the text status line for
+  // set-up characters with it on. On the web page the line is off unless
+  // the player typed "prompt on" there (the bar shows the same numbers).
   prompt(player) {
     const ch = player.character;
-    if (!isReady(ch) || ch.prompt === false || !this.players.has(ch.name.toLowerCase())) return;
+    this.sendStatus(player);
+    const wanted = player.status ? ch.webPrompt === true : ch.prompt !== false;
+    if (!isReady(ch) || !wanted || !this.players.has(ch.name.toLowerCase())) return;
     const max = pools(ch);
     const parts = [`Hits ${ch.hits}/${max.hits}`];
     if (max.stamina) parts.push(`Stamina ${ch.stamina}/${max.stamina}`);
@@ -632,7 +668,9 @@ class Game {
   setPrompt(player, value) {
     const v = value.toLowerCase();
     if (v !== 'on' && v !== 'off') return player.send('Use "prompt on" or "prompt off".');
-    player.character.prompt = v === 'on';
+    // The web page keeps its own setting, since it has the status bar.
+    if (player.status) player.character.webPrompt = v === 'on';
+    else player.character.prompt = v === 'on';
     this.save(player);
     return player.send(`Status line ${v}.`);
   }
