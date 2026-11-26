@@ -432,6 +432,33 @@ open):
     one below": "list" shows level 1 items plus your own tier and the
     one below; "list all" shows everything you can use; buying works for
     anything in "list all".
+- **The near tundra (levels 10-15), open before drafting (26 November
+  2026).** Settled: levels 10-15; reached by "travel"; one menhir and one
+  campsite, apart; creatures and landmarks as in 3.6; Claude drafts and
+  the user approves. The user's picks:
+  - **Journey:** "From the Old Watchtower": "travel tundra" there;
+    "travel city" brings you back to the watchtower.
+  - **Size:** "About 15 rooms".
+  - **Quest givers:** "Urza Two-Rivers" and "Kesh".
+  - **A named monster:** "Yes, one": at a landmark, much tougher, with a
+    rare item; simulated so it's a fight for a group or a well-geared
+    level 15.
+  - **Kesh:** "A winter camp on the tundra": a tribal winter camp where
+    families gather before going into the city; it can be the region's
+    campsite.
+  - **Quests:** "2 hunts + 1 story": two daily hunting jobs from Urza;
+    one story from Kesh about the winter camp, aimed at about level 13,
+    with more than one way through.
+  - **Named monster:** "An enraged mastodon": a maddened bull mastodon on
+    an old battlefield, level 15, named, with a rare item.
+  - **Danger:** "A few single hunters": some monsters alone in their
+    room attack on sight, never two together; one tough monster type;
+    simulated first.
+  - **Draft approved (26 November 2026):** "Approve, mastodon at 12",
+    to `design/near-tundra-draft.md`: 15 rooms, 9 monsters, Urza's two
+    hunts (in the city), Kesh's story "The Stolen Post", and Claude's 6
+    additions, with the named mastodon at level 12 rather than 15 (at 15
+    no single character could win), back an hour after it dies.
 - **Still open, for each region's draft:** quest givers and how many
   quests, how much of the beastmen storyline, the tribes (camps, trade,
   who lives there), which ways to the beast wastes get built.

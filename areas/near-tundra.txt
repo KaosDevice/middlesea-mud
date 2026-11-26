@@ -1,0 +1,309 @@
+# The near tundra: the first region of step 9, for levels 10 to 15.
+# Claude's draft, approved by the user on 26 November 2026
+# (design/near-tundra-draft.md). Reached by "travel tundra" from the Old
+# Watchtower. The Winter Camp is the campsite; the Grey Stone is the
+# menhir, apart from it, and nothing lives there (people and animals keep
+# clear of menhirs).
+
+area: near-tundra
+name: The near tundra
+
+room: tundra-edge
+name: The Tundra's Edge
+light: sunlit
+terrain: wild
+exits: north=wolf-ridge, south=burrow-flats, west=frozen-creek
+description:
+  Open grass runs to the horizon in every direction, grey-green and
+  rippling in the wind. A last cairn of stacked stones marks where the
+  road from the city gives out. Smoke rises from a camp to the west.
+journey: city
+to: west-road/watchtower
+description:
+  You walk east until the ground hardens into a track and the track into
+  a road. By the time the light fails, the brazier of the old watchtower
+  is in sight.
+
+room: wolf-ridge
+name: Wolf Ridge
+light: sunlit
+terrain: wild
+exits: south=tundra-edge, west=musk-ox-pasture
+description:
+  A bare ridge of frost-split rock with a view over the whole plain.
+  Paw prints crowd every patch of snow, and a few tufts of white fur are
+  caught on the stones.
+
+room: burrow-flats
+name: Burrow Flats
+light: sunlit
+terrain: wild
+exits: north=tundra-edge, west=grey-stone
+description:
+  Soft, peaty ground pocked with burrow mouths wide enough to swallow a
+  sheep. The earth around them is freshly turned, and something below
+  is still digging.
+
+room: frozen-creek
+name: The Frozen Creek
+light: sunlit
+terrain: wild
+exits: east=tundra-edge, north=musk-ox-pasture, south=grey-stone, west=winter-camp
+description:
+  A shallow creek, iced at the edges and running dark in the middle,
+  crossed by a ford of flat stepping stones. Tracks of people, dogs and
+  sledges lead west towards the smoke of a camp.
+
+room: musk-ox-pasture
+name: Musk Ox Pasture
+light: sunlit
+terrain: wild
+exits: east=wolf-ridge, south=frozen-creek, west=frozen-lake
+description:
+  A long, gentle slope of grazing, trampled and dunged, where the grass
+  grows thick between the stones. The air smells strongly of beasts.
+
+room: grey-stone
+name: The Grey Stone
+light: sunlit
+terrain: wild
+menhir: yes
+exits: east=burrow-flats, north=frozen-creek
+description:
+  A bleak flat of frost-cracked earth where nothing grows above ankle
+  height. In the middle stands a lone grey standing stone, leaning a
+  little, older than any camp. Nothing grazes here, and no tracks come
+  near it.
+
+room: winter-camp
+name: The Winter Camp
+light: normal
+terrain: wild
+rest: campsite
+exits: east=frozen-creek, north=frozen-lake, south=lone-hollow, west=web-hollow
+description:
+  A ring of hide tents around a great fire, with sledges drawn up, dogs
+  dozing in the lee of the tents, and racks of fish and meat drying in
+  the smoke. Families gather here before the long walk into the city for
+  the winter. In the middle of the camp is a raw, empty hole in the
+  frozen ground, as if something tall had been dug out of it.
+
+room: frozen-lake
+name: The Frozen Lake
+light: sunlit
+terrain: wild
+exits: east=musk-ox-pasture, south=winter-camp, west=bone-field
+description:
+  A wide lake, frozen white at the margins and black and open in the
+  middle. The wind skates across it, and the ice groans now and then.
+
+room: lone-hollow
+name: The Lone Hollow
+light: normal
+terrain: wild
+exits: north=winter-camp, west=abandoned-camp
+description:
+  A sheltered hollow, out of sight of the camp, with a cold fire pit
+  hidden under a flat stone. Someone has been watching the camp from
+  here.
+
+room: abandoned-camp
+name: The Abandoned Camp
+light: normal
+terrain: wild
+exits: east=lone-hollow, north=web-hollow
+description:
+  A tribal camp left years ago: fallen tent poles, a broken drying rack,
+  a ring of fire-blackened stones. Someone has lit a fire of tent poles
+  in the old ring, and daubed red marks on the stones around it.
+
+room: bone-field
+name: The Bone Field
+light: sunlit
+terrain: wild
+exits: east=frozen-lake, west=old-battlefield, south=web-hollow
+description:
+  Old bones lie half sunk in the turf, picked clean and bleached:
+  musk oxen, deer, and some that are larger. A great flattened bed of
+  grass shows where something heavy sleeps.
+
+room: web-hollow
+name: Web Hollow
+light: normal
+terrain: wild
+exits: east=winter-camp, north=bone-field, south=abandoned-camp, west=serpent-ruin
+description:
+  A stony hollow strung from rock to rock with frosted web, thick as
+  rope in places. Things hang in it, wrapped tight and very still.
+
+room: old-battlefield
+name: The Old Battlefield
+light: sunlit
+terrain: wild
+exits: east=bone-field, south=serpent-ruin
+description:
+  A wide plain studded with rusted spearheads and the stumps of old
+  cairns, where the tribes and the city fought long ago. Many of the
+  cairns have been trampled flat, and the ground is churned with huge,
+  round footprints.
+
+room: serpent-ruin
+name: The Serpent Ruin
+light: sunlit
+terrain: wild
+exits: north=old-battlefield, east=web-hollow, down=sunken-hall
+description:
+  A ring of leaning stones carved with coiling shapes, half buried in
+  the turf. Between them a stair goes down into the dark.
+
+room: sunken-hall
+name: The Sunken Hall
+light: dark
+terrain: tunnel
+exits: up=serpent-ruin
+description:
+  A low, cold hall beneath the ruin, its walls carved with the same
+  coiling shapes. At the far end a Serpent altar stands under a scrawl
+  of fresh red writing.
+
+# ---------- Monsters (approved: only single hunters attack on sight) ----------
+
+monster: white-wolf
+name: a white wolf
+level: 10
+flags: aggressive, fast, hunter, gun-shy, animal
+weak: fire
+resists: frost
+keywords: wolf, white
+loot: common/wolf-pelt 50%
+spawn: wolf-ridge, frozen-lake
+description:
+  A big wolf, white as the first snow, come down early from the north.
+  It has seen you, and it is not afraid.
+
+monster: great-burrower
+name: a great burrower
+level: 11
+flags: animal
+keywords: burrower, great
+spawn: burrow-flats x2
+description:
+  A pale, blind thing the size of a pony, with shovel claws and a mouth
+  full of flat teeth, heaving itself half out of a burrow.
+
+monster: musk-ox
+name: a musk ox
+level: 12
+flags: animal
+resists: frost
+keywords: ox, musk
+loot: musk-ox-hide 60%
+spawn: musk-ox-pasture x2
+description:
+  A shaggy brown ox with a skirt of long hair to the ground and broad
+  horns curving down and up again. It watches you, chewing.
+
+monster: cultist-scout
+name: a cultist scout
+level: 12
+flags: aggressive
+keywords: cultist, scout
+spawn: lone-hollow
+description:
+  A wiry figure with a red hand painted across its face, wrapped in
+  stolen furs, a hooked knife in each hand.
+
+monster: blood-cultist
+name: a blood-cultist
+level: 13
+keywords: cultist
+spawn: abandoned-camp x2
+description:
+  A gaunt figure in furs stiff with old blood, red marks daubed on brow
+  and cheeks, muttering to the fire.
+
+monster: cult-priest
+name: a cult priest
+level: 13
+keywords: priest, cult
+spawn: sunken-hall
+description:
+  A tall figure in a robe of stitched hides, its face painted red to the
+  chin, with a bowl of something dark in one hand.
+
+monster: frost-web-spider
+name: a frost-web spider
+level: 14
+flags: animal
+weak: fire
+resists: frost
+keywords: spider
+spawn: web-hollow x2
+description:
+  A spider as wide as a cart wheel, its body furred white and glittering
+  with rime, hanging motionless in its web.
+
+monster: tundra-bear
+name: a tundra bear
+level: 10
+kind: tough
+flags: animal
+resists: frost
+keywords: bear
+spawn: bone-field
+description:
+  A huge, rangy bear with a yellow-white coat and a scarred muzzle, as
+  tall at the shoulder as a man.
+
+monster: mastodon
+name: the enraged mastodon
+level: 12
+kind: named
+flags: animal
+resists: frost
+keywords: mastodon, enraged
+loot: ivory-charm 50%
+spawn: old-battlefield
+description:
+  A bull mastodon twice the height of a man, one tusk snapped to a
+  jagged stump, blood-red eyes rolling. It tramples the old battlefield's
+  cairns flat, over and over.
+
+# ---------- Items ----------
+
+item: musk-ox-hide
+name: a musk ox hide
+kind: thing
+value: 1 moon
+keywords: hide, musk
+description:
+  A heavy, shaggy hide, still smelling of the beast. The winter camp
+  needs these for the long cold.
+
+item: spirit-post-charm
+name: the spirit-post charm
+kind: armour
+slot: trinket
+armour: 0
+level: 13
+quality: rare
+bonus: hea +2
+value: 6 towers
+keywords: charm, spirit, post
+description:
+  A small charm carved from the heartwood of the winter camp's ancestor
+  post, worn smooth, with a hundred tiny marks cut into it.
+
+item: ivory-charm
+name: the ivory charm
+kind: armour
+slot: trinket
+armour: 0
+level: 12
+quality: rare
+bonus: str +2
+value: 6 towers
+keywords: charm, ivory, mastodon
+description:
+  A charm cut from the enraged mastodon's broken tusk, yellow and
+  heavy, bound with sinew.

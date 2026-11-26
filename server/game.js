@@ -67,6 +67,7 @@ const HELP = [
   'examine <item or monster> (exa): look closely.',
   'In a shop: list (what it sells; list all for older tiers too), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
+  'travel <place>: make a journey from here to another region (look shows where).',
   'who: see who is in the world.',
   'help: this list.',
   'quit: leave the world. Your place is saved.',
@@ -360,6 +361,7 @@ class Game {
       case 'value': return this.shops.value(player, rest);
       case 'help': return player.send(player.account.gm ? `${HELP}\n\n${GM_HELP}` : HELP);
       case 'gm': if (player.account.gm) return this.gm(player, rest); break;
+      case 'travel': return this.travel(player, rest);
       case 'quit':
         player.send('Farewell. Your place is saved.');
         this.leave(player);
@@ -369,6 +371,23 @@ class Game {
     return player.send(`Unknown command "${verb}". Type "help" for a list.`);
   }
 
+  // "travel <place>": a described journey to another region, instant and
+  // free, with no encounters on the way (step 9; the user's picks).
+  travel(player, rest) {
+    const room = this.rooms[player.character.room];
+    const journeys = (room && room.journeys) || [];
+    if (!journeys.length) return player.send('There\'s nowhere to travel to from here.');
+    const w = String(rest || '').trim().toLowerCase();
+    if (!w) return player.send(`From here you can travel: ${journeys.map((j) => j.word).join(', ')}.`);
+    const j = journeys.find((x) => x.word === w) || journeys.find((x) => x.word.startsWith(w));
+    if (!j) return player.send(`You can't travel to "${rest.trim()}" from here. You can travel: ${journeys.map((x) => x.word).join(', ')}.`);
+    if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away first.');
+    this.stealth.reveal(player, 'You step out of hiding.');
+    const name = player.character.name;
+    player.send(j.text);
+    return this.moveTo(player, null, `${name} sets off on a long journey.`, j.to, `${name} arrives from a long journey.`);
+  }
+
   look(player) {
     const room = this.rooms[player.character.room];
     const exits = DIRECTIONS.filter((d) => room.exits[d]);
@@ -376,6 +395,7 @@ class Game {
     const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
+    if ((room.journeys || []).length) lines.push(`From here you can travel: ${room.journeys.map((j) => j.word).join(', ')}. (Type "travel ${room.journeys[0].word}".)`);
     lines.push(...this.healing.describeRoom(player.character.room));
     lines.push(...this.classes.describeRoom(player, player.character.room));
     lines.push(...this.zone.describeRoom(player, player.character.room));

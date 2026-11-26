@@ -23,6 +23,10 @@
 //   exits: north=<room>, east=<other-area>/<room>
 //   description:
 //     Indented lines, as many as you like.
+//   journey: <word>          (optional, last in the room: "travel <word>" from here)
+//   to: <area>/<room>        (where the journey arrives)
+//   description:
+//     The trip, shown to the traveller.
 //
 //   monster: <id>
 //   name: <name, e.g. "a mine rat">
@@ -90,7 +94,8 @@ function parseArea(text, file) {
   let room = null;
   let monster = null;
   let item = null;
-  let current = null; // the room, monster or item being read
+  let current = null; // the room, monster, item or journey being read
+  let journey = null;
   let inDescription = false;
 
   const lines = text.split(/\r?\n/);
@@ -118,11 +123,12 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0,
+        shop: null, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [],
       };
       rooms.push(room);
       monster = null;
       item = null;
+      journey = null;
       current = room;
       return undefined;
     }
@@ -135,6 +141,7 @@ function parseArea(text, file) {
       items.push(item);
       room = null;
       monster = null;
+      journey = null;
       current = item;
       return undefined;
     }
@@ -267,6 +274,19 @@ function parseArea(text, file) {
         default: err(n, `Unknown field "${field}:" for a monster.`);
       }
       return undefined;
+    }
+    if (field === 'journey') {
+      if (!room) return err(n, '"journey:" must come after the room it starts from.');
+      if (!/^[a-z]+$/.test(value)) return err(n, `A journey's word must be lower-case letters, like "tundra".`);
+      journey = { word: value, line: n, to: null, description: [] };
+      room.journeys.push(journey);
+      current = journey;
+      return undefined;
+    }
+    if (journey) {
+      if (field === 'to') { journey.to = value; return undefined; }
+      if (field === 'description') { inDescription = true; return undefined; }
+      return err(n, `Unknown field "${field}:" for a journey (a journey comes last in its room).`);
     }
     switch (field) {
       case 'name': room.name = value; break;
@@ -420,6 +440,7 @@ function buildWorld(files, startRoom) {
         shop: null, // filled in below, once items are known
         description: r.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
         exits: {},
+        journeys: [], // resolved below: { word, to, text }
       };
     }
   }
@@ -432,6 +453,20 @@ function buildWorld(files, startRoom) {
         if (!rooms[full]) {
           errors.push({ file: areaFiles.get(p.area.id), line: r.exitLines[dir], msg: `Exit ${dir} from "${r.id}" goes to "${target}", which doesn't exist.` });
         } else rooms[`${p.area.id}/${r.id}`].exits[dir] = full;
+      }
+    }
+  }
+  // Journeys ("travel <word>"), resolved like exits.
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const r of p.rooms) {
+      for (const j of r.journeys) {
+        const full = j.to && (j.to.includes('/') ? j.to : `${p.area.id}/${j.to}`);
+        while (j.description.length && j.description[j.description.length - 1] === '') j.description.pop();
+        if (!j.to) errors.push({ file: areaFiles.get(p.area.id), line: j.line, msg: `Journey "${j.word}" from "${r.id}" needs a "to:".` });
+        else if (!rooms[full]) errors.push({ file: areaFiles.get(p.area.id), line: j.line, msg: `Journey "${j.word}" from "${r.id}" goes to "${j.to}", which doesn't exist.` });
+        else if (!j.description.length) errors.push({ file: areaFiles.get(p.area.id), line: j.line, msg: `Journey "${j.word}" from "${r.id}" needs a description of the trip.` });
+        else rooms[`${p.area.id}/${r.id}`].journeys.push({ word: j.word, to: full, text: j.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 ') });
       }
     }
   }

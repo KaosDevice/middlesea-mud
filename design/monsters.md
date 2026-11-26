@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-23 monsters in 3 areas.
+32 monsters in 4 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -29,6 +29,20 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a young wolf | `grey/young-wolf` | 3 | weak | 14 | 2-6 | 11 / 10 | animal (no coins) | The Campfire | none | none | 30 | - |
 | the gatekeeper | `grey/gatekeeper` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot) | The Edge of the Wilds | none | none | 40 | - |
 | a shape in the fog | `grey/shape` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot) | The Fog's Edge | none | none | 40 | - |
+
+## The near tundra (`areas/near-tundra.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a tundra bear | `near-tundra/tundra-bear` | 10 | tough | 112 | 7-13 | 18 / 17 | animal (no coins), resists frost | The Bone Field | none | none | 200 | - |
+| a white wolf | `near-tundra/white-wolf` | 10 | ordinary | 56 | 6-11 | 18 / 17 | attacks on sight, fast, chases you when you flee, may run from gunfire, animal (no coins), weak to fire, resists frost | Wolf Ridge, The Frozen Lake | a wolf pelt 50% | none | 100 | Wolves on the Ridge |
+| a great burrower | `near-tundra/great-burrower` | 11 | ordinary | 60 | 6-12 | 19 / 18 | animal (no coins) | Burrow Flats x2 | none | none | 110 | - |
+| a cultist scout | `near-tundra/cultist-scout` | 12 | ordinary | 64 | 7-13 | 20 / 19 | attacks on sight | The Lone Hollow | none | 1 silver moon, 2 copper bits to 3 silver moons, 6 copper bits | 120 | - |
+| the enraged mastodon | `near-tundra/mastodon` | 12 | named | 192 | 10-19 | 20 / 19 | animal (no coins), resists frost | The Old Battlefield | the ivory charm 50% | none | 600 | - |
+| a musk ox | `near-tundra/musk-ox` | 12 | ordinary | 64 | 7-13 | 20 / 19 | animal (no coins), resists frost | Musk Ox Pasture x2 | a musk ox hide 60% | none | 120 | - |
+| a blood-cultist | `near-tundra/blood-cultist` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked | The Abandoned Camp x2 | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
+| a cult priest | `near-tundra/cult-priest` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked | The Sunken Hall | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
+| a frost-web spider | `near-tundra/frost-web-spider` | 14 | ordinary | 72 | 8-14 | 22 / 21 | animal (no coins), weak to fire, resists frost | Web Hollow x2 | none | none | 140 | - |
 
 ## The proving ground (GM test area) (`areas/proving-ground.txt`)
 
@@ -65,6 +79,15 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a young wolf** (`grey/young-wolf`): A gangly young wolf circling the campfire, hungry and too curious for its own good.
 - **the gatekeeper** (`grey/gatekeeper`): A gatekeeper in a grey cloak, hood up, with a slate on their knee and a staff across their lap. Nobody gets past without being asked something.
 - **a shape in the fog** (`grey/shape`): Something tall and grey that is only half there, standing in the path where the fog begins.
+- **a tundra bear** (`near-tundra/tundra-bear`): A huge, rangy bear with a yellow-white coat and a scarred muzzle, as tall at the shoulder as a man.
+- **a white wolf** (`near-tundra/white-wolf`): A big wolf, white as the first snow, come down early from the north. It has seen you, and it is not afraid.
+- **a great burrower** (`near-tundra/great-burrower`): A pale, blind thing the size of a pony, with shovel claws and a mouth full of flat teeth, heaving itself half out of a burrow.
+- **a cultist scout** (`near-tundra/cultist-scout`): A wiry figure with a red hand painted across its face, wrapped in stolen furs, a hooked knife in each hand.
+- **the enraged mastodon** (`near-tundra/mastodon`): A bull mastodon twice the height of a man, one tusk snapped to a jagged stump, blood-red eyes rolling. It tramples the old battlefield's cairns flat, over and over.
+- **a musk ox** (`near-tundra/musk-ox`): A shaggy brown ox with a skirt of long hair to the ground and broad horns curving down and up again. It watches you, chewing.
+- **a blood-cultist** (`near-tundra/blood-cultist`): A gaunt figure in furs stiff with old blood, red marks daubed on brow and cheeks, muttering to the fire.
+- **a cult priest** (`near-tundra/cult-priest`): A tall figure in a robe of stitched hides, its face painted red to the chin, with a bowl of something dark in one hand.
+- **a frost-web spider** (`near-tundra/frost-web-spider`): A spider as wide as a cart wheel, its body furred white and glittering with rime, hanging motionless in its web.
 - **a mine rat** (`proving-ground/rat`): A rat the size of a small cat, grey and scarred, with yellow teeth.
 - **a tundra wolf** (`proving-ground/wolf`): A lean grey wolf with a winter coat coming in, watching you sideways.
 - **a bandit** (`proving-ground/bandit`): A hard-faced woman in patched furs, a cudgel in one hand.

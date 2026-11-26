@@ -76,6 +76,15 @@ description:
   An old stone tower, half its top fallen in, kept as a militia outpost.
   A brazier burns at the door, and a slate nailed beside it lists who
   has passed this way. West of here the road fades into the tundra.
+# Step 9: the journey to the near tundra (approved 26 November 2026).
+journey: tundra
+to: near-tundra/tundra-edge
+description:
+  You leave the road where it fades out and strike west across open
+  country. For half a day there is nothing but grey grass, black rock
+  and wind; a herd of musk oxen watches you pass. Towards evening the
+  smoke of a camp shows on the horizon, and the land opens out into the
+  near tundra.
 
 room: bandit-gully
 name: Bandit Gully
