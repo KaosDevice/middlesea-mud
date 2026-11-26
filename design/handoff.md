@@ -13,9 +13,9 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 8 are done.** The last Drive backup is `8ccf21d`
-  (step 8 half A; verified: checksums, a clone of the bundle, the
-  checker, both simulator runs and all 184 tests).
+- **Build steps 1 to 8 are done.** The last Drive backup is `fc1e016`
+  (step 8 and the monster reference; verified: checksums, a clone of the
+  bundle, the checker, both simulator runs and all 195 tests).
 - **The fast start is built** (25 November 2026, fourth chat): on the cot,
   accounts with a level 5+ character (and GMs) can type `fast start`: six
   questions (one per task before the Fog) and a mentor question set the
@@ -57,7 +57,32 @@ packages.
   that person, and task `blocks` (the web stops you going down until the
   stairway task is done). Measured with `node sim/half-b.js`. Tests:
   `test/step8b.test.js` (192 tests in all).
-- **Next: build step 9, the wider world**, described to the user first.
+- **The master monster reference:** `design/monsters.md`, generated from
+  the area files by `npm run monsters`; the checker and tests fail while
+  it's out of date.
+- **Step 9 (the wider world) has begun** (notes, end of section 3, "Open
+  before build step 9"): one region at a time; levels spread to 40 (near
+  tundra 10-15, old mines 15-25, tribe lands 20-30, beast wastes 30-40);
+  `travel <place>` journeys, instant and free; mines entered from an old
+  adit in the lower city (Bogdan Mardelve); one menhir and one campsite
+  per region, never in the same room; the near tundra first. **Before the
+  first region: the gear step.**
+- **Gear step half A is built** (the rules): no wearing or wielding gear
+  above your level (gear already worn stays on); shops hide and won't sell
+  items above your level; items can carry stat bonuses (`bonus: str +1`,
+  mastercrafted and better; counted everywhere through
+  `characters.effectiveStats`; shown in `score` and `examine`; raises use
+  the stats without gear); rare and unique weapons from item level 15 can
+  carry an effect (`effect: fire | frost | lightning`), with monsters
+  `weak:` or `resists:` an element. Effect numbers approved (combat draft,
+  section 22; `node sim/effects.js`). Practice gear and a frost wisp in
+  the proving ground. Tests: `test/gear-a.test.js` (203 tests in all).
+- **Next: gear step half B**, the gear list: tiers at item levels 5 to 40,
+  good gear in shops (limited daily stock for higher tiers, prices about
+  an hour of hunting per tier), mastercrafted from drops and quests, rare
+  and unique from named monsters and story quests. Drafted in a document
+  with simulator results for the user's approval before it's built. Then
+  the near tundra region.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -192,14 +217,15 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `west-road.txt` (11 rooms beyond the menhir: the patrol area, levels
   5 to 10), `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a` and `step8b`, 192 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc` and `gear-a`, 203 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
   - `node sim/run.js --precast --skills` (full class skills, holy
     warriors, the four fixes) gives **c7e9389a5421**.
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
-    measures hiding; `node sim/half-b.js` measures the western road's
+    measures hiding; `node sim/effects.js` measures weapon effects;
+    `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.
 - `data/` (not in git): save files with password hashes; `shops.json`.

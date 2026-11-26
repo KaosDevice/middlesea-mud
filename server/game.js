@@ -2,7 +2,7 @@
 // It knows nothing about the web; it talks to each player through send().
 const { GameError } = require('./errors');
 const { STATS, STAT_NAMES, ANCESTRIES } = require('./ancestries');
-const { pools, isReady } = require('./characters');
+const { pools, isReady, effectiveStats } = require('./characters');
 const { garble, languageName } = require('./languages');
 const { Combat, AREA_RESET_SECONDS } = require('./combat');
 const { Inventory } = require('./inventory');
@@ -509,11 +509,12 @@ class Game {
     if (!isReady(ch)) return player.send(`${ch.name} hasn't been set up yet.`);
     const a = ANCESTRIES[ch.ancestry];
     const max = pools(ch);
+    const es = effectiveStats(ch);
     const level = ch.level || 1;
     const progress = level >= R.LEVEL_CAP ? 'the highest level' : `${ch.xp || 0}/${R.experienceToNext(level)} experience to level ${level + 1}`;
     const lines = [
       `${ch.name}, ${a.name}, level ${level}${ch.className ? ` ${ch.className}` : ' (no class yet)'}; ${progress}`,
-      STATS.map((s) => `${STAT_NAMES[s]} ${ch.stats[s]}`).join(', '),
+      STATS.map((s) => { const g = es[s] - ch.stats[s]; return `${STAT_NAMES[s]} ${es[s]}${g ? ` (${g > 0 ? '+' : ''}${g} from gear)` : ''}`; }).join(', '),
       `Hits ${ch.hits}/${max.hits}${max.stamina ? `, Stamina ${ch.stamina}/${max.stamina}` : ''}${max.power ? `, Power ${ch.power}/${max.power}` : ''}`,
       `Traits: ${a.traits.map((t) => `${t.name} (${t.text})`).join('; ')}`,
       `Languages: ${(ch.languages || ['common']).map(languageName).join(', ')}. Speaking ${languageName(ch.speaking || 'common')}.`,

@@ -74,12 +74,21 @@ class Shops {
     return Math.floor(t.value * count * share);
   }
 
-  // Find something the shop sells by a word.
-  findForSale(shop, word) {
+  // What this shop shows you: items above your level stay out of sight
+  // (the user's rule, 25 November 2026: "the better gear at the shop
+  // shouldn't be visible if you aren't of the level to use it").
+  visible(shop, ch) {
+    const inv = this.game.inventory;
+    return shop.sells.filter((e) => inv.templates[e.item] && (inv.templates[e.item].level || 1) <= (ch.level || 1));
+  }
+
+  // Find something the shop sells (that you can see) by a word.
+  findForSale(shop, word, ch) {
     const inv = this.game.inventory;
     const w = String(word || '').toLowerCase();
-    return shop.sells.find((e) => inv.templates[e.item] && inv.templates[e.item].keywords.includes(w))
-      || shop.sells.find((e) => inv.templates[e.item] && inv.templates[e.item].keywords.some((k) => k.startsWith(w)))
+    const sells = this.visible(shop, ch);
+    return sells.find((e) => inv.templates[e.item].keywords.includes(w))
+      || sells.find((e) => inv.templates[e.item].keywords.some((k) => k.startsWith(w)))
       || null;
   }
 
@@ -90,9 +99,10 @@ class Shops {
     if (!here) return player.send('There\'s no shop here.');
     const { roomId, shop } = here;
     const inv = this.game.inventory;
-    if (!shop.sells.length) return player.send(`${cap(shop.name)} has nothing for sale just now.`);
+    const sells = this.visible(shop, player.character);
+    if (!sells.length) return player.send(`${cap(shop.name)} has nothing for sale just now.`);
     const lines = [`${cap(shop.name)} sells:`];
-    for (const e of shop.sells) {
+    for (const e of sells) {
       const t = inv.templates[e.item];
       const left = this.left(roomId, shop, e);
       const price = t.kind === 'ammo' ? `${I.formatMoney(t.value)} a shot` : I.formatMoney(t.value);
@@ -114,7 +124,7 @@ class Shops {
     inv.setUp(ch);
     const m = /^(.+?)(?:\s+(\d+))?$/.exec(String(rest || '').trim());
     if (!m) return player.send('Buy what?');
-    const entry = this.findForSale(shop, m[1]);
+    const entry = this.findForSale(shop, m[1], ch);
     if (!entry) return player.send(`${cap(shop.name)} doesn't sell "${m[1]}". Type "list" to see what it does.`);
     const t = inv.templates[entry.item];
     const count = t.kind === 'ammo' ? Number(m[2] || DEFAULT_AMMO_BUY) : 1;

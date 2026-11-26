@@ -619,3 +619,37 @@ against even / yellow / red (2000 fights each, seed 12345):
   25 on (78%, 95%, 95% with an ancestry bonus). Approved by the user on
   25 November 2026 ("Yes, build part 3"), with the opening strike starting
   in melee with a hand weapon and at close with a bow or gun.
+
+## 22. Weapon effects, measured (draft, 25 November 2026)
+
+For the gear step (notes, "The gear step"): rare and unique weapons from
+item level 15 may carry an effect, and such weapons should be "a bit
+rare" (the user). Claude's draft numbers, **approved by the user on 25
+November 2026 ("Approve these numbers")**:
+
+- **Extra element damage** on every hit: 1 to (2 + item level / 10)
+  (1-3 at 15, 1-4 at 25, 1-5 at 35, 1-6 at 40). Armour doesn't reduce it.
+  Doubled against a monster weak to the element, none against one that
+  resists it.
+- **A special on 10% of hits:** fire burns 3 rounds (the extra damage
+  again each round); frost chills (-20% to hit you) for 3 rounds;
+  lightning stuns (the target loses its next attack).
+
+Measured with `node sim/effects.js` (1,000 fights per class build and
+line; full skill lists; buffs cast first; average win % over the 10
+builds, lowest build in brackets):
+
+| Level, fight | Good weapon | Rare | Rare + fire | Rare + frost | Rare + lightning | Fire, weak foe | Fire, resisting foe |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 15, even | 91 (82) | 95 (88) | 98 (95) | 98 (96) | 98 (95) | 99 (97) | 96 (90) |
+| 15, hard (+3) | 53 (29) | 69 (50) | 78 (65) | 80 (65) | 80 (66) | 85 (75) | 69 (50) |
+| 25, even | 89 (75) | 92 (83) | 94 (88) | 94 (87) | 94 (86) | 95 (88) | 92 (79) |
+| 25, hard (+3) | 57 (31) | 65 (41) | 70 (49) | 71 (48) | 71 (50) | 74 (50) | 64 (41) |
+| 35, even | 87 (44) | 88 (48) | 90 (58) | 91 (61) | 91 (61) | 93 (68) | 89 (52) |
+| 35, hard (+3) | 65 (12) | 69 (13) | 74 (21) | 75 (24) | 75 (22) | 77 (27) | 68 (12) |
+
+About 0.3 to 0.5 specials per fight. The three elements come out about
+even. An effect adds roughly 3 to 9 points of win rate on top of a rare
+weapon (more at level 15, less at 35); a weak foe adds 2 to 7 more. The
+simulator's effects are an option that is off unless asked for, so both
+approved fingerprints are unchanged.

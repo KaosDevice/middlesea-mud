@@ -32,6 +32,8 @@
 //   keywords: rat, vermin                         (optional; default: words of the name)
 //   spawn: <room> x2, <room>                      (optional; rooms it appears in)
 //   loot: <item> 50%, <area>/<item> 10%           (optional; items it may drop)
+//   weak: fire, frost                             (optional; double damage from those weapon effects)
+//   resists: lightning                            (optional; no damage from those weapon effects)
 //   description:
 //     Indented lines.
 //
@@ -47,6 +49,8 @@
 //   capacity: <number>      (bags only: extra items you can carry)
 //   heals: <number>         (potions only: Hits it restores when drunk)
 //   nudges: fight | sneak | talk | pray | study   (grey zone: picking it up nudges the tally)
+//   bonus: str +1, hea +1   (stat bonuses while worn; mastercrafted, rare and unique only)
+//   effect: fire | frost | lightning   (weapons only: rare or unique, item level 15 or more)
 //   level: <number>         (item level, default 1)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
 //   value: 2 moons 5 bits   (what it's worth)
@@ -55,6 +59,7 @@
 //     Indented lines.
 const fs = require('fs');
 const ITEMS = require('./items');
+const { STATS } = require('./ancestries');
 const path = require('path');
 
 const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
@@ -124,7 +129,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -177,6 +182,19 @@ function parseArea(text, file) {
           if (!APPROACHES.includes(value)) err(n, `Nudges must be one of: ${APPROACHES.join(', ')}.`);
           else item.nudges = value;
           break;
+        case 'bonus':
+          // e.g. "bonus: str +1, hea +1"
+          for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
+            const b = /^([a-z]+)\s*([+-]\d+)$/.exec(part);
+            if (!b || !STATS.includes(b[1]) || Number(b[2]) === 0) { err(n, `Can't read bonus "${part}". Write it like str +1 (stats: ${STATS.join(', ')}).`); continue; }
+            item.bonus[b[1]] = (item.bonus[b[1]] || 0) + Number(b[2]);
+            item.bonusLine = n;
+          }
+          break;
+        case 'effect':
+          if (!ITEMS.ELEMENTS.includes(value)) err(n, `Effect must be one of: ${ITEMS.ELEMENTS.join(', ')}.`);
+          else { item.effect = value; item.effectLine = n; }
+          break;
         case 'description': inDescription = true; break;
         default: err(n, `Unknown field "${field}:" for an item.`);
       }
@@ -184,7 +202,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -223,6 +241,13 @@ function parseArea(text, file) {
             const lt = /^(\S+)\s+(\d+)%$/.exec(part);
             if (!lt || Number(lt[2]) < 1 || Number(lt[2]) > 100) { err(n, `Can't read loot "${part}". Write it like wolf-pelt 50%.`); continue; }
             monster.loot.push({ item: lt[1], chance: Number(lt[2]), line: n });
+          }
+          break;
+        case 'weak':
+        case 'resists':
+          for (const e of value.split(',').map((s) => s.trim()).filter(Boolean)) {
+            if (!ITEMS.ELEMENTS.includes(e)) err(n, `Unknown element "${e}". Use: ${ITEMS.ELEMENTS.join(', ')}.`);
+            else monster[field].push(e);
           }
           break;
         case 'spawn':
@@ -329,6 +354,16 @@ function parseArea(text, file) {
     if (t.kind === 'shield' && !t.shield) err(t.line, `Shield "${t.id}" needs "shield: small" or "shield: large".`);
     if (t.kind === 'bag' && !t.capacity) err(t.line, `Bag "${t.id}" needs a "capacity:".`);
     if (t.kind === 'potion' && !t.heals) err(t.line, `Potion "${t.id}" needs a "heals:" number.`);
+    // The user's rules for better gear (25 November 2026): bonuses from
+    // mastercrafted up; effects on rare and unique weapons, level 15 up.
+    if (Object.keys(t.bonus).length && !ITEMS.BONUS_QUALITIES.includes(t.quality)) {
+      err(t.bonusLine, `Only ${ITEMS.BONUS_QUALITIES.join(', ')} items may carry a bonus ("${t.id}" is ${t.quality}).`);
+    }
+    if (t.effect) {
+      if (t.kind !== 'weapon') err(t.effectLine, `Only weapons may carry an effect ("${t.id}" is ${t.kind || 'not a weapon'}).`);
+      if (!ITEMS.EFFECT_QUALITIES.includes(t.quality)) err(t.effectLine, `Only ${ITEMS.EFFECT_QUALITIES.join(' and ')} weapons may carry an effect ("${t.id}" is ${t.quality}).`);
+      if (t.level < ITEMS.EFFECT_MIN_LEVEL) err(t.effectLine, `Effects start at item level ${ITEMS.EFFECT_MIN_LEVEL} ("${t.id}" is level ${t.level}).`);
+    }
     while (t.description.length && t.description[t.description.length - 1] === '') t.description.pop();
     if (!t.description.length) err(t.line, `Item "${t.id}" has no description.`);
   }
@@ -402,6 +437,7 @@ function buildWorld(files, startRoom) {
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
         level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, nudges: t.nudges,
+        bonus: t.bonus, effect: t.effect,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -459,7 +495,7 @@ function buildWorld(files, startRoom) {
         else loot.push({ item: full, chance: l.chance });
       }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot,
+        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

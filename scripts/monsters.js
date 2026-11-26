@@ -86,7 +86,11 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     const mult = KIND_COINS[m.kind] || 1;
     const coins = noCoins ? 'none' : `${formatMoney(Math.floor(m.level * mult))} to ${formatMoney(Math.floor(3 * m.level * mult))}`;
     const xp = 10 * m.level * (KIND_XP[m.kind] || 1);
-    const habits = m.flags.length ? m.flags.map((f) => HABITS[f] || f).join(', ') : 'waits to be attacked';
+    const elements = [
+      ...((m.weak || []).length ? [`weak to ${m.weak.join(' and ')}`] : []),
+      ...((m.resists || []).length ? [`resists ${m.resists.join(' and ')}`] : []),
+    ];
+    const habits = [...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : ['waits to be attacked']), ...elements].join(', ');
     const loot = m.loot.length ? m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`).join(', ') : 'none';
     const quests = questsFor(id);
     lines.push(`| ${cell(m.name)} | \`${id}\` | ${m.level} | ${m.kind} | ${s.hits} | ${s.min}-${s.max} | ${s.attack} / ${s.defence} | ${cell(habits)} | ${cell((where[id] || ['nowhere (spawned by GMs)']).join(', '))} | ${cell(loot)} | ${coins} | ${xp} | ${cell(quests.join(', ') || '-')} |`);

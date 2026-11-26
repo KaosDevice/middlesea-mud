@@ -301,6 +301,108 @@ Deferred: come back to this later (after names and culture in 1.6).
 - **Landmarks:** various Serpent ruins, abandoned tribal camps, ancient
   battlefields and so on.
 
+**Open before build step 9, the wider world (25 November 2026).** Already
+settled: the first version covers some old mine sections (tied to the
+beastmen, who are working through abandoned mines towards the city;
+critters near the surface, fewer and tougher monsters deeper), the near
+tundra and the western tribe lands (camps, trade, quests), and the beast
+wastes to the east (twisted forest, broken hills, frozen badlands,
+ruins); regions are built room by room and linked by described journeys
+with no encounters; creatures as in 3.6; quest givers Bogdan Mardelve
+(the mines) and Kesh (the tribes) are approved in the cast; the level cap
+is 40. Facts Claude found: the western road (step 8) covers levels 5 to
+10; there is no gate in the east wall, so the way to the beast wastes
+isn't settled; gear above level 1 has no prices yet. Not yet decided (all
+open):
+- **Order and size of step 9:** "One region at a time": each region is
+  drafted, approved, built, tested and committed before the next.
+- **Level ranges:** "Spread to 40": near tundra 10-15, old mines 15-25
+  (deeper is tougher), tribe lands 20-30, beast wastes 30-40.
+- **How the described journeys work:** "A travel command": at a
+  departure point, "travel <place>" shows a few lines describing the
+  trip and you arrive; instant and free.
+- **How players reach the beast wastes** (user's words): "any of those
+  three, or they can take a ladder to the top of the east wall and be
+  lowered down the other side, they'd have to call up to the guards to
+  get a rope lowered back down for them to return though and the guards
+  are kind of testy about it." (The three: a journey round by the
+  tundra; through the old mines, the way the beastmen come; by sea.)
+  Which of these to build: open, until the wastes are drafted.
+- **Which region first:** "Near tundra, 10-15".
+- **Where the mines are entered:** "From the lower city": an old adit in
+  the lower city (e.g. off Gate Lane), guarded by the miners' guild,
+  where Bogdan Mardelve stands.
+- **Better gear:** "Gear step first": before the first region, gear
+  tiers by level (shops, drops, rare and named items) with prices,
+  simulated and shown to the user, then built.
+- **Which quest givers and how many quests:** open.
+- **How much of the beastmen storyline goes in:** open.
+- **Menhirs and campsites out in the regions** (user's words): "campsites
+  and menhirs shouldn't be the same place, people and animals find the
+  menhirs unnerving and stay clear of them." How many: "One menhir, one
+  campsite" per region, in different rooms, some distance apart.
+- **The tribes** (how many camps, trade, who lives there): open.
+- **Who writes the rooms, monsters, quests and gear:** "Claude drafts,
+  you approve": a draft document per piece, with simulator results,
+  before anything is built.
+- **The gear step (before the near tundra).** Facts Claude found: the
+  approved combat tuning assumes a weapon of your own item level (damage
+  +1 low and +2 high per 5 item levels), an armour total that grows with
+  level (warrior 4 + level; rogue and scout 4 + level/2; priest 4 +
+  3/4 level; mage 1 + level/4), and gear adding +1 to your main stats and
+  Health per 5 levels from level 10. Items can't carry stat bonuses yet.
+  The user's picks (25 November 2026):
+  - **Tiers** (user's words): "every 5 levels but it shouldn't be a
+    guarantee, sometimes you just have bad luck and get stuck with old
+    gear now and then."
+  - **Sources** (user's words): "shop good, drop better: the better gear
+    at the shop shouldn't be visible if you aren't of the level to use
+    it." (Asked as: shops sell good quality of every tier; mastercrafted
+    from drops and quests; rare and unique only from named monsters and
+    story quests.)
+  - **Stat bonuses:** "Add stat bonuses to gear": some items carry small
+    bonuses (e.g. "+1 Strength"), mostly rings, amulets and better armour.
+  - **Gear above your level:** "Not above your level": you can't wear or
+    wield an item whose level is higher than yours.
+  - **Bad luck:** "Shops run short": higher-tier shop items have a small
+    daily stock (like the powder shop) and sell out; drops are random too.
+  - **Prices:** "About an hour per tier": a tier's weapon plus armour set
+    costs roughly an hour of hunting coins at that level; Claude drafts
+    each price and shows the simulator's hours.
+  - **Bonuses** (user's words): "at higher levels some weapons can get
+    bonus or have effects (flaming, frost, electric, etc)". (Asked which
+    slots carry stat bonuses; Claude's suggestion was jewellery and better
+    armour, weapons plain.)
+  - **What a weapon effect does** (user's words): "chance of a special
+    plus extra damage, weakness. These sorts of weapons should be a bit
+    rare." (Asked as: extra element damage each hit; some monsters weak
+    to an element or resisting it; a small chance of a special: fire sets
+    alight, frost slows, lightning stuns for a round.)
+  - **Who gets bonuses and effects:** "By quality": good is plain;
+    mastercrafted may carry a small stat bonus (jewellery and armour);
+    rare and unique carry bigger bonuses, and weapons may carry an
+    effect; effects only from item level 15 up.
+  - **Go-ahead (25 November 2026):** "Yes, go ahead", to Claude's
+    description of the gear step: half A (the level limit, shops hiding
+    items above your level, stat bonuses, weapon effects with weaknesses
+    and resistances, limited daily stock for higher tiers), with the
+    effect numbers simulated and shown first; half B (the gear list, as a
+    draft document for approval, with prices about an hour of hunting per
+    tier, measured). Including Claude's four additions: characters keep
+    what they already wear; gear bonuses can lift a stat above 25;
+    existing level-1 items stay as they are (the level-5 mail shirt
+    becomes level-locked); element weaknesses and resistances are monster
+    flags in the area files.
+  - **Effect numbers approved (25 November 2026):** "Approve these
+    numbers": extra element damage 1 to (2 + item level / 10) per hit,
+    ignoring armour (double against a weak foe, none against a resisting
+    one); a special on 10% of hits (fire burns 3 rounds; frost chills,
+    -20% to hit you, 3 rounds; lightning stuns, the foe loses its next
+    attack). Measured in combat-numbers-draft.md, section 22.
+- **Still open, for each region's draft:** quest givers and how many
+  quests, how much of the beastmen storyline, the tribes (camps, trade,
+  who lives there), which ways to the beast wastes get built.
+
 ## 4. The Player Character
 
 ### 4.1 Who you start as

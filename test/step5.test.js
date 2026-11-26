@@ -140,7 +140,9 @@ test('fights: your weapon, Strength, armour and shield all count', () => {
   // Armour: a mail shirt (4) and a leather cap (1) make 5: blows lose 1.
   // (Put on before the beastman appears: no changing armour mid-fight.)
   a.give(you.ch, 'mail-shirt'); a.give(you.ch, 'leather-cap'); a.give(you.ch, 'buckler');
+  you.ch.level = 5; // the mail shirt is item level 5 (no gear above your level, since the gear step)
   a.game.command(you.player, 'wear mail'); a.game.command(you.player, 'wear cap'); a.game.command(you.player, 'wear buckler');
+  you.ch.level = 1; // back to level 1: gear already worn stays on
   assert.equal(a.inv.armourTotal(you.ch), 5);
   const beast = a.combat.spawn('proving-ground/beastman', 'proving-ground/yard');
   const start = beast.hits;

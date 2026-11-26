@@ -74,7 +74,26 @@ function fight(player, monsters, rng, opts = {}) {
     if (fx.kindle > 0) dmg += rng.range(1, 3);
     if (target.fx.mark > 0) dmg += 2;
     target.hits -= Math.max(1, dmg - target.armourRed);
+    if (E && weapon === p.weapon) element(target);
     return true;
+  }
+
+  // Gear step (draft): a weapon effect, only when opts.effect is given.
+  // { el: 'fire' | 'frost' | 'lightning', min, max, chance, vs: 'weak' |
+  // 'resist' | null }. Extra element damage ignores armour; doubled
+  // against a weak target, none against a resistant one. A special on
+  // "chance"% of hits: fire burns 3 rounds, frost chills (-20% to hit you)
+  // 3 rounds, lightning stuns (the target loses its next attack).
+  const E = opts.effect || null;
+  const elMult = E ? (E.vs === 'weak' ? 2 : E.vs === 'resist' ? 0 : 1) : 0;
+  function element(target) {
+    target.hits -= rng.range(E.min, E.max) * elMult;
+    if (target.hits > 0 && rng.pct(E.chance)) {
+      log.specials = (log.specials || 0) + 1;
+      if (E.el === 'fire') target.fx.burn = 3;
+      if (E.el === 'frost') target.fx.chill = 3;
+      if (E.el === 'lightning') target.fx.stunned = true;
+    }
   }
 
   function spell(target, min, max, bonusStat) {
@@ -199,7 +218,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (attackers >= 3) continue;
       if (m.fx.stunned) { m.fx.stunned = false; continue; }
       attackers++;
-      const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0);
+      const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0);
       if (!rng.pct(R.hitChance(m.attack, p.defence, mod))) continue;
       const reduce = p.armourRed + (fx.armour > 0 ? 3 + Math.floor(p.level / 5) : 0) + (fx.stance > 0 ? 2 : 0) + (m.fx.rebuke > 0 ? 2 : 0);
       const dmg = Math.max(1, rng.range(m.min, m.max) - reduce);
@@ -229,7 +248,8 @@ function fight(player, monsters, rng, opts = {}) {
     }
     if (reloadingNow && !reloadSpoiled) reloading = false;
     for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) if (fx[k] > 0) fx[k]--;
-    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark']) if (m.fx[k] > 0) m.fx[k]--;
+    if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
+    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill']) if (m.fx[k] > 0) m.fx[k]--;
     if (p.maxStam && log.rounds % 2 === 0) p.stam = Math.min(p.maxStam, p.stam + 1);
     for (const m of ms) {
       if (m.away > 0 && --m.away === 0 && !rng.pct(50)) m.hits = 0;
@@ -244,6 +264,7 @@ function fight(player, monsters, rng, opts = {}) {
     stuns: log.stuns,
     spoiled: log.spoiled,
     zeroSaves: log.zeroSaves,
+    specials: log.specials || 0,
   };
 }
 

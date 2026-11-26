@@ -17,6 +17,7 @@
 // monster.effects. Moves readied for the next attack are fight.next; an
 // action or spell waiting for your turn is fight.queued; a long spell
 // being cast is fight.casting.
+const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
 const { SKILLS } = require('./class-data');
 const { pools } = require('./characters');
@@ -199,7 +200,7 @@ class Skills {
     const s = R.spellAtLevel(4, 8, ch.level || 1);
     const max = pools(ch).hits;
     const before = ch.hits;
-    ch.hits = Math.min(max, ch.hits + this.rng.range(s.min, s.max) + R.statBonus(ch.stats.spi));
+    ch.hits = Math.min(max, ch.hits + this.rng.range(s.min, s.max) + R.statBonus(effectiveStats(ch).spi));
     if (player.fight && ch.hits > 0) player.fight.atZero = false;
     return ch.hits - before;
   }
@@ -294,7 +295,7 @@ class Skills {
   spellDamage(player, m, min, max, stat) {
     const ch = player.character;
     const s = R.spellAtLevel(min, max, ch.level || 1);
-    const dmg = Math.max(1, this.rng.range(s.min, s.max) + (stat ? R.statBonus(ch.stats[stat]) : 0) - m.armourRed);
+    const dmg = Math.max(1, this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0) - m.armourRed);
     m.hits -= dmg;
     player.send(`It strikes ${this.combat.name(m)}.${ch.numbers ? ` (${dmg})` : ''}`);
     if (m.hits <= 0) this.combat.monsterDies(m, player);
@@ -329,7 +330,7 @@ class Skills {
     const f = player.fight;
     if (!f || !f.casting) return;
     const ch = player.character;
-    if (this.rng.pct(R.spoilChance(ch.stats.wil, Boolean(this.game.inventory.shieldBonus(ch))))) {
+    if (this.rng.pct(R.spoilChance(effectiveStats(ch).wil, Boolean(this.game.inventory.shieldBonus(ch))))) {
       player.send(`The blow spoils your ${SKILLS[f.casting.id].name}!`);
       f.casting = null;
     }

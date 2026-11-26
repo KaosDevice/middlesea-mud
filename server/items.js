@@ -6,6 +6,19 @@ const KINDS = ['weapon', 'armour', 'shield', 'bag', 'ammo', 'potion', 'thing'];
 const QUALITIES = ['shoddy', 'good', 'mastercrafted', 'rare', 'unique'];
 // Quality changes weapon damage (both ends) and each armour piece's value.
 const QUALITY_BONUS = { shoddy: -1, good: 0, mastercrafted: 1, rare: 2, unique: 3 };
+// Weapon effects (gear step, approved 25 November 2026): rare and unique
+// weapons from item level 15.
+const ELEMENTS = ['fire', 'frost', 'lightning'];
+const EFFECT_MIN_LEVEL = 15;
+// Qualities that may carry stat bonuses, and those that may carry effects.
+const BONUS_QUALITIES = ['mastercrafted', 'rare', 'unique'];
+const EFFECT_QUALITIES = ['rare', 'unique'];
+// What "examine" says about each effect.
+const EFFECT_TEXT = {
+  fire: 'It burns: each hit adds fire damage, and now and then sets the target alight.',
+  frost: 'It is bitterly cold: each hit adds frost damage, and now and then chills the target so it struggles to hit you.',
+  lightning: 'It crackles: each hit adds lightning damage, and now and then stuns the target.',
+};
 
 // Worn slots, after the classic World of Warcraft layout. Rings and
 // trinkets have two places each.
@@ -100,7 +113,10 @@ function weaponStats(t) {
   // Item level scaling uses the shared rule (+1 low, +2 high per 5 levels).
   const lv = R.spellAtLevel(base.min, base.max, t.level || 1);
   const q = QUALITY_BONUS[t.quality || 'good'];
-  return { ...base, type: t.weapon, min: Math.max(1, lv.min + q), max: Math.max(1, lv.max + q) };
+  return {
+    ...base, type: t.weapon, min: Math.max(1, lv.min + q), max: Math.max(1, lv.max + q),
+    effect: t.effect || null, itemLevel: t.level || 1,
+  };
 }
 
 const armourValue = (t) => Math.max(0, (t.armour || 0) + (t.armour ? QUALITY_BONUS[t.quality || 'good'] : 0));
@@ -108,7 +124,7 @@ const armourValue = (t) => Math.max(0, (t.armour || 0) + (t.armour ? QUALITY_BON
 const qualityWord = (q) => (q && q !== 'good' ? q : '');
 
 module.exports = {
-  KINDS, QUALITIES, QUALITY_BONUS, ARMOUR_SLOTS, ALL_SLOTS, SLOT_NAMES, WEAPON_TYPES, SHIELDS,
+  KINDS, QUALITIES, QUALITY_BONUS, ELEMENTS, EFFECT_MIN_LEVEL, BONUS_QUALITIES, EFFECT_QUALITIES, EFFECT_TEXT, ARMOUR_SLOTS, ALL_SLOTS, SLOT_NAMES, WEAPON_TYPES, SHIELDS,
   CARRY_BASE, MAX_BAGS, SHOTS_PER_SLOT,
   formatMoney, parseMoney, slotsFor, carrySlots, weaponStats, armourValue, qualityWord,
 };

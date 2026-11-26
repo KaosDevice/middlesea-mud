@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-22 monsters in 3 areas.
+23 monsters in 3 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -38,6 +38,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a tundra wolf | `proving-ground/wolf` | 3 | ordinary | 28 | 2-6 | 11 / 10 | fast, chases you when you flee, may run from gunfire, animal (no coins) | The Wolf Run | a wolf pelt 50% | none | 30 | - |
 | a bandit | `proving-ground/bandit` | 4 | ordinary | 32 | 3-7 | 12 / 11 | attacks on sight | The Bandit Camp | a dagger 15%, a leather cap 10% | 4 copper bits to 1 silver moon, 2 copper bits | 40 | - |
 | a beastman raider | `proving-ground/beastman` | 6 | ordinary | 40 | 4-8 | 14 / 13 | attacks on sight, fast, chases you when you flee | The Beast Tunnel | a hand axe 10% | 6 copper bits to 1 silver moon, 8 copper bits | 60 | - |
+| a frost wisp | `proving-ground/frost-wisp` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, weak to fire, resists frost | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
 
 ## The western road (`areas/west-road.txt`)
 
@@ -68,6 +69,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a tundra wolf** (`proving-ground/wolf`): A lean grey wolf with a winter coat coming in, watching you sideways.
 - **a bandit** (`proving-ground/bandit`): A hard-faced woman in patched furs, a cudgel in one hand.
 - **a beastman raider** (`proving-ground/beastman`): A man's body with a boar's head, tusks yellowed and chipped, breathing hard through a snout that drips in the cold.
+- **a frost wisp** (`proving-ground/frost-wisp`): A drifting knot of freezing mist with a cold blue light at its heart.
 - **a footpad** (`west-road/footpad`): A thin figure in a patched hood, one hand never far from a knife.
 - **a frost burrower** (`west-road/burrower`): A fat, pale, blind thing the size of a dog, with digging claws and a mouth full of flat yellow teeth, half out of a fresh mound of earth.
 - **a grey wolf** (`west-road/grey-wolf`): A big grey wolf in its full winter coat, watching you without blinking.

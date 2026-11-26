@@ -19,6 +19,8 @@ class Inventory {
 
   setTemplates(templates = {}) {
     this.templates = templates;
+    // Gear bonuses are worked out from the same templates.
+    require('./characters').setItemTemplates(templates);
   }
 
   t(item) {
@@ -174,6 +176,11 @@ class Inventory {
     const oneHanded = t && t.kind === 'weapon' && I.WEAPON_TYPES[t.weapon].place === 'main';
     if (oneHanded && (ch.skills || []).includes('two-weapons')) places = ['main', 'off'];
     if (!places.length) return player.send(`You can't wear or wield ${the(this.name(item))}.`);
+    // Not above your level (the user's rule, 25 November 2026). Gear you
+    // already wear stays on; the rule applies when putting things on.
+    if ((t.level || 1) > (ch.level || 1)) {
+      return player.send(`You aren't experienced enough to use ${the(this.name(item))} yet. (It is item level ${t.level}; you are level ${ch.level || 1}.)`);
+    }
     if (this.game.combat.inFight(player) && t.kind !== 'weapon') return player.send('Not in the middle of a fight!');
     if (this.game.classes && !this.game.classes.mayWield(ch, t)) return player.send(this.game.classes.godWeaponsText(ch));
 
@@ -342,7 +349,14 @@ class Inventory {
     if (t.kind === 'shield') lines.push(`A ${t.shield} shield: +${I.SHIELDS[t.shield]} Defence.`);
     if (t.kind === 'bag') lines.push(`Lets you carry ${t.capacity} more items.`);
     if (t.kind === 'potion') lines.push(`Heals ${t.heals} Hits when you "drink" it. In a fight, that costs your attack for the round.`);
+    const bonus = Object.entries(t.bonus || {});
+    if (bonus.length) {
+      const { STAT_NAMES } = require('./ancestries');
+      lines.push(`While worn: ${bonus.map(([s, n]) => `${n > 0 ? '+' : ''}${n} ${STAT_NAMES[s]}`).join(', ')}.`);
+    }
+    if (t.effect) lines.push(I.EFFECT_TEXT[t.effect]);
     lines.push(`Item level ${t.level}, ${t.quality}. Worth about ${I.formatMoney(t.value * (t.kind === 'ammo' ? item.n || 1 : 1))}.`);
+    if ((t.level || 1) > (player.character.level || 1)) lines.push(`(You need to be level ${t.level} to use it.)`);
     return player.send(lines.join('\n'));
   }
 

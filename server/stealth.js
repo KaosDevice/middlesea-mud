@@ -9,6 +9,7 @@
 // be tried again.
 //
 // Hiding lasts until something gives you away; it isn't saved (player.hidden).
+const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
 
 // The ancestry +15% (the user's ancestry traits).
@@ -20,7 +21,7 @@ function ancestryBonus(ch, room) {
 }
 
 function hideChance(ch, room) {
-  return R.clamp(40 + 3 * (ch.stats.dex - 10) + (ch.level || 1) + ancestryBonus(ch, room), 5, 95);
+  return R.clamp(40 + 3 * (effectiveStats(ch).dex - 10) + (ch.level || 1) + ancestryBonus(ch, room), 5, 95);
 }
 
 class Stealth {

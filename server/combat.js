@@ -1,6 +1,7 @@
 // Combat: monsters in the world, fights, range bands, Will rolls, fleeing,
 // experience and levels. Formulas come from combat-rules.js, shared with
 // the simulator. Build step 4, half A.
+const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
 const { pools, isReady } = require('./characters');
 const { SKILLS } = require('./class-data');
@@ -19,6 +20,13 @@ const colour = (c, text) => `{${c}}${text}{/}`;
 const fightName = (m, capital = false) => {
   const n = capital ? cap(the(m.name)) : the(m.name);
   return m.hits > 0 && m.hits <= m.maxHits * 0.25 ? colour('red', n) : n;
+};
+
+const SPECIAL_CHANCE = 10;
+const ELEMENT_WORDS = {
+  fire: { hit: 'Flames lick at {m}.', special: '{M} catches fire!' },
+  frost: { hit: 'Frost bites into {m}.', special: '{M} is chilled to the bone, and slows.' },
+  lightning: { hit: 'Lightning crackles over {m}.', special: '{M} is stunned by the shock!' },
 };
 
 class Combat {
@@ -200,7 +208,7 @@ class Combat {
     if (f.fleeTriedRound === f.rounds) return player.send('You\'re still trying to get away. Wait for the next round.');
     f.fleeTriedRound = f.rounds;
     const inMelee = [...f.foes.values()].filter((b) => b === 0).length;
-    const chance = R.fleeChance(player.character.stats.dex, inMelee);
+    const chance = R.fleeChance(effectiveStats(player.character).dex, inMelee);
     // Not through a way that's blocked (grey zone), nor out of the zone.
     const here = player.character.room;
     const zone = this.game.zone;
@@ -362,7 +370,7 @@ class Combat {
       }
       if (attackers >= R.MAX_ATTACKERS) continue;
       if (m.flags.includes('harmless')) continue; // practice dummies never hit back
-      if (m.stunned) { // Shield bash
+      if (m.stunned) { // Shield bash, or a lightning weapon
         m.stunned = false;
         player.send(`${fightName(m, true)} is still reeling.`);
         continue;
@@ -371,6 +379,8 @@ class Combat {
       this.monsterAttacks(m, player);
     }
 
+    if (!player.fight) return;
+    this.elementsTick(player);
     if (!player.fight) return;
     // A long spell that wasn't spoiled lands; effects count down a round.
     if (this.game.skills) {
@@ -427,14 +437,14 @@ class Combat {
   }
 
   attackValue(ch) {
-    return ch.stats.dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2);
+    return effectiveStats(ch).dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2);
   }
 
   // Defence: Dexterity, weapon skill, half your level and a shield;
   // priests and holy warriors add their Spirit bonus.
   defenceValue(ch) {
-    let d = ch.stats.dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2) + this.game.inventory.shieldBonus(ch);
-    if (ch.className === 'priest' || ch.className === 'holy warrior') d += Math.max(0, R.statBonus(ch.stats.spi));
+    let d = effectiveStats(ch).dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2) + this.game.inventory.shieldBonus(ch);
+    if (ch.className === 'priest' || ch.className === 'holy warrior') d += Math.max(0, R.statBonus(effectiveStats(ch).spi));
     return d;
   }
 
@@ -489,7 +499,7 @@ class Combat {
   // bonus, +5% critical chance; as in the simulator).
   playerAttacks(player, m, w = this.chooseWeapon(player, 0), band = 0, opts = {}) {
     const ch = player.character;
-    const s = ch.stats;
+    const s = effectiveStats(ch);
     const attack = this.attackValue(ch);
     const f = player.fight;
     const skills = this.game.skills;
@@ -533,9 +543,64 @@ class Combat {
     const num = ch.numbers ? ` (${dmg})` : '';
     const how = w.firearm ? `Your shot ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${opts.offhand ? ' with your off hand' : ''}`;
     player.send(`${crit ? 'A critical blow! ' : ''}${how}.${num}`);
+    if (w.effect && !opts.offhand && m.hits > 0) this.element(player, m, w);
     if (m.hits <= 0) { this.monsterDies(m, player); return true; }
     if (w.firearm) this.moraleCheck(m, dmg); // gun-shy monsters may run
     return true;
+  }
+
+  // Weapon effects (gear step; numbers approved 25 November 2026): extra
+  // element damage 1 to (2 + item level / 10), ignoring armour, doubled
+  // against a monster weak to it and none against one that resists; on 10%
+  // of hits a special: fire burns 3 rounds, frost chills (-20% to hit you)
+  // 3 rounds, lightning stuns (it loses its next attack).
+  elementMult(m, el) {
+    const t = this.templates[m.template] || {};
+    if ((t.resists || []).includes(el)) return 0;
+    return (t.weak || []).includes(el) ? 2 : 1;
+  }
+
+  elementRoll(w) {
+    return this.rng.range(1, 2 + Math.floor((w.itemLevel || 1) / 10));
+  }
+
+  element(player, m, w) {
+    const ch = player.character;
+    const el = w.effect;
+    const mult = this.elementMult(m, el);
+    const name = fightName(m);
+    if (!mult) {
+      player.send(`${cap(name)} shrugs off the ${el}.`);
+    } else {
+      const dmg = this.elementRoll(w) * mult;
+      m.hits -= dmg;
+      const num = ch.numbers ? ` (${dmg})` : '';
+      player.send(`${ELEMENT_WORDS[el].hit.replace('{m}', name)}${mult > 1 ? ' It is weak to it!' : ''}${num}`);
+    }
+    if (m.hits <= 0 || !mult || !this.rng.pct(SPECIAL_CHANCE)) return;
+    m.effects = m.effects || {};
+    if (el === 'fire') m.effects.burn = { rounds: 3, w, by: player };
+    if (el === 'frost') m.effects.chill = 3;
+    if (el === 'lightning') m.stunned = true;
+    player.send(ELEMENT_WORDS[el].special.replace('{M}', fightName(m, true)));
+  }
+
+  // At the end of a round: burning foes burn; chill wears off.
+  elementsTick(player) {
+    const f = player.fight;
+    if (!f) return;
+    for (const m of [...f.foes.keys()]) {
+      const e = m.effects;
+      if (!e || m.target !== player || !this.monsters.has(m)) continue;
+      if (e.burn && e.burn.by === player) {
+        const dmg = this.elementRoll(e.burn.w) * this.elementMult(m, 'fire');
+        m.hits -= dmg;
+        player.send(`${fightName(m, true)} burns.${player.character.numbers ? ` (${dmg})` : ''}`);
+        if (--e.burn.rounds <= 0) e.burn = null;
+        if (m.hits <= 0) { this.monsterDies(m, player); continue; }
+      }
+      if (e.chill > 0 && --e.chill === 0) player.send(`${fightName(m, true)} shakes off the chill.`);
+    }
   }
 
   monsterAttacks(m, player) {
@@ -547,7 +612,7 @@ class Combat {
     const me = m.effects || {};
     const defence = this.defenceValue(ch);
     // Evade, Dirty trick and Rebuke make it harder to hit you.
-    const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0);
+    const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0) + (me.chill > 0 ? -20 : 0);
     if (!this.rng.pct(R.hitChance(m.attack, defence, mod))) {
       player.send(`${name} misses you.`);
       return;
@@ -578,7 +643,7 @@ class Combat {
         player.send(`${name}'s blow should have dropped you, but luck is with you: it misses!`);
         return undefined;
       }
-      if (!f.zeroUsed && this.rng.pct(R.willChance(ch.stats.wil, -10))) {
+      if (!f.zeroUsed && this.rng.pct(R.willChance(effectiveStats(ch).wil, -10))) {
         f.zeroUsed = true;
         f.atZero = true;
         ch.hits = 0;
@@ -596,7 +661,7 @@ class Combat {
     // A big blow: roll Will or lose your next round. Dwarves are Steady.
     if (dmg >= Math.ceil(max / 3)) {
       const steady = ch.ancestry === 'dwarf' ? 10 : 0;
-      if (!this.rng.pct(R.willChance(ch.stats.wil, steady))) {
+      if (!this.rng.pct(R.willChance(effectiveStats(ch).wil, steady))) {
         f.stunned = true;
         player.send('The blow knocks you off your feet!');
       }

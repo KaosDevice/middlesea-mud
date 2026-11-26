@@ -86,18 +86,48 @@ function pools(ch) {
   const level = ch.level || 1;
   const caster = ch.caster === 'arcane' || ch.caster === 'divine';
   const holy = ch.caster === 'holy';
+  const st = effectiveStats(ch);
   // Dawn elves' City arcana: +2 Power once they have a Power pool.
   const arcana = ch.ancestry === 'dawn-elf' ? 2 : 0;
   let power = 0;
-  if (caster) power = (ch.caster === 'arcane' ? ch.stats.int : ch.stats.spi) + level + arcana;
-  else if (holy) power = Math.floor((ch.stats.spi + level) / 2) + arcana;
+  if (caster) power = (ch.caster === 'arcane' ? st.int : st.spi) + level + arcana;
+  else if (holy) power = Math.floor((st.spi + level) / 2) + arcana;
   return {
-    hits: ch.stats.str + ch.stats.hea + level,
-    stamina: caster ? 0 : ch.stats.str + ch.stats.hea + level,
+    hits: st.str + st.hea + level,
+    stamina: caster ? 0 : st.str + st.hea + level,
     power,
   };
 }
 
+// Gear bonuses (gear step, 25 November 2026): worn items can carry stat
+// bonuses ("bonus: str +1"). The item templates are handed over by the
+// inventory when the world loads.
+let itemTemplates = {};
+function setItemTemplates(templates) {
+  itemTemplates = templates || {};
+}
+
+// What worn gear adds to each stat.
+function gearBonus(ch) {
+  const total = {};
+  for (const item of Object.values((ch && ch.equipment) || {})) {
+    const t = item && itemTemplates[item.t];
+    for (const [s, n] of Object.entries((t && t.bonus) || {})) total[s] = (total[s] || 0) + n;
+  }
+  return total;
+}
+
+// Your stats with your worn gear's bonuses. Raises use the stats without
+// gear (ch.stats); everything else uses these. Gear can lift a stat above
+// the raise cap of 25 (Claude's addition, approved).
+function effectiveStats(ch) {
+  const b = gearBonus(ch);
+  return Object.fromEntries(STATS.map((s) => [s, ((ch.stats && ch.stats[s]) || 0) + (b[s] || 0)]));
+}
+
 const isReady = (ch) => Boolean(ch && ch.ancestry && ch.stats);
 
-module.exports = { buildCharacter, adjustments, pools, isReady, BASE, POINTS, MIN, MAX_AT_CREATION };
+module.exports = {
+  buildCharacter, adjustments, pools, isReady, effectiveStats, gearBonus, setItemTemplates,
+  BASE, POINTS, MIN, MAX_AT_CREATION,
+};

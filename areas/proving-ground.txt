@@ -88,3 +88,64 @@ spawn: beast-tunnel
 description:
   A man's body with a boar's head, tusks yellowed and chipped, breathing
   hard through a snout that drips in the cold.
+
+# ---------- Gear step, half A: practice gear for testing (GMs only) ----------
+# Not sold or dropped anywhere; "gm give" and the tests use them.
+
+monster: frost-wisp
+name: a frost wisp
+level: 10
+weak: fire
+resists: frost
+keywords: wisp, frost
+description:
+  A drifting knot of freezing mist with a cold blue light at its heart.
+
+item: test-ring
+name: a test ring of might
+kind: armour
+slot: finger
+armour: 0
+level: 10
+quality: mastercrafted
+bonus: str +1, hea +1
+value: 5 towers
+keywords: ring, might
+description:
+  A plain iron ring stamped GM. It makes you feel a little stronger.
+
+item: test-firesword
+name: a test fire sword
+kind: weapon
+weapon: sword
+level: 15
+quality: rare
+effect: fire
+value: 20 towers
+keywords: sword, fire
+description:
+  A practice sword whose blade glows like a coal.
+
+item: test-frostmace
+name: a test frost mace
+kind: weapon
+weapon: mace
+level: 15
+quality: rare
+effect: frost
+value: 20 towers
+keywords: mace, frost
+description:
+  A practice mace rimed with ice that never melts.
+
+item: test-stormspear
+name: a test storm spear
+kind: weapon
+weapon: spear
+level: 15
+quality: rare
+effect: lightning
+value: 20 towers
+keywords: spear, storm
+description:
+  A practice spear whose point fizzes with sparks.
