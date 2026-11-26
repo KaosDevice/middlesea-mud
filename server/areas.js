@@ -20,6 +20,7 @@
 //   dislikes: thing                               (pays 10% for these)
 //   refuses: ammo, shoddy                         (won't buy these)
 //     likes/dislikes/refuses take item kinds, qualities or items.
+//   barter: goods                                 (optional: the shop takes trade goods, not coins)
 //   exits: north=<room>, east=<other-area>/<room>
 //   description:
 //     Indented lines, as many as you like.
@@ -58,6 +59,7 @@
 //   light: lantern | torch  (a light you carry: lets you see in dark rooms)
 //   effect: fire | frost | lightning   (weapons only: rare or unique, item level 15 or more)
 //   level: <number>         (item level, default 1)
+//   trade: yes              (a trade good: barter shops take it instead of coins)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
 //   value: 2 moons 5 bits   (what it's worth)
 //   keywords: sword, blade  (optional)
@@ -124,7 +126,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [],
+        shop: null, barter: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [],
       };
       rooms.push(room);
       monster = null;
@@ -137,7 +139,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, weight: null, light: null, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, weight: null, light: null, trade: false, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -207,6 +209,10 @@ function parseArea(text, file) {
         case 'weight':
           if (!ITEMS.WEIGHTS.includes(value)) err(n, `Weight must be one of: ${ITEMS.WEIGHTS.join(', ')}.`);
           else item.weight = value;
+          break;
+        case 'trade':
+          if (value !== 'yes' && value !== 'no') err(n, 'Trade must be "yes" or "no".');
+          else item.trade = value === 'yes';
           break;
         case 'effect':
           if (!ITEMS.ELEMENTS.includes(value)) err(n, `Effect must be one of: ${ITEMS.ELEMENTS.join(', ')}.`);
@@ -323,6 +329,10 @@ function parseArea(text, file) {
       case 'shop':
         room.shop = value;
         room.shopLine = n;
+        break;
+      case 'barter':
+        if (value !== 'goods') err(n, 'Barter must be "goods" (the shop takes trade goods instead of coins).');
+        else room.barter = true;
         break;
       case 'sells':
         // e.g. "sells: common/sword, common/shot x30" - x30 is a daily stock
@@ -484,7 +494,7 @@ function buildWorld(files, startRoom) {
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
         level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, nudges: t.nudges,
-        bonus: t.bonus, effect: t.effect, weight: t.weight, light: t.light,
+        bonus: t.bonus, effect: t.effect, weight: t.weight, light: t.light, trade: t.trade,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -506,12 +516,12 @@ function buildWorld(files, startRoom) {
   for (const p of parsed) {
     if (!p.area.id) continue;
     for (const r of p.rooms) {
-      const hasShopLines = r.sells.length || r.likes.length || r.dislikes.length || r.refuses.length;
+      const hasShopLines = r.sells.length || r.likes.length || r.dislikes.length || r.refuses.length || r.barter;
       if (!r.shop) {
         if (hasShopLines) errors.push({ file: areaFiles.get(p.area.id), line: r.line, msg: `Room "${r.id}" has shop lines but no "shop:" name.` });
         continue;
       }
-      const shop = { name: r.shop, sells: [], likes: [], dislikes: [], refuses: [] };
+      const shop = { name: r.shop, barter: r.barter, sells: [], likes: [], dislikes: [], refuses: [] };
       for (const s of r.sells) {
         const full = s.item.includes('/') ? s.item : `${p.area.id}/${s.item}`;
         if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `The shop in "${r.id}" sells "${s.item}", which isn't an item.` });

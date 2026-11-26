@@ -9,7 +9,7 @@ room: yard
 name: The Proving Yard
 light: normal
 terrain: city
-exits: north=rat-pit, east=wolf-run, south=bandit-camp, down=beast-tunnel
+exits: north=rat-pit, east=wolf-run, south=bandit-camp, west=barter-post, down=beast-tunnel
 description:
   A bare, walled yard with no gate, lit by a grey sky that never changes.
   Practice posts stand in the trampled earth. This is a place for GMs to
@@ -47,6 +47,19 @@ exits: up=yard
 description:
   A rough tunnel hacked through rock, too narrow for any distance. Claw
   marks score the walls.
+
+room: barter-post
+name: The Barter Post
+light: normal
+terrain: wild
+shop: the practice barter post
+barter: goods
+sells: gear/t20-spear, gear/t20-light-chest, gear/t20-light-head x1, gear/t20-light-hands, common/healing-draught
+floor: test-hide, test-hide, test-tusk
+exits: east=yard
+description:
+  A blanket spread on the snow with a few goods laid out on it, for GMs
+  to test barter. Practice hides and a tusk lie by the blanket.
 
 monster: rat
 name: a mine rat
@@ -149,3 +162,21 @@ value: 20 towers
 keywords: spear, storm
 description:
   A practice spear whose point fizzes with sparks.
+
+item: test-hide
+name: a practice hide
+kind: thing
+trade: yes
+value: 8 bits
+keywords: hide, practice
+description:
+  A scrap of hide for testing barter.
+
+item: test-tusk
+name: a practice tusk
+kind: thing
+trade: yes
+value: 8 bits
+keywords: tusk, practice
+description:
+  A short tusk for testing barter.

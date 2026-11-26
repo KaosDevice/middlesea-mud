@@ -508,6 +508,54 @@ open):
     Bogdan's and Radka Icebreak's dailies and stories; Claude's 10
     additions), built in two halves: darkness and lights first, then the
     mines and quests.
+- **The tribe lands (levels 20-30), open before drafting (26 November
+  2026).** Settled: levels 20-30; the western tribe lands lie "to the west
+  along the coast and then around the shoulders of the mountains and
+  spreading north and east" (3.1); players can visit camps, trade and take
+  quests (3.4); relations with the city are good now, after tension and
+  violence in the past (3.4); talk of the deep ice is vague at first
+  (3.4); creatures as in 3.6 (including blood-mad demon-cultist tribes);
+  reached by "travel"; one menhir and one campsite, apart; Claude drafts,
+  the user approves. Facts Claude found: Kesh is the approved quest giver
+  for the tribes ("half-orc go-between for the tribes sending people to
+  winter in the city") and already stands at the near tundra's Winter
+  Camp; no tribe has been named; Orcish is the half-orcs' tribal tongue
+  in the game; the near tundra's only journey is "travel city"; the old
+  mines' named monster is at 21, so the tribe lands overlap the mines at
+  20-25. The user's picks:
+  - **Journey:** "From the near tundra": "travel tribes" at the Tundra's
+    Edge (or another tundra room); "travel tundra" brings you back.
+  - **The tribes:** "Three or more small camps": several small camps
+    spread across the land, each a few tents. (Who lives there and
+    whether any are named: open.)
+  - **Trade:** "Barter for hides": tribal goods bought with hides, tusks
+    and other drops instead of coins. (How barter works: open, for the
+    draft.)
+  - **Quest givers and quests:** "New people only, 2+2": Kesh stays at
+    the Winter Camp; two new tribal quest givers, two dailies and two
+    stories.
+  - **Size:** "About 20 rooms": room for three or four small camps, the
+    wild land between them, a menhir and a few landmarks.
+  - **Danger:** "Safe camps, harsh wilds": nothing attacks in or beside
+    the camps; out in the wild land, single hunters attack on sight,
+    never two together; simulated first.
+  - **A named monster:** "A blood-cult warlord": leader of a blood-mad
+    demon-cultist tribe, at a defiled camp or ruin, around level 28-30
+    (set by the simulator), with a rare item; ties to the cultists from
+    the near tundra.
+  - **The deep ice and the beastmen:** "Deep ice hints only": tribal
+    elders and travellers mention the strange thing in the deep ice,
+    vaguely; no quests about it yet; beastmen not here.
+  Still open, for the draft: who lives in the camps and whether any are
+  named; how barter works.
+  - **Draft written (26 November 2026):** `design/tribe-lands-draft.md`,
+    measured with `node sim/tribe-lands.js`.
+  - **Draft approved (26 November 2026):** "Approve, build it", to
+    `design/tribe-lands-draft.md` as drafted (20 rooms, 4 camps with no
+    tribe named, 12 monsters, the warlord named at level 26, barter with
+    Brannoc Many-Knots, Mirka's and Toruk's dailies and stories, and
+    Claude's 11 additions), built in two halves: barter first, then the
+    region.
 - **Still open, for each region's draft:** quest givers and how many
   quests, how much of the beastmen storyline, the tribes (camps, trade,
   who lives there), which ways to the beast wastes get built.

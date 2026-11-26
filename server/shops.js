@@ -6,11 +6,26 @@
 // Items with a stock ("x30" in the area file) run out and refill once a
 // day by the real calendar, saved in data/shops.json so the day is right
 // even after the server has been off.
+//
+// Barter shops ("barter: goods"; the tribe lands, approved by the user on
+// 26 November 2026, design/tribe-lands-draft.md) take trade goods instead
+// of coins. Any trade good counts as one. A weapon or a chest piece costs
+// 5 goods (about an hour of hunting the region's animals), head and legs
+// 3, other armour 2, a potion 1. They don't buy anything for coins.
 const I = require('./items');
 const { currentRoom } = require('./config');
 
 const SELL_SHARE = { normal: 0.25, likes: 0.4, dislikes: 0.1 };
 const DEFAULT_AMMO_BUY = 10;
+
+// What an item costs in trade goods at a barter shop.
+function goodsPrice(t) {
+  if (t.kind === 'weapon') return 5;
+  if (t.kind === 'armour') return t.slot === 'chest' ? 5 : ['head', 'legs'].includes(t.slot) ? 3 : 2;
+  if (t.kind === 'shield') return 3;
+  return 1;
+}
+const goodsWord = (n) => `${n} ${n === 1 ? 'good' : 'goods'}`;
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -56,6 +71,16 @@ class Shops {
 
   save() {
     if (this.store) this.store.saveJson('shops', this.state);
+  }
+
+  // The trade goods you carry.
+  tradeGoods(ch) {
+    const inv = this.game.inventory;
+    return ch.inventory.filter((i) => { const t = inv.t(i); return t && t.trade; });
+  }
+
+  noCoins(shop) {
+    return `${cap(shop.name)} doesn't deal in coins: trade goods (hides, pelts and tusks) buy what's on the list.`;
   }
 
   matches(list, t, id) {
@@ -107,13 +132,17 @@ class Shops {
     for (const e of sells) {
       const t = inv.templates[e.item];
       const left = this.left(roomId, shop, e);
-      const price = t.kind === 'ammo' ? `${I.formatMoney(t.value)} a shot` : I.formatMoney(t.value);
+      const price = shop.barter ? goodsWord(goodsPrice(t))
+        : t.kind === 'ammo' ? `${I.formatMoney(t.value)} a shot` : I.formatMoney(t.value);
       const stock = left === Infinity ? '' : left <= 0 ? '  (sold out until tomorrow)' : `  (${left} left today)`;
       const q = I.qualityWord(t.quality);
       lines.push(`  ${t.name}${q ? ` (${q})` : ''}: ${price}${stock}`);
     }
     if (sells.length < all.length) lines.push(`(${all.length - sells.length} older items not shown. Type "list all" to see them.)`);
-    lines.push(`You have ${I.formatMoney(player.character.coins || 0)}.`);
+    if (shop.barter) {
+      const n = this.tradeGoods(player.character).length;
+      lines.push(`You carry ${n} trade ${n === 1 ? 'good' : 'goods'}.`);
+    } else lines.push(`You have ${I.formatMoney(player.character.coins || 0)}.`);
     return player.send(lines.join('\n'));
   }
 
@@ -135,6 +164,7 @@ class Shops {
     const left = this.left(roomId, shop, entry);
     if (left <= 0) return player.send(`${cap(t.name)}: sold out until tomorrow.`);
     if (count > left) return player.send(`Only ${left} left today.`);
+    if (shop.barter) return this.barterBuy(player, here, entry, t, left);
     const cost = t.value * count;
     if ((ch.coins || 0) < cost) return player.send(`That costs ${I.formatMoney(cost)}, and you have ${I.formatMoney(ch.coins || 0)}.`);
 
@@ -157,9 +187,32 @@ class Shops {
     return player.send(`You buy ${what} for ${I.formatMoney(cost)}. You have ${I.formatMoney(ch.coins)} left.`);
   }
 
+  // Buying one item for trade goods (no ammunition at barter shops).
+  barterBuy(player, { roomId, shop }, entry, t, left) {
+    const ch = player.character;
+    const inv = this.game.inventory;
+    const cost = goodsPrice(t);
+    const goods = this.tradeGoods(ch);
+    if (goods.length < cost) return player.send(`That costs ${goodsWord(cost)}, and you carry ${goodsWord(goods.length)}.`);
+    const paid = goods.slice(0, cost);
+    if (!inv.fits(ch, [{ t: entry.item }], paid)) return player.send('You have no room to carry it.');
+    const names = paid.map((i) => inv.name(i));
+    for (const i of paid) ch.inventory.splice(ch.inventory.indexOf(i), 1);
+    ch.inventory.push({ t: entry.item });
+    if (entry.stock !== null) {
+      this.stockFor(roomId, shop).left[entry.item] = left - 1;
+      this.save();
+    }
+    this.game.save(player);
+    const rest = this.tradeGoods(ch).length;
+    const what = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+    return player.send(`You trade ${what} for ${t.name}. You carry ${goodsWord(rest)} now.`);
+  }
+
   sell(player, word) {
     const here = this.shopHere(player);
     if (!here) return player.send('There\'s no shop here.');
+    if (here.shop.barter) return player.send(this.noCoins(here.shop));
     const ch = player.character;
     const inv = this.game.inventory;
     inv.setUp(ch);
@@ -180,6 +233,7 @@ class Shops {
   value(player, word) {
     const here = this.shopHere(player);
     if (!here) return player.send('There\'s no shop here.');
+    if (here.shop.barter) return player.send(this.noCoins(here.shop));
     const ch = player.character;
     const inv = this.game.inventory;
     inv.setUp(ch);
@@ -193,4 +247,4 @@ class Shops {
   }
 }
 
-module.exports = { Shops, dayOf, SELL_SHARE };
+module.exports = { Shops, dayOf, SELL_SHARE, goodsPrice };
