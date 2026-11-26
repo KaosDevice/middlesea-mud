@@ -17,6 +17,10 @@ const EFFECT_QUALITIES = ['rare', 'unique'];
 // class wears its own weight and anything lighter; characters without a
 // class yet may wear any. Jewellery (neck, finger, trinket) has no weight.
 const WEIGHTS = ['cloth', 'light', 'medium', 'heavy'];
+// Lights (step 9, the old mines; approved 26 November 2026): carried, not
+// worn. A lantern never runs out; a torch burns 30 minutes in the dark.
+const LIGHTS = ['lantern', 'torch'];
+const TORCH_SECONDS = 30 * 60;
 const CLASS_WEIGHT = { mage: 'cloth', rogue: 'light', scout: 'light', priest: 'medium', warrior: 'heavy', 'holy warrior': 'heavy' };
 const JEWELLERY_SLOTS = ['neck', 'finger', 'trinket'];
 const mayWearWeight = (className, weight) => !className || !weight || !CLASS_WEIGHT[className]
@@ -171,7 +175,7 @@ const armourValue = (t) => Math.max(0, (t.armour || 0) + (t.armour ? QUALITY_BON
 const qualityWord = (q) => (q && q !== 'good' ? q : '');
 
 module.exports = {
-  WEIGHTS, CLASS_WEIGHT, JEWELLERY_SLOTS, mayWearWeight, itemView, findBest,
+  LIGHTS, TORCH_SECONDS, WEIGHTS, CLASS_WEIGHT, JEWELLERY_SLOTS, mayWearWeight, itemView, findBest,
   KINDS, QUALITIES, QUALITY_BONUS, ELEMENTS, EFFECT_MIN_LEVEL, BONUS_QUALITIES, EFFECT_QUALITIES, EFFECT_TEXT, ARMOUR_SLOTS, ALL_SLOTS, SLOT_NAMES, WEAPON_TYPES, SHIELDS,
   CARRY_BASE, MAX_BAGS, SHOTS_PER_SLOT,
   formatMoney, parseMoney, slotsFor, carrySlots, weaponStats, armourValue, qualityWord,

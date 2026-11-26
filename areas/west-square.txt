@@ -159,7 +159,7 @@ light: normal
 terrain: indoors
 exits: east=trainers-row
 shop: Ivas' Goods
-sells: common/small-bag, common/pack, common/dagger, common/club, common/staff, common/leather-cap, common/leather-boots, gear/t5-dagger, gear/t5-staff, gear/t5-bow, gear/t10-dagger, gear/t10-staff, gear/t10-bow, gear/t15-dagger x2, gear/t15-staff x2, gear/t15-bow x2, gear/t20-dagger x2, gear/t20-staff x2, gear/t20-bow x2, gear/t25-dagger x2, gear/t25-staff x2, gear/t25-bow x2, gear/t30-dagger x1, gear/t30-staff x1, gear/t30-bow x1, gear/t35-dagger x1, gear/t35-staff x1, gear/t35-bow x1, gear/t40-dagger x1, gear/t40-staff x1, gear/t40-bow x1
+sells: common/small-bag, common/pack, common/dagger, common/club, common/staff, common/leather-cap, common/leather-boots, common/lantern, common/torch, gear/t5-dagger, gear/t5-staff, gear/t5-bow, gear/t10-dagger, gear/t10-staff, gear/t10-bow, gear/t15-dagger x2, gear/t15-staff x2, gear/t15-bow x2, gear/t20-dagger x2, gear/t20-staff x2, gear/t20-bow x2, gear/t25-dagger x2, gear/t25-staff x2, gear/t25-bow x2, gear/t30-dagger x1, gear/t30-staff x1, gear/t30-bow x1, gear/t35-dagger x1, gear/t35-staff x1, gear/t35-bow x1, gear/t40-dagger x1, gear/t40-staff x1, gear/t40-bow x1
 likes: thing
 refuses: ammo
 description:
@@ -171,7 +171,7 @@ room: gate-lane
 name: Gate Lane
 light: dim
 terrain: city
-exits: south=trainers-row, east=icebreak-powder, west=krakatal-temple
+exits: south=trainers-row, east=icebreak-powder, west=krakatal-temple, north=old-mines/adit
 description:
   A steep lane of worn steps climbing between tall stone houses towards
   Gate Square and the great gates of the hidden city. The buildings

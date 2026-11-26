@@ -459,6 +459,55 @@ open):
     hunts (in the city), Kesh's story "The Stolen Post", and Claude's 6
     additions, with the named mastodon at level 12 rather than 15 (at 15
     no single character could win), back an hour after it dies.
+- **The old mines (levels 15-25), open before drafting (26 November
+  2026).** Settled: levels 15-25, deeper is tougher (critters near the
+  surface, fewer and tougher monsters deeper); entered from an old adit
+  in the lower city, guarded by the miners' guild, with Bogdan Mardelve
+  there; tied to the beastmen working through abandoned mines towards
+  the city; one menhir and one campsite, apart; Claude drafts, the user
+  approves. Fact Claude found: rooms can be marked dark, and dwarves
+  have "Darksight: see in dark rooms without a light", but nothing in
+  the game uses darkness yet. The user's picks:
+  - **Darkness:** "Yes, you need a light": in a dark room without a
+    lantern or torch (or Darksight) you see only "It is pitch dark",
+    can't read or examine, and fight at -20% to hit; lanterns from Ivas'
+    Goods; torches burn out; simulated first.
+  - **The beastmen:** "The first chapter": signs grow deeper down, and at
+    the bottom you find their tunnel breaking into the old workings; a
+    story quest to discover it and hold it, with a named beastman
+    leader; bigger questions left for the beast wastes.
+  - **Size:** "About 20 rooms, 3 depths": upper workings (15-18,
+    critters), middle galleries (19-22), deep workings (23-25, beastmen),
+    by shafts and stairs.
+  - **Quest givers:** "Bogdan Mardelve" and "A blast engineer" (a new
+    person from the blast engineers' guild: old charges, sealing
+    tunnels).
+  - **Where darkness applies:** "Everywhere, fog made dim": every dark
+    room needs a light, but the grey zone's "In the Fog" becomes dim (new
+    players have no lantern); Harg's and Kesh's stories then need a light
+    to read, and their quest text will say so.
+  - **Lights:** "Carry a lantern": a lantern lights the way while you
+    carry it (no slot or hand) and never runs out; torches are cheap and
+    burn out after 30 minutes of use; Ivas sells both.
+  - **Named monster:** "One, at the breach": a named beastman war-leader
+    where their tunnel breaks in, the end of the story quest, with a rare
+    weapon (maybe with an effect, level 25); simulated.
+  - **The adit:** "Up Gate Lane": at the top of Gate Lane, towards Gate
+    Square and the great gates, guild-guarded.
+  - **Quests:** "2 dailies + 2 stories": Bogdan's daily clearing job in
+    the upper workings and the beastmen story (find the breach, hold it,
+    the war-leader); the engineer's daily (recover old charges) and a
+    story (a flooded or collapsing gallery); stories aimed at about
+    levels 20 and 24.
+  - **Danger:** "Like the tundra, harsher deep": up top nothing attacks
+    on sight; in the galleries, single hunters; in the deep workings
+    beastmen attack on sight, still one at a time; simulated first.
+  - **Draft approved (26 November 2026):** "Approve, build it", to
+    `design/old-mines-draft.md` as drafted (darkness everywhere; 20 rooms
+    in three depths; 11 monsters, the war-leader named at level 21;
+    Bogdan's and Radka Icebreak's dailies and stories; Claude's 10
+    additions), built in two halves: darkness and lights first, then the
+    mines and quests.
 - **Still open, for each region's draft:** quest givers and how many
   quests, how much of the beastmen storyline, the tribes (camps, trade,
   who lives there), which ways to the beast wastes get built.

@@ -42,6 +42,8 @@ function fight(player, monsters, rng, opts = {}) {
   let trickUsed = false;
   let quickUsed = false;
   const L = p.level;
+  // Step 9 (draft): fighting in the dark without a light, -20% to hit (opts.dark).
+  const DARK = opts.dark ? -20 : 0;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
   const log = { rounds: 0, stuns: 0, spoiled: 0, crits: 0, zeroSaves: 0 };
   const fx = { bless: 0, armour: 0, inspire: 0, stance: 0, evade: 0, kindle: 0, endure: 0, endureUsed: false };
@@ -63,7 +65,7 @@ function fight(player, monsters, rng, opts = {}) {
   const power = (n) => p.power >= n;
 
   function playerHits(target, weapon, mod, mult, extra = {}) {
-    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0));
+    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK);
     if (!rng.pct(ch)) return false;
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? R.statBonus(p.s.dex) : R.statBonus(p.s.str);
@@ -105,7 +107,7 @@ function fight(player, monsters, rng, opts = {}) {
   function offhand(t) {
     if (!p.offhand || t.hits <= 0) return;
     const off = p.offhand;
-    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0));
+    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK);
     if (rng.pct(ch)) {
       let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) / 2) + p.skillDmg;
       if (rng.pct(R.critChance(p.s.dex, 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }

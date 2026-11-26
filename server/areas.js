@@ -55,6 +55,7 @@
 //   nudges: fight | sneak | talk | pray | study   (grey zone: picking it up nudges the tally)
 //   bonus: str +1, hea +1   (stat bonuses while worn; mastercrafted, rare and unique only)
 //   weight: cloth | light | medium | heavy   (armour for the body; not jewellery)
+//   light: lantern | torch  (a light you carry: lets you see in dark rooms)
 //   effect: fire | frost | lightning   (weapons only: rare or unique, item level 15 or more)
 //   level: <number>         (item level, default 1)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
@@ -136,7 +137,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, weight: null, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, weight: null, light: null, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -198,6 +199,10 @@ function parseArea(text, file) {
             item.bonus[b[1]] = (item.bonus[b[1]] || 0) + Number(b[2]);
             item.bonusLine = n;
           }
+          break;
+        case 'light':
+          if (!ITEMS.LIGHTS.includes(value)) err(n, `Light must be one of: ${ITEMS.LIGHTS.join(', ')}.`);
+          else item.light = value;
           break;
         case 'weight':
           if (!ITEMS.WEIGHTS.includes(value)) err(n, `Weight must be one of: ${ITEMS.WEIGHTS.join(', ')}.`);
@@ -479,7 +484,7 @@ function buildWorld(files, startRoom) {
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
         level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, nudges: t.nudges,
-        bonus: t.bonus, effect: t.effect, weight: t.weight,
+        bonus: t.bonus, effect: t.effect, weight: t.weight, light: t.light,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

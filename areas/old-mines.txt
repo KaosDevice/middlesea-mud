@@ -1,0 +1,381 @@
+# The old mines: the second region of step 9, for levels 15 to 25, in
+# three depths. Claude's draft, approved by the user on 26 November 2026
+# (design/old-mines-draft.md). Entered from the Old Adit at the top of
+# Gate Lane. Nearly every room is dark: bring a light (lanterns and
+# torches at Ivas' Goods), unless you're a dwarf. The Miners' Rest is the
+# campsite; the Deep Stone is the menhir, apart from it, and nothing
+# lives there.
+
+area: old-mines
+name: The old mines
+
+# ---------- The upper workings (levels 15-18) ----------
+
+room: adit
+name: The Old Adit
+light: dim
+terrain: mine
+exits: south=west-square/gate-lane, north=upper-gallery
+description:
+  A tunnel mouth cut square into the rock at the top of Gate Lane, closed
+  by a guild barrier of iron bars with a gate in it. A lamp hangs on a
+  hook, and a slate lists who has gone down and not yet come back. Cold
+  air breathes out of the dark beyond.
+
+room: upper-gallery
+name: The Upper Gallery
+light: dark
+terrain: mine
+exits: south=adit, east=rat-warrens, west=ore-chute, north=timbered-drift
+description:
+  A wide gallery shored with blackened timbers, the first stretch of the
+  old workings. Rails run along the floor, rusted to the sleepers, and
+  side passages lead off east and west.
+
+room: rat-warrens
+name: The Rat Warrens
+light: dark
+terrain: mine
+exits: west=upper-gallery
+description:
+  Side passages gnawed wider than any miner cut them, floored with
+  droppings and shredded sacking. Something has been chewing the props.
+
+room: ore-chute
+name: The Ore Chute
+light: dark
+terrain: mine
+exits: east=upper-gallery, north=miners-rest
+description:
+  A steep stone chute where ore once rattled down to the carts. The walls
+  are honeycombed with holes, and some of the holes are moving.
+
+room: miners-rest
+name: The Miners' Rest
+light: normal
+terrain: mine
+rest: campsite
+exits: south=ore-chute, east=timbered-drift
+description:
+  A side chamber with benches round a cold iron stove, a water barrel,
+  and a guild lamp that someone still keeps filled. Names are scratched
+  into the wall, some of them very old.
+
+room: timbered-drift
+name: The Timbered Drift
+light: dark
+terrain: mine
+exits: south=upper-gallery, west=miners-rest, north=shaft-head
+description:
+  A long, low drift held up by old timbers, some of them sagging badly.
+  Dust sifts down whenever anything moves.
+
+room: shaft-head
+name: The Shaft Head
+light: dark
+terrain: mine
+exits: south=timbered-drift, down=shaft-foot
+description:
+  A great winding wheel stands over a black shaft, its rope long rotted.
+  An iron ladder bolted to the shaft wall goes down into the dark.
+
+# ---------- The middle galleries (levels 18-22) ----------
+
+room: shaft-foot
+name: The Shaft Foot
+light: dark
+terrain: mine
+exits: up=shaft-head, north=long-gallery, east=pump-room
+description:
+  The bottom of the ladder, where water drips steadily from the shaft
+  above into a shallow, rust-red pool.
+
+room: long-gallery
+name: The Long Gallery
+light: dark
+terrain: mine
+exits: south=shaft-foot, west=fungus-gallery, north=collapsed-gallery
+floor: old-charge
+description:
+  A long, straight gallery that swallows sound. Pale scratches run along
+  the walls at shoulder height, and old blasting gear lies where it was
+  dropped.
+
+room: fungus-gallery
+name: The Fungus Gallery
+light: dark
+terrain: mine
+exits: east=long-gallery, south=deep-stone
+floor: old-charge
+description:
+  Old mushroom beds, long abandoned and run wild: pale caps as big as
+  shields, and stalks that glow faintly, not quite enough to see by.
+
+room: deep-stone
+name: The Deep Stone
+light: dark
+terrain: mine
+menhir: yes
+exits: north=fungus-gallery
+description:
+  A natural cavern the miners broke into and left alone. In the middle
+  stands a standing stone, older than the mine, older than the city.
+  Nothing grows here, and nothing has nested here.
+
+room: pump-room
+name: The Pump Room
+light: dark
+terrain: mine
+exits: west=shaft-foot, north=flooded-gallery
+description:
+  An old steam pump fills the room, all pipes, valves and a great iron
+  beam, cold and silent. Notes are chalked on the wall beside the
+  firebox.
+
+room: flooded-gallery
+name: The Flooded Gallery
+light: dark
+terrain: mine
+exits: south=pump-room, west=collapsed-gallery
+description:
+  Black water to the knee and rising, pouring through an old sluice gate
+  that stands open. A brass plaque is fixed beside the gate.
+
+room: collapsed-gallery
+name: The Collapsed Gallery
+light: dark
+terrain: mine
+exits: south=long-gallery, east=flooded-gallery, down=deep-landing
+floor: old-charge
+description:
+  Half the roof has come down here, and the way through is a narrow
+  crawl between fallen slabs. A stair cut in the rock goes down.
+
+# ---------- The deep workings (levels 23-25) ----------
+
+room: deep-landing
+name: The Deep Landing
+light: dark
+terrain: mine
+exits: up=collapsed-gallery, north=claw-gallery, west=sump
+description:
+  The stair ends at a landing where the guild once posted a warning,
+  carved deep in the rock: THESE WORKINGS ARE CLOSED.
+
+room: sump
+name: The Sump
+light: dark
+terrain: mine
+exits: east=deep-landing
+description:
+  A pit of black standing water at the lowest point of the workings.
+  Something big wallows in it.
+
+room: claw-gallery
+name: The Claw Gallery
+light: dark
+terrain: mine
+exits: south=deep-landing, east=old-face
+description:
+  The walls of this gallery are scored with claw marks, and cut over
+  with rows and rows of short tally-marks, all leading east.
+
+room: old-face
+name: The Old Face
+light: dark
+terrain: mine
+exits: west=claw-gallery, north=breach
+description:
+  An abandoned rock face, with picks still wedged in the stone where the
+  last miners left them. Fresh rubble lies everywhere.
+
+room: breach
+name: The Breach
+light: dark
+terrain: mine
+exits: south=old-face, east=beast-tunnel
+description:
+  A rough new tunnel breaks into the old workings from the east, its
+  walls clawed rather than cut. An old survey map is nailed to a prop.
+
+room: beast-tunnel
+name: The Beast Tunnel
+light: dark
+terrain: tunnel
+exits: west=breach
+description:
+  A raw tunnel running east into the dark, clawed through the rock.
+  After a few yards it is choked with rubble from roof to floor. Faint
+  cold air seeps through the cracks.
+
+# ---------- Monsters (approved: nothing hunts in the upper workings) ----------
+
+monster: tunnel-rat
+name: a giant tunnel rat
+level: 15
+flags: animal
+keywords: rat, giant
+spawn: rat-warrens x3, upper-gallery
+description:
+  A rat the size of a dog, scarred and bald in patches, with long yellow
+  teeth.
+
+monster: rock-grub
+name: a rock grub
+level: 16
+flags: animal
+keywords: grub
+spawn: ore-chute x2
+description:
+  A fat, segmented grub as long as a man, grinding through the rock with
+  a ring of stony teeth.
+
+monster: cave-crawler
+name: a cave crawler
+level: 17
+flags: animal
+keywords: crawler
+spawn: timbered-drift x2
+description:
+  A many-legged thing the length of a cart, pale and flat, clinging to
+  the timbers overhead.
+
+monster: gallery-stalker
+name: a gallery stalker
+level: 18
+flags: aggressive, fast, hunter, animal
+keywords: stalker
+spawn: long-gallery
+description:
+  A long, pale, eyeless cat that hunts by sound, its claws clicking on
+  the stone.
+
+monster: fungus-shambler
+name: a fungus shambler
+level: 20
+weak: fire
+keywords: shambler, fungus
+spawn: fungus-gallery x2
+description:
+  A man-shaped heap of fungus and rotten sacking that lurches between the
+  beds, shedding a fine grey dust.
+
+monster: blind-eel
+name: a blind eel
+level: 21
+flags: animal
+resists: lightning
+keywords: eel
+spawn: flooded-gallery
+description:
+  A long, pale eel as thick as a man's leg, coiled in the outflow from
+  the sluice.
+
+monster: deep-crawler
+name: a deep crawler
+level: 22
+flags: aggressive, animal
+keywords: crawler, deep
+spawn: collapsed-gallery
+description:
+  A crawler grown huge in the deep places, black and glistening, that
+  drops from the fallen slabs onto whatever passes.
+
+monster: beastman-scout
+name: a beastman scout
+level: 23
+flags: aggressive, fast, hunter
+weak: fire
+keywords: beastman, scout
+spawn: claw-gallery
+description:
+  A lean beastman with a jackal's head, ears flat, a curved knife in its
+  fist, sniffing the air.
+
+monster: beastman-raider
+name: a beastman raider
+level: 24
+flags: aggressive
+weak: fire
+keywords: beastman, raider
+spawn: old-face
+description:
+  A beastman with a ram's head and curling horns, in scraps of stolen
+  mail, swinging a miner's pick as a weapon.
+
+monster: beastman-brute
+name: a beastman brute
+level: 20
+kind: tough
+weak: fire
+keywords: beastman, brute
+spawn: sump
+description:
+  A hulking beastman with the head of a bull, wallowing in the sump,
+  head and shoulders above the water.
+
+monster: war-leader
+name: the beastman war-leader
+level: 21
+kind: named
+weak: fire
+keywords: war-leader, leader, beastman
+loot: war-cleaver 50%
+spawn: breach
+description:
+  A huge beastman with a boar's head, its tusks capped with iron, in a
+  coat of riveted plates. It stands in the mouth of the tunnel, roaring
+  orders into the dark behind it.
+
+# ---------- Items ----------
+
+item: old-charge
+name: an old blasting charge
+kind: thing
+value: 2 moons
+keywords: charge, blasting, old
+description:
+  A waxed-paper cartridge of blasting powder, old and beaded with sweat.
+  It should be handled very gently.
+
+item: war-cleaver
+name: the war-leader's cleaver
+kind: weapon
+weapon: axe
+level: 25
+quality: rare
+effect: fire
+value: 30 towers
+keywords: cleaver, axe
+description:
+  A heavy, broad-bladed beastman axe, its edge always faintly glowing as
+  if just out of a forge.
+
+item: foremans-ring
+name: Bogdan's foreman's ring
+kind: armour
+slot: finger
+armour: 0
+level: 24
+quality: rare
+bonus: str +3
+value: 15 towers
+keywords: ring, foreman, bogdan
+description:
+  A heavy iron ring stamped with the Mardelve clan's mark and the miners'
+  guild's crossed picks.
+
+item: engineers-gloves
+name: the engineer's gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 1
+level: 20
+quality: rare
+bonus: dex +3
+value: 10 towers
+keywords: gloves, engineer
+description:
+  Close-fitting gloves of fine, scorched leather, made for steady hands
+  near black powder.

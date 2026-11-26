@@ -255,6 +255,29 @@ keywords: shield, kite
 description:
   A tall shield, painted with a clan mark worn half away.
 
+# ---------- Lights (step 9, the old mines; approved 26 November 2026) ----------
+# Carried, not worn: one person's light lights the room for everyone.
+
+item: lantern
+name: a lantern
+kind: thing
+light: lantern
+value: 1 tower
+keywords: lantern, lamp, light
+description:
+  A miner's lantern of brass and thick glass, with a wire handle. It
+  burns steady and never seems to run dry.
+
+item: torch
+name: a torch
+kind: thing
+light: torch
+value: 5 bits
+keywords: torch, light
+description:
+  A pine torch wrapped in pitch-soaked rag. It will burn for half an hour
+  or so in the dark.
+
 # ---------- Potions (build step 6; price approved by the user) ----------
 
 item: healing-draught

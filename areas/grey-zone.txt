@@ -153,9 +153,10 @@ description:
   ahead. Shapes seem to move in it. A waystone carved with words stands
   beside the path.
 
+# Dim, not dark (the user, 26 November 2026): new players have no light.
 room: fog
 name: In the Fog
-light: dark
+light: dim
 terrain: wild
 exits: west=fog-edge, east=west-square/west-square
 description:

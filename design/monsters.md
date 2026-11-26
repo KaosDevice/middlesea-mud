@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-32 monsters in 4 areas.
+43 monsters in 5 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -43,6 +43,22 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a blood-cultist | `near-tundra/blood-cultist` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked | The Abandoned Camp x2 | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
 | a cult priest | `near-tundra/cult-priest` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked | The Sunken Hall | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
 | a frost-web spider | `near-tundra/frost-web-spider` | 14 | ordinary | 72 | 8-14 | 22 / 21 | animal (no coins), weak to fire, resists frost | Web Hollow x2 | none | none | 140 | - |
+
+## The old mines (`areas/old-mines.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a giant tunnel rat | `old-mines/tunnel-rat` | 15 | ordinary | 76 | 8-15 | 23 / 22 | animal (no coins) | The Rat Warrens x3, The Upper Gallery | none | none | 150 | Clear the Warrens |
+| a rock grub | `old-mines/rock-grub` | 16 | ordinary | 80 | 9-16 | 24 / 23 | animal (no coins) | The Ore Chute x2 | none | none | 160 | - |
+| a cave crawler | `old-mines/cave-crawler` | 17 | ordinary | 84 | 9-16 | 25 / 24 | animal (no coins) | The Timbered Drift x2 | none | none | 170 | - |
+| a gallery stalker | `old-mines/gallery-stalker` | 18 | ordinary | 88 | 10-17 | 26 / 25 | attacks on sight, fast, chases you when you flee, animal (no coins) | The Long Gallery | none | none | 180 | - |
+| a beastman brute | `old-mines/beastman-brute` | 20 | tough | 192 | 13-23 | 28 / 27 | waits to be attacked, weak to fire | The Sump | none | 4 silver moons to 1 gold tower, 2 silver moons | 400 | - |
+| a fungus shambler | `old-mines/fungus-shambler` | 20 | ordinary | 96 | 11-19 | 28 / 27 | waits to be attacked, weak to fire | The Fungus Gallery x2 | none | 2 silver moons to 6 silver moons | 200 | - |
+| a blind eel | `old-mines/blind-eel` | 21 | ordinary | 100 | 11-19 | 29 / 28 | animal (no coins), resists lightning | The Flooded Gallery | none | none | 210 | The Drowned Gallery |
+| the beastman war-leader | `old-mines/war-leader` | 21 | named | 300 | 16-28 | 29 / 28 | waits to be attacked, weak to fire | The Breach | the war-leader's cleaver 50% | 1 gold tower, 5 copper bits to 3 gold towers, 1 silver moon, 5 copper bits | 1050 | The Noises Below |
+| a deep crawler | `old-mines/deep-crawler` | 22 | ordinary | 104 | 12-20 | 30 / 29 | attacks on sight, animal (no coins) | The Collapsed Gallery | none | none | 220 | - |
+| a beastman scout | `old-mines/beastman-scout` | 23 | ordinary | 108 | 12-21 | 31 / 30 | attacks on sight, fast, chases you when you flee, weak to fire | The Claw Gallery | none | 2 silver moons, 3 copper bits to 6 silver moons, 9 copper bits | 230 | The Noises Below |
+| a beastman raider | `old-mines/beastman-raider` | 24 | ordinary | 112 | 13-22 | 32 / 31 | attacks on sight, weak to fire | The Old Face | none | 2 silver moons, 4 copper bits to 7 silver moons, 2 copper bits | 240 | - |
 
 ## The proving ground (GM test area) (`areas/proving-ground.txt`)
 
@@ -88,6 +104,17 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a blood-cultist** (`near-tundra/blood-cultist`): A gaunt figure in furs stiff with old blood, red marks daubed on brow and cheeks, muttering to the fire.
 - **a cult priest** (`near-tundra/cult-priest`): A tall figure in a robe of stitched hides, its face painted red to the chin, with a bowl of something dark in one hand.
 - **a frost-web spider** (`near-tundra/frost-web-spider`): A spider as wide as a cart wheel, its body furred white and glittering with rime, hanging motionless in its web.
+- **a giant tunnel rat** (`old-mines/tunnel-rat`): A rat the size of a dog, scarred and bald in patches, with long yellow teeth.
+- **a rock grub** (`old-mines/rock-grub`): A fat, segmented grub as long as a man, grinding through the rock with a ring of stony teeth.
+- **a cave crawler** (`old-mines/cave-crawler`): A many-legged thing the length of a cart, pale and flat, clinging to the timbers overhead.
+- **a gallery stalker** (`old-mines/gallery-stalker`): A long, pale, eyeless cat that hunts by sound, its claws clicking on the stone.
+- **a beastman brute** (`old-mines/beastman-brute`): A hulking beastman with the head of a bull, wallowing in the sump, head and shoulders above the water.
+- **a fungus shambler** (`old-mines/fungus-shambler`): A man-shaped heap of fungus and rotten sacking that lurches between the beds, shedding a fine grey dust.
+- **a blind eel** (`old-mines/blind-eel`): A long, pale eel as thick as a man's leg, coiled in the outflow from the sluice.
+- **the beastman war-leader** (`old-mines/war-leader`): A huge beastman with a boar's head, its tusks capped with iron, in a coat of riveted plates. It stands in the mouth of the tunnel, roaring orders into the dark behind it.
+- **a deep crawler** (`old-mines/deep-crawler`): A crawler grown huge in the deep places, black and glistening, that drops from the fallen slabs onto whatever passes.
+- **a beastman scout** (`old-mines/beastman-scout`): A lean beastman with a jackal's head, ears flat, a curved knife in its fist, sniffing the air.
+- **a beastman raider** (`old-mines/beastman-raider`): A beastman with a ram's head and curling horns, in scraps of stolen mail, swinging a miner's pick as a weapon.
 - **a mine rat** (`proving-ground/rat`): A rat the size of a small cat, grey and scarred, with yellow teeth.
 - **a tundra wolf** (`proving-ground/wolf`): A lean grey wolf with a winter coat coming in, watching you sideways.
 - **a bandit** (`proving-ground/bandit`): A hard-faced woman in patched furs, a cudgel in one hand.

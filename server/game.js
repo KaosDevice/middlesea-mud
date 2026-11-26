@@ -6,6 +6,7 @@ const { pools, isReady, effectiveStats } = require('./characters');
 const { garble, languageName } = require('./languages');
 const { Combat, AREA_RESET_SECONDS } = require('./combat');
 const { Inventory } = require('./inventory');
+const I = require('./items');
 const { Shops } = require('./shops');
 const { Death } = require('./death');
 const { Healing } = require('./healing');
@@ -241,6 +242,7 @@ class Game {
       }
       player.sinceSave += seconds;
       if (changed) player.dirty = true;
+      this.burnTorches(player, seconds);
       if (player.dirty && player.sinceSave >= SAVE_EVERY_SECONDS) {
         player.dirty = false;
         this.save(player);
@@ -343,7 +345,9 @@ class Game {
         return this.quests.task(player, 'sneak') || this.zone.sneak(player);
       }
       case 'pray': return this.quests.task(player, 'pray') || this.zone.pray(player);
-      case 'read': return (rest && this.quests.task(player, 'study', rest)) || this.zone.read(player, rest);
+      case 'read':
+        if (!this.canSee(player)) return player.send('It\'s too dark to read anything. You need a light.');
+        return (rest && this.quests.task(player, 'study', rest)) || this.zone.read(player, rest);
       case 'fast':
         if (/^start\b/i.test(rest)) return this.zone.fastStart(player, rest.replace(/^start\s*/i, ''));
         break;
@@ -354,7 +358,9 @@ class Game {
       case 'drink':
       case 'quaff': return this.healing.drink(player, rest);
       case 'exa':
-      case 'examine': return this.inventory.examine(player, rest);
+      case 'examine':
+        if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
+        return this.inventory.examine(player, rest);
       case 'list': return this.shops.list(player, rest);
       case 'buy': return this.shops.buy(player, rest);
       case 'sell': return this.shops.sell(player, rest);
@@ -388,9 +394,56 @@ class Game {
     return this.moveTo(player, null, `${name} sets off on a long journey.`, j.to, `${name} arrives from a long journey.`);
   }
 
+  // ---------- Darkness (step 9; approved 26 November 2026) ----------
+  // A dark room needs a light: a lantern or a burning torch carried by
+  // anyone there lights it for everyone (Claude's addition, approved).
+  // Dwarves see in the dark (Darksight).
+  carriesLight(ch) {
+    return (ch.inventory || []).some((i) => {
+      const t = this.inventory.t(i);
+      return t && (t.light === 'lantern' || (t.light === 'torch' && (i.burnt || 0) < I.TORCH_SECONDS));
+    });
+  }
+
+  roomIsLit(roomId) {
+    const room = this.rooms[roomId];
+    if (!room || room.light !== 'dark') return true;
+    return [...this.players.values()].some((p) => p.character.room === roomId && this.carriesLight(p.character));
+  }
+
+  canSee(player) {
+    const ch = player.character;
+    return ch.ancestry === 'dwarf' || this.roomIsLit(ch.room);
+  }
+
+  // Torches burn only while their carrier is in a dark room, and only
+  // when they carry no lantern; the first torch burns down first.
+  burnTorches(player, seconds) {
+    const ch = player.character;
+    const room = this.rooms[ch.room];
+    if (!room || room.light !== 'dark') return;
+    const lights = (ch.inventory || []).filter((i) => { const t = this.inventory.t(i); return t && t.light; });
+    if (!lights.length || lights.some((i) => this.inventory.t(i).light === 'lantern')) return;
+    const torch = lights.find((i) => (i.burnt || 0) < I.TORCH_SECONDS);
+    if (!torch) return;
+    torch.burnt = (torch.burnt || 0) + seconds;
+    if (torch.burnt >= I.TORCH_SECONDS) {
+      ch.inventory.splice(ch.inventory.indexOf(torch), 1);
+      player.send('Your torch gutters out.');
+      this.save(player);
+    }
+  }
+
   look(player) {
     const room = this.rooms[player.character.room];
     const exits = DIRECTIONS.filter((d) => room.exits[d]);
+    if (!this.canSee(player)) {
+      const dark = [`It is pitch dark. You can feel your way: exits ${exits.length ? exits.join(', ') : 'none'}.`];
+      if (this.combat.monstersIn(player.character.room).length) dark.push('Something moves in the dark.');
+      if (this.inRoom(player.character.room, player).some((p) => !p.hidden)) dark.push('You hear someone breathing nearby.');
+      dark.push('(You need a light to see here: a lantern or a torch.)');
+      return player.send(dark.join('\n'));
+    }
     // Hidden players aren't seen by others.
     const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
