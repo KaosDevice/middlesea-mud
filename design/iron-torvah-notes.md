@@ -399,6 +399,39 @@ open):
     one); a special on 10% of hits (fire burns 3 rounds; frost chills,
     -20% to hit you, 3 rounds; lightning stuns, the foe loses its next
     attack). Measured in combat-numbers-draft.md, section 22.
+  - **Found while drafting the gear list (25 November 2026;** combat
+    draft, section 23): shop gear alone (good quality, so no stat
+    bonuses) leaves characters far below the tuning: even fights won
+    drop from about 90% to 47-75%. The tuning's assumed stat bonuses
+    (+1 main stats and Health per 5 levels from level 10) are the
+    biggest part of gear. Also: the tuning assumes different armour by
+    class, but nothing stops anyone wearing any armour; and the existing
+    mail shirt (level 5, 2 gold towers) is dearer than an hour-per-tier
+    price would make a level 5 chest piece. The user's picks:
+    - **Stat bonuses:** "Mastercrafted bonuses grow": every mastercrafted
+      armour piece and jewellery item (from drops and quests) carries a
+      bonus that grows with its tier: +1 at levels 10-15, +2 at 20-30, +3
+      at 35-40.
+    - **Armour by class:** "Limit by class": four armour weights; each
+      class may wear its own weight and lighter (warriors and holy
+      warriors heavy, priests medium, rogues and scouts light, mages
+      cloth).
+    - **Prices:** "An hour per main piece": a tier's weapon, and its
+      chest piece, each cost about an hour of hunting; smaller pieces
+      less; a full set is 2-3 hours. (This replaces "About an hour per
+      tier" above.)
+  - **Gear list approved (26 November 2026):** "Approve, even out
+    drops", to `design/gear-draft.md` as drafted (8 tiers with their
+    words; 4 armour weights limited by class; every weapon at every tier;
+    prices; shops and stock; mastercrafted drops; Claude's 7 additions),
+    with the drop chance scaled by tier so each tier gives about 12 drops
+    (about 8% at tier 10 down to 2.7% at 40; tough monsters three times
+    that) instead of a flat 5%.
+  - **Shop lists (26 November 2026):** found while building that "list"
+    ran to about 80 lines at level 20. The user's pick: "Your tier and
+    one below": "list" shows level 1 items plus your own tier and the
+    one below; "list all" shows everything you can use; buying works for
+    anything in "list all".
 - **Still open, for each region's draft:** quest givers and how many
   quests, how much of the beastmen storyline, the tribes (camps, trade,
   who lives there), which ways to the beast wastes get built.

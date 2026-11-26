@@ -40,7 +40,11 @@ function makePlayer(cls, level, opts = {}) {
     s[c.grow[(2 * i) % c.grow.length]]++;
     s[c.grow[(2 * i + 1) % c.grow.length]]++;
   }
-  const gear = Math.max(0, Math.floor((level - 5) / 5)) * (level >= 10 ? 1 : 0);
+  // Gear step (draft) options, all off by default so the approved runs are
+  // unchanged: opts.gearStats (the stat bonus from gear, instead of the
+  // assumption), opts.armour (an armour total), opts.weaponLevel (the
+  // weapon's item level, instead of your level).
+  const gear = opts.gearStats ?? Math.max(0, Math.floor((level - 5) / 5)) * (level >= 10 ? 1 : 0);
   for (const k of new Set([...c.grow, 'hea'])) s[k] += gear;
   const skill = Math.min(20, Math.floor(level / 2));
   const half = Math.floor(level / 2);
@@ -55,9 +59,9 @@ function makePlayer(cls, level, opts = {}) {
     defence: s.dex + skill + half + c.shield + ((cls === 'priest' || (c.holy && opts.holySpiritDefence !== false)) ? Math.max(0, statBonus(s.spi)) : 0),
     skillDmg: Math.floor(skill / 5),
     shield: c.shield > 0,
-    armourRed: Math.floor(c.armour(level) / 4),
-    weapon: weaponAtLevel(opts.weapon || c.weapon, level),
-    offhand: c.offhand ? weaponAtLevel(c.offhand, level) : null,
+    armourRed: Math.floor((opts.armour ?? c.armour(level)) / 4),
+    weapon: weaponAtLevel(opts.weapon || c.weapon, opts.weaponLevel ?? level),
+    offhand: c.offhand ? weaponAtLevel(c.offhand, opts.weaponLevel ?? level) : null,
     hidden: !!opts.hidden,
   };
   p.stam = p.maxStam;

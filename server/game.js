@@ -65,7 +65,7 @@ const HELP = [
   'raise <stat> <stat>: spend a stat raise (every 5 levels): +1 to two different stats.',
   'cast <spell> [target]: cast a spell (cast firebolt rat). Moves use their own word: heavy, bash, aim...',
   'examine <item or monster> (exa): look closely.',
-  'In a shop: list (what it sells), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
+  'In a shop: list (what it sells; list all for older tiers too), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
   'prompt on / prompt off: show or hide the status line.',
   'who: see who is in the world.',
   'help: this list.',
@@ -354,7 +354,7 @@ class Game {
       case 'quaff': return this.healing.drink(player, rest);
       case 'exa':
       case 'examine': return this.inventory.examine(player, rest);
-      case 'list': return this.shops.list(player);
+      case 'list': return this.shops.list(player, rest);
       case 'buy': return this.shops.buy(player, rest);
       case 'sell': return this.shops.sell(player, rest);
       case 'value': return this.shops.value(player, rest);

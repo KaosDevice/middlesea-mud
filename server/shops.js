@@ -85,21 +85,23 @@ class Shops {
   // Find something the shop sells (that you can see) by a word.
   findForSale(shop, word, ch) {
     const inv = this.game.inventory;
-    const w = String(word || '').toLowerCase();
-    const sells = this.visible(shop, ch);
-    return sells.find((e) => inv.templates[e.item].keywords.includes(w))
-      || sells.find((e) => inv.templates[e.item].keywords.some((k) => k.startsWith(w)))
-      || null;
+    return I.findBest(this.visible(shop, ch), (e) => inv.templates[e.item], word);
   }
 
   // ---------- Commands ----------
 
-  list(player) {
+  // "list": level 1 items plus your own tier and the one below; "list
+  // all": everything you can use (the user's pick, 26 November 2026).
+  list(player, rest = '') {
     const here = this.shopHere(player);
     if (!here) return player.send('There\'s no shop here.');
     const { roomId, shop } = here;
     const inv = this.game.inventory;
-    const sells = this.visible(shop, player.character);
+    const all = this.visible(shop, player.character);
+    const tier = Math.floor((player.character.level || 1) / 5) * 5;
+    const near = (e) => { const lv = inv.templates[e.item].level || 1; return lv < 5 || lv >= tier - 5; };
+    const showAll = /^all$/i.test(String(rest).trim());
+    const sells = showAll ? all : all.filter(near);
     if (!sells.length) return player.send(`${cap(shop.name)} has nothing for sale just now.`);
     const lines = [`${cap(shop.name)} sells:`];
     for (const e of sells) {
@@ -110,6 +112,7 @@ class Shops {
       const q = I.qualityWord(t.quality);
       lines.push(`  ${t.name}${q ? ` (${q})` : ''}: ${price}${stock}`);
     }
+    if (sells.length < all.length) lines.push(`(${all.length - sells.length} older items not shown. Type "list all" to see them.)`);
     lines.push(`You have ${I.formatMoney(player.character.coins || 0)}.`);
     return player.send(lines.join('\n'));
   }

@@ -1,0 +1,3152 @@
+# The gear list: every tier's weapons, armour and jewellery (gear step,
+# half B; approved by the user on 26 November 2026, design/gear-draft.md).
+# Written by "npm run make-gear" from the approved formulas: do not edit
+# by hand. Good quality; mastercrafted versions drop from monsters with
+# their own stat bonus. Jewellery is never sold in shops.
+
+area: gear
+name: Gear by tier
+
+item: t5-dagger
+name: a sturdy dagger
+kind: weapon
+weapon: dagger
+level: 5
+value: 1 tower
+keywords: dagger, knife, sturdy
+description:
+  A sharp dagger with a wrapped grip. Plain, solid work from the lower city's forges.
+
+item: t5-sword
+name: a sturdy sword
+kind: weapon
+weapon: sword
+level: 5
+value: 2 towers 5 moons
+keywords: sword, blade, sturdy
+description:
+  A straight, double-edged sword. Plain, solid work from the lower city's forges.
+
+item: t5-axe
+name: a sturdy hand axe
+kind: weapon
+weapon: axe
+level: 5
+value: 2 towers
+keywords: axe, hand axe, sturdy
+description:
+  A hand axe with a bearded head. Plain, solid work from the lower city's forges.
+
+item: t5-mace
+name: a sturdy mace
+kind: weapon
+weapon: mace
+level: 5
+value: 2 towers 5 moons
+keywords: mace, sturdy
+description:
+  A flanged mace on an iron-bound haft. Plain, solid work from the lower city's forges.
+
+item: t5-spear
+name: a sturdy spear
+kind: weapon
+weapon: spear
+level: 5
+value: 2 towers
+keywords: spear, sturdy
+description:
+  A long ash spear with a leaf-shaped head. Plain, solid work from the lower city's forges.
+
+item: t5-greataxe
+name: a sturdy greataxe
+kind: weapon
+weapon: greataxe
+level: 5
+value: 6 towers 5 moons
+keywords: greataxe, axe, sturdy
+description:
+  A two-handed axe with a broad, curved blade. Plain, solid work from the lower city's forges.
+
+item: t5-maul
+name: a sturdy maul
+kind: weapon
+weapon: maul
+level: 5
+value: 6 towers
+keywords: maul, hammer, sturdy
+description:
+  A two-handed hammer with a heavy square head. Plain, solid work from the lower city's forges.
+
+item: t5-staff
+name: a sturdy staff
+kind: weapon
+weapon: staff
+level: 5
+value: 3 moons
+keywords: staff, sturdy
+description:
+  A tall staff shod with metal at both ends. Plain, solid work from the lower city's forges.
+
+item: t5-bow
+name: a sturdy bow
+kind: weapon
+weapon: bow
+level: 5
+value: 3 towers 5 moons
+keywords: bow, sturdy
+description:
+  A recurved bow of horn and wood, with a waxed string. Plain, solid work from the lower city's forges.
+
+item: t5-pistol
+name: a sturdy pistol
+kind: weapon
+weapon: pistol
+level: 5
+value: 16 towers 5 moons
+keywords: pistol, gun, sturdy
+description:
+  A wheel-lock pistol with a brass-capped butt. Plain, solid work from the lower city's forges.
+
+item: t5-arquebus
+name: a sturdy arquebus
+kind: weapon
+weapon: arquebus
+level: 5
+value: 26 towers 5 moons
+keywords: arquebus, gun, sturdy
+description:
+  A long matchlock gun with a forked rest. Plain, solid work from the lower city's forges.
+
+item: t5-blunderbuss
+name: a sturdy blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 5
+value: 23 towers
+keywords: blunderbuss, gun, sturdy
+description:
+  A short gun with a wide, flared muzzle. Plain, solid work from the lower city's forges.
+
+item: t5-heavy-chest
+name: a sturdy breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 4
+level: 5
+value: 2 towers 5 moons
+keywords: breastplate, plate, sturdy
+description:
+  A breastplate of shaped plate over a padded jack. Plain, solid work from the lower city's forges.
+
+item: t5-heavy-legs
+name: a sturdy pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 2
+level: 5
+value: 1 tower 5 moons
+keywords: greaves, sturdy
+description:
+  Plate greaves with articulated knees. Plain, solid work from the lower city's forges.
+
+item: t5-heavy-head
+name: a sturdy helm
+kind: armour
+slot: head
+weight: heavy
+armour: 1
+level: 5
+value: 7 moons
+keywords: helm, helmet, sturdy
+description:
+  A plate helm with a hinged visor. Plain, solid work from the lower city's forges.
+
+item: t5-heavy-hands
+name: a sturdy pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 1
+level: 5
+value: 7 moons
+keywords: gauntlets, sturdy
+description:
+  Plate gauntlets over leather gloves. Plain, solid work from the lower city's forges.
+
+item: t5-heavy-feet
+name: a sturdy pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 1
+level: 5
+value: 7 moons
+keywords: sabatons, boots, sturdy
+description:
+  Plated boots, heavy and loud on stone. Plain, solid work from the lower city's forges.
+
+item: t5-medium-chest
+name: a sturdy mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 3
+level: 5
+value: 2 towers
+keywords: mail, shirt, sturdy
+description:
+  A shirt of riveted rings, heavy on the shoulders. Plain, solid work from the lower city's forges.
+
+item: t5-medium-legs
+name: a sturdy pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 2
+level: 5
+value: 9 moons
+keywords: leggings, mail, sturdy
+description:
+  Mail leggings laced over padded trousers. Plain, solid work from the lower city's forges.
+
+item: t5-medium-head
+name: a sturdy mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 1
+level: 5
+value: 5 moons
+keywords: coif, mail, sturdy
+description:
+  A hood of mail that covers neck and shoulders. Plain, solid work from the lower city's forges.
+
+item: t5-medium-hands
+name: a sturdy pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 1
+level: 5
+value: 5 moons
+keywords: mittens, mail, sturdy
+description:
+  Mail mittens with leather palms. Plain, solid work from the lower city's forges.
+
+item: t5-medium-feet
+name: a sturdy pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 0
+level: 5
+value: 5 moons
+keywords: boots, mail, sturdy
+description:
+  Leather boots with mail sewn over the tops. Plain, solid work from the lower city's forges.
+
+item: t5-light-chest
+name: a sturdy leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 2
+level: 5
+value: 1 tower 5 moons
+keywords: jerkin, leather, sturdy
+description:
+  A jerkin of hardened leather, quiet when you move. Plain, solid work from the lower city's forges.
+
+item: t5-light-legs
+name: a sturdy pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 1
+level: 5
+value: 7 moons
+keywords: breeches, leather, sturdy
+description:
+  Leather breeches, close-fitting and supple. Plain, solid work from the lower city's forges.
+
+item: t5-light-head
+name: a sturdy leather cap
+kind: armour
+slot: head
+weight: light
+armour: 1
+level: 5
+value: 3 moons
+keywords: cap, leather, sturdy
+description:
+  A close leather cap with ear flaps. Plain, solid work from the lower city's forges.
+
+item: t5-light-hands
+name: a sturdy pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 1
+level: 5
+value: 3 moons
+keywords: gloves, leather, sturdy
+description:
+  Thin leather gloves that keep a feel for things. Plain, solid work from the lower city's forges.
+
+item: t5-light-feet
+name: a sturdy pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 1
+level: 5
+value: 3 moons
+keywords: boots, leather, sturdy
+description:
+  Soft-soled leather boots. Plain, solid work from the lower city's forges.
+
+item: t5-cloth-chest
+name: a sturdy robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 1
+level: 5
+value: 9 moons
+keywords: robe, sturdy
+description:
+  A long robe of heavy wool, lined against the cold. Plain, solid work from the lower city's forges.
+
+item: t5-cloth-legs
+name: a sturdy pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 1
+level: 5
+value: 5 moons
+keywords: trousers, sturdy
+description:
+  Quilted trousers stuffed with wool. Plain, solid work from the lower city's forges.
+
+item: t5-cloth-head
+name: a sturdy hood
+kind: armour
+slot: head
+weight: cloth
+armour: 0
+level: 5
+value: 2 moons
+keywords: hood, sturdy
+description:
+  A deep wool hood. Plain, solid work from the lower city's forges.
+
+item: t5-cloth-hands
+name: a sturdy pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 0
+level: 5
+value: 2 moons
+keywords: gloves, wool, sturdy
+description:
+  Fingerless wool gloves. Plain, solid work from the lower city's forges.
+
+item: t5-cloth-feet
+name: a sturdy pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 0
+level: 5
+value: 2 moons
+keywords: shoes, felt, sturdy
+description:
+  Felt shoes with leather soles. Plain, solid work from the lower city's forges.
+
+item: t5-amulet
+name: a sturdy amulet
+kind: armour
+slot: neck
+armour: 0
+level: 5
+value: 1 tower 5 moons
+keywords: amulet, sturdy
+description:
+  An amulet on a fine chain. Plain, solid work from the lower city's forges.
+
+item: t5-ring
+name: a sturdy ring
+kind: armour
+slot: finger
+armour: 0
+level: 5
+value: 1 tower 5 moons
+keywords: ring, sturdy
+description:
+  A heavy ring set with a small stone. Plain, solid work from the lower city's forges.
+
+item: t5-charm
+name: a sturdy charm
+kind: armour
+slot: trinket
+armour: 0
+level: 5
+value: 1 tower 5 moons
+keywords: charm, sturdy
+description:
+  A small carved charm on a thong. Plain, solid work from the lower city's forges.
+
+item: t10-dagger
+name: a fine dagger
+kind: weapon
+weapon: dagger
+level: 10
+value: 1 tower 5 moons
+keywords: dagger, knife, fine
+description:
+  A sharp dagger with a wrapped grip. Good work, carefully finished.
+
+item: t10-sword
+name: a fine sword
+kind: weapon
+weapon: sword
+level: 10
+value: 4 towers
+keywords: sword, blade, fine
+description:
+  A straight, double-edged sword. Good work, carefully finished.
+
+item: t10-axe
+name: a fine hand axe
+kind: weapon
+weapon: axe
+level: 10
+value: 3 towers
+keywords: axe, hand axe, fine
+description:
+  A hand axe with a bearded head. Good work, carefully finished.
+
+item: t10-mace
+name: a fine mace
+kind: weapon
+weapon: mace
+level: 10
+value: 3 towers 5 moons
+keywords: mace, fine
+description:
+  A flanged mace on an iron-bound haft. Good work, carefully finished.
+
+item: t10-spear
+name: a fine spear
+kind: weapon
+weapon: spear
+level: 10
+value: 3 towers
+keywords: spear, fine
+description:
+  A long ash spear with a leaf-shaped head. Good work, carefully finished.
+
+item: t10-greataxe
+name: a fine greataxe
+kind: weapon
+weapon: greataxe
+level: 10
+value: 10 towers
+keywords: greataxe, axe, fine
+description:
+  A two-handed axe with a broad, curved blade. Good work, carefully finished.
+
+item: t10-maul
+name: a fine maul
+kind: weapon
+weapon: maul
+level: 10
+value: 9 towers
+keywords: maul, hammer, fine
+description:
+  A two-handed hammer with a heavy square head. Good work, carefully finished.
+
+item: t10-staff
+name: a fine staff
+kind: weapon
+weapon: staff
+level: 10
+value: 5 moons
+keywords: staff, fine
+description:
+  A tall staff shod with metal at both ends. Good work, carefully finished.
+
+item: t10-bow
+name: a fine bow
+kind: weapon
+weapon: bow
+level: 10
+value: 5 towers
+keywords: bow, fine
+description:
+  A recurved bow of horn and wood, with a waxed string. Good work, carefully finished.
+
+item: t10-pistol
+name: a fine pistol
+kind: weapon
+weapon: pistol
+level: 10
+value: 25 towers 5 moons
+keywords: pistol, gun, fine
+description:
+  A wheel-lock pistol with a brass-capped butt. Good work, carefully finished.
+
+item: t10-arquebus
+name: a fine arquebus
+kind: weapon
+weapon: arquebus
+level: 10
+value: 40 towers 5 moons
+keywords: arquebus, gun, fine
+description:
+  A long matchlock gun with a forked rest. Good work, carefully finished.
+
+item: t10-blunderbuss
+name: a fine blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 10
+value: 35 towers 5 moons
+keywords: blunderbuss, gun, fine
+description:
+  A short gun with a wide, flared muzzle. Good work, carefully finished.
+
+item: t10-heavy-chest
+name: a fine breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 6
+level: 10
+value: 4 towers
+keywords: breastplate, plate, fine
+description:
+  A breastplate of shaped plate over a padded jack. Good work, carefully finished.
+
+item: t10-heavy-legs
+name: a fine pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 4
+level: 10
+value: 2 towers
+keywords: greaves, fine
+description:
+  Plate greaves with articulated knees. Good work, carefully finished.
+
+item: t10-heavy-head
+name: a fine helm
+kind: armour
+slot: head
+weight: heavy
+armour: 2
+level: 10
+value: 1 tower
+keywords: helm, helmet, fine
+description:
+  A plate helm with a hinged visor. Good work, carefully finished.
+
+item: t10-heavy-hands
+name: a fine pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 1
+level: 10
+value: 1 tower
+keywords: gauntlets, fine
+description:
+  Plate gauntlets over leather gloves. Good work, carefully finished.
+
+item: t10-heavy-feet
+name: a fine pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 1
+level: 10
+value: 1 tower
+keywords: sabatons, boots, fine
+description:
+  Plated boots, heavy and loud on stone. Good work, carefully finished.
+
+item: t10-medium-chest
+name: a fine mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 4
+level: 10
+value: 3 towers
+keywords: mail, shirt, fine
+description:
+  A shirt of riveted rings, heavy on the shoulders. Good work, carefully finished.
+
+item: t10-medium-legs
+name: a fine pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 3
+level: 10
+value: 1 tower 5 moons
+keywords: leggings, mail, fine
+description:
+  Mail leggings laced over padded trousers. Good work, carefully finished.
+
+item: t10-medium-head
+name: a fine mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 2
+level: 10
+value: 7 moons
+keywords: coif, mail, fine
+description:
+  A hood of mail that covers neck and shoulders. Good work, carefully finished.
+
+item: t10-medium-hands
+name: a fine pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 1
+level: 10
+value: 7 moons
+keywords: mittens, mail, fine
+description:
+  Mail mittens with leather palms. Good work, carefully finished.
+
+item: t10-medium-feet
+name: a fine pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 1
+level: 10
+value: 7 moons
+keywords: boots, mail, fine
+description:
+  Leather boots with mail sewn over the tops. Good work, carefully finished.
+
+item: t10-light-chest
+name: a fine leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 4
+level: 10
+value: 2 towers
+keywords: jerkin, leather, fine
+description:
+  A jerkin of hardened leather, quiet when you move. Good work, carefully finished.
+
+item: t10-light-legs
+name: a fine pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 2
+level: 10
+value: 1 tower
+keywords: breeches, leather, fine
+description:
+  Leather breeches, close-fitting and supple. Good work, carefully finished.
+
+item: t10-light-head
+name: a fine leather cap
+kind: armour
+slot: head
+weight: light
+armour: 1
+level: 10
+value: 5 moons
+keywords: cap, leather, fine
+description:
+  A close leather cap with ear flaps. Good work, carefully finished.
+
+item: t10-light-hands
+name: a fine pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 1
+level: 10
+value: 5 moons
+keywords: gloves, leather, fine
+description:
+  Thin leather gloves that keep a feel for things. Good work, carefully finished.
+
+item: t10-light-feet
+name: a fine pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 1
+level: 10
+value: 5 moons
+keywords: boots, leather, fine
+description:
+  Soft-soled leather boots. Good work, carefully finished.
+
+item: t10-cloth-chest
+name: a fine robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 1
+level: 10
+value: 1 tower 5 moons
+keywords: robe, fine
+description:
+  A long robe of heavy wool, lined against the cold. Good work, carefully finished.
+
+item: t10-cloth-legs
+name: a fine pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 1
+level: 10
+value: 7 moons
+keywords: trousers, fine
+description:
+  Quilted trousers stuffed with wool. Good work, carefully finished.
+
+item: t10-cloth-head
+name: a fine hood
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 10
+value: 4 moons
+keywords: hood, fine
+description:
+  A deep wool hood. Good work, carefully finished.
+
+item: t10-cloth-hands
+name: a fine pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 0
+level: 10
+value: 4 moons
+keywords: gloves, wool, fine
+description:
+  Fingerless wool gloves. Good work, carefully finished.
+
+item: t10-cloth-feet
+name: a fine pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 0
+level: 10
+value: 4 moons
+keywords: shoes, felt, fine
+description:
+  Felt shoes with leather soles. Good work, carefully finished.
+
+item: t10-amulet
+name: a fine amulet
+kind: armour
+slot: neck
+armour: 0
+level: 10
+value: 2 towers
+keywords: amulet, fine
+description:
+  An amulet on a fine chain. Good work, carefully finished.
+
+item: t10-ring
+name: a fine ring
+kind: armour
+slot: finger
+armour: 0
+level: 10
+value: 2 towers
+keywords: ring, fine
+description:
+  A heavy ring set with a small stone. Good work, carefully finished.
+
+item: t10-charm
+name: a fine charm
+kind: armour
+slot: trinket
+armour: 0
+level: 10
+value: 2 towers
+keywords: charm, fine
+description:
+  A small carved charm on a thong. Good work, carefully finished.
+
+item: t15-dagger
+name: a dwarf-made dagger
+kind: weapon
+weapon: dagger
+level: 15
+value: 1 tower 5 moons
+keywords: dagger, knife, dwarf-made
+description:
+  A sharp dagger with a wrapped grip. Dwarven work, made to last a lifetime underground.
+
+item: t15-sword
+name: a dwarf-made sword
+kind: weapon
+weapon: sword
+level: 15
+value: 4 towers 5 moons
+keywords: sword, blade, dwarf-made
+description:
+  A straight, double-edged sword. Dwarven work, made to last a lifetime underground.
+
+item: t15-axe
+name: a dwarf-made hand axe
+kind: weapon
+weapon: axe
+level: 15
+value: 3 towers 5 moons
+keywords: axe, hand axe, dwarf-made
+description:
+  A hand axe with a bearded head. Dwarven work, made to last a lifetime underground.
+
+item: t15-mace
+name: a dwarf-made mace
+kind: weapon
+weapon: mace
+level: 15
+value: 4 towers
+keywords: mace, dwarf-made
+description:
+  A flanged mace on an iron-bound haft. Dwarven work, made to last a lifetime underground.
+
+item: t15-spear
+name: a dwarf-made spear
+kind: weapon
+weapon: spear
+level: 15
+value: 3 towers 5 moons
+keywords: spear, dwarf-made
+description:
+  A long ash spear with a leaf-shaped head. Dwarven work, made to last a lifetime underground.
+
+item: t15-greataxe
+name: a dwarf-made greataxe
+kind: weapon
+weapon: greataxe
+level: 15
+value: 11 towers
+keywords: greataxe, axe, dwarf-made
+description:
+  A two-handed axe with a broad, curved blade. Dwarven work, made to last a lifetime underground.
+
+item: t15-maul
+name: a dwarf-made maul
+kind: weapon
+weapon: maul
+level: 15
+value: 10 towers
+keywords: maul, hammer, dwarf-made
+description:
+  A two-handed hammer with a heavy square head. Dwarven work, made to last a lifetime underground.
+
+item: t15-staff
+name: a dwarf-made staff
+kind: weapon
+weapon: staff
+level: 15
+value: 5 moons
+keywords: staff, dwarf-made
+description:
+  A tall staff shod with metal at both ends. Dwarven work, made to last a lifetime underground.
+
+item: t15-bow
+name: a dwarf-made bow
+kind: weapon
+weapon: bow
+level: 15
+value: 5 towers 5 moons
+keywords: bow, dwarf-made
+description:
+  A recurved bow of horn and wood, with a waxed string. Dwarven work, made to last a lifetime underground.
+
+item: t15-pistol
+name: a dwarf-made pistol
+kind: weapon
+weapon: pistol
+level: 15
+value: 27 towers 5 moons
+keywords: pistol, gun, dwarf-made
+description:
+  A wheel-lock pistol with a brass-capped butt. Dwarven work, made to last a lifetime underground.
+
+item: t15-arquebus
+name: a dwarf-made arquebus
+kind: weapon
+weapon: arquebus
+level: 15
+value: 44 towers
+keywords: arquebus, gun, dwarf-made
+description:
+  A long matchlock gun with a forked rest. Dwarven work, made to last a lifetime underground.
+
+item: t15-blunderbuss
+name: a dwarf-made blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 15
+value: 38 towers 5 moons
+keywords: blunderbuss, gun, dwarf-made
+description:
+  A short gun with a wide, flared muzzle. Dwarven work, made to last a lifetime underground.
+
+item: t15-heavy-chest
+name: a dwarf-made breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 7
+level: 15
+value: 4 towers 5 moons
+keywords: breastplate, plate, dwarf-made
+description:
+  A breastplate of shaped plate over a padded jack. Dwarven work, made to last a lifetime underground.
+
+item: t15-heavy-legs
+name: a dwarf-made pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 5
+level: 15
+value: 2 towers
+keywords: greaves, dwarf-made
+description:
+  Plate greaves with articulated knees. Dwarven work, made to last a lifetime underground.
+
+item: t15-heavy-head
+name: a dwarf-made helm
+kind: armour
+slot: head
+weight: heavy
+armour: 3
+level: 15
+value: 1 tower
+keywords: helm, helmet, dwarf-made
+description:
+  A plate helm with a hinged visor. Dwarven work, made to last a lifetime underground.
+
+item: t15-heavy-hands
+name: a dwarf-made pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 2
+level: 15
+value: 1 tower
+keywords: gauntlets, dwarf-made
+description:
+  Plate gauntlets over leather gloves. Dwarven work, made to last a lifetime underground.
+
+item: t15-heavy-feet
+name: a dwarf-made pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 2
+level: 15
+value: 1 tower
+keywords: sabatons, boots, dwarf-made
+description:
+  Plated boots, heavy and loud on stone. Dwarven work, made to last a lifetime underground.
+
+item: t15-medium-chest
+name: a dwarf-made mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 6
+level: 15
+value: 3 towers
+keywords: mail, shirt, dwarf-made
+description:
+  A shirt of riveted rings, heavy on the shoulders. Dwarven work, made to last a lifetime underground.
+
+item: t15-medium-legs
+name: a dwarf-made pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 4
+level: 15
+value: 1 tower 5 moons
+keywords: leggings, mail, dwarf-made
+description:
+  Mail leggings laced over padded trousers. Dwarven work, made to last a lifetime underground.
+
+item: t15-medium-head
+name: a dwarf-made mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 2
+level: 15
+value: 8 moons
+keywords: coif, mail, dwarf-made
+description:
+  A hood of mail that covers neck and shoulders. Dwarven work, made to last a lifetime underground.
+
+item: t15-medium-hands
+name: a dwarf-made pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 2
+level: 15
+value: 8 moons
+keywords: mittens, mail, dwarf-made
+description:
+  Mail mittens with leather palms. Dwarven work, made to last a lifetime underground.
+
+item: t15-medium-feet
+name: a dwarf-made pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 1
+level: 15
+value: 8 moons
+keywords: boots, mail, dwarf-made
+description:
+  Leather boots with mail sewn over the tops. Dwarven work, made to last a lifetime underground.
+
+item: t15-light-chest
+name: a dwarf-made leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 4
+level: 15
+value: 2 towers
+keywords: jerkin, leather, dwarf-made
+description:
+  A jerkin of hardened leather, quiet when you move. Dwarven work, made to last a lifetime underground.
+
+item: t15-light-legs
+name: a dwarf-made pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 3
+level: 15
+value: 1 tower
+keywords: breeches, leather, dwarf-made
+description:
+  Leather breeches, close-fitting and supple. Dwarven work, made to last a lifetime underground.
+
+item: t15-light-head
+name: a dwarf-made leather cap
+kind: armour
+slot: head
+weight: light
+armour: 2
+level: 15
+value: 5 moons
+keywords: cap, leather, dwarf-made
+description:
+  A close leather cap with ear flaps. Dwarven work, made to last a lifetime underground.
+
+item: t15-light-hands
+name: a dwarf-made pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 1
+level: 15
+value: 5 moons
+keywords: gloves, leather, dwarf-made
+description:
+  Thin leather gloves that keep a feel for things. Dwarven work, made to last a lifetime underground.
+
+item: t15-light-feet
+name: a dwarf-made pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 1
+level: 15
+value: 5 moons
+keywords: boots, leather, dwarf-made
+description:
+  Soft-soled leather boots. Dwarven work, made to last a lifetime underground.
+
+item: t15-cloth-chest
+name: a dwarf-made robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 2
+level: 15
+value: 1 tower 5 moons
+keywords: robe, dwarf-made
+description:
+  A long robe of heavy wool, lined against the cold. Dwarven work, made to last a lifetime underground.
+
+item: t15-cloth-legs
+name: a dwarf-made pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 1
+level: 15
+value: 8 moons
+keywords: trousers, dwarf-made
+description:
+  Quilted trousers stuffed with wool. Dwarven work, made to last a lifetime underground.
+
+item: t15-cloth-head
+name: a dwarf-made hood
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 15
+value: 4 moons
+keywords: hood, dwarf-made
+description:
+  A deep wool hood. Dwarven work, made to last a lifetime underground.
+
+item: t15-cloth-hands
+name: a dwarf-made pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 0
+level: 15
+value: 4 moons
+keywords: gloves, wool, dwarf-made
+description:
+  Fingerless wool gloves. Dwarven work, made to last a lifetime underground.
+
+item: t15-cloth-feet
+name: a dwarf-made pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 0
+level: 15
+value: 4 moons
+keywords: shoes, felt, dwarf-made
+description:
+  Felt shoes with leather soles. Dwarven work, made to last a lifetime underground.
+
+item: t15-amulet
+name: a dwarf-made amulet
+kind: armour
+slot: neck
+armour: 0
+level: 15
+value: 2 towers
+keywords: amulet, dwarf-made
+description:
+  An amulet on a fine chain. Dwarven work, made to last a lifetime underground.
+
+item: t15-ring
+name: a dwarf-made ring
+kind: armour
+slot: finger
+armour: 0
+level: 15
+value: 2 towers
+keywords: ring, dwarf-made
+description:
+  A heavy ring set with a small stone. Dwarven work, made to last a lifetime underground.
+
+item: t15-charm
+name: a dwarf-made charm
+kind: armour
+slot: trinket
+armour: 0
+level: 15
+value: 2 towers
+keywords: charm, dwarf-made
+description:
+  A small carved charm on a thong. Dwarven work, made to last a lifetime underground.
+
+item: t20-dagger
+name: a guild-marked dagger
+kind: weapon
+weapon: dagger
+level: 20
+value: 2 towers
+keywords: dagger, knife, guild-marked
+description:
+  A sharp dagger with a wrapped grip. It carries the stamp of one of the city's guilds.
+
+item: t20-sword
+name: a guild-marked sword
+kind: weapon
+weapon: sword
+level: 20
+value: 5 towers 5 moons
+keywords: sword, blade, guild-marked
+description:
+  A straight, double-edged sword. It carries the stamp of one of the city's guilds.
+
+item: t20-axe
+name: a guild-marked hand axe
+kind: weapon
+weapon: axe
+level: 20
+value: 4 towers
+keywords: axe, hand axe, guild-marked
+description:
+  A hand axe with a bearded head. It carries the stamp of one of the city's guilds.
+
+item: t20-mace
+name: a guild-marked mace
+kind: weapon
+weapon: mace
+level: 20
+value: 4 towers 5 moons
+keywords: mace, guild-marked
+description:
+  A flanged mace on an iron-bound haft. It carries the stamp of one of the city's guilds.
+
+item: t20-spear
+name: a guild-marked spear
+kind: weapon
+weapon: spear
+level: 20
+value: 4 towers
+keywords: spear, guild-marked
+description:
+  A long ash spear with a leaf-shaped head. It carries the stamp of one of the city's guilds.
+
+item: t20-greataxe
+name: a guild-marked greataxe
+kind: weapon
+weapon: greataxe
+level: 20
+value: 13 towers 5 moons
+keywords: greataxe, axe, guild-marked
+description:
+  A two-handed axe with a broad, curved blade. It carries the stamp of one of the city's guilds.
+
+item: t20-maul
+name: a guild-marked maul
+kind: weapon
+weapon: maul
+level: 20
+value: 12 towers
+keywords: maul, hammer, guild-marked
+description:
+  A two-handed hammer with a heavy square head. It carries the stamp of one of the city's guilds.
+
+item: t20-staff
+name: a guild-marked staff
+kind: weapon
+weapon: staff
+level: 20
+value: 7 moons
+keywords: staff, guild-marked
+description:
+  A tall staff shod with metal at both ends. It carries the stamp of one of the city's guilds.
+
+item: t20-bow
+name: a guild-marked bow
+kind: weapon
+weapon: bow
+level: 20
+value: 6 towers 5 moons
+keywords: bow, guild-marked
+description:
+  A recurved bow of horn and wood, with a waxed string. It carries the stamp of one of the city's guilds.
+
+item: t20-pistol
+name: a guild-marked pistol
+kind: weapon
+weapon: pistol
+level: 20
+value: 33 towers 5 moons
+keywords: pistol, gun, guild-marked
+description:
+  A wheel-lock pistol with a brass-capped butt. It carries the stamp of one of the city's guilds.
+
+item: t20-arquebus
+name: a guild-marked arquebus
+kind: weapon
+weapon: arquebus
+level: 20
+value: 54 towers
+keywords: arquebus, gun, guild-marked
+description:
+  A long matchlock gun with a forked rest. It carries the stamp of one of the city's guilds.
+
+item: t20-blunderbuss
+name: a guild-marked blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 20
+value: 47 towers
+keywords: blunderbuss, gun, guild-marked
+description:
+  A short gun with a wide, flared muzzle. It carries the stamp of one of the city's guilds.
+
+item: t20-heavy-chest
+name: a guild-marked breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 10
+level: 20
+value: 5 towers 5 moons
+keywords: breastplate, plate, guild-marked
+description:
+  A breastplate of shaped plate over a padded jack. It carries the stamp of one of the city's guilds.
+
+item: t20-heavy-legs
+name: a guild-marked pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 6
+level: 20
+value: 2 towers 5 moons
+keywords: greaves, guild-marked
+description:
+  Plate greaves with articulated knees. It carries the stamp of one of the city's guilds.
+
+item: t20-heavy-head
+name: a guild-marked helm
+kind: armour
+slot: head
+weight: heavy
+armour: 4
+level: 20
+value: 1 tower 5 moons
+keywords: helm, helmet, guild-marked
+description:
+  A plate helm with a hinged visor. It carries the stamp of one of the city's guilds.
+
+item: t20-heavy-hands
+name: a guild-marked pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 2
+level: 20
+value: 1 tower 5 moons
+keywords: gauntlets, guild-marked
+description:
+  Plate gauntlets over leather gloves. It carries the stamp of one of the city's guilds.
+
+item: t20-heavy-feet
+name: a guild-marked pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 2
+level: 20
+value: 1 tower 5 moons
+keywords: sabatons, boots, guild-marked
+description:
+  Plated boots, heavy and loud on stone. It carries the stamp of one of the city's guilds.
+
+item: t20-medium-chest
+name: a guild-marked mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 7
+level: 20
+value: 4 towers
+keywords: mail, shirt, guild-marked
+description:
+  A shirt of riveted rings, heavy on the shoulders. It carries the stamp of one of the city's guilds.
+
+item: t20-medium-legs
+name: a guild-marked pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 5
+level: 20
+value: 2 towers
+keywords: leggings, mail, guild-marked
+description:
+  Mail leggings laced over padded trousers. It carries the stamp of one of the city's guilds.
+
+item: t20-medium-head
+name: a guild-marked mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 3
+level: 20
+value: 9 moons
+keywords: coif, mail, guild-marked
+description:
+  A hood of mail that covers neck and shoulders. It carries the stamp of one of the city's guilds.
+
+item: t20-medium-hands
+name: a guild-marked pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 2
+level: 20
+value: 9 moons
+keywords: mittens, mail, guild-marked
+description:
+  Mail mittens with leather palms. It carries the stamp of one of the city's guilds.
+
+item: t20-medium-feet
+name: a guild-marked pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 2
+level: 20
+value: 9 moons
+keywords: boots, mail, guild-marked
+description:
+  Leather boots with mail sewn over the tops. It carries the stamp of one of the city's guilds.
+
+item: t20-light-chest
+name: a guild-marked leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 6
+level: 20
+value: 2 towers 5 moons
+keywords: jerkin, leather, guild-marked
+description:
+  A jerkin of hardened leather, quiet when you move. It carries the stamp of one of the city's guilds.
+
+item: t20-light-legs
+name: a guild-marked pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 4
+level: 20
+value: 1 tower 5 moons
+keywords: breeches, leather, guild-marked
+description:
+  Leather breeches, close-fitting and supple. It carries the stamp of one of the city's guilds.
+
+item: t20-light-head
+name: a guild-marked leather cap
+kind: armour
+slot: head
+weight: light
+armour: 2
+level: 20
+value: 7 moons
+keywords: cap, leather, guild-marked
+description:
+  A close leather cap with ear flaps. It carries the stamp of one of the city's guilds.
+
+item: t20-light-hands
+name: a guild-marked pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 1
+level: 20
+value: 7 moons
+keywords: gloves, leather, guild-marked
+description:
+  Thin leather gloves that keep a feel for things. It carries the stamp of one of the city's guilds.
+
+item: t20-light-feet
+name: a guild-marked pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 1
+level: 20
+value: 7 moons
+keywords: boots, leather, guild-marked
+description:
+  Soft-soled leather boots. It carries the stamp of one of the city's guilds.
+
+item: t20-cloth-chest
+name: a guild-marked robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 2
+level: 20
+value: 2 towers
+keywords: robe, guild-marked
+description:
+  A long robe of heavy wool, lined against the cold. It carries the stamp of one of the city's guilds.
+
+item: t20-cloth-legs
+name: a guild-marked pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 1
+level: 20
+value: 9 moons
+keywords: trousers, guild-marked
+description:
+  Quilted trousers stuffed with wool. It carries the stamp of one of the city's guilds.
+
+item: t20-cloth-head
+name: a guild-marked hood
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 20
+value: 5 moons
+keywords: hood, guild-marked
+description:
+  A deep wool hood. It carries the stamp of one of the city's guilds.
+
+item: t20-cloth-hands
+name: a guild-marked pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 1
+level: 20
+value: 5 moons
+keywords: gloves, wool, guild-marked
+description:
+  Fingerless wool gloves. It carries the stamp of one of the city's guilds.
+
+item: t20-cloth-feet
+name: a guild-marked pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 1
+level: 20
+value: 5 moons
+keywords: shoes, felt, guild-marked
+description:
+  Felt shoes with leather soles. It carries the stamp of one of the city's guilds.
+
+item: t20-amulet
+name: a guild-marked amulet
+kind: armour
+slot: neck
+armour: 0
+level: 20
+value: 2 towers 5 moons
+keywords: amulet, guild-marked
+description:
+  An amulet on a fine chain. It carries the stamp of one of the city's guilds.
+
+item: t20-ring
+name: a guild-marked ring
+kind: armour
+slot: finger
+armour: 0
+level: 20
+value: 2 towers 5 moons
+keywords: ring, guild-marked
+description:
+  A heavy ring set with a small stone. It carries the stamp of one of the city's guilds.
+
+item: t20-charm
+name: a guild-marked charm
+kind: armour
+slot: trinket
+armour: 0
+level: 20
+value: 2 towers 5 moons
+keywords: charm, guild-marked
+description:
+  A small carved charm on a thong. It carries the stamp of one of the city's guilds.
+
+item: t25-dagger
+name: a Hammerfall dagger
+kind: weapon
+weapon: dagger
+level: 25
+value: 2 towers
+keywords: dagger, knife, hammerfall
+description:
+  A sharp dagger with a wrapped grip. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-sword
+name: a Hammerfall sword
+kind: weapon
+weapon: sword
+level: 25
+value: 6 towers
+keywords: sword, blade, hammerfall
+description:
+  A straight, double-edged sword. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-axe
+name: a Hammerfall hand axe
+kind: weapon
+weapon: axe
+level: 25
+value: 4 towers 5 moons
+keywords: axe, hand axe, hammerfall
+description:
+  A hand axe with a bearded head. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-mace
+name: a Hammerfall mace
+kind: weapon
+weapon: mace
+level: 25
+value: 5 towers
+keywords: mace, hammerfall
+description:
+  A flanged mace on an iron-bound haft. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-spear
+name: a Hammerfall spear
+kind: weapon
+weapon: spear
+level: 25
+value: 4 towers 5 moons
+keywords: spear, hammerfall
+description:
+  A long ash spear with a leaf-shaped head. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-greataxe
+name: a Hammerfall greataxe
+kind: weapon
+weapon: greataxe
+level: 25
+value: 14 towers 5 moons
+keywords: greataxe, axe, hammerfall
+description:
+  A two-handed axe with a broad, curved blade. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-maul
+name: a Hammerfall maul
+kind: weapon
+weapon: maul
+level: 25
+value: 13 towers
+keywords: maul, hammer, hammerfall
+description:
+  A two-handed hammer with a heavy square head. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-staff
+name: a Hammerfall staff
+kind: weapon
+weapon: staff
+level: 25
+value: 7 moons
+keywords: staff, hammerfall
+description:
+  A tall staff shod with metal at both ends. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-bow
+name: a Hammerfall bow
+kind: weapon
+weapon: bow
+level: 25
+value: 7 towers 5 moons
+keywords: bow, hammerfall
+description:
+  A recurved bow of horn and wood, with a waxed string. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-pistol
+name: a Hammerfall pistol
+kind: weapon
+weapon: pistol
+level: 25
+value: 36 towers 5 moons
+keywords: pistol, gun, hammerfall
+description:
+  A wheel-lock pistol with a brass-capped butt. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-arquebus
+name: a Hammerfall arquebus
+kind: weapon
+weapon: arquebus
+level: 25
+value: 58 towers
+keywords: arquebus, gun, hammerfall
+description:
+  A long matchlock gun with a forked rest. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-blunderbuss
+name: a Hammerfall blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 25
+value: 51 towers
+keywords: blunderbuss, gun, hammerfall
+description:
+  A short gun with a wide, flared muzzle. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-heavy-chest
+name: a Hammerfall breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 12
+level: 25
+value: 6 towers
+keywords: breastplate, plate, hammerfall
+description:
+  A breastplate of shaped plate over a padded jack. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-heavy-legs
+name: a Hammerfall pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 7
+level: 25
+value: 3 towers
+keywords: greaves, hammerfall
+description:
+  Plate greaves with articulated knees. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-heavy-head
+name: a Hammerfall helm
+kind: armour
+slot: head
+weight: heavy
+armour: 4
+level: 25
+value: 1 tower 5 moons
+keywords: helm, helmet, hammerfall
+description:
+  A plate helm with a hinged visor. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-heavy-hands
+name: a Hammerfall pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 3
+level: 25
+value: 1 tower 5 moons
+keywords: gauntlets, hammerfall
+description:
+  Plate gauntlets over leather gloves. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-heavy-feet
+name: a Hammerfall pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 3
+level: 25
+value: 1 tower 5 moons
+keywords: sabatons, boots, hammerfall
+description:
+  Plated boots, heavy and loud on stone. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-medium-chest
+name: a Hammerfall mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 9
+level: 25
+value: 4 towers
+keywords: mail, shirt, hammerfall
+description:
+  A shirt of riveted rings, heavy on the shoulders. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-medium-legs
+name: a Hammerfall pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 6
+level: 25
+value: 2 towers
+keywords: leggings, mail, hammerfall
+description:
+  Mail leggings laced over padded trousers. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-medium-head
+name: a Hammerfall mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 3
+level: 25
+value: 1 tower
+keywords: coif, mail, hammerfall
+description:
+  A hood of mail that covers neck and shoulders. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-medium-hands
+name: a Hammerfall pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 2
+level: 25
+value: 1 tower
+keywords: mittens, mail, hammerfall
+description:
+  Mail mittens with leather palms. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-medium-feet
+name: a Hammerfall pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 2
+level: 25
+value: 1 tower
+keywords: boots, mail, hammerfall
+description:
+  Leather boots with mail sewn over the tops. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-light-chest
+name: a Hammerfall leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 6
+level: 25
+value: 3 towers
+keywords: jerkin, leather, hammerfall
+description:
+  A jerkin of hardened leather, quiet when you move. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-light-legs
+name: a Hammerfall pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 4
+level: 25
+value: 1 tower 5 moons
+keywords: breeches, leather, hammerfall
+description:
+  Leather breeches, close-fitting and supple. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-light-head
+name: a Hammerfall leather cap
+kind: armour
+slot: head
+weight: light
+armour: 2
+level: 25
+value: 7 moons
+keywords: cap, leather, hammerfall
+description:
+  A close leather cap with ear flaps. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-light-hands
+name: a Hammerfall pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 2
+level: 25
+value: 7 moons
+keywords: gloves, leather, hammerfall
+description:
+  Thin leather gloves that keep a feel for things. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-light-feet
+name: a Hammerfall pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 2
+level: 25
+value: 7 moons
+keywords: boots, leather, hammerfall
+description:
+  Soft-soled leather boots. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-cloth-chest
+name: a Hammerfall robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 3
+level: 25
+value: 2 towers
+keywords: robe, hammerfall
+description:
+  A long robe of heavy wool, lined against the cold. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-cloth-legs
+name: a Hammerfall pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 2
+level: 25
+value: 1 tower
+keywords: trousers, hammerfall
+description:
+  Quilted trousers stuffed with wool. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-cloth-head
+name: a Hammerfall hood
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 25
+value: 5 moons
+keywords: hood, hammerfall
+description:
+  A deep wool hood. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-cloth-hands
+name: a Hammerfall pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 1
+level: 25
+value: 5 moons
+keywords: gloves, wool, hammerfall
+description:
+  Fingerless wool gloves. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-cloth-feet
+name: a Hammerfall pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 0
+level: 25
+value: 5 moons
+keywords: shoes, felt, hammerfall
+description:
+  Felt shoes with leather soles. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-amulet
+name: a Hammerfall amulet
+kind: armour
+slot: neck
+armour: 0
+level: 25
+value: 3 towers
+keywords: amulet, hammerfall
+description:
+  An amulet on a fine chain. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-ring
+name: a Hammerfall ring
+kind: armour
+slot: finger
+armour: 0
+level: 25
+value: 3 towers
+keywords: ring, hammerfall
+description:
+  A heavy ring set with a small stone. It bears the hammer mark of the Hammerfall clan.
+
+item: t25-charm
+name: a Hammerfall charm
+kind: armour
+slot: trinket
+armour: 0
+level: 25
+value: 3 towers
+keywords: charm, hammerfall
+description:
+  A small carved charm on a thong. It bears the hammer mark of the Hammerfall clan.
+
+item: t30-dagger
+name: a deep-forged dagger
+kind: weapon
+weapon: dagger
+level: 30
+value: 2 towers 5 moons
+keywords: dagger, knife, deep-forged
+description:
+  A sharp dagger with a wrapped grip. Forged deep under the mountain, dark and heavy.
+
+item: t30-sword
+name: a deep-forged sword
+kind: weapon
+weapon: sword
+level: 30
+value: 6 towers 5 moons
+keywords: sword, blade, deep-forged
+description:
+  A straight, double-edged sword. Forged deep under the mountain, dark and heavy.
+
+item: t30-axe
+name: a deep-forged hand axe
+kind: weapon
+weapon: axe
+level: 30
+value: 5 towers
+keywords: axe, hand axe, deep-forged
+description:
+  A hand axe with a bearded head. Forged deep under the mountain, dark and heavy.
+
+item: t30-mace
+name: a deep-forged mace
+kind: weapon
+weapon: mace
+level: 30
+value: 6 towers
+keywords: mace, deep-forged
+description:
+  A flanged mace on an iron-bound haft. Forged deep under the mountain, dark and heavy.
+
+item: t30-spear
+name: a deep-forged spear
+kind: weapon
+weapon: spear
+level: 30
+value: 5 towers
+keywords: spear, deep-forged
+description:
+  A long ash spear with a leaf-shaped head. Forged deep under the mountain, dark and heavy.
+
+item: t30-greataxe
+name: a deep-forged greataxe
+kind: weapon
+weapon: greataxe
+level: 30
+value: 17 towers
+keywords: greataxe, axe, deep-forged
+description:
+  A two-handed axe with a broad, curved blade. Forged deep under the mountain, dark and heavy.
+
+item: t30-maul
+name: a deep-forged maul
+kind: weapon
+weapon: maul
+level: 30
+value: 15 towers
+keywords: maul, hammer, deep-forged
+description:
+  A two-handed hammer with a heavy square head. Forged deep under the mountain, dark and heavy.
+
+item: t30-staff
+name: a deep-forged staff
+kind: weapon
+weapon: staff
+level: 30
+value: 8 moons
+keywords: staff, deep-forged
+description:
+  A tall staff shod with metal at both ends. Forged deep under the mountain, dark and heavy.
+
+item: t30-bow
+name: a deep-forged bow
+kind: weapon
+weapon: bow
+level: 30
+value: 8 towers 5 moons
+keywords: bow, deep-forged
+description:
+  A recurved bow of horn and wood, with a waxed string. Forged deep under the mountain, dark and heavy.
+
+item: t30-pistol
+name: a deep-forged pistol
+kind: weapon
+weapon: pistol
+level: 30
+value: 42 towers
+keywords: pistol, gun, deep-forged
+description:
+  A wheel-lock pistol with a brass-capped butt. Forged deep under the mountain, dark and heavy.
+
+item: t30-arquebus
+name: a deep-forged arquebus
+kind: weapon
+weapon: arquebus
+level: 30
+value: 67 towers 5 moons
+keywords: arquebus, gun, deep-forged
+description:
+  A long matchlock gun with a forked rest. Forged deep under the mountain, dark and heavy.
+
+item: t30-blunderbuss
+name: a deep-forged blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 30
+value: 59 towers
+keywords: blunderbuss, gun, deep-forged
+description:
+  A short gun with a wide, flared muzzle. Forged deep under the mountain, dark and heavy.
+
+item: t30-heavy-chest
+name: a deep-forged breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 14
+level: 30
+value: 6 towers 5 moons
+keywords: breastplate, plate, deep-forged
+description:
+  A breastplate of shaped plate over a padded jack. Forged deep under the mountain, dark and heavy.
+
+item: t30-heavy-legs
+name: a deep-forged pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 9
+level: 30
+value: 3 towers 5 moons
+keywords: greaves, deep-forged
+description:
+  Plate greaves with articulated knees. Forged deep under the mountain, dark and heavy.
+
+item: t30-heavy-head
+name: a deep-forged helm
+kind: armour
+slot: head
+weight: heavy
+armour: 5
+level: 30
+value: 1 tower 5 moons
+keywords: helm, helmet, deep-forged
+description:
+  A plate helm with a hinged visor. Forged deep under the mountain, dark and heavy.
+
+item: t30-heavy-hands
+name: a deep-forged pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 3
+level: 30
+value: 1 tower 5 moons
+keywords: gauntlets, deep-forged
+description:
+  Plate gauntlets over leather gloves. Forged deep under the mountain, dark and heavy.
+
+item: t30-heavy-feet
+name: a deep-forged pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 3
+level: 30
+value: 1 tower 5 moons
+keywords: sabatons, boots, deep-forged
+description:
+  Plated boots, heavy and loud on stone. Forged deep under the mountain, dark and heavy.
+
+item: t30-medium-chest
+name: a deep-forged mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 10
+level: 30
+value: 4 towers 5 moons
+keywords: mail, shirt, deep-forged
+description:
+  A shirt of riveted rings, heavy on the shoulders. Forged deep under the mountain, dark and heavy.
+
+item: t30-medium-legs
+name: a deep-forged pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 6
+level: 30
+value: 2 towers 5 moons
+keywords: leggings, mail, deep-forged
+description:
+  Mail leggings laced over padded trousers. Forged deep under the mountain, dark and heavy.
+
+item: t30-medium-head
+name: a deep-forged mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 4
+level: 30
+value: 1 tower
+keywords: coif, mail, deep-forged
+description:
+  A hood of mail that covers neck and shoulders. Forged deep under the mountain, dark and heavy.
+
+item: t30-medium-hands
+name: a deep-forged pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 3
+level: 30
+value: 1 tower
+keywords: mittens, mail, deep-forged
+description:
+  Mail mittens with leather palms. Forged deep under the mountain, dark and heavy.
+
+item: t30-medium-feet
+name: a deep-forged pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 3
+level: 30
+value: 1 tower
+keywords: boots, mail, deep-forged
+description:
+  Leather boots with mail sewn over the tops. Forged deep under the mountain, dark and heavy.
+
+item: t30-light-chest
+name: a deep-forged leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 7
+level: 30
+value: 3 towers 5 moons
+keywords: jerkin, leather, deep-forged
+description:
+  A jerkin of hardened leather, quiet when you move. Forged deep under the mountain, dark and heavy.
+
+item: t30-light-legs
+name: a deep-forged pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 5
+level: 30
+value: 1 tower 5 moons
+keywords: breeches, leather, deep-forged
+description:
+  Leather breeches, close-fitting and supple. Forged deep under the mountain, dark and heavy.
+
+item: t30-light-head
+name: a deep-forged leather cap
+kind: armour
+slot: head
+weight: light
+armour: 3
+level: 30
+value: 8 moons
+keywords: cap, leather, deep-forged
+description:
+  A close leather cap with ear flaps. Forged deep under the mountain, dark and heavy.
+
+item: t30-light-hands
+name: a deep-forged pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 2
+level: 30
+value: 8 moons
+keywords: gloves, leather, deep-forged
+description:
+  Thin leather gloves that keep a feel for things. Forged deep under the mountain, dark and heavy.
+
+item: t30-light-feet
+name: a deep-forged pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 2
+level: 30
+value: 8 moons
+keywords: boots, leather, deep-forged
+description:
+  Soft-soled leather boots. Forged deep under the mountain, dark and heavy.
+
+item: t30-cloth-chest
+name: a deep-forged robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 3
+level: 30
+value: 2 towers 5 moons
+keywords: robe, deep-forged
+description:
+  A long robe of heavy wool, lined against the cold. Forged deep under the mountain, dark and heavy.
+
+item: t30-cloth-legs
+name: a deep-forged pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 2
+level: 30
+value: 1 tower
+keywords: trousers, deep-forged
+description:
+  Quilted trousers stuffed with wool. Forged deep under the mountain, dark and heavy.
+
+item: t30-cloth-head
+name: a deep-forged hood
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 30
+value: 6 moons
+keywords: hood, deep-forged
+description:
+  A deep wool hood. Forged deep under the mountain, dark and heavy.
+
+item: t30-cloth-hands
+name: a deep-forged pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 1
+level: 30
+value: 6 moons
+keywords: gloves, wool, deep-forged
+description:
+  Fingerless wool gloves. Forged deep under the mountain, dark and heavy.
+
+item: t30-cloth-feet
+name: a deep-forged pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 1
+level: 30
+value: 6 moons
+keywords: shoes, felt, deep-forged
+description:
+  Felt shoes with leather soles. Forged deep under the mountain, dark and heavy.
+
+item: t30-amulet
+name: a deep-forged amulet
+kind: armour
+slot: neck
+armour: 0
+level: 30
+value: 3 towers 5 moons
+keywords: amulet, deep-forged
+description:
+  An amulet on a fine chain. Forged deep under the mountain, dark and heavy.
+
+item: t30-ring
+name: a deep-forged ring
+kind: armour
+slot: finger
+armour: 0
+level: 30
+value: 3 towers 5 moons
+keywords: ring, deep-forged
+description:
+  A heavy ring set with a small stone. Forged deep under the mountain, dark and heavy.
+
+item: t30-charm
+name: a deep-forged charm
+kind: armour
+slot: trinket
+armour: 0
+level: 30
+value: 3 towers 5 moons
+keywords: charm, deep-forged
+description:
+  A small carved charm on a thong. Forged deep under the mountain, dark and heavy.
+
+item: t35-dagger
+name: a star-touched dagger
+kind: weapon
+weapon: dagger
+level: 35
+value: 2 towers 5 moons
+keywords: dagger, knife, star-touched
+description:
+  A sharp dagger with a wrapped grip. The metal has a faint glitter, like frost under starlight.
+
+item: t35-sword
+name: a star-touched sword
+kind: weapon
+weapon: sword
+level: 35
+value: 7 towers
+keywords: sword, blade, star-touched
+description:
+  A straight, double-edged sword. The metal has a faint glitter, like frost under starlight.
+
+item: t35-axe
+name: a star-touched hand axe
+kind: weapon
+weapon: axe
+level: 35
+value: 5 towers 5 moons
+keywords: axe, hand axe, star-touched
+description:
+  A hand axe with a bearded head. The metal has a faint glitter, like frost under starlight.
+
+item: t35-mace
+name: a star-touched mace
+kind: weapon
+weapon: mace
+level: 35
+value: 6 towers
+keywords: mace, star-touched
+description:
+  A flanged mace on an iron-bound haft. The metal has a faint glitter, like frost under starlight.
+
+item: t35-spear
+name: a star-touched spear
+kind: weapon
+weapon: spear
+level: 35
+value: 5 towers 5 moons
+keywords: spear, star-touched
+description:
+  A long ash spear with a leaf-shaped head. The metal has a faint glitter, like frost under starlight.
+
+item: t35-greataxe
+name: a star-touched greataxe
+kind: weapon
+weapon: greataxe
+level: 35
+value: 18 towers
+keywords: greataxe, axe, star-touched
+description:
+  A two-handed axe with a broad, curved blade. The metal has a faint glitter, like frost under starlight.
+
+item: t35-maul
+name: a star-touched maul
+kind: weapon
+weapon: maul
+level: 35
+value: 16 towers
+keywords: maul, hammer, star-touched
+description:
+  A two-handed hammer with a heavy square head. The metal has a faint glitter, like frost under starlight.
+
+item: t35-staff
+name: a star-touched staff
+kind: weapon
+weapon: staff
+level: 35
+value: 9 moons
+keywords: staff, star-touched
+description:
+  A tall staff shod with metal at both ends. The metal has a faint glitter, like frost under starlight.
+
+item: t35-bow
+name: a star-touched bow
+kind: weapon
+weapon: bow
+level: 35
+value: 9 towers
+keywords: bow, star-touched
+description:
+  A recurved bow of horn and wood, with a waxed string. The metal has a faint glitter, like frost under starlight.
+
+item: t35-pistol
+name: a star-touched pistol
+kind: weapon
+weapon: pistol
+level: 35
+value: 44 towers 5 moons
+keywords: pistol, gun, star-touched
+description:
+  A wheel-lock pistol with a brass-capped butt. The metal has a faint glitter, like frost under starlight.
+
+item: t35-arquebus
+name: a star-touched arquebus
+kind: weapon
+weapon: arquebus
+level: 35
+value: 71 towers 5 moons
+keywords: arquebus, gun, star-touched
+description:
+  A long matchlock gun with a forked rest. The metal has a faint glitter, like frost under starlight.
+
+item: t35-blunderbuss
+name: a star-touched blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 35
+value: 62 towers 5 moons
+keywords: blunderbuss, gun, star-touched
+description:
+  A short gun with a wide, flared muzzle. The metal has a faint glitter, like frost under starlight.
+
+item: t35-heavy-chest
+name: a star-touched breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 15
+level: 35
+value: 7 towers
+keywords: breastplate, plate, star-touched
+description:
+  A breastplate of shaped plate over a padded jack. The metal has a faint glitter, like frost under starlight.
+
+item: t35-heavy-legs
+name: a star-touched pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 10
+level: 35
+value: 3 towers 5 moons
+keywords: greaves, star-touched
+description:
+  Plate greaves with articulated knees. The metal has a faint glitter, like frost under starlight.
+
+item: t35-heavy-head
+name: a star-touched helm
+kind: armour
+slot: head
+weight: heavy
+armour: 6
+level: 35
+value: 2 towers
+keywords: helm, helmet, star-touched
+description:
+  A plate helm with a hinged visor. The metal has a faint glitter, like frost under starlight.
+
+item: t35-heavy-hands
+name: a star-touched pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 4
+level: 35
+value: 2 towers
+keywords: gauntlets, star-touched
+description:
+  Plate gauntlets over leather gloves. The metal has a faint glitter, like frost under starlight.
+
+item: t35-heavy-feet
+name: a star-touched pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 4
+level: 35
+value: 2 towers
+keywords: sabatons, boots, star-touched
+description:
+  Plated boots, heavy and loud on stone. The metal has a faint glitter, like frost under starlight.
+
+item: t35-medium-chest
+name: a star-touched mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 12
+level: 35
+value: 5 towers
+keywords: mail, shirt, star-touched
+description:
+  A shirt of riveted rings, heavy on the shoulders. The metal has a faint glitter, like frost under starlight.
+
+item: t35-medium-legs
+name: a star-touched pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 8
+level: 35
+value: 2 towers 5 moons
+keywords: leggings, mail, star-touched
+description:
+  Mail leggings laced over padded trousers. The metal has a faint glitter, like frost under starlight.
+
+item: t35-medium-head
+name: a star-touched mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 4
+level: 35
+value: 1 tower
+keywords: coif, mail, star-touched
+description:
+  A hood of mail that covers neck and shoulders. The metal has a faint glitter, like frost under starlight.
+
+item: t35-medium-hands
+name: a star-touched pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 3
+level: 35
+value: 1 tower
+keywords: mittens, mail, star-touched
+description:
+  Mail mittens with leather palms. The metal has a faint glitter, like frost under starlight.
+
+item: t35-medium-feet
+name: a star-touched pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 3
+level: 35
+value: 1 tower
+keywords: boots, mail, star-touched
+description:
+  Leather boots with mail sewn over the tops. The metal has a faint glitter, like frost under starlight.
+
+item: t35-light-chest
+name: a star-touched leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 9
+level: 35
+value: 3 towers 5 moons
+keywords: jerkin, leather, star-touched
+description:
+  A jerkin of hardened leather, quiet when you move. The metal has a faint glitter, like frost under starlight.
+
+item: t35-light-legs
+name: a star-touched pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 5
+level: 35
+value: 2 towers
+keywords: breeches, leather, star-touched
+description:
+  Leather breeches, close-fitting and supple. The metal has a faint glitter, like frost under starlight.
+
+item: t35-light-head
+name: a star-touched leather cap
+kind: armour
+slot: head
+weight: light
+armour: 3
+level: 35
+value: 9 moons
+keywords: cap, leather, star-touched
+description:
+  A close leather cap with ear flaps. The metal has a faint glitter, like frost under starlight.
+
+item: t35-light-hands
+name: a star-touched pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 2
+level: 35
+value: 9 moons
+keywords: gloves, leather, star-touched
+description:
+  Thin leather gloves that keep a feel for things. The metal has a faint glitter, like frost under starlight.
+
+item: t35-light-feet
+name: a star-touched pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 2
+level: 35
+value: 9 moons
+keywords: boots, leather, star-touched
+description:
+  Soft-soled leather boots. The metal has a faint glitter, like frost under starlight.
+
+item: t35-cloth-chest
+name: a star-touched robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 4
+level: 35
+value: 2 towers 5 moons
+keywords: robe, star-touched
+description:
+  A long robe of heavy wool, lined against the cold. The metal has a faint glitter, like frost under starlight.
+
+item: t35-cloth-legs
+name: a star-touched pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 2
+level: 35
+value: 1 tower
+keywords: trousers, star-touched
+description:
+  Quilted trousers stuffed with wool. The metal has a faint glitter, like frost under starlight.
+
+item: t35-cloth-head
+name: a star-touched hood
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 35
+value: 6 moons
+keywords: hood, star-touched
+description:
+  A deep wool hood. The metal has a faint glitter, like frost under starlight.
+
+item: t35-cloth-hands
+name: a star-touched pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 1
+level: 35
+value: 6 moons
+keywords: gloves, wool, star-touched
+description:
+  Fingerless wool gloves. The metal has a faint glitter, like frost under starlight.
+
+item: t35-cloth-feet
+name: a star-touched pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 1
+level: 35
+value: 6 moons
+keywords: shoes, felt, star-touched
+description:
+  Felt shoes with leather soles. The metal has a faint glitter, like frost under starlight.
+
+item: t35-amulet
+name: a star-touched amulet
+kind: armour
+slot: neck
+armour: 0
+level: 35
+value: 3 towers 5 moons
+keywords: amulet, star-touched
+description:
+  An amulet on a fine chain. The metal has a faint glitter, like frost under starlight.
+
+item: t35-ring
+name: a star-touched ring
+kind: armour
+slot: finger
+armour: 0
+level: 35
+value: 3 towers 5 moons
+keywords: ring, star-touched
+description:
+  A heavy ring set with a small stone. The metal has a faint glitter, like frost under starlight.
+
+item: t35-charm
+name: a star-touched charm
+kind: armour
+slot: trinket
+armour: 0
+level: 35
+value: 3 towers 5 moons
+keywords: charm, star-touched
+description:
+  A small carved charm on a thong. The metal has a faint glitter, like frost under starlight.
+
+item: t40-dagger
+name: a Heart-forged dagger
+kind: weapon
+weapon: dagger
+level: 40
+value: 3 towers
+keywords: dagger, knife, heart-forged
+description:
+  A sharp dagger with a wrapped grip. Forged in the heat of the Heart of Fire itself.
+
+item: t40-sword
+name: a Heart-forged sword
+kind: weapon
+weapon: sword
+level: 40
+value: 8 towers
+keywords: sword, blade, heart-forged
+description:
+  A straight, double-edged sword. Forged in the heat of the Heart of Fire itself.
+
+item: t40-axe
+name: a Heart-forged hand axe
+kind: weapon
+weapon: axe
+level: 40
+value: 6 towers
+keywords: axe, hand axe, heart-forged
+description:
+  A hand axe with a bearded head. Forged in the heat of the Heart of Fire itself.
+
+item: t40-mace
+name: a Heart-forged mace
+kind: weapon
+weapon: mace
+level: 40
+value: 7 towers
+keywords: mace, heart-forged
+description:
+  A flanged mace on an iron-bound haft. Forged in the heat of the Heart of Fire itself.
+
+item: t40-spear
+name: a Heart-forged spear
+kind: weapon
+weapon: spear
+level: 40
+value: 6 towers
+keywords: spear, heart-forged
+description:
+  A long ash spear with a leaf-shaped head. Forged in the heat of the Heart of Fire itself.
+
+item: t40-greataxe
+name: a Heart-forged greataxe
+kind: weapon
+weapon: greataxe
+level: 40
+value: 20 towers 5 moons
+keywords: greataxe, axe, heart-forged
+description:
+  A two-handed axe with a broad, curved blade. Forged in the heat of the Heart of Fire itself.
+
+item: t40-maul
+name: a Heart-forged maul
+kind: weapon
+weapon: maul
+level: 40
+value: 18 towers 5 moons
+keywords: maul, hammer, heart-forged
+description:
+  A two-handed hammer with a heavy square head. Forged in the heat of the Heart of Fire itself.
+
+item: t40-staff
+name: a Heart-forged staff
+kind: weapon
+weapon: staff
+level: 40
+value: 1 tower
+keywords: staff, heart-forged
+description:
+  A tall staff shod with metal at both ends. Forged in the heat of the Heart of Fire itself.
+
+item: t40-bow
+name: a Heart-forged bow
+kind: weapon
+weapon: bow
+level: 40
+value: 10 towers 5 moons
+keywords: bow, heart-forged
+description:
+  A recurved bow of horn and wood, with a waxed string. Forged in the heat of the Heart of Fire itself.
+
+item: t40-pistol
+name: a Heart-forged pistol
+kind: weapon
+weapon: pistol
+level: 40
+value: 51 towers 5 moons
+keywords: pistol, gun, heart-forged
+description:
+  A wheel-lock pistol with a brass-capped butt. Forged in the heat of the Heart of Fire itself.
+
+item: t40-arquebus
+name: a Heart-forged arquebus
+kind: weapon
+weapon: arquebus
+level: 40
+value: 82 towers 5 moons
+keywords: arquebus, gun, heart-forged
+description:
+  A long matchlock gun with a forked rest. Forged in the heat of the Heart of Fire itself.
+
+item: t40-blunderbuss
+name: a Heart-forged blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 40
+value: 72 towers
+keywords: blunderbuss, gun, heart-forged
+description:
+  A short gun with a wide, flared muzzle. Forged in the heat of the Heart of Fire itself.
+
+item: t40-heavy-chest
+name: a Heart-forged breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 18
+level: 40
+value: 8 towers
+keywords: breastplate, plate, heart-forged
+description:
+  A breastplate of shaped plate over a padded jack. Forged in the heat of the Heart of Fire itself.
+
+item: t40-heavy-legs
+name: a Heart-forged pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 11
+level: 40
+value: 4 towers
+keywords: greaves, heart-forged
+description:
+  Plate greaves with articulated knees. Forged in the heat of the Heart of Fire itself.
+
+item: t40-heavy-head
+name: a Heart-forged helm
+kind: armour
+slot: head
+weight: heavy
+armour: 7
+level: 40
+value: 2 towers
+keywords: helm, helmet, heart-forged
+description:
+  A plate helm with a hinged visor. Forged in the heat of the Heart of Fire itself.
+
+item: t40-heavy-hands
+name: a Heart-forged pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 4
+level: 40
+value: 2 towers
+keywords: gauntlets, heart-forged
+description:
+  Plate gauntlets over leather gloves. Forged in the heat of the Heart of Fire itself.
+
+item: t40-heavy-feet
+name: a Heart-forged pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 4
+level: 40
+value: 2 towers
+keywords: sabatons, boots, heart-forged
+description:
+  Plated boots, heavy and loud on stone. Forged in the heat of the Heart of Fire itself.
+
+item: t40-medium-chest
+name: a Heart-forged mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 14
+level: 40
+value: 6 towers
+keywords: mail, shirt, heart-forged
+description:
+  A shirt of riveted rings, heavy on the shoulders. Forged in the heat of the Heart of Fire itself.
+
+item: t40-medium-legs
+name: a Heart-forged pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 9
+level: 40
+value: 3 towers
+keywords: leggings, mail, heart-forged
+description:
+  Mail leggings laced over padded trousers. Forged in the heat of the Heart of Fire itself.
+
+item: t40-medium-head
+name: a Heart-forged mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 5
+level: 40
+value: 1 tower 5 moons
+keywords: coif, mail, heart-forged
+description:
+  A hood of mail that covers neck and shoulders. Forged in the heat of the Heart of Fire itself.
+
+item: t40-medium-hands
+name: a Heart-forged pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 3
+level: 40
+value: 1 tower 5 moons
+keywords: mittens, mail, heart-forged
+description:
+  Mail mittens with leather palms. Forged in the heat of the Heart of Fire itself.
+
+item: t40-medium-feet
+name: a Heart-forged pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 3
+level: 40
+value: 1 tower 5 moons
+keywords: boots, mail, heart-forged
+description:
+  Leather boots with mail sewn over the tops. Forged in the heat of the Heart of Fire itself.
+
+item: t40-light-chest
+name: a Heart-forged leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 10
+level: 40
+value: 4 towers
+keywords: jerkin, leather, heart-forged
+description:
+  A jerkin of hardened leather, quiet when you move. Forged in the heat of the Heart of Fire itself.
+
+item: t40-light-legs
+name: a Heart-forged pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 6
+level: 40
+value: 2 towers
+keywords: breeches, leather, heart-forged
+description:
+  Leather breeches, close-fitting and supple. Forged in the heat of the Heart of Fire itself.
+
+item: t40-light-head
+name: a Heart-forged leather cap
+kind: armour
+slot: head
+weight: light
+armour: 4
+level: 40
+value: 1 tower
+keywords: cap, leather, heart-forged
+description:
+  A close leather cap with ear flaps. Forged in the heat of the Heart of Fire itself.
+
+item: t40-light-hands
+name: a Heart-forged pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 2
+level: 40
+value: 1 tower
+keywords: gloves, leather, heart-forged
+description:
+  Thin leather gloves that keep a feel for things. Forged in the heat of the Heart of Fire itself.
+
+item: t40-light-feet
+name: a Heart-forged pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 2
+level: 40
+value: 1 tower
+keywords: boots, leather, heart-forged
+description:
+  Soft-soled leather boots. Forged in the heat of the Heart of Fire itself.
+
+item: t40-cloth-chest
+name: a Heart-forged robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 4
+level: 40
+value: 3 towers
+keywords: robe, heart-forged
+description:
+  A long robe of heavy wool, lined against the cold. Forged in the heat of the Heart of Fire itself.
+
+item: t40-cloth-legs
+name: a Heart-forged pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 3
+level: 40
+value: 1 tower 5 moons
+keywords: trousers, heart-forged
+description:
+  Quilted trousers stuffed with wool. Forged in the heat of the Heart of Fire itself.
+
+item: t40-cloth-head
+name: a Heart-forged hood
+kind: armour
+slot: head
+weight: cloth
+armour: 2
+level: 40
+value: 7 moons
+keywords: hood, heart-forged
+description:
+  A deep wool hood. Forged in the heat of the Heart of Fire itself.
+
+item: t40-cloth-hands
+name: a Heart-forged pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 1
+level: 40
+value: 7 moons
+keywords: gloves, wool, heart-forged
+description:
+  Fingerless wool gloves. Forged in the heat of the Heart of Fire itself.
+
+item: t40-cloth-feet
+name: a Heart-forged pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 1
+level: 40
+value: 7 moons
+keywords: shoes, felt, heart-forged
+description:
+  Felt shoes with leather soles. Forged in the heat of the Heart of Fire itself.
+
+item: t40-amulet
+name: a Heart-forged amulet
+kind: armour
+slot: neck
+armour: 0
+level: 40
+value: 4 towers
+keywords: amulet, heart-forged
+description:
+  An amulet on a fine chain. Forged in the heat of the Heart of Fire itself.
+
+item: t40-ring
+name: a Heart-forged ring
+kind: armour
+slot: finger
+armour: 0
+level: 40
+value: 4 towers
+keywords: ring, heart-forged
+description:
+  A heavy ring set with a small stone. Forged in the heat of the Heart of Fire itself.
+
+item: t40-charm
+name: a Heart-forged charm
+kind: armour
+slot: trinket
+armour: 0
+level: 40
+value: 4 towers
+keywords: charm, heart-forged
+description:
+  A small carved charm on a thong. Forged in the heat of the Heart of Fire itself.

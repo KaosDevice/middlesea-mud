@@ -22,6 +22,11 @@ if (questErrors.length) {
   process.exit(1);
 }
 const files = require('../server/areas').readAreaFiles(dir);
+// The gear list must match its approved formulas.
+if (!require('./make-gear').upToDate()) {
+  console.log('The gear list (areas/gear.txt and the shops\' lists) is out of date. Run: npm run make-gear');
+  process.exit(1);
+}
 // The master monster reference must match the area files.
 if (!require('./monsters').upToDate(files)) {
   console.log('design/monsters.md is out of date. Run: npm run monsters');

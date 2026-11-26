@@ -653,3 +653,28 @@ even. An effect adds roughly 3 to 9 points of win rate on top of a rare
 weapon (more at level 15, less at 35); a weak foe adds 2 to 7 more. The
 simulator's effects are an option that is off unless asked for, so both
 approved fingerprints are unchanged.
+
+## 23. Gear against the tuning, measured (draft, 25 November 2026)
+
+For the gear list (gear step, half B). `node sim/gear.js` (600 fights per
+class build and line; full skill lists; buffs cast first; average win %
+over the 10 builds, lowest build in brackets). "Shop, no bonuses" is a
+character in the tier's good-quality shop gear only (weapon and armour as
+the tuning assumes, but no stat bonuses, since good items are plain);
+"half bonuses" adds jewellery worth +1 main stats and Health per 10
+levels (half the tuning's assumption).
+
+| Level | Tuned: even / hard | Shop, no bonuses | Shop + half bonuses |
+| --- | --- | --- | --- |
+| 15 | 91 (80) / 53 (29) | 75 (46) / 28 (5) | 86 (75) / 39 (20) |
+| 20 | 95 (92) / 72 (63) | 75 (59) / 37 (17) | 89 (83) / 59 (41) |
+| 25 | 90 (77) / 56 (31) | 57 (23) / 21 (4) | 75 (48) / 37 (12) |
+| 30 | 91 (82) / 69 (49) | 57 (32) / 26 (9) | 80 (60) / 51 (23) |
+| 35 | 86 (44) / 64 (9) | 47 (7) / 20 (1) | 71 (18) / 42 (4) |
+| 40 | 90 (36) / 76 (10) | 53 (7) / 27 (1) | 80 (21) / 59 (4) |
+
+Four levels behind (levels 19 to 39 still in the previous tier's gear)
+costs a further 10 to 25 points on top. The stat bonuses the tuning
+assumes (+1 main stats and Health per 5 levels from level 10; +7 each by
+level 40) matter more than anything else in the gear: without them even
+fights at level 25+ drop to about half won.

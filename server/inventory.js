@@ -24,7 +24,7 @@ class Inventory {
   }
 
   t(item) {
-    return this.templates[item.t] || null;
+    return I.itemView(this.templates[item.t] || null, item);
   }
 
   // An item's name, with a count for ammunition and its quality if not "good".
@@ -82,13 +82,10 @@ class Inventory {
     return I.CARRY_BASE + bags.reduce((a, b) => a + b, 0);
   }
 
-  // Find an item by a word, in a list: keywords, or the start of one.
+  // Find an item in a list by what was typed: keywords or name words, or
+  // the start of them ("sword", "fine helm", "ring of strength").
   findIn(list, word) {
-    const w = String(word || '').trim().toLowerCase();
-    if (!w) return null;
-    return list.find((i) => { const t = this.t(i); return t && t.keywords.includes(w); })
-      || list.find((i) => { const t = this.t(i); return t && t.keywords.some((k) => k.startsWith(w)); })
-      || null;
+    return I.findBest(list, (i) => this.t(i), word);
   }
 
   equipped(ch) {
@@ -180,6 +177,10 @@ class Inventory {
     // already wear stays on; the rule applies when putting things on.
     if ((t.level || 1) > (ch.level || 1)) {
       return player.send(`You aren't experienced enough to use ${the(this.name(item))} yet. (It is item level ${t.level}; you are level ${ch.level || 1}.)`);
+    }
+    // Armour weights by class (the user's rule, 26 November 2026).
+    if (t.kind === 'armour' && !I.mayWearWeight(ch.className, t.weight)) {
+      return player.send(`${cap(the(this.name(item)))} is ${t.weight} armour; ${ch.className}s wear ${I.CLASS_WEIGHT[ch.className]} armour or lighter.`);
     }
     if (this.game.combat.inFight(player) && t.kind !== 'weapon') return player.send('Not in the middle of a fight!');
     if (this.game.classes && !this.game.classes.mayWield(ch, t)) return player.send(this.game.classes.godWeaponsText(ch));
@@ -345,7 +346,7 @@ class Inventory {
       const hands = w.place === 'both' || w.twoHanded ? 'two-handed' : 'one-handed';
       lines.push(`A ${hands} ${t.weapon}${w.place === 'ranged' ? ' (ranged)' : ''}: ${w.min}-${w.max} damage${w.firearm ? ', fires every other round and needs shot and powder' : ''}.`);
     }
-    if (t.kind === 'armour') lines.push(`Armour ${I.armourValue(t)}, worn on the ${t.slot}.`);
+    if (t.kind === 'armour') lines.push(`Armour ${I.armourValue(t)}, worn on the ${t.slot}${t.weight ? ` (${t.weight} armour)` : ''}.`);
     if (t.kind === 'shield') lines.push(`A ${t.shield} shield: +${I.SHIELDS[t.shield]} Defence.`);
     if (t.kind === 'bag') lines.push(`Lets you carry ${t.capacity} more items.`);
     if (t.kind === 'potion') lines.push(`Heals ${t.heals} Hits when you "drink" it. In a fight, that costs your attack for the round.`);

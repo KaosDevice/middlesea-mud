@@ -13,6 +13,14 @@ const EFFECT_MIN_LEVEL = 15;
 // Qualities that may carry stat bonuses, and those that may carry effects.
 const BONUS_QUALITIES = ['mastercrafted', 'rare', 'unique'];
 const EFFECT_QUALITIES = ['rare', 'unique'];
+// Armour weights (gear step, half B, approved 26 November 2026). Each
+// class wears its own weight and anything lighter; characters without a
+// class yet may wear any. Jewellery (neck, finger, trinket) has no weight.
+const WEIGHTS = ['cloth', 'light', 'medium', 'heavy'];
+const CLASS_WEIGHT = { mage: 'cloth', rogue: 'light', scout: 'light', priest: 'medium', warrior: 'heavy', 'holy warrior': 'heavy' };
+const JEWELLERY_SLOTS = ['neck', 'finger', 'trinket'];
+const mayWearWeight = (className, weight) => !className || !weight || !CLASS_WEIGHT[className]
+  || WEIGHTS.indexOf(weight) <= WEIGHTS.indexOf(CLASS_WEIGHT[className]);
 // What "examine" says about each effect.
 const EFFECT_TEXT = {
   fire: 'It burns: each hit adds fire damage, and now and then sets the target alight.',
@@ -107,6 +115,45 @@ function carrySlots(t, count = 1) {
   return t.slots || 1;
 }
 
+// One item as the game sees it. Most items are just their template; a
+// dropped mastercrafted item carries its own quality ("q") and bonus
+// ("b"), is worth twice its good version (Claude's addition, approved),
+// and is named for its bonus: "a fine mail shirt of Strength".
+function itemView(t, item) {
+  if (!t || !item || !(item.q || item.b)) return t;
+  const bonus = item.b || t.bonus || {};
+  const stats = Object.keys(bonus);
+  const { STAT_NAMES } = require('./ancestries');
+  return {
+    ...t,
+    quality: item.q || t.quality,
+    bonus,
+    value: item.q === 'mastercrafted' && t.quality !== 'mastercrafted' ? t.value * 2 : t.value,
+    name: stats.length === 1 ? `${t.name} of ${STAT_NAMES[stats[0]]}` : t.name,
+  };
+}
+
+// Finding an item by what the player typed ("sword", "dwarf-made sword",
+// "ring of strength"): every word must be one of its keywords, or a word
+// of its name; failing that, the start of one. Exact matches win.
+// get(x) gives the item as the game sees it (or null).
+function findBest(list, get, text) {
+  const SKIP = ['a', 'an', 'the', 'of', 'pair'];
+  const all = String(text || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  // Little words are ignored ("ring of strength" = "ring strength"),
+  // unless that's all there is.
+  const words = all.filter((w) => !SKIP.includes(w)).length ? all.filter((w) => !SKIP.includes(w)) : all;
+  if (!words.length) return null;
+  const terms = (t) => [...t.keywords, ...t.name.toLowerCase().split(/[\s,]+/).filter((w) => !SKIP.includes(w))];
+  const exact = (t) => words.every((w) => terms(t).includes(w));
+  const prefix = (t) => words.every((w) => terms(t).some((k) => k.startsWith(w)));
+  for (const test of [exact, prefix]) {
+    const hit = list.find((x) => { const t = get(x); return t && test(t); });
+    if (hit) return hit;
+  }
+  return null;
+}
+
 // A weapon's damage after item level and quality.
 function weaponStats(t) {
   const base = WEAPON_TYPES[t.weapon];
@@ -124,6 +171,7 @@ const armourValue = (t) => Math.max(0, (t.armour || 0) + (t.armour ? QUALITY_BON
 const qualityWord = (q) => (q && q !== 'good' ? q : '');
 
 module.exports = {
+  WEIGHTS, CLASS_WEIGHT, JEWELLERY_SLOTS, mayWearWeight, itemView, findBest,
   KINDS, QUALITIES, QUALITY_BONUS, ELEMENTS, EFFECT_MIN_LEVEL, BONUS_QUALITIES, EFFECT_QUALITIES, EFFECT_TEXT, ARMOUR_SLOTS, ALL_SLOTS, SLOT_NAMES, WEAPON_TYPES, SHIELDS,
   CARRY_BASE, MAX_BAGS, SHOTS_PER_SLOT,
   formatMoney, parseMoney, slotsFor, carrySlots, weaponStats, armourValue, qualityWord,

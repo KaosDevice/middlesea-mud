@@ -50,6 +50,7 @@
 //   heals: <number>         (potions only: Hits it restores when drunk)
 //   nudges: fight | sneak | talk | pray | study   (grey zone: picking it up nudges the tally)
 //   bonus: str +1, hea +1   (stat bonuses while worn; mastercrafted, rare and unique only)
+//   weight: cloth | light | medium | heavy   (armour for the body; not jewellery)
 //   effect: fire | frost | lightning   (weapons only: rare or unique, item level 15 or more)
 //   level: <number>         (item level, default 1)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
@@ -129,7 +130,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, weight: null, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -190,6 +191,10 @@ function parseArea(text, file) {
             item.bonus[b[1]] = (item.bonus[b[1]] || 0) + Number(b[2]);
             item.bonusLine = n;
           }
+          break;
+        case 'weight':
+          if (!ITEMS.WEIGHTS.includes(value)) err(n, `Weight must be one of: ${ITEMS.WEIGHTS.join(', ')}.`);
+          else item.weight = value;
           break;
         case 'effect':
           if (!ITEMS.ELEMENTS.includes(value)) err(n, `Effect must be one of: ${ITEMS.ELEMENTS.join(', ')}.`);
@@ -351,6 +356,8 @@ function parseArea(text, file) {
     if (!t.kind) err(t.line, `Item "${t.id}" has no "kind:".`);
     if (t.kind === 'weapon' && !t.weapon) err(t.line, `Weapon "${t.id}" needs a "weapon:" type.`);
     if (t.kind === 'armour' && !t.slot) err(t.line, `Armour "${t.id}" needs a "slot:".`);
+    if (t.kind === 'armour' && t.slot && !ITEMS.JEWELLERY_SLOTS.includes(t.slot) && !t.weight) err(t.line, `Armour "${t.id}" needs a "weight:" (${ITEMS.WEIGHTS.join(', ')}).`);
+    if (t.weight && (t.kind !== 'armour' || ITEMS.JEWELLERY_SLOTS.includes(t.slot))) err(t.line, `Only body armour has a weight ("${t.id}").`);
     if (t.kind === 'shield' && !t.shield) err(t.line, `Shield "${t.id}" needs "shield: small" or "shield: large".`);
     if (t.kind === 'bag' && !t.capacity) err(t.line, `Bag "${t.id}" needs a "capacity:".`);
     if (t.kind === 'potion' && !t.heals) err(t.line, `Potion "${t.id}" needs a "heals:" number.`);
@@ -437,7 +444,7 @@ function buildWorld(files, startRoom) {
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
         level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, nudges: t.nudges,
-        bonus: t.bonus, effect: t.effect,
+        bonus: t.bonus, effect: t.effect, weight: t.weight,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

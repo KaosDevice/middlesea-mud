@@ -111,7 +111,7 @@ function setItemTemplates(templates) {
 function gearBonus(ch) {
   const total = {};
   for (const item of Object.values((ch && ch.equipment) || {})) {
-    const t = item && itemTemplates[item.t];
+    const t = item && require('./items').itemView(itemTemplates[item.t], item);
     for (const [s, n] of Object.entries((t && t.bonus) || {})) total[s] = (total[s] || 0) + n;
   }
   return total;

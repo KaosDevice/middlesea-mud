@@ -23,6 +23,7 @@ item: worn-clothes
 name: worn clothes
 kind: armour
 slot: chest
+weight: cloth
 armour: 0
 value: 2 bits
 keywords: clothes, worn
@@ -193,6 +194,7 @@ item: leather-cap
 name: a leather cap
 kind: armour
 slot: head
+weight: light
 armour: 1
 value: 1 moon 5 bits
 keywords: cap, leather
@@ -203,6 +205,7 @@ item: leather-jerkin
 name: a leather jerkin
 kind: armour
 slot: chest
+weight: light
 armour: 2
 value: 4 moons
 keywords: jerkin, leather
@@ -213,6 +216,7 @@ item: leather-boots
 name: leather boots
 kind: armour
 slot: feet
+weight: light
 armour: 1
 value: 2 moons
 keywords: boots, leather
@@ -223,6 +227,7 @@ item: mail-shirt
 name: a mail shirt
 kind: armour
 slot: chest
+weight: medium
 armour: 4
 level: 5
 value: 2 towers

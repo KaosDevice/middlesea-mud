@@ -23,6 +23,15 @@ const fightName = (m, capital = false) => {
 };
 
 const SPECIAL_CHANCE = 10;
+// Mastercrafted drops (gear step, half B).
+const DROPS_PER_TIER = 12;
+const WEAPON_DROP_PCT = 15;
+// Each class's main stats, as the combat simulator grows them.
+const CLASS_MAIN = {
+  warrior: ['str', 'hea', 'dex'], rogue: ['dex', 'str', 'hea'], scout: ['dex', 'hea', 'str'],
+  mage: ['int', 'hea', 'wil'], priest: ['spi', 'dex', 'hea'], 'holy warrior': ['str', 'spi', 'hea'],
+};
+const { STATS } = require('./ancestries');
 const ELEMENT_WORDS = {
   fire: { hit: 'Flames lick at {m}.', special: '{M} catches fire!' },
   frost: { hit: 'Frost bites into {m}.', special: '{M} is chilled to the bone, and slows.' },
@@ -669,6 +678,39 @@ class Combat {
     return undefined;
   }
 
+  // Mastercrafted drops (gear step, half B; approved 26 November 2026,
+  // design/gear-draft.md, section 6). Monsters of level 5 and up may leave
+  // a mastercrafted item of their tier (level rounded down to 5): the
+  // chance gives about 12 drops while levelling through a tier, tripled
+  // for tough and named monsters. Mostly armour and jewellery, carrying
+  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40) to one stat, three times
+  // in four one of the killer's class's main stats; now and then a weapon
+  // (+1 damage, no bonus). Tier 5 items carry no bonus.
+  dropChance(tier, kind) {
+    let kills = 0;
+    for (let L = tier; L < tier + 5; L++) kills += R.experienceToNext(L) / (10 * L);
+    return Math.min(100, (100 * DROPS_PER_TIER * (kind === 'tough' || kind === 'named' ? 3 : 1)) / kills);
+  }
+
+  mastercraftedDrop(m, killer) {
+    const tier = Math.min(40, Math.floor(m.level / 5) * 5);
+    if (tier < 5) return null;
+    if (!this.rng.pct(this.dropChance(tier, m.kind))) return null;
+    const ids = Object.keys(this.game.inventory.templates).filter((id) => id.startsWith(`gear/t${tier}-`));
+    const kind = this.rng.pct(WEAPON_DROP_PCT) ? 'weapon' : 'armour';
+    const pool = ids.filter((id) => this.game.inventory.templates[id].kind === kind);
+    if (!pool.length) return null;
+    const id = pool[this.rng.range(0, pool.length - 1)];
+    const item = { t: id, q: 'mastercrafted' };
+    const bonus = tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
+    if (bonus && this.game.inventory.templates[id].kind === 'armour') {
+      const main = CLASS_MAIN[killer && killer.character && killer.character.className];
+      const stats = main && this.rng.pct(75) ? main : STATS;
+      item.b = { [stats[this.rng.range(0, stats.length - 1)]]: bonus };
+    }
+    return item;
+  }
+
   monsterDies(m, killer) {
     const room = m.room;
     this.monsters.delete(m);
@@ -682,6 +724,8 @@ class Combat {
       const t = this.templates[m.template] || { loot: [] };
       const coins = m.flags.includes('animal') ? 0 : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
       const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
+      const found = this.mastercraftedDrop(m, killer);
+      if (found) items.push(found);
       const list = this.corpses.get(room) || [];
       list.push({ name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items });
       this.corpses.set(room, list);
