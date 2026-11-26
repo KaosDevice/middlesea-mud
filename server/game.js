@@ -10,6 +10,7 @@ const I = require('./items');
 const { Shops } = require('./shops');
 const { Death } = require('./death');
 const { Healing } = require('./healing');
+const HELP_TOPICS = require('./help');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Quests } = require('./quests');
 const { Classes } = require('./classes');
@@ -34,7 +35,8 @@ const DIR_ALIASES = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 
 const REGEN = { hitsEvery: 8, staminaEvery: 4, powerEvery: 4, restMultiplier: 3 };
 const SAVE_EVERY_SECONDS = 10; // how often regeneration is written to disk
 
-// One command per line, so it reads well on a narrow phone screen too.
+// The full command list ("help commands"); "help" itself shows the help
+// topics (server/help.js). One command per line.
 const HELP = [
   'Commands:',
   'look (l): look around the room you are in.',
@@ -52,7 +54,7 @@ const HELP = [
   'get <item>, get all: pick things up. drop <item>: put it down.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
   'recover: once an hour, move your own corpse to West Square.',
-  'drink <potion>: drink a healing draught. In a fight it costs your attack that round.',
+  'drink <potion>: drink a healing draught or remedy. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit.',
   'stand: get up.',
   'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
@@ -66,13 +68,14 @@ const HELP = [
   'raise <stat> <stat>: spend a stat raise (every 5 levels): +1 to two different stats.',
   'cast <spell> [target]: cast a spell (cast firebolt rat). Moves use their own word: heavy, bash, aim...',
   'examine <item or monster> (exa): look closely.',
-  'In a shop: list (what it sells; list all for older tiers too), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>.',
+  'In a shop: list or trade (what it sells; list all for older tiers too), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>. At a barter shop, prices are in trade goods (help barter).',
+  'talk (in a shop): talk to the shopkeeper. ask <number>: ask what they offered.',
   'Barter: some traders out in the regions (Brannoc, in the tribe lands) take trade goods, not coins. Hides, pelts and tusks from the animals there are trade goods (examine shows it); each counts as one. list shows prices in goods, and buy takes them from your pack.',
   'prompt on / prompt off: show or hide the status line.',
   'travel <place>: some rooms start a journey to another region (look tells you where you can go). The journey is instant and free. travel on its own lists the places from here.',
   'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands.',
   'who: see who is in the world.',
-  'help: this list.',
+  'help (or ?): the help topics. help <topic> (or ? <topic>): one topic. help commands: this list.',
   'quit: leave the world. Your place is saved.',
 ].join('\n');
 
@@ -282,6 +285,8 @@ class Game {
     // Answering the fast-start questions: numbers go to the questionnaire.
     if (this.zone.fastInput(player, text)) return undefined;
     if (text.startsWith("'")) return this.say(player, text.slice(1));
+    // "?" is a shortcut for "help" ("? barter"): the user's addition.
+    if (text.startsWith('?')) return player.send(this.help(player, text.slice(1)));
     const space = text.indexOf(' ');
     const verb = (space === -1 ? text : text.slice(0, space)).toLowerCase();
     const rest = space === -1 ? '' : text.slice(space + 1).trim();
@@ -329,7 +334,7 @@ class Game {
       case 'stand': return this.zone.stand(player);
       case 'talk': {
         const who = rest.replace(/^to\s+/i, '');
-        return this.quests.talk(player, who) || this.zone.talk(player, who);
+        return this.quests.talk(player, who) || this.shops.talk(player, who) || this.zone.talk(player, who);
       }
       case 'accept': return this.quests.accept(player, rest);
       case 'j':
@@ -363,11 +368,13 @@ class Game {
       case 'examine':
         if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
         return this.inventory.examine(player, rest);
-      case 'list': return this.shops.list(player, rest);
+      case 'list':
+      case 'trade': return this.shops.list(player, rest);
+      case 'ask': return this.shops.ask(player, rest);
       case 'buy': return this.shops.buy(player, rest);
       case 'sell': return this.shops.sell(player, rest);
       case 'value': return this.shops.value(player, rest);
-      case 'help': return player.send(player.account.gm ? `${HELP}\n\n${GM_HELP}` : HELP);
+      case 'help': return player.send(this.help(player, rest));
       case 'gm': if (player.account.gm) return this.gm(player, rest); break;
       case 'travel': return this.travel(player, rest);
       case 'quit':
@@ -376,7 +383,18 @@ class Game {
         return player.close();
       default: break;
     }
-    return player.send(`Unknown command "${verb}". Type "help" for a list.`);
+    return player.send(`Unknown command "${verb}". Type "help" (or "?") for the help topics, or "help commands" for every command.`);
+  }
+
+  // "help": the topics; "help <topic>"; "help commands"; "help gm" (GMs).
+  help(player, rest = '') {
+    const word = String(rest).trim().toLowerCase();
+    const gm = Boolean(player.account.gm);
+    if (!word) return HELP_TOPICS.topicList(gm);
+    if (word === 'commands' || word === 'command') return HELP;
+    if (word === 'gm' && gm) return GM_HELP;
+    const topic = HELP_TOPICS.findTopic(word);
+    return topic ? HELP_TOPICS.topicText(topic) : HELP_TOPICS.notFound(word);
   }
 
   // "travel <place>": a described journey to another region, instant and
@@ -449,7 +467,12 @@ class Game {
     // Hidden players aren't seen by others.
     const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
     const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
-    if (room.shop) lines.push(`This is ${room.shop.name}. Type "list" to see what's for sale.`);
+    if (room.shop) {
+      const keeper = this.shops.keeperHere(player);
+      lines.push(keeper
+        ? `This is ${room.shop.name}. Type "list" (or "trade") to see what's for sale, or "talk" to talk to ${keeper.name}.`
+        : `This is ${room.shop.name}. Type "list" (or "trade") to see what's for sale.`);
+    }
     if ((room.journeys || []).length) {
       const words = room.journeys.map((j) => `"travel ${j.word}"`);
       const typed = words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words[words.length - 1]}` : words[0];
@@ -491,6 +514,7 @@ class Game {
     const to = toRoom || this.rooms[from].exits[dir];
     if (leaveMessage && !quiet) this.toRoom(from, leaveMessage, player);
     player.character.room = to;
+    player.shopMenu = null; // a shopkeeper's menu closes when you leave
     this.save(player);
     if (quiet) {
       this.look(player);

@@ -12,7 +12,14 @@
 // of coins. Any trade good counts as one. A weapon or a chest piece costs
 // 5 goods (about an hour of hunting the region's animals), head and legs
 // 3, other armour 2, a potion 1. They don't buy anything for coins.
+//
+// Shopkeepers talk (approved 26 November 2026,
+// design/shopkeeper-talk-draft.md): "talk <name>" (or "talk" in a shop)
+// gives a greeting and a numbered menu from shop-talk.js; "ask <number>"
+// picks from it; the last choice is Trade, the same as "list" (and
+// "trade" works at any shop). Talking never changes prices or stock.
 const I = require('./items');
+const TALK = require('./shop-talk');
 const { currentRoom } = require('./config');
 
 const SELL_SHARE = { normal: 0.25, likes: 0.4, dislikes: 0.1 };
@@ -111,6 +118,45 @@ class Shops {
   findForSale(shop, word, ch) {
     const inv = this.game.inventory;
     return I.findBest(this.visible(shop, ch), (e) => inv.templates[e.item], word);
+  }
+
+  // ---------- Talking ----------
+
+  // The shopkeeper here, if they talk.
+  keeperHere(player) {
+    const here = this.shopHere(player);
+    return here && TALK[here.roomId] ? TALK[here.roomId] : null;
+  }
+
+  // "talk <name>", or "talk" on its own in a shop. Returns false if
+  // there's no shopkeeper here by that name, so others can answer.
+  talk(player, word = '') {
+    const keeper = this.keeperHere(player);
+    if (!keeper) return false;
+    const w = String(word).trim().toLowerCase();
+    if (w && !keeper.keywords.includes(w) && !keeper.name.toLowerCase().split(/\s+/).includes(w)
+      && !keeper.keywords.some((k) => k.startsWith(w))) return false;
+    player.shopMenu = { room: player.character.room };
+    const lines = [keeper.greet];
+    keeper.topics.forEach((t, i) => lines.push(`  ${i + 1}. ${t.label}`));
+    lines.push(`  ${keeper.topics.length + 1}. Trade`, '(Type "ask <number>", or "trade".)');
+    player.send(lines.join('\n'));
+    return true;
+  }
+
+  // "ask <number>": an answer from the menu, while you're still in the shop.
+  ask(player, rest = '') {
+    const keeper = this.keeperHere(player);
+    const menu = player.shopMenu;
+    if (!keeper || !menu || menu.room !== player.character.room) {
+      player.shopMenu = null;
+      return player.send('Talk to someone first ("talk <name>"), then "ask <number>".');
+    }
+    const n = Number(String(rest).trim());
+    const last = keeper.topics.length + 1;
+    if (!Number.isInteger(n) || n < 1 || n > last) return player.send(`Ask which? Type "ask 1" to "ask ${last}".`);
+    if (n === last) return this.list(player);
+    return player.send(keeper.topics[n - 1].text);
   }
 
   // ---------- Commands ----------
@@ -247,4 +293,17 @@ class Shops {
   }
 }
 
-module.exports = { Shops, dayOf, SELL_SHARE, goodsPrice };
+// Problems with shop-talk.js: every entry must be a shop room, with a
+// name, keywords, a greeting and at least one topic.
+function validateTalk(rooms, talk = TALK) {
+  const errors = [];
+  for (const [room, k] of Object.entries(talk)) {
+    if (!rooms[room]) errors.push(`shop-talk: "${room}" isn't a room.`);
+    else if (!rooms[room].shop) errors.push(`shop-talk: "${room}" isn't a shop.`);
+    if (!k.name || !Array.isArray(k.keywords) || !k.keywords.length || !k.greet) errors.push(`shop-talk: "${room}" needs a name, keywords and a greeting.`);
+    if (!Array.isArray(k.topics) || !k.topics.length || k.topics.some((t) => !t.label || !t.text)) errors.push(`shop-talk: "${room}" needs topics, each with a label and text.`);
+  }
+  return errors;
+}
+
+module.exports = { Shops, dayOf, SELL_SHARE, goodsPrice, validateTalk };

@@ -10,6 +10,7 @@ const { Accounts } = require('./accounts');
 const { Game } = require('./game');
 const { GameError } = require('./errors');
 const { loadWorld, formatError } = require('./areas');
+const { guideHtml } = require('./help');
 const { STATS, STAT_NAMES, LANGUAGES, ANCESTRIES } = require('./ancestries');
 const { isReady, BASE, POINTS, MIN, MAX_AT_CREATION } = require('./characters');
 const config = require('./config');
@@ -202,6 +203,11 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
     const url = new URL(req.url, 'http://localhost');
     try {
       if (url.pathname.startsWith('/api/')) return await api(req, res, url);
+      // The player guide, built from the same text as "help <topic>".
+      if (req.method === 'GET' && (url.pathname === '/guide' || url.pathname === '/guide/')) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        return res.end(guideHtml());
+      }
       const file = PUBLIC_FILES[url.pathname];
       if (req.method !== 'GET' || !file) return json(res, 404, { error: 'Not found.' });
       const body = fs.readFileSync(path.join(__dirname, '..', 'public', file[0]));

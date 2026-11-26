@@ -177,6 +177,32 @@ the end of section 3).
     `node sim/tribe-lands.js`. Tests: `test/step9-tribes.test.js` (249 in
     all). Browser-checked at desktop size (journey, Mirka, Brannoc's list
     and a trade, a cave bear attacking on sight).
+- **Travel and barter hints** (`ceb2f32`; the user: "All of them"): the
+  room line names every journey; the Tundra's Edge and Kesh point to the
+  tribe lands; help explains travel and barter.
+- **Player help** (notes 7.5; approved in `design/player-help-draft.md`):
+  `help` (or `?`, the user's addition) lists 15 topics, `help <topic>`
+  (or `? <topic>`) shows one (found by its id or
+  words, e.g. "help barter", "help dark"), `help commands` the full
+  command list, `help gm` the GM commands (GMs only). The game serves
+  the same text as one page at `/guide`, linked from the top of the game
+  page. Text in `server/help-topics.js` (plain data; edit it there),
+  code in `server/help.js`. Tests: `test/help.test.js` (257 in all),
+  including one that fails if the guide names a command the game
+  doesn't have. **When a region is built, add it to the "travel" topic
+  and to the "Journeys so far" line in `help commands`.**
+- **Talking to shopkeepers** (notes, end of section 3, "Talking to
+  Brannoc"; approved in `design/shopkeeper-talk-draft.md`): all seven
+  shopkeepers (Ivas, Ondra Broznez, Zora Pell, Taras Icebreak, Milena
+  Kos, the quartermaster, Brannoc) answer `talk <name>` (or `talk` in a
+  shop) with a greeting and a numbered menu; `ask <number>` picks one
+  (the menu closes when you leave); the last choice is Trade; `trade` =
+  `list` at any shop. Town news is late ships held up by storms and
+  early ice (the user: "too much reliance on airship"); the deep ice
+  only from Brannoc. Words in `server/shop-talk.js` (checked by
+  `npm run check-areas`); tests `test/shop-talk.test.js` (263 in all).
+  The guide link sits under the login form and the command box (the
+  user's choice).
 - **Next: the beast wastes** (levels 30 to 40), questions then a draft for
   the user's approval (which ways in get built: round by the tundra,
   through the old mines' Beast Tunnel, by sea, or down the east wall).
@@ -317,6 +343,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - `design/near-tundra-draft.md`: the near tundra as approved.
 - `design/old-mines-draft.md`: darkness and the old mines as approved.
 - `design/tribe-lands-draft.md`: the tribe lands and barter as approved.
+- `design/player-help-draft.md`: the player help as approved.
+- `design/shopkeeper-talk-draft.md`: talking to shopkeepers as approved.
 - `design/quests-draft.md`: step 8 half B as approved (rooms, monsters,
   quest text, rewards, simulator results).
 - `server/`: the game. `index.js` web server; `game.js` commands;
@@ -326,6 +354,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `zone-script.js` (the grey zone); `classes.js`, `class-data.js`,
   `skills.js` (classes and their skills); `raises.js`; `stealth.js`;
   `quests.js` and `quest-script.js` (quests, givers, the journal);
+  `help.js` and `help-topics.js` (help topics and the /guide page);
+  `shop-talk.js` (what shopkeepers say);
   `areas.js` (area-file reader, format at the top); `accounts.js`,
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
   `config.js` (start room, arrival room, first menhir, starting kit,
@@ -341,7 +371,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter` and `step9-tribes`, 249 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help` and `shop-talk`, 263 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
@@ -415,6 +445,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-48669d6.txt`). Verify by downloading both, comparing checksums,
+`README-ceb2f32.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.

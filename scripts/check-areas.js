@@ -21,6 +21,13 @@ if (questErrors.length) {
   for (const e of questErrors) console.log(`  ${e}`);
   process.exit(1);
 }
+// What shopkeepers say must belong to real shops.
+const talkErrors = require('../server/shops').validateTalk(rooms);
+if (talkErrors.length) {
+  console.log(`Found ${talkErrors.length} problem(s) in what shopkeepers say:`);
+  for (const e of talkErrors) console.log(`  ${e}`);
+  process.exit(1);
+}
 const files = require('../server/areas').readAreaFiles(dir);
 // The gear list must match its approved formulas.
 if (!require('./make-gear').upToDate()) {

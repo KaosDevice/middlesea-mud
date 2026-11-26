@@ -16,6 +16,8 @@ main {
   height: 100dvh;
 }
 h1 { margin: 4px 0 12px; font-size: 1.4rem; color: #e8b86a; }
+.guide-link { margin: 16px 0 4px; font-size: 0.85rem; color: #a9a49a; }
+.guide-link a { color: #9cc3e6; }
 label { display: block; margin: 8px 0; }
 input {
   display: block;

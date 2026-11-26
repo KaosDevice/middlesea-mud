@@ -564,6 +564,36 @@ open):
     journey in the room hint; a line in the Tundra's Edge description;
     Kesh mentioning the tribe lands; a travel explainer in help; a barter
     line in help. The user's pick: "All of them".
+  - **Talking to Brannoc, open (26 November 2026).** The user: "why
+    can't you also talk to Brannoc? Have a conversation option and a
+    trade option." Fact Claude found: shopkeepers aren't people in the
+    game; a shop is a room with a "shop:" line, and only quest givers
+    (and mentors) answer "talk". The same is true of every city
+    shopkeeper (Ivas, Ondra Broznez, Zora Pell, Taras Icebreak, Milena
+    Kos, the quartermaster). Not yet decided (all open):
+    The user's picks:
+    - **What "talk" does:** "A numbered menu": a greeting and a few
+      numbered choices (things to ask about, and Trade, which shows the
+      shop's list).
+    - **Who:** "Every shopkeeper": Brannoc and the city shopkeepers (Ivas,
+      Ondra Broznez, Zora Pell, Taras Icebreak, Milena Kos, the grey
+      zone's quartermaster), the same system for all.
+    - **What they talk about** (user's words): "deep ice tundra only, in
+      town the delayed air ship, worry about ice in the bay, etc."
+    - **"trade":** "Yes, "trade" = "list"": at any shop, "trade" shows
+      what it sells, the same as "list".
+    - **Draft written (26 November 2026):**
+      `design/shopkeeper-talk-draft.md` (7 shopkeepers, their menus and
+      lines, Claude's 8 additions).
+    - **The user's correction to the draft (26 November 2026):** "too much
+      reliance on airship, not everything comes in on it, there is plenty
+      of regular shipping, early ice/winter storms delays arrival of
+      regular ships too." The lines were reworked: late ordinary ships,
+      held up by early ice and winter storms; the airship only mentioned
+      in passing.
+    - **Draft approved (26 November 2026):** "Approve, build it", to
+      `design/shopkeeper-talk-draft.md` as reworked, with Claude's 8
+      additions.
 - **Still open, for each region's draft:** quest givers and how many
   quests, how much of the beastmen storyline, the tribes (camps, trade,
   who lives there), which ways to the beast wastes get built.
@@ -1345,3 +1375,45 @@ Square and tribe lands aren't built (step 9). Not yet decided (all open):
   done.
 - **Test characters:** two. One has GM cheats turned on; the other plays by
   the rules, to find limits and bugs.
+
+### 7.5 Help for players
+
+**Open before the player help (26 November 2026).** The user asked
+whether there is a player-facing help document or system. Facts Claude
+found: the only help is the in-game "help" command, one flat list of
+about 35 command lines (server/game.js, HELP), plus hints where they're
+needed (the cot, shop rooms, travel lines, quest offers) and the grey
+zone's mentors; "help <topic>" doesn't exist (it prints the whole list);
+ideas such as classes and gods, stats and raises, death and menhirs,
+darkness, gear levels and quality, money, regions and barter are never
+explained; there is no page or document outside the game, and the web
+page has no help link; a few lines are out of date (drink names only the
+healing draught). The handoff says the grey zone itself is never
+explained. The user said to start ("Yes, start"). The user's picks:
+- **What form:** "Both, from one text": in-game "help <topic>" pages and
+  a readable player guide, both built from the same source file so they
+  never drift apart.
+- **Where the guide lives:** "Served by the game": a page at /guide on
+  the game's own web server, with a link on the login page.
+- **How much it reveals:** "Rules + where to go": commands and rules
+  (classes, gods, stats, death, darkness, gear, money, barter), plus the
+  regions, their levels and how to reach them; no quest or monster
+  details; the grey zone stays unexplained.
+- **Voice:** "Plain, a little flavour": plain English friends can follow,
+  with a few Iron Torvah touches where they fit.
+- **Which topics, and who writes them:** "Yes, draft it", to Claude's
+  offer of a draft for approval (`design/player-help-draft.md`: the topic
+  list, each topic's text, how one file feeds both, Claude's additions
+  listed separately).
+- **Draft written (26 November 2026):** `design/player-help-draft.md`
+  (15 topics, how one file feeds both, Claude's 8 additions).
+- **Draft approved (26 November 2026):** "Approve, build it", to
+  `design/player-help-draft.md` as drafted, with Claude's 8 additions.
+- **The user's addition (26 November 2026, asked in a side session and
+  passed on):** "Yes, add ?": "?" is a shortcut for "help" from any
+  prompt ("?" = help, "? barter" = help barter), mentioned in the help
+  text and topic 1, and covered by the help tests.
+- **Where the guide link sits (26 November 2026):** the user: "Player's
+  Guide should be under all the login in stuff on the front page not
+  above it". Moved to the bottom of the page: under the login form, and
+  under the command box while playing.

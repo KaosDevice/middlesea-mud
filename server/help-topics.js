@@ -1,0 +1,184 @@
+// Player help: the topics shown by "help <topic>" in the game and on the
+// /guide page, from one text. Approved by the user on 26 November 2026
+// ("Approve, build it"; design/player-help-draft.md). Plain data, easy to
+// edit: change the words here and both the game and the guide follow.
+//
+// Each topic: id, title, words (what "help <word>" finds it by) and text,
+// a list of blocks: a string is a paragraph; an array is a list of points.
+// **Bold** marks words to stand out (bold on the guide page; plain in the
+// game). Keep it plain English, the rules plus where to go: no quest or
+// monster details, and nothing about the grey zone beyond "Starting out".
+
+module.exports = [
+  {
+    id: 'start',
+    title: 'Starting out',
+    words: ['start', 'new', 'newbie', 'begin'],
+    text: [
+      'Welcome to Iron Torvah, the dwarven city on the Middle Sea, five months after the Burn. Autumn is here and winter is coming.',
+      'New characters wake on a cot in the Grey Hall. What happens there is for you to find out; when you leave it, at level 5, you come out in West Square, just inside the city\'s west gate.',
+      'A few things worth knowing from the start:',
+      [
+        'Type commands in the box at the bottom and press Enter. "look" (or "l") is always a good first step, and "help" (or just "?") lists the help topics.',
+        'The line in brackets, [Hits 22/22 Stamina 22/22], shows how you\'re doing. "prompt off" hides it.',
+        'The game saves as you play. "quit" leaves; you come back where you left off.',
+        'At level 5 you choose a class at a trainer in West Square (see Classes and gods).',
+        'If an account already has a character of level 5 or more, a new character can type "fast start" on the cot to answer a few questions and skip ahead.',
+      ],
+    ],
+  },
+  {
+    id: 'moving',
+    title: 'Looking and moving',
+    words: ['look', 'move', 'exits', 'map'],
+    text: [
+      '"look" shows the room you\'re in: what it\'s like, the ways out, who and what is here. Walk with north, east, south, west, up and down, or n, e, s, w, u, d.',
+      'Some rooms say "From here you can travel: ...". That\'s a journey to another part of the world (see Travel and the regions).',
+      '"examine <thing>" (or "exa") looks closely at an item or a monster. "who" shows who else is in the world.',
+    ],
+  },
+  {
+    id: 'talking',
+    title: 'Talking, people and quests',
+    words: ['talk', 'quests', 'journal', 'say'],
+    text: [
+      '"say <words>", or just \'<words>, speaks to everyone in the room. Each character speaks Common and at least one other language; "language" lists yours, and "language <name>" switches to it.',
+      'Some people have work for you. "talk <name>" to hear what they offer, then "accept" (or "accept 2" when there\'s a list). Your journal keeps track: "journal", "j" or "quests" shows what you\'ve taken on, what to do next and where, and how far along you are. When a job is done, go back and "talk" to the person who gave it to collect your reward.',
+      'Daily patrols can be done again 24 hours after you hand them in. Story quests are done once. "abandon <quest>" drops one.',
+      'Some quests can be solved in more than one way: fighting, sneaking past, saying the right thing, praying, or reading what\'s written there. Look around: the quest usually hints at what might work.',
+    ],
+  },
+  {
+    id: 'fighting',
+    title: 'Fighting',
+    words: ['fight', 'combat', 'kill', 'flee'],
+    text: [
+      '"consider <monster>" (or "con") tells you how dangerous it is. "kill <monster>" (or "k") starts a fight. After that you attack every round on your own; you can add moves and spells as you go (see Classes and gods).',
+      'Fights have three distances: far, close and melee. Hand weapons work in melee; bows and guns reach further. Guns hit hard but fire every other round, and need shot and powder.',
+      'Some monsters attack on sight. Most wait for you to start something.',
+      '"flee" tries to run out a random exit. It works better with good Dexterity and when you\'re not in melee. Some hunters follow you.',
+      '"numbers on" shows the damage numbers in fights.',
+    ],
+  },
+  {
+    id: 'classes',
+    title: 'Classes and gods',
+    words: ['classes', 'class', 'gods', 'trainers', 'skills'],
+    text: [
+      'At level 5 you choose a class by going to its trainer and typing "join". The trainers are along Trainers\' Row and around West Square:',
+      [
+        '**Warrior** (Dobran Hammerfall, Hammerfall\'s Yard): heavy armour, heavy blows, shields.',
+        '**Rogue** (Lida Sokol, Sokol\'s Locks): light armour, hiding, dirty tricks.',
+        '**Scout** (Urza Two-Rivers, the Butts Yard): light armour, bows, marking prey.',
+        '**Mage** (Velimir Orlov\'s Workshop): cloth only, spells of fire and frost, using Power from Intellect.',
+        '**Priest** (Sister Hester, the Temple of Ilomadar): medium armour, healing and blessings, using Power from Spirit.',
+        '**Holy warrior** (Mirko Dalan, the Chapel of Praxas): heavy armour, a fighter with a god\'s gifts.',
+      ],
+      'Priests and holy warriors serve one of three gods, named when they join ("join krakatal"): **Ilomadar**, of Suffering and Healing; **Krakatal**, of Fire, the dwarves\' god of the forge; or **Praxas**, of Justice. Each god gives a gift, and allows its own weapons.',
+      '"skills" shows what your class knows and what it can still learn. New skills come at levels 15, 25 and 35, for 2, 6 and 12 gold towers; your first ones are free. Moves have their own words ("heavy", "bash", "aim"); spells are cast with "cast" ("cast firebolt rat").',
+    ],
+  },
+  {
+    id: 'ancestries',
+    title: 'Ancestries and languages',
+    words: ['ancestry', 'races', 'languages'],
+    text: [
+      'You choose an ancestry when you make a character: dwarf, human, half-orc, halfling, or one of the elves (dawn, dusk or wood). Each has its own small gifts, shown when you choose. A few that matter out in the world: dwarves see in the dark; half-orcs and elves see in dim places; halflings are good at hiding.',
+      'Everyone speaks Common. Dwarves also speak Dwarvish, half-orcs Orcish (the tribal tongue), halflings Halfling and elves Elvish; humans pick one extra language. The tribes out west speak Orcish among themselves.',
+    ],
+  },
+  {
+    id: 'stats',
+    title: 'Stats and raises',
+    words: ['stats', 'raise', 'hits', 'stamina', 'power'],
+    text: [
+      'Six stats: **Strength** (Hits, Stamina, and damage with hand weapons), **Dexterity** (hitting, dodging, critical blows, fleeing, and damage with bows), **Health** (Hits and Stamina), **Intellect** (a mage\'s Power), **Spirit** (a priest\'s Power, healing, and holy power) and **Will** (standing firm against fear, and staying on your feet after a terrible blow). "score" shows yours.',
+      '**Hits** are your life. **Stamina** pays for fighters\' moves. **Power** pays for spells.',
+      'Every 5 levels you get a stat raise: "raise <stat> <stat>" adds 1 to two different stats (up to 25). Raises wait until you spend them. Some gear adds to your stats too, while you wear it.',
+    ],
+  },
+  {
+    id: 'death',
+    title: 'Death and menhirs',
+    words: ['death', 'dying', 'menhir', 'corpse', 'recover'],
+    text: [
+      'If your Hits run out, you die, and wake beside the nearest menhir, one of the old standing stones that people and animals keep well away from, with a quarter of your Hits.',
+      'Everything you were carrying, coins too, stays on your corpse where you fell; what you were wearing comes with you. Your corpse never rots, and only you can loot it: go back and type "loot". If you can\'t get back, "recover" carries your corpse to West Square, once an hour.',
+      'For 30 minutes after dying (real time, whether you\'re playing or not) you earn half experience.',
+    ],
+  },
+  {
+    id: 'healing',
+    title: 'Healing and resting',
+    words: ['healing', 'heal', 'rest', 'potions'],
+    text: [
+      'Hits, Stamina and Power come back by themselves over time, three times as fast at an inn (the Pig and Shield, on West Square) or a campsite (each region has one).',
+      'At the Temple of Ilomadar, "heal" restores your Hits for a copper bit a Hit. Healing draughts (Milena Kos\'s apothecary) and the tribes\' healing remedies heal 10 Hits: "drink <potion>". In a fight, drinking costs you your attack that round. Priests can also heal ("cast mend").',
+    ],
+  },
+  {
+    id: 'dark',
+    title: 'Darkness and lights',
+    words: ['dark', 'light', 'lantern', 'torch'],
+    text: [
+      'Old mines, deep halls and other dark places are pitch black without a light. In the dark you see only the way out, hear monsters rather than see them, can\'t read or examine anything, and fight at -20% to hit.',
+      'Carry a light and you can see: a **lantern** (1 gold tower) never runs out; a **torch** (5 copper bits) burns for about half an hour in the dark. Ivas\' Goods sells both. One light lights the room for everyone in it. Dwarves see in the dark without one.',
+    ],
+  },
+  {
+    id: 'gear',
+    title: 'Gear',
+    words: ['gear', 'items', 'armour', 'weapons', 'wear'],
+    text: [
+      '"inventory" (or "i") shows what you carry; "equipment" (or "eq") shows what you wear and hold. "wear", "wield" or "hold" an item to use it; "remove" to take it off. "get", "drop" and "loot" pick things up and put them down. You can carry 10 things loose; bags carry more. Guns take extra room.',
+      'Every item has a level, and you can\'t use gear above your level. Better gear comes every 5 levels. Quality runs from shoddy, through good and mastercrafted, to rare and unique. Shops sell good gear; better comes from monsters and quests. Mastercrafted and better armour and jewellery can add to your stats, and rare weapons can carry fire, frost or lightning, which some monsters fear and others shrug off.',
+      'Each class wears its own weight of armour or lighter: heavy for warriors and holy warriors, medium for priests, light for rogues and scouts, and cloth for mages. Priests and holy warriors use their god\'s weapons.',
+    ],
+  },
+  {
+    id: 'money',
+    title: 'Money and shops',
+    words: ['money', 'coins', 'shops', 'buy', 'sell'],
+    text: [
+      'Iron Torvah mints its own coins: 10 copper bits make a silver moon, and 10 silver moons make a gold tower.',
+      'In a shop, "list" (or "trade") shows what\'s for sale at about your level ("list all" for everything you can use), "buy <item>" buys it, "value <item>" asks what the shop would pay, and "sell <item>" sells it. Shops pay about a quarter of an item\'s worth; some pay more for what they like, less for what they don\'t, and some won\'t buy at all. Better gear is limited: a shop may only have one or two a day.',
+      'Shopkeepers will talk, too. "talk <name>", or just "talk" in a shop, gets a greeting and a few things to ask about: "ask <number>" picks one, and the last choice is always Trade. It\'s a good way to hear the news.',
+      'The shops in the lower city, round West Square and Harbour Road: Ivas\' Goods (supplies, lights, daggers, staves, bows), Ondra Broznez\'s smithy (weapons, heavy and medium armour), Zora Pell\'s tailoring (light armour and cloth), Taras Icebreak\'s powder shop (guns, shot and powder) and Milena Kos\'s apothecary (healing draughts).',
+    ],
+  },
+  {
+    id: 'barter',
+    title: 'Barter',
+    words: ['barter', 'trade', 'hides'],
+    text: [
+      'Out in the tribe lands, the trader Brannoc Many-Knots doesn\'t take coins. Brannoc trades for **trade goods**: hides, pelts and tusks from the animals out there ("examine" shows when something is a trade good).',
+      'Brannoc will talk, too ("talk brannoc"), and explains the trade in Brannoc\'s own words.',
+      'Each trade good counts as one, whatever it is. "list" shows Brannoc\'s prices in goods, and how many you carry; "buy" takes them from your pack. A weapon or a chest piece is 5 goods, a helm or leggings 3, smaller pieces 2, a healing remedy 1. Brannoc trades good gear for levels 20, 25 and 30, of the kinds the tribes use. City shops buy trade goods too, but pay very little for them.',
+    ],
+  },
+  {
+    id: 'travel',
+    title: 'Travel and the regions',
+    words: ['travel', 'regions', 'where', 'levels'],
+    text: [
+      'Beyond the city walls the world is split into regions, joined by journeys. Where a journey starts, "look" says so ("From here you can travel: ..."). "travel <place>" takes you there at once, for free; the trip is described as you go. "travel" on its own lists the places from where you stand.',
+      'Where to go, by level:',
+      [
+        '**The western road** (levels 5 to 10): west from the menhir outside the West Gate. The militia\'s Captain Vorta, at the gate, has work.',
+        '**The near tundra** (levels 10 to 15): "travel tundra" from the Old Watchtower, out along the western road.',
+        '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
+        '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west.',
+      ],
+      'Each region has a campsite to rest at and a menhir, never in the same place. More of the world opens up later.',
+    ],
+  },
+  {
+    id: 'hiding',
+    title: 'Hiding and sneaking',
+    words: ['hide', 'sneak'],
+    text: [
+      'Rogues and scouts can "hide". While hidden, monsters that attack on sight don\'t see you, and your next "kill" is a strike from hiding. "sneak <direction>" moves you while staying hidden. Your chances grow with Dexterity and level; halflings, and some others in the right places, are better at it.',
+      'Anyone can try "sneak" when a quest gives you the chance to slip past something.',
+    ],
+  },
+];
