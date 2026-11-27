@@ -40,6 +40,30 @@ class Classes {
       .filter((s) => s.id && SKILLS[s.id]);
   }
 
+  // ---------- Where trainers are ----------
+
+  // The word "talk" finds a trainer by: their name without a title
+  // ("Sister Hester" is "hester").
+  shortName(classId) {
+    return CLASSES[classId].trainer.replace(/^(Sister|Brother)\s+/, '').split(/\s+/)[0].toLowerCase();
+  }
+
+  // "Dobran Hammerfall, at Hammerfall's Yard" for each class given.
+  whereTrained(classIds) {
+    return classIds.map((id) => {
+      const room = Object.values(this.game.rooms).find((r) => r.trainer === id);
+      return `${CLASSES[id].trainer}${room ? `, at ${room.name.replace(/^The /, 'the ')}` : ''}`;
+    });
+  }
+
+  // For someone with no class: the classes they could take, and where.
+  // ('' for a GM, who may join any.)
+  yourClasses(player) {
+    const offer = this.offered(player);
+    if (!offer.length || (player.account && player.account.gm)) return '';
+    return `You could become ${list(offer.map(a))}. (Trainers: ${this.whereTrained(offer).join('; ')}.)`;
+  }
+
   // ---------- Looking ----------
 
   describeRoom(player, roomId) {
@@ -47,10 +71,42 @@ class Classes {
     if (!id) return [];
     const c = CLASSES[id];
     const ch = player.character;
-    const lines = [`${c.trainer} trains ${c.name}s here.`];
+    const lines = [`${c.trainer} trains ${c.name}s here. ("talk ${this.shortName(id)}" to talk to them.)`];
     if (ch.className === id) lines.push('Type "skills" to see what you know, and "learn <skill>" when you\'re ready for more.');
     else if (!ch.className && this.offered(player).includes(id)) lines.push(c.god ? this.godHint() : `Type "join" to become ${a(c.name)}.`);
+    else if (!ch.className && this.offered(player).length) lines.push(`You don't have the makings of ${a(c.name)}. ${this.yourClasses(player)}`);
     return lines;
+  }
+
+  // ---------- talk ----------
+
+  // "talk <trainer>", or "talk" on its own where a trainer is. Returns
+  // false if there's no trainer here by that name, so others can answer.
+  // (The user's report, 27 November 2026: trainers didn't respond, and
+  // nothing said how to deal with them.)
+  talk(player, who) {
+    const ch = player.character;
+    const id = this.trainerHere(ch.room);
+    if (!id) return false;
+    const c = CLASSES[id];
+    const w = String(who || '').trim().toLowerCase();
+    const words = [...c.trainer.toLowerCase().split(/\s+/), 'trainer', ...c.name.split(/\s+/)];
+    if (w && !words.includes(w) && !words.some((k) => k.startsWith(w))) return false;
+    const offer = this.offered(player);
+    let say;
+    if (ch.className === id) {
+      say = `${c.trainer} nods. "Back for more? Let's see what you've learned." (Type "skills" to see what you know, and "learn <skill>" when you're ready for more.)`;
+    } else if (ch.className) {
+      say = `${c.trainer} looks you over. "You're ${a(ch.className)}. You've chosen your path; I can't teach you."`;
+    } else if ((ch.level || 1) < JOIN_LEVEL) {
+      say = `${c.trainer} looks you over. "Come back at level ${JOIN_LEVEL}, and we'll talk about making you ${a(c.name)}."`;
+    } else if (offer.includes(id)) {
+      say = `${c.trainer} looks you over. "You'd make ${a(c.name)}. Say the word." ${c.god ? this.godHint() : `(Type "join" to become ${a(c.name)}. It's for life.)`}`;
+    } else {
+      say = `${c.trainer} looks you over and shakes their head. "Not ${a(c.name)}, I think." ${this.yourClasses(player)}`;
+    }
+    player.send(say.trim());
+    return true;
   }
 
   godHint() {
@@ -65,7 +121,7 @@ class Classes {
     }
     const offer = player ? this.offered(player) : [];
     if (!offer.length || (player && player.account && player.account.gm && !(ch.zone && ch.zone.offered))) return [];
-    return [`No class yet. You could become ${list(offer.map(a))}: find ${offer.length > 1 ? 'their trainers' : 'the trainer'} near West Square.`];
+    return [`No class yet. You could become ${list(offer.map(a))}. (Trainers: ${this.whereTrained(offer).join('; ')}. "talk" to them, then "join".)`];
   }
 
   // ---------- join ----------
@@ -80,7 +136,7 @@ class Classes {
     if ((ch.level || 1) < JOIN_LEVEL) return player.send(`${c.trainer} shakes their head. "Come back at level ${JOIN_LEVEL}."`);
     const offer = this.offered(player);
     if (!offer.includes(id)) {
-      return player.send(`${c.trainer} looks you over. "Not for you, I think."${offer.length ? ` (You could become ${list(offer.map(a))}.)` : ''}`);
+      return player.send(`${c.trainer} looks you over. "Not for you, I think."${offer.length ? ` ${this.yourClasses(player)}` : ''}`);
     }
     let god = null;
     if (c.god) {

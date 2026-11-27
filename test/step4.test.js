@@ -74,9 +74,11 @@ test('consider: colour and words follow the level difference', () => {
   a.combat.spawn('proving-ground/beastman', 'proving-ground/yard'); // level 6: red to a level 1
   you.clear();
   a.game.command(you.player, 'consider rat');
-  assert.equal(you.seen[0], 'The mine rat would be a fair fight.');
+  // Consider shows the description too, like look and examine.
+  assert.match(you.seen[0], /^A mine rat: A rat the size of a small cat/);
+  assert.equal(you.seen[0].split('\n')[1], 'The mine rat would be a fair fight.');
   a.game.command(you.player, 'con beastman');
-  assert.equal(you.seen[1], 'The beastman raider would be madness to fight.');
+  assert.equal(you.seen[1].split('\n')[1], 'The beastman raider would be madness to fight.');
   assert.equal(R.colourFor(1, 6), 'red');
   assert.equal(R.colourFor(10, 1), 'grey');
   assert.equal(R.colourFor(5, 2), 'green');
@@ -144,7 +146,7 @@ test('hitting: chance, damage, Strength bonus and criticals', () => {
   const wolf = b.combat.spawn('proving-ground/wolf', 'proving-ground/yard');
   b.dice.pcts.push(false);
   b.combat.playerAttacks(me.player, wolf);
-  assert.equal(me.seen[0], 'You miss the tundra wolf.');
+  assert.equal(me.seen[0], 'You miss the tundra wolf with your knotted club.');
 });
 
 test('numbers on adds damage figures', () => {

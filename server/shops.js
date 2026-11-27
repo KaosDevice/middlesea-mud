@@ -255,10 +255,18 @@ class Shops {
     return player.send(`You trade ${what} for ${t.name}. You carry ${goodsWord(rest)} now.`);
   }
 
+  // A shop with "buys: nothing" (the grey zone's stores; the user's
+  // wording, 27 November 2026).
+  notBuying(player) {
+    const keeper = this.keeperHere(player);
+    return `"I'm not buying anything today," says ${keeper ? keeper.name : 'the shopkeeper'}.`;
+  }
+
   sell(player, word) {
     const here = this.shopHere(player);
     if (!here) return player.send('There\'s no shop here.');
     if (here.shop.barter) return player.send(this.noCoins(here.shop));
+    if (here.shop.buysNothing) return player.send(this.notBuying(player));
     const ch = player.character;
     const inv = this.game.inventory;
     inv.setUp(ch);
@@ -280,6 +288,7 @@ class Shops {
     const here = this.shopHere(player);
     if (!here) return player.send('There\'s no shop here.');
     if (here.shop.barter) return player.send(this.noCoins(here.shop));
+    if (here.shop.buysNothing) return player.send(this.notBuying(player));
     const ch = player.character;
     const inv = this.game.inventory;
     inv.setUp(ch);

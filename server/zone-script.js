@@ -39,7 +39,7 @@ module.exports = {
         '"Dummies are in the ring, north. They don\'t hit back. Most things do."',
       ],
       follow: '"Good," says Bora Krenn. "Stay close. Keep your guard up."',
-      with: 'Bora Krenn is here, watching your guard.',
+      with: 'Bora Krenn is here, keeping an eye on you.',
     },
     nix: {
       name: 'Nix',
@@ -146,10 +146,10 @@ module.exports = {
       id: 'chit',
       room: 'grey/stores',
       worth: 'grey/crate-thief',
-      hint: 'The quartermaster won\'t hand out your free kit without a chit, and the chits have gone missing. A crate behind you is breathing. The ledger on the counter is open, and the quartermaster looks tired enough to be talked round.',
+      hint: 'The quartermaster has a leather cap for every new arrival, but won\'t hand it over without a chit, and the chits have been stolen. Someone is hiding behind the crates: the thief who stole the chits. The ledger on the counter is open, and the quartermaster looks tired enough to be persuaded.',
       mentorHints: {
-        fight: 'Bora Krenn jerks a thumb at the breathing crate. "Thief. Flush him out."',
-        sneak: 'Nix murmurs, "Kit\'s on the shelf behind the counter. Sneak."',
+        fight: 'Bora Krenn jerks a thumb at the crates. "Thief. Flush him out."',
+        sneak: 'Nix murmurs, "Caps are on the shelf behind the counter. Sneak."',
         talk: 'Oska Vranj says, "Say something to the quartermaster. Tired people want a reason to say yes."',
         pray: 'Teodor Silvercoin says, "Pray. Quartermasters have consciences too."',
         study: 'Sefira runs a finger down the open ledger. "Your name might be in here. Read it."',
@@ -160,7 +160,7 @@ module.exports = {
       pray: 'You murmur a prayer at the counter. The quartermaster glances up, looks embarrassed, and hands you a cap without another word.',
       study: { read: ['ledger', 'book'], text: 'You read down the ledger and find your own name already there, marked "one cap, owed". You point at it. The quartermaster grunts and hands one over.' },
       reward: 'common/leather-cap',
-      done: 'The quartermaster nods at you. Your kit has been issued. ("wear cap" to put it on.)',
+      done: 'The quartermaster nods at you. Your cap has been issued. ("wear cap" to put it on.)',
     },
     {
       id: 'grain',
@@ -229,7 +229,7 @@ module.exports = {
       id: 'gatekeeper',
       room: 'grey/fog-gate',
       worth: 'grey/gatekeeper',
-      hint: 'The gatekeeper looks up from their slate. "Before the fog, everyone answers one question: who are you going to be?" You could prove it with a staff, slip past while they write, answer them, pray, or read what is chalked on the slate.',
+      hint: 'The gatekeeper blocks the way to the fog. "Everyone who passes answers one question: who are you going to be? There\'s no wrong answer." Fight them, sneak past, "say" your answer, "pray", or "read slate".',
       mentorHints: {
         fight: 'Bora Krenn says, "They\'ll want to see it. Show them."',
         sneak: 'Nix says, "Gatekeepers write slowly. Sneak."',
@@ -273,8 +273,10 @@ module.exports = {
     none: 'The fog pushes back at you like a wall. You are not ready. (You need to be level 5.)',
   },
   // Shown with "look" in the fog itself.
-  fogOffer: 'A voice in the fog asks, "Is this the life you want?" Walk on east into the city, one way only. Or type "start over" to go back to your cot at level 1 with nothing but a starting kit.',
-  startOverAsk: 'Starting over takes you back to level 1, empty-handed but for a starting kit, on your cot in the grey hall. Your tally starts again too. This can\'t be undone. Type "start over yes" if you are sure.',
+  // The thought before leaving: the user's wish, 27 November 2026.
+  fogThought: 'You find yourself thinking: you should find a trainer, and choose a path for good. The city will have signs to point the way.',
+  fogOffer: 'A voice in the fog asks, "Is this the life you want?" Walk on east into the city, one way only. Or type "start over" to go back to your cot at level 1 with only the club, clothes, bag and coins you started with.',
+  startOverAsk: 'Starting over takes you back to level 1, with only the club, clothes, bag and coins you started with, on your cot in the grey hall. Your tally starts again too. This can\'t be undone. Type "start over yes" if you are sure.',
   startOverNotHere: 'Only in the fog can you start over.',
   startOverDone: 'The fog closes in, and everything you were falls away like a dream.',
   // Coming out of the fog into West Square.
@@ -283,7 +285,9 @@ module.exports = {
     'You are standing in a city square, with no fog anywhere behind you.',
   ],
   // {first} and {second} become "a warrior", "an ...", and so on.
-  offered: 'You have the makings of {first}, or perhaps {second}. The trainers of this city will know what to do with you.',
+  offered: 'You have the makings of {first}, or perhaps {second}. The trainers of this city will know what to do with you. (Find their trainer and type "join". "help trainers" tells you more.)',
+  // When a classless character's offer is worked out again on logging in.
+  reoffered: '(Looking back on your time in the grey, you see you have the makings of {first}, or perhaps {second}. Find their trainer and type "join".)',
 
   // ---------- The fast start (build step 7, last piece) ----------
   // For accounts that already have a level 5+ character: offered on the
@@ -327,7 +331,7 @@ module.exports = {
       },
       {
         task: 'chit',
-        ask: 'A tired quartermaster won\'t hand over your kit without a chit, and the chits have been stolen. You...',
+        ask: 'A tired quartermaster won\'t hand over your leather cap without a chit, and the chits have been stolen. You...',
         answers: [
           ['talk', 'talk the quartermaster round.'],
           ['study', 'look for your own name in the ledger.'],

@@ -754,7 +754,8 @@ open):
     would you handle this?") set your tally; you start at level 5 at the
     gate (now The Fog, the zone's last area).
 - **Items:** a small nudge to the tally (a prayer book to pray, a lockpick
-  to sneak), less than solving tasks.
+  to sneak), less than solving tasks. (Changed 27 November 2026: items no
+  longer count; see 7.7.)
 - **The five areas** (Claude's draft, approved "as drafted"):
   1. The Hall: wake up; look, stand, inventory, say.
   2. The Yard: meet the mentors; practice dummies, first fights.
@@ -1454,3 +1455,68 @@ The user's picks (26 November 2026, in the question box):
 - **Built (26 November 2026).** One change found in the browser check
   (Claude's, not asked about): the bar shows money the way "inventory"
   writes it ("5 silver moons"), not as a number of bits.
+
+### 7.7 Fixes from the user's walk-around (26 and 27 November 2026)
+
+The user played the start zone and reported, in their words:
+- "in ancestry selection human is the only one that says common the
+  others just list thier ancestral-should be common, (ancestral
+  language)". Fixed: "Languages: Common, Dwarvish." and so on.
+- Start zone: Bora "watching your guard" bad phrasing; quartermaster
+  "tired enough to be talked round" makes no sense; "what is a crate
+  thief"; "what is all this kit business none of this makes sense";
+  "gatekeeper encounter could be clarified". Claude rewrote these
+  (Bora "keeping an eye on you"; "persuaded"; "a chit thief", the thief
+  who stole the chits; the quartermaster's task is about a leather cap;
+  the gatekeeper's hint lists every way through and says "There's no
+  wrong answer").
+- "when you attack it should say what weapon, spell,skill,etc you are
+  using". Now "with your knotted club", "with your fists", "Your
+  Firebolt strikes", and moves named in brackets.
+- "why do none of the creatures have descriptions when you look at
+  them", and "when it involves a mob consider look examine should all
+  produce the same result": all three show the description, then how
+  tough it is.
+- "weapons don't show as equipped in inventory": the inventory now
+  shows what's in your hands and what you wear.
+- Selling in the start zone: "maybe just have vendor say "I'm not
+  buying anything today"". The quartermaster does ("buys: nothing", a
+  new shop line).
+- "when in last fog room pc should have a thought like "you should find
+  a trainer and choose a path for good. a sign in the city outside of
+  fog should indicate direction of trainers." Both added; "read sign" in
+  West Square (a new "sign:" room line).
+- "trainer dobran isn't responding", then "there is nothing anywhere
+  that explains how you are supposed to interact with trainers, why
+  would burt get scout or holy warrior he never snuck or prayed".
+  Cause: the class offer added up both approaches of scout (sneak +
+  fight) and holy warrior (pray + fight), so the half points from
+  picking up the lockpick and the prayer item put both above warrior.
+  The user answered Claude's questions with that message, so Claude's
+  recommended choices were used (easy to change):
+  - **Two-approach classes score the average of their two approaches.**
+    Measured: an all-fight player who picks up every item now gets
+    warrior + scout (was scout + holy warrior); Burt gets warrior +
+    scout; all-sneak, all-talk and all-pray players get the same offers
+    as before. Claude's addition, found in the tests: averages tie more
+    often, so a tie now goes to the class containing your strongest
+    single approach (a Nix player with sneak 3, fight 2, talk 1 is
+    offered scout and rogue, not scout and warrior), then to the list
+    order. A study and fight tie offers both warrior and mage, as
+    before, but names warrior first.
+  - **Characters with no class yet have their offer worked out again**
+    when they log in, with a line saying so.
+  - **Trainers answer "talk"**: they say whether you'd make one of
+    their class and how to join, or which two classes you could take
+    and where those trainers are. Looking at a trainer's room says the
+    same. "help classes" ("help trainers") explains the two classes and
+    "talk" then "join".
+- Then the user: "pcs will always pick up items with an eye for resale,
+  that might be a bad metric". Claude measured ten kinds of player: with
+  averaging, counting items changed no one's offer. The user picked
+  "Stop counting them (Recommended)": start-zone items no longer count
+  toward classes (they were half a point each; see "Items" in section
+  3). They are still recorded, and only tasks and your mentor decide
+  your classes.
+- The user is American: game text and notes are to move from British to
+  American spelling. The user: "please, but just note it for now".

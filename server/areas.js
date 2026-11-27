@@ -12,6 +12,7 @@
 //   rest: inn | campsite                          (optional: faster healing)
 //   menhir: yes                                   (optional: the dead return here)
 //   healer: <name>                                (optional: "heal" works here, for a fee)
+//   sign: <words>                                 (optional: what "read sign" shows here)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
 //   trainer: warrior | rogue | scout | mage | priest | holy warrior   (optional: that class's trainer is here)
 //   shop: <shop name>                             (optional: this room is a shop)
@@ -21,6 +22,7 @@
 //   refuses: ammo, shoddy                         (won't buy these)
 //     likes/dislikes/refuses take item kinds, qualities or items.
 //   barter: goods                                 (optional: the shop takes trade goods, not coins)
+//   buys: nothing                                 (optional: the shop sells but never buys)
 //   exits: north=<room>, east=<other-area>/<room>
 //   description:
 //     Indented lines, as many as you like.
@@ -125,8 +127,8 @@ function parseArea(text, file) {
     if (field === 'room') {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
-        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, barter: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [],
+        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
+        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [],
       };
       rooms.push(room);
       monster = null;
@@ -318,6 +320,7 @@ function parseArea(text, file) {
         else room.menhir = value === 'yes';
         break;
       case 'healer': room.healer = value; break;
+      case 'sign': room.sign = value; break;
       case 'trainer':
         if (!CLASS_IDS.includes(value)) err(n, `Trainer must be one of: ${CLASS_IDS.join(', ')}.`);
         else room.trainer = value;
@@ -333,6 +336,10 @@ function parseArea(text, file) {
       case 'barter':
         if (value !== 'goods') err(n, 'Barter must be "goods" (the shop takes trade goods instead of coins).');
         else room.barter = true;
+        break;
+      case 'buys':
+        if (value !== 'nothing') err(n, 'Buys must be "nothing" (the shop never buys from players).');
+        else room.buysNothing = true;
         break;
       case 'sells':
         // e.g. "sells: common/sword, common/shot x30" - x30 is a daily stock
@@ -450,6 +457,7 @@ function buildWorld(files, startRoom) {
         rest: r.rest,
         menhir: r.menhir,
         healer: r.healer,
+        sign: r.sign,
         trainer: r.trainer,
         floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
@@ -516,12 +524,12 @@ function buildWorld(files, startRoom) {
   for (const p of parsed) {
     if (!p.area.id) continue;
     for (const r of p.rooms) {
-      const hasShopLines = r.sells.length || r.likes.length || r.dislikes.length || r.refuses.length || r.barter;
+      const hasShopLines = r.sells.length || r.likes.length || r.dislikes.length || r.refuses.length || r.barter || r.buysNothing;
       if (!r.shop) {
         if (hasShopLines) errors.push({ file: areaFiles.get(p.area.id), line: r.line, msg: `Room "${r.id}" has shop lines but no "shop:" name.` });
         continue;
       }
-      const shop = { name: r.shop, barter: r.barter, sells: [], likes: [], dislikes: [], refuses: [] };
+      const shop = { name: r.shop, barter: r.barter, buysNothing: r.buysNothing, sells: [], likes: [], dislikes: [], refuses: [] };
       for (const s of r.sells) {
         const full = s.item.includes('/') ? s.item : `${p.area.id}/${s.item}`;
         if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `The shop in "${r.id}" sells "${s.item}", which isn't an item.` });

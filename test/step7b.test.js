@@ -61,7 +61,7 @@ test('the Stores: the quartermaster\'s shop, and the chit task gives a cap', () 
   assert.match(out, /marked "one cap, owed"/);
   assert.match(out, /You now have a leather cap\./);
   assert.equal(s.ch.zone.tasks.chit, 'study');
-  assert.match(s.say('look'), /Your kit has been issued\. \("wear cap" to put it on\.\)/);
+  assert.match(s.say('look'), /Your cap has been issued\. \("wear cap" to put it on\.\)/);
 });
 
 test('the granary, the campfire wolf and the lost herder', () => {
@@ -99,16 +99,19 @@ test('the gatekeeper and the last lesson; eight tasks in all', () => {
   }
 });
 
-test('items that nudge the tally: a half each, once per item, only in the zone; they come back', () => {
+test('zone items: recorded once, only in the zone, but count nothing toward classes; they come back', () => {
+  // Items no longer count (the user's choice, 27 November 2026: players
+  // pick everything up to sell). They are still recorded, once each.
   const s = at('grey/stores');
   assert.match(s.say('look'), /A whetstone lies on the ground\./);
   s.say('get whetstone');
-  assert.equal(tally(s.ch.zone).fight, 0.5);
+  assert.deepEqual(s.ch.zone.items, ['fight']);
+  assert.equal(tally(s.ch.zone).fight, 0);
   s.say('drop whetstone');
   s.say('get whetstone');
-  assert.equal(tally(s.ch.zone).fight, 0.5, 'not twice');
+  assert.deepEqual(s.ch.zone.items, ['fight'], 'not twice');
   s.say('get phrasebook');
-  assert.equal(tally(s.ch.zone).talk, 0.5);
+  assert.equal(tally(s.ch.zone).talk, 0);
   // Taken items are put back when areas refill.
   assert.doesNotMatch(s.say('look'), /phrasebook lies/);
   s.game.tick(AREA_RESET_SECONDS);
@@ -155,7 +158,9 @@ test('mage needs study first: one study task doesn\'t turn a sneak into a mage',
   // Found in the browser: mentor Nix, seven tasks sneaked, one read, a whetstone.
   assert.deepEqual(classesOffered({ fight: 0.5, sneak: 9, talk: 0, pray: 0, study: 1 }), ['scout', 'rogue']);
   assert.deepEqual(classesOffered({ fight: 0, sneak: 3, talk: 0, pray: 0, study: 6 }), ['mage', 'rogue']);
-  assert.deepEqual(classesOffered({ fight: 4, sneak: 0, talk: 0, pray: 0, study: 4 }), ['mage', 'warrior'], 'a tie in study and fight: mage 8 beats warrior 4');
+  // With averages (27 November 2026) mage and warrior tie at 4: both are
+  // offered, warrior named first.
+  assert.deepEqual(classesOffered({ fight: 4, sneak: 0, talk: 0, pray: 0, study: 4 }), ['warrior', 'mage'], 'a tie in study and fight: both offered');
 });
 
 test('fleeing never carries you past a blocker or out of the zone', () => {

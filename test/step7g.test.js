@@ -105,7 +105,7 @@ test('the whole questionnaire: tasks, mentor, level 5, full pools, gear, the Fog
   assert.match(done, /You have earned a stat raise/);
   assert.match(done, /The Edge of the Wilds/);
   assert.match(done, /Nix is here somewhere\. You think\./, 'your mentor is with you');
-  assert.match(done, /The gatekeeper looks up from their slate/, 'the gatekeeper is still to do');
+  assert.match(done, /The gatekeeper blocks the way to the fog/, 'the gatekeeper is still to do');
   assert.match(done, /Nix says, "Gatekeepers write slowly\. Sneak\."/);
 
   const z = s.ch.zone;

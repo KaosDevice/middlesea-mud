@@ -235,7 +235,7 @@ class Skills {
         this.pay(ch, skill);
         player.send(`Frost grips ${combat.name(t)}!`);
         this.monsterEffects(t).frost = ROUNDS.frost;
-        this.spellDamage(player, t, 2, 6, null);
+        this.spellDamage(player, t, 2, 6, null, skill.name);
         return true;
       }
       case 'blink': {
@@ -292,12 +292,12 @@ class Skills {
   }
 
   // Spell damage: no hit roll (as in the simulator); grows with level.
-  spellDamage(player, m, min, max, stat) {
+  spellDamage(player, m, min, max, stat, name) {
     const ch = player.character;
     const s = R.spellAtLevel(min, max, ch.level || 1);
     const dmg = Math.max(1, this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0) - m.armourRed);
     m.hits -= dmg;
-    player.send(`It strikes ${this.combat.name(m)}.${ch.numbers ? ` (${dmg})` : ''}`);
+    player.send(`Your ${name} strikes ${this.combat.name(m)}.${ch.numbers ? ` (${dmg})` : ''}`);
     if (m.hits <= 0) this.combat.monsterDies(m, player);
   }
 
@@ -315,13 +315,13 @@ class Skills {
     }
     if (c.id === 'thunderclap') {
       player.send('Thunder cracks around you!');
-      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 2, 6, null);
+      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 2, 6, null, name);
       return;
     }
     if (!c.target || !this.combat.monsters.has(c.target) || c.target.hits <= 0) return;
     player.send(`Your ${name} flies!`);
-    if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int');
-    if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi');
+    if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name);
+    if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi', name);
   }
 
   // A hit while casting may spoil the spell (Will lowers the chance; a

@@ -89,7 +89,7 @@
       else adj = `Stats: +1 ${listNames(a.plus)}; -1 ${listNames(a.minus)}.`;
       text.appendChild(make('div', adj, 'small'));
       text.appendChild(make('div', `Traits: ${a.traits.map((t) => `${t.name}: ${t.text}`).join(' ')}`, 'small'));
-      text.appendChild(make('div', `Language: ${a.language || 'Common, plus one of your choice'}.`, 'small'));
+      text.appendChild(make('div', `Languages: Common, ${a.language || 'plus one of your choice'}.`, 'small'));
       label.appendChild(text);
       box.appendChild(label);
     }

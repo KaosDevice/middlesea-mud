@@ -202,12 +202,19 @@ class Combat {
     return undefined;
   }
 
+  // Look, examine and consider all show the same for a creature (the
+  // user's wish, 27 November 2026): what it looks like, then how tough it
+  // is next to you.
+  describe(player, m) {
+    const c = R.colourFor(player.character.level || 1, m.level);
+    return `${cap(m.name)}: ${m.description}\n${colour(c, cap(the(m.name)))} ${R.CONSIDER[c]}.`;
+  }
+
   consider(player, word) {
     if (!word) return player.send('Consider what?');
     const m = this.find(player.character.room, word);
     if (!m) return player.send(`You don't see "${word}" here.`);
-    const c = R.colourFor(player.character.level || 1, m.level);
-    return player.send(`${colour(c, cap(the(m.name)))} ${R.CONSIDER[c]}.`);
+    return player.send(this.describe(player, m));
   }
 
   flee(player) {
@@ -467,7 +474,9 @@ class Combat {
     const e = (skills && skills.effects(player)) || {};
     const next = f.next || {};
     const melee = w.place !== 'ranged';
-    const opts = { mod: 0, mult: 1, critExtra: 0 };
+    // moves: the names of the moves used, for the attack's message (the
+    // user's wish, 27 November 2026: say what you attack with).
+    const opts = { mod: 0, mult: 1, critExtra: 0, moves: [] };
     // Use a readied move if it fits this attack and can be paid for.
     const useMove = (id, fits) => {
       if (!next[id] || !fits) return false;
@@ -475,6 +484,7 @@ class Combat {
       const skill = SKILLS[id];
       if ((ch[skill.pool] || 0) < skill.amount) { player.send(skills.short(ch, skill)); return false; }
       ch[skill.pool] -= skill.amount;
+      opts.moves.push(skill.name);
       return true;
     };
     const opening = Boolean(f.opening);
@@ -525,9 +535,14 @@ class Combat {
     let mod = (opening ? 20 : 0) + (opts.mod || 0) + (e.bless > 0 ? 10 : 0) + (opts.offhand ? -20 : 0) + dark;
     if (w.place === 'ranged' && band === 2) mod += 10;
     if (w.firearm && w.twoHanded && band === 0) mod -= 10;
-    const shot = w.firearm ? 'Your shot misses' : null;
+    // What you attack with: "with your knotted club", "with your fists",
+    // and any moves used, e.g. " (Heavy blow)".
+    const weaponWord = w.name ? `your ${w.name.replace(/^(a|an|the|some)\s+/i, '')}` : 'your fists';
+    const withWhat = ` with ${weaponWord}${opts.offhand ? ' in your off hand' : ''}`;
+    const moves = (opts.moves || []).length ? ` (${opts.moves.join(', ')})` : '';
+    const shot = w.firearm ? `Your shot from ${weaponWord}` : null;
     if (!this.rng.pct(R.hitChance(attack, m.defence, mod))) {
-      player.send(shot ? `${shot} ${fightName(m)}.` : `You miss ${fightName(m)}${opts.offhand ? ' with your off hand' : ''}.`);
+      player.send(shot ? `${shot} misses ${fightName(m)}.${moves}` : `You miss ${fightName(m)}${withWhat}.${moves}`);
       return false;
     }
     // Damage: the weapon, plus Strength (Dexterity for bows; nothing for
@@ -552,8 +567,8 @@ class Combat {
     m.hits -= dmg;
     const [verb, , extra] = this.hitWords(dmg, m.maxHits);
     const num = ch.numbers ? ` (${dmg})` : '';
-    const how = w.firearm ? `Your shot ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${opts.offhand ? ' with your off hand' : ''}`;
-    player.send(`${crit ? 'A critical blow! ' : ''}${how}.${num}`);
+    const how = w.firearm ? `${shot} ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${withWhat}`;
+    player.send(`${crit ? 'A critical blow! ' : ''}${how}.${moves}${num}`);
     if (w.effect && !opts.offhand && m.hits > 0) this.element(player, m, w);
     if (m.hits <= 0) { this.monsterDies(m, player); return true; }
     if (w.firearm) this.moraleCheck(m, dmg); // gun-shy monsters may run

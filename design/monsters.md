@@ -23,7 +23,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a grain rat | `grey/grain-rat` | 1 | weak | 10 | 1-4 | 9 / 8 | animal (no coins) | The Granary x2 | none | none | 10 | - |
 | a scrawny hare | `grey/hare` | 1 | weak | 10 | 1-4 | 9 / 8 | animal (no coins) | A Path into the Wilds x3 | none | none | 10 | - |
 | a fat yard rat | `grey/yard-rat` | 1 | weak | 10 | 1-4 | 9 / 8 | animal (no coins) | The Practice Ring | none | none | 10 | - |
-| a crate thief | `grey/crate-thief` | 2 | ordinary | 24 | 2-5 | 10 / 9 | gives up instead of dying (no corpse, no loot) | The Stores | none | none | 20 | - |
+| a chit thief | `grey/crate-thief` | 2 | ordinary | 24 | 2-5 | 10 / 9 | gives up instead of dying (no corpse, no loot) | The Stores | none | none | 20 | - |
 | a grey fox | `grey/fox` | 2 | ordinary | 24 | 2-5 | 10 / 9 | animal (no coins) | The Ridge x2 | none | none | 20 | - |
 | a bad-tempered boar | `grey/boar` | 3 | ordinary | 28 | 2-6 | 11 / 10 | animal (no coins) | The Ridge | none | none | 30 | - |
 | a young wolf | `grey/young-wolf` | 3 | weak | 14 | 2-6 | 11 / 10 | animal (no coins) | The Campfire | none | none | 30 | - |
@@ -106,7 +106,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a grain rat** (`grey/grain-rat`): A sleek brown rat, fat with stolen grain.
 - **a scrawny hare** (`grey/hare`): A grey hare, all legs and ears, more bone than meat.
 - **a fat yard rat** (`grey/yard-rat`): A rat grown fat on spilled porridge, with something wooden clamped in its teeth.
-- **a crate thief** (`grey/crate-thief`): A skinny young man hiding behind the crates with a fistful of paper chits stuffed in his shirt, trying very hard to look like a crate.
+- **a chit thief** (`grey/crate-thief`): A skinny young man hiding behind the crates with a fistful of paper chits stuffed in his shirt, trying very hard to look like a crate.
 - **a grey fox** (`grey/fox`): A grey fox with a white-tipped tail, watching you from the bushes.
 - **a bad-tempered boar** (`grey/boar`): A bristling boar with short tusks and a grudge, pawing the ground at the foot of a thorn bush.
 - **a young wolf** (`grey/young-wolf`): A gangly young wolf circling the campfire, hungry and too curious for its own good.

@@ -52,7 +52,7 @@ test('score before a class says what you could become', () => {
   const s = arrived('west-square/west-square');
   const score = s.say('score');
   assert.match(score, /level 5 \(no class yet\)/);
-  assert.match(score, /No class yet\. You could become a warrior or a scout: find their trainers near West Square\./);
+  assert.match(score, /No class yet\. You could become a warrior or a scout\. \(Trainers: Dobran Hammerfall, at Hammerfall's Yard; Urza Two-Rivers, at the Butts Yard\. "talk" to them, then "join"\.\)/);
   assert.match(s.say('skills'), /You have no class yet, so no skills\. You could become a warrior or a scout\./);
 });
 
@@ -60,7 +60,7 @@ test('join: at an offered class\'s trainer, at level 5, once and for good', () =
   const s = arrived('west-square/west-square');
   assert.match(s.say('join'), /There's no trainer here to join\./);
   s.ch.room = 'west-square/sokol-locks';
-  assert.match(s.say('join'), /Lida Sokol looks you over\. "Not for you, I think\." \(You could become a warrior or a scout\.\)/);
+  assert.match(s.say('join'), /Lida Sokol looks you over\. "Not for you, I think\." You could become a warrior or a scout\. \(Trainers: Dobran Hammerfall/);
   s.ch.room = 'west-square/hammerfall-yard';
   const low = arrived('west-square/hammerfall-yard', { level: 4 });
   assert.match(low.say('join'), /Come back at level 5\./);

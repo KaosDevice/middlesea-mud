@@ -214,9 +214,27 @@ the end of section 3).
   wherever the text status line went, and after regeneration ticks. On
   the web page the text line is off unless "prompt on" is typed there
   (`webPrompt`); without a status bar (tests, telnet later) it works as
-  before. Tests `test/status-bar.test.js` (270 in all). The user was
-  about to walk around the game to check descriptions, fights and
-  character creation; write down what they find.
+  before. Tests `test/status-bar.test.js` (270 in all).
+- **Fixes from the user's walk-around** (notes 7.7, 26 and 27 November
+  2026): the ancestry screen says "Languages: Common, Dwarvish."; start
+  zone wording (Bora, the quartermaster, "a chit thief", no more "kit",
+  the gatekeeper); "look", "examine" and "consider" all describe a
+  creature; attacks name the weapon, fists, spell or move; the inventory
+  shows what's in your hands and worn; the quartermaster says "I'm not
+  buying anything today" (`buys: nothing`, a new shop line); a thought
+  in the last fog room and a trainers signpost in West Square
+  (`read sign`; `sign:`, a new room line). Trainers answer "talk"
+  (`talk` in `server/classes.js`), and "help trainers" explains the
+  two classes, talk and join. The class offer changed: two-approach
+  classes score the average of their approaches, a tie goes to the class
+  with your strongest approach, start-zone items no longer count
+  (`WEIGHT.item` 0), and a classless character's offer is worked out
+  again on logging in. Tests `test/start-zone-fixes.test.js` and
+  `test/trainers.test.js` (284 in all).
+- **Still to do from the walk-around:** move game text and notes from
+  British to American spelling (the user: "please, but just note it for
+  now"). Keep listing what the user reports; change nothing until they
+  have seen it.
 - **Next: the beast wastes** (levels 30 to 40), questions then a draft for
   the user's approval (which ways in get built: round by the tundra,
   through the old mines' Beast Tunnel, by sea, or down the east wall).
@@ -385,7 +403,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar` and `lan`, 273 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes` and `trainers`, 284 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
@@ -403,6 +421,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 ## Commands for the user
 
 - `npm start`, then open http://localhost:4000.
+- **The desktop shortcut** (asked for 27 November 2026): "Iron Torvah" on
+  the PC's desktop (which is in OneDrive) opens a PowerShell window
+  running `npm run start-lan` in the project folder, then opens the game
+  in the browser after 3 seconds. Its icon is `launcher/iron-torvah.ico`.
+  Close the window (or Ctrl+C) to stop the game. Start the game this way
+  for play: servers started from Claude's preview pane get stopped by the
+  app.
 - **Playing from another PC at home** (notes 7.1, the user's "Yes, add
   it"): `npm run start-lan` (or launch config `iron-torvah-lan`) listens
   on the home network too and prints this PC's address to type on the
@@ -467,6 +492,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-3b83a88.txt`). Verify by downloading both, comparing checksums,
+`README-bb148ba.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.

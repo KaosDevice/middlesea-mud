@@ -17,12 +17,15 @@ name: West Square
 light: sunlit
 terrain: city
 exits: north=trainers-row, west=west-gate, south=pig-and-shield, east=harbour-road, up=temple
+# The trainers sign: the user's wish, 27 November 2026. Claude's wording.
+sign: The signpost reads: "TRAINERS' ROW, north: warriors, scouts, rogues, holy warriors, and a mage up the stairs. TEMPLE OF ILOMADAR, up the steps: priests."
 description:
   A wide cobbled square just inside the low west wall of the lower city.
   Painted signs for trainers and traders hang from the stone houses
   around it, and carts of split firewood rattle through on their way in
-  for the winter. Above the rooftops the mountain rises grey and close.
-  Worn steps climb from one corner to a small temple.
+  for the winter. In the middle of the square a tall signpost points
+  north, to Trainers' Row. Above the rooftops the mountain rises grey
+  and close. Worn steps climb from one corner to a small temple.
 
 room: west-gate
 name: The West Gate

@@ -64,8 +64,7 @@ terrain: indoors
 exits: west=yard-gate, north=granary, east=wilds-path
 shop: the quartermaster's stores
 sells: common/dagger, common/club, common/staff, common/leather-cap, common/leather-boots, common/leather-jerkin, common/small-bag, common/healing-draught
-likes: thing
-refuses: ammo
+buys: nothing
 floor: whetstone, phrasebook
 description:
   A long storeroom of grey shelves, stacked with folded blankets, boots
@@ -199,10 +198,10 @@ description:
   its teeth.
 
 monster: crate-thief
-name: a crate thief
+name: a chit thief
 level: 2
 flags: yields
-keywords: thief, crate
+keywords: thief, chit, crate
 spawn: stores
 description:
   A skinny young man hiding behind the crates with a fistful of paper

@@ -158,10 +158,13 @@ test('practice dummies never hit back, and are beaten rather than killed', () =>
   assert.equal(s.ch.hits, before, 'the dummy never struck');
 });
 
-test('the tally: tasks count 1, your mentor 2, items a half; it offers your best fit and the next', () => {
+test('the tally: tasks count 1, your mentor 2, items nothing; it offers your best fit and the next', () => {
   const zone = { mentor: 'bora', tasks: { sparring: 'talk', 'practice-sword': 'fight' }, items: ['pray'] };
-  assert.deepEqual(tally(zone), { fight: 3, sneak: 0, talk: 1, pray: 0.5, study: 0 });
-  assert.deepEqual(classesOffered(tally(zone)), ['holy warrior', 'warrior'], 'pray + fight 3.5 beats fight 3');
+  // Items picked up count nothing (the user's choice, 27 November 2026).
+  assert.deepEqual(tally(zone), { fight: 3, sneak: 0, talk: 1, pray: 0, study: 0 });
+  // Two-approach classes score their average (27 November 2026): talk +
+  // sneak or pray + fight averages below fight's 3.
+  assert.deepEqual(classesOffered(tally(zone)), ['warrior', 'scout'], 'fight 3 beats every two-approach average');
   assert.deepEqual(classesOffered(tally({ mentor: 'sefira', tasks: { a: 'study', b: 'sneak' } })), ['mage', 'rogue']);
   assert.deepEqual(classesOffered(tally({ mentor: 'oska', tasks: { a: 'pray' } })), ['priest', 'rogue']);
   assert.deepEqual(classesOffered(tally({})).length, 2, 'always two to choose from');

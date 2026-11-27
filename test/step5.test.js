@@ -195,7 +195,7 @@ test('firearms: use shot and powder, reload next round, a hit spoils the reload'
   you.clear();
   a.dice.pcts.push(false); // round 1: the shot misses; the bandit closes in
   a.combat.round(you.player);
-  assert.match(you.text(), /Your shot misses the bandit/);
+  assert.match(you.text(), /Your shot from your pistol misses the bandit/);
   assert.equal(a.inv.shots(you.ch), 2, 'one shot used');
   assert.equal(you.player.fight.reloading, true);
 

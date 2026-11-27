@@ -26,7 +26,10 @@ const CLASSES = [
   { name: 'holy warrior', from: ['pray', 'fight'] },
   { name: 'mage', from: ['study'], plusBest: true },
 ];
-const WEIGHT = { task: 1, mentor: 2, item: 0.5 }; // the user's weights
+// The user's weights. Items picked up were worth 0.5 until 27 November
+// 2026, when the user pointed out that players pick everything up to
+// sell, and chose "Stop counting them". They are still recorded.
+const WEIGHT = { task: 1, mentor: 2, item: 0 };
 
 // The tally: how much each approach has been used.
 function tally(zone) {
@@ -38,14 +41,27 @@ function tally(zone) {
 }
 
 // The classes on offer: the best fit plus the next best (always two).
-// Ties go to the order in CLASSES.
+// Ties go to the order in CLASSES. A class made of two approaches scores
+// their average, not their total (the user's go-ahead, 27 November 2026):
+// added together, a fighter who picked up a lockpick and a prayer item
+// was offered scout and holy warrior but never warrior.
+// A tie goes to the class with your strongest single approach in it
+// (so a sneak whose rogue and warrior tie is offered rogue), then to the
+// order in CLASSES.
 function classesOffered(t) {
   const scored = CLASSES.map((c, i) => {
     let score = c.from.reduce((sum, a) => sum + t[a], 0);
-    if (c.plusBest) score += Math.min(score, Math.max(...APPROACHES.filter((a) => a !== 'study').map((a) => t[a])));
-    return { name: c.name, score, i };
+    let parts = c.from.length;
+    let top = Math.max(...c.from.map((a) => t[a]));
+    if (c.plusBest) {
+      const best = Math.min(score, Math.max(...APPROACHES.filter((a) => a !== 'study').map((a) => t[a])));
+      score += best;
+      parts = 2;
+      top = Math.max(top, best);
+    }
+    return { name: c.name, score: score / parts, top, i };
   });
-  scored.sort((a, b) => b.score - a.score || a.i - b.i);
+  scored.sort((a, b) => b.score - a.score || b.top - a.top || a.i - b.i);
   return scored.slice(0, 2).map((c) => c.name);
 }
 
@@ -91,6 +107,16 @@ class Zone {
       return S.wake;
     }
     const z = this.state(ch);
+    // Out of the zone with no class yet: the offer is worked out again
+    // from the record, in case the rule changed (it did, 27 November 2026).
+    if (z.done && !ch.className && Array.isArray(z.offered) && (z.mentor || Object.keys(z.tasks).length)) {
+      const now = classesOffered(tally(z));
+      if (now.join() !== z.offered.join()) {
+        z.offered = now;
+        const a = (w) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
+        return [S.reoffered.replace('{first}', a(now[0])).replace('{second}', a(now[1]))];
+      }
+    }
     if (!z.started) {
       z.started = true;
       if (ch.room === S.HALL) {
@@ -209,7 +235,7 @@ class Zone {
       lines.push(task.hint);
       if (mentor && task.mentorHints[mentor.approach]) lines.push(task.mentorHints[mentor.approach]);
     }
-    if (roomId === S.FOG) lines.push(S.fogOffer);
+    if (roomId === S.FOG) lines.push(S.fogThought, S.fogOffer);
     return lines;
   }
 
@@ -395,6 +421,9 @@ class Zone {
     const w = word.trim().toLowerCase().replace(/^the\s+/, '');
     const task = this.taskHere(player);
     if (task && task.study.read.includes(w)) return this.solve(player, task, 'study', task.study.text);
+    // A room's sign ("sign:" in the area file), anywhere in the world.
+    const room = this.game.rooms[player.character.room];
+    if (room && room.sign && ['sign', 'signs', 'signpost', 'post'].includes(w)) return player.send(room.sign);
     return player.send(S.nothing.read);
   }
 

@@ -186,7 +186,7 @@ test('two weapons: a second one-handed weapon goes in the off hand and strikes e
   const beast = h.spawn('proving-ground/beastman', 0);
   h.dice.pcts.push(true, false, true, false, false); h.dice.ranges.push(3, 3);
   const out = h.round();
-  assert.match(out, /with your off hand/);
+  assert.match(out, /with your dagger in your off hand/);
   assert.equal(beast.hits, beast.maxHits - (3 - beast.armourRed) - (3 + Math.floor(R.statBonus(10) / 2) - beast.armourRed));
   // Without the skill, no off-hand weapon.
   const w = hero('warrior');

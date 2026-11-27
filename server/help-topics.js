@@ -65,12 +65,12 @@ module.exports = [
     title: 'Classes and gods',
     words: ['classes', 'class', 'gods', 'trainers', 'skills'],
     text: [
-      'At level 5 you choose a class by going to its trainer and typing "join". The trainers are along Trainers\' Row and around West Square:',
+      'How you handled the grey zone decides which two classes you can take: mostly fighting points to warrior, sneaking to rogue or scout, talking to rogue or priest, praying to priest or holy warrior, and reading to mage. "score" shows your two. At level 5, go to one of their trainers: "talk <trainer>" to hear what they think of you, then "join" to take the class, for life. The signpost in West Square ("read sign") points the way. The trainers are along Trainers\' Row and around West Square:',
       [
         '**Warrior** (Dobran Hammerfall, Hammerfall\'s Yard): heavy armour, heavy blows, shields.',
         '**Rogue** (Lida Sokol, Sokol\'s Locks): light armour, hiding, dirty tricks.',
         '**Scout** (Urza Two-Rivers, the Butts Yard): light armour, bows, marking prey.',
-        '**Mage** (Velimir Orlov\'s Workshop): cloth only, spells of fire and frost, using Power from Intellect.',
+        '**Mage** (Velimir Orlov, Velimir Orlov\'s Workshop, up the stairs from Trainers\' Row): cloth only, spells of fire and frost, using Power from Intellect.',
         '**Priest** (Sister Hester, the Temple of Ilomadar): medium armour, healing and blessings, using Power from Spirit.',
         '**Holy warrior** (Mirko Dalan, the Chapel of Praxas): heavy armour, a fighter with a god\'s gifts.',
       ],

@@ -97,7 +97,7 @@ class Inventory {
   weapon(ch, slot = 'main') {
     const i = ch.equipment && ch.equipment[slot];
     const t = i && this.t(i);
-    return t && t.kind === 'weapon' ? I.weaponStats(t) : null;
+    return t && t.kind === 'weapon' ? { ...I.weaponStats(t), name: t.name } : null;
   }
 
   armourTotal(ch) {
@@ -139,6 +139,14 @@ class Inventory {
       const slots = t ? I.carrySlots(t, i.n) : 1;
       lines.push(`  ${this.name(i)}${t && t.kind === 'bag' ? ` (+${t.capacity} slots)` : slots > 1 ? ` [${slots} slots]` : ''}`);
     }
+    // What's in your hands and on you shows here too (the user's report,
+    // 27 November 2026: weapons didn't show as equipped). "equipment"
+    // still gives the full list by slot.
+    const worn = this.equipped(ch);
+    const held = worn.filter(([slot]) => ['main', 'off', 'ranged'].includes(slot));
+    const onYou = worn.filter(([slot]) => !['main', 'off', 'ranged'].includes(slot));
+    lines.push(`In your hands: ${held.length ? held.map(([slot, i]) => `${this.name(i)}${slot === 'main' ? '' : ` (${I.SLOT_NAMES[slot]})`}`).join(', ') : 'nothing'}.`);
+    lines.push(`Wearing: ${onYou.length ? onYou.map(([, i]) => this.name(i)).join(', ') : 'nothing'}. (Type "equipment" for the full list.)`);
     lines.push(`Coins: ${I.formatMoney(ch.coins)}.`);
     return player.send(lines.join('\n'));
   }
@@ -335,7 +343,7 @@ class Inventory {
       || this.findIn(this.floor.get(ch.room) || [], word);
     if (!item) {
       const m = this.game.combat.find(ch.room, word);
-      if (m) return player.send(`${cap(m.name)}: ${m.description}`);
+      if (m) return player.send(this.game.combat.describe(player, m));
       return player.send(`You don't see "${word}" here.`);
     }
     const t = this.t(item);

@@ -333,7 +333,13 @@ class Game {
 
     switch (verb) {
       case 'l':
-      case 'look': return this.look(player);
+      case 'look': {
+        // "look <thing>" (or "look at <thing>") is the same as examine.
+        const thing = rest.replace(/^at\s+/i, '').trim();
+        if (!thing) return this.look(player);
+        if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
+        return this.inventory.examine(player, thing);
+      }
       case 'say': return this.say(player, rest);
       case 'who': return this.who(player);
       case 'score': return this.score(player);
@@ -370,7 +376,7 @@ class Game {
       case 'stand': return this.zone.stand(player);
       case 'talk': {
         const who = rest.replace(/^to\s+/i, '');
-        return this.quests.talk(player, who) || this.shops.talk(player, who) || this.zone.talk(player, who);
+        return this.quests.talk(player, who) || this.shops.talk(player, who) || this.classes.talk(player, who) || this.zone.talk(player, who);
       }
       case 'accept': return this.quests.accept(player, rest);
       case 'j':

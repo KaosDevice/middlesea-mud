@@ -226,7 +226,7 @@ test('a monster\'s name turns red in fight messages at 25% of its Hits or less',
   c.playerAttacks(p, wolf); // down to 7: exactly 25%
   dice.pcts.push(false);
   c.monsterAttacks(wolf, p);
-  assert.equal(seen[0], 'You graze {red}the tundra wolf{/}.');
+  assert.equal(seen[0], 'You graze {red}the tundra wolf{/} with your knotted club.');
   assert.equal(seen[1], '{red}The tundra wolf{/} misses you.');
   wolf.hits = 8;
   dice.pcts.push(false);
