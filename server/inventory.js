@@ -11,12 +11,32 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const itemText = (text) => `{item}${text}{/}`;
 // "a dagger" -> "the dagger"; "worn clothes" -> "the worn clothes".
 const the = (name) => (/^(a|an|some)\s+/i.test(name) ? name.replace(/^(a|an|some)\s+/i, 'the ') : /^the\s/i.test(name) ? name : `the ${name}`);
+// Dropped items vanish this long after they're dropped (the user,
+// 27 November 2026: "dropped items should vanish after 20 minutes").
+const DROPPED_ITEM_SECONDS = 20 * 60;
 
 class Inventory {
   constructor(game) {
     this.game = game;
     this.templates = {};
     this.floor = new Map(); // room -> [items lying there]
+    // When each item a player dropped vanishes (game seconds). Items placed
+    // by the area files ("floor:") aren't in here and stay until taken.
+    this.vanishAt = new WeakMap();
+  }
+
+  // Called every game tick: remove dropped items whose time is up.
+  tick() {
+    const now = this.game.combat.now;
+    for (const [room, list] of this.floor) {
+      const left = list.filter((item) => {
+        const at = this.vanishAt.get(item);
+        if (at === undefined || at > now) return true;
+        this.game.toRoom(room, `${cap(the(this.name(item)))} is gone.`);
+        return false;
+      });
+      if (left.length) this.floor.set(room, left); else this.floor.delete(room);
+    }
   }
 
   setTemplates(templates = {}) {
@@ -265,6 +285,7 @@ class Inventory {
     if (t && t.kind === 'bag' && !this.fits(ch, [], [item])) return player.send('You can\'t drop that bag: everything in it wouldn\'t fit without it.');
     ch.inventory.splice(ch.inventory.indexOf(item), 1);
     this.putOnFloor(ch.room, item);
+    this.vanishAt.set(item, this.game.combat.now + DROPPED_ITEM_SECONDS);
     this.game.save(player);
     player.send(`You drop ${the(this.name(item))}.`);
     return this.game.toRoom(ch.room, `${ch.name} drops ${this.name(item)}.`, player);
@@ -380,4 +401,4 @@ class Inventory {
   }
 }
 
-module.exports = { Inventory };
+module.exports = { Inventory, DROPPED_ITEM_SECONDS };

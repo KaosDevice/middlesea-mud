@@ -249,6 +249,12 @@ the end of section 3).
   `npm run check-all`, `backup-prep`, `backup-verify` and `restart`
   (`scripts/`, described under "Commands" and the backup routine), and
   `design/playtest-list.md`. Test `test/check-all.test.js`.
+- **Dropped items vanish after 20 minutes** (notes 5.5, the user's
+  words): only items a player drops (`vanishAt` and `tick` in
+  `server/inventory.js`, `DROPPED_ITEM_SECONDS`); the room sees "The
+  <item> is gone."; area-placed items stay; a restart still clears the
+  floor. The "Gear" help topic says so. Tests
+  `test/dropped-items.test.js`.
 - **Still to do from the walk-around:** see `design/playtest-list.md`
   ("Waiting": American spelling). Change nothing until the user has
   seen it.
@@ -454,7 +460,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs`, `skill-shortcuts` and `check-all`, 291 tests, all passing. `npm test`
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs`, `skill-shortcuts`, `check-all` and `dropped-items`, 296 tests, all passing. `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
   also runs the helper `test/fixtures/placeholder-world.js`; compare like
   with like.

@@ -1186,6 +1186,12 @@ Interview started 24 November 2026.
   of slots.
 - **Selling:** depends on the shop and your reputation. Some shopkeepers are
   picky.
+- **Dropped items (27 November 2026, user's words):** "dropped items
+  should vanish after 20 minutes". Asked after Claude found that dropped
+  items stayed until a restart. The user's picks: "No, only dropped ones
+  (Recommended)" (items placed by the area files stay until someone takes
+  them) and ""The <item> is gone." (Recommended)" as what the room sees.
+  A restart still clears the floor.
 
 ### 5.6 Death and healing
 

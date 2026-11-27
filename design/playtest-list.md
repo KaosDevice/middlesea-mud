@@ -61,3 +61,7 @@ committed) or **committed** (with the commit).
   gets added to the player guide too". **Committed** `e8acb76`.
 - 27 Nov 2026. "can we use 3 letter abbreviations of skills and spells
   like hea rat or cas mag self". **Committed** `e8acb76`.
+- 27 Nov 2026. "do bags add slots in general or do you have to put things
+  in them? do dropped items eventually go away?", then "dropped items
+  should vanish after 20 minutes". **Committed** (the commit named
+  "Dropped items vanish after 20 minutes").

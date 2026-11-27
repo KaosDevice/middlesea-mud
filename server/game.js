@@ -230,6 +230,7 @@ class Game {
   // seconds). Handles regeneration.
   tick(seconds) {
     this.combat.tick(seconds);
+    this.inventory.tick();
     // Items lying in rooms ("floor:") come back when areas refill.
     this.sinceRestock += seconds;
     if (this.sinceRestock >= AREA_RESET_SECONDS) {
