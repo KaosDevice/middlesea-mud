@@ -19,9 +19,9 @@ packages.
   **Next: the beast wastes (30-40)**, the last region. Each region starts with questions saved to the notes,
   a few multiple-choice questions, a draft document with simulator
   results, the user's yes, then the build.
-- **Latest commit:** `e8acb76` (help on skills and spells, and short
-  forms), backed up to Drive (see the backup routine below for the
-  current README). Since the tribe lands, the work has been fixes from
+- **Latest commit:** check `git log -1` (this file isn't updated for
+  every commit). The latest Drive backup is named by the one README in
+  the backup folder (see the routine below). Since the tribe lands, the work has been fixes from
   the user's walk-around (below). Check `git status` at the start of the
   next chat; if anything isn't committed, say so before anything else.
 - The world now: 9 area files, 106 rooms, 55 monsters, 338 items, 11 quest
@@ -383,6 +383,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
     every new zone"): plain American English, a description and "talk" for
     every NPC, a "shows" phrase for every readable thing, the colors, and
     the checks before calling it done.
+14. **Keep this handoff current, not a diary** (the user's yes, 27
+    November 2026). After each finished piece, rewrite "Where we are right
+    now" so it is true today, and give the piece one short entry in the
+    built list (where its decisions are, its code and its tests). No
+    running test counts in entries (only the one in "Files"), no
+    commit-by-commit history (that's `git log`), and no backup file
+    names (see the backup routine). When a later decision replaces an
+    earlier one, add a pointer next to the old one in the notes.
 
 ## Files
 
@@ -525,8 +533,10 @@ After a commit and the user's yes: upload `iron-torvah-files-<commit>.zip`
 by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
-untrashed files with "README" in the title; the current one is
-`README-e8acb76.txt`). The Drive upload takes the reference in
+untrashed files with "README" in the title; there should be exactly
+one, and its name says which commit is the latest backup. This file
+doesn't name it, because every backup comes after the commit that would
+update it). The Drive upload takes the reference in
 `base64Content`, written with forward slashes (`C:/Users/...`), with
 `contentMimeType` set and `disableConversionToGoogleType` true (or a
 .txt becomes an empty Google Doc). Verify by downloading both, comparing checksums,
