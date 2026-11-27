@@ -38,7 +38,9 @@ test('moves by their first three letters or more; not "sta" or "qui"', () => {
   assert.match(w.say('bas'), /You get ready to shield bash\./);
   assert.match(w.say('heav'), /You ready a heavy blow\./);
   assert.match(w.say('he'), /Unknown command "he"/, 'two letters are not enough');
-  for (const word of ['sta', 'stan', 'qui']) assert.match(w.say(word), new RegExp(`Unknown command "${word}"`), `"${word}" could be stand, start or quit`);
+  for (const word of ['sta', 'qui']) assert.match(w.say(word), new RegExp(`Unknown command "${word}"`), `"${word}" could be stand, start or quit`);
+  // Since any command works by 3+ letters (27 November 2026), "stan" is stand.
+  assert.match(w.say('stan'), /You're already standing\./);
   assert.match(w.say('heal'), /^(?!.*heavy)/i, '"heal" is still the heal command');
   // Without a class, short forms are unknown.
   const made = createServer({ dataDir: tempDir(), log: () => {} });
@@ -51,7 +53,8 @@ test('moves by their first three letters or more; not "sta" or "qui"', () => {
   const p = made.game.enter(acc, 'Bob', (t) => seen.push(t), () => {});
   seen.length = 0;
   made.game.command(p, 'hea');
-  assert.match(seen.join('\n'), /Unknown command "hea"/);
+  // Without Heavy blow, "hea" is the heal command (any command by 3+ letters).
+  assert.match(seen.join('\n'), /There is no one here to heal you\./);
 });
 
 test('"cas" is "cast"; "self", "me" and "myself" mean on you', () => {

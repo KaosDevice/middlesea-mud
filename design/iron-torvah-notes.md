@@ -1571,6 +1571,14 @@ The user played the start zone and reported, in their words:
 - The user is American: game text and notes are to move from British to
   American spelling. The user: "please, but just note it for now".
 
+- "att and kil (target) not working" (27 November 2026): only "kill",
+  "attack" and "k" were known. The user picked "Any command, 3+ letters
+  (Recommended)": every command works by its first three letters or more
+  when only one command starts that way; moves you know are matched
+  first ("hea" is still Heavy blow); when two commands share the start
+  ("loo": look or loot; "tra": trade or travel) the game asks for a few
+  more letters; quit, start over, abandon, join, raise and sell need the
+  whole word.
 - **Gear for new characters, open (27 November 2026).** After a close
   fight between Burt and the footpads, the user: "heavy blow isn't
   great", picked "Too weak for the cost", asked to "run burt vs a footpad

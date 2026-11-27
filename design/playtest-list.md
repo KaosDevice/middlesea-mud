@@ -79,3 +79,6 @@ committed) or **committed** (with the commit).
   "Trainer gives a class kit (Recommended)"; draft approved. **Committed**
   (the commit named "Class kits from trainers"): trainers kit you out on
   joining; Heavy blow unchanged.
+- 27 Nov 2026. "att and kil (target) not working" (picked "Any command,
+  3+ letters"). **Committed** (the commit named "Any command by its first
+  three letters").

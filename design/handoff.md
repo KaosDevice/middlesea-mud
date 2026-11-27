@@ -266,6 +266,11 @@ the end of section 3).
   their trainer (`classKit`). Measured: `node sim/start-gear.js` (and
   `sim/tune-heavy.js` for Heavy blow, unchanged). Tests
   `test/class-kits.test.js`.
+- **Any command by its first three letters** (notes 7.7, "att and kil"):
+  `SHORT_COMMANDS`, `FULL_WORD_ONLY` and `shortCommand` in
+  `server/game.js`, tried after moves you know. **When adding a command,
+  add it to one of those two lists** (a test fails otherwise). Tests
+  `test/short-commands.test.js`.
 - **Still to do from the walk-around:** see `design/playtest-list.md`
   ("Waiting": American spelling). Change nothing until the user has
   seen it.

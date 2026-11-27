@@ -30,6 +30,30 @@ const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
 const OPPOSITE = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'below', down: 'above' };
 const DIR_ALIASES = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 'down' };
 
+// Commands that work by their first 3 or more letters when only one starts
+// that way ("kil", "att", "inv"): the user's pick, 27 November 2026, "Any
+// command, 3+ letters". Moves you know are matched first ("hea" is Heavy
+// blow). Commands that can't be undone (quit, start over, abandon, join,
+// raise, sell) are left out and need the full word.
+const SHORT_COMMANDS = [
+  ...DIRECTIONS.filter((d) => d.length > 2), 'look', 'say', 'who', 'score', 'language', 'languages', 'prompt',
+  'kill', 'attack', 'consider', 'flee', 'numbers', 'inventory', 'equipment', 'wear', 'wield', 'hold',
+  'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
+  'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
+  'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel',
+];
+// Words that mean the same command, so "lan" isn't "language or languages?".
+const SAME_COMMAND = { languages: 'language' };
+const FULL_WORD_ONLY = ['quit', 'start', 'abandon', 'join', 'raise', 'sell', 'fast', 'gm'];
+
+// The commands a word of 3 or more letters could be short for (none if it
+// could also start a full-word-only command, e.g. "sel" or "qui").
+function shortCommand(word) {
+  const w = String(word || '').toLowerCase();
+  if (w.length < 3 || FULL_WORD_ONLY.some((c) => c.startsWith(w))) return [];
+  return [...new Set(SHORT_COMMANDS.filter((c) => c.startsWith(w)).map((c) => SAME_COMMAND[c] || c))];
+}
+
 // Regeneration out of a fight (draft combat numbers, section 5): Stamina and
 // Power 1 point every 4 seconds, Hits 1 every 8 seconds; three times as
 // fast in a room marked as an inn or campsite.
@@ -40,12 +64,13 @@ const SAVE_EVERY_SECONDS = 10; // how often regeneration is written to disk
 // topics (server/help.js). One command per line.
 const HELP = [
   'Commands:',
+  '(Most also work by their first three letters or more: kil, att, inv. quit, start over, abandon, join, raise and sell need the whole word.)',
   'look (l): look around the room you are in.',
   'north, east, south, west, up, down (n, e, s, w, u, d): walk that way.',
   'say <words>, or \'<words>: speak to everyone in the room.',
   'language: list your languages. language <name>: speak that one.',
   'score: your character, stats and pools.',
-  'kill <monster> (k): start a fight. Your basic attack then happens every round.',
+  'kill <monster> (k, or attack): start a fight. Your basic attack then happens every round.',
   'consider <monster> (con): how dangerous is it?',
   'flee: try to run out a random exit.',
   'numbers on / numbers off: show damage figures in fights.',
@@ -448,6 +473,10 @@ class Game {
     // rat"): the user's yes, 27 November 2026.
     const short = this.shortMove(player, verb);
     if (short) return this.skills.use(player, short, rest);
+    // Any other command by its first 3 or more letters.
+    const matches = shortCommand(verb);
+    if (matches.length === 1) return this.runCommand(player, rest ? `${matches[0]} ${rest}` : matches[0]);
+    if (matches.length > 1) return player.send(`"${verb}" could be ${matches.slice(0, -1).join(', ')} or ${matches[matches.length - 1]}. Type a few more letters.`);
     return player.send(`Unknown command "${verb}". Type "help" (or "?") for the help topics, or "help commands" for every command.`);
   }
 
@@ -784,4 +813,4 @@ class Game {
   }
 }
 
-module.exports = { Game, REGEN };
+module.exports = { Game, REGEN, SHORT_COMMANDS, FULL_WORD_ONLY, shortCommand };
