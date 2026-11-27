@@ -492,6 +492,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-bb148ba.txt`). Verify by downloading both, comparing checksums,
+`README-258ed87.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.
