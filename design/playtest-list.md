@@ -1,0 +1,63 @@
+# Iron Torvah: playtest list
+
+What the user reports from playing, in the user's own words, and what
+became of each. Newest at the bottom of each section. Anyone can add a
+line; Claude changes nothing in the game until the user has seen the
+plan for it. The decisions behind each fix are in
+`iron-torvah-notes.md`, section 7.7.
+
+Status: **waiting** (nothing done yet), **fixed** (built, not yet
+committed) or **committed** (with the commit).
+
+## Waiting
+
+- 26 Nov 2026. The user is American; game text and notes to move from
+  British to American spelling (colour, behaviour...). The user:
+  "please, but just note it for now". **Waiting** for the user to say go.
+  (New text is already written in American spelling.)
+
+## Done
+
+- 26 Nov 2026. "in ancestry selection human is the only one that says
+  common the others just list thier ancestral-should be common,
+  (ancestral language)". **Committed** `258ed87`.
+- 27 Nov 2026. Bora "watching your guard" bad phrasing. **Committed**
+  `258ed87`.
+- 27 Nov 2026. Quartermaster "tired enough to be talked round" makes no
+  sense. **Committed** `258ed87`.
+- 27 Nov 2026. "what is a crate thief". **Committed** `258ed87`.
+- 27 Nov 2026. "what is all this kit business none of this makes sense".
+  **Committed** `258ed87`.
+- 27 Nov 2026. "can't seem to use weapons in training". **Committed** `258ed87`.
+- 27 Nov 2026. "can't sell to vendor in start zone", then "maybe just
+  have vendor say "I'm not buying anything today"". **Committed**
+  `258ed87`.
+- 27 Nov 2026. "when you attack it should say what weapon,
+  spell,skill,etc you are using". **Committed** `258ed87`.
+- 27 Nov 2026. "gatekeeper encounter could be clarified". **Committed**
+  `258ed87`.
+- 27 Nov 2026. "why do none of the creatures have descriptions when you
+  look at them", and "when it involves a mob consider look examine should
+  all produce the same result". **Committed** `258ed87`.
+- 27 Nov 2026. "weapons don't show as equipped in inventory".
+  **Committed** `258ed87`.
+- 27 Nov 2026. "when in last fog room pc should have a thought like "you
+  should find a trainer and choose a path for good. a sign in the city
+  outside of fog should indicate direction of trainers." **Committed**
+  `258ed87`.
+- 27 Nov 2026. "trainer dobran isn't responding", then "there is nothing
+  anywhere that explains how you are supposed to interact with trainers,
+  why would burt get scout or holy warrior he never snuck or prayed".
+  **Committed** `258ed87`.
+- 27 Nov 2026. "pcs will always pick up items with an eye for resale,
+  that might be a bad metric" (picked "Stop counting them").
+  **Committed** `258ed87`.
+- 27 Nov 2026. "npcs need to have descriptions that can be looked at".
+  **Committed** `c7a1738`.
+- 27 Nov 2026. "should NPC names be in a color like blue to make them
+  stand out?", then "sky blue is good, maybe also white for interactable
+  items and gray for dead mobs". **Committed** `c7a1738`.
+- 27 Nov 2026. "help needs a using skills and spells section I assume it
+  gets added to the player guide too". **Committed** `e8acb76`.
+- 27 Nov 2026. "can we use 3 letter abbreviations of skills and spells
+  like hea rat or cas mag self". **Committed** `e8acb76`.

@@ -245,10 +245,13 @@ the end of section 3).
   that could start "stand", "start" or "quit"; "self", "me" or "myself"
   as the target of spells and moves that work on you. Tests
   `test/skill-shortcuts.test.js`.
-- **Still to do from the walk-around:** move game text and notes from
-  British to American spelling (the user: "please, but just note it for
-  now"). Keep listing what the user reports; change nothing until they
-  have seen it.
+- **Process tools** (27 November 2026, the user's "Yes, build them"):
+  `npm run check-all`, `backup-prep`, `backup-verify` and `restart`
+  (`scripts/`, described under "Commands" and the backup routine), and
+  `design/playtest-list.md`. Test `test/check-all.test.js`.
+- **Still to do from the walk-around:** see `design/playtest-list.md`
+  ("Waiting": American spelling). Change nothing until the user has
+  seen it.
 - **Next: the beast wastes** (levels 30 to 40), questions then a draft for
   the user's approval (which ways in get built: round by the tundra,
   through the old mines' Beast Tunnel, by sea, or down the east wall).
@@ -365,12 +368,16 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
    2026, "Run all tests; add a note").
 5. Plain English. A few questions at a time. Recommendations clearly marked.
 6. **Commit only when the user says "Commit"**; one descriptive commit per
-   finished piece; never push. Check for private details first (no
-   usernames, IP addresses, passwords, the test password).
+   finished piece; never push. Run `npm run check-all` and check for
+   private details first (no usernames, IP addresses, passwords, the test
+   password).
 7. **The user sometimes edits code and notes directly.** Check
    `git status`/`git diff` before building on a file, and build on their
    change.
-8. After each commit, offer a Google Drive backup (routine below).
+8. **Offer a Google Drive backup once per sitting** (routine below; the
+   user's pick, 27 November 2026, "Once per sitting"): when the user says
+   they're stopping, and before starting a big build. If a chat starts
+   with commits that aren't backed up, say so.
 9. Big steps are built in two halves, shown to the user between halves.
 10. Prefer leaving rules alone when a fix could be behaviour instead.
 11. **Numbers:** measure in the simulator before and after; never change an
@@ -391,6 +398,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
     commit-by-commit history (that's `git log`), and no backup file
     names (see the backup routine). When a later decision replaces an
     earlier one, add a pointer next to the old one in the notes.
+15. **What the user reports from playing goes in
+    `design/playtest-list.md`**, in the user's words, with its status
+    (waiting, fixed, committed). Move it to "Done" once committed.
 
 ## Files
 
@@ -412,6 +422,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - `design/tribe-lands-draft.md`: the tribe lands and barter as approved.
 - `design/player-help-draft.md`: the player help as approved.
 - `design/shopkeeper-talk-draft.md`: talking to shopkeepers as approved.
+- `design/playtest-list.md`: what the user reports from playing, in their
+  words, and what became of each.
 - `design/npc-descriptions-draft.md`: the NPC descriptions and colors as
   approved, with the user's notes on them.
 - `design/quests-draft.md`: step 8 half B as approved (rooms, monsters,
@@ -442,7 +454,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs` and `skill-shortcuts`, 290 tests, all passing. `npm test`
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs`, `skill-shortcuts` and `check-all`, 291 tests, all passing. `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
   also runs the helper `test/fixtures/placeholder-world.js`; compare like
   with like.
@@ -478,6 +490,15 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   and the home network is set to Private. Plain http: passwords aren't
   encrypted on the network, and anyone on it can make an account. Not
   the same as reaching it from outside (later, on the Ubuntu machine).
+- `npm run check-all` runs every check (the area checker, both combat
+  fingerprints against the approved values in `scripts/check-all.js`, all
+  tests) in about 8 seconds and ends with "All checks pass." or what
+  failed. If combat numbers are deliberately changed, update the
+  fingerprints there and below together.
+- `npm run restart` stops the running game (port 4000, and the
+  shortcut's window) and starts it again through the desktop shortcut,
+  so changes are picked up. Anyone playing is dropped; characters
+  autosave.
 - `npm test` runs all tests; `npm run check-areas` checks the area files,
   the quests and the monster document; `npm run monsters` rewrites
   `design/monsters.md` (the master monster reference, generated from the
@@ -528,17 +549,27 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 ## Google Drive backup routine (also in Claude's memory)
 
 Folder "Iron Torvah MUD backups" (its id is kept in Claude's memory, not here).
-After a commit and the user's yes: upload `iron-torvah-files-<commit>.zip`
-(git archive) and `iron-torvah-history-<commit>.bundle` (git bundle --all)
-by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
-restore steps, SHA-256 checksums and the list of older snapshots; then
-**move the previous README to the Drive trash** (search the folder for
-untrashed files with "README" in the title; there should be exactly
-one, and its name says which commit is the latest backup. This file
-doesn't name it, because every backup comes after the commit that would
-update it). The Drive upload takes the reference in
-`base64Content`, written with forward slashes (`C:/Users/...`), with
-`contentMimeType` set and `disableConversionToGoogleType` true (or a
-.txt becomes an empty Google Doc). Verify by downloading both, comparing checksums,
-cloning the bundle into the scratchpad and running the area checker, both
-simulator runs and the tests there.
+Once per sitting, with everything committed and the user's yes:
+
+1. Search the folder for "iron-torvah-files-" to get the commit ids
+   already backed up, and for the current README (untrashed, "README" in
+   the title; there should be exactly one, and its name says which commit
+   is the latest backup. This file doesn't name it, because every backup
+   comes after the commit that would update it).
+2. `npm run backup-prep -- --out <scratchpad folder> --note "<what's new
+   since the last backup>" --older "<ids>"`. It refuses if anything isn't
+   committed or a check fails; it writes `iron-torvah-files-<commit>.zip`
+   (git archive), `iron-torvah-history-<commit>.bundle` (git bundle
+   --all) and `README-<commit>.txt` (restore steps, older snapshots oldest
+   first, test count, SHA-256 checksums), and prints each file's
+   `sha256:<hash>:<path>` reference.
+3. Upload the three with the Drive connector: the reference in
+   `base64Content` (forward slashes, `C:/Users/...`), `contentMimeType`
+   set and `disableConversionToGoogleType` true (or a .txt becomes an
+   empty Google Doc). Search the folder for the commit id: exactly three
+   files.
+4. **Move the previous README to the Drive trash.**
+5. Download the zip and bundle back, then `npm run backup-verify --
+   --readme <README> --zip <download> --bundle <download>`: it compares
+   the checksums, clones the bundle into a temporary folder, runs
+   check-all there and deletes the clone. It ends "Backup verified."

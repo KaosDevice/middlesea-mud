@@ -1564,3 +1564,18 @@ The user played the start zone and reported, in their words:
   explains it all, with the short forms; "Classes and gods" points to it.
 - The user is American: game text and notes are to move from British to
   American spelling. The user: "please, but just note it for now".
+
+### 7.8 How we work (27 November 2026)
+
+- **Cleaning up the notes:** the user asked to "clean up duplications,
+  contradictions, nonsensical statements, or repetition" in the project's
+  .md files, and picked "Yes, make them (Recommended)" to Claude's list
+  (the user's own words kept as they are). On tests: "Run all tests; add
+  a note (Recommended)".
+- **The handoff:** "yes" to keeping it current rather than a diary, and to
+  it no longer naming the latest backup (handoff, rule 14).
+- **Process tools:** the user asked "any othe process refinement
+  suggestions?", then picked "Check-all + backup scripts (Recommended)",
+  "Playtest list file (Recommended)" and "Restart command", then "Yes,
+  build them (Recommended)". The user asked "what constitutes a sitting?"
+  and, once told, picked "Once per sitting (Recommended)" for backups.
