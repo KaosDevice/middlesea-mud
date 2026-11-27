@@ -21,7 +21,9 @@ function town(room, { dataDir = tempDir(), day = new Date(2026, 10, 24, 12) } = 
   made.accounts.finishCharacter(acc, 'Ana', { ancestry: 'dwarf', spend: { ...EVEN } });
   acc.characters[0].room = room;
   const seen = [];
-  const player = made.game.enter(acc, 'Ana', (t) => seen.push(t), () => {});
+  // Color marks dropped, as in the other tests (NPC names and items are
+  // colored since 27 November 2026).
+  const player = made.game.enter(acc, 'Ana', (t) => seen.push(t.replace(/\{[a-z]+\}|\{\/\}/g, '')), () => {});
   made.game.command(player, 'prompt off');
   seen.length = 0;
   const say = (cmd) => { made.game.command(player, cmd); return seen[seen.length - 1]; };
@@ -116,7 +118,7 @@ test('stock is saved: a restart on the same day keeps it sold out', () => {
   const again = createServer({ dataDir, log: () => {}, clock: () => clock.now });
   const acc = again.accounts.login('Tester', 'secret1');
   const seen = [];
-  const p = again.game.enter(acc, 'Ana', (t) => seen.push(t), () => {});
+  const p = again.game.enter(acc, 'Ana', (t) => seen.push(t.replace(/\{[a-z]+\}|\{\/\}/g, '')), () => {});
   again.game.command(p, 'prompt off');
   again.game.command(p, 'list');
   assert.match(seen[seen.length - 1], /a pistol: 5 gold towers {2}\(sold out until tomorrow\)/);

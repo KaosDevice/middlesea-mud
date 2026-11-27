@@ -231,6 +231,20 @@ the end of section 3).
   (`WEIGHT.item` 0), and a classless character's offer is worked out
   again on logging in. Tests `test/start-zone-fixes.test.js` and
   `test/trainers.test.js` (284 in all).
+- **NPC descriptions and colors** (notes 7.7; the draft and the user's
+  notes on it in `design/npc-descriptions-draft.md`, "approved"):
+  "look", "look at" and "examine" <name> describe all 28 NPCs (mentors,
+  quest people, shopkeepers, trainers), found by the words "talk" uses.
+  The descriptions live with each NPC's data (`description` in
+  `zone-script.js`, `quest-script.js` and `shop-talk.js`;
+  `trainerDescription` in `class-data.js`); `server/npcs.js` finds
+  who is here and colors NPC names sky blue in everything sent to a
+  player, except room descriptions and place names. Things you can use
+  are bold bright white (items listed anywhere, and each readable spot's
+  `shows` phrase in its hint); dead monsters gray; even-match monsters
+  plain text. The area checker makes sure every NPC has a description
+  and every `shows` phrase is in its hint. Tests `test/npcs.test.js`
+  (288 in all).
 - **Still to do from the walk-around:** move game text and notes from
   British to American spelling (the user: "please, but just note it for
   now"). Keep listing what the user reports; change nothing until they
@@ -403,7 +417,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes` and `trainers`, 284 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers` and `npcs`, 288 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.

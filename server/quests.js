@@ -9,6 +9,7 @@
 // step is the index of the step you're on (steps.length = go back to the
 // giver); n counts kills for a kill step.
 const R = require('./combat-rules');
+const { readable } = require('./npcs');
 const { formatMoney } = require('./items');
 const DEFAULT_SCRIPT = require('./quest-script');
 
@@ -115,7 +116,7 @@ class Quests {
 
   describeRoom(player, roomId) {
     const lines = this.peopleIn(roomId, player.character).map(([, p]) => p.here);
-    for (const { step } of this.tasksHere(player.character, roomId)) if (step.hint) lines.push(step.hint);
+    for (const { step } of this.tasksHere(player.character, roomId)) if (step.hint) lines.push(readable(step.hint, step.study && step.study.shows));
     return lines;
   }
 

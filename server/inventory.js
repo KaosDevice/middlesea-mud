@@ -7,6 +7,8 @@ const I = require('./items');
 const { isReady } = require('./characters');
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// Things you can use show bold bright white (the user's pick, 27 November 2026).
+const itemText = (text) => `{item}${text}{/}`;
 // "a dagger" -> "the dagger"; "worn clothes" -> "the worn clothes".
 const the = (name) => (/^(a|an|some)\s+/i.test(name) ? name.replace(/^(a|an|some)\s+/i, 'the ') : /^the\s/i.test(name) ? name : `the ${name}`);
 
@@ -137,7 +139,7 @@ class Inventory {
     for (const i of ch.inventory) {
       const t = this.t(i);
       const slots = t ? I.carrySlots(t, i.n) : 1;
-      lines.push(`  ${this.name(i)}${t && t.kind === 'bag' ? ` (+${t.capacity} slots)` : slots > 1 ? ` [${slots} slots]` : ''}`);
+      lines.push(`  ${itemText(this.name(i))}${t && t.kind === 'bag' ? ` (+${t.capacity} slots)` : slots > 1 ? ` [${slots} slots]` : ''}`);
     }
     // What's in your hands and on you shows here too (the user's report,
     // 27 November 2026: weapons didn't show as equipped). "equipment"
@@ -145,8 +147,8 @@ class Inventory {
     const worn = this.equipped(ch);
     const held = worn.filter(([slot]) => ['main', 'off', 'ranged'].includes(slot));
     const onYou = worn.filter(([slot]) => !['main', 'off', 'ranged'].includes(slot));
-    lines.push(`In your hands: ${held.length ? held.map(([slot, i]) => `${this.name(i)}${slot === 'main' ? '' : ` (${I.SLOT_NAMES[slot]})`}`).join(', ') : 'nothing'}.`);
-    lines.push(`Wearing: ${onYou.length ? onYou.map(([, i]) => this.name(i)).join(', ') : 'nothing'}. (Type "equipment" for the full list.)`);
+    lines.push(`In your hands: ${held.length ? held.map(([slot, i]) => `${itemText(this.name(i))}${slot === 'main' ? '' : ` (${I.SLOT_NAMES[slot]})`}`).join(', ') : 'nothing'}.`);
+    lines.push(`Wearing: ${onYou.length ? onYou.map(([, i]) => itemText(this.name(i))).join(', ') : 'nothing'}. (Type "equipment" for the full list.)`);
     lines.push(`Coins: ${I.formatMoney(ch.coins)}.`);
     return player.send(lines.join('\n'));
   }
@@ -160,7 +162,7 @@ class Inventory {
       const i = ch.equipment[slot];
       if (!i) continue;
       any = true;
-      lines.push(`  ${(I.SLOT_NAMES[slot] || slot).padEnd(10)} ${this.name(i)}`);
+      lines.push(`  ${(I.SLOT_NAMES[slot] || slot).padEnd(10)} ${itemText(this.name(i))}`);
     }
     if (!any) lines.push('  nothing.');
     lines.push(`Armour ${this.armourTotal(ch)} (blows reduced by ${Math.floor(this.armourTotal(ch) / 4)}).`);
@@ -326,7 +328,7 @@ class Inventory {
       if (!this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
       corpse.items.splice(corpse.items.indexOf(item), 1);
       ch.inventory.push(item);
-      player.send(`You take ${this.name(item)} from ${from}.`);
+      player.send(`You take ${itemText(this.name(item))} from ${from}.`);
       took = true;
     }
     if (!took && what !== 'all') player.send(`${cap(from)} has no "${what}".`);
@@ -342,13 +344,15 @@ class Inventory {
       || this.findIn(this.equipped(ch).map(([, i]) => i), word)
       || this.findIn(this.floor.get(ch.room) || [], word);
     if (!item) {
+      const npc = this.game.npcs && this.game.npcs.find(player, word);
+      if (npc) return player.send(this.game.npcs.describe(npc));
       const m = this.game.combat.find(ch.room, word);
       if (m) return player.send(this.game.combat.describe(player, m));
       return player.send(`You don't see "${word}" here.`);
     }
     const t = this.t(item);
     if (!t) return player.send('It is too broken to make sense of.');
-    const lines = [`${cap(this.name(item))}: ${t.description}`];
+    const lines = [`${itemText(cap(this.name(item)))}: ${t.description}`];
     if (t.kind === 'weapon') {
       const w = I.weaponStats(t);
       const hands = w.place === 'both' || w.twoHanded ? 'two-handed' : 'one-handed';
@@ -372,7 +376,7 @@ class Inventory {
 
   // Lines for "look": items lying on the floor.
   describeFloor(roomId) {
-    return (this.floor.get(roomId) || []).map((i) => `${cap(this.name(i))} lies on the ground.`);
+    return (this.floor.get(roomId) || []).map((i) => `${itemText(cap(this.name(i)))} lies on the ground.`);
   }
 }
 

@@ -182,7 +182,7 @@ class Shops {
         : t.kind === 'ammo' ? `${I.formatMoney(t.value)} a shot` : I.formatMoney(t.value);
       const stock = left === Infinity ? '' : left <= 0 ? '  (sold out until tomorrow)' : `  (${left} left today)`;
       const q = I.qualityWord(t.quality);
-      lines.push(`  ${t.name}${q ? ` (${q})` : ''}: ${price}${stock}`);
+      lines.push(`  {item}${t.name}{/}${q ? ` (${q})` : ''}: ${price}${stock}`);
     }
     if (sells.length < all.length) lines.push(`(${all.length - sells.length} older items not shown. Type "list all" to see them.)`);
     if (shop.barter) {

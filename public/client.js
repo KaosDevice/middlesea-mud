@@ -209,7 +209,9 @@
   // ---------- Playing ----------
   // Game text may carry colour markers like {red}A wolf{/}. They become
   // coloured spans; the text itself is always set as plain text.
-  const COLOURS = ['grey', 'green', 'white', 'yellow', 'red'];
+  // npc: NPC names, sky blue; item: things you can use, bold bright white
+  // (the user's picks, 27 November 2026).
+  const COLOURS = ['grey', 'green', 'white', 'yellow', 'red', 'npc', 'item'];
   function print(text) {
     const out = $('output');
     const block = make('pre', undefined, text.startsWith('[') && text.endsWith(']') ? 'prompt' : undefined);

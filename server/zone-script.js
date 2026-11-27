@@ -40,6 +40,7 @@ module.exports = {
       ],
       follow: '"Good," says Bora Krenn. "Stay close. Keep your guard up."',
       with: 'Bora Krenn is here, keeping an eye on you.',
+      description: 'A scarred old sergeant with a soldier\'s haircut gone grey and a nose that has been broken more than once. Bora\'s arms stay folded and both eyes follow your hands, as if counting the swings you haven\'t made yet.',
     },
     nix: {
       name: 'Nix',
@@ -53,6 +54,7 @@ module.exports = {
       ],
       follow: '"Thought you might," says Nix. You don\'t hear them hop down, but they\'re beside you.',
       with: 'Nix is here somewhere. You think.',
+      description: 'A small halfling in soft gray clothes with a dozen pockets, most of them full of things that used to belong to other people. Nix is always just where you weren\'t looking a moment ago.',
     },
     oska: {
       name: 'Oska Vranj',
@@ -66,6 +68,7 @@ module.exports = {
       ],
       follow: '"Then let\'s go and listen to people," says Oska Vranj.',
       with: 'Oska Vranj is here, saying nothing, missing nothing.',
+      description: 'A big half-orc with patient eyes and a weathered, unhurried face. He leans on the wall as if he has all day, and he listens the way other people stare.',
     },
     teodor: {
       name: 'Teodor Silvercoin',
@@ -79,6 +82,7 @@ module.exports = {
       ],
       follow: '"May someone watch over you," says Teodor Silvercoin, pinching out a candle. "I will, anyway."',
       with: 'Teodor Silvercoin is here, murmuring over a candle stub.',
+      description: 'A gray-bearded dwarf in a coat dotted with candle wax. A little shrine of candle stubs stands at Teodor\'s elbow, one for every god you can name, and a few you can\'t.',
     },
     sefira: {
       name: 'Sefira',
@@ -92,6 +96,7 @@ module.exports = {
       ],
       follow: '"Splendid," says Sefira, and hands you a pencil you didn\'t ask for.',
       with: 'Sefira is here, reading something over your shoulder.',
+      description: 'A dawn elf with ink on every finger and a book open in one hand, a pencil behind one ear and another tucked in her hair. Sefira looks up from the page as if you might be the most interesting question of the day.',
     },
   },
 
@@ -117,7 +122,7 @@ module.exports = {
       sneak: 'You wait until Gorm turns to wave at someone across the yard, and slip along the wall behind him. By the time he turns back you are leaning on the gatepost.',
       talk: 'You ask Gorm what he wants. "A bout," he says, then sighs. "Mostly someone to say I\'m good at it." You tell him he looks very good at it. He beams and steps aside.',
       pray: 'You bow your head and pray for a way through. When you look up, Gorm has gone pink. "Can\'t fight someone who\'s praying," he mumbles, and steps aside.',
-      study: { read: ['notice', 'post', 'gatepost'], text: 'The notice reads: "No bouts at the gate. By order." You read it aloud. Gorm scratches his head, says "Fair enough," and steps aside.' },
+      study: { read: ['notice', 'post', 'gatepost'], shows: 'notice on the gatepost', text: 'The notice reads: "No bouts at the gate. By order." You read it aloud. Gorm scratches his head, says "Fair enough," and steps aside.' },
       done: 'Gorm leans on the wall, letting people by.',
     },
     {
@@ -136,7 +141,7 @@ module.exports = {
       sneak: 'You ease the shed door open, find a spare practice sword behind the brooms, and are back at the rack before anyone looks round.',
       talk: 'You ask around the ring. A boy sweeping sawdust admits he leant the last practice sword behind the fence, and fetches it for you.',
       pray: 'You pray to find what was lost. A moment later you notice a wooden hilt sticking out of the sawdust by your foot.',
-      study: { read: ['slate', 'board', 'names'], text: 'The slate board says the last practice sword was signed out by "Gorm, to the fence." You find it leaning behind the fence where he left it.' },
+      study: { read: ['slate', 'board', 'names'], shows: 'slate board', text: 'The slate board says the last practice sword was signed out by "Gorm, to the fence." You find it leaning behind the fence where he left it.' },
       reward: 'grey/practice-sword',
       done: 'The practice sword rack has been sorted out.',
     },
@@ -158,7 +163,7 @@ module.exports = {
       sneak: 'While the quartermaster counts boots, you reach over the counter and lift a cap off the shelf. Nobody notices; the ledger will balance itself somehow.',
       talk: 'You explain that the chits were stolen and that you\'ll vouch for yourself. The quartermaster sighs, writes "issued, no chit" in the ledger, and hands you a cap.',
       pray: 'You murmur a prayer at the counter. The quartermaster glances up, looks embarrassed, and hands you a cap without another word.',
-      study: { read: ['ledger', 'book'], text: 'You read down the ledger and find your own name already there, marked "one cap, owed". You point at it. The quartermaster grunts and hands one over.' },
+      study: { read: ['ledger', 'book'], shows: 'ledger', text: 'You read down the ledger and find your own name already there, marked "one cap, owed". You point at it. The quartermaster grunts and hands one over.' },
       reward: 'common/leather-cap',
       done: 'The quartermaster nods at you. Your cap has been issued. ("wear cap" to put it on.)',
     },
@@ -178,7 +183,7 @@ module.exports = {
       sneak: 'You creep along the sacks without a sound, find the rats\' hole, and wedge it shut with a brick. The scratching stops.',
       talk: 'You call through to the cat-keeper next door. A moment later a large, bored cat strolls in, and the rats leave in a hurry.',
       pray: 'You pray over the spilled grain. The rats go quiet, and when you look again, they have gone.',
-      study: { read: ['label', 'tin'], text: 'The label says: "Peppermint oil. Rats hate it. A few drops at the hole." You find the hole and do as it says. The rats leave in disgust.' },
+      study: { read: ['label', 'tin'], shows: 'label on the tin', text: 'The label says: "Peppermint oil. Rats hate it. A few drops at the hole." You find the hole and do as it says. The rats leave in disgust.' },
       done: 'The grain sacks are safe from the rats.',
     },
 
@@ -199,7 +204,7 @@ module.exports = {
       sneak: 'You move away from the fire slowly, keeping low and never turning your back. The wolf loses interest and trots off into the grass.',
       talk: 'You talk to the wolf, low and steady, about nothing at all. Its ears go back, then forward, and at last it lies down at the edge of the firelight and stays there, harmless.',
       pray: 'You pray quietly to whatever watches the wild places. The wolf lifts its head as if it heard something else, and lopes off into the dark.',
-      study: { read: ['notes', 'hunters', 'book'], text: 'The hunters\' notes say: "Young wolves: throw them the pot scrapings. They come back, but they don\'t bite." You throw the scrapings. The wolf takes them and slinks off.' },
+      study: { read: ['notes', 'hunters', 'book'], shows: 'hunters\' notes', text: 'The hunters\' notes say: "Young wolves: throw them the pot scrapings. They come back, but they don\'t bite." You throw the scrapings. The wolf takes them and slinks off.' },
       done: 'The young wolf keeps its distance from the fire now.',
     },
     {
@@ -218,7 +223,7 @@ module.exports = {
       sneak: 'You circle behind the boar while it glares at the bush, and help the herder down the far side without it noticing.',
       talk: 'You call up to the herder, who shouts back that the boar hates whistling. You whistle. The boar snorts in disgust and wanders off.',
       pray: 'You pray for the herder. The boar suddenly remembers something important elsewhere and trots away.',
-      study: { read: ['signs', 'marks', 'stones', 'trail'], text: 'The trail signs mark a boar\'s wallow to the east. You lead the boar there with a handful of acorns, and the herder climbs down.' },
+      study: { read: ['signs', 'marks', 'stones', 'trail'], shows: 'trail signs', text: 'The trail signs mark a boar\'s wallow to the east. You lead the boar there with a handful of acorns, and the herder climbs down.' },
       reward: 'common/healing-draught',
       rewardText: 'The grateful herder presses a healing draught into your hand.',
       done: 'The herder is safe, and the boar has calmed down.',
@@ -241,7 +246,7 @@ module.exports = {
       sneak: 'You wait until the gatekeeper bends over the slate, then step past without a sound. "Hm," they say behind you, writing something down. "That\'s an answer too."',
       talk: 'You tell the gatekeeper who you mean to be. They listen, nod, and write it on the slate. "Go on, then."',
       pray: 'You bow your head and pray. The gatekeeper watches, then writes on the slate. "That\'s an answer," they say. "Go on."',
-      study: { read: ['slate'], text: 'The slate says: "Anyone who reads this has answered." The gatekeeper smiles and waves you on.' },
+      study: { read: ['slate'], shows: 'slate', text: 'The slate says: "Anyone who reads this has answered." The gatekeeper smiles and waves you on.' },
       done: 'The gatekeeper nods to you as you pass.',
     },
     {
@@ -260,7 +265,7 @@ module.exports = {
       sneak: 'You step into the fog beside the path, and the shape stares at the place where you were. When you look back, it has gone.',
       talk: 'You speak to the shape. It says nothing, but it listens, and when you finish it is no longer there.',
       pray: 'You pray, and the shape thins like breath on a cold morning until there is nothing left.',
-      study: { read: ['waystone', 'stone', 'words'], text: 'The waystone reads: "What stands in the fog is what you bring to it." You read it aloud, and the shape is gone.' },
+      study: { read: ['waystone', 'stone', 'words'], shows: 'waystone', text: 'The waystone reads: "What stands in the fog is what you bring to it." You read it aloud, and the shape is gone.' },
       done: 'The path into the fog is clear.',
     },
   ],

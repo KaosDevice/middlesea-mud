@@ -15,6 +15,10 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
 // Colour markers the web page turns into coloured text: {red}text{/}
 const colour = (c, text) => `{${c}}${text}{/}`;
+// A monster's danger color. An even match ("white") shows in plain text,
+// so it isn't mistaken for the bold white of things you can use (the
+// user's pick, 27 November 2026).
+const danger = (c, text) => (c === 'white' ? text : colour(c, text));
 // In fight messages a monster's name turns red once it is down to 25% of
 // its Hits or less (and still alive).
 const fightName = (m, capital = false) => {
@@ -112,9 +116,10 @@ class Combat {
     const level = player.character.level || 1;
     const lines = this.monstersIn(roomId).map((m) => {
       const fighting = m.target ? (m.target === player ? ', fighting you' : `, fighting ${m.target.character.name}`) : '';
-      return `${colour(R.colourFor(level, m.level), cap(m.name))} is here${fighting}.`;
+      return `${danger(R.colourFor(level, m.level), cap(m.name))} is here${fighting}.`;
     });
-    for (const c of this.corpses.get(roomId) || []) lines.push(`${cap(c.name)} lies here.`);
+    // Dead monsters show gray (the user's pick, 27 November 2026).
+    for (const c of this.corpses.get(roomId) || []) lines.push(`${colour('grey', cap(c.name))} lies here.`);
     return lines;
   }
 
@@ -207,7 +212,7 @@ class Combat {
   // is next to you.
   describe(player, m) {
     const c = R.colourFor(player.character.level || 1, m.level);
-    return `${cap(m.name)}: ${m.description}\n${colour(c, cap(the(m.name)))} ${R.CONSIDER[c]}.`;
+    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${R.CONSIDER[c]}.`;
   }
 
   consider(player, word) {

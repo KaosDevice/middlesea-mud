@@ -1518,5 +1518,30 @@ The user played the start zone and reported, in their words:
   toward classes (they were half a point each; see "Items" in section
   3). They are still recorded, and only tasks and your mentor decide
   your classes.
+- "npcs need to have descriptions that can be looked at". The user
+  picked "Draft file first (Recommended)", gave notes on five drafts
+  (Oska, Teodor, Harg, Bogdan, Ondra; recorded in the draft file), said
+  "pronoun selections are fine", then "approved". The descriptions and
+  how they work are in `design/npc-descriptions-draft.md`: "look",
+  "look at" and "examine" <name> show them for the 28 NPCs (5 mentors,
+  11 quest people, 7 shopkeepers, 6 trainers; Urza is both), and the
+  area checker makes sure every NPC has one.
+- Colors, approved with the same draft. The user: "should NPC names be
+  in a color like blue to make them stand out?", then "sky blue is good,
+  maybe also white for interactable items and gray for dead mobs", and
+  in the question box "Bold bright white (Recommended)" and "Anything
+  you can use (Recommended)": NPC names sky blue (not inside room
+  descriptions or place names like "Ivas' Goods"); items you can carry,
+  buy or pick up, and the words for things you can read where they
+  stand, bold bright white; dead monsters gray.
+- Seen in the browser check: bold white items looked like the white of
+  "fair fight" monsters, and a readable spot colored every word "read"
+  takes ("slate", "board", "names"). The user: "what color changes and
+  multiword item fixes do you suggest", then picked "Even monsters plain
+  (Recommended)" (an even-match monster shows in plain text; the other
+  danger colors stay) and "One phrase each (Recommended)" (each readable
+  spot has a "shows" phrase, such as "slate board" or "notice on the
+  gatepost", colored at its first mention; "read" still takes all the
+  old words; the area checker makes sure the phrase is in the hint).
 - The user is American: game text and notes are to move from British to
   American spelling. The user: "please, but just note it for now".

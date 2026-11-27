@@ -17,6 +17,7 @@ const { Classes } = require('./classes');
 const { Skills } = require('./skills');
 const { Raises } = require('./raises');
 const { Stealth } = require('./stealth');
+const { Npcs, plain: plainText, readable } = require('./npcs');
 const { SKILLS } = require('./class-data');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
@@ -117,6 +118,7 @@ class Game {
     this.skills = new Skills(this);
     this.raises = new Raises(this);
     this.stealth = new Stealth(this);
+    this.npcs = new Npcs(this);
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -143,7 +145,9 @@ class Game {
   // Put a character into the world. send(text) delivers text to them;
   // close() ends their connection; status(data), if given, feeds the web
   // page's status bar.
-  enter(account, characterName, send, close = () => {}, status = null) {
+  enter(account, characterName, rawSend, close = () => {}, status = null) {
+    // NPC names show sky blue in everything a player reads (npcs.js).
+    const send = (text) => rawSend(this.npcs.color(text));
     const character = this.accounts.findCharacter(account, characterName);
     if (!character) throw new GameError('No character by that name on this account.');
     const key = character.name.toLowerCase();
@@ -508,7 +512,9 @@ class Game {
     }
     // Hidden players aren't seen by others.
     const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
-    const lines = [room.name, room.description, `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
+    // A room with a sign: the signpost in its description is something you can read.
+    const description = room.sign ? readable(room.description, ['signpost', 'sign']) : room.description;
+    const lines = [room.name, plainText(description), `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.shop) {
       const keeper = this.shops.keeperHere(player);
       lines.push(keeper

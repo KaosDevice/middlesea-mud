@@ -54,31 +54,37 @@ const CLASSES = {
     name: 'warrior', trainer: 'Dobran Hammerfall', caster: null, god: false,
     skills: [[5, 'heavy-blow'], [5, 'shield-bash'], [15, 'two-weapons'], [25, 'cleave'], [35, 'iron-stance']],
     welcome: 'Dobran Hammerfall claps you on the shoulder hard enough to hurt. "Good! Another one for the wall. Heavy blows and a shield in their teeth: that\'s the start of it."',
+    trainerDescription: 'A retired dwarf gate guard with a bad knee, a loud voice and a shield dented in a dozen places. Dobran leans on a blunted sword like a walking stick, and watches your feet more than your blade.',
   },
   rogue: {
     name: 'rogue', trainer: 'Lida Sokol', caster: null, god: false,
     skills: [[5, 'two-weapons'], [5, 'hide'], [15, 'dirty-trick'], [25, 'evade'], [35, 'precise-strike']],
     welcome: 'Lida Sokol looks you over like a lock worth picking. "You\'ll do. Two blades, and learn to be where nobody\'s looking."',
+    trainerDescription: 'A quiet human locksmith with a jeweler\'s loupe on a cord and a ring of picks at her belt. Lida never seems surprised to see anyone, even when the door was locked.',
   },
   scout: {
     name: 'scout', trainer: 'Urza Two-Rivers', caster: null, god: false,
     skills: [[5, 'aimed-shot'], [5, 'hide'], [15, 'two-weapons'], [25, 'quick-shot'], [35, 'mark-prey']],
     welcome: 'Urza Two-Rivers nods once. "The tundra will try to kill you. Shoot first, and aim. I\'ll teach you the rest when you\'ve earned it."',
+    trainerDescription: 'A rangy half-orc with a weathered face and two blue lines tattooed down one cheek, one for each river of a western tribe\'s home. Urza wears tundra furs even in the city, and has a bowstring always half-restrung.',
   },
   mage: {
     name: 'mage', trainer: 'Velimir Orlov', caster: 'arcane', god: false,
     skills: [[5, 'firebolt'], [5, 'mage-armour'], [15, 'frost-grip'], [25, 'thunderclap'], [35, 'blink']],
     welcome: 'Velimir Orlov shoos two apprentices aside to shake your hand. "Fire first, then armour. The rest is practice, and paying me."',
+    trainerDescription: 'A thin, harried human in a robe singed at the cuffs, with two tired apprentices and a lot to say about the price of candles. Velimir talks about magic like any other trade: with chalk, figures and a scowl.',
   },
   priest: {
     name: 'priest', trainer: 'Sister Hester', caster: 'divine', god: true,
     skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [25, 'smite']],
     welcome: 'Sister Hester takes both your hands. "Then you\'ll heal, and bless, and suffer with the rest of us. Go gently."',
+    trainerDescription: 'A gentle human woman in plain gray robes, with tired eyes and steady hands. Sister Hester moves between the pallets without hurrying, and always knows which patient needs her next.',
   },
   'holy warrior': {
     name: 'holy warrior', trainer: 'Mirko Dalan', caster: 'holy', god: true,
     skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [35, 'blessing']],
     welcome: 'Mirko Dalan rests a hand on a sword hilt. "Then swear, and mean it. A blade in one hand and your god in the other."',
+    trainerDescription: 'A tall human in plain mail with the scale of Praxas worked on his breastplate and a sword worn plain and sharp. Mirko speaks as if every word were an oath, and keeps every one.',
   },
 };
 

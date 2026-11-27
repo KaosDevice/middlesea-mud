@@ -91,6 +91,8 @@ select {
 .c-white { color: #f2efe8; }
 .c-yellow { color: #f0d060; }
 .c-red { color: #f07a6a; }
+.c-npc { color: #7ec8f0; }
+.c-item { color: #f2efe8; font-weight: bold; }
 
 #game-screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 #game-screen[hidden] { display: none; }

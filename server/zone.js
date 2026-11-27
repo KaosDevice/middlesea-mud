@@ -13,6 +13,7 @@
 const R = require('./combat-rules');
 const S = require('./zone-script');
 const { pools } = require('./characters');
+const { readable } = require('./npcs');
 
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
 // Which approaches open which class (the user's mapping). Mage is study
@@ -232,7 +233,7 @@ class Zone {
     } else if (mentor) lines.push(mentor.with);
     for (const task of S.tasks.filter((t) => t.room === roomId)) {
       if (z.tasks[task.id]) { lines.push(task.done); continue; }
-      lines.push(task.hint);
+      lines.push(readable(task.hint, task.study.shows));
       if (mentor && task.mentorHints[mentor.approach]) lines.push(task.mentorHints[mentor.approach]);
     }
     if (roomId === S.FOG) lines.push(S.fogThought, S.fogOffer);
