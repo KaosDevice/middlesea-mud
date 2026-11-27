@@ -134,10 +134,19 @@ class Skills {
       return say(`You ready a ${skill.name.toLowerCase()}.`);
     }
     // action or long: on your turn.
-    if (f.stunned || f.skipNext) return player.send('You have no time for that this round. Wait for the next one.');
+    if (f.stunned || f.skipNext || f.lose > 0) return player.send('You have no time for that this round. Wait for the next one.');
     if (f.queued && f.queued.id !== id) say(`You change your mind about ${SKILLS[f.queued.id].name}.`);
     f.queued = { id, target: target || null };
     return say(skill.pool === 'power' ? `You prepare to cast ${skill.name}.` : `You get ready to ${skill.name.toLowerCase()}.`);
+  }
+
+  // A spell (anything paid with Power) misfires 2% of the time: the Power
+  // is spent and nothing happens; you keep your next turn (the user's pick,
+  // 27 November 2026, "Misfire only, no lost turn").
+  misfired(player, skill) {
+    if (skill.pool !== 'power' || !this.combat.fumbles.pct(R.MISFIRE_PCT)) return false;
+    player.send(`Your ${skill.name} fizzles out. (The Power is spent.)`);
+    return true;
   }
 
   // Spells that may be cast outside a fight: Mage Armour, Blessing, Mend.
@@ -145,6 +154,7 @@ class Skills {
     const ch = player.character;
     const skill = SKILLS[id];
     this.pay(ch, skill);
+    if (this.misfired(player, skill)) return this.game.save(player);
     if (id === 'mend') {
       const healed = this.heal(player);
       player.send(`You cast Mend. It heals ${healed} Hit${healed === 1 ? '' : 's'}.`);
@@ -163,6 +173,7 @@ class Skills {
     const t = f.target && f.foes.has(f.target) ? f.target : null;
     if (id === 'mark-prey' && !t) return player.send('You need a target.');
     this.pay(ch, skill);
+    if (this.misfired(player, skill)) return undefined;
     if (id === 'iron-stance') { e.stance = ROUNDS.stance; return player.send('You plant your feet and set your guard. (Iron stance, 5 rounds.)'); }
     if (id === 'divine-inspiration') { e.inspire = ROUNDS.inspire; return player.send('Divine strength fills your arms. (Divine Inspiration, 5 rounds.)'); }
     if (id === 'kindle') return this.applySelf(player, 'kindle');
@@ -242,6 +253,7 @@ class Skills {
       case 'frost-grip': {
         if (!t) return false;
         this.pay(ch, skill);
+        if (this.misfired(player, skill)) return true;
         player.send(`Frost grips ${combat.name(t)}!`);
         this.monsterEffects(t).frost = ROUNDS.frost;
         this.spellDamage(player, t, 2, 6, null, skill.name);
@@ -249,6 +261,7 @@ class Skills {
       }
       case 'blink': {
         this.pay(ch, skill);
+        if (this.misfired(player, skill)) return true;
         const room = this.game.rooms[ch.room];
         const most = room && room.terrain === 'tunnel' ? 1 : 2;
         for (const [m, b] of f.foes) f.foes.set(m, Math.min(most, b + 1));
@@ -270,6 +283,7 @@ class Skills {
       case 'rebuke': {
         if (!t) return false;
         this.pay(ch, skill);
+        if (this.misfired(player, skill)) return true;
         this.monsterEffects(t).rebuke = ROUNDS.rebuke;
         player.send(`You rebuke ${combat.name(t)} in the name of Praxas! (It is -10% to hit and does 2 less damage for 5 rounds.)`);
         return true;
@@ -278,7 +292,7 @@ class Skills {
       case 'blessing':
       case 'endure':
         this.pay(ch, skill);
-        this.applySelf(player, q.id);
+        if (!this.misfired(player, skill)) this.applySelf(player, q.id);
         return true;
       // Long spells: start casting now, land at the end of the round.
       case 'firebolt':
@@ -317,6 +331,7 @@ class Skills {
     if (!c) return;
     f.casting = null;
     const name = SKILLS[c.id].name;
+    if (this.misfired(player, SKILLS[c.id])) return; // the Power was spent when casting began
     if (c.id === 'mend') {
       const healed = this.heal(player);
       player.send(`Your ${name} heals ${healed} Hit${healed === 1 ? '' : 's'}.`);

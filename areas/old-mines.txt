@@ -284,6 +284,7 @@ description:
 monster: beastman-scout
 name: a beastman scout
 level: 23
+attacks: weapon
 flags: aggressive, fast, hunter
 weak: fire
 keywords: beastman, scout
@@ -295,6 +296,7 @@ description:
 monster: beastman-raider
 name: a beastman raider
 level: 24
+attacks: weapon
 flags: aggressive
 weak: fire
 keywords: beastman, raider
@@ -306,6 +308,7 @@ description:
 monster: beastman-brute
 name: a beastman brute
 level: 20
+attacks: weapon
 kind: tough
 weak: fire
 keywords: beastman, brute
@@ -317,6 +320,7 @@ description:
 monster: war-leader
 name: the beastman war-leader
 level: 21
+attacks: weapon
 kind: named
 weak: fire
 keywords: war-leader, leader, beastman

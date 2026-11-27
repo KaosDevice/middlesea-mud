@@ -89,6 +89,9 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     const elements = [
       ...((m.weak || []).length ? [`weak to ${m.weak.join(' and ')}`] : []),
       ...((m.resists || []).length ? [`resists ${m.resists.join(' and ')}`] : []),
+      // What a critical miss does to it (design/critical-misses-draft.md);
+      // tooth and claw (the default) isn't written out.
+      ...(m.attacks === 'weapon' ? ['fights with a weapon'] : m.attacks === 'spirit' ? ['a spirit (nothing to hurt)'] : []),
     ];
     const habits = [...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : ['waits to be attacked']), ...elements].join(', ');
     const loot = m.loot.length ? m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`).join(', ') : 'none';

@@ -16,4 +16,8 @@ function makeRng(seed) {
   };
 }
 
-module.exports = { makeRng };
+// Dice that never come up: tests that script the fight's dice get no
+// critical misses or misfires unless they ask for them.
+const NEVER = { pct: () => false, range: (lo) => lo };
+
+module.exports = { makeRng, NEVER };

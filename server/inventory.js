@@ -262,15 +262,31 @@ class Inventory {
     const here = this.floor.get(ch.room) || [];
     const picks = rest === 'all' ? [...here] : [this.findIn(here, rest)].filter(Boolean);
     if (!picks.length) return player.send(rest === 'all' ? 'There is nothing here to pick up.' : `You don't see "${rest}" here.`);
+    const fighting = this.game.combat.inFight(player);
+    let picked = false;
     for (const item of picks) {
-      if (!this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
+      // A weapon knocked from your hand by a critical miss goes back in
+      // your hand, if it's free.
+      const back = item.fumbled && item.fumbledBy === ch.name && !ch.equipment[item.fumbled] ? item.fumbled : null;
+      delete item.fumbled;
+      delete item.fumbledBy;
+      if (!back && !this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
       here.splice(here.indexOf(item), 1);
-      ch.inventory.push(item);
-      player.send(`You pick up ${the(this.name(item))}.`);
+      picked = true;
+      if (back) {
+        ch.equipment[back] = item;
+        player.send(`You snatch up ${the(this.name(item))} and grip it again.`);
+      } else {
+        ch.inventory.push(item);
+        player.send(`You pick up ${the(this.name(item))}.`);
+      }
       this.game.toRoom(ch.room, `${ch.name} picks up ${this.name(item)}.`, player);
       if (this.game.zone) this.game.zone.onPickUp(player, item);
       if (this.game.quests) this.game.quests.onPickUp(player, item);
     }
+    // In a fight, picking things up uses your turn (the user's pick, 27
+    // November 2026, for a dropped weapon).
+    if (fighting && picked && player.fight) player.fight.skipNext = true;
     if (!here.length) this.floor.delete(ch.room);
     return this.game.save(player);
   }
@@ -284,8 +300,7 @@ class Inventory {
     const t = this.t(item);
     if (t && t.kind === 'bag' && !this.fits(ch, [], [item])) return player.send('You can\'t drop that bag: everything in it wouldn\'t fit without it.');
     ch.inventory.splice(ch.inventory.indexOf(item), 1);
-    this.putOnFloor(ch.room, item);
-    this.vanishAt.set(item, this.game.combat.now + DROPPED_ITEM_SECONDS);
+    this.dropToFloor(ch.room, item);
     this.game.save(player);
     player.send(`You drop ${the(this.name(item))}.`);
     return this.game.toRoom(ch.room, `${ch.name} drops ${this.name(item)}.`, player);
@@ -300,6 +315,13 @@ class Inventory {
         if (!here.some((i) => i.t === t)) this.putOnFloor(id, { t });
       }
     }
+  }
+
+  // Something a player let go of (dropped, or knocked from their hand):
+  // on the floor, gone after 20 minutes if nobody picks it up.
+  dropToFloor(room, item) {
+    this.putOnFloor(room, item);
+    this.vanishAt.set(item, this.game.combat.now + DROPPED_ITEM_SECONDS);
   }
 
   putOnFloor(room, item) {

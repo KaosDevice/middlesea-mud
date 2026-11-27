@@ -41,6 +41,8 @@
 //   loot: <item> 50%, <area>/<item> 10%           (optional; items it may drop)
 //   weak: fire, frost                             (optional; double damage from those weapon effects)
 //   resists: lightning                            (optional; no damage from those weapon effects)
+//   attacks: weapon | spirit                      (optional; default tooth and claw: what a
+//                                                  critical miss does, design/critical-misses-draft.md)
 //   description:
 //     Indented lines.
 //
@@ -227,7 +229,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -267,6 +269,10 @@ function parseArea(text, file) {
             if (!lt || Number(lt[2]) < 1 || Number(lt[2]) > 100) { err(n, `Can't read loot "${part}". Write it like wolf-pelt 50%.`); continue; }
             monster.loot.push({ item: lt[1], chance: Number(lt[2]), line: n });
           }
+          break;
+        case 'attacks':
+          if (!['weapon', 'spirit'].includes(value)) err(n, `Attacks must be "weapon" or "spirit" (leave it out for tooth and claw), not "${value}".`);
+          else monster.attacks = value;
           break;
         case 'weak':
         case 'resists':
@@ -560,7 +566,7 @@ function buildWorld(files, startRoom) {
         else loot.push({ item: full, chance: l.chance });
       }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists,
+        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

@@ -215,6 +215,7 @@ description:
 monster: cultist-scout
 name: a cultist scout
 level: 12
+attacks: weapon
 flags: aggressive
 keywords: cultist, scout
 spawn: lone-hollow
@@ -225,6 +226,7 @@ description:
 monster: blood-cultist
 name: a blood-cultist
 level: 13
+attacks: weapon
 keywords: cultist
 spawn: abandoned-camp x2
 description:
@@ -234,6 +236,7 @@ description:
 monster: cult-priest
 name: a cult priest
 level: 13
+attacks: weapon
 keywords: priest, cult
 spawn: sunken-hall
 description:

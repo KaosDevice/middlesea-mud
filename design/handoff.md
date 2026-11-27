@@ -271,6 +271,19 @@ the end of section 3).
   `server/game.js`, tried after moves you know. **When adding a command,
   add it to one of those two lists** (a test fails otherwise). Tests
   `test/short-commands.test.js`.
+- **Critical misses, misfires and monster critical hits** (notes 7.7;
+  approved in `design/critical-misses-draft.md`): 5% of misses lose your
+  next turn (`f.lose`), 1 in 10 of those knock your weapon to the floor
+  (`criticalMiss` in `server/combat.js`; "get" puts it back in your hand
+  and uses your turn in a fight); 2% of spells misfire (`misfired` in
+  `server/skills.js`); monsters crit 3% (1.5x) and critically miss 5%
+  (`monsterCriticalMiss`: weapon drop, 1-3 self-injury, or just the lost
+  attack, by the new monster line `attacks: weapon | spirit`). The
+  numbers are in `server/combat-rules.js`. These roll their own dice
+  (`fumbles`): a test that scripts `rng` gets none (`NEVER` in
+  `server/rng.js`) unless it passes `fumbles` too. Measured: `node
+  sim/crit-miss.js` (options in `sim/fight-skills.js`, off by default;
+  fingerprints unchanged). Tests `test/critical-misses.test.js`.
 - **Still to do from the walk-around:** see `design/playtest-list.md`
   ("Waiting": American spelling). Change nothing until the user has
   seen it.
@@ -480,7 +493,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs`, `skill-shortcuts`, `check-all`, `dropped-items` and `class-kits`, 302 tests, all passing. `npm test`
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs`, `skill-shortcuts`, `check-all`, `dropped-items`, `class-kits`, `short-commands` and `critical-misses`, 320 tests, all passing. `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
   also runs the helper `test/fixtures/placeholder-world.js`; compare like
   with like.

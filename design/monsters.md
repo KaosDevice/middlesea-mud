@@ -19,16 +19,16 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a straw practice dummy | `grey/dummy` | 1 | weak | 10 | 1-4 | 9 / 8 | never hits back, gives up instead of dying (no corpse, no loot), animal (no coins) | The Practice Ring x2 | none | none | 10 | - |
-| Gorm | `grey/gorm` | 1 | ordinary | 20 | 1-4 | 9 / 8 | gives up instead of dying (no corpse, no loot), animal (no coins) | The Yard Gate | none | none | 10 | - |
+| Gorm | `grey/gorm` | 1 | ordinary | 20 | 1-4 | 9 / 8 | gives up instead of dying (no corpse, no loot), animal (no coins), fights with a weapon | The Yard Gate | none | none | 10 | - |
 | a grain rat | `grey/grain-rat` | 1 | weak | 10 | 1-4 | 9 / 8 | animal (no coins) | The Granary x2 | none | none | 10 | - |
 | a scrawny hare | `grey/hare` | 1 | weak | 10 | 1-4 | 9 / 8 | animal (no coins) | A Path into the Wilds x3 | none | none | 10 | - |
 | a fat yard rat | `grey/yard-rat` | 1 | weak | 10 | 1-4 | 9 / 8 | animal (no coins) | The Practice Ring | none | none | 10 | - |
-| a chit thief | `grey/crate-thief` | 2 | ordinary | 24 | 2-5 | 10 / 9 | gives up instead of dying (no corpse, no loot) | The Stores | none | none | 20 | - |
+| a chit thief | `grey/crate-thief` | 2 | ordinary | 24 | 2-5 | 10 / 9 | gives up instead of dying (no corpse, no loot), fights with a weapon | The Stores | none | none | 20 | - |
 | a grey fox | `grey/fox` | 2 | ordinary | 24 | 2-5 | 10 / 9 | animal (no coins) | The Ridge x2 | none | none | 20 | - |
 | a bad-tempered boar | `grey/boar` | 3 | ordinary | 28 | 2-6 | 11 / 10 | animal (no coins) | The Ridge | none | none | 30 | - |
 | a young wolf | `grey/young-wolf` | 3 | weak | 14 | 2-6 | 11 / 10 | animal (no coins) | The Campfire | none | none | 30 | - |
-| the gatekeeper | `grey/gatekeeper` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot) | The Edge of the Wilds | none | none | 40 | - |
-| a shape in the fog | `grey/shape` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot) | The Fog's Edge | none | none | 40 | - |
+| the gatekeeper | `grey/gatekeeper` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot), fights with a weapon | The Edge of the Wilds | none | none | 40 | - |
+| a shape in the fog | `grey/shape` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot), a spirit (nothing to hurt) | The Fog's Edge | none | none | 40 | - |
 
 ## The near tundra (`areas/near-tundra.txt`)
 
@@ -37,11 +37,11 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a tundra bear | `near-tundra/tundra-bear` | 10 | tough | 112 | 7-13 | 18 / 17 | animal (no coins), resists frost | The Bone Field | none | none | 200 | - |
 | a white wolf | `near-tundra/white-wolf` | 10 | ordinary | 56 | 6-11 | 18 / 17 | attacks on sight, fast, chases you when you flee, may run from gunfire, animal (no coins), weak to fire, resists frost | Wolf Ridge, The Frozen Lake | a wolf pelt 50% | none | 100 | Wolves on the Ridge |
 | a great burrower | `near-tundra/great-burrower` | 11 | ordinary | 60 | 6-12 | 19 / 18 | animal (no coins) | Burrow Flats x2 | none | none | 110 | - |
-| a cultist scout | `near-tundra/cultist-scout` | 12 | ordinary | 64 | 7-13 | 20 / 19 | attacks on sight | The Lone Hollow | none | 1 silver moon, 2 copper bits to 3 silver moons, 6 copper bits | 120 | - |
+| a cultist scout | `near-tundra/cultist-scout` | 12 | ordinary | 64 | 7-13 | 20 / 19 | attacks on sight, fights with a weapon | The Lone Hollow | none | 1 silver moon, 2 copper bits to 3 silver moons, 6 copper bits | 120 | - |
 | the enraged mastodon | `near-tundra/mastodon` | 12 | named | 192 | 10-19 | 20 / 19 | animal (no coins), resists frost | The Old Battlefield | the ivory charm 50% | none | 600 | - |
 | a musk ox | `near-tundra/musk-ox` | 12 | ordinary | 64 | 7-13 | 20 / 19 | animal (no coins), resists frost | Musk Ox Pasture x2 | a musk ox hide 60% | none | 120 | - |
-| a blood-cultist | `near-tundra/blood-cultist` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked | The Abandoned Camp x2 | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
-| a cult priest | `near-tundra/cult-priest` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked | The Sunken Hall | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
+| a blood-cultist | `near-tundra/blood-cultist` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked, fights with a weapon | The Abandoned Camp x2 | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
+| a cult priest | `near-tundra/cult-priest` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked, fights with a weapon | The Sunken Hall | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
 | a frost-web spider | `near-tundra/frost-web-spider` | 14 | ordinary | 72 | 8-14 | 22 / 21 | animal (no coins), weak to fire, resists frost | Web Hollow x2 | none | none | 140 | - |
 
 ## The old mines (`areas/old-mines.txt`)
@@ -52,13 +52,13 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a rock grub | `old-mines/rock-grub` | 16 | ordinary | 80 | 9-16 | 24 / 23 | animal (no coins) | The Ore Chute x2 | none | none | 160 | - |
 | a cave crawler | `old-mines/cave-crawler` | 17 | ordinary | 84 | 9-16 | 25 / 24 | animal (no coins) | The Timbered Drift x2 | none | none | 170 | - |
 | a gallery stalker | `old-mines/gallery-stalker` | 18 | ordinary | 88 | 10-17 | 26 / 25 | attacks on sight, fast, chases you when you flee, animal (no coins) | The Long Gallery | none | none | 180 | - |
-| a beastman brute | `old-mines/beastman-brute` | 20 | tough | 192 | 13-23 | 28 / 27 | waits to be attacked, weak to fire | The Sump | none | 4 silver moons to 1 gold tower, 2 silver moons | 400 | - |
+| a beastman brute | `old-mines/beastman-brute` | 20 | tough | 192 | 13-23 | 28 / 27 | waits to be attacked, weak to fire, fights with a weapon | The Sump | none | 4 silver moons to 1 gold tower, 2 silver moons | 400 | - |
 | a fungus shambler | `old-mines/fungus-shambler` | 20 | ordinary | 96 | 11-19 | 28 / 27 | waits to be attacked, weak to fire | The Fungus Gallery x2 | none | 2 silver moons to 6 silver moons | 200 | - |
 | a blind eel | `old-mines/blind-eel` | 21 | ordinary | 100 | 11-19 | 29 / 28 | animal (no coins), resists lightning | The Flooded Gallery | none | none | 210 | The Drowned Gallery |
-| the beastman war-leader | `old-mines/war-leader` | 21 | named | 300 | 16-28 | 29 / 28 | waits to be attacked, weak to fire | The Breach | the war-leader's cleaver 50% | 1 gold tower, 5 copper bits to 3 gold towers, 1 silver moon, 5 copper bits | 1050 | The Noises Below |
+| the beastman war-leader | `old-mines/war-leader` | 21 | named | 300 | 16-28 | 29 / 28 | waits to be attacked, weak to fire, fights with a weapon | The Breach | the war-leader's cleaver 50% | 1 gold tower, 5 copper bits to 3 gold towers, 1 silver moon, 5 copper bits | 1050 | The Noises Below |
 | a deep crawler | `old-mines/deep-crawler` | 22 | ordinary | 104 | 12-20 | 30 / 29 | attacks on sight, animal (no coins) | The Collapsed Gallery | none | none | 220 | - |
-| a beastman scout | `old-mines/beastman-scout` | 23 | ordinary | 108 | 12-21 | 31 / 30 | attacks on sight, fast, chases you when you flee, weak to fire | The Claw Gallery | none | 2 silver moons, 3 copper bits to 6 silver moons, 9 copper bits | 230 | The Noises Below |
-| a beastman raider | `old-mines/beastman-raider` | 24 | ordinary | 112 | 13-22 | 32 / 31 | attacks on sight, weak to fire | The Old Face | none | 2 silver moons, 4 copper bits to 7 silver moons, 2 copper bits | 240 | - |
+| a beastman scout | `old-mines/beastman-scout` | 23 | ordinary | 108 | 12-21 | 31 / 30 | attacks on sight, fast, chases you when you flee, weak to fire, fights with a weapon | The Claw Gallery | none | 2 silver moons, 3 copper bits to 6 silver moons, 9 copper bits | 230 | The Noises Below |
+| a beastman raider | `old-mines/beastman-raider` | 24 | ordinary | 112 | 13-22 | 32 / 31 | attacks on sight, weak to fire, fights with a weapon | The Old Face | none | 2 silver moons, 4 copper bits to 7 silver moons, 2 copper bits | 240 | - |
 
 ## The proving ground (GM test area) (`areas/proving-ground.txt`)
 
@@ -66,9 +66,9 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a mine rat | `proving-ground/rat` | 1 | weak | 10 | 1-4 | 9 / 8 | animal (no coins) | The Rat Pit x2 | none | none | 10 | - |
 | a tundra wolf | `proving-ground/wolf` | 3 | ordinary | 28 | 2-6 | 11 / 10 | fast, chases you when you flee, may run from gunfire, animal (no coins) | The Wolf Run | a wolf pelt 50% | none | 30 | - |
-| a bandit | `proving-ground/bandit` | 4 | ordinary | 32 | 3-7 | 12 / 11 | attacks on sight | The Bandit Camp | a dagger 15%, a leather cap 10% | 4 copper bits to 1 silver moon, 2 copper bits | 40 | - |
-| a beastman raider | `proving-ground/beastman` | 6 | ordinary | 40 | 4-8 | 14 / 13 | attacks on sight, fast, chases you when you flee | The Beast Tunnel | a hand axe 10% | 6 copper bits to 1 silver moon, 8 copper bits | 60 | - |
-| a frost wisp | `proving-ground/frost-wisp` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, weak to fire, resists frost | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
+| a bandit | `proving-ground/bandit` | 4 | ordinary | 32 | 3-7 | 12 / 11 | attacks on sight, fights with a weapon | The Bandit Camp | a dagger 15%, a leather cap 10% | 4 copper bits to 1 silver moon, 2 copper bits | 40 | - |
+| a beastman raider | `proving-ground/beastman` | 6 | ordinary | 40 | 4-8 | 14 / 13 | attacks on sight, fast, chases you when you flee, fights with a weapon | The Beast Tunnel | a hand axe 10% | 6 copper bits to 1 silver moon, 8 copper bits | 60 | - |
+| a frost wisp | `proving-ground/frost-wisp` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, weak to fire, resists frost, a spirit (nothing to hurt) | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
 
 ## The tribe lands (`areas/tribe-lands.txt`)
 
@@ -81,23 +81,23 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a frost spider | `tribe-lands/frost-spider` | 23 | ordinary | 108 | 12-21 | 31 / 30 | animal (no coins), weak to fire, resists frost | The Whale Bones x2 | none | none | 230 | The Silent Drum |
 | a cave bear | `tribe-lands/cave-bear` | 24 | ordinary | 112 | 13-22 | 32 / 31 | attacks on sight, animal (no coins) | The Bear Gorge | a bear hide 50% | none | 240 | The Hunters' Trail |
 | a woolly rhinoceros | `tribe-lands/woolly-rhino` | 25 | ordinary | 116 | 13-22 | 33 / 32 | animal (no coins) | The Mammoth Trail | a rhinoceros hide 50% | none | 250 | - |
-| a blood-cult raider | `tribe-lands/cult-raider` | 26 | ordinary | 120 | 14-23 | 34 / 33 | waits to be attacked | The Burnt Camp x2 | none | 2 silver moons, 6 copper bits to 7 silver moons, 8 copper bits | 260 | The Burnt Camp |
-| the blood-cult warlord | `tribe-lands/warlord` | 26 | named | 360 | 21-34 | 34 / 33 | waits to be attacked | The Skull Ring | the warlord's bone maul 50% | 1 gold tower, 3 silver moons to 3 gold towers, 9 silver moons | 1300 | The Burnt Camp |
-| a cult hunter | `tribe-lands/cult-hunter` | 27 | ordinary | 124 | 14-24 | 35 / 34 | attacks on sight, fast, chases you when you flee | The Ash Fields | none | 2 silver moons, 7 copper bits to 8 silver moons, 1 copper bit | 270 | - |
-| a blood-cult bonecaller | `tribe-lands/bonecaller` | 28 | ordinary | 128 | 15-25 | 36 / 35 | attacks on sight | The Red Cairns | none | 2 silver moons, 8 copper bits to 8 silver moons, 4 copper bits | 280 | - |
+| a blood-cult raider | `tribe-lands/cult-raider` | 26 | ordinary | 120 | 14-23 | 34 / 33 | waits to be attacked, fights with a weapon | The Burnt Camp x2 | none | 2 silver moons, 6 copper bits to 7 silver moons, 8 copper bits | 260 | The Burnt Camp |
+| the blood-cult warlord | `tribe-lands/warlord` | 26 | named | 360 | 21-34 | 34 / 33 | waits to be attacked, fights with a weapon | The Skull Ring | the warlord's bone maul 50% | 1 gold tower, 3 silver moons to 3 gold towers, 9 silver moons | 1300 | The Burnt Camp |
+| a cult hunter | `tribe-lands/cult-hunter` | 27 | ordinary | 124 | 14-24 | 35 / 34 | attacks on sight, fast, chases you when you flee, fights with a weapon | The Ash Fields | none | 2 silver moons, 7 copper bits to 8 silver moons, 1 copper bit | 270 | - |
+| a blood-cult bonecaller | `tribe-lands/bonecaller` | 28 | ordinary | 128 | 15-25 | 36 / 35 | attacks on sight, fights with a weapon | The Red Cairns | none | 2 silver moons, 8 copper bits to 8 silver moons, 4 copper bits | 280 | - |
 | a tundra troll | `tribe-lands/tundra-troll` | 30 | ordinary | 136 | 16-26 | 38 / 37 | waits to be attacked, weak to fire | The High Moor | none | 3 silver moons to 9 silver moons | 300 | - |
 
 ## The western road (`areas/west-road.txt`)
 
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| a footpad | `west-road/footpad` | 4 | ordinary | 32 | 3-7 | 12 / 11 | waits to be attacked | The Wallside Shanties x3 | a dagger 10% | 4 copper bits to 1 silver moon, 2 copper bits | 40 | The Shanty Watch |
+| a footpad | `west-road/footpad` | 4 | ordinary | 32 | 3-7 | 12 / 11 | waits to be attacked, fights with a weapon | The Wallside Shanties x3 | a dagger 10% | 4 copper bits to 1 silver moon, 2 copper bits | 40 | The Shanty Watch |
 | a frost burrower | `west-road/burrower` | 5 | ordinary | 36 | 3-7 | 13 / 12 | animal (no coins) | Frost Fields x2, The Cliff Path x2 | none | none | 50 | Burrowers in the Frost Fields |
 | a grey wolf | `west-road/grey-wolf` | 6 | ordinary | 40 | 4-8 | 14 / 13 | fast, chases you when you flee, may run from gunfire, animal (no coins) | Wolf Hollow x2 | a wolf pelt 50% | none | 60 | The Western Round |
-| a tundra bandit | `west-road/tundra-bandit` | 7 | ordinary | 44 | 4-9 | 15 / 14 | waits to be attacked | Bandit Gully x2 | a dagger 15%, a leather jerkin 10% | 7 copper bits to 2 silver moons, 1 copper bit | 70 | - |
+| a tundra bandit | `west-road/tundra-bandit` | 7 | ordinary | 44 | 4-9 | 15 / 14 | waits to be attacked, fights with a weapon | Bandit Gully x2 | a dagger 15%, a leather jerkin 10% | 7 copper bits to 2 silver moons, 1 copper bit | 70 | - |
 | a tundra spider | `west-road/tundra-spider` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins) | Spider Scree x2 | none | none | 80 | - |
 | the web-mother | `west-road/web-mother` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins) | The Serpent Stones | none | none | 80 | The Cold Altar |
-| a cinder-wight | `west-road/cinder-wight` | 9 | ordinary | 52 | 5-10 | 17 / 16 | waits to be attacked | Under the Serpent Stones | none | 9 copper bits to 2 silver moons, 7 copper bits | 90 | The Cold Altar |
+| a cinder-wight | `west-road/cinder-wight` | 9 | ordinary | 52 | 5-10 | 17 / 16 | waits to be attacked, a spirit (nothing to hurt) | Under the Serpent Stones | none | 9 copper bits to 2 silver moons, 7 copper bits | 90 | The Cold Altar |
 
 ## Descriptions
 

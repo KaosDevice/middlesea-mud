@@ -39,7 +39,24 @@ function fight(player, monsters, rng, opts = {}) {
     trickPct: 10, evadePct: 10, trickAction: true, evadeAction: true,
     quickCost: 5, quickMod: 0, quickOnce: true, quickNoAim: false, kindleFree: true,
     // Heavy blow as approved: +50% damage, -10% to hit, 4 Stamina (sim/tune-heavy.js tries others).
-    heavyMult: 1.5, heavyMod: -10, heavyCost: 4, ...(opts.tune || {}),
+    heavyMult: 1.5, heavyMod: -10, heavyCost: 4,
+    // Critical misses (draft, sim/crit-miss.js), all off by default:
+    // critMiss - 5% of your missed blows lose your next turn; dropPct of
+    //   those drop your weapon, and picking it up costs another turn.
+    // misfirePct - a cast's chance to misfire (Power spent, no effect).
+    // monsterCritPct - monster critical hits (1.5x damage).
+    // monsterCritMiss - 5% of monster misses lose its next attack; 10% of
+    //   those: 'drop' (a weapon: another lost attack) or 'injure' (tooth
+    //   and claw: 1-3 damage to itself).
+    critMiss: false, critMissPct: 5, dropPct: 10, misfirePct: 0,
+    monsterCritPct: 0, monsterCritMiss: false, monsterFumble: 'injure', ...(opts.tune || {}),
+  };
+  let lose = 0; // your turns lost to a critical miss (and picking up a dropped weapon)
+  // On one of your missed weapon blows: a critical miss?
+  const fumble = () => {
+    if (!T.critMiss || !rng.pct(T.critMissPct)) return;
+    lose = Math.max(lose, 1);
+    if (rng.pct(T.dropPct)) lose = 2;
   };
   let trickUsed = false;
   let quickUsed = false;
@@ -68,7 +85,7 @@ function fight(player, monsters, rng, opts = {}) {
 
   function playerHits(target, weapon, mod, mult, extra = {}) {
     const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK);
-    if (!rng.pct(ch)) return false;
+    if (!rng.pct(ch)) { fumble(); return false; }
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? R.statBonus(p.s.dex) : R.statBonus(p.s.str);
     dmg += p.skillDmg;
@@ -116,7 +133,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (fx.kindle > 0) dmg += rng.range(1, 3);
       if (t.fx.mark > 0) dmg += 2;
       t.hits -= Math.max(1, dmg - t.armourRed);
-    }
+    } else fumble();
   }
 
   // The god's gift, used by priests and holy warriors. Returns true if it
@@ -140,6 +157,8 @@ function fight(player, monsters, rng, opts = {}) {
 
     if (stunned) {
       stunned = false;
+    } else if (lose > 0) {
+      lose--; // a critical miss (or picking your weapon back up)
     } else if (t) {
       const w = p.weapon;
       // Free moves first: they don't use the round.
@@ -154,7 +173,10 @@ function fight(player, monsters, rng, opts = {}) {
         else if (has(35) && t.dist === 0 && p.hits < p.maxHits / 2 && power(6)) {
           p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1);
         } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; }
-        else if (has(15) && t.dist > 0 && !t.frosted && power(5)) { p.power -= 5; spell(t, 2, 6, null); t.fx.frost = 2; t.frosted = true; }
+        else if (has(15) && t.dist > 0 && !t.frosted && power(5)) {
+          p.power -= 5; t.frosted = true;
+          if (!(T.misfirePct && rng.pct(T.misfirePct))) { spell(t, 2, 6, null); t.fx.frost = 2; }
+        }
         else if (power(4)) { p.power -= 4; casting = { kind: 'firebolt', target: t }; }
         else if (t.dist > 0) { t.dist--; }
         else playerHits(t, w, 0, 1);
@@ -221,11 +243,23 @@ function fight(player, monsters, rng, opts = {}) {
       }
       if (attackers >= 3) continue;
       if (m.fx.stunned) { m.fx.stunned = false; continue; }
+      if (m.fx.skip > 0) { m.fx.skip--; continue; } // a critical miss
       attackers++;
       const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0);
-      if (!rng.pct(R.hitChance(m.attack, p.defence, mod))) continue;
+      if (!rng.pct(R.hitChance(m.attack, p.defence, mod))) {
+        if (T.monsterCritMiss && rng.pct(5)) {
+          m.fx.skip = 1;
+          if (rng.pct(10)) {
+            if (T.monsterFumble === 'drop') m.fx.skip = 2;
+            else m.hits -= rng.range(1, 3);
+          }
+        }
+        continue;
+      }
       const reduce = p.armourRed + (fx.armour > 0 ? 3 + Math.floor(p.level / 5) : 0) + (fx.stance > 0 ? 2 : 0) + (m.fx.rebuke > 0 ? 2 : 0);
-      const dmg = Math.max(1, rng.range(m.min, m.max) - reduce);
+      let raw = rng.range(m.min, m.max);
+      if (T.monsterCritPct && rng.pct(T.monsterCritPct)) raw = Math.floor(raw * 1.5);
+      const dmg = Math.max(1, raw - reduce);
       if (casting && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casting = null; log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
       if (atZero) { dead = true; break; }
@@ -242,6 +276,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (dead) break;
 
     // --- End of round ---
+    if (casting && T.misfirePct && rng.pct(T.misfirePct)) casting = null; // a misfire: Power spent, no effect
     if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) spell(casting.target, 3, 8, 'int');
     if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi');
     if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null);

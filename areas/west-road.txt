@@ -130,6 +130,7 @@ description:
 monster: footpad
 name: a footpad
 level: 4
+attacks: weapon
 keywords: footpad, thief
 loot: common/dagger 10%
 spawn: shanties x3
@@ -159,6 +160,7 @@ description:
 monster: tundra-bandit
 name: a tundra bandit
 level: 7
+attacks: weapon
 keywords: bandit
 loot: common/dagger 15%, common/leather-jerkin 10%
 spawn: bandit-gully x2
@@ -189,6 +191,7 @@ description:
 monster: cinder-wight
 name: a cinder-wight
 level: 9
+attacks: spirit
 keywords: wight, cinder
 spawn: serpent-vault
 description:

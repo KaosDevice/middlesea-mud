@@ -120,7 +120,7 @@ const GM_HELP = [
 class Game {
   constructor({
     accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT,
-    rng = makeRng(Date.now() >>> 0), clock = () => new Date(),
+    rng = makeRng(Date.now() >>> 0), fumbles = makeRng((Date.now() + 1) >>> 0), clock = () => new Date(),
   }) {
     this.accounts = accounts;
     this.rooms = rooms;
@@ -133,7 +133,7 @@ class Game {
     this.inventory.restock(rooms);
     this.sinceRestock = 0;
     this.shops = new Shops(this, accounts.store, clock);
-    this.combat = new Combat(this, rng);
+    this.combat = new Combat(this, rng, fumbles);
     this.combat.setWorld(monsters, spawns);
     this.death = new Death(this);
     this.healing = new Healing(this);

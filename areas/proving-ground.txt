@@ -84,6 +84,7 @@ description:
 monster: bandit
 name: a bandit
 level: 4
+attacks: weapon
 flags: aggressive
 keywords: bandit
 loot: common/dagger 15%, common/leather-cap 10%
@@ -94,6 +95,7 @@ description:
 monster: beastman
 name: a beastman raider
 level: 6
+attacks: weapon
 flags: aggressive, fast, hunter
 keywords: beastman, raider
 loot: common/axe 10%
@@ -108,6 +110,7 @@ description:
 monster: frost-wisp
 name: a frost wisp
 level: 10
+attacks: spirit
 weak: fire
 resists: frost
 keywords: wisp, frost

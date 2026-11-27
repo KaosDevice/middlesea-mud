@@ -1579,6 +1579,37 @@ The user played the start zone and reported, in their words:
   ("loo": look or loot; "tra": trade or travel) the game asks for a few
   more letters; quit, start over, abandon, join, raise and sell need the
   whole word.
+- **Critical hits and misses, open (27 November 2026).** The user asked
+  "do we have a critical hit and miss system?" Facts Claude found:
+  players only get critical hits (5% plus 1% per 2 Dexterity over 10,
+  more for rogues with daggers, off-hand blows and Precise strike; 1.5x
+  damage); monsters never crit; every attack has at least a 5% chance to
+  miss, but a miss does nothing more; spells never miss (they can only
+  be spoiled by a hit while casting). The user's words: "a crit miss
+  should cause a missed next turn and a very small chance for a dropped
+  weapon or a spell misfire (spell power spent but no spell effect).
+  monsters should get crit hit/miss with weapon drops/spell misfires/or
+  slight self injury (for monsters that use tooth/claw/etc)". Not yet
+  decided (open): how often a critical miss happens; how spells (which
+  never miss) can misfire; what happens to a dropped weapon; how strong
+  monster critical hits are; how much self-injury; which monsters use
+  weapons. Measured in the simulator before a draft. The user's picks
+  (27 November 2026, in the question box):
+  - **How often:** "5% of misses (Recommended)": a critical miss loses
+    your next turn.
+  - **Spells:** "Misfire only, no lost turn": a small chance per cast that
+    the spell misfires (Power spent, no effect).
+  - **A dropped weapon:** "Pick it up, costs a turn (Recommended)": it
+    falls at your feet; fists until you "get" it, which uses your turn in
+    a fight; 1 in 10 critical misses.
+  - **Monster critical hits:** "Weaker: 3%, 1.5x".
+  Left open for the draft: the misfire chance; monster critical misses,
+  weapon drops and self-injury amounts; which monsters use weapons.
+  - **Draft approved (27 November 2026):** "Approve, build it
+    (Recommended)", to `design/critical-misses-draft.md` as drafted (2%
+    misfires; monster critical misses with weapon drops, self-injury of
+    1 to 3 Hits, or just the lost attack for spirits; Claude's monster
+    list and five additions). Measured with `node sim/crit-miss.js`.
 - **Gear for new characters, open (27 November 2026).** After a close
   fight between Burt and the footpads, the user: "heavy blow isn't
   great", picked "Too weak for the cost", asked to "run burt vs a footpad

@@ -313,6 +313,7 @@ description:
 monster: cult-raider
 name: a blood-cult raider
 level: 26
+attacks: weapon
 keywords: raider, cultist, blood-cult
 spawn: burnt-camp x2
 description:
@@ -322,6 +323,7 @@ description:
 monster: cult-hunter
 name: a cult hunter
 level: 27
+attacks: weapon
 flags: aggressive, fast, hunter
 keywords: hunter, cultist
 spawn: ash-fields
@@ -332,6 +334,7 @@ description:
 monster: bonecaller
 name: a blood-cult bonecaller
 level: 28
+attacks: weapon
 flags: aggressive
 keywords: bonecaller, cultist
 spawn: red-cairns
@@ -352,6 +355,7 @@ description:
 monster: warlord
 name: the blood-cult warlord
 level: 26
+attacks: weapon
 kind: named
 keywords: warlord, blood-cult, cultist
 loot: bone-maul 50%

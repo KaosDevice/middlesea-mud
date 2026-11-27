@@ -82,3 +82,10 @@ committed) or **committed** (with the commit).
 - 27 Nov 2026. "att and kil (target) not working" (picked "Any command,
   3+ letters"). **Committed** (the commit named "Any command by its first
   three letters").
+- 27 Nov 2026. "do we have a critical hit and miss system?", then "a crit
+  miss should cause a missed next turn and a very small chance for a
+  dropped weapon or a spell misfire (spell power spent but no spell
+  effect). monsters should get crit hit/miss with weapon drops/spell
+  misfires/or slight self injury (for monsters that use tooth/claw/etc)".
+  Draft approved. **Committed** (the commit named "Critical misses,
+  misfires and monster critical hits").

@@ -14,6 +14,7 @@ const { guideHtml } = require('./help');
 const { STATS, STAT_NAMES, LANGUAGES, ANCESTRIES } = require('./ancestries');
 const { isReady, BASE, POINTS, MIN, MAX_AT_CREATION } = require('./characters');
 const config = require('./config');
+const { NEVER } = require('./rng');
 
 // What the character set-up screens need to know.
 const SETUP_OPTIONS = {
@@ -37,7 +38,10 @@ const PUBLIC_FILES = {
 };
 const MAX_BODY = 10 * 1024;
 
-function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log, rng, clock }) {
+// fumbles: the dice for critical misses and misfires (their own stream, so
+// a test's scripted fight dice don't shift). A test that passes rng gets
+// none unless it passes fumbles too.
+function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log, rng, fumbles, clock }) {
   const first = loadWorld(areasDir, startRoom);
   if (first.errors.length) {
     throw new Error(`The area files have problems, so the game can't start:\n${first.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
@@ -50,7 +54,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   if (missingKit.length) throw new Error(`The starting kit names items that don't exist: ${missingKit.join(', ')}.`);
   const accounts = new Accounts(new Store(dataDir), startRoom);
   const game = new Game({
-    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, items: first.items, kit, ...(rng ? { rng } : {}), ...(clock ? { clock } : {}),
+    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, items: first.items, kit, ...(rng ? { rng, fumbles: fumbles || NEVER } : {}), ...(fumbles ? { fumbles } : {}), ...(clock ? { clock } : {}),
   });
 
   // Live reload: re-read every area file. If anything is wrong, keep the

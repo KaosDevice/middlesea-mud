@@ -16,6 +16,17 @@ function critChance(dex, extra = 0) {
   return 5 + Math.max(0, Math.floor((dex - 10) / 2)) + extra;
 }
 
+// Critical misses and misfires (approved 27 November 2026,
+// design/critical-misses-draft.md): 5% of misses are critical misses
+// (you, or the monster, lose the next turn); 1 in 10 of those knock a
+// weapon loose, or a tooth-and-claw monster hurts itself for 1-3; 2% of
+// spells misfire; 3% of monster hits are critical (1.5x damage).
+const CRIT_MISS_PCT = 5;
+const FUMBLE_PCT = 10;
+const MISFIRE_PCT = 2;
+const MONSTER_CRIT_PCT = 3;
+const SELF_INJURY = [1, 3];
+
 // Section 7: Will roll chance.
 function willChance(will, mod = 0) {
   return clamp(50 + 3 * (will - 10) + mod, 5, 95);
@@ -139,6 +150,7 @@ function coinsFor(level, kind, roll) {
 
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
+  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,

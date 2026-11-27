@@ -179,6 +179,7 @@ description:
 monster: gorm
 name: Gorm
 level: 1
+attacks: weapon
 flags: yields, animal
 keywords: gorm, lad
 spawn: yard-gate
@@ -200,6 +201,7 @@ description:
 monster: crate-thief
 name: a chit thief
 level: 2
+attacks: weapon
 flags: yields
 keywords: thief, chit, crate
 spawn: stores
@@ -260,6 +262,7 @@ description:
 monster: gatekeeper
 name: the gatekeeper
 level: 4
+attacks: weapon
 flags: yields
 keywords: gatekeeper, keeper
 spawn: fog-gate
@@ -271,6 +274,7 @@ description:
 monster: shape
 name: a shape in the fog
 level: 4
+attacks: spirit
 flags: yields
 keywords: shape, fog
 spawn: fog-edge

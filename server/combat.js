@@ -43,9 +43,13 @@ const ELEMENT_WORDS = {
 };
 
 class Combat {
-  constructor(game, rng) {
+  constructor(game, rng, fumbles = rng) {
     this.game = game;
     this.rng = rng;
+    // Critical misses, dropped weapons, misfires and monster critical hits
+    // roll their own dice (approved 27 November 2026,
+    // design/critical-misses-draft.md).
+    this.fumbles = fumbles;
     this.now = 0; // seconds since the server started
     this.monsters = new Set(); // monster instances in the world
     this.templates = {};
@@ -351,6 +355,9 @@ class Combat {
       player.send('You struggle back to your feet.');
     } else if (f.skipNext) {
       f.skipNext = false;
+    } else if (f.lose > 0) { // a critical miss last round
+      f.lose--;
+      player.send('You get your balance back.');
     } else {
       if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
       // A move or spell waiting for your turn goes first (build step 7).
@@ -394,6 +401,12 @@ class Combat {
       if (m.stunned) { // Shield bash, or a lightning weapon
         m.stunned = false;
         player.send(`${fightName(m, true)} is still reeling.`);
+        continue;
+      }
+      if (m.skip > 0) { // its critical miss (or picking its weapon back up)
+        m.skip--;
+        player.send(m.skip === 0 && m.disarmed ? `${fightName(m, true)} snatches up its weapon.` : `${fightName(m, true)} gathers itself.`);
+        if (m.skip === 0) m.disarmed = false;
         continue;
       }
       attackers++;
@@ -548,6 +561,7 @@ class Combat {
     const shot = w.firearm ? `Your shot from ${weaponWord}` : null;
     if (!this.rng.pct(R.hitChance(attack, m.defence, mod))) {
       player.send(shot ? `${shot} misses ${fightName(m)}.${moves}` : `You miss ${fightName(m)}${withWhat}.${moves}`);
+      if (f) this.criticalMiss(player, w, opts);
       return false;
     }
     // Damage: the weapon, plus Strength (Dexterity for bows; nothing for
@@ -578,6 +592,57 @@ class Combat {
     if (m.hits <= 0) { this.monsterDies(m, player); return true; }
     if (w.firearm) this.moraleCheck(m, dmg); // gun-shy monsters may run
     return true;
+  }
+
+  // A monster's missed blow may be a critical miss too (5%): it loses its
+  // next attack; 1 in 10 of those, a monster with a weapon drops it (and
+  // loses another attack picking it up), tooth and claw hurts itself for
+  // 1-3 Hits, and a spirit only loses the attack.
+  monsterCriticalMiss(m, player) {
+    if (!this.fumbles.pct(R.CRIT_MISS_PCT)) return undefined;
+    const name = fightName(m, true);
+    const attacks = (this.templates[m.template] || {}).attacks || 'natural';
+    m.skip = 1;
+    if (attacks !== 'spirit' && this.fumbles.pct(R.FUMBLE_PCT)) {
+      if (attacks === 'weapon') {
+        m.skip = 2;
+        m.disarmed = true;
+        return player.send(`${name}'s weapon clatters to the ground.`);
+      }
+      const hurt = this.fumbles.range(R.SELF_INJURY[0], R.SELF_INJURY[1]);
+      m.hits -= hurt;
+      player.send(`${name} overreaches and hurts itself.${player.character.numbers ? ` (${hurt})` : ''}`);
+      if (m.hits <= 0) this.monsterDies(m, player);
+      return undefined;
+    }
+    return player.send(`${name} lunges, misses and stumbles.`);
+  }
+
+  // A missed blow may be a critical miss (5%): you lose your next turn; 1
+  // in 10 of those knock your weapon to the floor at your feet (the user's
+  // picks, 27 November 2026). Fists can't be dropped.
+  criticalMiss(player, w, opts = {}) {
+    const f = player.fight;
+    if (!f || !this.fumbles.pct(R.CRIT_MISS_PCT)) return;
+    f.lose = 1;
+    const ch = player.character;
+    const slot = opts.offhand ? 'off' : w.place === 'ranged' ? 'ranged' : 'main';
+    const item = w.name && ch.equipment && ch.equipment[slot];
+    if (item && this.fumbles.pct(R.FUMBLE_PCT)) {
+      delete ch.equipment[slot];
+      item.fumbled = slot; // picking it up puts it back in your hand
+      item.fumbledBy = ch.name;
+      this.game.inventory.dropToFloor(ch.room, item);
+      const name = this.game.inventory.name(item);
+      const t = this.game.inventory.t(item) || {};
+      const word = (t.keywords && t.keywords[0]) || (t.weapon) || name.replace(/\s*\(.*\)$/, '').split(/\s+/).pop();
+      player.send(`Your ${name.replace(/^(a|an|the|some)\s+/i, '')} flies out of your hand and lands at your feet! (You lose your next turn. "get ${word}" to pick it up; in a fight that uses your turn.)`);
+      this.game.toRoom(ch.room, `${ch.name}'s ${name.replace(/^(a|an|the|some)\s+/i, '')} goes flying.`, player);
+      return;
+    }
+    player.send(w.place === 'ranged' || w.firearm
+      ? 'Your shot goes badly wrong, and you fumble the next one. (You lose your next turn.)'
+      : 'You swing wide and lose your footing. (You lose your next turn.)');
   }
 
   // Weapon effects (gear step; numbers approved 25 November 2026): extra
@@ -646,7 +711,7 @@ class Combat {
     const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0) + (me.chill > 0 ? -20 : 0);
     if (!this.rng.pct(R.hitChance(m.attack, defence, mod))) {
       player.send(`${name} misses you.`);
-      return;
+      return this.monsterCriticalMiss(m, player);
     }
     if (f.reloadingNow) f.reloadSpoiled = true; // any hit spoils a reload
     // Armour takes a quarter of its total off every blow; Mage Armour,
@@ -655,7 +720,13 @@ class Combat {
     if (e.armour > 0 && this.game.skills) reduce += this.game.skills.mageArmour(ch);
     if (e.stance > 0) reduce += 2;
     if (me.rebuke > 0) reduce += 2;
-    const dmg = Math.max(1, this.rng.range(m.min, m.max) - reduce);
+    let raw = this.rng.range(m.min, m.max);
+    // Monster critical hits: 3%, half as much damage again (the user's pick).
+    if (this.fumbles.pct(R.MONSTER_CRIT_PCT)) {
+      raw = Math.floor(raw * 1.5);
+      player.send(`${name} lands a vicious blow!`);
+    }
+    const dmg = Math.max(1, raw - reduce);
     const max = pools(ch).hits;
     if (this.game.skills) this.game.skills.maybeSpoil(player); // a hit may spoil a spell
 
