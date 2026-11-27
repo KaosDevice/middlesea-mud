@@ -14,7 +14,9 @@ user decided.
 - Nothing gets built until I've told you what I'm about to build and you've
   said yes.
 - Before testing a section, I describe what I'm testing. Tests cover the
-  section being changed, not the whole MUD.
+  section being changed, not the whole MUD. *(Later decision, 27 November
+  2026: the whole set takes about 2 seconds, so all tests run every
+  time.)*
 
 ## 1. The game in one paragraph
 
@@ -79,7 +81,9 @@ generated dungeons and areas, telnet and phones, Sea elves.
   (never explained), meet five mentors (fight, sneak, talk, pray, study)
   and follow one through five areas: the Hall, the Yard, the Stores, the
   Wilds and the Fog. How you solve tasks decides which classes you're
-  offered (always at least two). Returning accounts can take a short
+  offered (always at least two). *(Later decision, 27 November 2026: only
+  tasks and your mentor count, not the items you pick up.)* Returning
+  accounts can take a short
   questionnaire and start at level 5 instead.
 - **Gods:** only priests and holy warriors pray. Their god shapes their spells
   and weapons. *(Later decision, 25 November 2026: three to start, Ilomadar,
@@ -157,7 +161,9 @@ generated dungeons and areas, telnet and phones, Sea elves.
 - **Later:** an Ubuntu machine at home with port forwarding; a separate GM
   screen; telnet; maybe phones.
 - **Player screen:** text and a command line, a small map, Hits/Power/Stamina
-  bars, exits on hotkeys, maybe a character tab.
+  bars, exits on hotkeys, maybe a character tab. *(Built early, 26 November
+  2026: the status bar with the pools as bars, a button per exit and a few
+  quick buttons. The map is still to come.)*
 - **GM screen:** watch players, edit rooms, spawn monsters and items, answer
   appeals, broadcast, and build new areas on the fly.
 - **Content:** one plain text file per area, editable by hand or from the GM

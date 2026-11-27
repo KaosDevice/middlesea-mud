@@ -1,7 +1,7 @@
 # Iron Torvah MUD: handoff
 
-Updated at the end of the fourth long chat (25-26 November 2026), so the
-next chat can pick up cleanly. Read this first, then the files it points to.
+Updated 27 November 2026 (sixth chat), so the next chat can pick up
+cleanly. Read this first, then the files it points to.
 
 ## The project
 
@@ -19,21 +19,17 @@ packages.
   **Next: the beast wastes (30-40)**, the last region. Each region starts with questions saved to the notes,
   a few multiple-choice questions, a draft document with simulator
   results, the user's yes, then the build.
-- **Latest commits:** barter (`aba83bc`) and the tribe lands region (the
-  commit after it, with this handoff). The Drive backup of the region
-  commit was made straight after it (see the backup routine below for the
-  current README). Check `git status` at the start of the next chat; if
-  anything isn't committed, say so before anything else.
-- **Fifth chat (26 November 2026):** the handoff update was committed
-  (`8d97616`); the tribe lands were asked about, drafted, approved
-  ("Approve, build it") and built in two halves (barter, then the region).
-  Committed: barter `aba83bc`, then the region.
+- **Latest commit:** `e8acb76` (help on skills and spells, and short
+  forms), backed up to Drive (see the backup routine below for the
+  current README). Since the tribe lands, the work has been fixes from
+  the user's walk-around (below). Check `git status` at the start of the
+  next chat; if anything isn't committed, say so before anything else.
 - The world now: 9 area files, 106 rooms, 55 monsters, 338 items, 11 quest
   people, 15 quests.
 
-## Built in the fourth chat (25-26 November 2026)
+## What's built since step 7, in order (25-27 November 2026)
 
-In order. Every decision is in `iron-torvah-notes.md` (the fast start in
+Oldest first. Every decision is in `iron-torvah-notes.md` (the fast start in
 4.3; the gate and step 8 in 5.7; step 9, the gear step and each region at
 the end of section 3).
 
@@ -50,7 +46,7 @@ the end of section 3).
   the **West Gate** (`areas/west-square.txt`, room ids `west-square/...`).
   The gate and the first menhir lie west of the square; Harbour Road and
   its streets lie east. Old saves are moved over on load
-  (`config.currentRoom`). Tests in `test/step8-west.test.js` (174 in all).
+  (`config.currentRoom`). Tests in `test/step8-west.test.js`.
 - **Step 8 (quests) is described and approved** (notes 5.7, "Open before
   build step 8", all answered, plus the go-ahead).
 - **Step 8 half A is built:** `talk <giver>` offers work (a numbered list
@@ -63,7 +59,7 @@ the end of section 3).
   `server/quests.js` (engine, `validate`), `server/quest-script.js`
   (people and quests, empty until half B); `npm run check-areas` also
   checks the quests. Tests: `test/step8a.test.js` (practice quests in the
-  proving ground; 184 tests in all).
+  proving ground).
 - **Step 8 half B is built** (so step 8 is done), as approved in
   `design/quests-draft.md`: `areas/west-road.txt`, 11 rooms west of the
   menhir (Tundra Road, the Wallside Shanties, Frost Fields, Old Waystation,
@@ -77,7 +73,7 @@ the end of section 3).
   additions: `onlyFor` people, one talk finishing every talk step for
   that person, and task `blocks` (the web stops you going down until the
   stairway task is done). Measured with `node sim/half-b.js`. Tests:
-  `test/step8b.test.js` (192 tests in all).
+  `test/step8b.test.js`.
 - **The master monster reference:** `design/monsters.md`, generated from
   the area files by `npm run monsters`; the checker and tests fail while
   it's out of date.
@@ -97,7 +93,7 @@ the end of section 3).
   carry an effect (`effect: fire | frost | lightning`), with monsters
   `weak:` or `resists:` an element. Effect numbers approved (combat draft,
   section 22; `node sim/effects.js`). Practice gear and a frost wisp in
-  the proving ground. Tests: `test/gear-a.test.js` (203 tests in all).
+  the proving ground. Tests: `test/gear-a.test.js`.
 - **Gear step half B is built** (so the gear step is done), as approved
   in `design/gear-draft.md` (drops evened out per tier):
   `areas/gear.txt`, 280 items (every weapon at item levels 5 to 40; heavy,
@@ -112,7 +108,7 @@ the end of section 3).
   Item names match on every word typed ("buy dwarf-made sword", "ring of
   strength"). Measured: `node sim/gear.js` (about 6 of 9 bonus slots in
   mastercrafted matches the tuning), `node sim/gear-tables.js`; combat
-  draft, section 23. Tests: `test/gear-b.test.js` (209 tests in all).
+  draft, section 23. Tests: `test/gear-b.test.js`.
 - **Shop lists:** `list` shows level 1 items plus your tier and the one
   below; `list all` shows everything you can use (the user's pick, after
   the smithy's list ran to about 80 lines at level 20).
@@ -128,8 +124,7 @@ the end of section 3).
   for the Winter) and Kesh's story The Stolen Post (rare spirit-post
   charm). Engine: journeys in area files (`journey: <word>` / `to:` /
   `description:`, last in a room) and the `travel` command. Measured with
-  `node sim/near-tundra.js`. Tests: `test/step9-tundra.test.js` (218 in
-  all).
+  `node sim/near-tundra.js`. Tests: `test/step9-tundra.test.js`.
 - **Darkness is built** (approved with the old mines): in a dark room
   without a light you see only "It is pitch dark" and the exits, hear
   monsters, can't read or examine, and fight at -20% to hit. A lantern
@@ -148,7 +143,7 @@ the end of section 3).
   (engineer's gloves, +3 Dex) and The Noises Below (the beastmen's breach;
   Bogdan's ring, +3 Str). The Beast Tunnel is a rubble dead end, for the
   way to the beast wastes later. Measured: `node sim/old-mines.js`. Tests:
-  `test/step9-dark.test.js`, `test/step9-mines.test.js` (231 in all).
+  `test/step9-dark.test.js`, `test/step9-mines.test.js`.
 - **The tribe lands are built** (fifth chat; step 9's third region, levels
   20 to 30), as approved in `design/tribe-lands-draft.md` (notes, end of
   section 3, "The tribe lands"):
@@ -174,20 +169,20 @@ the end of section 3).
     Will) and Hunt-leader Toruk Far-Spear (The Hunters' Trail, daily; The
     Burnt Camp, Toruk's fur cloak +3 Health). Deep-ice hints in the Sledge
     Camp, the North Lookout and Mirka's hand-in line only. Measured:
-    `node sim/tribe-lands.js`. Tests: `test/step9-tribes.test.js` (249 in
-    all). Browser-checked at desktop size (journey, Mirka, Brannoc's list
+    `node sim/tribe-lands.js`. Tests: `test/step9-tribes.test.js`.
+    Browser-checked at desktop size (journey, Mirka, Brannoc's list
     and a trade, a cave bear attacking on sight).
 - **Travel and barter hints** (`ceb2f32`; the user: "All of them"): the
   room line names every journey; the Tundra's Edge and Kesh point to the
   tribe lands; help explains travel and barter.
 - **Player help** (notes 7.5; approved in `design/player-help-draft.md`):
-  `help` (or `?`, the user's addition) lists 15 topics, `help <topic>`
+  `help` (or `?`, the user's addition) lists the topics (16 now), `help <topic>`
   (or `? <topic>`) shows one (found by its id or
   words, e.g. "help barter", "help dark"), `help commands` the full
   command list, `help gm` the GM commands (GMs only). The game serves
   the same text as one page at `/guide`, linked from the top of the game
   page. Text in `server/help-topics.js` (plain data; edit it there),
-  code in `server/help.js`. Tests: `test/help.test.js` (257 in all),
+  code in `server/help.js`. Tests: `test/help.test.js`,
   including one that fails if the guide names a command the game
   doesn't have. **When a region is built, add it to the "travel" topic
   and to the "Journeys so far" line in `help commands`.**
@@ -200,7 +195,7 @@ the end of section 3).
   `list` at any shop. Town news is late ships held up by storms and
   early ice (the user: "too much reliance on airship"); the deep ice
   only from Brannoc. Words in `server/shop-talk.js` (checked by
-  `npm run check-areas`); tests `test/shop-talk.test.js` (263 in all).
+  `npm run check-areas`); tests `test/shop-talk.test.js`.
   The guide link sits under the login form and the command box (the
   user's choice).
 - **The game screen's status bar** (notes 7.6; the user picked option 2
@@ -214,7 +209,7 @@ the end of section 3).
   wherever the text status line went, and after regeneration ticks. On
   the web page the text line is off unless "prompt on" is typed there
   (`webPrompt`); without a status bar (tests, telnet later) it works as
-  before. Tests `test/status-bar.test.js` (270 in all).
+  before. Tests `test/status-bar.test.js`.
 - **Fixes from the user's walk-around** (notes 7.7, 26 and 27 November
   2026): the ancestry screen says "Languages: Common, Dwarvish."; start
   zone wording (Bora, the quartermaster, "a chit thief", no more "kit",
@@ -230,7 +225,7 @@ the end of section 3).
   with your strongest approach, start-zone items no longer count
   (`WEIGHT.item` 0), and a classless character's offer is worked out
   again on logging in. Tests `test/start-zone-fixes.test.js` and
-  `test/trainers.test.js` (284 in all).
+  `test/trainers.test.js`.
 - **NPC descriptions and colors** (notes 7.7; the draft and the user's
   notes on it in `design/npc-descriptions-draft.md`, "approved"):
   "look", "look at" and "examine" <name> describe all 28 NPCs (mentors,
@@ -243,8 +238,13 @@ the end of section 3).
   are bold bright white (items listed anywhere, and each readable spot's
   `shows` phrase in its hint); dead monsters gray; even-match monsters
   plain text. The area checker makes sure every NPC has a description
-  and every `shows` phrase is in its hint. Tests `test/npcs.test.js`
-  (288 in all).
+  and every `shows` phrase is in its hint. Tests `test/npcs.test.js`.
+- **Help on skills and spells, and short forms** (notes 7.7, `e8acb76`):
+  "help skills" (also spells, cast, moves, learn); "cas" for "cast"; a
+  move by its first three letters or more ("hea rat"), except letters
+  that could start "stand", "start" or "quit"; "self", "me" or "myself"
+  as the target of spells and moves that work on you. Tests
+  `test/skill-shortcuts.test.js`.
 - **Still to do from the walk-around:** move game text and notes from
   British to American spelling (the user: "please, but just note it for
   now"). Keep listing what the user reports; change nothing until they
@@ -263,8 +263,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   a cot in the Grey Hall (`grey/hall`, config START_ROOM). Five mentors in
   the Yard (`talk`, `follow`, once); eight tasks across the Yard, Stores,
   Wilds and Fog, each solvable with `kill`, `sneak`, `say`, `pray` or
-  `read`; a hidden tally (task 1, mentor 2, item 1/2) picks the two classes
-  offered. Level 5 to enter the fog; `start over` there; the fog leads one
+  `read`; a hidden tally (task 1, mentor 2; items were 1/2 until 27
+  November 2026, now 0) picks the two classes offered. Level 5 to enter the fog; `start over` there; the fog leads one
   way to West Square. Dying in the zone is gentler (keep everything).
   Older characters are moved into the Hall and keep everything. Code:
   `server/zone.js`, words in `server/zone-script.js`, rooms in
@@ -292,8 +292,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Combat balance** (combat draft, sections 14 and 18-21): rogues at level
   15 win only 80% of even fights; warriors and scouts beat tougher monsters
   too often at high levels; mages are weak (worst at 35-40); priests dip
-  around level 25. Tuning was paused by the user; nothing has been changed
-  without the user's choice.
+  around level 25. Rogues and mages also come out weakest in every
+  region's measurements. Tuning was paused by the user; nothing has been
+  changed without the user's choice.
 - **Hidden players** still show "Ana picks up..." to the room when they get
   or drop things (not decided either way).
 - **Gear:** the gear list is built; how quickly mastercrafted drops
@@ -304,8 +305,6 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Named monsters** (the mastodon at 12, the war-leader at 21) are set so
   a well-geared character a few levels above wins about 4 times in 10
   alone; groups can't be simulated yet.
-- **Rogues and mages** come out weakest in every region's measurements
-  (the known balance gap above).
 - **Torches** only burn between fights, so they last a little longer than
   30 minutes of real play.
 - **Editing an area file while the server runs** (found in the fifth
@@ -333,12 +332,15 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 6. Death and healing - done (`e054723`)
 7. The newbie zone, classes and trainers, stat raises, sneaking - done
    including the fast start (`8cd2c88`, `cf347fc`, `8ddacd1`, `97842fc`,
-   `3d4d137`)
+   `3d4d137`, `ccb2ea4`)
 8. Quests - done (`8ccf21d`, `c8464c6`)
 9. The wider world - in progress: the gear step (`5013058`, `356e19e`),
    the near tundra (`0d2cd8e`), darkness and the old mines (`0c24376`),
-   the tribe lands (`aba83bc` and the region commit after it) done; the beast wastes to come
-10. Screens (map, bars, hotkeys; then the GM screen)
+   the tribe lands (`aba83bc`, `48669d6`) done; the beast wastes to come
+10. Screens (map, bars, hotkeys; then the GM screen). Started early: the
+    status bar with exit and quick buttons (`3b83a88`, notes 7.6); the
+    map and the GM screen are still to come
+
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
 
 ## Rules for working on this project
@@ -358,7 +360,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
    multiple-choice questions for decisions the notes don't settle, saved to
    the notes (as open) before asking. Claude's own additions are listed
    separately and need the user's yes.
-4. **Before running tests, say what is being tested.**
+4. **Before running tests, say what is being tested.** Run all of them:
+   the whole set takes about 2 seconds (the user's pick, 27 November
+   2026, "Run all tests; add a note").
 5. Plain English. A few questions at a time. Recommendations clearly marked.
 6. **Commit only when the user says "Commit"**; one descriptive commit per
    finished piece; never push. Check for private details first (no
@@ -400,6 +404,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - `design/tribe-lands-draft.md`: the tribe lands and barter as approved.
 - `design/player-help-draft.md`: the player help as approved.
 - `design/shopkeeper-talk-draft.md`: talking to shopkeepers as approved.
+- `design/npc-descriptions-draft.md`: the NPC descriptions and colors as
+  approved, with the user's notes on them.
 - `design/quests-draft.md`: step 8 half B as approved (rooms, monsters,
   quest text, rewards, simulator results).
 - `server/`: the game. `index.js` web server; `game.js` commands;
@@ -410,12 +416,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `skills.js` (classes and their skills); `raises.js`; `stealth.js`;
   `quests.js` and `quest-script.js` (quests, givers, the journal);
   `help.js` and `help-topics.js` (help topics and the /guide page);
-  `shop-talk.js` (what shopkeepers say); the status bar data is in `game.js` (`statusData`);
+  `shop-talk.js` (what shopkeepers say); `npcs.js` (finding, describing
+  and coloring NPCs); the status bar data is in `game.js` (`statusData`);
   `areas.js` (area-file reader, format at the top); `accounts.js`,
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
   `config.js` (start room, arrival room, first menhir, starting kit,
   renamed rooms).
-- `public/`: the web page (plain text with colour markers like `{red}..{/}`).
+- `public/`: the web page (plain text with color markers like `{red}..{/}`;
+  also `{npc}` sky blue and `{item}` bold white; markers don't nest).
 - `areas/`: `west-square.txt` (21 rooms: West Square and streets, 5 shops,
   the menhir, the temple, the trainers, the Forge-Shrine of Krakatal),
   `gear.txt` (280 items, generated by `npm run make-gear`; never edit by
@@ -426,7 +434,10 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs` and `skill-shortcuts`, 291 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs` and `skill-shortcuts`, 290 tests, all passing. `npm test`
+  (`node --test test/`). Plain `node --test` reports one more because it
+  also runs the helper `test/fixtures/placeholder-world.js`; compare like
+  with like.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
@@ -515,6 +526,9 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-c7a1738.txt`). Verify by downloading both, comparing checksums,
+`README-e8acb76.txt`). The Drive upload takes the reference in
+`base64Content`, written with forward slashes (`C:/Users/...`), with
+`contentMimeType` set and `disableConversionToGoogleType` true (or a
+.txt becomes an empty Google Doc). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.

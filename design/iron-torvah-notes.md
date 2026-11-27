@@ -301,7 +301,7 @@ Deferred: come back to this later (after names and culture in 1.6).
 - **Landmarks:** various Serpent ruins, abandoned tribal camps, ancient
   battlefields and so on.
 
-**Open before build step 9, the wider world (25 November 2026).** Already
+**Decided before build step 9, the wider world (25 November 2026).** Already
 settled: the first version covers some old mine sections (tied to the
 beastmen, who are working through abandoned mines towards the city;
 critters near the surface, fewer and tougher monsters deeper), the near
@@ -312,8 +312,8 @@ with no encounters; creatures as in 3.6; quest givers Bogdan Mardelve
 (the mines) and Kesh (the tribes) are approved in the cast; the level cap
 is 40. Facts Claude found: the western road (step 8) covers levels 5 to
 10; there is no gate in the east wall, so the way to the beast wastes
-isn't settled; gear above level 1 has no prices yet. Not yet decided (all
-open):
+isn't settled; gear above level 1 had no prices yet. The user's picks (points marked
+open here were settled region by region below):
 - **Order and size of step 9:** "One region at a time": each region is
   drafted, approved, built, tested and committed before the next.
 - **Level ranges:** "Spread to 40": near tundra 10-15, old mines 15-25
@@ -335,13 +335,16 @@ open):
 - **Better gear:** "Gear step first": before the first region, gear
   tiers by level (shops, drops, rare and named items) with prices,
   simulated and shown to the user, then built.
-- **Which quest givers and how many quests:** open.
-- **How much of the beastmen storyline goes in:** open.
+- **Which quest givers and how many quests:** open here; settled in each
+  region's picks below.
+- **How much of the beastmen storyline goes in:** open here; the old
+  mines took "The first chapter" (below).
 - **Menhirs and campsites out in the regions** (user's words): "campsites
   and menhirs shouldn't be the same place, people and animals find the
   menhirs unnerving and stay clear of them." How many: "One menhir, one
   campsite" per region, in different rooms, some distance apart.
-- **The tribes** (how many camps, trade, who lives there): open.
+- **The tribes** (how many camps, trade, who lives there): open here;
+  settled with the tribe lands (below).
 - **Who writes the rooms, monsters, quests and gear:** "Claude drafts,
   you approve": a draft document per piece, with simulator results,
   before anything is built.
@@ -546,8 +549,8 @@ open):
   - **The deep ice and the beastmen:** "Deep ice hints only": tribal
     elders and travellers mention the strange thing in the deep ice,
     vaguely; no quests about it yet; beastmen not here.
-  Still open, for the draft: who lives in the camps and whether any are
-  named; how barter works.
+  Left open for the draft (and settled by the approved draft below): who
+  lives in the camps and whether any are named; how barter works.
   - **Draft written (26 November 2026):** `design/tribe-lands-draft.md`,
     measured with `node sim/tribe-lands.js`.
   - **Draft approved (26 November 2026):** "Approve, build it", to
@@ -564,14 +567,13 @@ open):
     journey in the room hint; a line in the Tundra's Edge description;
     Kesh mentioning the tribe lands; a travel explainer in help; a barter
     line in help. The user's pick: "All of them".
-  - **Talking to Brannoc, open (26 November 2026).** The user: "why
+  - **Talking to Brannoc (26 November 2026).** The user: "why
     can't you also talk to Brannoc? Have a conversation option and a
     trade option." Fact Claude found: shopkeepers aren't people in the
     game; a shop is a room with a "shop:" line, and only quest givers
     (and mentors) answer "talk". The same is true of every city
     shopkeeper (Ivas, Ondra Broznez, Zora Pell, Taras Icebreak, Milena
-    Kos, the quartermaster). Not yet decided (all open):
-    The user's picks:
+    Kos, the quartermaster). The user's picks:
     - **What "talk" does:** "A numbered menu": a greeting and a few
       numbered choices (things to ask about, and Trade, which shows the
       shop's list).
@@ -594,9 +596,9 @@ open):
     - **Draft approved (26 November 2026):** "Approve, build it", to
       `design/shopkeeper-talk-draft.md` as reworked, with Claude's 8
       additions.
-- **Still open, for each region's draft:** quest givers and how many
-  quests, how much of the beastmen storyline, the tribes (camps, trade,
-  who lives there), which ways to the beast wastes get built.
+- **Still open, for the beast wastes' draft:** its quest givers and how
+  many quests, how much more of the beastmen storyline, and which ways
+  in get built.
 
 ## 4. The Player Character
 
@@ -735,7 +737,7 @@ open):
 - **Unlocking classes:** a tally of approaches. Each task can be solved by
   fighting, sneaking, talking or praying (later: or studying); that tally plus your mentor and
   items decide which classes are offered (e.g. fight + pray opens holy
-  warrior).
+  warrior). (Items stopped counting on 27 November 2026; see 7.7.)
 - **Classes offered at level 5:** at least two: your strongest fit plus at
   least one other, so there's always a real choice.
 - **Mentors:** four, one per approach: a fighter, a sneak, a talker and a
@@ -767,15 +769,15 @@ open):
      then out through the fog, one way.
 - **Mentors' names and character:** Claude drafted five (in cast-draft.md);
   the user approved them: "the mentors are fine".
-- **On length, later (user's words):** "honestly if this whole starting
-  thing takes more than 30 minutes I would be amazed." The target is now
-  about 30 minutes (the user: "Yes, about 30"), replacing the 45 above.
 - **Mentor choice:** meet all the mentors (each teaches a short lesson),
   then choose one to follow for the rest of the zone. Their tasks favour
   their approach.
 - **Length (user's words):** "45 minutes but an option to move through it
   more quickly if they are getting the hang of things and want to move
   along. Good for people making 2nd+ characters."
+- **On length, later (user's words):** "honestly if this whole starting
+  thing takes more than 30 minutes I would be amazed." The target is now
+  about 30 minutes (the user: "Yes, about 30"), replacing the 45 above.
 
 **Decided before build step 7, part 1 (the zone and the tally; 24
 November 2026, the user's picks)**
@@ -783,6 +785,7 @@ November 2026, the user's picks)**
   after the Hall).
 - **Weights:** "Mentor 2, item 1/2": following a mentor counts like two
   tasks in their approach; each nudging item counts half a task.
+  (Changed 27 November 2026: items no longer count; see 7.7.)
 - **How a task shows its approaches:** "Commands, with hints": ordinary
   commands (kill, sneak, say, pray, read); room text and your mentor hint
   at what might work.
@@ -802,11 +805,11 @@ November 2026, the user's picks)**
   areas; the tally is hidden and `score` shows only your mentor; until
   part 3, `sneak`, `pray` and `read` only work on zone tasks.
 
-**Open before the fast start (the last piece of build step 7; 25 November
-2026).** Already settled above: it's a questionnaire for accounts that
-already have a level 5+ character; a few "how would you handle this?"
-questions set your tally; you start at level 5 in the Fog. Not yet decided
-(all open, to ask the user):
+**Decided before the fast start (the last piece of build step 7; 25
+November 2026).** Already settled above: it's a questionnaire for accounts
+that already have a level 5+ character; a few "how would you handle this?"
+questions set your tally; you start at level 5 in the Fog. The user's
+picks:
 - **Where it's offered:** "On the cot": when a new character wakes in
   the Grey Hall, a voice offers it; say no and you play the zone as normal.
 - **How many questions:** "8, one per task": each question mirrors one
@@ -899,7 +902,7 @@ questions set your tally; you start at level 5 in the Fog. Not yet decided
     Stamina for Power when they choose their class at level 5.
   - **Prompt line:** a short status line showing Hits, Power and Stamina
     after each reply (can be turned off), until the bars arrive in build
-    step 10.
+    step 10. (The bars came early, 26 November 2026; see 7.6.)
   - **GM cheats:** accounts marked as GM get commands to set Hits, Power
     and Stamina and to jump to a room, for testing. Players never see them.
 - **Decided before build step 4 (24 November 2026):**
@@ -1193,7 +1196,9 @@ Interview started 24 November 2026.
   rather than hand-built. They are fresh each time you enter, with themes
   that suit the region, and final bosses and so on can rotate. Not in the
   first version; they come later.
-- **Gear:** stays where you fell; you have to run back for it.
+- **Gear:** stays where you fell; you have to run back for it. (Refined
+  before build step 6, in 5.1: what you carry stays on your corpse; what
+  you wear comes with you.)
 - **Stuck or bugged corpses:** both a GM appeal process and an automatic
   "restart in the town square" option.
 - **Penalty:** reduced experience earned for the next 30 minutes.
@@ -1219,14 +1224,14 @@ Interview started 24 November 2026.
 - **Quest log:** a quest journal.
 - **Mercenary contracts:** later.
 
-**Open before build step 8, quests (25 November 2026).** Already settled:
+**Decided before build step 8, quests (25 November 2026).** Already settled:
 the points above; the design doc's step 8 is "quest givers, the journal,
 daily patrols"; the approved quest givers are Captain Tyrus Vorta (daily
 patrols around the lower city and the near tundra), Fire Master Harg,
 Bogdan Mardelve (the mines), Petr Solny (Sea Square docks) and Kesh (the
 tribes). A fact Claude found: outside the grey zone and the GM-only
 proving ground there are no monsters yet, and the mines, tundra, Sea
-Square and tribe lands aren't built (step 9). Not yet decided (all open):
+Square and tribe lands weren't built yet (step 9). The user's picks:
 - **Where step 8's quests take place:** "A small patrol area": step 8
   adds a few rooms just outside the city for Captain Vorta's patrols, with
   a handful of monsters; step 9 grows the world from there.
@@ -1346,8 +1351,8 @@ Square and tribe lands aren't built (step 9). Not yet decided (all open):
 - **Always on:** it can keep running when nobody is logged in.
 - **Timers:** clock-based. The game records real times and checks them
   against the clock, so resets and penalties work even if the server was off.
-- **Backups:** to a folder on Google Drive. (The folder isn't made yet; the
-  user will be told before it is created.)
+- **Backups:** to a folder on Google Drive, "Iron Torvah MUD backups"
+  (it exists now; the backup routine is in the handoff).
 - **Other PCs at home (26 November 2026):** the user asked "can I connect
   to the MUD from another PC on this LAN?" Claude explained it listened
   on this PC only and offered a start option for the home network
@@ -1380,7 +1385,9 @@ Square and tribe lands aren't built (step 9). Not yet decided (all open):
 - **Accounts:** one login per person, up to 10 characters.
 - **Automatic tests:** run only for the section being changed, not the whole
   MUD. Before testing, give the user a clear description of what is being
-  done.
+  done. (Later, 27 November 2026, the user's pick "Run all tests; add a
+  note": the whole set takes about 2 seconds, so all tests run every
+  time.)
 - **Test characters:** two. One has GM cheats turned on; the other plays by
   the rules, to find limits and bugs.
 
@@ -1435,7 +1442,7 @@ it for now (Claude's recommendation), small additions to the game
 screen, or a full panel client (Claude advised against it for now). The
 user said "Describe option 2", then "Yes, ask me".
 
-Option 2 as Claude described it (not yet approved): a status bar above
+Option 2 as Claude described it (approved below): a status bar above
 the command box (name, level, Hits/Stamina/Power, xp toward the next
 level, bits, room name); a button per exit; a few quick buttons that
 type a command; and, as Claude's addition, up/down arrow command
@@ -1516,7 +1523,7 @@ The user played the start zone and reported, in their words:
   averaging, counting items changed no one's offer. The user picked
   "Stop counting them (Recommended)": start-zone items no longer count
   toward classes (they were half a point each; see "Items" in section
-  3). They are still recorded, and only tasks and your mentor decide
+  4.3). They are still recorded, and only tasks and your mentor decide
   your classes.
 - "npcs need to have descriptions that can be looked at". The user
   picked "Draft file first (Recommended)", gave notes on five drafts
