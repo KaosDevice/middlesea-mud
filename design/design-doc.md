@@ -202,7 +202,68 @@ each step involves before starting it.
 10. **Screens:** map, bars, hotkeys on the player screen; then the GM screen.
 11. **Moving out:** the Ubuntu machine, port forwarding, automatic backups.
 
-## 7. Still to decide
+## 7. Rules for every new zone (from the user's playtest, 26-27 November 2026)
+
+The user asked (27 November 2026): "let's make note of what we did in our
+design document so it gets used in new zones". These come from the user's
+walk around the start zone and the city; the details and the user's own
+words are in `iron-torvah-notes.md`, section 7.7. Every new region, area
+or NPC follows them, and the drafts shown to the user for approval should
+already meet them.
+
+**Words**
+- Plain American English, in all new text. No British idioms ("talked
+  round"), no unexplained jargon ("kit"), and no clever jokes or odd
+  images that don't make sense when read literally ("a blade that owes
+  money", "an ear turned to the coals"). Don't repeat the same image
+  across characters.
+- Names say what something is: "a chit thief", not "a crate thief".
+- A task's hint says plainly what's going on and lists every way through,
+  with the commands in quotes: fight it, sneak past, "say" something,
+  "pray", or "read <thing>".
+- Mentors and NPCs speak in short, clear sentences; their room lines say
+  what they're doing ("Bora Krenn is here, keeping an eye on you").
+
+**People (NPCs)**
+- Every NPC (quest giver, shopkeeper, trainer, mentor, captive) has a
+  description of two or three sentences: what they look like, plus one
+  detail that hints at who they are. "look <name>" and "examine <name>"
+  show it. The area checker fails if one is missing.
+- Draft the descriptions in a design file for the user to approve before
+  they go in. Where a character's pronouns aren't settled, use their name;
+  the user is fine with Claude choosing "he" or "she" in a draft, listed
+  for them to change.
+- Every NPC answers "talk". Trainers say whether you'd suit their class
+  and how to join, or which classes you can take and where.
+- NPC names show sky blue automatically, from the NPC's name in its data;
+  new NPCs need nothing extra. Room descriptions stay plain.
+
+**Things**
+- Things you can use show bold bright white. Items do this by themselves
+  wherever they're listed.
+- A thing you can read or use where it stands (a notice, a ledger, a slate
+  board) needs its "read" words and one "shows" phrase: the words for it
+  as they appear in the hint ("slate board", "notice on the gatepost").
+  The area checker fails if the phrase isn't in the hint.
+- Signs that give directions use the room's "sign:" line ("read sign"),
+  and the room's description mentions the signpost.
+- Shops that only sell use "buys: nothing"; their keeper says "I'm not
+  buying anything today."
+
+**Monsters and fights**
+- Every monster has a description (already required); "look", "examine"
+  and "consider" all show it, with how tough it is.
+- Danger colors: gray, green, plain (an even match), yellow, red. Corpses
+  show gray. Attacks name the weapon, fists, spell or move used.
+
+**Checks before calling a zone done**
+- The area checker, both combat fingerprints and all tests pass.
+- Walk the zone in the browser at desktop size: look at every NPC and
+  readable thing, talk to everyone, and check the colors read well.
+- Add the zone to the help "travel" topic and the "Journeys so far" line
+  when it's a new region.
+
+## 8. Still to decide
 
 - **Combat numbers:** drafted and tuned with the simulator in
   `combat-numbers-draft.md`, then paused; you judged them OK up to level 40.

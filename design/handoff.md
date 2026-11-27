@@ -346,9 +346,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 1. **No EZD6, in any way.** Not its mechanics, not its terms. The user's
    Elves doc is written for EZD6: use its lore only.
 2. **Record only what the user actually said.** Never fill an unanswered
-   question with a recommendation; mark it open and ask. (This project's
-   notes override the user's global "go with your recommendation" habit.)
-   When the user picks options, record their picks in their words.
+   question with a recommendation; mark it open and ask. If the user
+   answers the question box with a message instead of picking, offer the
+   recommendations again and wait for a pick before building (the user,
+   27 November 2026: "reoffer recommendations if I haven't responded just
+   to make sure please"; this overrides the user's global "go with your
+   recommendation" habit for this project). When the user picks options,
+   record their picks in their words.
 3. **Tell the user before building anything** (code, folders, Drive items)
    and wait for a yes. Steps are described first, usually with a few
    multiple-choice questions for decisions the notes don't settle, saved to
@@ -368,8 +372,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 11. **Numbers:** measure in the simulator before and after; never change an
     approved number without the user's choice. Try fixes in the simulator
     only, show the numbers, and let the user pick.
-12. Avoid guessing pronouns for characters the cast list doesn't give them
-    for (write around it).
+12. Pronouns: where the cast list doesn't give a character's, write around
+    it, or choose one in a draft and list it for the user to change (the
+    user, 27 November 2026: "pronoun selections are fine").
+13. **Every new zone follows the design document's section 7** ("Rules for
+    every new zone"): plain American English, a description and "talk" for
+    every NPC, a "shows" phrase for every readable thing, the colors, and
+    the checks before calling it done.
 
 ## Files
 
@@ -506,6 +515,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-258ed87.txt`). Verify by downloading both, comparing checksums,
+`README-c7a1738.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.
