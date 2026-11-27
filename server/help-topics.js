@@ -65,7 +65,7 @@ module.exports = [
     title: 'Classes and gods',
     words: ['classes', 'class', 'gods', 'trainers'],
     text: [
-      'How you handled the grey zone decides which two classes you can take: mostly fighting points to warrior, sneaking to rogue or scout, talking to rogue or priest, praying to priest or holy warrior, and reading to mage. "score" shows your two. At level 5, go to one of their trainers: "talk <trainer>" to hear what they think of you, then "join" to take the class, for life. The signpost in West Square ("read sign") points the way. The trainers are along Trainers\' Row and around West Square:',
+      'How you handled the grey zone decides which two classes you can take: mostly fighting points to warrior, sneaking to rogue or scout, talking to rogue or priest, praying to priest or holy warrior, and reading to mage. "score" shows your two. At level 5, go to one of their trainers: "talk <trainer>" to hear what they think of you, then "join" to take the class, for life. Your trainer also kits you out: a weapon, a full set of armor and a shield if your class uses one, good until about level 10. It is trainer\'s issue, so shops won\'t buy it. The signpost in West Square ("read sign") points the way. The trainers are along Trainers\' Row and around West Square:',
       [
         '**Warrior** (Dobran Hammerfall, Hammerfall\'s Yard): heavy armour, heavy blows, shields.',
         '**Rogue** (Lida Sokol, Sokol\'s Locks): light armour, hiding, dirty tricks.',

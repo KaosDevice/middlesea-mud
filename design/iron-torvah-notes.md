@@ -1571,6 +1571,29 @@ The user played the start zone and reported, in their words:
 - The user is American: game text and notes are to move from British to
   American spelling. The user: "please, but just note it for now".
 
+- **Gear for new characters, open (27 November 2026).** After a close
+  fight between Burt and the footpads, the user: "heavy blow isn't
+  great", picked "Too weak for the cost", asked to "run burt vs a footpad
+  using heavy blow every attack in a simulation", then: "if we keep early
+  skills and spells the same we need to look at gearing options for
+  starting characters or it will be a blood bath." Facts Claude found
+  (`sim/start-gear.js`, simulator only): leaving the zone with a plain
+  weapon and armour 2, even fights at levels 5 to 7 are won 64-87% at
+  level 5 down to 29-59% at level 7 for most classes (rogues 31% down to
+  6%; scouts 100% down to 88%); a cheap shop kit (leather and a buckler,
+  about 7 moons) helps a little; the tuned gear (level-5 weapon and
+  armour) meets the goals, but costs about 8 and a half towers and new
+  characters have about 5 moons. The user's pick: "Trainer gives a class
+  kit (Recommended)": when you join a class, the trainer hands you a
+  plain level-5 weapon and armour (and a shield where the class uses
+  one) that suit the class. Claude drafts it with simulator numbers for
+  approval first (`design/class-kits-draft.md`).
+  - **Draft approved (27 November 2026):** "Approve, build it
+    (Recommended)", to `design/class-kits-draft.md` as drafted (the six
+    kits and Claude's five additions). On selling: "Shops won't buy them
+    (Recommended)": kit items are trainer's issue and shopkeepers refuse
+    them.
+
 ### 7.8 How we work (27 November 2026)
 
 - **Cleaning up the notes:** the user asked to "clean up duplications,

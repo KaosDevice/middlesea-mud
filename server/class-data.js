@@ -103,4 +103,38 @@ const PRICES = { 5: 0, 15: 200, 25: 600, 35: 1200 };
 
 const JOIN_LEVEL = 5;
 
-module.exports = { SKILLS, CLASSES, GODS, PRICES, JOIN_LEVEL };
+// The trainer's class kit, handed over on joining (approved 27 November
+// 2026, design/class-kits-draft.md): a level-5 "sturdy" weapon, a full
+// level-5 armour set in the class's weight (chest, legs, head, hands,
+// feet) and a shield where the class uses one. Kit items are trainer's
+// issue: shops won't buy them (the user's pick). "line" is what the
+// trainer says as they hand it over.
+const KITS = {
+  warrior: {
+    weapon: 'gear/t5-sword', armour: 'heavy', shield: 'common/kite-shield',
+    line: 'Dobran Hammerfall looks you up and down. "You won\'t last a week on the road dressed like that. Here." Dobran helps you buckle on a full set of gear.',
+  },
+  rogue: {
+    weapon: 'gear/t5-dagger', offhand: 'gear/t5-dagger', armour: 'light',
+    line: 'Lida Sokol tosses you a bundle. "Two blades, and leathers that don\'t creak. Don\'t say I never gave you anything."',
+  },
+  scout: {
+    weapon: 'gear/t5-bow', armour: 'light',
+    line: 'Urza Two-Rivers hands you a bundle. "A good bow and good boots. The tundra doesn\'t care how brave you are."',
+  },
+  mage: {
+    weapon: 'gear/t5-staff', armour: 'cloth',
+    line: 'Velimir Orlov digs a bundle out from under a pile of papers. "Guild issue. Try not to set it on fire."',
+  },
+  priest: {
+    weapon: 'gear/t5-mace', armour: 'medium', shield: 'common/buckler',
+    line: 'Sister Hester brings you a bundle from the temple stores. "The temple looks after its own. Wear it, and come back to us in one piece."',
+  },
+  'holy warrior': {
+    weapon: { praxas: 'gear/t5-sword', krakatal: 'gear/t5-mace', ilomadar: 'gear/t5-mace' }, armour: 'heavy', shield: 'common/kite-shield',
+    line: 'Mirko Dalan sets a bundle at your feet. "Your oath protects others. This protects you."',
+  },
+};
+const KIT_ARMOUR_SLOTS = ['chest', 'legs', 'head', 'hands', 'feet'];
+
+module.exports = { SKILLS, CLASSES, GODS, PRICES, JOIN_LEVEL, KITS, KIT_ARMOUR_SLOTS };

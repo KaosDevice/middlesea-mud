@@ -390,6 +390,7 @@ class Inventory {
     }
     if (t.effect) lines.push(I.EFFECT_TEXT[t.effect]);
     if (t.trade) lines.push('A trade good: the tribes take it in barter.');
+    if (item.kit) lines.push('Trainer\'s issue, from your class kit: shops won\'t buy it.');
     lines.push(`Item level ${t.level}, ${t.quality}. Worth about ${I.formatMoney(t.value * (t.kind === 'ammo' ? item.n || 1 : 1))}.`);
     if ((t.level || 1) > (player.character.level || 1)) lines.push(`(You need to be level ${t.level} to use it.)`);
     return player.send(lines.join('\n'));

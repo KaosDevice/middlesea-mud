@@ -37,7 +37,9 @@ function fight(player, monsters, rng, opts = {}) {
   // holy warriors' Spirit bonus to Defence is in rules.js).
   const T = {
     trickPct: 10, evadePct: 10, trickAction: true, evadeAction: true,
-    quickCost: 5, quickMod: 0, quickOnce: true, quickNoAim: false, kindleFree: true, ...(opts.tune || {}),
+    quickCost: 5, quickMod: 0, quickOnce: true, quickNoAim: false, kindleFree: true,
+    // Heavy blow as approved: +50% damage, -10% to hit, 4 Stamina (sim/tune-heavy.js tries others).
+    heavyMult: 1.5, heavyMod: -10, heavyCost: 4, ...(opts.tune || {}),
   };
   let trickUsed = false;
   let quickUsed = false;
@@ -200,7 +202,7 @@ function fight(player, monsters, rng, opts = {}) {
         let cleave = false;
         if (opening) { mod += 20; mult = 2; opening = false; }
         else if (p.cls === 'warrior' && has(25) && inMelee.length >= 2 && stam(5)) { p.stam -= 5; cleave = true; }
-        else if ((p.cls === 'warrior' || p.cls === 'holy warrior') && stam(4)) { p.stam -= 4; mod -= 10; mult = 1.5; }
+        else if ((p.cls === 'warrior' || p.cls === 'holy warrior') && stam(T.heavyCost)) { p.stam -= T.heavyCost; mod += T.heavyMod; mult = T.heavyMult; }
         if (p.cls === 'rogue' && has(35) && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
         const hit = playerHits(t, w, mod, mult, extra);
         if (cleave && hit) { const o = inMelee.find((m) => m !== t && m.hits > 0); if (o) playerHits(o, w, 0, 1); }

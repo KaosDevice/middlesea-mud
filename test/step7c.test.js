@@ -107,22 +107,27 @@ test('the gods\' weapons: put away on joining, refused afterwards; bows always a
   assert.equal(p.ch.equipment.main.t, 'common/club-shoddy');
   const out = p.say('join krakatal');
   assert.match(out, /Krakatal's faithful don't fight with a knotted club \(shoddy\), so you put it away\./);
-  assert.equal(p.ch.equipment.main, undefined);
+  // The trainer's kit (approved 27 November 2026) then puts a mace in hand.
+  assert.equal(p.ch.equipment.main.t, 'gear/t5-mace');
   p.ch.inventory.push({ t: 'common/sword' }, { t: 'common/mace' }, { t: 'common/bow' });
   assert.match(p.say('wield sword'), /Krakatal's faithful fight only with maces, axes, mauls and greataxes \(or bows and guns\)\./);
-  assert.match(p.say('wield mace'), /^You hold the /);
+  assert.match(p.say('wield mace'), /^You put away the sturdy mace and hold the mace\./);
   assert.equal(p.ch.equipment.main.t, 'common/mace');
+  p.say('remove buckler'); // the kit's buckler leaves no hand for a bow
   assert.match(p.say('wield bow'), /^You hold the /);
   assert.equal(p.ch.equipment.ranged.t, 'common/bow');
-  // Ilomadar keeps the club.
+  // Ilomadar allows the club: it isn't put away, it goes in the pack when
+  // the kit's mace replaces it.
   const i = arrived('west-square/temple', { offered: ['priest', 'mage'] });
-  assert.doesNotMatch(i.say('join ilomadar'), /put it away/);
-  assert.equal(i.ch.equipment.main.t, 'common/club-shoddy');
+  const joined = i.say('join ilomadar');
+  assert.doesNotMatch(joined, /put it away/);
+  assert.match(joined, /Your old gear goes in your pack: .*a knotted club/);
+  assert.equal(i.ch.equipment.main.t, 'gear/t5-mace');
   // Other classes may hold anything.
   const w = arrived('west-square/hammerfall-yard');
   w.say('join');
   w.ch.inventory.push({ t: 'common/dagger' });
-  assert.match(w.say('wield dagger'), /You put away the knotted club \(shoddy\) and hold the dagger\./);
+  assert.match(w.say('wield dagger'), /You put away the sturdy sword and hold the dagger\./);
 });
 
 test('skills: what you know, and what is still to learn with prices', () => {

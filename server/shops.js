@@ -262,6 +262,13 @@ class Shops {
     return `"I'm not buying anything today," says ${keeper ? keeper.name : 'the shopkeeper'}.`;
   }
 
+  // A class kit item: trainer's issue, which shops won't buy (the user's
+  // pick, 27 November 2026, "Shops won't buy them").
+  notKit(player) {
+    const keeper = this.keeperHere(player);
+    return `"That's trainer's issue. I can't buy it," says ${keeper ? keeper.name : 'the shopkeeper'}.`;
+  }
+
   sell(player, word) {
     const here = this.shopHere(player);
     if (!here) return player.send('There\'s no shop here.');
@@ -273,6 +280,7 @@ class Shops {
     if (!word) return player.send('Sell what?');
     const item = inv.findIn(ch.inventory, word);
     if (!item) return player.send(`You aren't carrying "${word}". (Remove things you're wearing first.)`);
+    if (item.kit) return player.send(this.notKit(player));
     const pay = this.offer(here.shop, item);
     if (pay === null) return player.send(`${cap(here.shop.name)} won't buy ${inv.name(item)}.`);
     if (pay <= 0) return player.send(`${cap(inv.name(item))} isn't worth anything here.`);
@@ -295,6 +303,7 @@ class Shops {
     if (!word) return player.send('Value what?');
     const item = inv.findIn(ch.inventory, word);
     if (!item) return player.send(`You aren't carrying "${word}". (Remove things you're wearing first.)`);
+    if (item.kit) return player.send(this.notKit(player));
     const pay = this.offer(here.shop, item);
     if (pay === null) return player.send(`${cap(here.shop.name)} wouldn't buy ${inv.name(item)}.`);
     if (pay <= 0) return player.send(`${cap(inv.name(item))} isn't worth anything here.`);

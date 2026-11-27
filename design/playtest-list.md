@@ -65,3 +65,17 @@ committed) or **committed** (with the commit).
   in them? do dropped items eventually go away?", then "dropped items
   should vanish after 20 minutes". **Committed** (the commit named
   "Dropped items vanish after 20 minutes").
+- 27 Nov 2026. After a close fight between Burt and the footpads: "if i
+  go with hea attack does it stay with that untill i choose something
+  else?" (no: one attack per "hea"), then "heavy blow isn't great".
+  The user picked "Too weak for the cost", then asked to "run burt vs a footpad
+  using heavy blow every attack in a simulation". Measured (game combat
+  code, 2,000 fights each, Burt's own stats): with his dagger and no real
+  armour, he wins 41% without Heavy blow and 64% using it every attack;
+  with a short sword 80% and 89%; with the level-5 sword and heavy armour
+  100% either way. The gear, not Heavy blow, is most of the gap. Then:
+  "if we keep early skills and spells the same we need to look at gearing
+  options for starting characters or it will be a blood bath." Picked
+  "Trainer gives a class kit (Recommended)"; draft approved. **Committed**
+  (the commit named "Class kits from trainers"): trainers kit you out on
+  joining; Heavy blow unchanged.

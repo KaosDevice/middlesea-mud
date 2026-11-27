@@ -33,7 +33,7 @@ const CLASSES = {
 };
 
 function makePlayer(cls, level, opts = {}) {
-  const c = CLASSES[cls];
+  let c = CLASSES[cls];
   const s = { ...(opts.stats || c.stats) };
   // User's rule: every 5 levels, raise two stats by 1 each.
   for (let i = 0; i < Math.floor(level / 5); i++) {
@@ -49,6 +49,9 @@ function makePlayer(cls, level, opts = {}) {
   const skill = Math.min(20, Math.floor(level / 2));
   const half = Math.floor(level / 2);
   const maxHits = s.str + s.hea + level;
+  // opts.shield: a shield's Defence instead of the class's usual one (0 = none).
+  // Off by default, so the approved runs are unchanged.
+  c = opts.shield === undefined ? c : { ...c, shield: opts.shield };
   const p = {
     cls, level, s, maxHits, hits: maxHits,
     maxStam: c.power ? 0 : s.str + s.hea + level,

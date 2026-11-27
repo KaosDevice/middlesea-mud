@@ -6,11 +6,13 @@
 // A character's class is saved as className ("warrior"), god ("krakatal",
 // priests and holy warriors only), caster (arcane, divine or holy: which
 // pools they have) and skills (a list of skill ids).
-const { CLASSES, GODS, SKILLS, PRICES, JOIN_LEVEL } = require('./class-data');
+const { CLASSES, GODS, SKILLS, PRICES, JOIN_LEVEL, KITS, KIT_ARMOUR_SLOTS } = require('./class-data');
 const { pools } = require('./characters');
 const I = require('./items');
 
 const a = (w) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
+// Item names show bold bright white wherever they're listed (design-doc 7).
+const itemText = (text) => `{item}${text}{/}`;
 const list = (words, joiner = 'or') => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} ${joiner} ${words[words.length - 1]}`);
 
 class Classes {
@@ -94,6 +96,16 @@ class Classes {
     if (w && !words.includes(w) && !words.some((k) => k.startsWith(w))) return false;
     const offer = this.offered(player);
     let say;
+    // Characters who joined before kits existed get theirs now, once; and
+    // old gear the trainer kept (no room in your pack) comes back.
+    if (ch.className === id && !ch.classKit) {
+      player.send(this.giveKit(player, id).join('\n'));
+      return true;
+    }
+    if (ch.className === id && (ch.trainerHeld || []).length) {
+      player.send(this.returnHeld(player, id).join('\n'));
+      return true;
+    }
     if (ch.className === id) {
       say = `${c.trainer} nods. "Back for more? Let's see what you've learned." (Type "skills" to see what you know, and "learn <skill>" when you're ready for more.)`;
     } else if (ch.className) {
@@ -169,9 +181,83 @@ class Classes {
         lines.push(`${GODS[god].name}'s faithful don't fight with ${game.inventory.name(item)}, so you put it away.`);
       }
     }
+    lines.push(...this.giveKit(player, id));
     game.save(player);
     game.toRoom(ch.room, `${ch.name} joins ${c.trainer} as ${a(c.name)}.`, player);
     return player.send(lines.join('\n'));
+  }
+
+  // ---------- the class kit ----------
+
+  // The items in a class's kit, as { item, slot }, for this character's god.
+  kitItems(classId, god) {
+    const k = KITS[classId];
+    if (!k) return [];
+    const weapon = typeof k.weapon === 'string' ? k.weapon : k.weapon[god] || Object.values(k.weapon)[0];
+    const inv = this.game.inventory;
+    const out = [{ item: weapon, slot: I.slotsFor(inv.templates[weapon] || {})[0] || 'main' }];
+    if (k.offhand) out.push({ item: k.offhand, slot: 'off' });
+    for (const slot of KIT_ARMOUR_SLOTS) out.push({ item: `gear/t5-${k.armour}-${slot}`, slot });
+    if (k.shield) out.push({ item: k.shield, slot: 'off' });
+    return out.filter((e) => inv.templates[e.item]);
+  }
+
+  // Put the kit on: what you wore goes in your pack, and what doesn't fit
+  // stays with the trainer (rather than on the floor, where it would
+  // vanish). Once per character. Returns the lines to show.
+  giveKit(player, classId) {
+    const game = this.game;
+    const inv = game.inventory;
+    const ch = player.character;
+    inv.setUp(ch);
+    const kit = this.kitItems(classId, ch.god);
+    if (!kit.length || ch.classKit) return [];
+    const old = [];
+    const takeOff = (slot) => { if (ch.equipment[slot]) { old.push(ch.equipment[slot]); delete ch.equipment[slot]; } };
+    const twoHanded = (t) => t && t.kind === 'weapon' && (I.WEAPON_TYPES[t.weapon].place === 'both' || I.WEAPON_TYPES[t.weapon].twoHanded);
+    for (const { item, slot } of kit) {
+      takeOff(slot);
+      // A two-handed kit weapon (a bow, a staff) leaves no hand for a shield,
+      // and a kit shield none for a two-handed weapon.
+      if (twoHanded(inv.templates[item])) takeOff('off');
+      if (slot === 'off') for (const s of ['main', 'ranged']) if (ch.equipment[s] && twoHanded(inv.t(ch.equipment[s]))) takeOff(s);
+      ch.equipment[slot] = { t: item, kit: true };
+    }
+    ch.classKit = true;
+    const c = CLASSES[classId];
+    const lines = [KITS[classId].line, `You put on: ${list(kit.map((e) => itemText(inv.name({ t: e.item }))), 'and')}. (Trainer's issue: shops won't buy it.)`];
+    const packed = [];
+    const held = [];
+    for (const item of old) {
+      if (inv.fits(ch, [item])) { ch.inventory.push(item); packed.push(item); } else held.push(item);
+    }
+    if (packed.length) lines.push(`Your old gear goes in your pack: ${list(packed.map((i) => itemText(inv.name(i))), 'and')}.`);
+    if (held.length) {
+      ch.trainerHeld = [...(ch.trainerHeld || []), ...held];
+      lines.push(`Your pack is full, so ${c.trainer} keeps the rest for you: ${list(held.map((i) => itemText(inv.name(i))), 'and')}. ("talk ${this.shortName(classId)}" to collect it when you have room.)`);
+    }
+    game.save(player);
+    return lines;
+  }
+
+  // Hand back what the trainer kept, as much as fits.
+  returnHeld(player, classId) {
+    const inv = this.game.inventory;
+    const ch = player.character;
+    inv.setUp(ch);
+    const c = CLASSES[classId];
+    const back = [];
+    const still = [];
+    for (const item of ch.trainerHeld || []) {
+      if (inv.fits(ch, [item])) { ch.inventory.push(item); back.push(item); } else still.push(item);
+    }
+    ch.trainerHeld = still;
+    if (!still.length) delete ch.trainerHeld;
+    this.game.save(player);
+    const lines = [];
+    if (back.length) lines.push(`${c.trainer} hands back your old gear: ${list(back.map((i) => itemText(inv.name(i))), 'and')}.`);
+    if (still.length) lines.push(`You have no room for the rest: ${list(still.map((i) => itemText(inv.name(i))), 'and')}. ${c.trainer} keeps it until you do.`);
+    return lines;
   }
 
   // ---------- skills and learn ----------
