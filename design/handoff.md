@@ -426,7 +426,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers` and `npcs`, 288 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs` and `skill-shortcuts`, 291 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.

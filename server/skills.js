@@ -33,6 +33,9 @@ const ROUNDS = {
 // Sim: Blessing and Mage Armour are cast on your turn and the round they
 // are cast in doesn't count, so they are set one higher.
 const SET_ON_TURN = { bless: 1, armour: 1 };
+// Words for "on me", and the moves and spells that work on you.
+const SELF_WORDS = ['self', 'me', 'myself'];
+const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink'];
 
 class Skills {
   constructor(game) {
@@ -93,6 +96,12 @@ class Skills {
     if (id === 'hide') return this.game.stealth.hide(player);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
+    // "self", "me" or "myself" means "on me" (the user's yes, 27 November
+    // 2026): fine for what works on you, refused for what is aimed.
+    if (SELF_WORDS.includes(String(targetWord || '').trim().toLowerCase())) {
+      if (!ON_YOU.includes(id)) return player.send(`${skill.name} can't be aimed at yourself.`);
+      targetWord = '';
+    }
     if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
 
     if (!combat.inFight(player)) {

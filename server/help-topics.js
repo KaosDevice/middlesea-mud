@@ -63,7 +63,7 @@ module.exports = [
   {
     id: 'classes',
     title: 'Classes and gods',
-    words: ['classes', 'class', 'gods', 'trainers', 'skills'],
+    words: ['classes', 'class', 'gods', 'trainers'],
     text: [
       'How you handled the grey zone decides which two classes you can take: mostly fighting points to warrior, sneaking to rogue or scout, talking to rogue or priest, praying to priest or holy warrior, and reading to mage. "score" shows your two. At level 5, go to one of their trainers: "talk <trainer>" to hear what they think of you, then "join" to take the class, for life. The signpost in West Square ("read sign") points the way. The trainers are along Trainers\' Row and around West Square:',
       [
@@ -75,7 +75,30 @@ module.exports = [
         '**Holy warrior** (Mirko Dalan, the Chapel of Praxas): heavy armour, a fighter with a god\'s gifts.',
       ],
       'Priests and holy warriors serve one of three gods, named when they join ("join krakatal"): **Ilomadar**, of Suffering and Healing; **Krakatal**, of Fire, the dwarves\' god of the forge; or **Praxas**, of Justice. Each god gives a gift, and allows its own weapons.',
-      '"skills" shows what your class knows and what it can still learn. New skills come at levels 15, 25 and 35, for 2, 6 and 12 gold towers; your first ones are free. Moves have their own words ("heavy", "bash", "aim"); spells are cast with "cast" ("cast firebolt rat").',
+      'How to use your skills and spells: see Using skills and spells ("help skills").',
+    ],
+  },
+  {
+    // Added 27 November 2026: the user's "help needs a using skills and
+    // spells section", with the short forms they asked for (draft in
+    // design/player-help-draft.md, section 5).
+    id: 'skills',
+    title: 'Using skills and spells',
+    words: ['skills', 'spells', 'cast', 'moves', 'learn', 'spell', 'skill'],
+    text: [
+      'Once you have a class, "skills" lists what you know: what each one does, what it costs, and what to type. Moves cost Stamina; spells cost Power.',
+      'Moves have their own short words: "heavy", "bash", "aim" and so on. Spells use "cast": "cast firebolt". Add a target to aim at someone ("bash rat"), or to start a fight with it ("cast firebolt rat"). Short forms work: the first three letters of a move ("hea rat"), "cas" for "cast", the start of a spell\'s name ("cas fir rat"), and the word self or me for spells on yourself ("cas mag self"). "stance" and "quickshot" need more letters, so they aren\'t mistaken for "stand" and "quit".',
+      'When they happen:',
+      [
+        '**Readied moves** (such as Heavy blow, Aimed shot and Cleave) go with your next attack, and are paid for when it lands.',
+        '**Actions** (such as Shield bash, Frost grip and Blessing) take your attack for the round.',
+        '**Quick ones** (Iron stance, Mark prey, Kindle and Divine Inspiration) happen at once and don\'t cost your attack.',
+        '**Long spells** (Firebolt, Smite, Mend and Thunderclap) take the whole round and land at its end. A hit while you cast may spoil the spell, and the Power is spent anyway. Good Will makes that less likely; holding a shield makes it more likely.',
+        '**Always on** (Two weapons): nothing to type.',
+      ],
+      'Out of a fight you can cast Mage Armour, Blessing and Mend on yourself. Their effects last only a few rounds, so cast them just before a fight.',
+      'In a fight only Stamina comes back, slowly. Both refill after the fight, faster at inns and campsites.',
+      'New skills come at levels 15, 25 and 35. Go back to your own trainer and type "learn <skill>": they cost 2, 6 and 12 gold towers. Your first skills are free when you join.',
     ],
   },
   {

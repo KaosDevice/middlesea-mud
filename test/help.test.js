@@ -32,10 +32,11 @@ function world({ gm = false, at = 'west-square/west-square' } = {}) {
   return { ...made, player, ch, say };
 }
 
-test('the 15 approved topics, in order, each with words to find it by', () => {
+test('the 16 approved topics, in order, each with words to find it by', () => {
+  // "Using skills and spells" added 27 November 2026.
   assert.deepEqual(H.TOPICS.map((t) => t.title), [
     'Starting out', 'Looking and moving', 'Talking, people and quests', 'Fighting', 'Classes and gods',
-    'Ancestries and languages', 'Stats and raises', 'Death and menhirs', 'Healing and resting', 'Darkness and lights',
+    'Using skills and spells', 'Ancestries and languages', 'Stats and raises', 'Death and menhirs', 'Healing and resting', 'Darkness and lights',
     'Gear', 'Money and shops', 'Barter', 'Travel and the regions', 'Hiding and sneaking',
   ]);
   for (const t of H.TOPICS) assert.ok(t.words.length >= 2 && t.text.length >= 1, t.id);
@@ -89,6 +90,9 @@ test('the guide names only commands the game knows', () => {
     }
   }
   verbs.delete('quit'); // known, but it would end the test's session
+  // A move's short form only works once you have a class; checked in
+  // "short forms" below.
+  verbs.delete('hea');
   assert.ok(verbs.size > 30, `found ${verbs.size} commands`);
   // "fast start" only works on the cot, for a fresh character.
   assert.ok(verbs.delete('fast'));

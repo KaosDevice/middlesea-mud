@@ -67,7 +67,7 @@ const HELP = [
   'join: at a trainer, take up their class (priests and holy warriors name a god: join krakatal).',
   'skills: what your class knows and can still learn. learn <skill>: at your trainer.',
   'raise <stat> <stat>: spend a stat raise (every 5 levels): +1 to two different stats.',
-  'cast <spell> [target]: cast a spell (cast firebolt rat). Moves use their own word: heavy, bash, aim...',
+  'cast (or cas) <spell> [target]: cast a spell (cast firebolt rat, cas fir rat, cas mag self). Moves use their own word, or its first three letters: heavy (hea), bash, aim... "help skills" explains more.',
   'examine <item or monster> (exa): look closely.',
   'In a shop: list or trade (what it sells; list all for older tiers too), buy <item> (buy shot 20 for ammunition), sell <item>, value <item>. At a barter shop, prices are in trade goods (help barter).',
   'talk (in a shop): talk to the shopkeeper. ask <number>: ask what they offered.',
@@ -140,6 +140,19 @@ class Game {
     const out = config.ARRIVAL_ROOM;
     if (ch.zone && ch.zone.done && this.rooms[out]) return out;
     return this.startRoom;
+  }
+
+  // A move typed by the start of its word: 3 letters or more, one of the
+  // moves you know, and only one. Not letters that could start "stand",
+  // "start" or "quit" ("sta" and "qui"), so those still need "stance" and
+  // "quickshot". "hea" is Heavy blow ("heal" is typed in full).
+  shortMove(player, word) {
+    const w = String(word || '').toLowerCase();
+    if (w.length < 3 || !player.character.className) return null;
+    if (['stand', 'start', 'quit'].some((c) => c.startsWith(w))) return null;
+    const known = (player.character.skills || []).map((id) => SKILLS[id]).filter((s) => s && s.verb && s.pool === 'stamina');
+    const hits = known.filter((s) => s.verb.startsWith(w));
+    return hits.length === 1 ? hits[0].verb : null;
   }
 
   // Put a character into the world. send(text) delivers text to them;
@@ -372,6 +385,7 @@ class Game {
       case 'loot': return this.inventory.loot(player, rest);
       case 'recover': return this.death.recover(player);
       case 'cast':
+      case 'cas': // the user's short form, 27 November 2026
       case 'use': return this.useSkill(player, rest);
       case 'raise': return this.raises.raise(player, rest);
       case 'join': return this.classes.join(player, rest);
@@ -429,6 +443,10 @@ class Game {
         return player.close();
       default: break;
     }
+    // A move you know, by the first 3 or more letters of its word ("hea
+    // rat"): the user's yes, 27 November 2026.
+    const short = this.shortMove(player, verb);
+    if (short) return this.skills.use(player, short, rest);
     return player.send(`Unknown command "${verb}". Type "help" (or "?") for the help topics, or "help commands" for every command.`);
   }
 

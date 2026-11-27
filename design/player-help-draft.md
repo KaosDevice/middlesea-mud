@@ -319,3 +319,45 @@ something.
    can't quietly go out of date when commands change.
 8. **The regions topic gets a line for each new region** as it's built
    (the beast wastes next).
+
+## 5. A new topic: Using skills and spells (draft, 27 November 2026)
+
+The user: "help needs a using skills and spells section I assume it gets
+added to the player guide too". (It does: the guide is built from the
+same text.) Claude's draft, written from how the game works now; nothing
+built until the user approves.
+
+**Using skills and spells** (found by "help skills", "help spells",
+"help cast", "help moves" and "help learn")
+
+- Once you have a class, "skills" lists what you know: what each one
+  does, what it costs, and what to type. Moves cost Stamina; spells cost
+  Power.
+- Moves have their own short words: "heavy", "bash", "aim" and so on.
+  Spells use "cast": "cast firebolt". Add a target to aim at someone
+  ("bash rat"), or to start a fight with it ("cast firebolt rat").
+- When they happen:
+  - **Readied moves** (such as Heavy blow, Aimed shot and Cleave) go with
+    your next attack, and are paid for when it lands.
+  - **Actions** (such as Shield bash, Frost grip and Blessing) take your
+    attack for the round.
+  - **Quick ones** (Iron stance, Mark prey, Kindle and Divine
+    Inspiration) happen at once and don't cost your attack.
+  - **Long spells** (Firebolt, Smite, Mend and Thunderclap) take the
+    whole round and land at its end. A hit while you cast may spoil the
+    spell, and the Power is spent anyway. Good Will makes that less
+    likely; holding a shield makes it more likely.
+  - **Always on** (Two weapons): nothing to type.
+- Out of a fight you can cast Mage Armour, Blessing and Mend on
+  yourself. Their effects last only a few rounds, so cast them just
+  before a fight.
+- In a fight only Stamina comes back, slowly. Both refill after the
+  fight, faster at inns and campsites.
+- New skills come at levels 15, 25 and 35. Go back to your own trainer
+  and type "learn <skill>": they cost 2, 6 and 12 gold towers. Your first
+  skills are free when you join.
+
+**A change to "Classes and gods"** to go with it: its last paragraph
+(about "skills", "learn", moves and "cast") is replaced by one line:
+"How to use your skills and spells: see Using skills and spells." The
+word "skills" moves from that topic to the new one.

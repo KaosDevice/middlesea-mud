@@ -1543,5 +1543,17 @@ The user played the start zone and reported, in their words:
   spot has a "shows" phrase, such as "slate board" or "notice on the
   gatepost", colored at its first mention; "read" still takes all the
   old words; the area checker makes sure the phrase is in the hint).
+- "help needs a using skills and spells section I assume it gets added
+  to the player guide too" (it does: one text). Claude drafted the topic
+  (design/player-help-draft.md, section 5). Then the user: "can we use 3
+  letter abbreviations of skills and spells like hea rat or cas mag
+  self", and "yes please" to Claude's plan with the help topic: "cas"
+  for "cast"; a move you know by the first three letters or more of its
+  word ("hea rat"), except letters that could start "stand", "start" or
+  "quit" (so "stance" and "quickshot" need more letters; "hea" is Heavy
+  blow, and "heal" is typed in full); the word self, me or myself as a
+  target for spells and moves that work on you (others say they can't be
+  aimed at yourself). "help skills" (also spells, cast, moves, learn)
+  explains it all, with the short forms; "Classes and gods" points to it.
 - The user is American: game text and notes are to move from British to
   American spelling. The user: "please, but just note it for now".
