@@ -227,8 +227,25 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   return { server, game, accounts, reloadAreas, watchAreas, startTicking, stopWatching };
 }
 
+// Where the server listens. Normally this PC only; "--lan" (the user's yes,
+// 26 November 2026, notes 7.1) lets other PCs on the home network in too.
+function listenOptions(argv = [], env = {}) {
+  return { port: Number(env.PORT || 4000), host: argv.includes('--lan') ? '0.0.0.0' : '127.0.0.1' };
+}
+
+// This PC's addresses on the home network, for the startup message.
+function lanAddresses(interfaces = require('os').networkInterfaces()) {
+  const found = [];
+  for (const list of Object.values(interfaces)) {
+    for (const a of list || []) {
+      if ((a.family === 'IPv4' || a.family === 4) && !a.internal) found.push(a.address);
+    }
+  }
+  return found;
+}
+
 if (require.main === module) {
-  const port = Number(process.env.PORT || 4000);
+  const { port, host } = listenOptions(process.argv.slice(2), process.env);
   // Save folder: --data=<folder> or MUD_DATA_DIR, else data/ in the project.
   const dataArg = process.argv.find((a) => a.startsWith('--data='));
   const dataDir = path.resolve(
@@ -244,10 +261,15 @@ if (require.main === module) {
   const { server, watchAreas, startTicking } = made;
   watchAreas();
   startTicking();
-  // Only this PC can connect for now.
-  server.listen(port, '127.0.0.1', () => {
+  server.listen(port, host, () => {
     console.log(`Iron Torvah is running at http://localhost:${port}`);
+    if (host === '127.0.0.1') return;
+    const addresses = lanAddresses();
+    console.log('Other PCs on your home network can connect too, at:');
+    for (const a of addresses) console.log(`  http://${a}:${port}`);
+    if (!addresses.length) console.log('  (no network address found: is this PC on a network?)');
+    console.log('If Windows asks, allow it on private networks only. Passwords are not encrypted on the network.');
   });
 }
 
-module.exports = { createServer };
+module.exports = { createServer, listenOptions, lanAddresses };

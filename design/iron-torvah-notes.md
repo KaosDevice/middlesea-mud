@@ -1347,6 +1347,13 @@ Square and tribe lands aren't built (step 9). Not yet decided (all open):
   against the clock, so resets and penalties work even if the server was off.
 - **Backups:** to a folder on Google Drive. (The folder isn't made yet; the
   user will be told before it is created.)
+- **Other PCs at home (26 November 2026):** the user asked "can I connect
+  to the MUD from another PC on this LAN?" Claude explained it listened
+  on this PC only and offered a start option for the home network
+  (normal start stays local-only; the user allows it through Windows
+  Firewall, private networks only; plain http, so passwords aren't
+  encrypted on the network; anyone on the network can make an account;
+  not the same as reaching it from outside). The user: "Yes, add it".
 
 ### 7.2 Web front end and telnet
 

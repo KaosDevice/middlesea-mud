@@ -385,7 +385,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   list is written by `npm run make-gear`),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk` and `status-bar`, 270 tests, all passing. `npm test`.
+- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar` and `lan`, 273 tests, all passing. `npm test`.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
@@ -403,6 +403,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 ## Commands for the user
 
 - `npm start`, then open http://localhost:4000.
+- **Playing from another PC at home** (notes 7.1, the user's "Yes, add
+  it"): `npm run start-lan` (or launch config `iron-torvah-lan`) listens
+  on the home network too and prints this PC's address to type on the
+  other PC. `npm start` stays this-PC-only. Windows Firewall already
+  allows Node.js inbound on private networks (checked 27 November 2026),
+  and the home network is set to Private. Plain http: passwords aren't
+  encrypted on the network, and anyone on it can make an account. Not
+  the same as reaching it from outside (later, on the Ubuntu machine).
 - `npm test` runs all tests; `npm run check-areas` checks the area files,
   the quests and the monster document; `npm run monsters` rewrites
   `design/monsters.md` (the master monster reference, generated from the
@@ -459,6 +467,6 @@ by file reference (`sha256:<hash>:<path>`), and a `README-<commit>.txt` with
 restore steps, SHA-256 checksums and the list of older snapshots; then
 **move the previous README to the Drive trash** (search the folder for
 untrashed files with "README" in the title; the current one is
-`README-037b186.txt`). Verify by downloading both, comparing checksums,
+`README-3b83a88.txt`). Verify by downloading both, comparing checksums,
 cloning the bundle into the scratchpad and running the area checker, both
 simulator runs and the tests there.

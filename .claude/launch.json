@@ -8,6 +8,12 @@
       "port": 4000
     },
     {
+      "name": "iron-torvah-lan",
+      "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
+      "runtimeArgs": ["server/index.js", "--lan"],
+      "port": 4000
+    },
+    {
       "name": "iron-torvah-browser-test",
       "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
       "runtimeArgs": ["server/index.js", "--data=data-browser-test"],

@@ -5,6 +5,7 @@
   "description": "Iron Torvah, a MUD set in the Middle Sea world.",
   "scripts": {
     "start": "node server/index.js",
+    "start-lan": "node server/index.js --lan",
     "test": "node --test test/",
     "check-areas": "node scripts/check-areas.js",
     "monsters": "node scripts/monsters.js",
