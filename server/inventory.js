@@ -114,6 +114,30 @@ class Inventory {
     return Object.entries(ch.equipment).filter(([, i]) => i);
   }
 
+  // The web page's gear list under the map (the user's request and picks,
+  // 28 November 2026, notes 7.2): only what's worn, head down to feet,
+  // then rings and trinkets, then weapons (the order of I.ALL_SLOTS).
+  // short: the name without "a"/"pair of"; word: what "examine" is given
+  // when it's clicked; detail: the hover text.
+  gearList(ch) {
+    this.setUp(ch);
+    const out = [];
+    for (const slot of I.ALL_SLOTS) {
+      const item = ch.equipment[slot];
+      if (!item) continue;
+      const t = this.t(item);
+      const full = this.name(item);
+      const plain = t ? t.name.replace(/^(a|an|the) /i, '') : full;
+      let detail = full;
+      if (t && t.kind === 'armour' && I.armourValue(t)) detail += `: armour ${I.armourValue(t)}`;
+      if (t && t.kind === 'weapon') { const w = I.weaponStats(t); detail += `: ${w.min}-${w.max} damage`; }
+      if (t && t.kind === 'shield') detail += `: +${I.SHIELDS[t.shield]} Defence`;
+      const label = { finger1: 'Ring', finger2: 'Ring' }[slot] || (I.SLOT_NAMES[slot] || slot).replace(/^./, (c) => c.toUpperCase());
+      out.push({ slot, label, short: plain.replace(/\bpair of /i, ''), word: plain, detail });
+    }
+    return out;
+  }
+
   // ---------- What gear does in a fight ----------
 
   weapon(ch, slot = 'main') {

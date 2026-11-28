@@ -110,18 +110,28 @@ select {
 #game-screen[hidden] { display: none; }
 #game-main { display: flex; gap: 8px; flex: 1; min-height: 0; }
 /* The map box (step 10) */
-#map-box[hidden] { display: none; }
-#map-box {
-  width: 236px;
-  flex: none;
-  align-self: flex-start;
+#side-panel { width: 236px; flex: none; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; }
+#map-box[hidden], #gear-box[hidden] { display: none; }
+#map-box, #gear-box {
   padding: 6px 8px;
   background: #1b1e22;
   border: 1px solid #2c3036;
   border-radius: 4px;
   font-size: 0.8rem;
 }
-#map-title { color: #e8b86a; margin-bottom: 4px; min-height: 2.4em; }
+#map-title, .side-title { color: #e8b86a; margin-bottom: 4px; }
+#map-title { min-height: 2.4em; }
+/* The gear list under the map */
+#gear-list { list-style: none; margin: 0; padding: 0; }
+#gear-list li { display: flex; gap: 6px; line-height: 1.6; }
+#gear-list .slot { flex: none; width: 9ch; color: #a9a49a; }
+#gear-list button {
+  flex: 1; min-width: 0; min-height: 0; padding: 0; background: none; border: 0;
+  color: #f2efe8; font: inherit; text-align: left; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#gear-list button:hover { background: none; color: #e8b86a; text-decoration: underline; }
+#gear-list .none { color: #6f6b64; }
 #map-svg { display: block; width: 100%; height: auto; background: #0e0f11; border-radius: 3px; }
 #map-svg .room { fill: #2a3038; stroke: #6f7a86; stroke-width: 1; }
 #map-svg .room.you { fill: #e8b86a; stroke: #f2d49a; }

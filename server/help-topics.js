@@ -184,6 +184,7 @@ module.exports = [
     words: ['gear', 'items', 'armour', 'weapons', 'wear'],
     text: [
       '"inventory" (or "i") shows what you carry; "equipment" (or "eq") shows what you wear and hold. "wear", "wield" or "hold" an item to use it; "remove" to take it off. "get", "drop" and "loot" pick things up and put them down. Something you drop is gone after 20 minutes if nobody picks it up. You can carry 10 things loose; bags carry more. Guns take extra room.',
+      'On the web page, the Gear box under the map lists what you\'re wearing, head to feet, then rings and trinkets, then weapons. Hold the mouse over an item for its full name, armor or damage; click it to examine it.',
       'Every item has a level, and you can\'t use gear above your level. Better gear comes every 5 levels. Quality runs from shoddy, through good and mastercrafted, to rare and unique. Shops sell good gear; better comes from monsters and quests. Mastercrafted and better armour and jewellery can add to your stats, and rare weapons can carry fire, frost or lightning, which some monsters fear and others shrug off.',
       'Each class wears its own weight of armour or lighter: heavy for warriors and holy warriors, medium for priests, light for rogues and scouts, and cloth for mages. Priests and holy warriors use their god\'s weapons.',
     ],

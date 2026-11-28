@@ -1478,6 +1478,16 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   "Unsigned". Then "Yes, build it": built the same day (server/gm.js,
   /gm; the draft lists small differences).
 
+- **Gear list under the map, 28 November 2026.** The user: "on the player
+  facing piece, under the map could we have a little listing of equipped
+  gear for the player? Starting head on top down to feet, abbreviations
+  or clickable would be fine. What are your thoughts, too busy, not
+  enough room there?" Claude: room on a desktop screen if it's compact.
+  The user's picks: "Only what you wear", "Armor, then rings, then
+  weapons", clicking "Examine it". Built the same day (`gearList` in
+  server/inventory.js, `showGear` in public/client.js; hover shows the
+  full name and armor or damage; "help gear" mentions it).
+
 ### 7.3 Building and editing
 
 - **Who writes:** a mix; the user and Claude work on it together.

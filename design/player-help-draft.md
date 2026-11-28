@@ -272,6 +272,11 @@ what you wear and hold. "wear", "wield" or "hold" an item to use it;
 them down. You can carry 10 things loose; bags carry more. Guns take
 extra room.
 
+On the web page, the Gear box under the map lists what you're wearing,
+head to feet, then rings and trinkets, then weapons. Hold the mouse over
+an item for its full name, armor or damage; click it to examine it.
+(Added 28 November 2026 with the gear list.)
+
 Every item has a level, and you can't use gear above your level. Better
 gear comes every 5 levels. Quality runs from shoddy, through good and
 mastercrafted, to rare and unique. Shops sell good gear; better comes

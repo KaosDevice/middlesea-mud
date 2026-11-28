@@ -267,6 +267,35 @@
       exits.appendChild(b);
     }
     showMap(s.map);
+    showGear(s.gear);
+  }
+
+  // ---------- The gear list under the map ----------
+  // Only what's worn, head to feet, then rings, then weapons (the server
+  // sends them in that order). A click types "examine <item>".
+  // Redrawn only when the gear changes: the status comes every few seconds
+  // while you heal, and a button swapped mid-click would lose the click.
+  let lastGear = '';
+  function showGear(gear) {
+    const box = $('gear-box');
+    if (!gear) { box.hidden = true; lastGear = ''; return; }
+    box.hidden = false;
+    const key = JSON.stringify(gear);
+    if (key === lastGear) return;
+    lastGear = key;
+    const list = $('gear-list');
+    list.textContent = '';
+    if (!gear.length) list.appendChild(make('li', 'Nothing worn.', 'none'));
+    for (const g of gear) {
+      const li = make('li');
+      li.appendChild(make('span', g.label, 'slot'));
+      const b = make('button', g.short);
+      b.type = 'button';
+      b.title = g.detail;
+      b.addEventListener('click', () => { sendCommand(`examine ${g.word}`); $('command').focus(); });
+      li.appendChild(b);
+      list.appendChild(li);
+    }
   }
 
   // ---------- The map box (step 10, design/map-draft.md) ----------
@@ -356,6 +385,8 @@
     $('output').textContent = '';
     $('status-bar').hidden = true;
     $('map-box').hidden = true;
+    $('gear-box').hidden = true;
+    lastGear = '';
     show('game-screen');
     const url = `/api/stream?token=${encodeURIComponent(token)}&character=${encodeURIComponent(name)}`;
     stream = new EventSource(url);

@@ -359,6 +359,7 @@ class Game {
       room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
+      gear: this.inventory.gearList(ch), // the gear list under the map
     };
   }
 

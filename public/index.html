@@ -102,11 +102,19 @@
       <div id="game-main">
         <div id="output" aria-live="polite"></div>
         <!-- The map box (step 10, design/map-draft.md): filled from the status data -->
-        <aside id="map-box" hidden aria-label="Map">
-          <div id="map-title"></div>
-          <svg id="map-svg" viewBox="0 0 210 150" role="img" aria-label="Map of the rooms around you"></svg>
-          <div id="map-key">&#9632; you &nbsp;&#9650; up &nbsp;&#9660; down<br>$ shop &nbsp;* person</div>
-        </aside>
+        <div id="side-panel">
+          <aside id="map-box" hidden aria-label="Map">
+            <div id="map-title"></div>
+            <svg id="map-svg" viewBox="0 0 210 150" role="img" aria-label="Map of the rooms around you"></svg>
+            <div id="map-key">&#9632; you &nbsp;&#9650; up &nbsp;&#9660; down<br>$ shop &nbsp;* person</div>
+          </aside>
+          <!-- What you're wearing, head to feet, then rings, then weapons.
+               Click an item to examine it (the user's picks, notes 7.2). -->
+          <aside id="gear-box" hidden aria-label="Gear">
+            <div class="side-title">Gear</div>
+            <ul id="gear-list"></ul>
+          </aside>
+        </div>
       </div>
       <!-- The status bar (notes 7.6): filled from the server's status data -->
       <div id="status-bar" hidden>
