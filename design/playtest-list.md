@@ -89,3 +89,10 @@ committed) or **committed** (with the commit).
   misfires/or slight self injury (for monsters that use tooth/claw/etc)".
   Draft approved. **Committed** (the commit named "Critical misses,
   misfires and monster critical hits").
+- 27 Nov 2026. "are tundra bandits or spiders supposed to be aggro"
+  (no: on the western road they wait, by the approved plan), then "why
+  have waiting multiple mobs instead of aggro singles?", then "maybe a
+  mix? chance of aggro single, waiting multiples, one aggro one wait
+  multiples?". Measured (`sim/west-road-mix.js`), draft approved.
+  **Committed** (the commit named "Mixed pairs on the western road").
+  Weak mages next, separately.

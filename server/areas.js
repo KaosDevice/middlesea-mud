@@ -37,7 +37,8 @@
 //   kind: weak | ordinary | tough | named         (optional, default ordinary)
 //   flags: aggressive, fast, hunter, gun-shy, animal, harmless, yields  (optional)
 //   keywords: rat, vermin                         (optional; default: words of the name)
-//   spawn: <room> x2, <room>                      (optional; rooms it appears in)
+//   spawn: <room> x2, <room>, <room> x2 mixed     (optional; rooms it appears in;
+//                                                 "mixed": see the spawn field below)
 //   loot: <item> 50%, <area>/<item> 10%           (optional; items it may drop)
 //   weak: fire, frost                             (optional; double damage from those weapon effects)
 //   resists: lightning                            (optional; no damage from those weapon effects)
@@ -283,10 +284,15 @@ function parseArea(text, file) {
           break;
         case 'spawn':
           // e.g. "spawn: cellar x2, yard" - a room, and optionally how many.
+          // "x2 mixed": each refill rolls one that attacks on sight, a
+          // waiting pair, or one of each (approved 27 November 2026,
+          // design/west-road-mix-draft.md). Only for pairs.
           for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
-            const sp = /^(\S+?)(?:\s+x(\d+))?$/.exec(part);
-            if (!sp) { err(n, `Can't read spawn "${part}". Write it like cellar x2.`); continue; }
-            monster.spawns.push({ room: sp[1], count: Number(sp[2] || 1), line: n });
+            const sp = /^(\S+?)(?:\s+x(\d+))?(?:\s+(mixed))?$/.exec(part);
+            if (!sp) { err(n, `Can't read spawn "${part}". Write it like cellar x2 (or cellar x2 mixed).`); continue; }
+            const count = Number(sp[2] || 1);
+            if (sp[3] && count !== 2) { err(n, `"mixed" only works on a pair: write ${sp[1]} x2 mixed.`); continue; }
+            monster.spawns.push({ room: sp[1], count, mixed: Boolean(sp[3]), line: n });
           }
           break;
         case 'description': inDescription = true; break;
@@ -574,7 +580,9 @@ function buildWorld(files, startRoom) {
         const full = s.room.includes('/') ? s.room : `${p.area.id}/${s.room}`;
         if (!rooms[full]) {
           errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `Monster "${m.id}" spawns in "${s.room}", which doesn't exist.` });
-        } else spawns.push({ monster: id, room: full, count: s.count });
+        } else if (s.mixed && m.flags.includes('aggressive')) {
+          errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `Monster "${m.id}" already attacks on sight, so "mixed" does nothing. Take one of them out.` });
+        } else spawns.push({ monster: id, room: full, count: s.count, ...(s.mixed ? { mixed: true } : {}) });
       }
     }
   }

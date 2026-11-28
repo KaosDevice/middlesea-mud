@@ -46,9 +46,11 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     if (area.id) { names[area.id] = area.name || area.id; fileOf[area.id] = file; }
   }
   const where = {};
+  const mixed = new Set(); // in a mixed pair somewhere (design/west-road-mix-draft.md)
   for (const s of world.spawns) {
     const room = world.rooms[s.room];
-    (where[s.monster] = where[s.monster] || []).push(`${room ? room.name : s.room}${s.count > 1 ? ` x${s.count}` : ''}`);
+    (where[s.monster] = where[s.monster] || []).push(`${room ? room.name : s.room}${s.count > 1 ? ` x${s.count}` : ''}${s.mixed ? ' mixed' : ''}`);
+    if (s.mixed) mixed.add(s.monster);
   }
   const ids = Object.keys(world.monsters).sort((a, b) => {
     const A = world.monsters[a]; const B = world.monsters[b];
@@ -93,7 +95,7 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       // tooth and claw (the default) isn't written out.
       ...(m.attacks === 'weapon' ? ['fights with a weapon'] : m.attacks === 'spirit' ? ['a spirit (nothing to hurt)'] : []),
     ];
-    const habits = [...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : ['waits to be attacked']), ...elements].join(', ');
+    const habits = [...(mixed.has(id) ? ['sometimes attacks on sight (mixed pairs)'] : []), ...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : (mixed.has(id) ? [] : ['waits to be attacked'])), ...elements].join(', ');
     const loot = m.loot.length ? m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`).join(', ') : 'none';
     const quests = questsFor(id);
     lines.push(`| ${cell(m.name)} | \`${id}\` | ${m.level} | ${m.kind} | ${s.hits} | ${s.min}-${s.max} | ${s.attack} / ${s.defence} | ${cell(habits)} | ${cell((where[id] || ['nowhere (spawned by GMs)']).join(', '))} | ${cell(loot)} | ${coins} | ${xp} | ${cell(quests.join(', ') || '-')} |`);

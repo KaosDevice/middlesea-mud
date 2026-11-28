@@ -284,6 +284,14 @@ the end of section 3).
   `server/rng.js`) unless it passes `fumbles` too. Measured: `node
   sim/crit-miss.js` (options in `sim/fight-skills.js`, off by default;
   fingerprints unchanged). Tests `test/critical-misses.test.js`.
+- **Mixed pairs on the western road** (notes 7.7; approved in
+  `design/west-road-mix-draft.md`): `spawn: <room> x2 mixed` in an area
+  file; each refill rolls, at equal odds, one that attacks on sight, a
+  waiting pair, or one of each (`fillGroup` in `server/combat.js`; the
+  attacker gets its own `aggressive` flag, the template is untouched).
+  Nothing refills while one of the pair lives. The roll uses the
+  `fumbles` dice, so `NEVER` always gives a waiting pair. Measured:
+  `node sim/west-road-mix.js`. Tests `test/west-road-mix.test.js`.
 - **Still to do from the walk-around:** see `design/playtest-list.md`
   ("Waiting": American spelling). Change nothing until the user has
   seen it.

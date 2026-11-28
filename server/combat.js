@@ -48,7 +48,9 @@ class Combat {
     this.rng = rng;
     // Critical misses, dropped weapons, misfires and monster critical hits
     // roll their own dice (approved 27 November 2026,
-    // design/critical-misses-draft.md).
+    // design/critical-misses-draft.md). So does the set-up of a "mixed"
+    // pair (design/west-road-mix-draft.md): a test that scripts the fight
+    // dice gets NEVER here, which always rolls today's waiting pair.
     this.fumbles = fumbles;
     this.now = 0; // seconds since the server started
     this.monsters = new Set(); // monster instances in the world
@@ -67,9 +69,14 @@ class Combat {
     for (const m of [...this.monsters]) if (!m.target) this.monsters.delete(m);
     this.slots = [];
     for (const s of spawns) {
+      // A "mixed" pair shares a group: the room fills only once both are
+      // gone, and rolls its set-up then.
+      const group = s.mixed ? { slots: [] } : null;
       for (let i = 0; i < s.count; i++) {
         const t = templates[s.monster];
-        this.slots.push({ template: s.monster, room: s.room, area: t.area, named: t.kind === 'named', instance: null, diedAt: null });
+        const slot = { template: s.monster, room: s.room, area: t.area, named: t.kind === 'named', instance: null, diedAt: null, group };
+        if (group) group.slots.push(slot);
+        this.slots.push(slot);
       }
     }
     for (const slot of this.slots) {
@@ -80,16 +87,37 @@ class Combat {
   }
 
   fillSlot(slot) {
-    if (slot.instance || !this.game.rooms[slot.room]) return;
+    if (slot.group) return this.fillGroup(slot.group);
+    if (slot.instance || !this.game.rooms[slot.room]) return undefined;
     slot.instance = this.spawn(slot.template, slot.room, slot);
+    return undefined;
   }
 
-  spawn(templateId, roomId, slot = null) {
+  // A mixed pair (the user's idea, 27 November 2026: "chance of aggro
+  // single, waiting multiples, one aggro one wait multiples"; equal odds).
+  // Nothing comes back while one of the pair is still alive.
+  fillGroup(group) {
+    const [a, b] = group.slots;
+    if (a.instance || b.instance || !this.game.rooms[a.room]) return;
+    const roll = this.fumbles.range(1, 3);
+    if (roll === 1) { // a waiting pair (what NEVER always rolls)
+      a.instance = this.spawn(a.template, a.room, a);
+      b.instance = this.spawn(b.template, b.room, b);
+    } else if (roll === 2) { // one that attacks on sight
+      a.instance = this.spawn(a.template, a.room, a, { aggressive: true });
+    } else { // one waits, one attacks on sight
+      a.instance = this.spawn(a.template, a.room, a);
+      b.instance = this.spawn(b.template, b.room, b, { aggressive: true });
+    }
+  }
+
+  // opts.aggressive: this one attacks on sight, whatever its template says.
+  spawn(templateId, roomId, slot = null, opts = {}) {
     const t = this.templates[templateId];
     const stats = R.monsterStats(t.level, t.kind);
     const m = {
       template: templateId, name: t.name, keywords: t.keywords, description: t.description,
-      level: t.level, kind: t.kind, flags: t.flags,
+      level: t.level, kind: t.kind, flags: opts.aggressive && !t.flags.includes('aggressive') ? [...t.flags, 'aggressive'] : t.flags,
       hits: stats.hits, maxHits: stats.maxHits, min: stats.min, max: stats.max,
       attack: stats.attack, defence: stats.defence, armourRed: stats.armourRed,
       speed: t.flags.includes('fast') ? 2 : 1,
@@ -98,7 +126,7 @@ class Combat {
     this.monsters.add(m);
     // An aggressive monster appearing next to someone attacks them (not
     // anyone hidden: they don't see them).
-    if (t.flags.includes('aggressive')) {
+    if (m.flags.includes('aggressive')) {
       const victim = this.game.inRoom(roomId).find((p) => isReady(p.character) && !p.hidden);
       if (victim) this.ambush(victim, m);
     }

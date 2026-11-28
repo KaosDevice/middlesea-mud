@@ -1632,6 +1632,22 @@ The user played the start zone and reported, in their words:
     kits and Claude's five additions). On selling: "Shops won't buy them
     (Recommended)": kit items are trainer's issue and shopkeepers refuse
     them.
+- **Waiting and attacking monsters on the western road (27 November
+  2026).** The user: "are tundra bandits or spiders supposed to be
+  aggro" (no: the approved western-road plan has them wait, because two
+  attacking at once were nearly unbeatable), "why have waiting multiple
+  mobs instead of aggro singles?", then "maybe a mix? chance of aggro
+  single, waiting multiples, one aggro one wait multiples?". Picked
+  "Measure, equal odds"; measured with `node sim/west-road-mix.js`
+  (resting between fights, about as safe as today, except mages caught
+  before casting Mage Armour: 25% against a bandit, 12% against a
+  spider). Then "Build mix, look at mages next (Recommended)".
+  - **Draft approved (27 November 2026):** "Approve, build it
+    (Recommended)", to `design/west-road-mix-draft.md`, with "Wait until
+    empty (Recommended)" (nothing refills while one of a pair lives),
+    "Keep the counts (Recommended)" (patrols unchanged) and "No
+    difference (Recommended)" (an attacker looks like a waiting one).
+  - **Next, separately:** measure fixes for the weak mage.
 
 ### 7.8 How we work (27 November 2026)
 

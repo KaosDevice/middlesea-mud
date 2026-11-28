@@ -142,7 +142,7 @@ name: a frost burrower
 level: 5
 flags: animal
 keywords: burrower
-spawn: frost-fields x2, cliff-path x2
+spawn: frost-fields x2 mixed, cliff-path x2 mixed
 description:
   A fat, pale, blind thing the size of a dog, with digging claws and a
   mouth full of flat yellow teeth, half out of a fresh mound of earth.
@@ -153,7 +153,7 @@ level: 6
 flags: fast, hunter, gun-shy, animal
 keywords: wolf, grey
 loot: common/wolf-pelt 50%
-spawn: wolf-hollow x2
+spawn: wolf-hollow x2 mixed
 description:
   A big grey wolf in its full winter coat, watching you without blinking.
 
@@ -163,7 +163,7 @@ level: 7
 attacks: weapon
 keywords: bandit
 loot: common/dagger 15%, common/leather-jerkin 10%
-spawn: bandit-gully x2
+spawn: bandit-gully x2 mixed
 description:
   A hard-faced bandit in layers of stolen furs, with a short axe in one
   hand and a bow across the back.
@@ -173,7 +173,7 @@ name: a tundra spider
 level: 8
 flags: animal
 keywords: spider
-spawn: spider-scree x2
+spawn: spider-scree x2 mixed
 description:
   A spider with a body the size of a shield, white-furred against the
   frost, hanging very still in its web.

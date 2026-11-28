@@ -92,10 +92,10 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a footpad | `west-road/footpad` | 4 | ordinary | 32 | 3-7 | 12 / 11 | waits to be attacked, fights with a weapon | The Wallside Shanties x3 | a dagger 10% | 4 copper bits to 1 silver moon, 2 copper bits | 40 | The Shanty Watch |
-| a frost burrower | `west-road/burrower` | 5 | ordinary | 36 | 3-7 | 13 / 12 | animal (no coins) | Frost Fields x2, The Cliff Path x2 | none | none | 50 | Burrowers in the Frost Fields |
-| a grey wolf | `west-road/grey-wolf` | 6 | ordinary | 40 | 4-8 | 14 / 13 | fast, chases you when you flee, may run from gunfire, animal (no coins) | Wolf Hollow x2 | a wolf pelt 50% | none | 60 | The Western Round |
-| a tundra bandit | `west-road/tundra-bandit` | 7 | ordinary | 44 | 4-9 | 15 / 14 | waits to be attacked, fights with a weapon | Bandit Gully x2 | a dagger 15%, a leather jerkin 10% | 7 copper bits to 2 silver moons, 1 copper bit | 70 | - |
-| a tundra spider | `west-road/tundra-spider` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins) | Spider Scree x2 | none | none | 80 | - |
+| a frost burrower | `west-road/burrower` | 5 | ordinary | 36 | 3-7 | 13 / 12 | sometimes attacks on sight (mixed pairs), animal (no coins) | Frost Fields x2 mixed, The Cliff Path x2 mixed | none | none | 50 | Burrowers in the Frost Fields |
+| a grey wolf | `west-road/grey-wolf` | 6 | ordinary | 40 | 4-8 | 14 / 13 | sometimes attacks on sight (mixed pairs), fast, chases you when you flee, may run from gunfire, animal (no coins) | Wolf Hollow x2 mixed | a wolf pelt 50% | none | 60 | The Western Round |
+| a tundra bandit | `west-road/tundra-bandit` | 7 | ordinary | 44 | 4-9 | 15 / 14 | sometimes attacks on sight (mixed pairs), fights with a weapon | Bandit Gully x2 mixed | a dagger 15%, a leather jerkin 10% | 7 copper bits to 2 silver moons, 1 copper bit | 70 | - |
+| a tundra spider | `west-road/tundra-spider` | 8 | ordinary | 48 | 5-10 | 16 / 15 | sometimes attacks on sight (mixed pairs), animal (no coins) | Spider Scree x2 mixed | none | none | 80 | - |
 | the web-mother | `west-road/web-mother` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins) | The Serpent Stones | none | none | 80 | The Cold Altar |
 | a cinder-wight | `west-road/cinder-wight` | 9 | ordinary | 52 | 5-10 | 17 / 16 | waits to be attacked, a spirit (nothing to hurt) | Under the Serpent Stones | none | 9 copper bits to 2 silver moons, 7 copper bits | 90 | The Cold Altar |
 

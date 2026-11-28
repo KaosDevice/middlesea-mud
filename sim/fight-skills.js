@@ -304,6 +304,8 @@ function fight(player, monsters, rng, opts = {}) {
     spoiled: log.spoiled,
     zeroSaves: log.zeroSaves,
     specials: log.specials || 0,
+    // What's left for a next fight straight after (sim/west-road-mix.js).
+    end: { hits: Math.max(0, p.hits), stam: p.stam, power: p.power },
   };
 }
 
