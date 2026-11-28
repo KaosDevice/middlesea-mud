@@ -95,7 +95,7 @@ Deferred: come back to this later (after names and culture in 1.6).
 - **Dwarves:** five clans, divided by a mix of family and trade. Small
   rivalries, few outright conflicts. A sixth clan is the royal family.
 - **Humans:** from all over: the northern Churchlands, the human barbarian
-  tribes of the western tundra, and a few from the northern Empire.
+  tribes of the western tundra, and a few from the Empire to the east.
 - **Half-orcs:** mostly from mixing with the western barbarian tribes. Treated
   like everyone else; orcs aren't automatically seen as villains.
 - **Halflings:** they fit in, have families and jobs, do their own thing and
@@ -599,6 +599,74 @@ open here were settled region by region below):
 - **Still open, for the beast wastes' draft:** its quest givers and how
   many quests, how much more of the beastmen storyline, and which ways
   in get built.
+- **The beast wastes (levels 30-40), open before drafting (28 November
+  2026).** The user's words: "the beast men have strong humanoid bodies
+  and the heads of animals. They are bloodthirsty, cunning, and can work
+  together. They all speak abyssal and very broken common, as well as
+  some low Tennic (the Imperial language). They fight with a mix of crude
+  or stolen weapons and teeth and claws, they are carnivores, they
+  generally collect into loose tribes based around the worship of the
+  same demon lord or outsider god, their numbers are vast and only seem
+  to really dwindle when they try to go to war with the Empire to the
+  east. The western tribes hate the people of Iron Torvah. Shipwrecks
+  dot the shore of the southern edge of the beastlands driven there by a
+  quirk of the circular tides of the Middle Sea." Already settled:
+  levels 30-40; east of the city, spreading north and east (3.1);
+  twisted forest, broken hills, frozen badlands and ruins (3.5); always
+  hostile (3.5); four possible ways in (above); one menhir and one
+  campsite, apart. Facts Claude found: the game has only Common and the
+  ancestry languages, so Abyssal and Tennic don't exist yet (6.3); the
+  notes call the Empire "the northern Empire" (1.5); there are no sea
+  areas or ship travel yet (3.3); the old mines' Beast Tunnel is a
+  rubble dead end kept for this region; out in the tribe lands, monsters
+  never attack two together. The user's picks:
+  - **Ways in:** "East wall + Beast Tunnel": lowered down the east wall
+    (call up to the guards to come back), and through the rubble at the
+    end of the old mines' Beast Tunnel. Sea and the tundra route later.
+  - **Working together:** "Small war bands": some rooms hold two or
+    three beastmen who attack on sight together and help each other,
+    others hold one; numbers set by the simulator, shown first.
+  - **Story:** "The second chapter": follow the mines' breach to the
+    western tribe that hates Iron Torvah, find out which demon lord it
+    worships and what it's planning against the city, with a named
+    leader at the end; the Empire war and the deep ice left for later.
+  - **Size:** "About 25 rooms": the four terrains, the shipwreck shore
+    on the south edge, a war camp, a menhir and a campsite.
+  - **Languages:** "Flavor only for now": beastmen snarl and shout in
+    Abyssal, broken Common and low Tennic in their room and fight lines;
+    nobody can learn or speak them yet. How they sound (user's words):
+    "Abyssal sounds kind of like the Black Speech from Tolkien if you
+    are looking for a model, High and Low Tennic sound vaguely Asian
+    (China or Korea for example)".
+  - **The Empire:** "East" (the notes said "northern Empire" in 1.5;
+    changed to "the Empire to the east"). Checked against the Middle
+    Sea World Bible (28 November 2026): the August Empire is the eastern
+    arm of the continent, Iron Torvah sits on the Crown with the
+    beastmen clans to its east, and the Middle Sea lies south, so the
+    beast wastes run between the city and the Empire with the sea along
+    their south edge. The Bible also has Abyssal (also called Infernal)
+    as the language of demons and devils, and High/Low Tennic as the
+    Empire's language. The Bible's "Iron Torvah Speech" (user, 28
+    November 2026): "Iron Torvah speech is kind of that pidgin tongue
+    we've talked about, not its own language."
+  - **Quest givers and quests:** "Two new people, 2+2": a wall-guard
+    sergeant at the east wall and a shipwreck survivor on the shore; two
+    dailies and two stories (one of them the second chapter).
+  - **Shipwrecks:** "Salvage and a survivor": a few wreck rooms with
+    things to search for coins and gear, beastmen picking over them, and
+    a survivor hiding in one who gives quests.
+  Left open for the draft: the named leader and the demon lord, the
+  monsters and their numbers, where the menhir and campsite go.
+  - **Draft written (28 November 2026):** `design/beast-wastes-draft.md`,
+    measured with `node sim/beast-wastes.js`. It found that mages win
+    almost no fights here under today's rules (draft section 8).
+  - **The user's picks on the draft (28 November 2026):** mages: "Fix
+    mages first" (the weak-mage piece first, in the simulator, then
+    re-measure the wastes); band pay: "One between them" (members show
+    the room's danger color; the band together pays one room-level
+    monster's experience and coins); the rest: "Approve, build later"
+    (as drafted, with Claude's 12 additions, built in two halves after
+    the mage decision).
 
 ## 4. The Player Character
 

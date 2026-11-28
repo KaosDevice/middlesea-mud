@@ -297,9 +297,13 @@ the end of section 3).
 - **Still to do from the walk-around:** see `design/playtest-list.md`
   ("Waiting": American spelling). Change nothing until the user has
   seen it.
-- **Next: the beast wastes** (levels 30 to 40), questions then a draft for
-  the user's approval (which ways in get built: round by the tundra,
-  through the old mines' Beast Tunnel, by sea, or down the east wall).
+- **Next: the beast wastes** (levels 30 to 40). The user's picks are in
+  the notes ("The beast wastes"); the draft is `design/beast-wastes-draft.md`
+  (`node sim/beast-wastes.js`), approved ("Approve, build later"). The
+  user picked "Fix mages first": mages win almost nothing there under
+  today's rules (its section 8), so the weak-mage piece comes first (in
+  the simulator, numbers for the user to pick), then the wastes are
+  re-measured and built in two halves (rules, then region).
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
