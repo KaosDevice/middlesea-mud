@@ -1,0 +1,540 @@
+# The beast wastes: the last region of step 9, for levels 30 to 40.
+# Claude's draft, approved by the user on 28 November 2026
+# (design/beast-wastes-draft.md). Reached two ways: lowered on the guards'
+# rope from On the East Wall (west-square), and back up with "say rope";
+# or through the old mines' Beast Tunnel, which the beastmen have dug
+# open again, along the Clawed Run to the Tunnel Mouth. The Gull's Promise
+# is the campsite; the Horned Stone is the menhir, five rooms away, and
+# nothing lives there. Nothing that attacks on sight is in, or next to,
+# the campsite or the foot of the wall. War bands ("x2 band 32") fight
+# together and share one room-level monster's pay.
+
+area: beast-wastes
+name: The beast wastes
+
+# ---------- The twisted forest (levels 30-32) ----------
+
+room: below-wall
+name: Below the East Wall
+light: normal
+terrain: wild
+exits: east=ditch-of-bones, south=gray-strand
+rope: up west-square/east-wall
+description:
+  Frozen mud at the foot of the city's east wall. The stones go up and up,
+  black with old frost, and far above a coil of rope hangs over the
+  parapet beside the guards' winch. Nothing comes this close to the
+  guards' crossbows. East, the twisted trees begin; south, a gray shore.
+
+room: ditch-of-bones
+name: The Ditch of Bones
+light: normal
+terrain: wild
+exits: west=below-wall, east=twisted-wood, north=goat-track
+description:
+  An old siege ditch runs along the wall here, half full of snow. Bones
+  stick out of it everywhere: horned skulls, long jaws, the ribs of
+  things that were not quite men. Some beastman army died here, long ago.
+
+room: twisted-wood
+name: The Twisted Wood
+light: dim
+terrain: wild
+exits: west=ditch-of-bones, east=thornwood
+description:
+  Black trees stand close together, bent and knotted as if giant hands
+  had wrung them. Their branches twist back on themselves, and the snow
+  under them is printed with cloven hooves.
+
+room: thornwood
+name: The Thornwood
+light: dim
+terrain: wild
+exits: west=twisted-wood, east=hanging-trees, north=tunnel-mouth
+description:
+  Thorn thickets taller than a man close in on every side, with low
+  tunnels pushed through them at the height of a boar's back. A rough
+  track climbs north out of the thorns into broken hills.
+
+room: hanging-trees
+name: The Hanging Trees
+light: dim
+terrain: wild
+exits: west=thornwood, east=old-battlefield, south=broken-keel
+description:
+  Bodies and bones hang from the branches here on ropes of gut: the Red
+  Jaw's trophies, all turned to face the city. A red jaw is painted on
+  the biggest trunk. Somewhere close by, something giggles.
+
+room: old-battlefield
+name: The Old Battlefield
+light: normal
+terrain: wild
+exits: west=hanging-trees, north=serpent-steps
+description:
+  A wide field of frozen mud, strewn with rusted Imperial armor and the
+  bones of a beastman army that marched east and never came back. Broken
+  spears stand up out of the ice like reeds. Serpent ruins rise to the
+  north.
+
+# ---------- The shipwreck shore (levels 31-34) ----------
+
+room: gray-strand
+name: The Gray Strand
+light: normal
+terrain: wild
+exits: north=below-wall, east=gulls-promise
+search: 31
+description:
+  A gray beach below the wall, littered with driftwood and weed. A
+  smashed longboat lies keel up in the shingle, its planks stove in. The
+  sea here runs in strange long swells, always from the same way.
+
+room: gulls-promise
+name: The Gull's Promise
+light: dim
+terrain: indoors
+rest: campsite
+exits: west=gray-strand, east=tide-flats
+description:
+  The front half of a trading ship, driven high up the beach by the sea
+  and left there on its side. Inside the hold someone has made a hideout:
+  a fire in an iron pot, a bed of sailcloth, barrels for walls. Through a
+  crack in the hull you can watch the whole beach.
+
+room: tide-flats
+name: The Tide Flats
+light: normal
+terrain: wild
+exits: west=gulls-promise, east=broken-keel
+description:
+  Wet sand and rock pools stretch out towards the sea, which comes in
+  fast here and goes out a long way. The pools are full of weed and
+  small, quick shells.
+
+room: broken-keel
+name: The Broken Keel
+light: normal
+terrain: wild
+exits: west=tide-flats, north=hanging-trees, east=outer-wreck
+search: 33
+description:
+  A ship's keel and ribs lie on the rocks, picked clean of everything but
+  their nails. Drag marks run from the wreck up the beach towards the
+  trees, and cargo lies smashed open along them.
+
+room: outer-wreck
+name: The Outer Wreck
+light: normal
+terrain: wild
+exits: west=broken-keel
+search: 34
+description:
+  The stern half of the Gull's Promise, broken off on the rocks and
+  reached across them at low water. Waves slap against the hull. Tide
+  marks are painted on the timbers in a sailor's hand, and the captain's
+  cabin gapes open to the sky.
+
+# ---------- The broken hills (levels 33-35) ----------
+
+room: goat-track
+name: The Goat Track
+light: normal
+terrain: wild
+exits: south=ditch-of-bones, east=horned-stone, north=frozen-flats
+description:
+  A narrow track winds up through split rock and loose scree. The stones
+  are scored with horn marks, and a broken capstan bar from some ship
+  lies across the path.
+
+room: horned-stone
+name: The Horned Stone
+light: normal
+terrain: wild
+menhir: yes
+exits: west=goat-track, east=tunnel-mouth
+description:
+  A standing stone rises from the hilltop, with two great horns of rock
+  curling from its top. The snow around it is smooth and unmarked: beasts
+  and beastmen alike keep away from it.
+
+room: tunnel-mouth
+name: The Tunnel Mouth
+light: normal
+terrain: wild
+exits: west=horned-stone, south=thornwood, east=bear-den, down=clawed-run
+description:
+  A hollow among broken rocks, where a raw tunnel comes up out of the
+  ground, its walls clawed rather than cut. Bones are piled at the mouth,
+  and a red jaw is painted on a stone above it.
+
+room: clawed-run
+name: The Clawed Run
+light: dark
+terrain: tunnel
+exits: west=old-mines/beast-tunnel, up=tunnel-mouth
+description:
+  A long, low tunnel under the hills, clawed through rock and frozen
+  earth. It runs west towards the city's old mines and slopes up east to
+  daylight. The floor is worn smooth by many feet.
+
+room: bear-den
+name: The Bear Den
+light: normal
+terrain: wild
+exits: west=tunnel-mouth, east=serpent-steps, north=wolf-run
+description:
+  A cave opens under a rock overhang, and the snow in front of it is
+  trampled flat and stained. Bones lie in a heap by the entrance, cracked
+  for the marrow.
+
+room: serpent-steps
+name: The Serpent Steps
+light: normal
+terrain: wild
+exits: west=bear-den, south=old-battlefield, east=altar-of-hunger
+description:
+  Broad stone steps of a Serpent ruin climb out of the hills, carved with
+  coiling shapes worn almost smooth. Bone charms hang from every post,
+  clicking in the wind.
+
+# ---------- The frozen badlands (levels 35-37) ----------
+
+room: frozen-flats
+name: The Frozen Flats
+light: sunlit
+terrain: wild
+exits: south=goat-track, east=black-ice
+description:
+  Flat white land, cracked like old paint, under a huge empty sky. The
+  wind never stops. Nothing grows here, and nothing seems to live here
+  either.
+
+room: black-ice
+name: The Black Ice
+light: sunlit
+terrain: wild
+exits: west=frozen-flats, east=wolf-run
+description:
+  A frozen lake of ice so clear it looks black. Dark shapes hang under the
+  surface, very still. Hoof prints cross it, too big for any cow.
+
+room: wolf-run
+name: The Wolf Run
+light: sunlit
+terrain: wild
+exits: west=black-ice, south=bear-den, east=mastodon-ground
+description:
+  A trail of paw prints and bootprints, side by side, runs east across
+  the badlands. Whatever made them hunts together.
+
+room: mastodon-ground
+name: The Mastodon Ground
+light: sunlit
+terrain: wild
+exits: west=wolf-run, east=red-jaw-gate
+description:
+  Churned snow and broken trees, where something huge has been feeding.
+  Dung the size of a barrel lies steaming. To the east, smoke rises from
+  behind a wall of piled stones.
+
+# ---------- The ruins and the war camp (levels 38-40) ----------
+
+room: altar-of-hunger
+name: The Altar of the Hunger
+light: dim
+terrain: wild
+exits: west=serpent-steps, north=red-jaw-gate
+description:
+  A Serpent altar stands at the top of the steps, its old carvings
+  chiseled away and mouths painted over them, red on red, with too many
+  teeth. Words are scratched into the stone in two languages. The air
+  smells of wet iron.
+
+room: red-jaw-gate
+name: The Red Jaw Gate
+light: normal
+terrain: wild
+exits: west=mastodon-ground, south=altar-of-hunger, east=war-camp
+description:
+  A gate of tusks and timber in a wall of piled stones, with red jaws
+  painted on every post. Beyond it, the noise of the war camp: drums,
+  howling, the clang of something being hammered.
+
+room: war-camp
+name: The War Camp
+light: normal
+terrain: wild
+exits: west=red-jaw-gate, east=chiefs-tent, north=eastward-lookout
+description:
+  Hide tents crowd together round cook fires as far as you can see, and
+  the noise of hundreds rises over them. Bones lie everywhere. The
+  biggest tent stands to the east, hung with skulls.
+
+room: chiefs-tent
+name: The Chief's Tent
+light: dim
+terrain: indoors
+exits: west=war-camp
+description:
+  The biggest tent in the camp, hung with skulls and stolen banners. A
+  brazier burns beside a pile of hides, and a map scratched on a hide is
+  pegged to the tent pole.
+
+room: eastward-lookout
+name: The Eastward Lookout
+light: sunlit
+terrain: wild
+exits: south=war-camp
+description:
+  A high rock above the war camp, with the whole of the wastes spread out
+  below. Far to the east, on clear nights, the watchfires of the Empire
+  burn along the edge of the world.
+
+# ---------- Monsters ----------
+# Beastmen fight with weapons and are weak to fire (as in the old mines).
+# War bands: members 6 levels below the room's level in pairs, 10 below
+# in threes (sim/beast-wastes.js).
+
+monster: goat-stalker
+name: a goat-headed stalker
+level: 30
+attacks: weapon
+weak: fire
+keywords: stalker, goat-headed, goat, beastman
+spawn: twisted-wood
+description:
+  A lean beastman with a goat's head and long yellow eyes, moving from
+  tree to tree with a stolen spear. It mutters to itself in Abyssal.
+
+monster: thorn-boar
+name: a thorn-backed boar
+level: 31
+flags: animal
+keywords: boar, thorn-backed
+spawn: thornwood
+description:
+  A huge boar whose bristles have grown into thorns, scraping the bark
+  off the trees as it pushes through.
+
+monster: hyena-skulker
+name: a hyena-headed skulker
+level: 26
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: skulker, hyena-headed, hyena, beastman
+spawn: hanging-trees x2 band 32
+description:
+  A hunched beastman with a hyena's spotted head, giggling to itself in
+  Abyssal, a rusty knife in each hand.
+
+monster: shore-crab
+name: a great shore crab
+level: 33
+flags: animal
+resists: frost
+keywords: crab, shore
+spawn: tide-flats
+description:
+  A crab as wide as a cart, its shell crusted with barnacles and ice,
+  picking at the rock pools with one huge claw.
+
+monster: jackal-wrecker
+name: a jackal-headed wrecker
+level: 27
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: wrecker, jackal-headed, jackal, beastman
+spawn: broken-keel x2 band 33
+description:
+  A thin beastman with a jackal's head, dragging a sack of salvage and a
+  boat hook. It yelps "Mine! Mine!" in broken Common.
+
+monster: wrecker
+name: a beastman wrecker
+level: 24
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: wrecker, beastman, dog-headed
+spawn: outer-wreck x3 band 34
+description:
+  A beastman with a dog's head and a sailor's coat torn at the seams,
+  prying at the hull with an iron bar.
+
+monster: ram-brute
+name: a ram-headed brute
+level: 29
+kind: tough
+attacks: weapon
+weak: fire
+keywords: brute, ram-headed, ram, beastman
+spawn: goat-track
+description:
+  A hulking beastman with a ram's curled horns and a club made from a
+  ship's capstan bar, blocking the track.
+
+monster: vulture-lookout
+name: a vulture-headed lookout
+level: 34
+attacks: weapon
+flags: aggressive, fast, hunter
+weak: fire
+keywords: lookout, vulture-headed, vulture, beastman
+spawn: tunnel-mouth
+description:
+  A bony beastman with a vulture's bald head, crouched on the rocks with
+  a crossbow of Imperial make. It screeches "Torvah! Torvah comes!"
+
+monster: hill-bear
+name: a hill bear
+level: 35
+flags: aggressive, animal
+keywords: bear, hill
+spawn: bear-den
+description:
+  A brown bear with a scarred muzzle, bigger than the tundra's bears and
+  far less patient.
+
+monster: shaman
+name: a beastman shaman
+level: 38
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: shaman, beastman, goat-skull
+spawn: serpent-steps
+description:
+  A beastman with a goat's skull worn over its own head, hung with bone
+  charms, its hands painted red to the elbow. It chants in Abyssal.
+
+monster: bull-reaver
+name: a bull-headed reaver
+level: 36
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: reaver, bull-headed, bull, beastman
+spawn: black-ice
+description:
+  A huge bull-headed beastman in pieces of stolen armor, swinging a great
+  hooked blade. It roars, "Torvah meat! Good meat!"
+
+monster: wolf-hunter
+name: a wolf-headed hunter
+level: 31
+attacks: weapon
+flags: aggressive, fast, hunter
+weak: fire
+keywords: hunter, wolf-headed, wolf, beastman
+spawn: wolf-run x2 band 37
+description:
+  A rangy beastman with a gray wolf's head and a hunting spear, sniffing
+  the wind. It barks a word of bad Tennic to its partner.
+
+monster: mastodon
+name: an enraged mastodon
+level: 37
+flags: animal
+resists: frost
+keywords: mastodon, enraged
+spawn: mastodon-ground
+description:
+  A shaggy mastodon with one tusk broken short, stamping and trumpeting
+  at anything that moves.
+
+monster: hound
+name: a hound of the Hunger
+level: 39
+flags: aggressive, fast, hunter
+resists: fire
+keywords: hound, hunger, demon
+spawn: altar-of-hunger
+description:
+  A hound of black, wet-looking flesh with too many teeth and no eyes.
+  Steam rises off it in the cold. It is no beast of this world.
+
+monster: sentry
+name: a Red Jaw sentry
+level: 32
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: sentry, red, jaw, beastman, boar-headed
+spawn: red-jaw-gate x2 band 38
+description:
+  A beastman with a boar's head, a red jaw painted on its shield,
+  watching the gate.
+
+monster: warrior
+name: a Red Jaw warrior
+level: 29
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: warrior, red, jaw, beastman, dog-headed
+spawn: war-camp x3 band 39
+description:
+  A beastman with a dog's head and a red jaw painted across its muzzle,
+  sharpening an axe by a cook fire.
+
+monster: ghorrak
+name: Ghorrak Torvah-Bane
+level: 38
+kind: named
+attacks: weapon
+weak: fire
+keywords: ghorrak, torvah-bane, chief, war-chief, beastman
+loot: ghorrak-axe 50%
+spawn: chiefs-tent
+description:
+  A wolf-headed beastman a head taller than any other, his gray fur
+  braided with Iron Torvah coins. He wears a city guard's breastplate,
+  dented and painted red, and sits on a pile of hides by the map.
+
+# ---------- Items ----------
+
+item: ghorrak-axe
+name: Ghorrak's bone-toothed axe
+kind: weapon
+weapon: axe
+level: 40
+quality: rare
+effect: fire
+value: 45 towers
+keywords: axe, bone-toothed, ghorrak
+description:
+  A heavy war axe with a blade of black iron set with a row of teeth,
+  each one longer than a finger. The edge is always warm, and smokes in
+  the snow.
+
+item: captains-ring
+name: the captain's ring
+kind: armour
+slot: finger
+armour: 0
+level: 35
+quality: rare
+bonus: dex +3
+value: 18 towers
+keywords: ring, captain, silver
+description:
+  A heavy silver ring with a gull and a compass rose cut into it, worn
+  thin on one side by years of rope.
+
+item: wall-cloak
+name: the wall guard's cloak
+kind: armour
+slot: back
+weight: cloth
+armour: 1
+level: 40
+quality: rare
+bonus: str +3
+value: 20 towers
+keywords: cloak, wall, guard
+description:
+  A heavy wool cloak in the city's dark gray, with Iron Torvah's tower
+  stitched on the back in black thread.

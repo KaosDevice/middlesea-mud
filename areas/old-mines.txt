@@ -202,11 +202,12 @@ room: beast-tunnel
 name: The Beast Tunnel
 light: dark
 terrain: tunnel
-exits: west=breach
+exits: west=breach, east=beast-wastes/clawed-run
 description:
   A raw tunnel running east into the dark, clawed through the rock.
-  After a few yards it is choked with rubble from roof to floor. Faint
-  cold air seeps through the cracks.
+  After a few yards it is choked with rubble, but someone has dug a crawl
+  hole through it from the far side. Claw marks are fresh on the stones.
+  The air coming through smells of blood and smoke.
 
 # ---------- Monsters (approved: nothing hunts in the upper workings) ----------
 

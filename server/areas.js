@@ -13,6 +13,8 @@
 //   menhir: yes                                   (optional: the dead return here)
 //   healer: <name>                                (optional: "heal" works here, for a fee)
 //   sign: <words>                                 (optional: what "read sign" shows here)
+//   rope: <direction> <area>/<room>               (optional: the guards' rope, that way or "say rope")
+//   search: <level>                               (optional: wreckage to "search", worth a monster of that level)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
 //   trainer: warrior | rogue | scout | mage | priest | holy warrior   (optional: that class's trainer is here)
 //   shop: <shop name>                             (optional: this room is a shop)
@@ -38,7 +40,8 @@
 //   flags: aggressive, fast, hunter, gun-shy, animal, harmless, yields  (optional)
 //   keywords: rat, vermin                         (optional; default: words of the name)
 //   spawn: <room> x2, <room>, <room> x2 mixed     (optional; rooms it appears in;
-//                                                 "mixed": see the spawn field below)
+//                                                 "mixed": see the spawn field below;
+//                                                 also <room> x3 band 39, a war band)
 //   loot: <item> 50%, <area>/<item> 10%           (optional; items it may drop)
 //   weak: fire, frost                             (optional; double damage from those weapon effects)
 //   resists: lightning                            (optional; no damage from those weapon effects)
@@ -131,7 +134,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [],
+        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null,
       };
       rooms.push(room);
       monster = null;
@@ -287,12 +290,18 @@ function parseArea(text, file) {
           // "x2 mixed": each refill rolls one that attacks on sight, a
           // waiting pair, or one of each (approved 27 November 2026,
           // design/west-road-mix-draft.md). Only for pairs.
+          // "x2 band 32": a war band of 2 or 3 that fight together, built for
+          // a level-32 room (approved 28 November 2026,
+          // design/beast-wastes-draft.md): they show that level's danger
+          // color, share one such monster's experience and coins, join
+          // each other's fights and come back together.
           for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
-            const sp = /^(\S+?)(?:\s+x(\d+))?(?:\s+(mixed))?$/.exec(part);
-            if (!sp) { err(n, `Can't read spawn "${part}". Write it like cellar x2 (or cellar x2 mixed).`); continue; }
+            const sp = /^(\S+?)(?:\s+x(\d+))?(?:\s+(mixed)|\s+band\s+(\d+))?$/.exec(part);
+            if (!sp) { err(n, `Can't read spawn "${part}". Write it like cellar x2 (or cellar x2 mixed, or cellar x2 band 32).`); continue; }
             const count = Number(sp[2] || 1);
             if (sp[3] && count !== 2) { err(n, `"mixed" only works on a pair: write ${sp[1]} x2 mixed.`); continue; }
-            monster.spawns.push({ room: sp[1], count, mixed: Boolean(sp[3]), line: n });
+            if (sp[4] && (count < 2 || count > 3)) { err(n, `A band is 2 or 3: write ${sp[1]} x2 band ${sp[4]} or ${sp[1]} x3 band ${sp[4]}.`); continue; }
+            monster.spawns.push({ room: sp[1], count, mixed: Boolean(sp[3]), band: sp[4] ? Number(sp[4]) : null, line: n });
           }
           break;
         case 'description': inDescription = true; break;
@@ -333,6 +342,23 @@ function parseArea(text, file) {
         break;
       case 'healer': room.healer = value; break;
       case 'sign': room.sign = value; break;
+      case 'rope': {
+        // "rope: east beast-wastes/below-wall": the east wall's rope (the
+        // beast wastes, 28 November 2026). That direction, or "say rope",
+        // has the guards lower you (or haul you up) to that room.
+        const rp = /^(north|east|south|west|up|down)\s+(\S+)$/.exec(value);
+        if (!rp) err(n, 'Rope must be a direction and a room, like "rope: east beast-wastes/below-wall".');
+        else { room.rope = { dir: rp[1], to: rp[2] }; room.ropeLine = n; }
+        break;
+      }
+      case 'search': {
+        // "search: 34": wreckage here can be searched, worth about one
+        // level-34 monster's coins (the beast wastes' salvage).
+        const lv = Number(value);
+        if (!Number.isInteger(lv) || lv < 1 || lv > 40) err(n, 'Search must be a level from 1 to 40, like "search: 34".');
+        else room.search = lv;
+        break;
+      }
       case 'trainer':
         if (!CLASS_IDS.includes(value)) err(n, `Trainer must be one of: ${CLASS_IDS.join(', ')}.`);
         else room.trainer = value;
@@ -470,6 +496,8 @@ function buildWorld(files, startRoom) {
         menhir: r.menhir,
         healer: r.healer,
         sign: r.sign,
+        rope: null, // resolved below: { dir, to }
+        search: r.search,
         trainer: r.trainer,
         floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
@@ -488,6 +516,12 @@ function buildWorld(files, startRoom) {
         if (!rooms[full]) {
           errors.push({ file: areaFiles.get(p.area.id), line: r.exitLines[dir], msg: `Exit ${dir} from "${r.id}" goes to "${target}", which doesn't exist.` });
         } else rooms[`${p.area.id}/${r.id}`].exits[dir] = full;
+      }
+      if (r.rope) {
+        const full = r.rope.to.includes('/') ? r.rope.to : `${p.area.id}/${r.rope.to}`;
+        if (!rooms[full]) errors.push({ file: areaFiles.get(p.area.id), line: r.ropeLine, msg: `The rope from "${r.id}" goes to "${r.rope.to}", which doesn't exist.` });
+        else if (r.exits[r.rope.dir]) errors.push({ file: areaFiles.get(p.area.id), line: r.ropeLine, msg: `"${r.id}" already has an exit ${r.rope.dir}; the rope needs a direction of its own.` });
+        else rooms[`${p.area.id}/${r.id}`].rope = { dir: r.rope.dir, to: full };
       }
     }
   }
@@ -582,7 +616,9 @@ function buildWorld(files, startRoom) {
           errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `Monster "${m.id}" spawns in "${s.room}", which doesn't exist.` });
         } else if (s.mixed && m.flags.includes('aggressive')) {
           errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `Monster "${m.id}" already attacks on sight, so "mixed" does nothing. Take one of them out.` });
-        } else spawns.push({ monster: id, room: full, count: s.count, ...(s.mixed ? { mixed: true } : {}) });
+        } else if (s.band && s.band <= m.level) {
+          errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `Monster "${m.id}" is level ${m.level}, so a band built for level ${s.band} would be no harder than one of them. A band's level is the room's, above its members'.` });
+        } else spawns.push({ monster: id, room: full, count: s.count, ...(s.mixed ? { mixed: true } : {}), ...(s.band ? { band: s.band } : {}) });
       }
     }
   }

@@ -40,10 +40,22 @@ const SHORT_COMMANDS = [
   'kill', 'attack', 'consider', 'flee', 'numbers', 'inventory', 'equipment', 'wear', 'wield', 'hold',
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
-  'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel',
+  'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
+
+// The east wall's rope (the beast wastes, design/beast-wastes-draft.md).
+const ROPE_WAIT_SECONDS = 6;
+const ROPE_GRUMBLES = [
+  '"Again? Fine. Grab hold."',
+  '"All right, all right, we heard you. Hold still."',
+  '"Sergeant says you owe us a drink for this. Up you come."',
+];
+const ROPE_DOWN = 'The guards loop the rope under your arms, mutter about their backs, and lower you down the outside of the wall. The stones scrape past. Your boots touch frozen mud, and the rope jerks away upward.';
+// Salvage in the wrecks.
+const SEARCH_EVERY_MS = 60 * 60 * 1000;
+const SEARCH_GEAR_PCT = 20;
 const FULL_WORD_ONLY = ['quit', 'start', 'abandon', 'join', 'raise', 'sell', 'fast', 'gm'];
 
 // The commands a word of 3 or more letters could be short for (none if it
@@ -99,7 +111,9 @@ const HELP = [
   'Barter: some traders out in the regions (Brannoc, in the tribe lands) take trade goods, not coins. Hides, pelts and tusks from the animals there are trade goods (examine shows it); each counts as one. list shows prices in goods, and buy takes them from your pack.',
   'prompt on / prompt off: show or hide the status line.',
   'travel <place>: some rooms start a journey to another region (look tells you where you can go). The journey is instant and free. travel on its own lists the places from here.',
-  'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands.',
+  'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands. The beast wastes are walked into: down the east wall on the guards\' rope, or through the old mines\' Beast Tunnel.',
+  'say rope: at the east wall, have the guards lower you down, or haul you back up.',
+  'search: search wreckage (on the beast wastes\' shore) for coins and gear, once an hour in each place.',
   'who: see who is in the world.',
   'help (or ?): the help topics. help <topic> (or ? <topic>): one topic. help commands: this list.',
   'quit: leave the world. Your place is saved.',
@@ -255,6 +269,7 @@ class Game {
   // seconds). Handles regeneration.
   tick(seconds) {
     this.combat.tick(seconds);
+    this.ropeTick();
     this.inventory.tick();
     // Items lying in rooms ("floor:") come back when areas refill.
     this.sinceRestock += seconds;
@@ -328,7 +343,7 @@ class Game {
       money: I.formatMoney(ch.coins || 0), // as "inventory" writes it
       wealth: I.shortMoney(ch.coins || 0), // the info bar's short form
       room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
-      exits: room ? DIRECTIONS.filter((d) => room.exits[d]) : [],
+      exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
     };
   }
 
@@ -385,6 +400,7 @@ class Game {
         return this.inventory.examine(player, thing);
       }
       case 'say': return this.say(player, rest);
+      case 'search': return this.search(player);
       case 'who': return this.who(player);
       case 'score': return this.score(player);
       case 'language':
@@ -509,6 +525,88 @@ class Game {
     return this.moveTo(player, null, `${name} sets off on a long journey.`, j.to, `${name} arrives from a long journey.`);
   }
 
+  // ---------- The east wall's rope (the beast wastes, approved 28 November 2026) ----------
+  // On the wall, the rope's direction (or "say rope") has the guards lower
+  // you down the outside. At the bottom, "say rope" (or "up") has them haul
+  // you back up, after a few seconds and a grumble. Never into a fight.
+  rope(player) {
+    const ch = player.character;
+    const room = this.rooms[ch.room];
+    if (!room || !room.rope) return player.send('There\'s no rope here.');
+    if (this.combat.inFight(player)) return player.send('The guards won\'t lower a rope into a fight.');
+    if (player.ropePending) return player.send('Hold on. The guards are coming.');
+    this.stealth.reveal(player, 'Shouting gives you away. You are no longer hidden.');
+    const name = ch.name;
+    if (room.rope.dir === 'up') {
+      player.send(`A guard calls down: ${ROPE_GRUMBLES[this.combat.fumbles.range(0, ROPE_GRUMBLES.length - 1)]}`);
+      player.ropePending = { from: room.id, to: room.rope.to, at: this.combat.now + ROPE_WAIT_SECONDS };
+      return undefined;
+    }
+    player.send(ROPE_DOWN);
+    return this.moveTo(player, null, `The guards lower ${name} down the outside of the wall.`, room.rope.to, `${name} comes down the wall on a rope.`);
+  }
+
+  // Called each tick: the guards haul up anyone still waiting at the rope.
+  ropeTick() {
+    for (const player of this.players.values()) {
+      const p = player.ropePending;
+      if (!p) continue;
+      if (player.character.room !== p.from) { player.ropePending = null; continue; }
+      if (this.combat.inFight(player)) {
+        player.ropePending = null;
+        player.send('The rope jerks back up out of reach. The guards won\'t haul anyone out of a fight.');
+        continue;
+      }
+      if (this.combat.now < p.at) continue;
+      player.ropePending = null;
+      player.send('The rope drops down beside you. You grab hold, and the guards haul you up the wall, hand over hand.');
+      this.moveTo(player, null, `The guards haul ${player.character.name} up the wall.`, p.to, `The guards haul ${player.character.name} up over the parapet, grumbling.`);
+    }
+  }
+
+  // ---------- Salvage ("search", the beast wastes' wrecks) ----------
+  // Once an hour per character in each place; only with no monster there.
+  // Finds coins worth about one monster of the room's level, and one time
+  // in five a gear-list piece at item level 30 or 35 (approved 28 November
+  // 2026).
+  search(player) {
+    const ch = player.character;
+    const room = this.rooms[ch.room];
+    if (!room || !room.search) return player.send('You search about, but there\'s nothing here worth taking.');
+    if (!this.canSee(player)) return player.send('It\'s too dark to search. You need a light.');
+    if (this.combat.inFight(player)) return player.send('Not in the middle of a fight!');
+    const m = this.combat.monstersIn(ch.room)[0];
+    if (m) return player.send(`Not with ${m.name.replace(/^(a|an)\s+/i, 'the ')} here.`);
+    const now = this.clock().getTime();
+    ch.searched = ch.searched || {};
+    if (ch.searched[room.id] && now - ch.searched[room.id] < SEARCH_EVERY_MS) {
+      return player.send('You\'ve picked this wreckage over already. Come back in an hour or so.');
+    }
+    ch.searched[room.id] = now;
+    this.stealth.reveal(player, 'You step out of hiding.');
+    const coins = R.coinsFor(room.search, 'ordinary', (a, b) => this.combat.fumbles.range(a, b));
+    ch.coins = (ch.coins || 0) + coins;
+    player.send(`You search the wreckage and find ${I.formatMoney(coins)}.`);
+    this.toRoom(ch.room, `${ch.name} searches the wreckage.`, player);
+    if (this.combat.fumbles.pct(SEARCH_GEAR_PCT)) {
+      const tier = room.search >= 35 ? 35 : 30;
+      const ids = Object.keys(this.inventory.templates).filter((id) => id.startsWith(`gear/t${tier}-`));
+      if (ids.length) {
+        const item = { t: ids[this.combat.fumbles.range(0, ids.length - 1)] };
+        this.inventory.setUp(ch);
+        if (this.inventory.fits(ch, [item])) {
+          ch.inventory.push(item);
+          player.send(`Under the timbers you find ${this.inventory.name(item)}.`);
+        } else {
+          this.inventory.putOnFloor(ch.room, item);
+          player.send(`Under the timbers you find ${this.inventory.name(item)}, but you have no room for it, so it stays on the ground.`);
+        }
+      }
+    }
+    this.save(player);
+    return undefined;
+  }
+
   // ---------- Darkness (step 9; approved 26 November 2026) ----------
   // A dark room needs a light: a lantern or a burning torch carried by
   // anyone there lights it for everyone (Claude's addition, approved).
@@ -564,6 +662,12 @@ class Game {
     // A room with a sign: the signpost in its description is something you can read.
     const description = room.sign ? readable(room.description, ['signpost', 'sign']) : room.description;
     const lines = [room.name, plainText(description), `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
+    if (room.rope) {
+      lines.push(room.rope.dir === 'up'
+        ? 'The guards\' rope is far above. Type "say rope" (or "up") to be hauled back up.'
+        : `The guards will lower you on the rope: type "${room.rope.dir}" (or "say rope").`);
+    }
+    if (room.search) lines.push('There is wreckage here you could "search".');
     if (room.shop) {
       const keeper = this.shops.keeperHere(player);
       lines.push(keeper
@@ -589,6 +693,8 @@ class Game {
 
   move(player, dir) {
     const from = player.character.room;
+    const rope = this.rooms[from].rope;
+    if (!this.rooms[from].exits[dir] && rope && rope.dir === dir) return this.rope(player);
     if (!this.rooms[from].exits[dir]) {
       const lying = this.zone.blocked(player, dir);
       return player.send(lying || 'You can\'t go that way.');
@@ -679,6 +785,9 @@ class Game {
       player.send(`You say, "${said}"`);
       this.toRoom(player.character.room, `${name} says, "${said}"`, player);
       if (this.quests.task(player, 'talk')) return undefined;
+      // "say rope" at the east wall: the guards lower you, or haul you up.
+      const room = this.rooms[player.character.room];
+      if (room && room.rope && /\brope\b/i.test(said)) return this.rope(player);
       return this.zone.onSay(player);
     }
     const langName = languageName(lang);

@@ -54,7 +54,7 @@ const attacksOnSight = (m) => m.flags.includes('aggressive');
 
 test('the five western-road pairs are mixed, and nothing else is', () => {
   const w = world();
-  const mixed = w.combat.slots.filter((s) => s.group);
+  const mixed = w.combat.slots.filter((s) => s.group && !s.group.band); // war bands (the beast wastes) are groups too
   assert.deepEqual([...new Set(mixed.map((s) => s.room))].sort(), [...ROOMS].sort());
   assert.equal(mixed.length, 10);
 });

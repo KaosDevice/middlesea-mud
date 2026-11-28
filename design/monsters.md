@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-55 monsters in 6 areas.
+72 monsters in 7 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -13,6 +13,28 @@ yielding monsters carry none). Experience is for a character of the
 same level (more for higher-level foes, less for lower). Monsters come
 back 10 minutes after they die. What the creatures are and where they
 come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
+
+## The beast wastes (`areas/beast-wastes.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a beastman wrecker | `beast-wastes/wrecker` | 24 | ordinary | 112 | 13-22 | 32 / 31 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Outer Wreck x3 war band (room level 34) | none | 2 silver moons, 4 copper bits to 7 silver moons, 2 copper bits | 240 | The Captain's Chest |
+| a hyena-headed skulker | `beast-wastes/hyena-skulker` | 26 | ordinary | 120 | 14-23 | 34 / 33 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Hanging Trees x2 war band (room level 32) | none | 2 silver moons, 6 copper bits to 7 silver moons, 8 copper bits | 260 | Clear the Wall Foot |
+| a jackal-headed wrecker | `beast-wastes/jackal-wrecker` | 27 | ordinary | 124 | 14-24 | 35 / 34 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Broken Keel x2 war band (room level 33) | none | 2 silver moons, 7 copper bits to 8 silver moons, 1 copper bit | 270 | Wreckers |
+| a ram-headed brute | `beast-wastes/ram-brute` | 29 | tough | 264 | 18-31 | 37 / 36 | waits to be attacked, weak to fire, fights with a weapon | The Goat Track | none | 5 silver moons, 8 copper bits to 1 gold tower, 7 silver moons, 4 copper bits | 580 | - |
+| a Red Jaw warrior | `beast-wastes/warrior` | 29 | ordinary | 132 | 15-25 | 37 / 36 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The War Camp x3 war band (room level 39) | none | 2 silver moons, 9 copper bits to 8 silver moons, 7 copper bits | 290 | - |
+| a goat-headed stalker | `beast-wastes/goat-stalker` | 30 | ordinary | 136 | 16-26 | 38 / 37 | waits to be attacked, weak to fire, fights with a weapon | The Twisted Wood | none | 3 silver moons to 9 silver moons | 300 | - |
+| a thorn-backed boar | `beast-wastes/thorn-boar` | 31 | ordinary | 140 | 16-27 | 39 / 38 | animal (no coins) | The Thornwood | none | none | 310 | - |
+| a wolf-headed hunter | `beast-wastes/wolf-hunter` | 31 | ordinary | 140 | 16-27 | 39 / 38 | attacks on sight, fast, chases you when you flee, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Wolf Run x2 war band (room level 37) | none | 3 silver moons, 1 copper bit to 9 silver moons, 3 copper bits | 310 | - |
+| a Red Jaw sentry | `beast-wastes/sentry` | 32 | ordinary | 144 | 17-28 | 40 / 39 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Red Jaw Gate x2 war band (room level 38) | none | 3 silver moons, 2 copper bits to 9 silver moons, 6 copper bits | 320 | - |
+| a great shore crab | `beast-wastes/shore-crab` | 33 | ordinary | 148 | 17-28 | 41 / 40 | animal (no coins), resists frost | The Tide Flats | none | none | 330 | - |
+| a vulture-headed lookout | `beast-wastes/vulture-lookout` | 34 | ordinary | 152 | 18-29 | 42 / 41 | attacks on sight, fast, chases you when you flee, weak to fire, fights with a weapon | The Tunnel Mouth | none | 3 silver moons, 4 copper bits to 1 gold tower, 2 copper bits | 340 | The Red Jaw |
+| a hill bear | `beast-wastes/hill-bear` | 35 | ordinary | 156 | 18-30 | 43 / 42 | attacks on sight, animal (no coins) | The Bear Den | none | none | 350 | - |
+| a bull-headed reaver | `beast-wastes/bull-reaver` | 36 | ordinary | 160 | 19-31 | 44 / 43 | attacks on sight, weak to fire, fights with a weapon | The Black Ice | none | 3 silver moons, 6 copper bits to 1 gold tower, 8 copper bits | 360 | - |
+| an enraged mastodon | `beast-wastes/mastodon` | 37 | ordinary | 164 | 19-31 | 45 / 44 | animal (no coins), resists frost | The Mastodon Ground | none | none | 370 | - |
+| Ghorrak Torvah-Bane | `beast-wastes/ghorrak` | 38 | named | 504 | 30-48 | 46 / 45 | waits to be attacked, weak to fire, fights with a weapon | The Chief's Tent | Ghorrak's bone-toothed axe 50% | 1 gold tower, 9 silver moons to 5 gold towers, 7 silver moons | 1900 | The Red Jaw |
+| a beastman shaman | `beast-wastes/shaman` | 38 | ordinary | 168 | 20-32 | 46 / 45 | attacks on sight, weak to fire, fights with a weapon | The Serpent Steps | none | 3 silver moons, 8 copper bits to 1 gold tower, 1 silver moon, 4 copper bits | 380 | - |
+| a hound of the Hunger | `beast-wastes/hound` | 39 | ordinary | 172 | 20-33 | 47 / 46 | attacks on sight, fast, chases you when you flee, resists fire | The Altar of the Hunger | none | 3 silver moons, 9 copper bits to 1 gold tower, 1 silver moon, 7 copper bits | 390 | The Red Jaw |
 
 ## The grey zone (`areas/grey-zone.txt`)
 
@@ -101,6 +123,23 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 
 ## Descriptions
 
+- **a beastman wrecker** (`beast-wastes/wrecker`): A beastman with a dog's head and a sailor's coat torn at the seams, prying at the hull with an iron bar.
+- **a hyena-headed skulker** (`beast-wastes/hyena-skulker`): A hunched beastman with a hyena's spotted head, giggling to itself in Abyssal, a rusty knife in each hand.
+- **a jackal-headed wrecker** (`beast-wastes/jackal-wrecker`): A thin beastman with a jackal's head, dragging a sack of salvage and a boat hook. It yelps "Mine! Mine!" in broken Common.
+- **a ram-headed brute** (`beast-wastes/ram-brute`): A hulking beastman with a ram's curled horns and a club made from a ship's capstan bar, blocking the track.
+- **a Red Jaw warrior** (`beast-wastes/warrior`): A beastman with a dog's head and a red jaw painted across its muzzle, sharpening an axe by a cook fire.
+- **a goat-headed stalker** (`beast-wastes/goat-stalker`): A lean beastman with a goat's head and long yellow eyes, moving from tree to tree with a stolen spear. It mutters to itself in Abyssal.
+- **a thorn-backed boar** (`beast-wastes/thorn-boar`): A huge boar whose bristles have grown into thorns, scraping the bark off the trees as it pushes through.
+- **a wolf-headed hunter** (`beast-wastes/wolf-hunter`): A rangy beastman with a gray wolf's head and a hunting spear, sniffing the wind. It barks a word of bad Tennic to its partner.
+- **a Red Jaw sentry** (`beast-wastes/sentry`): A beastman with a boar's head, a red jaw painted on its shield, watching the gate.
+- **a great shore crab** (`beast-wastes/shore-crab`): A crab as wide as a cart, its shell crusted with barnacles and ice, picking at the rock pools with one huge claw.
+- **a vulture-headed lookout** (`beast-wastes/vulture-lookout`): A bony beastman with a vulture's bald head, crouched on the rocks with a crossbow of Imperial make. It screeches "Torvah! Torvah comes!"
+- **a hill bear** (`beast-wastes/hill-bear`): A brown bear with a scarred muzzle, bigger than the tundra's bears and far less patient.
+- **a bull-headed reaver** (`beast-wastes/bull-reaver`): A huge bull-headed beastman in pieces of stolen armor, swinging a great hooked blade. It roars, "Torvah meat! Good meat!"
+- **an enraged mastodon** (`beast-wastes/mastodon`): A shaggy mastodon with one tusk broken short, stamping and trumpeting at anything that moves.
+- **Ghorrak Torvah-Bane** (`beast-wastes/ghorrak`): A wolf-headed beastman a head taller than any other, his gray fur braided with Iron Torvah coins. He wears a city guard's breastplate, dented and painted red, and sits on a pile of hides by the map.
+- **a beastman shaman** (`beast-wastes/shaman`): A beastman with a goat's skull worn over its own head, hung with bone charms, its hands painted red to the elbow. It chants in Abyssal.
+- **a hound of the Hunger** (`beast-wastes/hound`): A hound of black, wet-looking flesh with too many teeth and no eyes. Steam rises off it in the cold. It is no beast of this world.
 - **a straw practice dummy** (`grey/dummy`): A sack of straw tied to a post, with a painted face that has been punched flat many times.
 - **Gorm** (`grey/gorm`): A big, cheerful yard hand with arms like hams, standing square in front of the gate. He would very much like someone to have a bout with.
 - **a grain rat** (`grey/grain-rat`): A sleek brown rat, fat with stolen grain.

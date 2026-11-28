@@ -3,7 +3,13 @@
 Claude's draft, 28 November 2026. **Approved by the user on 28 November
 2026 ("Approve, build later")**, with "One between them" for band pay and
 "Fix mages first": the weak-mage piece comes first, then this region is
-re-measured and built in two halves (rules, then region). It follows the
+re-measured and built in two halves (rules, then region). **Built on 28
+November 2026**, after the mage fix (`design/mage-fix-draft.md`), as
+drafted. Small changes while building: the Grey Strand is "the Gray
+Strand" (American spelling); "say rope" hauls you up after 6 seconds;
+"read" takes "tide marks", "red jaw" and "hide map" as well as single
+words; Net-Menders' Street now leads east to the wall instead of
+"towards Sea Square". It follows the
 user's words and picks (notes, "The beast wastes"): levels 30 to 40; in
 by the east wall (lowered on a rope, call up to come back) and through
 the rubble at the end of the old mines' Beast Tunnel; small war bands
@@ -86,11 +92,11 @@ crawl back through it from the far side:
  BELOW THE --- Ditch of Bones ... Twisted Wood --- Thornwood --- Hanging Trees --- Old Battlefield
  EAST WALL                                                             |
       |                                                                |
- Grey Strand --- GULL'S PROMISE --- Tide Flats ------------------- Broken Keel --- Outer Wreck
+ Gray Strand --- GULL'S PROMISE --- Tide Flats ------------------- Broken Keel --- Outer Wreck
 ```
 
 (Exits: Below the East Wall east to the Ditch of Bones and south to the
-Grey Strand. The Ditch of Bones east to the Twisted Wood and north to the
+Gray Strand. The Ditch of Bones east to the Twisted Wood and north to the
 Goat Track. Thornwood north to the Tunnel Mouth. The Hanging Trees south
 to the Broken Keel and east to the Old Battlefield. The Old Battlefield
 north to the Serpent Steps. The Goat Track north to the Frozen Flats.
@@ -112,7 +118,7 @@ The War Camp north to the Eastward Lookout.)
 
 | Room | What it is | Who's there |
 | --- | --- | --- |
-| The Grey Strand | A grey beach below the wall; a smashed longboat lies keel up. Can be searched. | nobody |
+| The Gray Strand | A grey beach below the wall; a smashed longboat lies keel up. Can be searched. | nobody |
 | The Gull's Promise (campsite) | The front half of a trading ship, driven high up the beach. Mate Pavel Rusk has made a hideout in the hold, with a fire in an iron pot. | Mate Pavel Rusk |
 | The Tide Flats | Wet sand and rock pools; the tide comes in fast here. | a great shore crab |
 | The Broken Keel | A ship's keel and ribs on the rocks, picked clean. Can be searched. | a war band: 2 jackal-headed wreckers |
@@ -489,7 +495,7 @@ Nothing about the region would need to change.
 5. **War band numbers:** pairs 6 levels below the room, threes 10 below;
    members show the room's color and share one room-level monster's
    experience and coins (a rules change).
-6. **Salvage:** "search" in the Grey Strand, the Broken Keel and the
+6. **Salvage:** "search" in the Gray Strand, the Broken Keel and the
    Outer Wreck, only with no monster in the room, once an hour per
    character per wreck: coins worth one room-level monster, and one time
    in five a common gear-list piece at item level 30 or 35.

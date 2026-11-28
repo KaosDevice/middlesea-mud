@@ -13,12 +13,12 @@ packages.
 
 ## Where we are right now
 
-- **Build steps 1 to 8 are done; step 9 (the wider world) is nearly
-  done:** the gear step, the near tundra (10-15), darkness with the old
-  mines (15-25) and the tribe lands (20-30, with barter) are built.
-  **Next: the beast wastes (30-40)**, the last region. Each region starts with questions saved to the notes,
-  a few multiple-choice questions, a draft document with simulator
-  results, the user's yes, then the build.
+- **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
+  step, the near tundra (10-15), darkness with the old mines (15-25), the
+  tribe lands (20-30, with barter) and the beast wastes (30-40, with war
+  bands), all built. Each region started with questions saved to the
+  notes, a few multiple-choice questions, a draft document with
+  simulator results, the user's yes, then the build.
 - **Latest commit:** check `git log -1` (this file isn't updated for
   every commit). The latest Drive backup is named by the one README in
   the backup folder (see the routine below). Since the tribe lands, the work has been fixes from
@@ -297,12 +297,21 @@ the end of section 3).
 - **Still to do from the walk-around:** see `design/playtest-list.md`
   ("Waiting": American spelling). Change nothing until the user has
   seen it.
-- **Next: the beast wastes** (levels 30 to 40). The user's picks are in
-  the notes ("The beast wastes"); the draft is `design/beast-wastes-draft.md`
-  (`node sim/beast-wastes.js`), approved ("Approve, build later"). The
-  user picked "Fix mages first"; that is done (the mage fix, below), and
-  the wastes, re-measured, wait to be built in two halves (rules, then
-  region), when the user says go.
+- **The beast wastes** (levels 30 to 40, `areas/beast-wastes.txt`,
+  `design/beast-wastes-draft.md`, approved; `node sim/beast-wastes.js`):
+  25 rooms east of the city. In by the east wall (Net-Menders' Street
+  east to the Foot of the East Wall, up, then "east": the guards lower
+  you; "say rope" or "up" at the bottom hauls you back after 6 seconds;
+  room field `rope:`) or the old mines' Beast Tunnel (now dug open) and
+  the Clawed Run. War bands (`spawn: room x2 band 32`): they join each
+  other's fights, refill together, show the band level's danger color,
+  and share one band-level monster's experience and coins
+  (`combat.js` fillBand, dangerLevel, experienceFor). Salvage: "search"
+  in rooms with `search: <level>`, once an hour per character per room.
+  Sergeant Ilka Dorn (on the wall) and Mate Pavel Rusk (the Gull's
+  Promise, the campsite): two dailies, two stories (The Red Jaw is the
+  beastmen's second chapter). Menhir: the Horned Stone. Tests
+  `test/beast-wastes-rules.test.js`, `test/step9-wastes.test.js`.
 - **The mage fix** (`design/mage-fix-draft.md`): Mage Armour lasts 50
   rounds (5 minutes) and makes monsters 10% less likely to hit you; mage
   spells +25%; Thunderclap twice that again. Numbers in

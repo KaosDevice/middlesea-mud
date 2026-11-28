@@ -667,6 +667,11 @@ open here were settled region by region below):
     monster's experience and coins); the rest: "Approve, build later"
     (as drafted, with Claude's 12 additions, built in two halves after
     the mage decision).
+  - **Built (28 November 2026):** after the mage fix, on the user's
+    "start building the beast wastes". Half A: war bands, the east
+    wall's rope, "search". Half B: the region, Dorn and Rusk, the four
+    quests. Small changes while building are listed at the top of the
+    draft. Step 9 is done.
 
 ## 4. The Player Character
 

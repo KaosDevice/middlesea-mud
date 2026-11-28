@@ -71,7 +71,8 @@ class Combat {
     for (const s of spawns) {
       // A "mixed" pair shares a group: the room fills only once both are
       // gone, and rolls its set-up then.
-      const group = s.mixed ? { slots: [] } : null;
+      // A war band shares one too (its level is the room's, s.band).
+      const group = s.mixed ? { slots: [] } : s.band ? { slots: [], band: s.band } : null;
       for (let i = 0; i < s.count; i++) {
         const t = templates[s.monster];
         const slot = { template: s.monster, room: s.room, area: t.area, named: t.kind === 'named', instance: null, diedAt: null, group };
@@ -97,6 +98,7 @@ class Combat {
   // single, waiting multiples, one aggro one wait multiples"; equal odds).
   // Nothing comes back while one of the pair is still alive.
   fillGroup(group) {
+    if (group.band) return this.fillBand(group);
     const [a, b] = group.slots;
     if (a.instance || b.instance || !this.game.rooms[a.room]) return;
     const roll = this.fumbles.range(1, 3);
@@ -111,7 +113,30 @@ class Combat {
     }
   }
 
+  // A war band (approved 28 November 2026, design/beast-wastes-draft.md):
+  // all its members come back together, once none is left alive. Each one
+  // carries the band (its level and size) for danger color, pay and
+  // joining fights.
+  fillBand(group) {
+    if (group.slots.some((s) => s.instance) || !this.game.rooms[group.slots[0].room]) return;
+    const band = { level: group.band, size: group.slots.length, group };
+    for (const slot of group.slots) slot.instance = this.spawn(slot.template, slot.room, slot, { band });
+  }
+
+  // The level a monster counts as for danger color and pay: a war band
+  // member counts as its band.
+  dangerLevel(m) {
+    return m.band ? m.band.level : m.level;
+  }
+
+  // The other living members of a monster's war band.
+  bandmates(m) {
+    if (!m.band) return [];
+    return m.band.group.slots.map((s) => s.instance).filter((o) => o && o !== m && this.monsters.has(o));
+  }
+
   // opts.aggressive: this one attacks on sight, whatever its template says.
+  // opts.band: it belongs to a war band.
   spawn(templateId, roomId, slot = null, opts = {}) {
     const t = this.templates[templateId];
     const stats = R.monsterStats(t.level, t.kind);
@@ -121,7 +146,7 @@ class Combat {
       hits: stats.hits, maxHits: stats.maxHits, min: stats.min, max: stats.max,
       attack: stats.attack, defence: stats.defence, armourRed: stats.armourRed,
       speed: t.flags.includes('fast') ? 2 : 1,
-      room: roomId, target: null, slot,
+      room: roomId, target: null, slot, band: opts.band || null,
     };
     this.monsters.add(m);
     // An aggressive monster appearing next to someone attacks them (not
@@ -148,7 +173,7 @@ class Combat {
     const level = player.character.level || 1;
     const lines = this.monstersIn(roomId).map((m) => {
       const fighting = m.target ? (m.target === player ? ', fighting you' : `, fighting ${m.target.character.name}`) : '';
-      return `${danger(R.colourFor(level, m.level), cap(m.name))} is here${fighting}.`;
+      return `${danger(R.colourFor(level, this.dangerLevel(m)), cap(m.name))} is here${fighting}.`;
     });
     // Dead monsters show gray (the user's pick, 27 November 2026).
     for (const c of this.corpses.get(roomId) || []) lines.push(`${colour('grey', cap(c.name))} lies here.`);
@@ -175,13 +200,21 @@ class Combat {
     if (!f.foes.has(monster)) f.foes.set(monster, start);
     if (!monster.target) monster.target = player;
     if (!f.target) f.target = monster;
+    // War band members help each other: the rest of the band in the room
+    // joins, at the same range.
+    for (const o of this.bandmates(monster)) {
+      if (o.room !== monster.room || f.foes.has(o) || o.target) continue;
+      this.game.toRoom(o.room, `${cap(the(o.name))} joins the fight!`);
+      this.engage(player, o, band);
+    }
   }
 
   ambush(player, monster) {
     const wasFighting = this.inFight(player);
-    this.engage(player, monster, 1); // attackers on sight start at close
+    // Said first, so a war band's "joins the fight!" comes after it.
     player.send(`${colour('red', cap(monster.name))} attacks you!`);
     this.game.toRoom(player.character.room, `${cap(monster.name)} attacks ${player.character.name}!`, player);
+    this.engage(player, monster, 1); // attackers on sight start at close
     if (!wasFighting) player.fight.roundIn = 2; // a moment to react
   }
 
@@ -243,8 +276,9 @@ class Combat {
   // user's wish, 27 November 2026): what it looks like, then how tough it
   // is next to you.
   describe(player, m) {
-    const c = R.colourFor(player.character.level || 1, m.level);
-    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${R.CONSIDER[c]}.`;
+    const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
+    const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
+    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${R.CONSIDER[c]}.${band}`;
   }
 
   consider(player, word) {
@@ -834,6 +868,15 @@ class Combat {
     return item;
   }
 
+  // Experience for a kill. A war band pays, between all its members, what
+  // one monster of the band's level would (the user's pick, "One between
+  // them", 28 November 2026).
+  experienceFor(player, m) {
+    const level = player.character.level || 1;
+    if (!m.band) return R.experienceFor(level, m);
+    return Math.round(R.experienceFor(level, { level: m.band.level, kind: m.kind }) / m.band.size);
+  }
+
   monsterDies(m, killer) {
     const room = m.room;
     this.monsters.delete(m);
@@ -845,7 +888,10 @@ class Combat {
     } else {
       // What it leaves: coins (animals carry none) and any loot it rolls.
       const t = this.templates[m.template] || { loot: [] };
-      const coins = m.flags.includes('animal') ? 0 : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
+      // A war band member carries its share of one band-level monster's coins.
+      const coins = m.flags.includes('animal') ? 0
+        : m.band ? Math.floor(R.coinsFor(m.band.level, m.kind, (a, b) => this.rng.range(a, b)) / m.band.size)
+          : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
       const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
       const found = this.mastercraftedDrop(m, killer);
       if (found) items.push(found);
@@ -861,7 +907,7 @@ class Combat {
       if (p.fight && p.fight.foes.has(m)) {
         p.fight.foes.delete(m);
         if (p.fight.target === m) p.fight.target = null;
-        this.game.gainExperience(p, R.experienceFor(p.character.level || 1, m));
+        this.game.gainExperience(p, this.experienceFor(p, m));
         if (this.game.zone) this.game.zone.onKill(p, m, room);
         if (this.game.quests) this.game.quests.onKill(p, m, room);
       }

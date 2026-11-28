@@ -209,11 +209,39 @@ room: net-menders-street
 name: Net-Menders' Street
 light: normal
 terrain: city
-exits: west=harbour-road, south=kos-apothecary
+exits: west=harbour-road, south=kos-apothecary, east=east-wall-foot
 description:
   Nets hang drying from poles along both sides of the street, and old
   men and women sit mending them on upturned crates, talking in the
-  city's patois. Further east the street runs on towards Sea Square.
+  city's patois. Further east the street runs on to the foot of the
+  city's east wall.
+
+# The east wall (the beast wastes, approved 28 November 2026,
+# design/beast-wastes-draft.md). There is no gate: the guards lower you on
+# a rope ("east" on the wall, or "say rope"), and haul you back up.
+
+room: east-wall-foot
+name: The Foot of the East Wall
+light: normal
+terrain: city
+exits: west=net-menders-street, up=east-wall
+sign: The signpost reads: "EAST WALL. No gate. Guards on the wall above, up the ladder. Going over is at your own risk."
+description:
+  A cobbled yard under the east wall, which rises sheer and black above
+  the rooftops. A long ladder climbs it to the walkway at the top, and a
+  signpost stands at its foot.
+
+room: east-wall
+name: On the East Wall
+light: sunlit
+terrain: city
+exits: down=east-wall-foot
+rope: east beast-wastes/below-wall
+description:
+  The walkway along the top of the east wall, with a winch, a coil of
+  heavy rope and a brazier for the guards. To the east the beast wastes
+  spread out below: twisted black woods, broken hills, a gray shore, and
+  far off, smoke.
 
 # ---------- Shops (build step 5). Claude's draft descriptions and stock. ----------
 

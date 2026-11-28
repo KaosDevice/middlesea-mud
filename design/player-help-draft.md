@@ -284,6 +284,12 @@ Where to go, by level:
   Trainers' Row, at the top of Gate Lane: the Old Adit. Bring a light.
 - **The tribe lands** (levels 20 to 30): "travel tribes" from the near
   tundra's Tundra's Edge, round the mountains to the west.
+- **The beast wastes** (levels 30 to 40): east of the city, over the
+  wall. From West Square go east along Harbour Road and Net-Menders'
+  Street to the Foot of the East Wall, climb up, and the guards lower you
+  on a rope ("say rope" at the bottom to come back). Or walk through the
+  old mines' Beast Tunnel. Beastmen there fight in war bands of two or
+  three. (Added 28 November 2026.)
 
 Each region has a campsite to rest at and a menhir, never in the same
 place. More of the world opens up later.
