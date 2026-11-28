@@ -1,6 +1,6 @@
 # Iron Torvah MUD: handoff
 
-Updated 27 November 2026 (sixth chat), so the next chat can pick up
+Updated 28 November 2026 (seventh chat), so the next chat can pick up
 cleanly. Read this first, then the files it points to.
 
 ## The project
@@ -24,8 +24,12 @@ packages.
   the backup folder (see the routine below). Since the tribe lands, the work has been fixes from
   the user's walk-around (below). Check `git status` at the start of the
   next chat; if anything isn't committed, say so before anything else.
-- The world now: 9 area files, 106 rooms, 55 monsters, 338 items, 11 quest
-  people, 15 quests.
+- **Step 10 (screens) has begun:** the status bar (26 November) and the
+  map (28 November, design/map-draft.md: a box beside the text and a
+  "map" command, rooms you've seen with light, one area and floor at a
+  time). The GM screen is still to come.
+- The world now: 10 area files, 134 rooms, 72 monsters, 341 items, 13
+  quest people, 19 quests (the area checker prints the current counts).
 
 ## What's built since step 7, in order (25-27 November 2026)
 
@@ -318,6 +322,14 @@ the end of section 3).
   `server/combat-rules.js` (MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT,
   THUNDERCLAP_MULT). Measured: `node sim/mage-fixes.js`. Tests
   `test/mage-fix.test.js`. Mages still lose to named monsters.
+- **The map** (step 10, `design/map-draft.md`): `server/map.js` lays each
+  area out from its exits, one floor at a time, widening where two rooms
+  would share a spot (no changes to rooms or rules). A room goes on a
+  character's map (`ch.mapped`, saved) once seen with light. The status
+  data carries `map` (about 7 by 5 rooms around you) for the box beside
+  the text (`showMap` in `public/client.js`); "map" prints the whole
+  floor in plain characters. Rooms also carry `areaName` for the title.
+  Tests `test/map.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -386,7 +398,10 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Grey zone timing:** tasks give 190 of the 400 experience needed for
   level 5; the rest comes from Wilds monsters. Real playing time (target
   about 30 minutes) hasn't been measured by a person playing.
-- **Not built yet:** the beast wastes (step 9); GM
+- **Mages and named monsters:** after the mage fix, mages still win
+  almost none of their fights with named monsters (0-4%). Noted, not
+  changed.
+- **Not built yet:** the GM screen; GM
   side of appeals; bind rings; folk beliefs; factions; reputation;
   generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
@@ -404,12 +419,12 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
    including the fast start (`8cd2c88`, `cf347fc`, `8ddacd1`, `97842fc`,
    `3d4d137`, `ccb2ea4`)
 8. Quests - done (`8ccf21d`, `c8464c6`)
-9. The wider world - in progress: the gear step (`5013058`, `356e19e`),
+9. The wider world - done: the gear step (`5013058`, `356e19e`),
    the near tundra (`0d2cd8e`), darkness and the old mines (`0c24376`),
-   the tribe lands (`aba83bc`, `48669d6`) done; the beast wastes to come
-10. Screens (map, bars, hotkeys; then the GM screen). Started early: the
-    status bar with exit and quick buttons (`3b83a88`, notes 7.6); the
-    map and the GM screen are still to come
+   the tribe lands (`aba83bc`, `48669d6`), the beast wastes (`724ee9a`)
+10. Screens (map, bars, hotkeys; then the GM screen) - in progress: the
+    status bar with exit and quick buttons (`3b83a88`, notes 7.6) and the
+    map (design/map-draft.md) done; the GM screen still to come
 
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
 

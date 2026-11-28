@@ -19,6 +19,8 @@ const { Raises } = require('./raises');
 const { Stealth } = require('./stealth');
 const { Npcs, plain: plainText, readable } = require('./npcs');
 const { SKILLS } = require('./class-data');
+const { GameMap } = require('./map');
+const { YARD } = require('./zone-script');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
 const MOVE_VERBS = Object.values(SKILLS).filter((s) => s.verb && s.pool === 'stamina').map((s) => s.verb);
@@ -40,7 +42,7 @@ const SHORT_COMMANDS = [
   'kill', 'attack', 'consider', 'flee', 'numbers', 'inventory', 'equipment', 'wear', 'wield', 'hold',
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
-  'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search',
+  'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -114,6 +116,7 @@ const HELP = [
   'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands. The beast wastes are walked into: down the east wall on the guards\' rope, or through the old mines\' Beast Tunnel.',
   'say rope: at the east wall, have the guards lower you down, or haul you back up.',
   'search: search wreckage (on the beast wastes\' shore) for coins and gear, once an hour in each place.',
+  'map: a map of the rooms you have seen on this floor of the area you are in (@ is you). The web page also shows it in a box beside the text.',
   'who: see who is in the world.',
   'help (or ?): the help topics. help <topic> (or ? <topic>): one topic. help commands: this list.',
   'quit: leave the world. Your place is saved.',
@@ -158,6 +161,11 @@ class Game {
     this.raises = new Raises(this);
     this.stealth = new Stealth(this);
     this.npcs = new Npcs(this);
+    // The map (step 10): a person is a quest giver, trainer, healer or the grey zone's mentors.
+    this.map = new GameMap(this, (id) => {
+      const r = this.rooms[id];
+      return Boolean(r && (r.trainer || r.healer || id === YARD || this.quests.peopleIn(id).length));
+    });
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -234,6 +242,7 @@ class Game {
   // a room that no longer exists is moved to the starting room.
   replaceRooms(rooms, world = null) {
     this.rooms = rooms;
+    this.map.setRooms(rooms);
     if (world) {
       this.inventory.setTemplates(world.items);
       this.combat.setWorld(world.monsters, world.spawns);
@@ -344,6 +353,7 @@ class Game {
       wealth: I.shortMoney(ch.coins || 0), // the info bar's short form
       room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
+      map: this.map.box(player), // the map box (step 10)
     };
   }
 
@@ -359,6 +369,7 @@ class Game {
   // the player typed "prompt on" there (the bar shows the same numbers).
   prompt(player) {
     const ch = player.character;
+    this.map.see(player); // a room lit since you arrived goes on your map too
     this.sendStatus(player);
     const wanted = player.status ? ch.webPrompt === true : ch.prompt !== false;
     if (!isReady(ch) || !wanted || !this.players.has(ch.name.toLowerCase())) return;
@@ -402,6 +413,7 @@ class Game {
       case 'say': return this.say(player, rest);
       case 'search': return this.search(player);
       case 'who': return this.who(player);
+      case 'map': return player.send(this.map.text(player));
       case 'score': return this.score(player);
       case 'language':
       case 'languages': return this.language(player, rest);
@@ -657,6 +669,7 @@ class Game {
       dark.push('(You need a light to see here: a lantern or a torch.)');
       return player.send(dark.join('\n'));
     }
+    this.map.see(player); // seen with light: on your map (step 10)
     // Hidden players aren't seen by others.
     const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
     // A room with a sign: the signpost in its description is something you can read.

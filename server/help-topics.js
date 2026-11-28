@@ -35,6 +35,7 @@ module.exports = [
     text: [
       '"look" shows the room you\'re in: what it\'s like, the ways out, who and what is here. Walk with north, east, south, west, up and down, or n, e, s, w, u, d.',
       'Some rooms say "From here you can travel: ...". That\'s a journey to another part of the world (see Travel and the regions).',
+      'The map: the box beside the text shows the rooms around you that you\'ve seen, on the floor of the area you\'re on (you are the gold square; small triangles are ways up and down, $ a shop, * a person). "map" prints the whole floor you\'ve mapped: @ is you, ^ up, v down, % both. A room only goes on your map once you\'ve seen it with light, so dark places stay blank until you bring a torch or a lantern.',
       '"examine <thing>" (or "exa") looks closely at an item or a monster. "who" shows who else is in the world.',
     ],
   },

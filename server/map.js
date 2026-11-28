@@ -1,0 +1,233 @@
+// The map (build step 10; design/map-draft.md, approved 28 November 2026).
+// Rooms have only exits, no map positions, so each area is laid out by
+// walking its exits: north is one step up the page, up and down change the
+// floor. When a room would land on a spot already taken, the map widens at
+// that line (everything beyond moves one step further out), so paths stay
+// straight. The layout changes nothing about the rooms or the rules.
+//
+// Each character keeps the rooms they've seen with light ("mapped"). The
+// web page's box shows about 7 by 5 rooms of your floor around you; the
+// "map" command prints the whole floor you've mapped in plain characters.
+
+const FLAT = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+const ORDER = ['north', 'east', 'south', 'west', 'up', 'down'];
+
+// All the ways out of a room, the rope included (it's an up or down way).
+function exitsOf(room) {
+  const e = { ...room.exits };
+  if (room.rope && !e[room.rope.dir]) e[room.rope.dir] = room.rope.to;
+  return e;
+}
+
+// Lay out one area: { roomId: [x, y, floor] }.
+function layoutArea(rooms, ids) {
+  const inArea = new Set(ids);
+  const pos = {};
+  const taken = new Map(); // "x,y,z" -> room id
+  const key = (p) => p.join(',');
+  const rebuild = () => { taken.clear(); for (const [id, p] of Object.entries(pos)) taken.set(key(p), id); };
+  let nextX = 0;
+  for (const start of ids) {
+    if (pos[start]) continue;
+    // A separate piece of the same area goes to the right of the others.
+    pos[start] = [nextX, 0, 0];
+    taken.set(key(pos[start]), start);
+    const queue = [start];
+    while (queue.length) {
+      const id = queue.shift();
+      const exits = exitsOf(rooms[id]);
+      for (const dir of ORDER) {
+        const to = exits[dir];
+        if (!to || !inArea.has(to) || pos[to]) continue;
+        const [x, y, z] = pos[id];
+        let want;
+        if (FLAT[dir]) {
+          const [dx, dy] = FLAT[dir];
+          want = [x + dx, y + dy, z];
+          if (taken.has(key(want))) {
+            // Widen the floor at this line.
+            const axis = dx ? 0 : 1;
+            const sign = dx || dy;
+            for (const p of Object.values(pos)) {
+              if (p[2] === z && (p[axis] - want[axis]) * sign >= 0) p[axis] += sign;
+            }
+            rebuild();
+          }
+        } else {
+          want = [x, y, z + (dir === 'up' ? 1 : -1)];
+          while (taken.has(key(want))) want[0] += 1; // rare: step aside
+        }
+        pos[to] = want;
+        taken.set(key(want), to);
+        queue.push(to);
+      }
+    }
+    nextX = Math.max(...Object.values(pos).map((p) => p[0])) + 2;
+  }
+  return pos;
+}
+
+// Layouts for every area: { areaId: { roomId: [x, y, z] } }.
+function layoutWorld(rooms) {
+  const byArea = {};
+  for (const [id, r] of Object.entries(rooms)) (byArea[r.area] ||= []).push(id);
+  const out = {};
+  for (const [area, ids] of Object.entries(byArea)) out[area] = layoutArea(rooms, ids);
+  return out;
+}
+
+function floorName(z) {
+  if (z === 0) return '';
+  if (z === 1) return 'upstairs';
+  if (z > 1) return `${z} levels up`;
+  if (z === -1) return 'one level down';
+  return `${-z} levels down`;
+}
+
+// The text map's one mark per room: you, then up/down, then shop, then person.
+function textMark(cell) {
+  if (cell.you) return '@';
+  if (cell.up && cell.down) return '%';
+  if (cell.up) return '^';
+  if (cell.down) return 'v';
+  if (cell.shop) return '$';
+  if (cell.person) return '*';
+  return ' ';
+}
+
+class GameMap {
+  // isPerson(roomId): is there a quest giver, trainer, healer or mentor.
+  constructor(game, isPerson) {
+    this.game = game;
+    this.isPerson = isPerson;
+    this.setRooms(game.rooms);
+  }
+
+  setRooms(rooms) {
+    this.rooms = rooms;
+    this.layouts = layoutWorld(rooms);
+  }
+
+  mapped(ch) {
+    if (!Array.isArray(ch.mapped)) ch.mapped = [];
+    return ch.mapped;
+  }
+
+  // Put the room you're in on your map, if you can see it. True if new.
+  see(player) {
+    const ch = player.character;
+    if (!this.rooms[ch.room] || !this.game.canSee(player)) return false;
+    const list = this.mapped(ch);
+    if (list.includes(ch.room)) return false;
+    list.push(ch.room);
+    return true;
+  }
+
+  // Your floor of your area: the rooms you've mapped there, with their
+  // paths and marks, and where you are.
+  floor(player) {
+    const ch = player.character;
+    const here = this.rooms[ch.room];
+    if (!here) return null;
+    const layout = this.layouts[here.area] || {};
+    const me = layout[ch.room];
+    if (!me) return null;
+    const z = me[2];
+    const known = new Set(this.mapped(ch));
+    const cells = [];
+    for (const id of Object.keys(layout)) {
+      const p = layout[id];
+      if (p[2] !== z || !known.has(id)) continue;
+      const room = this.rooms[id];
+      const exits = exitsOf(room);
+      const links = [];
+      for (const dir of ['north', 'east', 'south', 'west']) {
+        const to = exits[dir];
+        if (!to) continue;
+        const tr = this.rooms[to];
+        if (tr.area !== room.area) { links.push({ dir, off: this.areaName(tr.area) }); continue; }
+        const tp = layout[to];
+        if (tp[2] !== z) { links.push({ dir }); continue; }
+        if (!known.has(to)) { links.push({ dir }); continue; }
+        links.push({ dir, x: tp[0], y: tp[1] });
+      }
+      cells.push({
+        id, x: p[0], y: p[1], name: room.name,
+        you: id === ch.room,
+        up: Boolean(exits.up), down: Boolean(exits.down),
+        shop: Boolean(room.shop), person: this.isPerson(id),
+        links,
+      });
+    }
+    return {
+      area: this.areaName(here.area),
+      floor: floorName(z),
+      you: { x: me[0], y: me[1] },
+      cells,
+    };
+  }
+
+  areaName(areaId) {
+    const r = Object.values(this.rooms).find((x) => x.area === areaId);
+    return (r && r.areaName) || areaId;
+  }
+
+  // The box's data: your floor, cut to about 7 by 5 rooms around you.
+  box(player, width = 7, height = 5) {
+    const f = this.floor(player);
+    if (!f) return null;
+    const hw = Math.floor(width / 2);
+    const hh = Math.floor(height / 2);
+    const near = (c) => Math.abs(c.x - f.you.x) <= hw && Math.abs(c.y - f.you.y) <= hh;
+    return { ...f, width, height, cells: f.cells.filter(near) };
+  }
+
+  // The "map" command: the whole floor you've mapped, in plain characters.
+  text(player) {
+    const f = this.floor(player);
+    if (!f) return 'You have no map of this place.';
+    const cells = f.cells.slice();
+    if (!cells.some((c) => c.you)) cells.push({ x: f.you.x, y: f.you.y, you: true, links: [], dark: true });
+    const xs = cells.map((c) => c.x);
+    const ys = cells.map((c) => c.y);
+    const x0 = Math.min(...xs) - 1;
+    const y0 = Math.min(...ys) - 1;
+    const W = (Math.max(...xs) - x0 + 1) * 4 + 3;
+    const H = (Math.max(...ys) - y0 + 1) * 2 + 1;
+    const grid = Array.from({ length: H }, () => Array(W).fill(' '));
+    const at = (x, y) => [(x - x0) * 4, (y - y0) * 2];
+    const put = (cx, cy, ch) => { if (grid[cy] && cx >= 0 && cx < W && grid[cy][cx] === ' ') grid[cy][cx] = ch; };
+    for (const c of cells) {
+      const [cx, cy] = at(c.x, c.y);
+      grid[cy][cx] = '['; grid[cy][cx + 1] = textMark(c); grid[cy][cx + 2] = ']';
+      for (const l of c.links) {
+        const straight = l.x !== undefined && ((l.dir === 'east' && l.y === c.y && l.x > c.x) || (l.dir === 'south' && l.x === c.x && l.y > c.y));
+        if (straight && l.dir === 'east') { const [tx] = at(l.x, l.y); for (let x = cx + 3; x < tx; x++) grid[cy][x] = '-'; }
+        else if (straight && l.dir === 'south') { const [, ty] = at(l.x, l.y); for (let y = cy + 1; y < ty; y++) grid[y][cx + 1] = '|'; }
+        else if (l.x === undefined) {
+          // A way on to somewhere not on your map (or another area): a
+          // short line. Other areas are listed under the map.
+          const stub = l.dir === 'east' || l.dir === 'west' ? '-' : '|';
+          if (l.dir === 'east') put(cx + 3, cy, stub);
+          if (l.dir === 'west') put(cx - 1, cy, stub);
+          if (l.dir === 'north') put(cx + 1, cy - 1, stub);
+          if (l.dir === 'south') put(cx + 1, cy + 1, stub);
+        }
+      }
+    }
+    const rows = grid.map((r) => r.join('').trimEnd());
+    while (rows.length && !rows[0].trim()) rows.shift();
+    while (rows.length && !rows[rows.length - 1].trim()) rows.pop();
+    const left = Math.min(...rows.filter((r) => r.trim()).map((r) => r.match(/^ */)[0].length));
+    const title = f.floor ? `${f.area}, ${f.floor}` : f.area;
+    const lines = [`Map: ${title}`, ...rows.map((r) => r.slice(left))];
+    lines.push('@ you  ^ up  v down  % both  $ shop  * person');
+    const off = [];
+    for (const c of cells) for (const l of c.links) if (l.off) off.push(`${l.dir[0].toUpperCase()}${l.dir.slice(1)}, from ${c.name}: to ${l.off}.`);
+    if (off.length) lines.push('Ways off this map:', ...off);
+    if (cells.some((c) => c.dark)) lines.push('(You can\'t see this room, so it isn\'t on your map yet.)');
+    return lines.join('\n');
+  }
+}
+
+module.exports = { GameMap, layoutArea, layoutWorld, exitsOf, floorName };

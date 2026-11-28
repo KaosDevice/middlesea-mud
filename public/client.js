@@ -266,6 +266,77 @@
       b.dataset.command = dir;
       exits.appendChild(b);
     }
+    showMap(s.map);
+  }
+
+  // ---------- The map box (step 10, design/map-draft.md) ----------
+  // About 7 by 5 rooms of your floor around you, drawn from the status
+  // data's "map". Rooms you haven't seen show as a short line leading off.
+  const SVG = 'http://www.w3.org/2000/svg';
+  const CELL = 30;
+  const svg = (tag, attrs, text) => {
+    const el = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const STEP = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+
+  function showMap(m) {
+    const box = $('map-box');
+    if (!m) { box.hidden = true; return; }
+    box.hidden = false;
+    $('map-title').textContent = m.floor ? `${m.area}, ${m.floor}` : m.area;
+    const draw = $('map-svg');
+    draw.textContent = '';
+    const hw = Math.floor(m.width / 2);
+    const hh = Math.floor(m.height / 2);
+    draw.setAttribute('viewBox', `0 0 ${m.width * CELL} ${m.height * CELL}`);
+    const px = (x) => (x - m.you.x + hw) * CELL + CELL / 2;
+    const py = (y) => (y - m.you.y + hh) * CELL + CELL / 2;
+    const paths = svg('g', {});
+    const rooms = svg('g', {});
+    draw.append(paths, rooms);
+    for (const c of m.cells) {
+      const x = px(c.x); const y = py(c.y);
+      for (const l of c.links) {
+        const [dx, dy] = STEP[l.dir];
+        if (l.x === undefined) {
+          // A way on to a room you haven't seen, or to another area.
+          const line = svg('line', { x1: x, y1: y, x2: x + dx * 15, y2: y + dy * 15, class: l.off ? 'path off' : 'path' });
+          if (l.off) line.appendChild(svg('title', {}, `${l.dir} to ${l.off}`));
+          paths.appendChild(line);
+          continue;
+        }
+        const tx = px(l.x); const ty = py(l.y);
+        const straight = (dx && ty === y && (tx - x) * dx > 0) || (dy && tx === x && (ty - y) * dy > 0);
+        if (straight) {
+          paths.appendChild(svg('line', { x1: x, y1: y, x2: tx, y2: ty, class: 'path' }));
+        } else {
+          // A loop that doesn't close: a bent line, out the right side first.
+          const cx = dx ? x + dx * 12 : x; const cy = dy ? y + dy * 12 : y;
+          const corner = dx ? `${cx},${ty}` : `${tx},${cy}`;
+          paths.appendChild(svg('polyline', { points: `${x},${y} ${cx},${cy} ${corner} ${tx},${ty}`, class: 'path' }));
+        }
+      }
+      const g = svg('g', {});
+      g.appendChild(svg('title', {}, c.name));
+      g.appendChild(svg('rect', { x: x - 9, y: y - 9, width: 18, height: 18, rx: 2, class: c.you ? 'room you' : 'room' }));
+      const glyph = c.shop ? '$' : c.person ? '*' : '';
+      if (glyph) g.appendChild(svg('text', { x, y: y + 1, class: c.you ? 'glyph you-glyph' : 'glyph' }, glyph));
+      // Ways up and down: small triangles at the room's right-hand corners.
+      if (c.up) g.appendChild(svg('polygon', { points: `${x + 6},${y - 7} ${x + 14},${y - 7} ${x + 10},${y - 14}`, class: 'updown' }));
+      if (c.down) g.appendChild(svg('polygon', { points: `${x + 6},${y + 7} ${x + 14},${y + 7} ${x + 10},${y + 14}`, class: 'updown' }));
+      rooms.appendChild(g);
+    }
+    if (!m.cells.some((c) => c.you)) {
+      // In the dark, in a room you haven't seen with light.
+      const x = px(m.you.x); const y = py(m.you.y);
+      const g = svg('g', {});
+      g.appendChild(svg('title', {}, 'Darkness'));
+      g.appendChild(svg('rect', { x: x - 9, y: y - 9, width: 18, height: 18, rx: 2, class: 'room dark' }));
+      rooms.appendChild(g);
+    }
   }
 
   $('status-bar').addEventListener('click', (e) => {
@@ -278,6 +349,7 @@
   function play(name) {
     $('output').textContent = '';
     $('status-bar').hidden = true;
+    $('map-box').hidden = true;
     show('game-screen');
     const url = `/api/stream?token=${encodeURIComponent(token)}&character=${encodeURIComponent(name)}`;
     stream = new EventSource(url);

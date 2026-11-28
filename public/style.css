@@ -7,7 +7,7 @@ body {
   font-family: Consolas, "Courier New", monospace;
 }
 main {
-  max-width: 900px;
+  max-width: 1150px; /* 900 before the map box (step 10) */
   margin: 0 auto;
   padding: 12px;
   display: flex;
@@ -96,6 +96,30 @@ select {
 
 #game-screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 #game-screen[hidden] { display: none; }
+#game-main { display: flex; gap: 8px; flex: 1; min-height: 0; }
+/* The map box (step 10) */
+#map-box[hidden] { display: none; }
+#map-box {
+  width: 236px;
+  flex: none;
+  align-self: flex-start;
+  padding: 6px 8px;
+  background: #1b1e22;
+  border: 1px solid #2c3036;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+#map-title { color: #e8b86a; margin-bottom: 4px; min-height: 2.4em; }
+#map-svg { display: block; width: 100%; height: auto; background: #0e0f11; border-radius: 3px; }
+#map-svg .room { fill: #2a3038; stroke: #6f7a86; stroke-width: 1; }
+#map-svg .room.you { fill: #e8b86a; stroke: #f2d49a; }
+#map-svg .room.dark { fill: none; stroke: #e8b86a; stroke-dasharray: 3 2; }
+#map-svg .path { stroke: #6f7a86; stroke-width: 2; fill: none; }
+#map-svg .off { stroke: #9cc3e6; }
+#map-svg .glyph { fill: #f2efe8; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+#map-svg .you-glyph { fill: #15171a; }
+#map-svg .updown { fill: #9cc3e6; stroke: #0e0f11; stroke-width: 1; }
+#map-key { color: #a9a49a; margin-top: 4px; line-height: 1.5; }
 #output {
   flex: 1;
   min-height: 0;

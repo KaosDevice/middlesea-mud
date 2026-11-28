@@ -489,6 +489,7 @@ function buildWorld(files, startRoom) {
       rooms[`${p.area.id}/${r.id}`] = {
         id: `${p.area.id}/${r.id}`,
         area: p.area.id,
+        areaName: p.area.name || p.area.id, // for the map's title
         name: r.name,
         light: r.light,
         terrain: r.terrain,

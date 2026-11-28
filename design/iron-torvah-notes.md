@@ -1449,6 +1449,18 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   emergency.
 - **Telnet:** later.
 - **Phones:** maybe later, not at the start.
+- **The map (step 10), 28 November 2026.** The user picked "Step 10: the
+  map". Rooms have only exits (north, east, south, west, up, down), no
+  map positions. The user's picks:
+  - Which rooms: "Rooms you've been to".
+  - Where: "Box and a map command".
+  - Markings: "You are here", "Up and down exits", "People and shops"
+    (not "Monster danger").
+  - Darkness: "Rooms you lit stay".
+  Draft: design/map-draft.md. Picks on its open questions: "Only your
+  floor", "About 7x5 around you", clicking a room "Nothing for now",
+  existing characters "Just their current room". Then "Yes, build it":
+  built the same day (server/map.js; the draft lists small differences).
 
 ### 7.3 Building and editing
 

@@ -43,7 +43,10 @@ test('status data on entering and after each command, matching the character', (
   assert.equal(w.statuses.length, 1, 'one status per reply');
   const s = w.last();
   const max = pools(w.ch);
-  assert.deepEqual(s, {
+  // The map box's data rides along too (step 10; tested in map.test.js).
+  assert.equal(s.map.area, 'West Square and the west gate');
+  const { map, ...rest } = s;
+  assert.deepEqual(rest, {
     name: 'Ana', level: 6, className: null,
     hits: w.ch.hits, maxHits: max.hits,
     stamina: w.ch.stamina, maxStamina: max.stamina,
