@@ -1716,6 +1716,19 @@ The user played the start zone and reported, in their words:
     "Keep the counts (Recommended)" (patrols unchanged) and "No
     difference (Recommended)" (an attacker looks like a waiting one).
   - **Next, separately:** measure fixes for the weak mage.
+  - **The weak mage (28 November 2026).** The user: "start work on
+    mages please". Measured with `node sim/mage-fixes.js` (why mages
+    lose, and twelve fixes and combinations). The user picked
+    "A+B+F+I": Mage Armour lasts 5 minutes and makes monsters 10% less
+    likely to hit you, mage spells +25% damage, Thunderclap double on
+    top. The user left the chance-failing test in
+    `test/skill-shortcuts.test.js` as it is ("Leave it"). Draft:
+    `design/mage-fix-draft.md`, approved ("Approve, build it", with
+    Claude's 3 additions) and built: Mage Armour 50 rounds and -10% to
+    hit you, mage spells +25% (after the Intellect bonus, before armor),
+    Thunderclap twice that again; the skills fingerprint is now
+    f19072e1237b. Mages still win almost nothing against named monsters
+    (noted in the draft, not changed).
 
 ### 7.8 How we work (27 November 2026)
 

@@ -2,22 +2,28 @@
 // war bands (two or three beastmen fighting you together), the named
 // war-chief and the quest rewards before anything is built. Every monster
 // uses the existing level-and-kind rules.
-// Usage: node sim/beast-wastes.js [fightsPerLine]
+// Usage: node sim/beast-wastes.js [fightsPerLine] [--before-mage-fix]
 //
 // How fights are modelled (SIM-ONLY assumptions by Claude, as in
 // sim/west-road-mix.js):
 //   on sight: the monsters start at close range and you haven't cast
-//     your buffs (Mage Armour, Blessing) first.
+//     your buffs (Blessing) first. Since the mage fix (28 November 2026)
+//     Mage Armour lasts 5 minutes, so a mage is taken to keep it up and
+//     has it when ambushed; --before-mage-fix measures the old mage
+//     (no Mage Armour when ambushed, the old numbers).
 //   waits: you choose when to start, buffs up, starting at a distance.
 //   A war band is one fight against all its members at once (the game
 //   already lets up to three monsters attack you together).
 // Gear: "tuned" is what the tuning assumes; "geared" is all 9 bonus slots
 // mastercrafted (sim/gear.js), as in sim/old-mines.js.
 const R = require('./rules');
-const { makeRng, fight } = require('./fight-skills');
+const { makeRng, fight, BEFORE_MAGE_FIX } = require('./fight-skills');
 const { perKill } = require('./pace');
 
-const N = Number(process.argv[2] || 600);
+const ARGS = process.argv.slice(2);
+const N = Number(ARGS.find((a) => /^\d+$/.test(a)) || 600);
+// These switches only affect mages.
+const TUNE = ARGS.includes('--before-mage-fix') ? BEFORE_MAGE_FIX : { armourUp: true };
 const CLASSES = ['warrior', 'rogue', 'scout', 'mage', 'priest:ilomadar', 'priest:krakatal', 'priest:praxas',
   'holy warrior:ilomadar', 'holy warrior:krakatal', 'holy warrior:praxas'];
 const BONUS = (T) => (T >= 35 ? 3 : T >= 20 ? 2 : T >= 10 ? 1 : 0);
@@ -50,7 +56,7 @@ function measure(pL, mL, count, kind, how, gear) {
     let w = 0, r = 0, l = 0;
     for (let i = 0; i < N; i++) {
       const ms = Array.from({ length: count }, () => monster(mL, kind));
-      const res = fight(player, ms, rng, { ...how, god });
+      const res = fight(player, ms, rng, { ...how, god, tune: TUNE });
       if (res.won) { w++; r += res.rounds; l += (res.lostPct / 100) * player.maxHits; }
     }
     const win = (100 * w) / N;
@@ -151,7 +157,7 @@ line('  war-chief (36) with 2 guards (32), geared', (() => {
     const player = R.makePlayer(cls, 40, { weapon, ...GEAR.geared(40)(cls) });
     const rng = makeRng(seed++);
     let w = 0;
-    for (let i = 0; i < N; i++) if (fight(player, [monster(36, 'named'), monster(32), monster(32)], rng, { ...WAITS, god }).won) w++;
+    for (let i = 0; i < N; i++) if (fight(player, [monster(36, 'named'), monster(32), monster(32)], rng, { ...WAITS, god, tune: TUNE }).won) w++;
     const win = (100 * w) / N; tw += win;
     if (win < low.win) Object.assign(low, { win, who: entry });
     if (cls !== 'mage' && win < lowNoMage.win) Object.assign(lowNoMage, { win, who: entry });

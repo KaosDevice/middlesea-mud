@@ -27,6 +27,13 @@ const MISFIRE_PCT = 2;
 const MONSTER_CRIT_PCT = 3;
 const SELF_INJURY = [1, 3];
 
+// The mage fix (approved 28 November 2026, design/mage-fix-draft.md):
+// while Mage Armour is up, monsters are 10% less likely to hit you; mage
+// spells do 25% more damage, and Thunderclap twice that again.
+const MAGE_ARMOUR_DODGE = 10;
+const MAGE_SPELL_MULT = 1.25;
+const THUNDERCLAP_MULT = 2;
+
 // Section 7: Will roll chance.
 function willChance(will, mod = 0) {
   return clamp(50 + 3 * (will - 10) + mod, 5, 95);
@@ -151,6 +158,7 @@ function coinsFor(level, kind, roll) {
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
   CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY,
+  MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,

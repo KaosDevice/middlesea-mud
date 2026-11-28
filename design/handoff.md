@@ -300,10 +300,15 @@ the end of section 3).
 - **Next: the beast wastes** (levels 30 to 40). The user's picks are in
   the notes ("The beast wastes"); the draft is `design/beast-wastes-draft.md`
   (`node sim/beast-wastes.js`), approved ("Approve, build later"). The
-  user picked "Fix mages first": mages win almost nothing there under
-  today's rules (its section 8), so the weak-mage piece comes first (in
-  the simulator, numbers for the user to pick), then the wastes are
-  re-measured and built in two halves (rules, then region).
+  user picked "Fix mages first"; that is done (the mage fix, below), and
+  the wastes, re-measured, wait to be built in two halves (rules, then
+  region), when the user says go.
+- **The mage fix** (`design/mage-fix-draft.md`): Mage Armour lasts 50
+  rounds (5 minutes) and makes monsters 10% less likely to hit you; mage
+  spells +25%; Thunderclap twice that again. Numbers in
+  `server/combat-rules.js` (MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT,
+  THUNDERCLAP_MULT). Measured: `node sim/mage-fixes.js`. Tests
+  `test/mage-fix.test.js`. Mages still lose to named monsters.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -515,7 +520,10 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
   - `node sim/run.js --precast --skills` (full class skills, holy
-    warriors, the four fixes) gives **c7e9389a5421**.
+    warriors, the four fixes, the mage fix) gives **f19072e1237b**.
+  - `node sim/mage-fixes.js` measures the mage fix against the numbers
+    before it; `node sim/beast-wastes.js` measures the beast wastes
+    (`--before-mage-fix` for the old mage).
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
     measures hiding; `node sim/effects.js` measures weapon effects;
     `node sim/gear.js` and `gear-tables.js` the gear list; `near-tundra.js`

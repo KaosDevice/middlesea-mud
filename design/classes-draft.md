@@ -87,7 +87,7 @@ to be simulated.
 | Level | Spell | Cost | Effect |
 |---|---|---|---|
 | 5 | Firebolt | 4 P | 3-8 + Intellect bonus, reaches far, long |
-| 5 | Mage Armour | 5 P | Blows reduced by 3 (+1 per 5 levels) for 10 rounds; instant; can be cast before a fight |
+| 5 | Mage Armour | 5 P | Blows reduced by 3 (+1 per 5 levels) for 10 rounds; instant; can be cast before a fight. **Since the mage fix (28 Nov 2026):** 50 rounds, and monsters 10% less likely to hit you; mage spells +25%, Thunderclap twice that again (`mage-fix-draft.md`) |
 | 15 | Frost grip | 5 P | 2-6 damage, and the target can't move closer for 2 rounds; reaches far, instant |
 | 25 | Thunderclap | 8 P | 2-6 to every foe fighting you; long |
 | 35 | Blink | 6 P | Step back one range band at once; instant |

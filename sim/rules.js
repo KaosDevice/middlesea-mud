@@ -35,17 +35,19 @@ const CLASSES = {
 function makePlayer(cls, level, opts = {}) {
   let c = CLASSES[cls];
   const s = { ...(opts.stats || c.stats) };
+  // opts.grow: which stats the test character raises (sim/mage-fixes.js); off by default.
+  const grow = opts.grow || c.grow;
   // User's rule: every 5 levels, raise two stats by 1 each.
   for (let i = 0; i < Math.floor(level / 5); i++) {
-    s[c.grow[(2 * i) % c.grow.length]]++;
-    s[c.grow[(2 * i + 1) % c.grow.length]]++;
+    s[grow[(2 * i) % grow.length]]++;
+    s[grow[(2 * i + 1) % grow.length]]++;
   }
   // Gear step (draft) options, all off by default so the approved runs are
   // unchanged: opts.gearStats (the stat bonus from gear, instead of the
   // assumption), opts.armour (an armour total), opts.weaponLevel (the
   // weapon's item level, instead of your level).
   const gear = opts.gearStats ?? Math.max(0, Math.floor((level - 5) / 5)) * (level >= 10 ? 1 : 0);
-  for (const k of new Set([...c.grow, 'hea'])) s[k] += gear;
+  for (const k of new Set([...grow, 'hea'])) s[k] += gear;
   const skill = Math.min(20, Math.floor(level / 2));
   const half = Math.floor(level / 2);
   const maxHits = s.str + s.hea + level;

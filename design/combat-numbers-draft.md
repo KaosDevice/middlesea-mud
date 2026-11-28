@@ -576,6 +576,12 @@ Defence; Kindle doesn't use your round. `node sim/run.js --precast
 --skills` now gives fingerprint `c7e9389a5421` (deliberately changed from
 `d40723d717a5`); the tuned run is still `77a0b5d6b593`.
 
+**Later, the mage fix (28 November 2026, `design/mage-fix-draft.md`):**
+Mage Armour lasts 50 rounds and makes monsters 10% less likely to hit
+you; mage spells +25%; Thunderclap twice that again. The skills run's
+fingerprint is now `f19072e1237b` (deliberately changed from
+`c7e9389a5421`); the tuned run is still `77a0b5d6b593`.
+
 Win % against even / yellow / red after the fixes:
 
 | Class | Level 15 | Level 25 | Level 40 |

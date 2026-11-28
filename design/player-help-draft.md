@@ -349,8 +349,9 @@ built until the user approves.
     likely; holding a shield makes it more likely.
   - **Always on** (Two weapons): nothing to type.
 - Out of a fight you can cast Mage Armour, Blessing and Mend on
-  yourself. Their effects last only a few rounds, so cast them just
-  before a fight.
+  yourself. Blessing lasts only a few rounds, so cast it just before a
+  fight. Mage Armour lasts 5 minutes, so keep it up while you explore
+  (the mage fix, 28 November 2026).
 - In a fight only Stamina comes back, slowly. Both refill after the
   fight, faster at inns and campsites.
 - New skills come at levels 15, 25 and 35. Go back to your own trainer

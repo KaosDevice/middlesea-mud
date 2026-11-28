@@ -105,3 +105,9 @@ committed) or **committed** (with the commit).
   "Always all three", zeros too, and "Wealth: 0g,0s,0c" with no coins).
   **Committed** (the commit named "Short coins in the info bar"): the
   info bar only; everything else keeps the full words.
+- 28 Nov 2026. With the mage fix: "Mages should receive a notification
+  when their mage armor flickers and dies." (It said "(Your Mage Armour
+  fades.)" before.) Picked "Warn, then end" and "Yellow": 3 rounds
+  before the end, "Your Mage Armour flickers. (3 rounds left.)", then
+  "Your Mage Armour flickers and dies.", both in yellow. **Committed**
+  (the commit named "Mage fix: longer Mage Armour, stronger spells").

@@ -100,7 +100,7 @@ module.exports = [
         '**Long spells** (Firebolt, Smite, Mend and Thunderclap) take the whole round and land at its end. A hit while you cast may spoil the spell, and the Power is spent anyway. Good Will makes that less likely; holding a shield makes it more likely.',
         '**Always on** (Two weapons): nothing to type.',
       ],
-      'Out of a fight you can cast Mage Armour, Blessing and Mend on yourself. Their effects last only a few rounds, so cast them just before a fight.',
+      'Out of a fight you can cast Mage Armour, Blessing and Mend on yourself. Blessing lasts only a few rounds, so cast it just before a fight. Mage Armour lasts 5 minutes, so keep it up while you explore.',
       'In a fight only Stamina comes back, slowly. Both refill after the fight, faster at inns and campsites.',
       'New skills come at levels 15, 25 and 35. Go back to your own trainer and type "learn <skill>": they cost 2, 6 and 12 gold towers. Your first skills are free when you join.',
     ],

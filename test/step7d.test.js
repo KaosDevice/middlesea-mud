@@ -107,7 +107,10 @@ test('firebolt: takes the round, lands at the end of it, grows with level', () =
   assert.match(out, /Your Firebolt flies!/);
   const s = R.spellAtLevel(3, 8, 5);
   assert.equal(s.max, 10);
-  assert.equal(rat.hits, 10 - (10 + R.statBonus(9)), '10 plus Intellect bonus -1');
+  // The mage fix (28 November 2026): mage spells do a quarter more, after
+  // the Intellect bonus and before armor.
+  assert.equal(R.MAGE_SPELL_MULT, 1.25);
+  assert.equal(rat.hits, 10 - Math.floor((10 + R.statBonus(9)) * R.MAGE_SPELL_MULT), '(10 plus Intellect bonus -1) x 1.25 = 11');
   assert.equal(h.ch.power, 14 - 4);
 });
 
@@ -131,15 +134,16 @@ test('starting a fight with a spell: "cast firebolt rat"', () => {
   assert.match(out, /You attack the mine rat!/);
   assert.match(out, /You begin to cast Firebolt/);
   assert.match(out, /Your Firebolt flies!/);
-  assert.equal(rat.hits, 1);
+  assert.equal(rat.hits, 10 - 11, '(10 - 1) x 1.25 = 11 (the mage fix): the rat dies');
 });
 
 test('Mage Armour: cast before a fight, wears off out of a fight, takes blows down', () => {
   const h = hero('mage');
-  assert.match(h.say('cast mage armour'), /Mage Armour: blows reduced by 4, 10 rounds/);
+  // 50 rounds since the mage fix (28 November 2026), and -10% to hit you.
+  assert.match(h.say('cast mage armour'), /Mage Armour: blows reduced by 4, -10% to hit you, 50 rounds/);
   assert.equal(h.ch.power, 9);
   h.game.tick(6);
-  assert.equal(h.player.effects.armour, 9, 'a round passes every 6 seconds out of a fight');
+  assert.equal(h.player.effects.armour, 49, 'a round passes every 6 seconds out of a fight');
   h.spawn(RAT, 0);
   h.dice.pcts.push(false, true, false); h.dice.ranges.push(4); // you miss; the rat hits for 4; no stun roll
   const before = h.ch.hits;

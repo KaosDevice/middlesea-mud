@@ -735,8 +735,10 @@ class Combat {
     const e = player.effects || {};
     const me = m.effects || {};
     const defence = this.defenceValue(ch);
-    // Evade, Dirty trick and Rebuke make it harder to hit you.
-    const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0) + (me.chill > 0 ? -20 : 0);
+    // Evade, Dirty trick, Rebuke and Mage Armour make it harder to hit you
+    // (Mage Armour's -10%: the mage fix, 28 November 2026).
+    const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0) + (me.chill > 0 ? -20 : 0)
+      + (e.armour > 0 ? -R.MAGE_ARMOUR_DODGE : 0);
     if (!this.rng.pct(R.hitChance(m.attack, defence, mod))) {
       player.send(`${name} misses you.`);
       return this.monsterCriticalMiss(m, player);

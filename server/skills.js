@@ -25,9 +25,10 @@ const { pools } = require('./characters');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
 
-// How long effects last, in rounds (the approved draft).
+// How long effects last, in rounds (the approved draft). Mage Armour lasts
+// 50 rounds, 5 minutes out of a fight (the mage fix, 28 November 2026).
 const ROUNDS = {
-  bless: 5, armour: 10, inspire: 5, stance: 5, evade: 3, kindle: 5, endure: 5,
+  bless: 5, armour: 50, inspire: 5, stance: 5, evade: 3, kindle: 5, endure: 5,
   trick: 3, rebuke: 5, frost: 2, mark: 5,
 };
 // Sim: Blessing and Mage Armour are cast on your turn and the round they
@@ -193,7 +194,7 @@ class Skills {
     const ch = player.character;
     if (id === 'mage-armour') {
       e.armour = ROUNDS.armour + (this.combat.inFight(player) ? SET_ON_TURN.armour : 0);
-      return player.send(`A shimmer of force settles around you. (Mage Armour: blows reduced by ${this.mageArmour(ch)}, 10 rounds.)`);
+      return player.send(`A shimmer of force settles around you. (Mage Armour: blows reduced by ${this.mageArmour(ch)}, -${R.MAGE_ARMOUR_DODGE}% to hit you, ${ROUNDS.armour} rounds.)`);
     }
     if (id === 'blessing') {
       e.bless = ROUNDS.bless + (this.combat.inFight(player) ? SET_ON_TURN.bless : 0);
@@ -256,7 +257,7 @@ class Skills {
         if (this.misfired(player, skill)) return true;
         player.send(`Frost grips ${combat.name(t)}!`);
         this.monsterEffects(t).frost = ROUNDS.frost;
-        this.spellDamage(player, t, 2, 6, null, skill.name);
+        this.spellDamage(player, t, 2, 6, null, skill.name, R.MAGE_SPELL_MULT);
         return true;
       }
       case 'blink': {
@@ -315,10 +316,13 @@ class Skills {
   }
 
   // Spell damage: no hit roll (as in the simulator); grows with level.
-  spellDamage(player, m, min, max, stat, name) {
+  // mult: the mage fix (28 November 2026) multiplies the roll, after the
+  // stat bonus and before the target's armor.
+  spellDamage(player, m, min, max, stat, name, mult = 1) {
     const ch = player.character;
     const s = R.spellAtLevel(min, max, ch.level || 1);
-    const dmg = Math.max(1, this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0) - m.armourRed);
+    const roll = this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0);
+    const dmg = Math.max(1, Math.floor(roll * mult) - m.armourRed);
     m.hits -= dmg;
     player.send(`Your ${name} strikes ${this.combat.name(m)}.${ch.numbers ? ` (${dmg})` : ''}`);
     if (m.hits <= 0) this.combat.monsterDies(m, player);
@@ -339,12 +343,12 @@ class Skills {
     }
     if (c.id === 'thunderclap') {
       player.send('Thunder cracks around you!');
-      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 2, 6, null, name);
+      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 2, 6, null, name, R.MAGE_SPELL_MULT * R.THUNDERCLAP_MULT);
       return;
     }
     if (!c.target || !this.combat.monsters.has(c.target) || c.target.hits <= 0) return;
     player.send(`Your ${name} flies!`);
-    if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name);
+    if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT);
     if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi', name);
   }
 
@@ -367,7 +371,13 @@ class Skills {
   tickRound(player) {
     const e = this.effects(player);
     for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) {
-      if (e[k] > 0 && --e[k] === 0) player.send(`(${WEARS_OFF[k]})`);
+      if (!(e[k] > 0)) continue;
+      e[k]--;
+      // Mage Armour warns 3 rounds before it ends, and both lines are
+      // yellow (the user's picks, 28 November 2026).
+      if (k === 'armour' && e[k] === ARMOUR_WARNING) player.send(`{yellow}Your Mage Armour flickers. (${ARMOUR_WARNING} rounds left.){/}`);
+      else if (k === 'armour' && e[k] === 0) player.send('{yellow}Your Mage Armour flickers and dies.{/}');
+      else if (e[k] === 0) player.send(`(${WEARS_OFF[k]})`);
     }
     if (player.fight) {
       for (const m of player.fight.foes.keys()) {
@@ -379,9 +389,10 @@ class Skills {
   }
 }
 
+const ARMOUR_WARNING = 3; // rounds left when Mage Armour flickers
+
 const WEARS_OFF = {
   bless: 'Your blessing fades.',
-  armour: 'Your Mage Armour fades.',
   inspire: 'Your Divine Inspiration fades.',
   stance: 'You ease out of your iron stance.',
   evade: 'You stop evading.',

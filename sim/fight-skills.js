@@ -49,8 +49,28 @@ function fight(player, monsters, rng, opts = {}) {
     //   those: 'drop' (a weapon: another lost attack) or 'injure' (tooth
     //   and claw: 1-3 damage to itself).
     critMiss: false, critMissPct: 5, dropPct: 10, misfirePct: 0,
-    monsterCritPct: 0, monsterCritMiss: false, monsterFumble: 'injure', ...(opts.tune || {}),
+    monsterCritPct: 0, monsterCritMiss: false, monsterFumble: 'injure',
+    // Mage fixes (sim/mage-fixes.js). The defaults are the game as built
+    // since the mage fix the user approved on 28 November 2026 (A+B+F+I:
+    // armourRounds 50, armourDef 10, spellMult 1.25, clapMult 2). Before
+    // it: armourRounds 11, armourDef 0, spellMult 1, clapMult 1
+    // (BEFORE_MAGE_FIX below).
+    // armourRounds - how long Mage Armour lasts (rounds).
+    // armourUp - Mage Armour already up when the fight starts, even on sight
+    //   (as if it lasted long enough to keep up between fights).
+    // armourDef - Mage Armour also makes you harder to hit (-N% to monsters' hit chance).
+    // armourExtra - extra reduction from Mage Armour on top of 3 + level/5.
+    // boltSafe - a blow can't spoil a mage's spell.
+    // spellMult - mage spell damage multiplier.
+    // blink - false: the test mage never casts Blink (a tactic, not a rule).
+    // powerPerLevel - extra Power for a mage per level (0 = Intellect + level, as built).
+    // boltCost - Firebolt's Power cost (4 as built).
+    armourRounds: 50, armourUp: false, armourDef: 10, armourExtra: 0, boltSafe: false, spellMult: 1.25, blink: true,
+    // clapMult - Thunderclap damage multiplier (on top of spellMult).
+    powerPerLevel: 0, boltCost: 4, clapMult: 2,
+    ...(opts.tune || {}),
   };
+  if (p.cls === 'mage' && T.powerPerLevel) { p.maxPower += Math.floor(T.powerPerLevel * p.level); p.power = p.maxPower; }
   let lose = 0; // your turns lost to a critical miss (and picking up a dropped weapon)
   // On one of your missed weapon blows: a critical miss?
   const fumble = () => {
@@ -67,7 +87,7 @@ function fight(player, monsters, rng, opts = {}) {
   const log = { rounds: 0, stuns: 0, spoiled: 0, crits: 0, zeroSaves: 0 };
   const fx = { bless: 0, armour: 0, inspire: 0, stance: 0, evade: 0, kindle: 0, endure: 0, endureUsed: false };
   if (opts.precast && p.cls === 'priest') fx.bless = 6;
-  if (opts.precast && p.cls === 'mage') fx.armour = 11;
+  if ((opts.precast || T.armourUp) && p.cls === 'mage') fx.armour = T.armourRounds;
   let stunned = false;
   let reloading = false;
   let opening = p.hidden;
@@ -117,9 +137,10 @@ function fight(player, monsters, rng, opts = {}) {
     }
   }
 
-  function spell(target, min, max, bonusStat) {
+  function spell(target, min, max, bonusStat, mult = 1) {
     const s = R.spellAtLevel(min, max, p.level);
-    const dmg = rng.range(s.min, s.max) + (bonusStat ? R.statBonus(p.s[bonusStat]) : 0);
+    let dmg = rng.range(s.min, s.max) + (bonusStat ? R.statBonus(p.s[bonusStat]) : 0);
+    if (p.cls === 'mage' && T.spellMult * mult !== 1) dmg = Math.floor(dmg * T.spellMult * mult);
     target.hits -= Math.max(1, dmg - target.armourRed);
   }
 
@@ -169,15 +190,15 @@ function fight(player, monsters, rng, opts = {}) {
       if (p.cls === 'scout' && has(35) && !t.fx.mark && stam(4)) { p.stam -= 4; t.fx.mark = 5; }
 
       if (p.cls === 'mage') {
-        if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = 11; }
-        else if (has(35) && t.dist === 0 && p.hits < p.maxHits / 2 && power(6)) {
+        if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; }
+        else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits / 2 && power(6)) {
           p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1);
         } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; }
         else if (has(15) && t.dist > 0 && !t.frosted && power(5)) {
           p.power -= 5; t.frosted = true;
           if (!(T.misfirePct && rng.pct(T.misfirePct))) { spell(t, 2, 6, null); t.fx.frost = 2; }
         }
-        else if (power(4)) { p.power -= 4; casting = { kind: 'firebolt', target: t }; }
+        else if (power(T.boltCost)) { p.power -= T.boltCost; casting = { kind: 'firebolt', target: t }; }
         else if (t.dist > 0) { t.dist--; }
         else playerHits(t, w, 0, 1);
       } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits / 2 && power(4)) {
@@ -245,7 +266,8 @@ function fight(player, monsters, rng, opts = {}) {
       if (m.fx.stunned) { m.fx.stunned = false; continue; }
       if (m.fx.skip > 0) { m.fx.skip--; continue; } // a critical miss
       attackers++;
-      const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0);
+      const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0)
+        + (fx.armour > 0 ? -T.armourDef : 0);
       if (!rng.pct(R.hitChance(m.attack, p.defence, mod))) {
         if (T.monsterCritMiss && rng.pct(5)) {
           m.fx.skip = 1;
@@ -256,11 +278,11 @@ function fight(player, monsters, rng, opts = {}) {
         }
         continue;
       }
-      const reduce = p.armourRed + (fx.armour > 0 ? 3 + Math.floor(p.level / 5) : 0) + (fx.stance > 0 ? 2 : 0) + (m.fx.rebuke > 0 ? 2 : 0);
+      const reduce = p.armourRed + (fx.armour > 0 ? 3 + Math.floor(p.level / 5) + T.armourExtra : 0) + (fx.stance > 0 ? 2 : 0) + (m.fx.rebuke > 0 ? 2 : 0);
       let raw = rng.range(m.min, m.max);
       if (T.monsterCritPct && rng.pct(T.monsterCritPct)) raw = Math.floor(raw * 1.5);
       const dmg = Math.max(1, raw - reduce);
-      if (casting && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casting = null; log.spoiled++; }
+      if (casting && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casting = null; log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
       if (atZero) { dead = true; break; }
       if (p.hits - dmg <= 0 && fx.endure > 0 && !fx.endureUsed) { fx.endureUsed = true; p.hits = 1; continue; }
@@ -279,7 +301,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (casting && T.misfirePct && rng.pct(T.misfirePct)) casting = null; // a misfire: Power spent, no effect
     if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) spell(casting.target, 3, 8, 'int');
     if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi');
-    if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null);
+    if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
     if (casting && casting.kind === 'mend') {
       const heal = R.spellAtLevel(4, 8, p.level);
       p.hits = Math.min(p.maxHits, p.hits + rng.range(heal.min, heal.max) + R.statBonus(p.s.spi));
@@ -309,4 +331,8 @@ function fight(player, monsters, rng, opts = {}) {
   };
 }
 
-module.exports = { makeRng, fight };
+// The mage's numbers before the mage fix (28 November 2026), for
+// comparisons: pass as opts.tune.
+const BEFORE_MAGE_FIX = { armourRounds: 11, armourDef: 0, spellMult: 1, clapMult: 1 };
+
+module.exports = { makeRng, fight, BEFORE_MAGE_FIX };

@@ -12,7 +12,7 @@ const path = require('path');
 
 const FINGERPRINTS = {
   precast: '77a0b5d6b593',        // node sim/run.js --precast
-  skills: 'c7e9389a5421',         // node sim/run.js --precast --skills
+  skills: 'f19072e1237b',         // node sim/run.js --precast --skills (the mage fix, 28 Nov 2026; was c7e9389a5421)
 };
 
 function node(args, cwd) {
