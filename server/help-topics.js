@@ -21,7 +21,7 @@ module.exports = [
       [
         'Type commands in the box at the bottom and press Enter. "look" (or "l") is always a good first step, and "help" (or just "?") lists the help topics.',
         'Most commands work by their first three letters or more: "kil rat", "att rat", "inv", "equ". If two commands start the same way ("loo" could be look or loot), type a few more letters. Commands you can\'t take back always need the whole word: quit, start over, abandon, join, raise and sell.',
-        'The bar above the command box shows how you\'re doing: Hits, Stamina, Power, experience and coins, with the exits as buttons. "prompt on" also prints the numbers in brackets after each reply, [Hits 22/22 Stamina 22/22]; "prompt off" stops that.',
+        'The bar above the command box shows how you\'re doing: Hits, Stamina, Power, experience and coins, with the exits as buttons. Coins are short there: Wealth: 2g,6s,8c is 2 gold towers, 6 silver moons and 8 copper bits. "prompt on" also prints the numbers in brackets after each reply, [Hits 22/22 Stamina 22/22]; "prompt off" stops that.',
         'The game saves as you play. "quit" leaves; you come back where you left off.',
         'At level 5 you choose a class at a trainer in West Square (see Classes and gods).',
         'If an account already has a character of level 5 or more, a new character can type "fast start" on the cot to answer a few questions and skip ahead.',

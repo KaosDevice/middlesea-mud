@@ -51,12 +51,31 @@ test('status data on entering and after each command, matching the character', (
     xp: 40, xpNext: R.experienceToNext(6),
     coins: 321,
     money: '3 gold towers, 2 silver moons, 1 copper bit',
+    wealth: 'Wealth: 3g,2s,1c',
     room: w.game.rooms['west-square/west-square'].name,
     exits: ['north', 'east', 'south', 'west', 'up', 'down'].filter((d) => w.game.rooms['west-square/west-square'].exits[d]),
   });
   // Exits are the ones "look" lists.
   const listed = /Exits: ([^.]*)\./.exec(w.say('look'))[1];
   assert.equal(w.last().exits.join(', '), listed);
+});
+
+test('the bar\'s coins are short, always all three, zeros too (27 November 2026)', () => {
+  const { shortMoney, formatMoney } = require('../server/items');
+  assert.equal(shortMoney(268), 'Wealth: 2g,6s,8c');
+  assert.equal(shortMoney(50), 'Wealth: 0g,5s,0c');
+  assert.equal(shortMoney(0), 'Wealth: 0g,0s,0c');
+  assert.equal(shortMoney(undefined), 'Wealth: 0g,0s,0c');
+  assert.equal(shortMoney(1205), 'Wealth: 12g,0s,5c');
+  // Everywhere else keeps the full words.
+  assert.equal(formatMoney(268), '2 gold towers, 6 silver moons, 8 copper bits');
+  const w = world();
+  w.ch.coins = 0;
+  w.say('look');
+  assert.equal(w.last().wealth, 'Wealth: 0g,0s,0c');
+  // The page shows the short form.
+  const client = fs.readFileSync(path.join(__dirname, '..', 'public', 'client.js'), 'utf8');
+  assert.match(client, /\$\('st-coins'\)\.textContent = s\.wealth/);
 });
 
 test('moving updates the room and exits; the top level has no xp target', () => {

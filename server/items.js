@@ -82,6 +82,13 @@ function formatMoney(bits) {
   return parts.join(', ');
 }
 
+// The info bar's short form (the user's wish, 27 November 2026: "Wealth:
+// #g,#s,#c" to save space): always all three, zeros too.
+function shortMoney(bits) {
+  const n = bits || 0;
+  return `Wealth: ${Math.floor(n / 100)}g,${Math.floor((n % 100) / 10)}s,${n % 10}c`;
+}
+
 // "2 moons 5 bits", "1 tower", "15 bits", or a plain number of bits.
 function parseMoney(text) {
   const t = String(text).trim().toLowerCase();
@@ -178,5 +185,5 @@ module.exports = {
   LIGHTS, TORCH_SECONDS, WEIGHTS, CLASS_WEIGHT, JEWELLERY_SLOTS, mayWearWeight, itemView, findBest,
   KINDS, QUALITIES, QUALITY_BONUS, ELEMENTS, EFFECT_MIN_LEVEL, BONUS_QUALITIES, EFFECT_QUALITIES, EFFECT_TEXT, ARMOUR_SLOTS, ALL_SLOTS, SLOT_NAMES, WEAPON_TYPES, SHIELDS,
   CARRY_BASE, MAX_BAGS, SHOTS_PER_SLOT,
-  formatMoney, parseMoney, slotsFor, carrySlots, weaponStats, armourValue, qualityWord,
+  formatMoney, shortMoney, parseMoney, slotsFor, carrySlots, weaponStats, armourValue, qualityWord,
 };

@@ -201,7 +201,9 @@ the end of section 3).
 - **The game screen's status bar** (notes 7.6; the user picked option 2
   of three, then "Yes, build it"): above the command box, name, level,
   room ("Darkness" when you can't see), xp toward the next level, money
-  (written as "inventory" writes it), and Hits/Stamina/Power as bars with
+  (short, "Wealth: 2g,6s,8c", always all three: `shortMoney` in
+  `server/items.js`, the user's wish of 27 November 2026; everything
+  else writes money in full), and Hits/Stamina/Power as bars with
   numbers; a button per exit (the exits "look" gives, even in the dark);
   Look, Inventory, Equipment and Help buttons that just type the command;
   up/down arrows recall earlier commands. The server sends the data as a

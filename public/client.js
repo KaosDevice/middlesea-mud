@@ -251,7 +251,7 @@
     $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}`;
     $('st-room').textContent = s.room;
     $('st-xp').textContent = s.xpNext === null ? 'Highest level' : `XP ${s.xp}/${s.xpNext}`;
-    $('st-coins').textContent = s.coins ? s.money : 'No coins';
+    $('st-coins').textContent = s.wealth; // "Wealth: 2g,6s,8c"
     const pools = $('st-pools');
     pools.textContent = '';
     pools.appendChild(pool('hits', 'Hits', s.hits, s.maxHits));

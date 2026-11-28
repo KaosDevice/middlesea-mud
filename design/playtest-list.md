@@ -15,6 +15,10 @@ committed) or **committed** (with the commit).
   British to American spelling (colour, behaviour...). The user:
   "please, but just note it for now". **Waiting** for the user to say go.
   (New text is already written in American spelling.)
+- 27 Nov 2026. "are there wandering monsters?" (no: every monster stays
+  in its room; hunters chase you when you flee, and gun-shy ones may run
+  and creep back). The user wants it noted as an idea to plan later.
+  **Waiting** for the user to say go.
 
 ## Done
 
@@ -96,3 +100,8 @@ committed) or **committed** (with the commit).
   multiples?". Measured (`sim/west-road-mix.js`), draft approved.
   **Committed** (the commit named "Mixed pairs on the western road").
   Weak mages next, separately.
+- 27 Nov 2026. ""2 gold towers, 6 silver moons, 8 copper bits" should be
+  shortened to "Wealth: #g,#s,#c" to save space in info bar" (picked
+  "Always all three", zeros too, and "Wealth: 0g,0s,0c" with no coins).
+  **Committed** (the commit named "Short coins in the info bar"): the
+  info bar only; everything else keeps the full words.

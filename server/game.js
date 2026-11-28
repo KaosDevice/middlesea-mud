@@ -326,6 +326,7 @@ class Game {
       xpNext: level >= R.LEVEL_CAP ? null : R.experienceToNext(level),
       coins: ch.coins || 0,
       money: I.formatMoney(ch.coins || 0), // as "inventory" writes it
+      wealth: I.shortMoney(ch.coins || 0), // the info bar's short form
       room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
       exits: room ? DIRECTIONS.filter((d) => room.exits[d]) : [],
     };
