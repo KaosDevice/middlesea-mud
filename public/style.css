@@ -16,6 +16,18 @@ main {
   height: 100dvh;
 }
 h1 { margin: 4px 0 12px; font-size: 1.4rem; color: #e8b86a; }
+/* Castle towers either side of the title, on the login screen only */
+#site-title { display: flex; align-items: flex-end; gap: 10px; }
+.title-tower { display: none; width: 48px; height: 64px; flex: none; }
+.title-tower.right { transform: scaleX(-1); } /* the pennant flies the other way */
+.title-tower .stone { fill: #2a3038; stroke: #e8b86a; stroke-width: 1.5; stroke-linejoin: round; }
+.title-tower .courses { stroke: #4a5460; stroke-width: 1; fill: none; }
+.title-tower .dark { fill: #0e0f11; stroke: #e8b86a; stroke-width: 1; }
+.title-tower .pole { stroke: #a9a49a; stroke-width: 1.2; }
+.title-tower .pennant { fill: #c9564a; }
+body:has(#auth-screen:not([hidden])) .title-tower { display: block; }
+body:has(#auth-screen:not([hidden])) #site-title { font-size: 2rem; margin: 18px 0 20px; letter-spacing: 0.04em; }
+body:has(#auth-screen:not([hidden])) #site-title span { padding-bottom: 4px; }
 .guide-link { margin: 16px 0 4px; font-size: 0.85rem; color: #a9a49a; }
 .guide-link a { color: #9cc3e6; }
 label { display: block; margin: 8px 0; }

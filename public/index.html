@@ -8,7 +8,32 @@
 </head>
 <body>
   <main>
-    <h1>Iron Torvah</h1>
+    <!-- The title, with a castle tower on each side on the login screen
+         (the user's request, 28 November 2026). The towers are drawn here,
+         so there's no picture file to load. -->
+    <h1 id="site-title">
+      <svg class="title-tower" viewBox="0 0 48 64" aria-hidden="true" focusable="false">
+        <!-- pennant -->
+        <line x1="24" y1="2" x2="24" y2="21" class="pole"/>
+        <path d="M24 3 L36 6.5 L24 10 Z" class="pennant"/>
+        <!-- tower with battlements -->
+        <path d="M4 28 V16 h7 v5 h4 v-5 h7 v5 h4 v-5 h7 v5 h4 v-5 h7 V28 h-4 V62 H8 V28 Z" class="stone"/>
+        <!-- stone courses -->
+        <path d="M8 36 H40 M8 46 H40 M8 55 H40 M18 28 V36 M30 36 V46 M18 46 V55 M30 55 V62" class="courses"/>
+        <!-- arched window and gate -->
+        <path d="M21 41 v-5 a3 3 0 0 1 6 0 v5 Z" class="dark"/>
+        <path d="M18 62 V54 a6 6 0 0 1 12 0 V62 Z" class="dark"/>
+      </svg>
+      <span>Iron Torvah</span>
+      <svg class="title-tower right" viewBox="0 0 48 64" aria-hidden="true" focusable="false">
+        <line x1="24" y1="2" x2="24" y2="21" class="pole"/>
+        <path d="M24 3 L36 6.5 L24 10 Z" class="pennant"/>
+        <path d="M4 28 V16 h7 v5 h4 v-5 h7 v5 h4 v-5 h7 v5 h4 v-5 h7 V28 h-4 V62 H8 V28 Z" class="stone"/>
+        <path d="M8 36 H40 M8 46 H40 M8 55 H40 M18 28 V36 M30 36 V46 M18 46 V55 M30 55 V62" class="courses"/>
+        <path d="M21 41 v-5 a3 3 0 0 1 6 0 v5 Z" class="dark"/>
+        <path d="M18 62 V54 a6 6 0 0 1 12 0 V62 Z" class="dark"/>
+      </svg>
+    </h1>
 
     <!-- Log in or make an account -->
     <section id="auth-screen">
