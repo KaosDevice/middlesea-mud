@@ -1461,6 +1461,22 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   floor", "About 7x5 around you", clicking a room "Nothing for now",
   existing characters "Just their current room". Then "Yes, build it":
   built the same day (server/map.js; the draft lists small differences).
+- **The GM screen (step 10), 28 November 2026.** The user picked "Step 10:
+  the GM screen". The user's picks:
+  - Where: "I like it's own page, have it be able to pop out." (Its own
+    page, which can open in a window of its own.)
+  - First version: "Watch and broadcast", "Spawn, give, move",
+    "Appeals" and "Edit rooms" (all four).
+  - What players see of GM actions: "Seen as the world" (what happens,
+    never a GM's name).
+  Then: "maybe we have a separate room editing piece and we can get back
+  to that, maybe a whole room and area module. go ahead and work on the
+  rest of the gm stuff though." So editing rooms moves to a later piece of
+  its own (rooms and areas); this GM screen is the other three. Draft:
+  design/gm-screen-draft.md. Picks on it: broadcast "A voice of the
+  world", spawned monsters "Stays until killed", appeal answers
+  "Unsigned". Then "Yes, build it": built the same day (server/gm.js,
+  /gm; the draft lists small differences).
 
 ### 7.3 Building and editing
 

@@ -24,10 +24,15 @@ packages.
   the backup folder (see the routine below). Since the tribe lands, the work has been fixes from
   the user's walk-around (below). Check `git status` at the start of the
   next chat; if anything isn't committed, say so before anything else.
-- **Step 10 (screens) has begun:** the status bar (26 November) and the
-  map (28 November, design/map-draft.md: a box beside the text and a
-  "map" command, rooms you've seen with light, one area and floor at a
-  time). The GM screen is still to come.
+- **Step 10 (screens) is done:** the status bar (26 November), the map
+  (28 November, design/map-draft.md: a box beside the text and a "map"
+  command, rooms you've seen with light, one area and floor at a time)
+  and the GM screen (28 November, design/gm-screen-draft.md: /gm, watch,
+  broadcast, spawn/give/move, appeals).
+- **Next agreed piece, when the user asks:** rooms and areas: editing
+  rooms (and building areas) from the GM screen, split off by the user:
+  "maybe we have a separate room editing piece and we can get back to
+  that, maybe a whole room and area module."
 - The world now: 10 area files, 134 rooms, 72 monsters, 341 items, 13
   quest people, 19 quests (the area checker prints the current counts).
 
@@ -330,6 +335,16 @@ the end of section 3).
   the text (`showMap` in `public/client.js`); "map" prints the whole
   floor in plain characters. Rooms also carry `areaName` for the title.
   Tests `test/map.test.js`.
+- **The GM screen** (step 10, `design/gm-screen-draft.md`): `/gm`
+  (`public/gm.html`, `public/gm.js`), for accounts with `"gm": true` only;
+  every `/api/gm/...` route checks (`gmAccount` in `server/index.js`).
+  `server/gm.js` (`game.gmScreen`; not `game.gm`, which is the typed
+  command) does the work: a snapshot every second over
+  `/api/gm/stream`, broadcast ("A voice carries across Iron Torvah"),
+  spawn/give/move (players see the world, never a GM's name), and
+  appeals ("appeal <words>", 3 open at most, answers delivered on
+  coming in). Saved in `data/appeals.json` and `data/gm-log.json`. Tests
+  `test/gm-screen.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -401,8 +416,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Mages and named monsters:** after the mage fix, mages still win
   almost none of their fights with named monsters (0-4%). Noted, not
   changed.
-- **Not built yet:** the GM screen; GM
-  side of appeals; bind rings; folk beliefs; factions; reputation;
+- **Not built yet:** editing rooms and building areas (the "rooms and
+  areas" piece); bind rings; folk beliefs; factions; reputation;
   generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
   used yet (anything costing credits needs the user's yes first).
@@ -422,9 +437,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 9. The wider world - done: the gear step (`5013058`, `356e19e`),
    the near tundra (`0d2cd8e`), darkness and the old mines (`0c24376`),
    the tribe lands (`aba83bc`, `48669d6`), the beast wastes (`724ee9a`)
-10. Screens (map, bars, hotkeys; then the GM screen) - in progress: the
-    status bar with exit and quick buttons (`3b83a88`, notes 7.6) and the
-    map (design/map-draft.md) done; the GM screen still to come
+10. Screens (map, bars, hotkeys; then the GM screen) - done: the status
+    bar with exit and quick buttons (`3b83a88`, notes 7.6), the map
+    (`26f8ff6`, design/map-draft.md) and the GM screen
+    (design/gm-screen-draft.md). Editing rooms and areas from the GM
+    screen comes later, as its own piece
 
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
 
@@ -596,6 +613,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   start again (save it without a byte-order mark). GM commands: `gm set`,
   `gm goto` (e.g. `proving-ground/yard`), `gm spawn`, `gm level`, `gm give`,
   `gm hide`, `gm scare`, `gm tally`. GMs can `join` any class.
+- **The GM screen:** a GM account sees a "GM screen" button in the game's
+  status bar (it pops the screen out, logged in), or open
+  `http://localhost:4000/gm` and log in. Open appeals show as a number in
+  its window title. Appeals are kept in `data/appeals.json` and GM actions
+  in `data/gm-log.json`.
 - **The user's existing characters** wake in the Grey Hall and must go
   through the zone (or `gm goto`), keeping their level and gear.
 

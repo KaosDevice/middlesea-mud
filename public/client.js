@@ -339,6 +339,12 @@
     }
   }
 
+  // The GM screen pops out into a window of its own, already logged in (the
+  // login travels after the #, which never goes to the server).
+  $('game-gm-button').addEventListener('click', () => {
+    window.open(`/gm#t=${encodeURIComponent(token)}`, 'iron-torvah-gm', 'width=1150,height=800');
+  });
+
   $('status-bar').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-command]');
     if (!b) return;
@@ -370,6 +376,7 @@
       const data = await post(path, { name: $('auth-name').value, password: $('auth-password').value });
       token = data.token;
       accountName = data.account;
+      $('game-gm-button').hidden = !data.gm; // GM accounts only
       $('auth-password').value = '';
       showCharacters(data);
     } catch (err) {

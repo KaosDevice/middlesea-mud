@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iron Torvah: GM screen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="gm-page">
+  <!-- The GM screen (build step 10, design/gm-screen-draft.md). Data and
+       actions come from /api/gm/..., which only answer GM accounts. -->
+  <main class="gm-main">
+    <h1>Iron Torvah: GM screen</h1>
+
+    <section id="gm-login">
+      <form id="gm-login-form" autocomplete="on">
+        <label>Login name <input id="gm-name" name="username" autocomplete="username" required></label>
+        <label>Password <input id="gm-password" name="password" type="password" autocomplete="current-password" required></label>
+        <div class="buttons"><button type="submit">Log in</button></div>
+      </form>
+      <p class="error" id="gm-login-error" role="alert"></p>
+    </section>
+
+    <section id="gm-screen" hidden>
+      <div class="gm-top">
+        <span id="gm-online"></span>
+        <span id="gm-uptime"></span>
+        <span id="gm-appeal-count"></span>
+        <span id="gm-result" role="status"></span>
+      </div>
+
+      <div class="gm-grid">
+        <div class="gm-col">
+          <section class="gm-box">
+            <h2>Players</h2>
+            <table id="gm-players">
+              <thead><tr><th>Name</th><th>Level</th><th>Where</th><th>Hits</th><th>Doing</th><th>Idle</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="hint" id="gm-nobody">Nobody is in the world.</p>
+          </section>
+
+          <section class="gm-box" id="gm-detail-box" hidden>
+            <h2 id="gm-detail-name"></h2>
+            <pre id="gm-detail"></pre>
+          </section>
+
+          <section class="gm-box">
+            <h2>Appeals</h2>
+            <div id="gm-appeals"></div>
+            <p class="hint" id="gm-no-appeals">No open appeals.</p>
+          </section>
+
+          <section class="gm-box">
+            <h2>Recent actions</h2>
+            <ul id="gm-log"></ul>
+          </section>
+        </div>
+
+        <div class="gm-col">
+          <section class="gm-box">
+            <h2>Broadcast</h2>
+            <form id="gm-broadcast" class="gm-form">
+              <input id="gm-broadcast-text" maxlength="300" placeholder="A message for everyone" required>
+              <button type="submit">Send to everyone</button>
+            </form>
+          </section>
+
+          <section class="gm-box">
+            <h2>Spawn a monster</h2>
+            <form id="gm-spawn" class="gm-form">
+              <label>Monster <select id="gm-spawn-monster" required></select></label>
+              <label>Where <select id="gm-spawn-where" required></select></label>
+              <button type="submit">Spawn</button>
+            </form>
+          </section>
+
+          <section class="gm-box">
+            <h2>Give an item</h2>
+            <form id="gm-give" class="gm-form">
+              <label>Player <select id="gm-give-player" class="gm-player-pick" required></select></label>
+              <label>Item <select id="gm-give-item" required></select></label>
+              <label>Count (ammunition) <input id="gm-give-count" type="number" min="1" value="10"></label>
+              <button type="submit">Give</button>
+            </form>
+          </section>
+
+          <section class="gm-box">
+            <h2>Move a player</h2>
+            <form id="gm-move" class="gm-form">
+              <label>Player <select id="gm-move-player" class="gm-player-pick" required></select></label>
+              <label>To <select id="gm-move-room" required></select></label>
+              <button type="submit">Move</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/gm.js"></script>
+</body>
+</html>

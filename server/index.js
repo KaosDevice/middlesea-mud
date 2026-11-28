@@ -35,6 +35,10 @@ const PUBLIC_FILES = {
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/client.js': ['client.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
+  // The GM screen (step 10, design/gm-screen-draft.md). The page itself is
+  // harmless; its data and actions are for GM accounts only (gmAccount).
+  '/gm': ['gm.html', 'text/html; charset=utf-8'],
+  '/gm.js': ['gm.js', 'text/javascript; charset=utf-8'],
 };
 const MAX_BODY = 10 * 1024;
 
@@ -142,7 +146,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       const account = accounts.login(name, password);
       if (!account) return json(res, 401, { error: 'Wrong login name or password.' });
       return json(res, 200, {
-        token: newSession(account), account: account.name, characters: characterList(account), needSetup: needSetup(account),
+        token: newSession(account), account: account.name, characters: characterList(account), needSetup: needSetup(account), gm: Boolean(account.gm),
       });
     }
 
@@ -159,7 +163,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
     if (route === 'POST /api/login-state') {
       const { token } = await readBody(req);
       const account = accounts.load(sessionFor(token).accountKey);
-      return json(res, 200, { account: account.name, characters: characterList(account), needSetup: needSetup(account) });
+      return json(res, 200, { account: account.name, characters: characterList(account), needSetup: needSetup(account), gm: Boolean(account.gm) });
     }
 
     if (route === 'POST /api/characters/setup') {
@@ -202,7 +206,45 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       return json(res, 200, { ok: true });
     }
 
+    if (url.pathname.startsWith('/api/gm/')) return gmApi(req, res, url, route);
+
     return json(res, 404, { error: 'Not found.' });
+  }
+
+  // ---------- The GM screen (step 10) ----------
+  // Every GM request checks the account is a GM, not just the page.
+  const gmAccount = (token) => {
+    const account = accounts.load(sessionFor(token).accountKey);
+    if (!account || !account.gm) throw new GameError('This page is for GMs.');
+    return account;
+  };
+
+  async function gmApi(req, res, url, route) {
+    if (route === 'GET /api/gm/stream') {
+      gmAccount(url.searchParams.get('token'));
+      res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
+      const push = () => res.write(`data: ${JSON.stringify(game.gmScreen.snapshot())}\n\n`);
+      push();
+      const every = setInterval(push, 1000);
+      req.on('close', () => clearInterval(every));
+      return undefined;
+    }
+    if (req.method !== 'POST') return json(res, 404, { error: 'Not found.' });
+    const body = await readBody(req);
+    const gm = gmAccount(body.token);
+    const done = (text) => json(res, 200, { ok: true, text });
+    switch (url.pathname) {
+      case '/api/gm/check': return json(res, 200, { ok: true, account: gm.name });
+      case '/api/gm/lists': return json(res, 200, game.gmScreen.lists());
+      case '/api/gm/player': return json(res, 200, game.gmScreen.detail(body.name));
+      case '/api/gm/broadcast': return done(game.gmScreen.broadcast(gm.name, body.text));
+      case '/api/gm/spawn': return done(game.gmScreen.spawn(gm.name, body.monster, { room: body.room, player: body.player }));
+      case '/api/gm/give': return done(game.gmScreen.give(gm.name, body.player, body.item, body.count));
+      case '/api/gm/move': return done(game.gmScreen.move(gm.name, body.player, body.room));
+      case '/api/gm/answer': return done(game.gmScreen.answer(gm.name, body.id, body.text));
+      case '/api/gm/close': return done(game.gmScreen.close(gm.name, body.id));
+      default: return json(res, 404, { error: 'Not found.' });
+    }
   }
 
   const server = http.createServer(async (req, res) => {

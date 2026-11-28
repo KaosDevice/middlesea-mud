@@ -152,11 +152,12 @@ module.exports = [
   {
     id: 'death',
     title: 'Death and menhirs',
-    words: ['death', 'dying', 'menhir', 'corpse', 'recover'],
+    words: ['death', 'dying', 'menhir', 'corpse', 'recover', 'appeal', 'stuck'],
     text: [
       'If your Hits run out, you die, and wake beside the nearest menhir, one of the old standing stones that people and animals keep well away from, with a quarter of your Hits.',
       'Everything you were carrying, coins too, stays on your corpse where you fell; what you were wearing comes with you. Your corpse never rots, and only you can loot it: go back and type "loot". If you can\'t get back, "recover" carries your corpse to West Square, once an hour.',
       'For 30 minutes after dying (real time, whether you\'re playing or not) you earn half experience.',
+      'Stuck? If something has gone wrong that "recover" can\'t fix (your corpse is somewhere you can\'t reach, or something looks like a bug), type "appeal" and say what\'s wrong: "appeal my corpse is under the ice". A GM will answer when they can; if you\'re not playing then, you\'ll see the answer when you next come in. "appeal" on its own shows your open appeals.',
     ],
   },
   {

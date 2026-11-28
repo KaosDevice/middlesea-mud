@@ -234,6 +234,14 @@ only you can loot it: go back and type "loot". If you can't get back,
 For 30 minutes after dying (real time, whether you're playing or not)
 you earn half experience.
 
+Stuck? If something has gone wrong that "recover" can't fix (your corpse
+is somewhere you can't reach, or something looks like a bug), type
+"appeal" and say what's wrong: "appeal my corpse is under the ice". A GM
+will answer when they can; if you're not playing then, you'll see the
+answer when you next come in. "appeal" on its own shows your open
+appeals. (Added 28 November 2026 with the GM screen; found by "help
+appeal" and "help stuck" too.)
+
 ### 9. Healing and resting
 
 Hits, Stamina and Power come back by themselves over time, three times

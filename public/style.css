@@ -157,5 +157,34 @@ select {
 .status-quick { margin-left: auto; display: flex; gap: 6px; }
 #status-bar button { min-height: 30px; padding: 3px 10px; font-size: 0.85rem; }
 .status-none { color: #6f6b64; }
+/* The GM screen (/gm, step 10) */
+.gm-main { max-width: 1300px; height: auto; display: block; }
+.gm-top { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; margin-bottom: 10px; color: #a9a49a; }
+.gm-alert { color: #f0d060; font-weight: bold; }
+.gm-ok { color: #7fcf7f; }
+.gm-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+.gm-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.gm-box { padding: 8px 10px; background: #1b1e22; border: 1px solid #2c3036; border-radius: 4px; }
+.gm-box h2 { font-size: 1rem; color: #e8b86a; margin: 0 0 8px; }
+.gm-box pre { white-space: pre-wrap; font: inherit; margin: 0; }
+#gm-players { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+#gm-players th, #gm-players td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #2c3036; vertical-align: middle; }
+#gm-players th { color: #a9a49a; font-weight: normal; }
+#gm-players .bar { display: inline-block; vertical-align: middle; width: 60px; height: 8px; background: #0e0f11; border: 1px solid #2c3036; border-radius: 4px; overflow: hidden; }
+#gm-players .fill { display: block; height: 100%; background: #c9564a; }
+.gm-link { background: none; padding: 0; min-height: 0; color: #9cc3e6; text-decoration: underline; }
+.gm-link:hover { background: none; color: #c3dcf2; }
+.gm-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+.gm-form label { margin: 0; }
+.gm-form select, .gm-form input { max-width: 100%; margin: 2px 0 0; }
+.gm-form select { display: block; width: 100%; }
+.gm-form label:has(select) { flex: 1 1 100%; }
+.gm-form input { flex: 1; min-width: 160px; padding: 6px; }
+.gm-form button { min-height: 34px; padding: 4px 12px; }
+.gm-appeal { padding: 6px 0; border-bottom: 1px solid #2c3036; }
+.gm-appeal:last-child { border-bottom: 0; }
+.gm-appeal .gm-form { margin-top: 4px; }
+#gm-log { margin: 0; padding-left: 18px; font-size: 0.85rem; color: #a9a49a; }
+#game-gm-button[hidden] { display: none; }
 #command-form { display: flex; gap: 8px; margin-top: 8px; }
 #command-form input { max-width: none; margin: 0; flex: 1; }

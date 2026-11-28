@@ -20,6 +20,7 @@ const { Stealth } = require('./stealth');
 const { Npcs, plain: plainText, readable } = require('./npcs');
 const { SKILLS } = require('./class-data');
 const { GameMap } = require('./map');
+const { Gm } = require('./gm');
 const { YARD } = require('./zone-script');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
@@ -42,7 +43,7 @@ const SHORT_COMMANDS = [
   'kill', 'attack', 'consider', 'flee', 'numbers', 'inventory', 'equipment', 'wear', 'wield', 'hold',
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
-  'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map',
+  'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -117,6 +118,7 @@ const HELP = [
   'say rope: at the east wall, have the guards lower you down, or haul you back up.',
   'search: search wreckage (on the beast wastes\' shore) for coins and gear, once an hour in each place.',
   'map: a map of the rooms you have seen on this floor of the area you are in (@ is you). The web page also shows it in a box beside the text.',
+  'appeal <what\'s wrong>: ask the GMs for help when you\'re stuck (a stuck corpse, a bug). appeal on its own shows yours and any answers.',
   'who: see who is in the world.',
   'help (or ?): the help topics. help <topic> (or ? <topic>): one topic. help commands: this list.',
   'quit: leave the world. Your place is saved.',
@@ -166,6 +168,8 @@ class Game {
       const r = this.rooms[id];
       return Boolean(r && (r.trainer || r.healer || id === YARD || this.quests.peopleIn(id).length));
     });
+    // The GM screen's game side and players' appeals (step 10).
+    this.gmScreen = new Gm(this, accounts.store, clock);
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -225,7 +229,7 @@ class Game {
     this.inventory.giveKit(character, this.kit);
     // The grey zone: waking on a cot, or older characters sent through it.
     const zoneLines = this.zone.onEnter({ character, account });
-    const player = { account, character, send, close, status, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0 };
+    const player = { account, character, send, close, status, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0, lastCommand: this.clock().getTime() };
     this.players.set(key, player);
     this.save(player);
     if (!old) this.toRoom(character.room, `${character.name} appears.`, player);
@@ -234,6 +238,7 @@ class Game {
     // Stat raises waiting to be spent, including older characters' back pay.
     for (const line of this.raises.scoreLines(character)) send(line);
     this.look(player);
+    this.gmScreen.deliver(character.name); // answers to appeals sent while away
     this.prompt(player);
     return player;
   }
@@ -383,6 +388,7 @@ class Game {
   command(player, line) {
     const text = String(line || '').trim();
     if (!text) return;
+    player.lastCommand = this.clock().getTime(); // the GM screen's Idle column
     this.runCommand(player, text);
     this.prompt(player);
   }
@@ -414,6 +420,7 @@ class Game {
       case 'search': return this.search(player);
       case 'who': return this.who(player);
       case 'map': return player.send(this.map.text(player));
+      case 'appeal': return this.gmScreen.appeal(player, rest);
       case 'score': return this.score(player);
       case 'language':
       case 'languages': return this.language(player, rest);
