@@ -31,12 +31,36 @@ module.exports = [
   {
     id: 'moving',
     title: 'Looking and moving',
-    words: ['look', 'move', 'exits', 'map'],
+    words: ['look', 'move', 'exits'],
     text: [
       '"look" shows the room you\'re in: what it\'s like, the ways out, who and what is here. Walk with north, east, south, west, up and down, or n, e, s, w, u, d.',
       'Some rooms say "From here you can travel: ...". That\'s a journey to another part of the world (see Travel and the regions).',
-      'The map: the box beside the text shows the rooms around you that you\'ve seen, on the floor of the area you\'re on (you are the gold square; small triangles are ways up and down, $ a shop, * a person). "map" prints the whole floor you\'ve mapped: @ is you, ^ up, v down, % both. A room only goes on your map once you\'ve seen it with light, so dark places stay blank until you bring a torch or a lantern.',
+      'The box beside the text is your map, and "map" prints it (see The map).',
       '"examine <thing>" (or "exa") looks closely at an item or a monster. "who" shows who else is in the world.',
+    ],
+  },
+  {
+    id: 'map',
+    title: 'The map',
+    words: ['map', 'maps', 'mapping'],
+    text: [
+      'You draw your own map as you go. A room goes on it the first time you see it **with light**, and your map is kept with your character.',
+      'The map shows one area at a time (West Square, the old mines, the beast wastes...) and one floor at a time. Going up or down a stair, ladder or shaft moves you to another floor; walking into another area starts that area\'s map.',
+      '**The box** beside the game text shows the rooms around you, about seven across and five down, and moves with you:',
+      [
+        'The gold square is you.',
+        'A small triangle on a room\'s corner is a way up (top) or down (bottom).',
+        '$ is a shop or a trader. * is a person: someone with work for you, a trainer or a healer.',
+        'Lines are paths between rooms. A short line leading off a room is a way you haven\'t explored yet; a blue one leads into another area.',
+        'Hold the mouse over a room to see its name.',
+      ],
+      '**"map"** prints the whole floor you\'ve mapped, in plain letters:',
+      [
+        '[@] is you, [^] a way up, [v] a way down, [%] both, [$] a shop, [*] a person, [ ] any other room.',
+        'Under the map it lists the ways off it into other areas, such as "North, from Gate Lane: to The old mines."',
+      ],
+      'The map is a sketch, not a survey. Some paths are drawn longer than others so that rooms don\'t sit on top of each other; a longer line doesn\'t mean a longer walk. Where a path loops round and doesn\'t quite meet up, the box draws a bent line and the printed map leaves it out.',
+      '**In the dark** your map stays as it was: you show as a dashed outline (the printed map says the room isn\'t on your map yet), and the room only goes on your map once you see it with a torch or a lantern (see Darkness and lights).',
     ],
   },
   {

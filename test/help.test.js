@@ -32,10 +32,10 @@ function world({ gm = false, at = 'west-square/west-square' } = {}) {
   return { ...made, player, ch, say };
 }
 
-test('the 16 approved topics, in order, each with words to find it by', () => {
-  // "Using skills and spells" added 27 November 2026.
+test('the 17 approved topics, in order, each with words to find it by', () => {
+  // "Using skills and spells" added 27 November 2026; "The map" 28 November.
   assert.deepEqual(H.TOPICS.map((t) => t.title), [
-    'Starting out', 'Looking and moving', 'Talking, people and quests', 'Fighting', 'Classes and gods',
+    'Starting out', 'Looking and moving', 'The map', 'Talking, people and quests', 'Fighting', 'Classes and gods',
     'Using skills and spells', 'Ancestries and languages', 'Stats and raises', 'Death and menhirs', 'Healing and resting', 'Darkness and lights',
     'Gear', 'Money and shops', 'Barter', 'Travel and the regions', 'Hiding and sneaking',
   ]);
@@ -58,7 +58,8 @@ test('"help" lists the topics; "help <topic>" shows each one, by its id or any o
     assert.doesNotMatch(out, /\*\*/, 'no bold markers in the game');
   }
   assert.match(w.say('help HIDE'), /^HIDING AND SNEAKING/);
-  assert.match(w.say('help dragons'), /No help on "dragons"\. Topics: start, moving/);
+  assert.match(w.say('help dragons'), /No help on "dragons"\. Topics: start, moving, map/);
+  assert.match(w.say('help map'), /^THE MAP\n/);
 });
 
 test('"help commands" is the full list, with the drink and shop lines brought up to date', () => {
