@@ -1451,6 +1451,36 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   cleanse", "cast cleanse me" or "cast cleanse <player here>"; instant,
   uses your action in a fight, also out of one); "Build first, back up
   later". Half B built, so poison is done.
+- **Burning (29 November 2026), being drafted** (`design/burning-draft.md`).
+  The user asked "do we have burning damage rules in place?" (Claude:
+  only players burning monsters, with fire weapons and Kindle; "weak to
+  fire" doesn't count for Kindle or Firebolt). Then: "make kindle and
+  firebolt count weakness, let's have a damage over time ticking damage
+  from flame attacks from monsters be ready to go and have a burning
+  condition. draft it please." Measured with `sim/burning.js` (in the
+  draft). Picked: weakness "Double, like weapons (Recommended)";
+  burning "10% of hits, 3 rounds (Recommended)" (1 to 2 + level/10 a
+  round); putting it out "A 'roll' command (Recommended)" (always works;
+  uses your action in a fight; plus the temple's "heal" and "gm heal").
+  Asked whether "resists fire" counts for Kindle and Firebolt, the user
+  answered: "maybe another spell called Frost Dart or Frost Barb?"
+  Offered again, the user picked "Yes, plus a frost spell" (resists
+  fire counts for Kindle and Firebolt, so they do nothing to the hound
+  of the Hunger), "Frost Dart", and "Firebolt in frost, level 5
+  (Recommended)" (3-8 frost plus Intellect, takes the round, reaches
+  far, 4 Power, learned at 5; frost weakness and resistance count for
+  it the same way). Flame attacks now: "None, plus a GM test one
+  (Recommended)" (a fire imp in the proving ground). Then: burning "Yes,
+  like venom (Recommended)" (it can kill); Frost grip "Yes, damage only
+  (Recommended)" (its damage follows the frost rules, its hold still
+  works); "Yes, build half A (Recommended)" (half A: Kindle, Firebolt
+  and Frost grip counting weakness and resistance, plus Frost Dart;
+  half B: burning, "roll", the fire imp). Asked the color for burning,
+  the user answered: "Orange? Do we have orange?" (not yet; offered
+  again before half B). Half A built. Open: burning's color; the
+  go-ahead for half B.
+  The user's message when it catches: "You're on fire! Maybe rolling
+  will help!"
 
 ## 7. Running it
 

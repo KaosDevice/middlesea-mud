@@ -164,7 +164,7 @@ test('Smite (a priest\'s spell) is unchanged', () => {
 test('the spell list and "help skills" tell the new numbers', () => {
   assert.match(SKILLS['mage-armour'].effect, /10% less likely to hit you, for 50 rounds \(5 minutes\)/);
   assert.match(SKILLS.firebolt.effect, /a quarter more on top/);
-  assert.match(SKILLS['frost-grip'].effect, /^2-7 damage/);
+  assert.match(SKILLS['frost-grip'].effect, /^2-7 frost damage/); // "frost": design/burning-draft.md
   assert.match(SKILLS.thunderclap.effect, /^5-15 damage to every foe/);
   const h = hero('mage');
   assert.match(h.say('help skills'), /Mage Armour lasts 5 minutes, so keep it up while you explore\./);

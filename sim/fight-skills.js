@@ -93,6 +93,15 @@ function fight(player, monsters, rng, opts = {}) {
   let venom = 0;
   let numb = 0;
   const NUMB = () => (numb > 0 ? -PO.toHit : 0);
+  // Burning (draft, design/burning-draft.md; sim/burning.js), off unless
+  // opts.burn = { chance, rounds, min, max }: a landed blow sets you alight
+  // on chance% (a new flame restarts the timer); each round's end burns
+  // min-max Hits. It can kill. Separate from poison.
+  const BU = opts.burn || null;
+  let burning = 0;
+  // Fire weakness for Kindle and Firebolt (draft): opts.fire = 'weak'
+  // (double) or 'resist' (none), or a number to multiply by; off unless given.
+  const FIRE = typeof opts.fire === 'number' ? opts.fire : opts.fire === 'weak' ? 2 : opts.fire === 'resist' ? 0 : 1;
   let poisonDeath = false;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
   const log = { rounds: 0, stuns: 0, spoiled: 0, crits: 0, zeroSaves: 0 };
@@ -123,7 +132,7 @@ function fight(player, monsters, rng, opts = {}) {
     dmg = Math.floor(dmg * mult);
     const critExtra = ((weapon.crit && p.cls === 'rogue') ? weapon.crit : 0) + (extra.critExtra || 0);
     if (rng.pct(R.critChance(p.s.dex, critExtra))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
-    if (fx.kindle > 0) dmg += rng.range(1, 3);
+    if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
     if (target.fx.mark > 0) dmg += 2;
     target.hits -= Math.max(1, dmg - target.armourRed);
     if (E && weapon === p.weapon) element(target);
@@ -162,7 +171,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (rng.pct(ch)) {
       let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) / 2) + p.skillDmg;
       if (rng.pct(R.critChance(p.s.dex, 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
-      if (fx.kindle > 0) dmg += rng.range(1, 3);
+      if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
       if (t.fx.mark > 0) dmg += 2;
       t.hits -= Math.max(1, dmg - t.armourRed);
     } else fumble();
@@ -296,6 +305,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (casting && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casting = null; log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
       if (atZero) { dead = true; break; }
+      if (BU && rng.pct(BU.chance)) burning = BU.rounds;
       if (PO && rng.pct(PO.chance)) { if (PO.kind === 'numbing') numb = PO.rounds; else venom = PO.rounds; }
       if (p.hits - dmg <= 0 && fx.endure > 0 && !fx.endureUsed) { fx.endureUsed = true; p.hits = 1; continue; }
       p.hits -= dmg;
@@ -311,7 +321,10 @@ function fight(player, monsters, rng, opts = {}) {
 
     // --- End of round ---
     if (casting && T.misfirePct && rng.pct(T.misfirePct)) casting = null; // a misfire: Power spent, no effect
-    if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) spell(casting.target, 3, 8, 'int');
+    if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) {
+      if (FIRE === 1) spell(casting.target, 3, 8, 'int');
+      else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
+    }
     if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi');
     if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
     if (casting && casting.kind === 'mend') {
@@ -320,6 +333,11 @@ function fight(player, monsters, rng, opts = {}) {
       if (p.hits > 0) atZero = false;
     }
     if (numb > 0) numb--;
+    if (BU && burning > 0) {
+      burning--;
+      p.hits -= rng.range(BU.min, BU.max);
+      if (p.hits <= 0) { dead = true; poisonDeath = true; break; }
+    }
     if (PO && venom > 0) {
       venom--;
       p.hits -= PO.perRound;
@@ -349,6 +367,7 @@ function fight(player, monsters, rng, opts = {}) {
     // Poison (sim/poison.js): rounds of venom still to run after the fight,
     // and whether venom itself struck the killing blow.
     venomLeft: venom,
+    burningLeft: burning,
     poisonDeath,
   };
 }

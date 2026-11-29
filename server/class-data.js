@@ -28,9 +28,11 @@ const SKILLS = {
   'aimed-shot': { name: 'Aimed shot', pool: 'stamina', amount: 3, verb: 'aim', timing: 'next', effect: 'Your next ranged attack is +15% to hit.' },
   'quick-shot': { name: 'Quick shot', pool: 'stamina', amount: 5, verb: 'quickshot', timing: 'next', effect: 'A second bow shot this round. Once per fight.' },
   'mark-prey': { name: 'Mark prey', pool: 'stamina', amount: 4, verb: 'mark', timing: 'free', effect: 'Your attacks on the target do +2 damage for 5 rounds.' },
-  firebolt: { name: 'Firebolt', pool: 'power', amount: 4, verb: 'firebolt', timing: 'long', effect: '3-8 fire damage plus your Intellect bonus, and a quarter more on top. Reaches far; takes the round to cast.' },
+  firebolt: { name: 'Firebolt', pool: 'power', amount: 4, verb: 'firebolt', timing: 'long', effect: '3-8 fire damage plus your Intellect bonus, and a quarter more on top. Double against monsters weak to fire; nothing against those that resist it. Reaches far; takes the round to cast.' },
+  // The user's idea and picks, 29 November 2026 (design/burning-draft.md).
+  'frost-dart': { name: 'Frost Dart', pool: 'power', amount: 4, verb: 'dart', timing: 'long', effect: '3-8 frost damage plus your Intellect bonus, and a quarter more on top. Double against monsters weak to frost; nothing against those that resist it. Reaches far; takes the round to cast.' },
   'mage-armour': { name: 'Mage Armour', pool: 'power', amount: 5, verb: 'armour', timing: 'action', precast: true, effect: 'Blows against you are reduced by 3 (+1 per 5 levels), and monsters are 10% less likely to hit you, for 50 rounds (5 minutes). Instant; can be cast before a fight.' },
-  'frost-grip': { name: 'Frost grip', pool: 'power', amount: 5, verb: 'frost', timing: 'action', effect: '2-7 damage, and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
+  'frost-grip': { name: 'Frost grip', pool: 'power', amount: 5, verb: 'frost', timing: 'action', effect: '2-7 frost damage (double against monsters weak to frost, none against those that resist it), and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
   thunderclap: { name: 'Thunderclap', pool: 'power', amount: 8, verb: 'thunderclap', timing: 'long', effect: '5-15 damage to every foe fighting you. Takes the round to cast.' },
   blink: { name: 'Blink', pool: 'power', amount: 6, verb: 'blink', timing: 'action', effect: 'Step back one range band at once. Instant.' },
   mend: { name: 'Mend', pool: 'power', amount: 4, verb: 'mend', timing: 'long', precast: true, effect: 'Heal 4-8 Hits plus your Spirit bonus. Touch; takes the round to cast.' },
@@ -41,7 +43,7 @@ const SKILLS = {
   cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing) on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
   // The gods' gifts.
   endure: { name: 'Endure', pool: 'power', amount: 4, verb: 'endure', timing: 'action', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
-  kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit. Doesn\'t use your round.' },
+  kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit (double against monsters weak to fire, none against those that resist it). Doesn\'t use your round.' },
   rebuke: { name: 'Rebuke', pool: 'power', amount: 4, verb: 'rebuke', timing: 'action', effect: 'Your target is -10% to hit and does 2 less damage for 5 rounds. Instant.' },
 };
 // The cost as words, e.g. "4 Stamina".
@@ -72,7 +74,7 @@ const CLASSES = {
   },
   mage: {
     name: 'mage', trainer: 'Velimir Orlov', caster: 'arcane', god: false,
-    skills: [[5, 'firebolt'], [5, 'mage-armour'], [15, 'frost-grip'], [25, 'thunderclap'], [35, 'blink']],
+    skills: [[5, 'firebolt'], [5, 'frost-dart'], [5, 'mage-armour'], [15, 'frost-grip'], [25, 'thunderclap'], [35, 'blink']],
     welcome: 'Velimir Orlov shoos two apprentices aside to shake your hand. "Fire first, then armour. The rest is practice, and paying me."',
     trainerDescription: 'A thin, harried human in a robe singed at the cuffs, with two tired apprentices and a lot to say about the price of candles. Velimir talks about magic like any other trade: with chalk, figures and a scowl.',
   },

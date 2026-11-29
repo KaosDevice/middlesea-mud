@@ -98,7 +98,7 @@ test('priests and holy warriors name a god; casters swap Stamina for Power', () 
 
   const m = arrived('west-square/orlov-workshop', { offered: ['mage', 'warrior'] });
   m.say('join');
-  assert.deepEqual(m.ch.skills, ['firebolt', 'mage-armour']);
+  assert.deepEqual(m.ch.skills, ['firebolt', 'frost-dart', 'mage-armour']); // Frost Dart: design/burning-draft.md
   assert.deepEqual(pools(m.ch), { hits: 26, stamina: 0, power: 14 }, 'Intellect 9 + level 5');
 });
 

@@ -301,7 +301,7 @@ class Skills {
         if (this.misfired(player, skill)) return true;
         player.send(`Frost grips ${combat.name(t)}!`);
         this.monsterEffects(t).frost = ROUNDS.frost;
-        this.spellDamage(player, t, 2, 6, null, skill.name, R.MAGE_SPELL_MULT);
+        this.spellDamage(player, t, 2, 6, null, skill.name, R.MAGE_SPELL_MULT, 'frost');
         return true;
       }
       case 'blink': {
@@ -349,6 +349,7 @@ class Skills {
         return true;
       // Long spells: start casting now, land at the end of the round.
       case 'firebolt':
+      case 'frost-dart':
       case 'smite':
         if (!t) return false;
         if (q.id === 'smite' && band > 1) { player.send(`${cap(the(t.name))} is too far away to smite.`); return false; }
@@ -370,13 +371,22 @@ class Skills {
   // Spell damage: no hit roll (as in the simulator); grows with level.
   // mult: the mage fix (28 November 2026) multiplies the roll, after the
   // stat bonus and before the target's armor.
-  spellDamage(player, m, min, max, stat, name, mult = 1) {
+  // el: 'fire' or 'frost' (Firebolt, Frost grip, Frost Dart): double
+  // against a monster weak to it, nothing against one that resists it,
+  // as fire weapons (design/burning-draft.md, the user's picks, 29
+  // November 2026).
+  spellDamage(player, m, min, max, stat, name, mult = 1, el = null) {
     const ch = player.character;
+    const elMult = el ? this.combat.elementMult(m, el) : 1;
+    if (elMult === 0) {
+      player.send(`${cap(the(m.name))} shrugs off your ${name}.`);
+      return;
+    }
     const s = R.spellAtLevel(min, max, ch.level || 1);
     const roll = this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0);
-    const dmg = Math.max(1, Math.floor(roll * mult) - m.armourRed);
+    const dmg = Math.max(1, Math.floor(roll * mult * elMult) - m.armourRed);
     m.hits -= dmg;
-    player.send(`Your ${name} strikes ${this.combat.name(m)}.${ch.numbers ? ` (${dmg})` : ''}`);
+    player.send(`Your ${name} strikes ${this.combat.name(m)}.${elMult > 1 ? ` It is weak to ${el}!` : ''}${ch.numbers ? ` (${dmg})` : ''}`);
     if (m.hits <= 0) this.combat.monsterDies(m, player);
   }
 
@@ -400,7 +410,8 @@ class Skills {
     }
     if (!c.target || !this.combat.monsters.has(c.target) || c.target.hits <= 0) return;
     player.send(`Your ${name} flies!`);
-    if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT);
+    if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT, 'fire');
+    if (c.id === 'frost-dart') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT, 'frost');
     if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi', name);
   }
 

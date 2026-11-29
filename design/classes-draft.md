@@ -86,9 +86,10 @@ to be simulated.
 
 | Level | Spell | Cost | Effect |
 |---|---|---|---|
-| 5 | Firebolt | 4 P | 3-8 + Intellect bonus, reaches far, long |
+| 5 | Firebolt | 4 P | 3-8 + Intellect bonus, reaches far, long *(29 Nov 2026: double against weak to fire, nothing against resists fire; design/burning-draft.md)* |
+| 5 | Frost Dart *(added 29 Nov 2026, design/burning-draft.md)* | 4 P | 3-8 frost + Intellect bonus, reaches far, long; double against weak to frost, nothing against resists frost |
 | 5 | Mage Armour | 5 P | Blows reduced by 3 (+1 per 5 levels) for 10 rounds; instant; can be cast before a fight. **Since the mage fix (28 Nov 2026):** 50 rounds, and monsters 10% less likely to hit you; mage spells +25%, Thunderclap twice that again (`mage-fix-draft.md`) |
-| 15 | Frost grip | 5 P | 2-6 damage, and the target can't move closer for 2 rounds; reaches far, instant |
+| 15 | Frost grip | 5 P | 2-6 damage, and the target can't move closer for 2 rounds; reaches far, instant *(29 Nov 2026: the damage follows the frost rules; the hold works on anything)* |
 | 25 | Thunderclap | 8 P | 2-6 to every foe fighting you; long |
 | 35 | Blink | 6 P | Step back one range band at once; instant |
 
@@ -126,7 +127,7 @@ everyone.
 | God | Gift (4 P, instant) | Melee weapons allowed |
 |---|---|---|
 | Ilomadar (Suffering, Healing) | **Endure**: for 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once) | staff, club, mace |
-| Krakatal (Fire) | **Kindle**: your weapon burns for 5 rounds, +1-3 fire damage on each hit; doesn't use your round (fixed 25 Nov) | mace, axe, maul, greataxe |
+| Krakatal (Fire) | **Kindle**: your weapon burns for 5 rounds, +1-3 fire damage on each hit; doesn't use your round (fixed 25 Nov; 29 Nov: the fire is double against weak to fire, none against resists fire) | mace, axe, maul, greataxe |
 | Praxas (Justice) | **Rebuke**: the target is -10% to hit and does 2 less damage for 5 rounds | sword, spear, mace |
 
 ## Training prices (to approve)

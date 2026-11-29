@@ -651,8 +651,10 @@ class Combat {
     if (crit) dmg = Math.floor(dmg * 1.5);
     // Half-orc Fierce: +10% damage when below half Hits.
     if (ch.ancestry === 'half-orc' && ch.hits < pools(ch).hits / 2) dmg = Math.round(dmg * 1.1);
-    // Kindle: +1-3 fire. Mark prey: +2 on your marked target.
-    if (e.kindle > 0) dmg += this.rng.range(1, 3);
+    // Kindle: +1-3 fire, doubled against a monster weak to fire and none
+    // against one that resists it (design/burning-draft.md, the user's
+    // picks, 29 November 2026). Mark prey: +2 on your marked target.
+    if (e.kindle > 0) dmg += this.rng.range(1, 3) * this.elementMult(m, 'fire');
     if (m.effects && m.effects.mark && m.effects.mark.by === player) dmg += 2;
     dmg = Math.max(1, dmg - m.armourRed);
     m.hits -= dmg;
