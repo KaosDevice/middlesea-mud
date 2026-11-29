@@ -29,10 +29,11 @@ packages.
   command, rooms you've seen with light, one area and floor at a time)
   and the GM screen (28 November, design/gm-screen-draft.md: /gm, watch,
   broadcast, spawn/give/move, appeals).
-- **Next agreed piece, when the user asks:** rooms and areas: editing
-  rooms (and building areas) from the GM screen, split off by the user:
-  "maybe we have a separate room editing piece and we can get back to
-  that, maybe a whole room and area module."
+- **Rooms and areas, first part, is done** (28 November,
+  design/rooms-areas-draft.md): edit a room's name, description, exits
+  and settings, and make new rooms, from the GM screen. Still to come in
+  that module, when the user asks: new areas, monsters and items, and
+  shops, trainers and the rest of a room's fields.
 - The world now: 10 area files, 134 rooms, 72 monsters, 341 items, 13
   quest people, 19 quests (the area checker prints the current counts).
 
@@ -345,6 +346,15 @@ the end of section 3).
   appeals ("appeal <words>", 3 open at most, answers delivered on
   coming in). Saved in `data/appeals.json` and `data/gm-log.json`. Tests
   `test/gm-screen.test.js`.
+- **Rooms and areas** (`design/rooms-areas-draft.md`): the Rooms section
+  of `/gm`, `server/room-editor.js` (`editor` in `server/index.js`).
+  Edits name, description, exits ("both ways") and light, terrain, rest,
+  menhir, sign, search; makes new rooms. Each save is checked by the area
+  checker on a copy of the text first, backed up to
+  `data/area-backups/<area>/` (last 20), written line by line (comments
+  kept), then the game reloads at once; players in the rooms touched see
+  "The world shifts subtly around you." Tests in
+  `test/room-editor.test.js` work on copies of the area files.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -416,8 +426,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Mages and named monsters:** after the mage fix, mages still win
   almost none of their fights with named monsters (0-4%). Noted, not
   changed.
-- **Not built yet:** editing rooms and building areas (the "rooms and
-  areas" piece); bind rings; folk beliefs; factions; reputation;
+- **Not built yet:** from the GM screen: new areas, monsters, items,
+  shops and trainers (rooms themselves can be edited and made); bind rings; folk beliefs; factions; reputation;
   generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
   used yet (anything costing credits needs the user's yes first).
@@ -617,7 +627,12 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   status bar (it pops the screen out, logged in), or open
   `http://localhost:4000/gm` and log in. Open appeals show as a number in
   its window title. Appeals are kept in `data/appeals.json` and GM actions
-  in `data/gm-log.json`.
+  in `data/gm-log.json`. Its Rooms section edits the real area files
+  (with a backup of each in `data/area-backups/`).
+- **Area folder option:** `node server/index.js --areas=<folder>` runs the
+  game on another copy of the area files. The launch entry
+  "iron-torvah-room-test" (port 4001) uses `data-browser-test/areas`:
+  copy `areas\*.txt` there first, and delete `data-browser-test` after.
 - **The user's existing characters** wake in the Grey Hall and must go
   through the zone (or `gm goto`), keeping their level and gear.
 

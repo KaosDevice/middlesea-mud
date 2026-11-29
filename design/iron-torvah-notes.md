@@ -1488,6 +1488,21 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   server/inventory.js, `showGear` in public/client.js; hover shows the
   full name and armor or damage; "help gear" mentions it).
 
+- **Rooms and areas (editing from the GM screen), 28 November 2026.** The
+  user picked "Rooms and areas", then "carry on with rooms and areas".
+  The user's picks:
+  - Edit what: "Name, text, exits, settings" (name, description, exits,
+    and light, terrain, rest, menhir, sign, search; shops, trainers,
+    healers, ropes and journeys stay in the files for now).
+  - New things: "New rooms" (not new areas, monsters or items yet).
+  - Exits: "Yes, with a tick box" (the way back added too, ticked by
+    default).
+  - Saving: "Check, back up, then save".
+  Draft: design/rooms-areas-draft.md. Picks on it: players see "A hint"
+  ("The world shifts subtly around you."); room picker "Area first, then
+  room". Then "Yes, build it": built the same day (server/room-editor.js,
+  the Rooms section of /gm; the draft lists small differences).
+
 ### 7.3 Building and editing
 
 - **Who writes:** a mix; the user and Claude work on it together.

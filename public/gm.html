@@ -95,6 +95,55 @@
           </section>
         </div>
       </div>
+
+      <!-- Rooms and areas (design/rooms-areas-draft.md): edit a room, or
+           make a new one. Saving checks the area files first. -->
+      <section class="gm-box gm-rooms">
+        <h2>Rooms</h2>
+        <form id="rm-pick" class="gm-form gm-row">
+          <label>Area <select id="rm-area"></select></label>
+          <label>Room <select id="rm-room"></select></label>
+          <label>or <select id="rm-player"><option value="">Where a player is...</option></select></label>
+          <button type="submit">Edit</button>
+        </form>
+
+        <form id="rm-form" hidden>
+          <p class="hint" id="rm-id"></p>
+          <div class="rm-grid">
+            <div>
+              <label>Name <input id="rm-name" maxlength="80" required></label>
+              <label>Description <textarea id="rm-desc" rows="7"></textarea></label>
+              <span class="hint">A blank line starts a new paragraph.</span>
+              <div class="gm-form gm-row rm-settings">
+                <label>Light <select id="rm-light"></select></label>
+                <label>Terrain <select id="rm-terrain"></select></label>
+                <label>Rest <select id="rm-rest"></select></label>
+                <label class="rm-check"><input type="checkbox" id="rm-menhir"> Menhir</label>
+              </div>
+              <label>Sign (what "read sign" shows; empty for none) <input id="rm-sign" maxlength="300"></label>
+              <label>Search (a wreck's level, 1-40; empty for none) <input id="rm-search" type="number" min="1" max="40"></label>
+              <p class="hint" id="rm-fixed"></p>
+            </div>
+            <div>
+              <table id="rm-exits">
+                <thead><tr><th>Exit</th><th>Leads to</th><th>Both ways</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="buttons"><button type="submit">Save room</button></div>
+          <pre id="rm-errors" class="error"></pre>
+
+          <h3>New room next to this one</h3>
+          <div class="gm-form gm-row">
+            <label>Name <input id="rm-new-name" maxlength="80" placeholder="The Chalk Pit"></label>
+            <label>Which way from here <select id="rm-new-dir"></select></label>
+            <label>In area <select id="rm-new-area"></select></label>
+            <label class="rm-check"><input type="checkbox" id="rm-new-both" checked> Both ways</label>
+            <button type="button" id="rm-new">Make new room</button>
+          </div>
+        </form>
+      </section>
     </section>
   </main>
   <script src="/gm.js"></script>

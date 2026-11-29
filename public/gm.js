@@ -48,6 +48,7 @@
     for (const m of lists.monsters) $('gm-spawn-monster').appendChild(option(m.id, m.label));
     for (const i of lists.items) $('gm-give-item').appendChild(option(i.id, i.label));
     for (const r of lists.rooms) $('gm-move-room').appendChild(option(r.id, r.label));
+    await loadRooms();
     $('gm-login').hidden = true;
     $('gm-screen').hidden = false;
     stream = new EventSource(`/api/gm/stream?token=${encodeURIComponent(token)}`);
@@ -86,6 +87,7 @@
   // ---------- Watching ----------
 
   function show(s) {
+    lastSnapshot = s;
     $('gm-online').textContent = `Online: ${s.players.length}`;
     $('gm-uptime').textContent = `Game running ${time(s.uptime)}`;
     const n = s.appeals.length;
@@ -127,6 +129,10 @@
       const was = where.value;
       where.textContent = '';
       for (const p of s.players) where.appendChild(option(`player:${p.name}`, `Where ${p.name} is`));
+      const rp = $('rm-player');
+      rp.textContent = '';
+      rp.appendChild(option('', 'Where a player is...'));
+      for (const p of s.players) rp.appendChild(option(p.name, `Where ${p.name} is`));
       for (const r of lists.rooms) where.appendChild(option(`room:${r.id}`, r.label));
       if ([...where.options].some((o) => o.value === was)) where.value = was;
     }
@@ -195,6 +201,155 @@
       box.appendChild(div);
     }
   }
+
+  // ---------- Rooms and areas (design/rooms-areas-draft.md) ----------
+  const DIRS = ['north', 'east', 'south', 'west', 'up', 'down'];
+  let roomLists = null;
+  let editing = null; // the room in the form
+  let lastSnapshot = null;
+
+  async function loadRooms(keepArea) {
+    roomLists = await post('/api/gm/rooms');
+    const area = $('rm-area');
+    const was = keepArea || area.value;
+    area.textContent = '';
+    $('rm-new-area').textContent = '';
+    for (const a of roomLists.areas) {
+      area.appendChild(option(a.id, a.name));
+      $('rm-new-area').appendChild(option(a.id, a.name));
+    }
+    if (was) area.value = was;
+    fillRoomPick();
+    if (!$('rm-light').options.length) {
+      for (const l of roomLists.lights) $('rm-light').appendChild(option(l, l));
+      for (const t of roomLists.terrains) $('rm-terrain').appendChild(option(t, t));
+      $('rm-rest').appendChild(option('', 'none'));
+      for (const r of roomLists.rests) $('rm-rest').appendChild(option(r, r));
+      for (const d of DIRS) $('rm-new-dir').appendChild(option(d, d));
+    }
+  }
+
+  function fillRoomPick() {
+    const a = roomLists.areas.find((x) => x.id === $('rm-area').value) || roomLists.areas[0];
+    const pick = $('rm-room');
+    pick.textContent = '';
+    for (const r of a.rooms) pick.appendChild(option(r.id, r.name));
+  }
+  $('rm-area').addEventListener('change', fillRoomPick);
+
+  // A room picker for an exit: "none", then every room grouped by area.
+  function exitPicker(value) {
+    const sel = make('select');
+    sel.appendChild(option('', 'none'));
+    for (const a of roomLists.areas) {
+      const group = document.createElement('optgroup');
+      group.label = a.name;
+      for (const r of a.rooms) group.appendChild(option(r.id, r.name));
+      sel.appendChild(group);
+    }
+    sel.value = value || '';
+    return sel;
+  }
+
+  async function editRoom(id) {
+    try {
+      const r = await post('/api/gm/room', { id });
+      editing = r;
+      $('rm-form').hidden = false;
+      $('rm-errors').textContent = '';
+      $('rm-id').textContent = `Editing ${r.name} (${r.id}), ${r.areaName}.`;
+      $('rm-name').value = r.name;
+      $('rm-desc').value = r.description;
+      $('rm-light').value = r.light;
+      $('rm-terrain').value = r.terrain;
+      $('rm-rest').value = r.rest;
+      $('rm-menhir').checked = r.menhir;
+      $('rm-sign').value = r.sign;
+      $('rm-search').value = r.search;
+      $('rm-fixed').textContent = r.fixed.length ? `Also here (change these in the area file): ${r.fixed.join('; ')}.` : '';
+      const body = $('rm-exits').tBodies[0];
+      body.textContent = '';
+      for (const d of DIRS) {
+        const tr = make('tr');
+        tr.dataset.dir = d;
+        const pick = make('td');
+        const sel = exitPicker(r.exits[d]);
+        sel.setAttribute('aria-label', `${d} leads to`);
+        pick.appendChild(sel);
+        const both = make('td');
+        const box = make('input');
+        box.type = 'checkbox';
+        box.checked = true;
+        box.setAttribute('aria-label', `${d}: both ways`);
+        both.appendChild(box);
+        tr.append(make('td', d), pick, both);
+        body.appendChild(tr);
+      }
+      $('rm-new-area').value = r.area;
+    } catch (err) { say(err.message, true); }
+  }
+
+  $('rm-pick').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const who = $('rm-player').value;
+    if (who) {
+      const p = lastSnapshot && lastSnapshot.players.find((x) => x.name === who);
+      $('rm-player').value = '';
+      if (!p) return say(`${who} isn't in the world.`, true);
+      return editRoom(p.room);
+    }
+    return editRoom($('rm-room').value);
+  });
+
+  $('rm-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!editing) return;
+    const exits = {};
+    const bothWays = {};
+    for (const tr of $('rm-exits').tBodies[0].rows) {
+      exits[tr.dataset.dir] = tr.querySelector('select').value;
+      bothWays[tr.dataset.dir] = tr.querySelector('input').checked;
+    }
+    const changes = {
+      name: $('rm-name').value, description: $('rm-desc').value,
+      light: $('rm-light').value, terrain: $('rm-terrain').value, rest: $('rm-rest').value,
+      menhir: $('rm-menhir').checked, sign: $('rm-sign').value, search: $('rm-search').value,
+      exits, bothWays,
+    };
+    try {
+      const r = await post('/api/gm/room-save', { id: editing.id, changes });
+      say(r.text);
+      $('rm-errors').textContent = '';
+      await loadRooms();
+      await editRoom(editing.id);
+    } catch (err) {
+      $('rm-errors').textContent = err.message;
+      say('Not saved: see the Rooms section.', true);
+    }
+  });
+
+  $('rm-new').addEventListener('click', async () => {
+    if (!editing) return;
+    try {
+      const r = await post('/api/gm/room-new', {
+        area: $('rm-new-area').value, name: $('rm-new-name').value, from: editing.id,
+        dir: $('rm-new-dir').value, bothWays: $('rm-new-both').checked,
+      });
+      say(r.text);
+      $('rm-new-name').value = '';
+      $('rm-errors').textContent = '';
+      await loadRooms(r.id.split('/')[0]);
+      // The spawn and move forms pick up the new room too.
+      lists = await post('/api/gm/lists');
+      $('gm-move-room').textContent = '';
+      for (const x of lists.rooms) $('gm-move-room').appendChild(option(x.id, x.label));
+      lastPlayers = '\u0000'; // redraw the "where" list on the next update
+      await editRoom(r.id);
+    } catch (err) {
+      $('rm-errors').textContent = err.message;
+      say('Not made: see the Rooms section.', true);
+    }
+  });
 
   // ---------- Acting ----------
 

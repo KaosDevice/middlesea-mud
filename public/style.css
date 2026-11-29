@@ -208,5 +208,22 @@ select {
 .gm-appeal .gm-form { margin-top: 4px; }
 #gm-log { margin: 0; padding-left: 18px; font-size: 0.85rem; color: #a9a49a; }
 #game-gm-button[hidden] { display: none; }
+/* Rooms and areas on the GM screen */
+.gm-rooms { margin-top: 12px; }
+.gm-rooms h3 { font-size: 0.95rem; margin: 14px 0 6px; }
+.gm-row { flex-wrap: wrap; }
+.gm-row label:has(select) { flex: 1 1 180px; }
+.rm-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; }
+.gm-rooms label { margin: 6px 0; }
+.gm-rooms input:not([type="checkbox"]), .gm-rooms textarea { width: 100%; max-width: none; }
+.gm-rooms textarea { display: block; margin-top: 4px; padding: 8px; font: inherit; background: #22262b; color: inherit; border: 1px solid #444a52; border-radius: 4px; resize: vertical; }
+.rm-check { display: flex; align-items: center; gap: 6px; flex: none; }
+.rm-check input { width: auto; margin: 0; }
+#rm-exits { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+#rm-exits th, #rm-exits td { text-align: left; padding: 3px 4px; }
+#rm-exits th { color: #a9a49a; font-weight: normal; }
+#rm-exits select { width: 100%; margin: 0; }
+#rm-exits td:last-child { text-align: center; }
+#rm-errors { white-space: pre-wrap; font: inherit; margin: 6px 0 0; }
 #command-form { display: flex; gap: 8px; margin-top: 8px; }
 #command-form input { max-width: none; margin: 0; flex: 1; }

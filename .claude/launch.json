@@ -19,6 +19,13 @@
       "runtimeArgs": ["server/index.js", "--data=data-browser-test"],
       "port": 4001,
       "env": { "PORT": "4001" }
+    },
+    {
+      "name": "iron-torvah-room-test",
+      "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
+      "runtimeArgs": ["server/index.js", "--data=data-browser-test", "--areas=data-browser-test/areas"],
+      "port": 4001,
+      "env": { "PORT": "4001" }
     }
   ]
 }

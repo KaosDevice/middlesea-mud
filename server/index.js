@@ -15,6 +15,7 @@ const { STATS, STAT_NAMES, LANGUAGES, ANCESTRIES } = require('./ancestries');
 const { isReady, BASE, POINTS, MIN, MAX_AT_CREATION } = require('./characters');
 const config = require('./config');
 const { NEVER } = require('./rng');
+const { RoomEditor } = require('./room-editor');
 
 // What the character set-up screens need to know.
 const SETUP_OPTIONS = {
@@ -40,7 +41,7 @@ const PUBLIC_FILES = {
   '/gm': ['gm.html', 'text/html; charset=utf-8'],
   '/gm.js': ['gm.js', 'text/javascript; charset=utf-8'],
 };
-const MAX_BODY = 10 * 1024;
+const MAX_BODY = 32 * 1024; // room descriptions from the GM screen can run long
 
 // fumbles: the dice for critical misses and misfires (their own stream, so
 // a test's scripted fight dice don't shift). A test that passes rng gets
@@ -74,12 +75,17 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
     return { ok: true, errors: [] };
   }
 
+  // Rooms and areas: editing rooms from the GM screen (design/rooms-areas-draft.md).
+  const editor = new RoomEditor({ areasDir, backupsDir: path.join(dataDir, 'area-backups'), reload: reloadAreas, game, ...(clock ? { clock } : {}) });
+
   // Watch the areas folder; editors often save in several bursts, so wait
   // a moment for things to settle before reloading.
   let watcher = null;
   let timer = null;
   function watchAreas() {
     watcher = fs.watch(areasDir, () => {
+      // The GM screen's own saves reload at once; don't reload twice.
+      if (Date.now() - editor.lastWrite < 1500) return;
       clearTimeout(timer);
       timer = setTimeout(reloadAreas, 300);
     });
@@ -243,6 +249,11 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       case '/api/gm/move': return done(game.gmScreen.move(gm.name, body.player, body.room));
       case '/api/gm/answer': return done(game.gmScreen.answer(gm.name, body.id, body.text));
       case '/api/gm/close': return done(game.gmScreen.close(gm.name, body.id));
+      // Rooms and areas
+      case '/api/gm/rooms': return json(res, 200, editor.lists());
+      case '/api/gm/room': return json(res, 200, editor.room(body.id));
+      case '/api/gm/room-save': return done(editor.save(gm.name, body.id, body.changes || {}));
+      case '/api/gm/room-new': { const made = editor.newRoom(gm.name, body); return json(res, 200, { ok: true, text: made.text, id: made.id }); }
       default: return json(res, 404, { error: 'Not found.' });
     }
   }
@@ -270,7 +281,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   });
 
   server.on('close', stopWatching);
-  return { server, game, accounts, reloadAreas, watchAreas, startTicking, stopWatching };
+  return { server, game, accounts, reloadAreas, watchAreas, startTicking, stopWatching, editor };
 }
 
 // Where the server listens. Normally this PC only; "--lan" (the user's yes,
@@ -297,9 +308,13 @@ if (require.main === module) {
   const dataDir = path.resolve(
     dataArg ? dataArg.slice('--data='.length) : process.env.MUD_DATA_DIR || path.join(__dirname, '..', 'data'),
   );
+  // Area files: --areas=<folder>, else areas/ in the project. (Lets a test
+  // copy of the game edit a copy of the areas from the GM screen.)
+  const areasArg = process.argv.find((a) => a.startsWith('--areas='));
+  const areasDir = areasArg ? path.resolve(areasArg.slice('--areas='.length)) : config.AREAS_DIR;
   let made;
   try {
-    made = createServer({ dataDir });
+    made = createServer({ dataDir, areasDir });
   } catch (err) {
     console.error(err.message);
     process.exit(1);
