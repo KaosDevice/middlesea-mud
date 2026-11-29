@@ -1,6 +1,6 @@
 # Iron Torvah MUD: handoff
 
-Updated 28 November 2026 (seventh chat), so the next chat can pick up
+Updated 29 November 2026, so the next chat can pick up
 cleanly. Read this first, then the files it points to.
 
 ## The project
@@ -34,10 +34,15 @@ packages.
   and settings, and make new rooms, from the GM screen. Still to come in
   that module, when the user asks: new areas, monsters and items, and
   shops, trainers and the rest of a room's fields.
-- The world now: 10 area files, 134 rooms, 72 monsters, 341 items, 13
-  quest people, 19 quests (the area checker prints the current counts).
+- **The user is walking around the game and reporting what they find.**
+  Each report goes in `design/playtest-list.md`; nothing on it is
+  waiting except two ideas the user has said to hold (American spelling
+  for old text, wandering monsters). No build is agreed as next: ask.
+- The world now: 10 area files, 137 rooms, 75 monsters, 342 items, 14
+  quest people, 19 quests, 31 NPCs (the area checker prints the current
+  counts).
 
-## What's built since step 7, in order (25-27 November 2026)
+## What's built since step 7, in order (25-29 November 2026)
 
 Oldest first. Every decision is in `iron-torvah-notes.md` (the fast start in
 4.3; the gate and step 8 in 5.7; step 9, the gear step and each region at
@@ -243,7 +248,7 @@ the end of section 3).
   `test/trainers.test.js`.
 - **NPC descriptions and colors** (notes 7.7; the draft and the user's
   notes on it in `design/npc-descriptions-draft.md`, "approved"):
-  "look", "look at" and "examine" <name> describe all 28 NPCs (mentors,
+  "look", "look at" and "examine" <name> describe every NPC (mentors,
   quest people, shopkeepers, trainers), found by the words "talk" uses.
   The descriptions live with each NPC's data (`description` in
   `zone-script.js`, `quest-script.js` and `shop-talk.js`;
@@ -308,8 +313,8 @@ the end of section 3).
   `fumbles` dice, so `NEVER` always gives a waiting pair. Measured:
   `node sim/west-road-mix.js`. Tests `test/west-road-mix.test.js`.
 - **Still to do from the walk-around:** see `design/playtest-list.md`
-  ("Waiting": American spelling). Change nothing until the user has
-  seen it.
+  ("Waiting": American spelling, wandering monsters). Change nothing
+  until the user has seen it.
 - **The beast wastes** (levels 30 to 40, `areas/beast-wastes.txt`,
   `design/beast-wastes-draft.md`, approved; `node sim/beast-wastes.js`):
   25 rooms east of the city. In by the east wall (Net-Menders' Street
@@ -375,6 +380,23 @@ the end of section 3).
   finished that quest see the new words. Used for the ancestor post back
   in the Winter Camp. Checked by the area checker. Tests
   `test/quest-done-room.test.js`.
+- **Fixes from play, 28-29 November** (each in `design/playtest-list.md`
+  with the user's words): "kill <name>", and moves or spells aimed by
+  name mid-fight, pick a monster already fighting you first (`find` in
+  `server/combat.js`); the near tundra's enraged mastodon attacks on
+  sight; fleeing starts at 60% instead of 50% (`fleeChance` in
+  `server/combat-rules.js`, measured with `node sim/flee.js`; combat
+  draft section 9); Karl stands in the Pig and Shield (`karl` in
+  `server/quest-script.js`, no quests). Tests in `test/step4.test.js`,
+  `test/step9-tundra.test.js`, `test/npcs.test.js`.
+- **Three western-road rooms** (29 November,
+  `design/west-road-additions-draft.md`): the Ruined Signal Fire
+  (southwest of the Cliff Path, a ravenous frost burrower, fangs every
+  time, sell for 1c), the Wolf Den (north of Wolf Hollow, the wolf
+  mother) and the Thieves' Hideout (north of the Wallside Shanties, the
+  footpad ringleader), each one level above its kin and attacking on
+  sight. Measured: `node sim/west-road-bosses.js`. Tests
+  `test/west-road-additions.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -470,8 +492,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 10. Screens (map, bars, hotkeys; then the GM screen) - done: the status
     bar with exit and quick buttons (`3b83a88`, notes 7.6), the map
     (`26f8ff6`, design/map-draft.md) and the GM screen
-    (design/gm-screen-draft.md). Editing rooms and areas from the GM
-    screen comes later, as its own piece
+    (design/gm-screen-draft.md). Editing rooms from the GM screen is
+    built (design/rooms-areas-draft.md); new areas, monsters, items,
+    shops and trainers from it come later, when the user asks
 
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
 
@@ -557,6 +580,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   approved, with the user's notes on them.
 - `design/quests-draft.md`: step 8 half B as approved (rooms, monsters,
   quest text, rewards, simulator results).
+- Every other `design/*-draft.md` is one approved piece, named in its
+  entry above: class kits, critical misses, the beast wastes, the mage
+  fix, the map, the GM screen, rooms and areas, mixed pairs, diagonal
+  exits, the western-road additions. `design/world-bible-iron-torvah-
+  draft.md` is the world bible draft.
 - `server/`: the game. `index.js` web server; `game.js` commands;
   `combat.js` fights; `combat-rules.js` shared formulas (with the
   simulator); `inventory.js`, `items.js`, `shops.js`; `death.js` (corpses,
@@ -581,9 +609,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `old-mines.txt` (20 rooms: the old mines, levels 15 to 25),
   `tribe-lands.txt` (20 rooms: the tribe lands, levels 20 to 30; Brannoc's
   list is written by `npm run make-gear`),
+  `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: `step1` to `step7g`, `step8-west`, `step8a`, `step8b`, `monsters-doc`, `gear-a`, `gear-b`, `step9-tundra`, `step9-dark`, `step9-mines`, `step9-barter`, `step9-tribes`, `help`, `shop-talk`, `status-bar`, `lan`, `start-zone-fixes`, `trainers`, `npcs`, `skill-shortcuts`, `check-all`, `dropped-items`, `class-kits`, `short-commands` and `critical-misses`, 320 tests, all passing. `npm test`
+- `test/`: one file per step or piece (named in its entry above), 426
+  tests in 53 files, all passing (the Blessing/Mend misfire test in
+  `test/skill-shortcuts.test.js` fails by chance now and then; the user
+  said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
   also runs the helper `test/fixtures/placeholder-world.js`; compare like
   with like.
