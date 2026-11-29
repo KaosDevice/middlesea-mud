@@ -641,7 +641,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - `npm start`, then open http://localhost:4000.
 - **The desktop shortcut** (asked for 27 November 2026): "Iron Torvah" on
   the PC's desktop (which is in OneDrive) opens a PowerShell window
-  running `npm run start-lan` in the project folder, then opens the game
+  running `npm.cmd run start-lan` in the project folder (npm.cmd, not
+  npm: see "PowerShell and npm" below), then opens the game
   in the browser after 3 seconds. Its icon is `launcher/iron-torvah.ico`.
   Close the window (or Ctrl+C) to stop the game. Start the game this way
   for play: servers started from Claude's preview pane get stopped by the
@@ -654,6 +655,12 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   and the home network is set to Private. Plain http: passwords aren't
   encrypted on the network, and anyone on it can make an account. Not
   the same as reaching it from outside (later, on the Ubuntu machine).
+- **PowerShell and npm** (29 November): PowerShell on this PC won't run
+  scripts, so plain `npm` fails there ("npm.ps1 cannot be loaded"). In
+  the user's own PowerShell, type `npm.cmd` instead (`npm.cmd run
+  set-password -- <login>`); every `npm run ...` below works that way.
+  The desktop shortcut uses `npm.cmd` (the user's pick). Claude's
+  PowerShell tool isn't affected.
 - `npm run check-all` runs every check (the area checker, both combat
   fingerprints against the approved values in `scripts/check-all.js`, all
   tests) in about 8 seconds and ends with "All checks pass." or what

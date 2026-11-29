@@ -44,7 +44,7 @@ function start() {
 $lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Iron Torvah.lnk'
 if (Test-Path $lnk) { Start-Process $lnk; 'ok' } else { 'missing' }`);
   if (started !== 'ok') {
-    console.log('The "Iron Torvah" desktop shortcut is missing; start the game with "npm run start-lan".');
+    console.log('The "Iron Torvah" desktop shortcut is missing; start the game with "npm.cmd run start-lan".');
     return false;
   }
   console.log('Started the game again through the "Iron Torvah" shortcut; the browser opens in a few seconds.');

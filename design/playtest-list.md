@@ -171,3 +171,16 @@ committed) or **committed** (with the commit).
   build them (Recommended)", built.
   **Committed** (the commit named "Diagonal exits; three new western-road
   rooms").
+- 29 Nov 2026. "stilll need password for [the user's GM account]
+  account reset" (login name left out), then "it clearly failed, look
+  at the return", then "failing out". Cause: PowerShell on this PC won't
+  run scripts, so plain "npm" is refused (npm.ps1). "npm.cmd run
+  set-password" worked: the password is changed. But the game restarts
+  through the desktop shortcut, which ran plain "npm run start-lan", so
+  it failed the same way and the game stayed down. Picked "Use npm.cmd
+  (Recommended)": the desktop shortcut now runs "npm.cmd run start-lan"
+  (the shortcut is on the desktop, not in git), the "shortcut missing"
+  message says npm.cmd, and the handoff says to type npm.cmd. Checked:
+  the shortcut starts the game, and "restart" stops and starts it.
+  **Committed** (the commit named "Start the game with npm.cmd, since
+  PowerShell here blocks npm.ps1").
