@@ -11,6 +11,7 @@ const { Shops } = require('./shops');
 const { Death } = require('./death');
 const { Healing } = require('./healing');
 const { Poison } = require('./poison');
+const { Burning } = require('./burning');
 const HELP_TOPICS = require('./help');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Quests } = require('./quests');
@@ -51,6 +52,7 @@ const SHORT_COMMANDS = [
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
+  'roll',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -105,6 +107,7 @@ const HELP = [
   'recover: once an hour, move your own corpse to West Square.',
   'drink <potion>: drink a healing draught, remedy or antidote. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit, and cured of poison for a silver moon.',
+  'roll: drop and roll to put out flames when you\'re burning. In a fight it costs your attack that round.',
   'stand: get up.',
   'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
   'accept [number]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
@@ -146,7 +149,7 @@ const GM_HELP = [
   'gm kill <monster>: it dies at once and counts as your kill (corpse, loot, experience). gm kill all: every monster here.',
   'gm revive <player | me>: full Hits, Stamina and Power, and no half experience. Players anywhere, by name.',
   'gm revive <monster | all>: heal it (or all here) to full; if none is alive here, a dead one comes back now.',
-  'gm heal <player | me>: clear every condition (half experience, stunned, lost turns, poison). Players anywhere, by name.',
+  'gm heal <player | me>: clear every condition (half experience, stunned, lost turns, poison, burning). Players anywhere, by name.',
 ].join('\n');
 
 class Game {
@@ -170,6 +173,7 @@ class Game {
     this.death = new Death(this);
     this.healing = new Healing(this);
     this.poison = new Poison(this);
+    this.burning = new Burning(this);
     this.zone = new Zone(this);
     this.quests = new Quests(this);
     this.classes = new Classes(this);
@@ -321,6 +325,18 @@ class Game {
         this.sendStatus(player);
         if (died) continue;
       } else player.poisonClock = 0;
+      // Burning ticks the same way (burning half B).
+      if (ch.burning) {
+        player.burnClock = (player.burnClock || 0) + seconds;
+        let died = false;
+        while (ch.burning && player.burnClock >= R.ROUND_SOLO) {
+          player.burnClock -= R.ROUND_SOLO;
+          if (this.burning.tick(player)) { died = true; break; }
+        }
+        if (!ch.burning) player.burnClock = 0;
+        this.sendStatus(player);
+        if (died) continue;
+      } else player.burnClock = 0;
       // Out of a fight, a round passes every 6 seconds for spells cast
       // beforehand (Mage Armour, Blessing).
       if (player.effects) {
@@ -411,6 +427,7 @@ class Game {
       ...(this.invisible(player) ? { invisible: true } : {}), // "gm invis": the bar says so
       // Poison: rounds left, and "Poisoned" (venom) or "Numbed" (numbing).
       ...(ch.poison ? { poisoned: ch.poison.rounds, poisonWord: this.poison.statusWord(ch) } : {}),
+      ...(ch.burning ? { burning: ch.burning.rounds } : {}), // burning: rounds left
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
@@ -539,6 +556,7 @@ class Game {
         if (/^over\b/i.test(rest)) return this.zone.startOver(player, rest.replace(/^over\s*/i, ''));
         break;
       case 'heal': return this.healing.heal(player);
+      case 'roll': return this.burning.roll(player); // put out burning
       case 'drink':
       case 'quaff': return this.healing.drink(player, rest);
       case 'exa':
@@ -928,6 +946,7 @@ class Game {
       ...this.zone.scoreLines(ch),
       ...this.death.scoreLines(ch),
       ...this.poison.scoreLines(ch),
+      ...this.burning.scoreLines(ch),
     ];
     return player.send(lines.join('\n'));
   }
@@ -1095,7 +1114,8 @@ class Game {
     const target = this.gmPlayer(player, word);
     if (!target) return player.send(`GM: no player "${word}" in the world.`);
     target.character.penaltyUntil = null; // half experience after dying
-    this.poison.cure(target.character); // poison (half A: venom)
+    this.poison.cure(target.character); // poison (venom or numbing)
+    this.burning.putOut(target.character); // burning
     const f = target.fight;
     if (f) {
       f.stunned = false; // stunned or knocked down

@@ -102,6 +102,7 @@ select {
 .c-green { color: #7fcf7f; }
 .c-white { color: #f2efe8; }
 .c-yellow { color: #f0d060; }
+.c-orange { color: #f39a3c; } /* burning (29 November 2026) */
 .c-red { color: #f07a6a; }
 .c-npc { color: #7ec8f0; }
 .c-item { color: #f2efe8; font-weight: bold; }

@@ -56,6 +56,7 @@
 //   attacks: weapon | spirit                      (optional; default tooth and claw: what a
 //                                                  critical miss does, design/critical-misses-draft.md)
 //   poison: venom | numbing                       (optional; its bites may poison, design/poison-draft.md)
+//   burns: yes                                    (optional; its blows may set you alight, design/burning-draft.md)
 //   description:
 //     Indented lines.
 //
@@ -254,7 +255,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -302,6 +303,10 @@ function parseArea(text, file) {
         case 'poison':
           if (!POISON_KINDS.includes(value)) err(n, `Poison must be one of: ${POISON_KINDS.join(', ')}.`);
           else monster.poison = value;
+          break;
+        case 'burns':
+          if (value !== 'yes' && value !== 'no') err(n, 'Burns must be "yes" or "no".');
+          else monster.burns = value === 'yes';
           break;
         case 'weak':
         case 'resists':
@@ -666,7 +671,7 @@ function buildWorld(files, startRoom) {
         else loot.push({ item: full, chance: l.chance });
       }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison,
+        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

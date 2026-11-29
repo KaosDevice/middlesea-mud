@@ -117,6 +117,19 @@ keywords: wisp, frost
 description:
   A drifting knot of freezing mist with a cold blue light at its heart.
 
+# Burning, half B (design/burning-draft.md): a test monster with a flame
+# attack, spawned by GMs only ("gm spawn fire-imp").
+monster: fire-imp
+name: a fire imp
+level: 10
+burns: yes
+weak: frost
+resists: fire
+keywords: imp, fire
+description:
+  A spindly, knee-high thing of glowing coals and smoke, grinning with a
+  mouth full of embers. It leaves scorch marks where it hops.
+
 item: test-ring
 name: a test ring of might
 kind: armour

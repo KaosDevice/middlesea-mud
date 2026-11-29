@@ -39,6 +39,13 @@ const VENOM = { chance: 10, perRound: 1, rounds: 5 };
 // does the same to monsters). Spells don't roll to hit, so it doesn't
 // touch them.
 const NUMBING = { chance: 10, toHit: 20, rounds: 3 };
+// Burning (design/burning-draft.md, half B; the user's picks, 29 November
+// 2026, measured with sim/burning.js): a flame-attacking monster's blow
+// that lands sets you alight 10% of the time; you burn 1 to (2 + its
+// level / 10) Hits a round for 3 rounds, the same roll fire weapons burn
+// monsters with. It can kill.
+const BURNING = { chance: 10, rounds: 3 };
+const burnMax = (level) => 2 + Math.floor((level || 1) / 10);
 // The temple's fee for curing poison, on top of its Hits (1 silver moon).
 const CURE_FEE_BITS = 10;
 
@@ -174,7 +181,7 @@ function coinsFor(level, kind, roll) {
 
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
-  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS,
+  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,

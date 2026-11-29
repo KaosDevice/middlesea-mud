@@ -174,6 +174,16 @@ module.exports = [
     ],
   },
   {
+    id: 'burning',
+    title: 'Burning',
+    words: ['burning', 'burn', 'fire', 'flames', 'roll', 'alight'],
+    text: [
+      'Some creatures attack with fire. Now and then a blow that lands sets you alight: you burn for 3 rounds, a few Hits each round (more from stronger creatures). A round passes every 6 seconds out of a fight, and running doesn\'t put the fire out. Burning can kill you.',
+      'Another flame while you burn starts the 3 rounds again. Burning is separate from poison: you can be both at once. The status bar says "Burning", and "score" shows the rounds left.',
+      'To put it out, type "roll": you drop and roll, and the flames go out. In a fight it costs your attack that round. Sister Hester\'s "heal" at the Temple of Ilomadar puts it out too. Logging out doesn\'t: it waits until you come back.',
+    ],
+  },
+  {
     id: 'healing',
     title: 'Healing and resting',
     words: ['healing', 'heal', 'rest', 'potions'],

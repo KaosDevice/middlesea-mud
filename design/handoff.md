@@ -444,10 +444,19 @@ the end of section 3).
   `resists:` it, as fire weapons (`elementMult`; `spellDamage`'s `el` in
   `server/skills.js`). Frost grip's hold works on anything. Marked as
   changes in `design/classes-draft.md`. Tests `test/fire-frost.test.js`.
-  **Half B is next when the user says go:** burning (10% of a flame
-  attacker's landed blows, 1 to 2 + level/10 a round for 3 rounds, can
-  kill), "roll" to put it out, a fire imp in the proving ground; its
-  color is still open (the user asked about orange).
+- **Burning, half B** (29 November; the same draft): a monster line
+  `burns: yes`; 10% of its landed blows set you alight, 1 to (2 +
+  level/10) Hits a round for 3 rounds (`BURNING`, `burnMax` in
+  `server/combat-rules.js`), in a fight or every 6 seconds out of one; a
+  new flame restarts it; it can kill. Separate from poison (both at
+  once is possible). Saved as `ch.burning`. Put out by "roll" (always;
+  costs your attack in a fight), the temple's "heal" (free, Claude's
+  choice), "gm heal", dying, or waiting. Code `server/burning.js`.
+  Messages in **orange**, a new color (`{orange}`, `public/client.js`
+  and `style.css`; the user's wish). "Burning (n)" on the status bar, a
+  score line, "help burning". No real monster burns yet: the **fire
+  imp** in the proving ground ("gm spawn fire-imp"; resists fire, weak
+  to frost) is for testing. Tests `test/burning.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -650,7 +659,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
   `config.js` (start room, arrival room, first menhir, starting kit,
   renamed rooms).
-- `public/`: the web page (plain text with color markers like `{red}..{/}`;
+- `public/`: the web page (plain text with color markers like `{red}..{/}`
+  (grey, green, white, yellow, orange, red);
   also `{npc}` sky blue and `{item}` bold white; markers don't nest).
 - `areas/`: `west-square.txt` (21 rooms: West Square and streets, 5 shops,
   the menhir, the temple, the trainers, the Forge-Shrine of Krakatal),
@@ -663,8 +673,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 467
-  tests in 56 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its entry above), 476
+  tests in 57 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

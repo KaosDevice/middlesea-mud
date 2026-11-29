@@ -19,16 +19,6 @@ committed) or **committed** (with the commit).
   in its room; hunters chase you when you flee, and gun-shy ones may run
   and creep back). The user wants it noted as an idea to plan later.
   **Waiting** for the user to say go.
-- 29 Nov 2026. "do we have burning damage rules in place?" (only for
-  players burning monsters: fire weapons and Kindle). Then "make kindle
-  and firebolt count weakness, let's have a damage over time ticking
-  damage from flame attacks from monsters be ready to go and have a
-  burning condition. draft it please." Drafted
-  (`design/burning-draft.md`), measured, picks in the notes (6.5).
-  Half A (Kindle, Firebolt and Frost grip counting weakness and
-  resistance; Frost Dart): **Committed** (the commit named "Fire and
-  frost follow weakness and resistance; the Frost Dart spell"). Half B (burning, "roll", the fire imp): **Waiting** for the
-  user to say go (and the color: "Orange? Do we have orange?").
 
 ## Done
 
@@ -220,3 +210,15 @@ committed) or **committed** (with the commit).
   spiders, the antidote and the temple cure"). Then "let's do half B":
   numbing and Cleanse **Committed** (the commit named "Poison, half B:
   numbing frost spiders and the Cleanse spell").
+- 29 Nov 2026. "do we have burning damage rules in place?" (only for
+  players burning monsters: fire weapons and Kindle). Then "make kindle
+  and firebolt count weakness, let's have a damage over time ticking
+  damage from flame attacks from monsters be ready to go and have a
+  burning condition. draft it please." Drafted
+  (`design/burning-draft.md`), measured, picks in the notes (6.5).
+  Half A (Kindle, Firebolt and Frost grip counting weakness and
+  resistance; Frost Dart): **Committed** (the commit named "Fire and
+  frost follow weakness and resistance; the Frost Dart spell"). Then
+  "let's do B and add orange": half B (burning, "roll", the fire imp,
+  orange messages) **Committed** (the commit named "Burning, half B:
+  flame attacks, roll, the fire imp and orange text").

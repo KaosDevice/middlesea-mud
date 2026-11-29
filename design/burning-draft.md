@@ -1,9 +1,9 @@
 # Burning: draft
 
 Drafted 29 November 2026 from the user's request (notes 6.5,
-"Burning"). **Approved; half A built** (Kindle, Firebolt and Frost grip
-counting weakness and resistance; Frost Dart). Half B (burning, "roll",
-the fire imp) waits for the user's go-ahead. Measured with
+"Burning"). **Approved; both halves built** (half A: Kindle, Firebolt
+and Frost grip counting weakness and resistance, and Frost Dart; half
+B: burning, "roll", the fire imp, orange messages). Measured with
 `node sim/burning.js 2000`.
 
 ## What the user asked
@@ -150,8 +150,10 @@ frost, level 5 (Recommended)":
    resistance rules and Frost Dart; half B is burning, "roll" and the
    fire imp, after the user sees half A.
 
-## Still open
+9. Burning's color: the user asked "Orange? Do we have orange?", then
+   "let's do B and add orange": orange added to the page's colors.
 
-9. Burning's color. The user asked "Orange? Do we have orange?" (not
-   yet: the page has grey, green, white, yellow and red; orange can be
-   added). To be offered again before half B.
+Claude's choices in half B, listed for the user: the temple's "heal"
+puts out burning for nothing (no fee was set); the fire imp (level 10)
+resists fire and is weak to frost, so it also shows Frost Dart's
+double damage.

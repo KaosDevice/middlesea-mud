@@ -211,7 +211,7 @@
   // coloured spans; the text itself is always set as plain text.
   // npc: NPC names, sky blue; item: things you can use, bold bright white
   // (the user's picks, 27 November 2026).
-  const COLOURS = ['grey', 'green', 'white', 'yellow', 'red', 'npc', 'item'];
+  const COLOURS = ['grey', 'green', 'white', 'yellow', 'orange', 'red', 'npc', 'item']; // orange: burning (the user's wish, 29 Nov 2026)
   function print(text) {
     const out = $('output');
     const block = make('pre', undefined, text.startsWith('[') && text.endsWith(']') ? 'prompt' : undefined);
@@ -249,7 +249,7 @@
 
   function showStatus(s) {
     $('status-bar').hidden = false;
-    $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}${s.invisible ? ' (invisible, GM)' : ''}${s.poisoned ? ` · ${s.poisonWord || 'Poisoned'} (${s.poisoned})` : ''}`;
+    $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}${s.invisible ? ' (invisible, GM)' : ''}${s.poisoned ? ` · ${s.poisonWord || 'Poisoned'} (${s.poisoned})` : ''}${s.burning ? ` · Burning (${s.burning})` : ''}`;
     $('st-room').textContent = s.room;
     $('st-xp').textContent = s.xpNext === null ? 'Highest level' : `XP ${s.xp}/${s.xpNext}`;
     $('st-coins').textContent = s.wealth; // "Wealth: 2g,6s,8c"

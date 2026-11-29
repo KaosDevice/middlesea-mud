@@ -1477,8 +1477,11 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   and Frost grip counting weakness and resistance, plus Frost Dart;
   half B: burning, "roll", the fire imp). Asked the color for burning,
   the user answered: "Orange? Do we have orange?" (not yet; offered
-  again before half B). Half A built. Open: burning's color; the
-  go-ahead for half B.
+  again before half B). Half A built. Then "let's do B and add
+  orange": half B built, with burning's messages in a new orange color.
+  Claude's choices, listed for the user: the temple's "heal" puts out
+  burning for nothing (no fee was set); the fire imp resists fire and is
+  weak to frost.
   The user's message when it catches: "You're on fire! Maybe rolling
   will help!"
 

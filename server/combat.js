@@ -491,6 +491,8 @@ class Combat {
     }
     // Venom burns at the end of each round (poison half A); it can kill.
     if (this.game.poison && this.game.poison.tick(player)) return;
+    // Burning, the same way (burning half B); it can kill too.
+    if (this.game.burning && this.game.burning.tick(player)) return;
     // A reload takes the round after firing; a hit during it means
     // reloading again next round.
     if (f.reloadingNow) {
@@ -837,6 +839,7 @@ class Combat {
     const num = ch.numbers ? ` (${dmg})` : '';
     player.send(`${name} ${verbs} you${extra}.${num}`);
     if (this.game.poison) this.game.poison.bitten(player, m); // a venomous bite may poison
+    if (this.game.burning) this.game.burning.hit(player, m); // a flame attack may set you alight
     // A big blow: roll Will or lose your next round. Dwarves are Steady.
     if (dmg >= Math.ceil(max / 3)) {
       const steady = ch.ancestry === 'dwarf' ? 10 : 0;
