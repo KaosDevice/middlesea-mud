@@ -63,6 +63,7 @@ class Gm {
         doing.push(`fighting ${foes.join(' and ')}`);
       }
       if (p.hidden) doing.push('hidden');
+      if (this.game.invisible(p)) doing.push('invisible (GM)');
       if (isReady(ch) && !this.game.canSee(p)) doing.push('in the dark');
       return {
         name: ch.name,

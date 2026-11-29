@@ -141,6 +141,11 @@ const GM_HELP = [
   'gm hide: your next "kill" is an opening strike from hiding (test hook).',
   'gm scare <monster>: as if shot by a firearm; gun-shy monsters may run (test hook).',
   'gm tally: your grey-zone tally and the classes it would offer.',
+  'gm invis: be invisible to players (not in rooms or "who"; monsters ignore you; your speech shows as "A voice says"). Type it again to be seen. Lasts after logging out.',
+  'gm kill <monster>: it dies at once and counts as your kill (corpse, loot, experience). gm kill all: every monster here.',
+  'gm revive <player | me>: full Hits, Stamina and Power, and no half experience. Players anywhere, by name.',
+  'gm revive <monster | all>: heal it (or all here) to full; if none is alive here, a dead one comes back now.',
+  'gm heal <player | me>: clear every condition (half experience, stunned, lost turns). Players anywhere, by name.',
 ].join('\n');
 
 class Game {
@@ -340,7 +345,32 @@ class Game {
   }
 
   toRoom(roomId, text, except) {
+    if (this.namesInvisible(text)) return; // nobody sees what an invisible GM does
     for (const p of this.inRoom(roomId, except)) p.send(text);
+  }
+
+  // "gm invis" (the user's pick, 29 November 2026, "Fully unseen"): a GM
+  // account's character with gmInvisible set (saved, so it lasts until
+  // "gm invis" again). Others don't see them in rooms or "who", nor any
+  // room message that names them; monsters that attack on sight ignore
+  // them; their speech shows as "A voice says...".
+  invisible(player) {
+    return Boolean(player && player.character.gmInvisible && player.account && player.account.gm);
+  }
+
+  // Not seen by others here: hidden (rogues, scouts) or an invisible GM.
+  unseen(player) {
+    return Boolean(player.hidden) || this.invisible(player);
+  }
+
+  // Does a room message name an invisible GM who is in the world?
+  namesInvisible(text) {
+    for (const p of this.players.values()) {
+      if (!this.invisible(p)) continue;
+      const name = p.character.name.replace(/[^A-Za-z]/g, '');
+      if (name && new RegExp(`\\b${name}\\b`, 'i').test(String(text))) return true;
+    }
+    return false;
   }
 
   // What the web page's status bar shows (approved 26 November 2026, notes
@@ -364,6 +394,7 @@ class Game {
       money: I.formatMoney(ch.coins || 0), // as "inventory" writes it
       wealth: I.shortMoney(ch.coins || 0), // the info bar's short form
       room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
+      ...(this.invisible(player) ? { invisible: true } : {}), // "gm invis": the bar says so
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
@@ -680,13 +711,13 @@ class Game {
     if (!this.canSee(player)) {
       const dark = [`It is pitch dark. You can feel your way: exits ${exits.length ? exits.join(', ') : 'none'}.`];
       if (this.combat.monstersIn(player.character.room).length) dark.push('Something moves in the dark.');
-      if (this.inRoom(player.character.room, player).some((p) => !p.hidden)) dark.push('You hear someone breathing nearby.');
+      if (this.inRoom(player.character.room, player).some((p) => !this.unseen(p))) dark.push('You hear someone breathing nearby.');
       dark.push('(You need a light to see here: a lantern or a torch.)');
       return player.send(dark.join('\n'));
     }
     this.map.see(player); // seen with light: on your map (step 10)
-    // Hidden players aren't seen by others.
-    const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
+    // Hidden players and invisible GMs aren't seen by others.
+    const others = this.inRoom(player.character.room, player).filter((p) => !this.unseen(p)).map((p) => p.character.name);
     // A room with a sign: the signpost in its description is something you can read.
     let description = room.description;
     // Words that change once you've finished a quest ("questdone:").
@@ -718,6 +749,7 @@ class Game {
     lines.push(...this.quests.describeRoom(player, player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     if (player.hidden) lines.push('You are hidden.');
+    if (this.invisible(player)) lines.push('You are invisible (GM).');
     lines.push(...this.combat.describeRoom(player, player.character.room));
     lines.push(...this.death.describeRoom(player, player.character.room));
     lines.push(...this.inventory.describeFloor(player.character.room));
@@ -813,7 +845,8 @@ class Game {
     if (!said) return player.send('Say what?');
     this.stealth.reveal(player, 'Speaking gives you away. You are no longer hidden.');
     const lang = player.character.speaking || 'common';
-    const name = player.character.name;
+    // An invisible GM's words come from nowhere (the user's pick).
+    const name = this.invisible(player) ? 'A voice' : player.character.name;
     if (lang === 'common') {
       player.send(`You say, "${said}"`);
       this.toRoom(player.character.room, `${name} says, "${said}"`, player);
@@ -883,6 +916,11 @@ class Game {
   gm(player, rest) {
     const [what, a, b] = rest.split(/\s+/);
     const ch = player.character;
+    const arg = rest.slice((what || '').length).trim(); // everything after the GM word
+    if (what === 'invis' || what === 'invisible') return this.gmInvis(player);
+    if (what === 'kill') return this.gmKill(player, arg);
+    if (what === 'revive') return this.gmRevive(player, arg);
+    if (what === 'heal') return this.gmHeal(player, arg);
     if (what === 'set' && ['hits', 'stamina', 'power'].includes(a)) {
       if (!isReady(ch)) return player.send('Set up this character first.');
       const n = Number(b);
@@ -950,8 +988,95 @@ class Game {
     return player.send(GM_HELP);
   }
 
+  // ---------- gm invis, kill, revive, heal (the user's picks, 29 November 2026) ----------
+
+  gmInvis(player) {
+    const ch = player.character;
+    if (!ch.gmInvisible) {
+      this.toRoom(ch.room, `${ch.name} vanishes.`, player); // said while still seen
+      ch.gmInvisible = true;
+      this.save(player);
+      return player.send('GM: you are invisible. Type "gm invis" again to be seen.');
+    }
+    ch.gmInvisible = false;
+    this.save(player);
+    this.toRoom(ch.room, `${ch.name} appears.`, player);
+    return player.send('GM: you are visible again.');
+  }
+
+  // A player in the world by character name; "me", "self" or "myself" is you.
+  gmPlayer(player, word) {
+    const w = String(word || '').toLowerCase();
+    if (['me', 'self', 'myself'].includes(w)) return player;
+    return this.players.get(w) || null;
+  }
+
+  gmKill(player, word) {
+    const ch = player.character;
+    if (!isReady(ch)) return player.send('Set up this character first.');
+    if (!word) return player.send('GM: kill what? "gm kill <monster>", or "gm kill all" for every monster here.');
+    const targets = word.toLowerCase() === 'all'
+      ? this.combat.monstersIn(ch.room)
+      : [this.combat.find(ch.room, word, player)].filter(Boolean);
+    if (!targets.length) return player.send(word.toLowerCase() === 'all' ? 'GM: there are no monsters here.' : `GM: no "${word}" here.`);
+    for (const m of targets) if (this.combat.monsters.has(m)) this.combat.gmKill(player, m);
+    return undefined;
+  }
+
+  gmRevive(player, word) {
+    if (!word) return player.send('GM: revive whom? "gm revive <player>", "gm revive me", "gm revive <monster>" or "gm revive all".');
+    const w = word.toLowerCase();
+    const target = w === 'all' ? null : this.gmPlayer(player, w);
+    if (target) {
+      const tc = target.character;
+      if (!isReady(tc)) return player.send(`GM: ${tc.name} hasn't been set up yet.`);
+      const max = pools(tc);
+      tc.hits = max.hits;
+      tc.stamina = max.stamina || 0;
+      tc.power = max.power || 0;
+      tc.penaltyUntil = null; // the half experience after dying ends
+      target.regen = { hits: 0, stamina: 0, power: 0 };
+      this.save(target);
+      target.send('A warmth washes over you. You are fully restored.');
+      if (target !== player) player.send(`GM: ${tc.name} is fully restored.`);
+      this.sendStatus(target);
+      return undefined;
+    }
+    const { healed, back } = this.combat.gmRevive(player.character.room, w);
+    if (!healed.length && !back.length) {
+      return player.send(`GM: no player "${word}" in the world, and no monster "${word}" here (living or dead).`);
+    }
+    const done = [];
+    if (healed.length) done.push(`healed ${healed.join(', ')}`);
+    if (back.length) done.push(`brought back ${back.join(', ')}`);
+    return player.send(`GM: ${done.join('; ')}.`);
+  }
+
+  // Clears every condition (the user's pick, "Every condition"). Hits,
+  // Stamina and Power are left alone: that's "gm revive". When a new
+  // condition is added to the game (poison, paralysis), clear it here too.
+  gmHeal(player, word) {
+    if (!word) return player.send('GM: heal whom? "gm heal <player>" or "gm heal me".');
+    const target = this.gmPlayer(player, word);
+    if (!target) return player.send(`GM: no player "${word}" in the world.`);
+    target.character.penaltyUntil = null; // half experience after dying
+    const f = target.fight;
+    if (f) {
+      f.stunned = false; // stunned or knocked down
+      f.skipNext = false; // a lost round (a failed flee, a potion)
+      f.lose = 0; // turns lost to a critical miss
+    }
+    this.save(target);
+    target.send('A calm settles over you. Whatever ailed you is gone.');
+    if (target !== player) player.send(`GM: ${target.character.name} is healed of every condition.`);
+    return undefined;
+  }
+
+  // Invisible GMs aren't listed, except to themselves and other GMs.
   who(player) {
-    const names = [...this.players.values()].map((p) => p.character.name).sort();
+    const names = [...this.players.values()]
+      .filter((p) => !this.invisible(p) || p === player || player.account.gm)
+      .map((p) => (this.invisible(p) ? `${p.character.name} (invisible)` : p.character.name)).sort();
     player.send(`In the world (${names.length}): ${names.join(', ')}.`);
   }
 }

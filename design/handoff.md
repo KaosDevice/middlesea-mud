@@ -397,6 +397,18 @@ the end of section 3).
   footpad ringleader), each one level above its kin and attacking on
   sight. Measured: `node sim/west-road-bosses.js`. Tests
   `test/west-road-additions.test.js`.
+- **GM invis, kill, revive and heal** (29 November; notes 7.7, "GM
+  invisible and GM kill"): `gm invis` (saved as `gmInvisible`, on until
+  typed again: not in rooms or "who", any room message naming the GM is
+  dropped in `toRoom`, monsters that attack on sight ignore them, speech
+  shows as "A voice says"; `invisible`/`unseen` in `server/game.js`);
+  `gm kill <monster | all>` (a real kill: corpse, loot, experience;
+  `combat.gmKill`); `gm revive <player | me | monster | all>` (players
+  anywhere: full pools, no half experience; monsters here: healed, or a
+  dead one back now, `combat.gmRevive`); `gm heal <player | me>` clears
+  every condition (`gmHeal`: **add new conditions there when built**).
+  The status bar and GM screen show invisibility. Tests
+  `test/gm-commands.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -612,8 +624,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 426
-  tests in 53 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its entry above), 437
+  tests in 54 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -687,7 +699,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `data/accounts/<login>.json`, add `"gm": true,` under the `"key"` line,
   start again (save it without a byte-order mark). GM commands: `gm set`,
   `gm goto` (e.g. `proving-ground/yard`), `gm spawn`, `gm level`, `gm give`,
-  `gm hide`, `gm scare`, `gm tally`. GMs can `join` any class.
+  `gm hide`, `gm scare`, `gm tally`, `gm invis`, `gm kill`, `gm revive`,
+  `gm heal` (`help gm` lists them all). GMs can `join` any class.
 - **The GM screen:** a GM account sees a "GM screen" button in the game's
   status bar (it pops the screen out, logged in), or open
   `http://localhost:4000/gm` and log in. Open appeals show as a number in

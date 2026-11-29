@@ -184,3 +184,10 @@ committed) or **committed** (with the commit).
   the shortcut starts the game, and "restart" stops and starts it.
   **Committed** (the commit named "Start the game with npm.cmd, since
   PowerShell here blocks npm.ps1").
+- 29 Nov 2026. "need gm invis (so gms can walk around invisible)",
+  "gm kill instantly kills monster or mob", "gm revive that brings a
+  player or mob back to full health/power/stamina/life" and "gm heal
+  would clear all flags from a living player (like exp minuses,
+  poisoned, paralyzed, etc.)". Picks in the notes (7.7, "GM invisible
+  and GM kill"); then "Yes, build it (Recommended)". **Committed** (the
+  commit named "GM commands: invis, kill, revive and heal").

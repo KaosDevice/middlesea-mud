@@ -249,7 +249,7 @@
 
   function showStatus(s) {
     $('status-bar').hidden = false;
-    $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}`;
+    $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}${s.invisible ? ' (invisible, GM)' : ''}`;
     $('st-room').textContent = s.room;
     $('st-xp').textContent = s.xpNext === null ? 'Highest level' : `XP ${s.xp}/${s.xpNext}`;
     $('st-coins').textContent = s.wealth; // "Wealth: 2g,6s,8c"

@@ -152,7 +152,7 @@ class Combat {
     // An aggressive monster appearing next to someone attacks them (not
     // anyone hidden: they don't see them).
     if (m.flags.includes('aggressive')) {
-      const victim = this.game.inRoom(roomId).find((p) => isReady(p.character) && !p.hidden);
+      const victim = this.game.inRoom(roomId).find((p) => isReady(p.character) && !this.game.unseen(p));
       if (victim) this.ambush(victim, m);
     }
     return m;
@@ -177,7 +177,8 @@ class Combat {
   describeRoom(player, roomId) {
     const level = player.character.level || 1;
     const lines = this.monstersIn(roomId).map((m) => {
-      const fighting = m.target ? (m.target === player ? ', fighting you' : `, fighting ${m.target.character.name}`) : '';
+      const fighting = m.target ? (m.target === player ? ', fighting you'
+        : this.game.invisible(m.target) ? ', fighting something you can\'t see' : `, fighting ${m.target.character.name}`) : '';
       return `${danger(R.colourFor(level, this.dangerLevel(m)), cap(m.name))} is here${fighting}.`;
     });
     // Dead monsters show gray (the user's pick, 27 November 2026).
@@ -226,7 +227,7 @@ class Combat {
   // A player arrives in a room: aggressive monsters there attack, unless
   // the player is hidden (the user's choice: they don't see you).
   onEnter(player) {
-    if (!isReady(player.character) || player.hidden) return;
+    if (!isReady(player.character) || this.game.unseen(player)) return;
     for (const m of this.monstersIn(player.character.room)) {
       if (m.flags.includes('aggressive') && !m.target) this.ambush(player, m);
     }
@@ -917,6 +918,54 @@ class Combat {
         if (this.game.quests) this.game.quests.onKill(p, m, room);
       }
     }
+  }
+
+  // ---------- GM kill and revive (the user's picks, 29 November 2026) ----------
+
+  // "gm kill": it dies at once and counts as a real kill ("Counts as a
+  // real kill"): corpse, coins, loot, and experience and quest credit for
+  // the GM (and anyone else fighting it), as if the GM had fought it.
+  gmKill(player, m) {
+    if (!player.fight) player.fight = this.newFight();
+    if (!player.fight.foes.has(m)) player.fight.foes.set(m, 0);
+    m.hits = 0;
+    this.monsterDies(m, player);
+    if (player.fight && !player.fight.foes.size) player.fight = null;
+  }
+
+  // "gm revive" for monsters ("Heal or bring back"): living ones here with
+  // that name (or all, for "all") are healed to full; if none is alive,
+  // dead ones from this room's spawn places come back now. Returns the
+  // names healed and brought back.
+  gmRevive(roomId, word) {
+    const all = word === 'all';
+    const w = String(word || '').toLowerCase();
+    const matches = (keywords) => all || keywords.includes(w) || keywords.some((k) => k.startsWith(w));
+    const healed = [];
+    const living = this.monstersIn(roomId).filter((m) => matches(m.keywords));
+    for (const m of all ? living : living.slice(0, 1)) {
+      m.hits = m.maxHits;
+      m.stunned = false;
+      healed.push(m.name);
+    }
+    const back = [];
+    if (all || !living.length) {
+      const empty = this.slots.filter((s) => s.room === roomId && !s.instance && this.templates[s.template]
+        && matches(this.templates[s.template].keywords));
+      for (const slot of all ? empty : empty.slice(0, 1)) {
+        // A war band member rejoins the band still standing, if any.
+        let band = null;
+        if (slot.group && slot.group.band) {
+          const mate = slot.group.slots.map((s) => s.instance).find((o) => o && o.band);
+          band = mate ? mate.band : { level: slot.group.band, size: slot.group.slots.length, group: slot.group };
+        }
+        slot.instance = this.spawn(slot.template, roomId, slot, { band });
+        slot.diedAt = null;
+        this.game.toRoom(roomId, `${cap(slot.instance.name)} is here again.`);
+        back.push(slot.instance.name);
+      }
+    }
+    return { healed, back };
   }
 
   // Death itself (corpse, menhir, penalty) is in death.js.

@@ -1846,6 +1846,39 @@ The user played the start zone and reported, in their words:
     1 copper bit), the Wolf Den (north of Wolf Hollow, the wolf mother,
     level 7) and the Thieves' Hideout (north of the Wallside Shanties,
     the footpad ringleader, level 5); each attacks on sight.
+  - **GM invisible and GM kill (29 November 2026), open.** The user:
+    "need gm invis (so gms can walk around invisible)" and "gm kill
+    instantly kills monster or mob". Picked: invisible "Fully unseen
+    (Recommended)" (not in rooms, arrive/leave lines or "who"; monsters
+    that attack on sight ignore you; speaking or fighting doesn't give
+    you away, speech shows as "A voice says..."; on until "gm invis"
+    again, even after logging out); the kill "Counts as a real kill"
+    (corpse, loot, experience and quest kill credit); "One, or 'all'
+    (Recommended)" ("gm kill all" kills every monster in the room);
+    additions "Reminder line (Recommended)", "GM screen shows it", "Help
+    gm lists both". The user added: "gm revive that brings a player or
+    mob back to full health/power/stamina/life". Revive, for players:
+    "Full, end penalty (Recommended)" (Hits, Stamina and Power full, the
+    half experience ended; the corpse stays) and "Anyone, by name
+    (Recommended)" ("gm revive me" for yourself; they see "A warmth
+    washes over you. You are fully restored."). Asked what it does for
+    monsters, the user answered with a new command: "gm heal would
+    clear all flags from a living player (like exp minuses, poisoned,
+    paralyzed, etc.)" (there is no poison or paralysis yet; today's
+    conditions are the half experience, stunned or knocked down, and
+    lost turns after a critical miss). Then picked: revive for monsters
+    "Heal or bring back (Recommended)" (a living one here healed to
+    full; if none with that name is alive here, a dead one from this
+    room comes back now; "gm revive all" for the whole room); "gm heal"
+    "Every condition (Recommended)" (today's three, and later ones as
+    they're built; Hits, Stamina and Power left alone) and "Like revive
+    (Recommended)" (anyone by name, "gm heal me"; they see "A calm
+    settles over you. Whatever ailed you is gone."). Then "Yes, build it
+    (Recommended)": built. Making yourself invisible or seen again shows
+    "<name> vanishes." / "<name> appears." to the room, as "gm goto"
+    does; a monster fighting an invisible GM shows as "fighting
+    something you can't see"; other GMs see "<name> (invisible)" in
+    "who".
 
 ### 7.8 How we work (27 November 2026)
 
