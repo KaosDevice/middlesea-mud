@@ -14,13 +14,21 @@ const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-test-')
 const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
 const plain = (t) => t.replace(/\{[a-z]+\}|\{\/\}/g, '');
 
-function world() {
+// A world on a copy of the area files. crlf: true gives the copy Windows
+// line endings (as a fresh git clone on Windows has); the tests read files
+// with \n either way, and the editor keeps whichever the file had.
+const lf = (t) => t.replace(/\r\n/g, '\n');
+function world({ crlf = false } = {}) {
   const areasDir = tempDir();
-  for (const f of fs.readdirSync(REAL_AREAS)) fs.copyFileSync(path.join(REAL_AREAS, f), path.join(areasDir, f));
+  for (const f of fs.readdirSync(REAL_AREAS)) {
+    const text = lf(fs.readFileSync(path.join(REAL_AREAS, f), 'utf8'));
+    fs.writeFileSync(path.join(areasDir, f), crlf ? text.replace(/\n/g, '\r\n') : text);
+  }
   const dataDir = tempDir();
   let now = Date.parse('2026-11-28T12:00:00Z');
   const made = createServer({ dataDir, areasDir, log: () => {}, clock: () => { now += 1000; return new Date(now); } });
-  const read = (area) => fs.readFileSync(path.join(areasDir, `${area}.txt`), 'utf8');
+  const raw = (area) => fs.readFileSync(path.join(areasDir, `${area}.txt`), 'utf8');
+  const read = (area) => lf(raw(area));
   const backups = (area) => {
     const dir = path.join(dataDir, 'area-backups', area);
     return fs.existsSync(dir) ? fs.readdirSync(dir) : [];
@@ -35,7 +43,7 @@ function world() {
     seen.length = 0;
     return { player, seen };
   };
-  return { ...made, areasDir, dataDir, read, backups, join, ed: made.editor, rooms: () => made.game.rooms };
+  return { ...made, areasDir, dataDir, raw, read, backups, join, ed: made.editor, rooms: () => made.game.rooms };
 }
 
 // The lines of a file that differ from another version.
@@ -78,7 +86,7 @@ test('edit name, description and settings: only those lines change, comments sta
   assert.equal(w.rooms()['west-square/west-square'].light, 'normal');
   assert.deepEqual(tavik.seen, ['The world shifts subtly around you.']);
   assert.equal(w.backups('west-square').length, 1);
-  assert.equal(fs.readFileSync(path.join(w.dataDir, 'area-backups', 'west-square', w.backups('west-square')[0]), 'utf8'), before);
+  assert.equal(lf(fs.readFileSync(path.join(w.dataDir, 'area-backups', 'west-square', w.backups('west-square')[0]), 'utf8')), before);
   assert.match(w.game.gmScreen.snapshot().log[0].text, /^Edited West Square: description, light\.$/);
 });
 
@@ -213,6 +221,19 @@ test('the room routes are for GM accounts only', async () => {
   } finally {
     w.server.close();
   }
+});
+
+test('files with Windows line endings keep them, and still read and save', () => {
+  const w = world({ crlf: true });
+  w.ed.save('Warden', 'west-square/pig-and-shield', {
+    name: 'The Pig and Shield', description: 'Karl\'s common room, warm and loud.', exits: { east: 'west-square/kos-apothecary' },
+  });
+  w.ed.newRoom('Warden', { area: 'west-square', name: 'The Cellar', from: 'west-square/pig-and-shield', dir: 'down' });
+  const text = w.raw('west-square');
+  assert.equal(text.split('\n').length, text.split('\r\n').length, 'every line still ends \\r\\n');
+  assert.equal(w.rooms()['west-square/pig-and-shield'].description, 'Karl\'s common room, warm and loud.');
+  assert.equal(w.rooms()['west-square/kos-apothecary'].exits.west, 'west-square/pig-and-shield');
+  assert.equal(w.rooms()['west-square/cellar'].exits.up, 'west-square/pig-and-shield');
 });
 
 test('the real area files are untouched by these tests', () => {
