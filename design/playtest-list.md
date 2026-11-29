@@ -161,3 +161,13 @@ committed) or **committed** (with the commit).
   Lines approved ("Yes, build him (Recommended)"): Karl stands behind
   the long table; "look karl" and "talk karl" work. **Committed** (the
   commit named "Karl at the Pig and Shield; a password reset").
+- 29 Nov 2026. Three new rooms on the western road (the user's request,
+  in their words in `design/west-road-additions-draft.md`). Picked "1
+  level higher", fangs "Every time", loot "Like their kin". For the room
+  "south west of the cliff path": "why can't we have diagonal exits?",
+  then "Diagonals first (Recommended)". Diagonal exits drafted
+  (`design/diagonal-exits-draft.md`) and approved ("Approve, build it",
+  "Still north", "Short (NE, SW)"); built. The three rooms: "Approve,
+  build them (Recommended)", built.
+  **Committed** (the commit named "Diagonal exits; three new western-road
+  rooms").

@@ -1827,6 +1827,25 @@ The user played the start zone and reported, in their words:
     Claude drafted his lines from the approved cast; the user picked
     "Yes, build him (Recommended)". He stands behind the long table and
     can be looked at and talked to; no quests.
+  - **Diagonal exits (29 November 2026).** Asked for a room "south west
+    of the cliff path", the user asked "why can't we have diagonal
+    exits?", then picked "Diagonals first (Recommended)". Draft
+    `design/diagonal-exits-draft.md`, approved ("Approve, build it
+    (Recommended)"), with "Still north (Recommended)" ("nor" means north)
+    and "Short (NE, SW)" for the buttons. Built: northeast, northwest,
+    southeast, southwest (ne, nw, se, sw) everywhere the four directions
+    work, slanted lines on the map, the area checker and room editor.
+    Today's map layouts are unchanged (checked against the last commit).
+  - **Three new western-road rooms (29 November 2026).** The user's
+    request is in `design/west-road-additions-draft.md` in their words.
+    Measured with `node sim/west-road-bosses.js`; picked "1 level higher
+    (Recommended)", fangs "Every time (Recommended)", other loot "Like
+    their kin (Recommended)"; the descriptions "Approve, build them
+    (Recommended)". Built: the Ruined Signal Fire (southwest of the Cliff
+    Path, a ravenous frost burrower, level 6, burrower fangs every time,
+    1 copper bit), the Wolf Den (north of Wolf Hollow, the wolf mother,
+    level 7) and the Thieves' Hideout (north of the Wallside Shanties,
+    the footpad ringleader, level 5); each attacks on sight.
 
 ### 7.8 How we work (27 November 2026)
 

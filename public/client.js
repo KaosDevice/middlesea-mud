@@ -230,7 +230,8 @@
   // ---------- The status bar (notes 7.6) ----------
   // Filled from the server's "status" events. The buttons only type
   // commands; everything still works by typing.
-  const DIR_LABEL = { north: 'North', east: 'East', south: 'South', west: 'West', up: 'Up', down: 'Down' };
+  // Diagonals as NE, NW, SE, SW (the user's pick, 29 November 2026).
+  const DIR_LABEL = { north: 'North', east: 'East', south: 'South', west: 'West', up: 'Up', down: 'Down', northeast: 'NE', northwest: 'NW', southeast: 'SE', southwest: 'SW' };
 
   function pool(cls, label, now, max) {
     const box = make('span', undefined, `pool ${cls}`);
@@ -309,7 +310,10 @@
     if (text !== undefined) el.textContent = text;
     return el;
   };
-  const STEP = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+  const STEP = {
+    north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0],
+    northeast: [1, -1], northwest: [-1, -1], southeast: [1, 1], southwest: [-1, 1],
+  };
 
   function showMap(m) {
     const box = $('map-box');
@@ -332,19 +336,23 @@
         const [dx, dy] = STEP[l.dir];
         if (l.x === undefined) {
           // A way on to a room you haven't seen, or to another area.
-          const line = svg('line', { x1: x, y1: y, x2: x + dx * 15, y2: y + dy * 15, class: l.off ? 'path off' : 'path' });
+          const len = dx && dy ? 11 : 15; // a diagonal stub as long as a straight one
+          const line = svg('line', { x1: x, y1: y, x2: x + dx * len, y2: y + dy * len, class: l.off ? 'path off' : 'path' });
           if (l.off) line.appendChild(svg('title', {}, `${l.dir} to ${l.off}`));
           paths.appendChild(line);
           continue;
         }
         const tx = px(l.x); const ty = py(l.y);
-        const straight = (dx && ty === y && (tx - x) * dx > 0) || (dy && tx === x && (ty - y) * dy > 0);
+        const straight = dx && dy
+          ? (tx - x) * dx > 0 && (ty - y) * dy > 0 && Math.abs(tx - x) === Math.abs(ty - y) // a diagonal, corner to corner
+          : (dx && ty === y && (tx - x) * dx > 0) || (dy && tx === x && (ty - y) * dy > 0);
         if (straight) {
           paths.appendChild(svg('line', { x1: x, y1: y, x2: tx, y2: ty, class: 'path' }));
         } else {
           // A loop that doesn't close: a bent line, out the right side first.
           const cx = dx ? x + dx * 12 : x; const cy = dy ? y + dy * 12 : y;
-          const corner = dx ? `${cx},${ty}` : `${tx},${cy}`;
+          // A diagonal that doesn't line up goes out its corner, then straight there.
+          const corner = dx && dy ? `${cx},${cy}` : dx ? `${cx},${ty}` : `${tx},${cy}`;
           paths.appendChild(svg('polyline', { points: `${x},${y} ${cx},${cy} ${corner} ${tx},${ty}`, class: 'path' }));
         }
       }

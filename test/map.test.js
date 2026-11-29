@@ -49,7 +49,9 @@ test('every area lays out with no two rooms on one spot, every room placed', () 
       for (const [dir, to] of Object.entries(exitsOf(rooms[id]))) {
         if (rooms[to].area !== area || dir === 'up' || dir === 'down') continue;
         const [ax, ay, az] = pos[id]; const [bx, by, bz] = pos[to];
-        const ok = az === bz && ({ north: bx === ax && by < ay, south: bx === ax && by > ay, east: by === ay && bx > ax, west: by === ay && bx < ax })[dir];
+        // Diagonals (29 November 2026) run corner to corner.
+        const diag = (sx, sy) => (bx - ax) * sx > 0 && (by - ay) * sy > 0 && Math.abs(bx - ax) === Math.abs(by - ay);
+        const ok = az === bz && ({ north: bx === ax && by < ay, south: bx === ax && by > ay, east: by === ay && bx > ax, west: by === ay && bx < ax, northeast: diag(1, -1), northwest: diag(-1, -1), southeast: diag(1, 1), southwest: diag(-1, 1) })[dir];
         if (!ok) crooked++;
       }
     }

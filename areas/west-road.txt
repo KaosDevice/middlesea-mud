@@ -22,7 +22,7 @@ room: shanties
 name: The Wallside Shanties
 light: sunlit
 terrain: wild
-exits: south=tundra-road
+exits: north=thieves-hideout, south=tundra-road
 description:
   Huts and lean-tos of driftwood and old sailcloth crowd against the
   outside of the wall, where people who can't pay city rent make do.
@@ -52,7 +52,7 @@ room: wolf-hollow
 name: Wolf Hollow
 light: normal
 terrain: wild
-exits: south=waystation, west=bandit-gully
+exits: north=wolf-den, south=waystation, west=bandit-gully
 description:
   A sheltered dip in the land, out of the wind, where the grass is
   flattened into beds and the ground is scattered with gnawed bones.
@@ -62,7 +62,7 @@ room: cliff-path
 name: The Cliff Path
 light: sunlit
 terrain: wild
-exits: north=waystation, east=frost-fields, west=spider-scree
+exits: north=waystation, east=frost-fields, southwest=signal-fire, west=spider-scree
 description:
   A path along the cliff top, high above the grey sea. Gulls hang in the
   wind below you, and the turf at the edge is riddled with burrows.
@@ -126,7 +126,43 @@ description:
   middle stands a stone altar with a shallow fire-bowl in its top and a
   ring of runes round its rim. The bowl is full of grey ash.
 
-# ---------- Monsters (all wait to be attacked; see design/quests-draft.md) ----------
+# ---------- Three rooms added 29 November 2026 (the user's request;
+# design/west-road-additions-draft.md). Each a dead end with one monster
+# that attacks on sight. ----------
+
+room: signal-fire
+name: The Ruined Signal Fire
+light: sunlit
+terrain: wild
+exits: northeast=cliff-path
+description:
+  A shack of gray stones and fallen roof beams stands on the very edge of
+  the cliff, where the militia once kept a signal fire to warn the city
+  of ships. The fire pit is cold and full of earth. Something has dug
+  under the walls from every side.
+
+room: wolf-den
+name: The Wolf Den
+light: normal
+terrain: wild
+exits: south=wolf-hollow
+description:
+  A low hill with a shelf of rock jutting out of its side. Under the
+  overhang, the ground is worn bare and littered with bones and tufts of
+  gray fur. It smells strongly of wolf.
+
+room: thieves-hideout
+name: The Thieves' Hideout
+light: normal
+terrain: wild
+exits: south=shanties
+description:
+  A hut of driftwood and sailcloth, bigger than the others and hidden
+  behind them. Inside are stolen crates, a table of cards and coins, and
+  a ladder to a lookout hole in the roof.
+
+# ---------- Monsters (all wait to be attacked, except the three single
+# attackers added 29 November 2026; see design/quests-draft.md) ----------
 
 monster: footpad
 name: a footpad
@@ -199,3 +235,53 @@ description:
   A crouching shape of grey ash and frost, the size of a man, that
   smells of cold smoke. Where it touches the altar, the stone is rimed
   with ice.
+
+# The three single attackers (29 November 2026; the user picked "1 level
+# higher" than the monster each is based on, measured with
+# sim/west-road-bosses.js).
+
+monster: ravenous-burrower
+name: a ravenous frost burrower
+level: 6
+flags: aggressive, animal
+keywords: burrower, ravenous
+loot: burrower-fangs 100%
+spawn: signal-fire
+description:
+  A frost burrower grown huge and hungry, its pale hide stretched tight
+  over its ribs and its flat yellow teeth worn to points. It comes out
+  of the ground already biting.
+
+monster: wolf-mother
+name: the wolf mother
+level: 7
+flags: aggressive, fast, hunter, gun-shy, animal
+keywords: wolf, mother
+loot: common/wolf-pelt 50%
+spawn: wolf-den
+description:
+  A gray wolf bigger than any in the pack, with a torn ear and teats
+  heavy with milk. She stands in front of the den and will not move.
+
+monster: ringleader
+name: the footpad ringleader
+level: 5
+flags: aggressive
+attacks: weapon
+keywords: ringleader, footpad, leader
+loot: common/dagger 25%
+spawn: thieves-hideout
+description:
+  A thin man in a better coat than the rest, with rings on every finger
+  and a knife in each boot. The other footpads pay him a share.
+
+# ---------- Items ----------
+
+item: burrower-fangs
+name: a pair of burrower fangs
+kind: thing
+value: 4 bits
+keywords: fangs, fang, burrower
+description:
+  Two long, flat yellow teeth from a ravenous frost burrower. A shop
+  will give you a copper bit for them.

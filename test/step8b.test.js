@@ -50,11 +50,11 @@ function world({ level = 8, at = 'west-square/west-gate' } = {}) {
   return { ...made, dice, player, ch, say, go, seen, killOne };
 }
 
-test('the map: west from the menhir, 11 rooms, every way back', () => {
+test('the map: west from the menhir, 14 rooms, every way back', () => {
   const w = world({ at: 'west-square/menhir' });
   const rooms = Object.keys(w.game.rooms).filter((id) => id.startsWith('west-road/'));
-  assert.equal(rooms.length, 11);
-  const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
+  assert.equal(rooms.length, 14, '11, plus three added 29 November 2026 (design/west-road-additions-draft.md)');
+  const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up', northeast: 'southwest', southwest: 'northeast' };
   for (const id of rooms) {
     for (const [dir, to] of Object.entries(w.game.rooms[id].exits)) {
       assert.equal(w.game.rooms[to].exits[OPP[dir]], id, `${id} ${dir} -> ${to} leads back`);

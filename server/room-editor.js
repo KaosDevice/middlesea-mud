@@ -12,9 +12,8 @@
 const fs = require('fs');
 const path = require('path');
 const { GameError } = require('./errors');
-const { buildWorld, readAreaFiles, formatError, DIRECTIONS, LIGHT, TERRAIN, REST } = require('./areas');
+const { buildWorld, readAreaFiles, formatError, DIRECTIONS, OPPOSITE_DIRECTION: OPPOSITE, LIGHT, TERRAIN, REST } = require('./areas');
 
-const OPPOSITE = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
 const KEEP_BACKUPS = 20;
 const WRAP = 70;
 const HEADER = /^(room|monster|item):\s*(\S+)\s*$/;

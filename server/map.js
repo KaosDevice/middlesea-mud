@@ -9,8 +9,14 @@
 // web page's box shows about 7 by 5 rooms of your floor around you; the
 // "map" command prints the whole floor you've mapped in plain characters.
 
-const FLAT = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
-const ORDER = ['north', 'east', 'south', 'west', 'up', 'down'];
+// A diagonal (29 November 2026, design/diagonal-exits-draft.md) is one step
+// across and one up or down the page.
+const FLAT = {
+  north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0],
+  northeast: [1, -1], northwest: [-1, -1], southeast: [1, 1], southwest: [-1, 1],
+};
+const ORDER = ['north', 'east', 'south', 'west', 'northeast', 'southeast', 'southwest', 'northwest', 'up', 'down'];
+const LEVEL = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
 
 // All the ways out of a room, the rope included (it's an up or down way).
 function exitsOf(room) {
@@ -45,11 +51,12 @@ function layoutArea(rooms, ids) {
           const [dx, dy] = FLAT[dir];
           want = [x + dx, y + dy, z];
           if (taken.has(key(want))) {
-            // Widen the floor at this line.
-            const axis = dx ? 0 : 1;
-            const sign = dx || dy;
-            for (const p of Object.values(pos)) {
-              if (p[2] === z && (p[axis] - want[axis]) * sign >= 0) p[axis] += sign;
+            // Widen the floor at this line (a diagonal widens both ways).
+            for (const [axis, sign] of [[0, dx], [1, dy]]) {
+              if (!sign) continue;
+              for (const p of Object.values(pos)) {
+                if (p[2] === z && (p[axis] - want[axis]) * sign >= 0) p[axis] += sign;
+              }
             }
             rebuild();
           }
@@ -141,7 +148,7 @@ class GameMap {
       const room = this.rooms[id];
       const exits = exitsOf(room);
       const links = [];
-      for (const dir of ['north', 'east', 'south', 'west']) {
+      for (const dir of LEVEL) {
         const to = exits[dir];
         if (!to) continue;
         const tr = this.rooms[to];
@@ -204,10 +211,15 @@ class GameMap {
         const straight = l.x !== undefined && ((l.dir === 'east' && l.y === c.y && l.x > c.x) || (l.dir === 'south' && l.x === c.x && l.y > c.y));
         if (straight && l.dir === 'east') { const [tx] = at(l.x, l.y); for (let x = cx + 3; x < tx; x++) grid[cy][x] = '-'; }
         else if (straight && l.dir === 'south') { const [, ty] = at(l.x, l.y); for (let y = cy + 1; y < ty; y++) grid[y][cx + 1] = '|'; }
+        // A diagonal to the next room down: "\" or "/" between them.
+        else if (l.dir === 'southeast' && l.x === c.x + 1 && l.y === c.y + 1) put(cx + 3, cy + 1, '\\');
+        else if (l.dir === 'southwest' && l.x === c.x - 1 && l.y === c.y + 1) put(cx - 1, cy + 1, '/');
         else if (l.x === undefined) {
           // A way on to somewhere not on your map (or another area): a
           // short line. Other areas are listed under the map.
           const stub = l.dir === 'east' || l.dir === 'west' ? '-' : '|';
+          if (l.dir === 'northeast' || l.dir === 'southwest') put(l.dir === 'northeast' ? cx + 3 : cx - 1, l.dir === 'northeast' ? cy - 1 : cy + 1, '/');
+          if (l.dir === 'northwest' || l.dir === 'southeast') put(l.dir === 'southeast' ? cx + 3 : cx - 1, l.dir === 'southeast' ? cy + 1 : cy - 1, '\\');
           if (l.dir === 'east') put(cx + 3, cy, stub);
           if (l.dir === 'west') put(cx - 1, cy, stub);
           if (l.dir === 'north') put(cx + 1, cy - 1, stub);

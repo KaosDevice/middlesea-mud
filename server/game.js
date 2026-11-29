@@ -29,9 +29,15 @@ const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
 
-const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
-const OPPOSITE = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'below', down: 'above' };
-const DIR_ALIASES = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 'down' };
+// The directions, in compass order (diagonals since 29 November 2026).
+const { DIRECTIONS, OPPOSITE_DIRECTION } = require('./areas');
+// Where you arrive from: "from the southwest", but "from below".
+const OPPOSITE = { ...OPPOSITE_DIRECTION, up: 'below', down: 'above' };
+const DIR_ALIASES = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 'down', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest' };
+// "nor" and "nort" still mean north, "sou" and "sout" south (the user's
+// pick, "Still north"): the diagonals aren't matched by short forms; type
+// ne, nw, se, sw or the full word.
+const DIAGONALS = ['northeast', 'northwest', 'southeast', 'southwest'];
 
 // Commands that work by their first 3 or more letters when only one starts
 // that way ("kil", "att", "inv"): the user's pick, 27 November 2026, "Any
@@ -39,7 +45,7 @@ const DIR_ALIASES = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 
 // blow). Commands that can't be undone (quit, start over, abandon, join,
 // raise, sell) are left out and need the full word.
 const SHORT_COMMANDS = [
-  ...DIRECTIONS.filter((d) => d.length > 2), 'look', 'say', 'who', 'score', 'language', 'languages', 'prompt',
+  ...DIRECTIONS.filter((d) => d.length > 2 && !DIAGONALS.includes(d)), 'look', 'say', 'who', 'score', 'language', 'languages', 'prompt',
   'kill', 'attack', 'consider', 'flee', 'numbers', 'inventory', 'equipment', 'wear', 'wield', 'hold',
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
@@ -82,6 +88,7 @@ const HELP = [
   '(Most also work by their first three letters or more: kil, att, inv. quit, start over, abandon, join, raise and sell need the whole word.)',
   'look (l): look around the room you are in.',
   'north, east, south, west, up, down (n, e, s, w, u, d): walk that way.',
+  'northeast, northwest, southeast, southwest (ne, nw, se, sw): walk that way, where there is one.',
   'say <words>, or \'<words>: speak to everyone in the room.',
   'language: list your languages. language <name>: speak that one.',
   'score: your character, stats and pools.',
@@ -471,7 +478,7 @@ class Game {
         // tasks, for everyone.
         const d = DIR_ALIASES[rest.toLowerCase()] || (DIRECTIONS.includes(rest.toLowerCase()) ? rest.toLowerCase() : null);
         if (d) return this.stealth.sneak(player, d);
-        if (rest) return player.send(`"${rest}" isn't a direction. Sneak north, east, south, west, up or down.`);
+        if (rest) return player.send(`"${rest}" isn't a direction. Sneak in a direction: north, northeast, east, southeast, south, southwest, west, northwest, up or down.`);
         return this.quests.task(player, 'sneak') || this.zone.sneak(player);
       }
       case 'pray': return this.quests.task(player, 'pray') || this.zone.pray(player);

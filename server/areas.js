@@ -86,7 +86,13 @@ const ITEMS = require('./items');
 const { STATS, LANGUAGES } = require('./ancestries');
 const path = require('path');
 
-const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
+// In compass order, then up and down. The diagonals: the user's pick, 29
+// November 2026 (design/diagonal-exits-draft.md).
+const DIRECTIONS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down'];
+const OPPOSITE_DIRECTION = {
+  north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up',
+  northeast: 'southwest', southwest: 'northeast', northwest: 'southeast', southeast: 'northwest',
+};
 const LIGHT = ['sunlit', 'normal', 'dim', 'dark'];
 const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
 const REST = ['inn', 'campsite'];
@@ -684,5 +690,5 @@ const formatError = (e) => (e.line ? `${e.file}, line ${e.line}: ${e.msg}` : `${
 
 module.exports = {
   parseArea, buildWorld, loadWorld, readAreaFiles, formatError,
-  DIRECTIONS, LIGHT, TERRAIN, REST, MONSTER_KINDS, MONSTER_FLAGS, AREA_EXT, APPROACHES,
+  DIRECTIONS, OPPOSITE_DIRECTION, LIGHT, TERRAIN, REST, MONSTER_KINDS, MONSTER_FLAGS, AREA_EXT, APPROACHES,
 };

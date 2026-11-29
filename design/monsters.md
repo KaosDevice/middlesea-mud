@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-72 monsters in 7 areas.
+75 monsters in 7 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -115,8 +115,11 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a footpad | `west-road/footpad` | 4 | ordinary | 32 | 3-7 | 12 / 11 | waits to be attacked, fights with a weapon | The Wallside Shanties x3 | a dagger 10% | 4 copper bits to 1 silver moon, 2 copper bits | 40 | The Shanty Watch |
 | a frost burrower | `west-road/burrower` | 5 | ordinary | 36 | 3-7 | 13 / 12 | sometimes attacks on sight (mixed pairs), animal (no coins) | Frost Fields x2 mixed, The Cliff Path x2 mixed | none | none | 50 | Burrowers in the Frost Fields |
+| the footpad ringleader | `west-road/ringleader` | 5 | ordinary | 36 | 3-7 | 13 / 12 | attacks on sight, fights with a weapon | The Thieves' Hideout | a dagger 25% | 5 copper bits to 1 silver moon, 5 copper bits | 50 | - |
 | a grey wolf | `west-road/grey-wolf` | 6 | ordinary | 40 | 4-8 | 14 / 13 | sometimes attacks on sight (mixed pairs), fast, chases you when you flee, may run from gunfire, animal (no coins) | Wolf Hollow x2 mixed | a wolf pelt 50% | none | 60 | The Western Round |
+| a ravenous frost burrower | `west-road/ravenous-burrower` | 6 | ordinary | 40 | 4-8 | 14 / 13 | attacks on sight, animal (no coins) | The Ruined Signal Fire | a pair of burrower fangs 100% | none | 60 | - |
 | a tundra bandit | `west-road/tundra-bandit` | 7 | ordinary | 44 | 4-9 | 15 / 14 | sometimes attacks on sight (mixed pairs), fights with a weapon | Bandit Gully x2 mixed | a dagger 15%, a leather jerkin 10% | 7 copper bits to 2 silver moons, 1 copper bit | 70 | - |
+| the wolf mother | `west-road/wolf-mother` | 7 | ordinary | 44 | 4-9 | 15 / 14 | attacks on sight, fast, chases you when you flee, may run from gunfire, animal (no coins) | The Wolf Den | a wolf pelt 50% | none | 70 | - |
 | a tundra spider | `west-road/tundra-spider` | 8 | ordinary | 48 | 5-10 | 16 / 15 | sometimes attacks on sight (mixed pairs), animal (no coins) | Spider Scree x2 mixed | none | none | 80 | - |
 | the web-mother | `west-road/web-mother` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins) | The Serpent Stones | none | none | 80 | The Cold Altar |
 | a cinder-wight | `west-road/cinder-wight` | 9 | ordinary | 52 | 5-10 | 17 / 16 | waits to be attacked, a spirit (nothing to hurt) | Under the Serpent Stones | none | 9 copper bits to 2 silver moons, 7 copper bits | 90 | The Cold Altar |
@@ -190,8 +193,11 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a tundra troll** (`tribe-lands/tundra-troll`): A grey-skinned troll half again the height of a man, with moss growing on its shoulders and a club made from a whole tree trunk.
 - **a footpad** (`west-road/footpad`): A thin figure in a patched hood, one hand never far from a knife.
 - **a frost burrower** (`west-road/burrower`): A fat, pale, blind thing the size of a dog, with digging claws and a mouth full of flat yellow teeth, half out of a fresh mound of earth.
+- **the footpad ringleader** (`west-road/ringleader`): A thin man in a better coat than the rest, with rings on every finger and a knife in each boot. The other footpads pay him a share.
 - **a grey wolf** (`west-road/grey-wolf`): A big grey wolf in its full winter coat, watching you without blinking.
+- **a ravenous frost burrower** (`west-road/ravenous-burrower`): A frost burrower grown huge and hungry, its pale hide stretched tight over its ribs and its flat yellow teeth worn to points. It comes out of the ground already biting.
 - **a tundra bandit** (`west-road/tundra-bandit`): A hard-faced bandit in layers of stolen furs, with a short axe in one hand and a bow across the back.
+- **the wolf mother** (`west-road/wolf-mother`): A gray wolf bigger than any in the pack, with a torn ear and teats heavy with milk. She stands in front of the den and will not move.
 - **a tundra spider** (`west-road/tundra-spider`): A spider with a body the size of a shield, white-furred against the frost, hanging very still in its web.
 - **the web-mother** (`west-road/web-mother`): A spider as big as a pony, squatting in a nest of web that fills the stairway down. Smaller spiders crawl over its back.
 - **a cinder-wight** (`west-road/cinder-wight`): A crouching shape of grey ash and frost, the size of a man, that smells of cold smoke. Where it touches the altar, the stone is rimed with ice.

@@ -82,7 +82,8 @@ A few things worth knowing from the start:
 
 "look" shows the room you're in: what it's like, the ways out, who and
 what is here. Walk with north, east, south, west, up and down, or n, e,
-s, w, u, d.
+s, w, u, d. Some places also have diagonal ways: northeast, northwest,
+southeast and southwest, or ne, nw, se, sw.
 
 Some rooms say "From here you can travel: ...". That's a journey to
 another part of the world (see Travel and the regions).
