@@ -115,7 +115,7 @@ class Skills {
     const f = player.fight;
     let target = null;
     if (targetWord) {
-      target = combat.find(ch.room, targetWord);
+      target = combat.find(ch.room, targetWord, player); // one fighting you first
       if (!target || !f.foes.has(target)) return player.send(`You aren't fighting "${targetWord}".`);
       f.target = target;
     }

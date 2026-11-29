@@ -111,3 +111,13 @@ committed) or **committed** (with the commit).
   before the end, "Your Mage Armour flickers. (3 rounds left.)", then
   "Your Mage Armour flickers and dies.", both in yellow. **Committed**
   (the commit named "Mage fix: longer Mage Armour, stronger spells").
+- 28 Nov 2026. "when one mob attacks but the other doesn't when you
+  attack back you always hit the static one and then you are fighting 2
+  mobs you and" (the message stopped there). Cause: "kill <name>" picks
+  the first monster in the room with that name, even when you're already
+  fighting the other one, and attacking the waiting one pulls it into the
+  fight. Picked "Fighting you first": if one with that name is already
+  fighting you, "kill <name>" hits that one; otherwise it picks as
+  before. Then "yes please" to moves and spells aimed by name mid-fight
+  picking the same way. **Committed** (the commit named "Attack back
+  the monster that is fighting you").

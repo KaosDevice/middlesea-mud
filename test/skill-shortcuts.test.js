@@ -77,3 +77,17 @@ test('"help skills" explains using skills and spells, and so does the guide', ()
   assert.match(w.say('help classes'), /How to use your skills and spells: see Using skills and spells/);
   assert.match(require('../server/help').guideHtml(), /Using skills and spells/);
 });
+
+// The user's yes, 28 November 2026: a move aimed by name in a fight picks
+// a monster already fighting you first, as "kill" does.
+test('mid-fight, "heavy rat" aims at the rat fighting you, not one waiting', () => {
+  const w = joined('warrior');
+  const [waiting] = w.game.combat.monstersIn(w.ch.room);
+  const attacker = w.game.combat.spawn('proving-ground/rat', w.ch.room);
+  w.game.combat.ambush(w.player, attacker);
+  assert.equal(w.game.combat.find(w.ch.room, 'rat'), waiting, 'set-up: the waiting rat comes first');
+  assert.doesNotMatch(w.say('heavy rat'), /You aren't fighting/);
+  assert.equal(w.player.fight.target, attacker);
+  assert.equal(w.player.fight.foes.size, 1);
+  assert.equal(waiting.target, null);
+});

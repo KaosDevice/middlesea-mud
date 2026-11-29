@@ -97,6 +97,30 @@ test('roll 3: one attacks on sight, the other waits and stays out of it', () => 
   assert.equal(waiting.target, null);
 });
 
+// The user's report, 28 November 2026: "when you attack back you always
+// hit the static one". Picked "Fighting you first".
+test('roll 3: "kill bandit" hits the one fighting you; the other keeps waiting', () => {
+  const w = world();
+  w.refill(3);
+  const attacker = w.inGully().find(attacksOnSight);
+  const waiting = w.inGully().find((m) => !attacksOnSight(m));
+  assert.equal(w.combat.find(GULLY, 'bandit'), waiting, 'set-up: the waiting one comes first in the room');
+  w.walkIn();
+  w.combat.kill(w.player, 'bandit');
+  assert.equal(w.player.fight.target, attacker);
+  assert.equal(w.player.fight.foes.size, 1);
+  assert.equal(waiting.target, null);
+});
+
+test('not fighting yet, "kill bandit" picks as before (the first one)', () => {
+  const w = world();
+  w.refill(1);
+  const [first] = w.inGully();
+  w.walkIn();
+  w.combat.kill(w.player, 'bandit');
+  assert.equal(w.player.fight.target, first);
+});
+
 test('the template is untouched: an attacker is only that one bandit', () => {
   const w = world();
   w.refill(2);

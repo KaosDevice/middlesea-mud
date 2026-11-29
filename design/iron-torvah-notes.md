@@ -1787,6 +1787,15 @@ The user played the start zone and reported, in their words:
     Thunderclap twice that again; the skills fingerprint is now
     f19072e1237b. Mages still win almost nothing against named monsters
     (noted in the draft, not changed).
+  - **Attacking back in a mixed pair (28 November 2026).** The user:
+    "when one mob attacks but the other doesn't when you attack back you
+    always hit the static one and then you are fighting 2 mobs". Picked
+    "Fighting you first (Recommended)": if a monster with that name is
+    already fighting you, "kill <name>" hits that one; otherwise it
+    picks the first, as before. Then, to Claude's question about moves
+    and spells aimed by name mid-fight ("firebolt burrower" said "You
+    aren't fighting" when the waiting one came first): "yes please",
+    so they pick the same way.
 
 ### 7.8 How we work (27 November 2026)
 

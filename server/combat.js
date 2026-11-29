@@ -162,10 +162,15 @@ class Combat {
     return [...this.monsters].filter((m) => m.room === roomId);
   }
 
-  find(roomId, word) {
+  // player (optional): a monster with that name already fighting them
+  // comes first (the user's pick, 28 November 2026: "Fighting you first",
+  // so "kill wolf" hits the wolf that attacked, not the one waiting).
+  find(roomId, word, player = null) {
     const w = String(word || '').trim().toLowerCase();
     if (!w) return null;
-    return this.monstersIn(roomId).find((m) => m.keywords.includes(w) || m.keywords.some((k) => k.startsWith(w))) || null;
+    const named = this.monstersIn(roomId).filter((m) => m.keywords.includes(w) || m.keywords.some((k) => k.startsWith(w)));
+    const foes = player && player.fight ? player.fight.foes : null;
+    return (foes && named.find((m) => foes.has(m))) || named[0] || null;
   }
 
   // Lines for "look": monsters (coloured by danger) and corpses.
@@ -244,7 +249,7 @@ class Combat {
   kill(player, word, setup = null) {
     if (!isReady(player.character)) return player.send('Set up this character first.');
     if (!word) return player.send('Kill what?');
-    const m = this.find(player.character.room, word);
+    const m = this.find(player.character.room, word, player);
     if (!m) return player.send(`You don't see "${word}" here.`);
     const wasFighting = this.inFight(player);
     // Opening strike from hiding ("hide", rogues and scouts): the first
