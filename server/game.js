@@ -681,7 +681,12 @@ class Game {
     // Hidden players aren't seen by others.
     const others = this.inRoom(player.character.room, player).filter((p) => !p.hidden).map((p) => p.character.name);
     // A room with a sign: the signpost in its description is something you can read.
-    const description = room.sign ? readable(room.description, ['signpost', 'sign']) : room.description;
+    let description = room.description;
+    // Words that change once you've finished a quest ("questdone:").
+    const done = (player.character.quests && player.character.quests.done) || {};
+    for (const q of room.questDone || []) if (done[q.quest]) description = description.replace(q.from, q.to);
+    if (room.sign) description = readable(description, ['signpost', 'sign']);
+    if (room.writing) description = readable(description, room.writing.words);
     const lines = [room.name, plainText(description), `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
     if (room.rope) {
       lines.push(room.rope.dir === 'up'

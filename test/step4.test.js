@@ -237,8 +237,10 @@ test('falling in a fight: the fight ends and you wake at a menhir', () => {
 });
 
 test('fleeing: a failed try costs your next action; success runs out an exit', () => {
-  assert.equal(R.fleeChance(9, 0), 67, 'nothing in melee: +20%');
-  assert.equal(R.fleeChance(9, 2), 17, 'two in melee: -30%');
+  // Base 60% since 29 November 2026 (was 50%).
+  assert.equal(R.fleeChance(9, 0), 77, 'nothing in melee: +20%');
+  assert.equal(R.fleeChance(9, 2), 27, 'two in melee: -30%');
+  assert.equal(R.fleeChance(12, 1), 51, 'Dexterity 12 against one');
   const a = arena('proving-ground/yard');
   const you = a.join('Ana');
   const rat = a.combat.spawn('proving-ground/rat', 'proving-ground/yard');

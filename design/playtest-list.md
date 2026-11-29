@@ -121,3 +121,38 @@ committed) or **committed** (with the commit).
   before. Then "yes please" to moves and spells aimed by name mid-fight
   picking the same way. **Committed** (the commit named "Attack back
   the monster that is fighting you").
+- 28 Nov 2026. "burrowers have no loot?" (no: the approved western-road
+  plan, `design/quests-draft.md`, gives frost burrowers and tundra
+  spiders no loot, and animals carry no coins; wolves drop a pelt half
+  the time). Picked "Leave it (Recommended)": nothing changed.
+- 28 Nov 2026. "statistically how should burt do vs the web-mother?"
+  Measured (game combat code, 2,000 fights each, Burt's own level 7,
+  stats, sword, armor and shield, starting at full Hits and Stamina):
+  he wins 52% with plain attacks (losing 75% of his Hits when he wins)
+  and 76% using Heavy blow whenever he can pay (losing 63%). The
+  approved plan measured 89% for a level-8 fighter. Nothing changed.
+- 29 Nov 2026. "can we have the runes under the serpent stones say
+  something?" Picked "Worn away" (Most of the runes are worn smooth. You
+  make out: "...KRAKATAL... fire... the road... never let it...") and
+  "Dwarvish speakers" (others see a jumble). Built on "build it".
+  **Committed** (the commit named "Readable runes, the ancestor post,
+  the mastodon, easier fleeing").
+- 29 Nov 2026. "what's the hole in the middle of the winter camp about?"
+  (where the ancestor post stood: Kesh's quest, "The Stolen Post").
+  Claude pointed out the room still shows the empty hole after the
+  quest. The user: "I like that gap fix, implement it if you can". Once
+  you've finished the quest, the hole reads "The ancestor post stands in
+  the middle of the camp again." and Kesh stands by the post, for you
+  only. **Committed** (the commit named "Readable runes, the ancestor
+  post, the mastodon, easier fleeing").
+- 29 Nov 2026. "enraged mastodon should always attack" (it waited, by
+  the approved near-tundra plan). Then "yes": it now attacks on sight;
+  its numbers are unchanged, and the beast wastes' mastodon still waits.
+  **Committed** (the commit named "Readable runes, the ancestor post,
+  the mastodon, easier fleeing").
+- 29 Nov 2026. "fleeing needs to be a little easier". Measured (game
+  combat code, 600 fights each, Burt): dying while trying to flee, today
+  8% (enraged mastodon), 10% (web-mother), 38% (two bandits). Picked "A:
+  base 60% (Recommended)": 4%, 5%, 25%. Then "yup": **Committed** (the
+  commit named "Readable runes, the ancestor post, the mastodon, easier
+  fleeing").

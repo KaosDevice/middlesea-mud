@@ -355,6 +355,17 @@ the end of section 3).
   kept), then the game reloads at once; players in the rooms touched see
   "The world shifts subtly around you." Tests in
   `test/room-editor.test.js` work on copies of the area files.
+- **Writing to read** (29 November): a room line
+  `writing: <words> | [<language> |] <text>` ("read runes" shows the
+  text; with a language, non-speakers see what's in quotes garbled, as
+  speech is). Used for the worn runes under the Serpent Stones (Dwarvish).
+  A quest step's "read" still comes first. Tests `test/writing.test.js`.
+- **Rooms that change after a quest** (29 November): a room line
+  `questdone: <quest> | <old words> | <new words>`, and a quest person's
+  `hereDone: { quest, text }` in `server/quest-script.js`; players who
+  finished that quest see the new words. Used for the ancestor post back
+  in the Winter Camp. Checked by the area checker. Tests
+  `test/quest-done-room.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

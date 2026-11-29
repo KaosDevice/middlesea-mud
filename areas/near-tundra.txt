@@ -90,6 +90,7 @@ light: normal
 terrain: wild
 rest: campsite
 exits: east=frozen-creek, north=frozen-lake, south=lone-hollow, west=web-hollow
+questdone: stolen-post | In the middle of the camp is a raw, empty hole in the frozen ground, as if something tall had been dug out of it. | The ancestor post stands in the middle of the camp again.
 description:
   A ring of hide tents around a great fire, with sledges drawn up, dogs
   dozing in the lee of the tents, and racks of fish and meat drying in
@@ -271,7 +272,7 @@ monster: mastodon
 name: the enraged mastodon
 level: 12
 kind: named
-flags: animal
+flags: aggressive, animal
 resists: frost
 keywords: mastodon, enraged
 loot: ivory-charm 50%

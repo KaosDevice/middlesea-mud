@@ -16,6 +16,12 @@ if (errors.length) {
   process.exit(1);
 }
 const questErrors = validate(questScript, { rooms, monsters, items });
+// A room's "questdone:" line must name a real quest.
+for (const r of Object.values(rooms)) {
+  for (const q of r.questDone || []) {
+    if (!questScript.quests[q.quest]) questErrors.push(`Room "${r.id}" changes for quest "${q.quest}" ("questdone:"), which doesn't exist.`);
+  }
+}
 if (questErrors.length) {
   console.log(`Found ${questErrors.length} problem(s) in the quests:`);
   for (const e of questErrors) console.log(`  ${e}`);

@@ -72,7 +72,7 @@ the camp, with no monster in it.
 | a cult priest | 13 | ordinary | waits | Sunken Hall | | |
 | a frost-web spider | 14 | ordinary, animal | waits | Web Hollow x2 | weak fire, resists frost | |
 | a tundra bear | 10 | **tough**, animal | waits | Bone Field | resists frost | |
-| the enraged mastodon | see 5 | **named**, animal | waits | Old Battlefield | resists frost | a rare ivory charm 50% |
+| the enraged mastodon | see 5 | **named**, animal | attacks on sight (changed 29 Nov 2026 at the user's word; it waited) | Old Battlefield | resists frost | a rare ivory charm 50% |
 
 Mastercrafted drops (from the gear step) apply as usual: tier 10 items
 from the level 10-14 monsters.

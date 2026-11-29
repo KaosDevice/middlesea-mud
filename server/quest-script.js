@@ -7,7 +7,8 @@
 // people: who can be talked to ("talk <name>"). Each stands in one room.
 //   name, keywords, room, here (shown with "look"), greet (said before an
 //   offer), nothing (said when there's no work). onlyFor: a quest id; the
-//   person is only there for characters on that quest.
+//   person is only there for characters on that quest. hereDone: { quest,
+//   text }: shown instead of "here" once you've finished that quest.
 //
 // quests: { id: quest }. A quest:
 //   giver: a person's id. title. daily: true for patrols (again 24 real
@@ -75,6 +76,7 @@ module.exports = {
       keywords: ['kesh', 'go-between'],
       room: 'near-tundra/winter-camp',
       here: 'Kesh, the half-orc go-between for the tribes, stands by the empty hole in the middle of the camp.',
+      hereDone: { quest: 'stolen-post', text: 'Kesh, the half-orc go-between for the tribes, stands by the ancestor post in the middle of the camp.' },
       description: 'A half-orc in layered furs, with the beads of several tribes worked into one long braid. Kesh stands very still, the way people do when they are holding something in.',
       greet: 'Kesh looks at you for a long moment before speaking.',
       nothing: '"The camp is grateful," says Kesh. "Go well. When you are stronger, the tribes\' own camps lie far to the west, round the shoulder of the mountains. Travel there from the Tundra\'s Edge, east of here."',

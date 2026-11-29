@@ -29,6 +29,7 @@ function validate(script, world) {
     if (!p.name || !Array.isArray(p.keywords) || !p.keywords.length) errors.push(`Person "${id}" needs a name and keywords.`);
     if (!rooms[p.room]) errors.push(`Person "${id}" stands in "${p.room}", which isn't a room.`);
     if (p.onlyFor && !(script.quests || {})[p.onlyFor]) errors.push(`Person "${id}" is only there for quest "${p.onlyFor}", which doesn't exist.`);
+    if (p.hereDone && (!p.hereDone.text || !(script.quests || {})[p.hereDone.quest])) errors.push(`Person "${id}": "hereDone" needs text and a quest that exists.`);
   }
   for (const [id, q] of Object.entries(script.quests || {})) {
     const where = `Quest "${id}"`;
@@ -115,7 +116,8 @@ class Quests {
   }
 
   describeRoom(player, roomId) {
-    const lines = this.peopleIn(roomId, player.character).map(([, p]) => p.here);
+    const done = this.state(player.character).done;
+    const lines = this.peopleIn(roomId, player.character).map(([, p]) => (p.hereDone && done[p.hereDone.quest] ? p.hereDone.text : p.here));
     for (const { step } of this.tasksHere(player.character, roomId)) if (step.hint) lines.push(readable(step.hint, step.study && step.study.shows));
     return lines;
   }

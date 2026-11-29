@@ -13,6 +13,14 @@
 //   menhir: yes                                   (optional: the dead return here)
 //   healer: <name>                                (optional: "heal" works here, for a fee)
 //   sign: <words>                                 (optional: what "read sign" shows here)
+//   writing: <words> | [<language> |] <text>      (optional: something to read, e.g.
+//                                                  "writing: runes, rune | dwarvish | ...";
+//                                                  "read runes" shows the text; with a
+//                                                  language, only its speakers read what is
+//                                                  "in quotes", others see it garbled)
+//   questdone: <quest> | <old> | <new>          (optional: once a player has finished
+//                                                  that quest, the old words in the room's
+//                                                  description read as the new ones, for them)
 //   rope: <direction> <area>/<room>               (optional: the guards' rope, that way or "say rope")
 //   search: <level>                               (optional: wreckage to "search", worth a monster of that level)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
@@ -75,7 +83,7 @@
 //     Indented lines.
 const fs = require('fs');
 const ITEMS = require('./items');
-const { STATS } = require('./ancestries');
+const { STATS, LANGUAGES } = require('./ancestries');
 const path = require('path');
 
 const DIRECTIONS = ['north', 'east', 'south', 'west', 'up', 'down'];
@@ -133,7 +141,7 @@ function parseArea(text, file) {
     if (field === 'room') {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
-        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
+        id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, writing: null, questDone: [], trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
         shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null,
       };
       rooms.push(room);
@@ -342,6 +350,27 @@ function parseArea(text, file) {
         break;
       case 'healer': room.healer = value; break;
       case 'sign': room.sign = value; break;
+      case 'questdone': {
+        // A room that looks different once you've finished a quest (the
+        // user's yes, 29 November 2026: the ancestor post back in the
+        // Winter Camp). The quest is checked by scripts/check-areas.js.
+        const parts = value.split('|').map((x) => x.trim());
+        if (parts.length !== 3 || parts.some((x) => !x)) err(n, 'Questdone must be a quest, the old words and the new ones: "questdone: stolen-post | an empty hole. | the post again."');
+        else room.questDone.push({ quest: parts[0], from: parts[1], to: parts[2], line: n });
+        break;
+      }
+      case 'writing': {
+        // Something to read (the user's request, 29 November 2026: the
+        // runes under the Serpent Stones).
+        const parts = value.split('|').map((x) => x.trim());
+        const words = (parts[0] || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+        const language = parts.length === 3 ? parts[1].toLowerCase() : null;
+        const text = parts[parts.length - 1];
+        if (parts.length < 2 || parts.length > 3 || !words.length || !text) err(n, 'Writing must be words, then an optional language, then the text: "writing: runes, rune | dwarvish | The runes read ...".');
+        else if (language && !LANGUAGES[language]) err(n, `Writing's language must be one of: ${Object.keys(LANGUAGES).join(', ')}.`);
+        else room.writing = { words, language, text };
+        break;
+      }
       case 'rope': {
         // "rope: east beast-wastes/below-wall": the east wall's rope (the
         // beast wastes, 28 November 2026). That direction, or "say rope",
@@ -497,6 +526,8 @@ function buildWorld(files, startRoom) {
         menhir: r.menhir,
         healer: r.healer,
         sign: r.sign,
+        writing: r.writing,
+        questDone: r.questDone.map(({ quest, from, to }) => ({ quest, from, to })),
         rope: null, // resolved below: { dir, to }
         search: r.search,
         trainer: r.trainer,
@@ -523,6 +554,16 @@ function buildWorld(files, startRoom) {
         if (!rooms[full]) errors.push({ file: areaFiles.get(p.area.id), line: r.ropeLine, msg: `The rope from "${r.id}" goes to "${r.rope.to}", which doesn't exist.` });
         else if (r.exits[r.rope.dir]) errors.push({ file: areaFiles.get(p.area.id), line: r.ropeLine, msg: `"${r.id}" already has an exit ${r.rope.dir}; the rope needs a direction of its own.` });
         else rooms[`${p.area.id}/${r.id}`].rope = { dir: r.rope.dir, to: full };
+      }
+    }
+  }
+  // "questdone:" words must be in the room's description.
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const r of p.rooms) {
+      const room = rooms[`${p.area.id}/${r.id}`];
+      for (const q of r.questDone) {
+        if (!room.description.includes(q.from)) errors.push({ file: areaFiles.get(p.area.id), line: q.line, msg: `The questdone words "${q.from}" aren't in the description of "${r.id}".` });
       }
     }
   }

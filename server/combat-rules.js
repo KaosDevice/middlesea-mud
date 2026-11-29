@@ -100,7 +100,9 @@ const UNARMED = { type: 'fists', min: 1, max: 2, place: 'main' };
 
 // Section 9: fleeing.
 function fleeChance(dex, inMelee) {
-  return clamp(50 + 3 * (dex - 10) - 15 * inMelee + (inMelee === 0 ? 20 : 0), 5, 95);
+  // The base was 50%; 60% since 29 November 2026 (the user: "fleeing needs
+  // to be a little easier"; picked "A: base 60%", measured with sim/flee.js).
+  return clamp(60 + 3 * (dex - 10) - 15 * inMelee + (inMelee === 0 ? 20 : 0), 5, 95);
 }
 
 // Section 11: named and tough monsters.

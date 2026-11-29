@@ -1796,6 +1796,32 @@ The user played the start zone and reported, in their words:
     and spells aimed by name mid-fight ("firebolt burrower" said "You
     aren't fighting" when the waiting one came first): "yes please",
     so they pick the same way.
+  - **The runes under the Serpent Stones (29 November 2026).** The user:
+    "can we have the runes under the serpent stones say something?"
+    Picked "Worn away": Most of the runes are worn smooth. You make out:
+    "...KRAKATAL... fire... the road... never let it..." And "Dwarvish
+    speakers": others see the quoted words as a jumble, plus "(It's in
+    Dwarvish.)". During the Cold Altar step, "read runes" still does the
+    quest's rite.
+  - **The ancestor post back in the Winter Camp (29 November 2026).**
+    The user asked "what's the hole in the middle of the winter camp
+    about?"; Claude pointed out the room still shows the empty hole
+    after "The Stolen Post" is done and suggested a line for those who
+    finished it. The user: "I like that gap fix, implement it if you
+    can". Built: for players who've finished the quest, the hole reads
+    "The ancestor post stands in the middle of the camp again.", and
+    Kesh "stands by the ancestor post in the middle of the camp".
+  - **The enraged mastodon attacks on sight (29 November 2026).** The
+    user: "enraged mastodon should always attack" (the approved plan
+    had it waiting), then "yes" to Claude's plan. Its numbers are
+    unchanged; the beast wastes' mastodon still waits.
+  - **Fleeing a little easier (29 November 2026).** The user: "fleeing
+    needs to be a little easier". Measured with `node sim/flee.js` (game
+    combat code, Burt's build, 600 fights a line): dying while trying to
+    flee was 8% (enraged mastodon), 10% (web-mother) and 38% (two
+    bandits). Picked "A: base 60% (Recommended)" (4%, 5%, 25%), then
+    "yup" to build: the flee chance's base is 60%, not 50%; the rest of
+    the rule is unchanged.
 
 ### 7.8 How we work (27 November 2026)
 

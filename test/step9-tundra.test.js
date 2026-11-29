@@ -109,6 +109,15 @@ test('the monsters: levels, kinds and habits as approved; hunters always alone',
   assert.ok(T['near-tundra/mastodon'].loot.some((l) => l.item === 'near-tundra/ivory-charm' && l.chance === 50));
 });
 
+// The user, 29 November 2026: "enraged mastodon should always attack".
+test('the enraged mastodon attacks on sight; the beast wastes\' mastodon still waits', () => {
+  const w = world({ at: 'near-tundra/bone-field' });
+  assert.ok(w.game.combat.templates['near-tundra/mastodon'].flags.includes('aggressive'));
+  assert.ok(!w.game.combat.templates['beast-wastes/mastodon'].flags.includes('aggressive'));
+  assert.match(w.say('west'), /The enraged mastodon attacks you!/);
+  assert.ok(w.game.combat.inFight(w.player));
+});
+
 test('Urza\'s hunts: offered in the city; Wolves on the Ridge played through', () => {
   const w = world({ level: 11, at: 'west-square/two-rivers-yard' });
   const offer = w.say('talk urza');

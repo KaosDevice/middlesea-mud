@@ -120,6 +120,7 @@ name: Under the Serpent Stones
 light: dark
 terrain: tunnel
 exits: up=serpent-stones
+writing: runes, rune, rim | dwarvish | Most of the runes are worn smooth. You make out: "...KRAKATAL... fire... the road... never let it..."
 description:
   A low vault cut from the rock, cold as a cellar in winter. In the
   middle stands a stone altar with a shallow fire-bowl in its top and a

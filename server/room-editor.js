@@ -125,6 +125,8 @@ class RoomEditor {
     if (r.trainer) fixed.push(`a ${r.trainer} trainer`);
     if (r.healer) fixed.push(`a healer (${r.healer})`);
     if (r.rope) fixed.push(`the guards' rope (${r.rope.dir})`);
+    if (r.writing) fixed.push(`writing to read (${r.writing.words.join(', ')})`);
+    if ((r.questDone || []).length) fixed.push(`words that change after a quest (${r.questDone.map((q) => q.quest).join(', ')})`);
     if ((r.journeys || []).length) fixed.push(`journeys (${r.journeys.map((j) => j.word).join(', ')})`);
     if ((r.floor || []).length) fixed.push('items on the floor');
     return {

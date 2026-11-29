@@ -13,6 +13,7 @@
 const R = require('./combat-rules');
 const S = require('./zone-script');
 const { pools } = require('./characters');
+const { garble, languageName } = require('./languages');
 const { readable } = require('./npcs');
 
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
@@ -425,7 +426,19 @@ class Zone {
     // A room's sign ("sign:" in the area file), anywhere in the world.
     const room = this.game.rooms[player.character.room];
     if (room && room.sign && ['sign', 'signs', 'signpost', 'post'].includes(w)) return player.send(room.sign);
+    // Writing ("writing:" in the area file), like the runes under the
+    // Serpent Stones: in a language, only its speakers read the words.
+    if (room && room.writing && room.writing.words.includes(w)) return player.send(this.writingFor(player, room.writing));
     return player.send(S.nothing.read);
+  }
+
+  // What a player reads of a room's writing. Without the language, what's
+  // "in quotes" is garbled, as speech is (the user's pick, 29 November
+  // 2026: "Dwarvish speakers").
+  writingFor(player, writing) {
+    const { language, text } = writing;
+    if (!language || (player.character.languages || ['common']).includes(language)) return text;
+    return `${text.replace(/"([^"]*)"/g, (_, q) => `"${garble(q, language)}"`)} (It's in ${languageName(language)}.)`;
   }
 
   // After the player says something.

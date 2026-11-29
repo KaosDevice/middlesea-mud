@@ -157,9 +157,11 @@ spoiled is 50% − 3% for every point of Will over 10 (never below 10%).
 
 ## 9. Fleeing
 
-- **Flee chance** = 50% + 3% for every point of Dexterity over 10, − 15% for
+- **Flee chance** = 60% + 3% for every point of Dexterity over 10, − 15% for
   every monster in melee with you, + 20% if nothing is in melee with you.
-  Never below 5% or above 95%.
+  Never below 5% or above 95%. (The base was 50% until 29 November 2026;
+  the user: "fleeing needs to be a little easier", then picked "A: base
+  60%" from `sim/flee.js`.)
 - **Failure** uses your round.
 - **Followers:** monsters marked as hunters (wolves, beastmen) follow you 50%
   of the time.
