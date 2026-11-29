@@ -87,8 +87,12 @@ function fight(player, monsters, rng, opts = {}) {
   // opts.poison = { chance, perRound, rounds }: a landed blow gives venom
   // on chance% (a new dose restarts the timer, no stacking); at each
   // round's end it takes perRound Hits. It can kill.
+  // Numbing (half B): opts.poison = { kind: 'numbing', chance, rounds, toHit }:
+  // while it lasts your blows are toHit% less likely to hit.
   const PO = opts.poison || null;
   let venom = 0;
+  let numb = 0;
+  const NUMB = () => (numb > 0 ? -PO.toHit : 0);
   let poisonDeath = false;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
   const log = { rounds: 0, stuns: 0, spoiled: 0, crits: 0, zeroSaves: 0 };
@@ -111,7 +115,7 @@ function fight(player, monsters, rng, opts = {}) {
   const power = (n) => p.power >= n;
 
   function playerHits(target, weapon, mod, mult, extra = {}) {
-    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK);
+    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB());
     if (!rng.pct(ch)) { fumble(); return false; }
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? R.statBonus(p.s.dex) : R.statBonus(p.s.str);
@@ -154,7 +158,7 @@ function fight(player, monsters, rng, opts = {}) {
   function offhand(t) {
     if (!p.offhand || t.hits <= 0) return;
     const off = p.offhand;
-    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK);
+    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK + NUMB());
     if (rng.pct(ch)) {
       let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) / 2) + p.skillDmg;
       if (rng.pct(R.critChance(p.s.dex, 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
@@ -292,7 +296,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (casting && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casting = null; log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
       if (atZero) { dead = true; break; }
-      if (PO && rng.pct(PO.chance)) venom = PO.rounds;
+      if (PO && rng.pct(PO.chance)) { if (PO.kind === 'numbing') numb = PO.rounds; else venom = PO.rounds; }
       if (p.hits - dmg <= 0 && fx.endure > 0 && !fx.endureUsed) { fx.endureUsed = true; p.hits = 1; continue; }
       p.hits -= dmg;
       if (p.hits <= 0) {
@@ -315,6 +319,7 @@ function fight(player, monsters, rng, opts = {}) {
       p.hits = Math.min(p.maxHits, p.hits + rng.range(heal.min, heal.max) + R.statBonus(p.s.spi));
       if (p.hits > 0) atZero = false;
     }
+    if (numb > 0) numb--;
     if (PO && venom > 0) {
       venom--;
       p.hits -= PO.perRound;

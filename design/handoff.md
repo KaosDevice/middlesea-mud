@@ -425,9 +425,17 @@ the end of section 3).
   Numbers `VENOM` and `CURE_FEE_BITS` in `server/combat-rules.js`; code
   `server/poison.js` (the bite rolls the fumble dice). Green messages,
   "Poisoned (n)" on the status bar, a score line, "help poison". Tests
-  `test/poison.test.js`. **Half B is next when the user says go:**
-  numbing poison (−15% to hit) on the frost-web and frost spiders, and
-  Cleanse (priests at 15, holy warriors at 25, 3 Power).
+  `test/poison.test.js`.
+- **Poison, half B: numbing and Cleanse** (29 November; measured with
+  `node sim/poison-numbing.js`): `poison: numbing` on the frost-web
+  spider and the frost spider; 10% of landed bites, −20% to hit with
+  weapons for 3 rounds (`NUMBING`, "Like chill"; spells don't roll to
+  hit). One poison at a time; a dose of either kind replaces it.
+  "Poisoned" or "Numbed" on the status bar. Cleanse (`cleanse` in
+  `server/class-data.js`, code in `server/skills.js`): priests at 15,
+  holy warriors at 25 (marked as additions in `design/classes-draft.md`),
+  3 Power, on yourself or a player in the room, instant (in a fight it
+  waits for your turn). Tests in `test/poison.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -643,7 +651,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 454
+- `test/`: one file per step or piece (named in its entry above), 461
   tests in 55 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
@@ -662,7 +670,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
     measures hiding; `node sim/effects.js` measures weapon effects;
     `node sim/gear.js` and `gear-tables.js` the gear list; `near-tundra.js`
     `old-mines.js` and `tribe-lands.js` the regions (the mines with a darkness option; the tribe lands with barter goods per hour);
-    `node sim/poison.js` measures venom on the level-8 spiders (the
+    `node sim/poison.js` measures venom on the level-8 spiders and
+    `node sim/poison-numbing.js` numbing on the frost spiders (the
     simulator's poison option, off unless asked for);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,

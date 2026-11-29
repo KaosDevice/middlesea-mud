@@ -1,9 +1,8 @@
 # Poison: draft
 
 Drafted 29 November 2026 from the user's idea (notes 6.5, "Poison").
-**Half A approved and built** (venom: the numbers picked below, "Mild";
-the antidote at the apothecary). **Half B** (numbing poison, Cleanse)
-waits for the user's go-ahead and its own measurement. Numbers marked
+**Both halves approved and built** (half A, venom: "Mild", the antidote
+at the apothecary; half B, numbing: "Like chill", and Cleanse). Numbers marked
 *to measure* below are the draft's first guesses; see "Answered" for
 what was picked.
 
@@ -158,6 +157,32 @@ Even the gentlest options cost about 5 points. Venom after a won fight
 rarely kills (under 1% for the gentle options), so the antidote and the
 temple matter less than expected.
 
+## Measured: numbing on the frost spiders (half B)
+
+`node sim/poison-numbing.js 2000` (29 November 2026): the simulator's
+fight with a numbing option (off unless asked for; both fingerprints
+unchanged), you at the spider's level, you attack, every class's full
+skill list, 2,000 fights per class. Nobody cures it (worst case).
+Numbing only lowers weapon blows: spells don't roll to hit, in the game
+or the simulator, so mages aren't touched.
+
+| Option | One frost-web spider (14) | One frost spider (23) | Worst class (14 / 23) |
+|---|---|---|---|
+| No poison (as today) | 84% | 87% | rogue 62% / 80% |
+| Draft: 10% of bites, −15% to hit, 5 rounds | 82% | 86% | rogue 60% / 77% |
+| Softer: 10%, −10%, 5 rounds | 83% | 86% | rogue 59% / 79% |
+| Like chill: 10%, −20%, 3 rounds | 83% | 86% | rogue 61% / 78% |
+| Harder: 10%, −20%, 5 rounds | 82% | 85% | rogue 56% / 75% |
+| Often: 20%, −15%, 5 rounds | 81% | 85% | rogue 58% / 77% |
+
+Two at once (as they spawn: Web Hollow x2, the Whale Bones x2) are won
+3-4% of the time today, and 2-4% with any option.
+
+**What it shows:** numbing is much gentler than venom. Every option
+costs 1 to 3 points. It's a nuisance more than a danger, which suits a
+"disabling" poison: the fight goes worse for a while, but it never
+kills on its own.
+
 ## Answered (29 November 2026)
 
 1. Existing monsters: "Existing spiders (Recommended)", the split
@@ -183,7 +208,11 @@ temple matter less than expected.
    Milena Kos's apothecary, not Ivas' Goods (the draft's mistake:
    healing draughts are sold there): "The apothecary (Recommended)".
 
-## Still open
-
-9. The go-ahead for half B, after measuring numbing on the frost
-   spiders.
+9. Half B: "let's do half B". Numbing: "Like chill": 10% of the bites
+   that land, −20% to hit for 3 rounds (the same as frost's chill on
+   monsters); 84% → 83% won against one frost-web spider, 87% → 86%
+   against one frost spider.
+10. Cleanse: "You or someone here (Recommended)": "cast cleanse" (or
+    "cast cleanse me") on yourself, "cast cleanse <name>" on a player in
+    the same room; instant, uses your action in a fight, also works out
+    of one.

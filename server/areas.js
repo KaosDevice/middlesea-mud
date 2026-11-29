@@ -55,7 +55,7 @@
 //   resists: lightning                            (optional; no damage from those weapon effects)
 //   attacks: weapon | spirit                      (optional; default tooth and claw: what a
 //                                                  critical miss does, design/critical-misses-draft.md)
-//   poison: venom                                 (optional; its bites may poison, design/poison-draft.md)
+//   poison: venom | numbing                       (optional; its bites may poison, design/poison-draft.md)
 //   description:
 //     Indented lines.
 //
@@ -99,7 +99,7 @@ const LIGHT = ['sunlit', 'normal', 'dim', 'dark'];
 const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
 const REST = ['inn', 'campsite'];
 const MONSTER_KINDS = ['weak', 'ordinary', 'tough', 'named'];
-const POISON_KINDS = ['venom']; // poison half A (numbing comes in half B)
+const POISON_KINDS = ['venom', 'numbing']; // design/poison-draft.md
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study']; // the grey zone's five
 const CLASS_IDS = Object.keys(require('./class-data').CLASSES);
 // aggressive: attacks on sight. fast: closes two range bands a round.

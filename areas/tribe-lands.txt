@@ -271,6 +271,7 @@ weak: fire
 resists: frost
 keywords: spider, frost
 spawn: whale-bones x2
+poison: numbing
 description:
   A spider the size of a dog, glassy and white, crouched high in the
   whale's ribs among its webs.

@@ -97,6 +97,7 @@ class Skills {
     if (id === 'hide') return this.game.stealth.hide(player);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
+    if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters
     // "self", "me" or "myself" means "on me" (the user's yes, 27 November
     // 2026): fine for what works on you, refused for what is aimed.
     if (SELF_WORDS.includes(String(targetWord || '').trim().toLowerCase())) {
@@ -139,6 +140,49 @@ class Skills {
     if (f.queued && f.queued.id !== id) say(`You change your mind about ${SKILLS[f.queued.id].name}.`);
     f.queued = { id, target: target || null };
     return say(skill.pool === 'power' ? `You prepare to cast ${skill.name}.` : `You get ready to ${skill.name.toLowerCase()}.`);
+  }
+
+  // ---------- Cleanse (poison half B; the user's picks, 29 November 2026) ----------
+  // "cast cleanse" or "cast cleanse me": on yourself; "cast cleanse <name>":
+  // on a player in the same room. Out of a fight it's cast at once; in a
+  // fight it waits for your turn and uses your action, like Blessing.
+
+  cleanseTarget(player, word) {
+    const w = String(word || '').trim().toLowerCase();
+    if (!w || SELF_WORDS.includes(w)) return player;
+    const p = this.game.players.get(w);
+    return p && p.character.room === player.character.room ? p : null;
+  }
+
+  cleanse(player, word) {
+    const ch = player.character;
+    const skill = SKILLS.cleanse;
+    const target = this.cleanseTarget(player, word);
+    if (!target) return player.send(`You don't see "${word}" here.`);
+    if (!target.character.poison) return player.send(target === player ? 'You aren\'t poisoned.' : `${target.character.name} isn't poisoned.`);
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    if (!this.combat.inFight(player)) {
+      this.pay(ch, skill);
+      if (!this.misfired(player, skill)) this.cleanseLands(player, target);
+      return this.game.save(player);
+    }
+    const f = player.fight;
+    if (f.stunned || f.skipNext || f.lose > 0) return player.send('You have no time for that this round. Wait for the next one.');
+    if (f.queued && f.queued.id !== 'cleanse') player.send(`You change your mind about ${SKILLS[f.queued.id].name}.`);
+    f.queued = { id: 'cleanse', target: null, player: target };
+    return player.send('You prepare to cast Cleanse.');
+  }
+
+  cleanseLands(player, target) {
+    const cured = this.game.poison.cure(target.character);
+    if (target === player) {
+      player.send(`You cast Cleanse. {green}${cured}{/}`);
+    } else {
+      player.send(`You cast Cleanse on ${target.character.name}. {green}The poison leaves them.{/}`);
+      target.send(`${player.character.name} casts Cleanse on you. {green}${cured}{/}`);
+      this.game.save(target);
+      this.game.sendStatus(target);
+    }
   }
 
   // A spell (anything paid with Power) misfires 2% of the time: the Power
@@ -287,6 +331,14 @@ class Skills {
         if (this.misfired(player, skill)) return true;
         this.monsterEffects(t).rebuke = ROUNDS.rebuke;
         player.send(`You rebuke ${combat.name(t)} in the name of Praxas! (It is -10% to hit and does 2 less damage for 5 rounds.)`);
+        return true;
+      }
+      case 'cleanse': {
+        const tp = q.player;
+        const here = tp && this.game.players.get(tp.character.name.toLowerCase()) === tp && tp.character.room === ch.room;
+        if (!here || !tp.character.poison) { player.send('There\'s no poison left to cleanse.'); return false; }
+        this.pay(ch, skill);
+        if (!this.misfired(player, skill)) this.cleanseLands(player, tp);
         return true;
       }
       case 'mage-armour':

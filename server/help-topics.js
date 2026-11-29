@@ -163,11 +163,12 @@ module.exports = [
   {
     id: 'poison',
     title: 'Poison',
-    words: ['poison', 'poisoned', 'venom', 'antidote', 'cure', 'bite', 'spider'],
+    words: ['poison', 'poisoned', 'venom', 'numbing', 'numbed', 'antidote', 'cure', 'cleanse', 'bite', 'spider'],
     text: [
-      'Some creatures are venomous: spiders, so far. Now and then a bite that lands poisons you. Venom burns away 1 Hit a round for 5 rounds, in a fight or out of it, and running from the fight doesn\'t stop it. Venom can kill you.',
-      'Another bite while you\'re poisoned doesn\'t add more venom; it starts the 5 rounds again. While you\'re poisoned the status bar says "Poisoned", and "score" shows how many rounds are left.',
-      'To cure it: drink a vial of antidote (1 silver moon at Milena Kos\'s apothecary on Net-Menders\' Street; in a fight it costs your attack that round), or have Sister Hester at the Temple of Ilomadar cure you with "heal" (a silver moon, on top of a copper bit a Hit). Or wait: it wears off after 5 rounds.',
+      'Some creatures are poisonous: spiders, so far. Now and then a bite that lands poisons you. A round passes every 6 seconds out of a fight, and running from the fight doesn\'t stop the poison.',
+      'Venom (the spiders on the western road) burns away 1 Hit a round for 5 rounds. Venom can kill you. Numbing poison (the frost spiders of the tundra and the tribe lands) makes your weapon blows 20% less likely to hit for 3 rounds; it does no damage, and spells aren\'t affected.',
+      'Another bite while you\'re poisoned doesn\'t add more; it starts the rounds again. You carry one poison at a time. The status bar says "Poisoned" or "Numbed", and "score" shows how many rounds are left.',
+      'To cure it: drink a vial of antidote (1 silver moon at Milena Kos\'s apothecary on Net-Menders\' Street; in a fight it costs your attack that round), have Sister Hester at the Temple of Ilomadar cure you with "heal" (a silver moon, on top of a copper bit a Hit), or ask a priest (level 15) or holy warrior (level 25) to "cast cleanse <your name>". Or wait for it to wear off.',
       'Logging out doesn\'t cure poison. It waits until you come back.',
     ],
   },

@@ -409,7 +409,8 @@ class Game {
       wealth: I.shortMoney(ch.coins || 0), // the info bar's short form
       room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
       ...(this.invisible(player) ? { invisible: true } : {}), // "gm invis": the bar says so
-      ...(ch.poison ? { poisoned: ch.poison.rounds } : {}), // poison: rounds left
+      // Poison: rounds left, and "Poisoned" (venom) or "Numbed" (numbing).
+      ...(ch.poison ? { poisoned: ch.poison.rounds, poisonWord: this.poison.statusWord(ch) } : {}),
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map

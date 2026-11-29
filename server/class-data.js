@@ -37,6 +37,8 @@ const SKILLS = {
   blessing: { name: 'Blessing', pool: 'power', amount: 3, verb: 'blessing', timing: 'action', precast: true, effect: '+10% to hit for 5 rounds. Instant; can be cast before a fight.' },
   'divine-inspiration': { name: 'Divine Inspiration', pool: 'power', amount: 5, verb: 'inspiration', timing: 'free', effect: 'One extra melee attack each round for 5 rounds. Doesn\'t use your round.' },
   smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast.' },
+  // Poison half B (the user's picks, 29 November 2026; design/poison-draft.md).
+  cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing) on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
   // The gods' gifts.
   endure: { name: 'Endure', pool: 'power', amount: 4, verb: 'endure', timing: 'action', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
   kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit. Doesn\'t use your round.' },
@@ -76,13 +78,13 @@ const CLASSES = {
   },
   priest: {
     name: 'priest', trainer: 'Sister Hester', caster: 'divine', god: true,
-    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [25, 'smite']],
+    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [15, 'cleanse'], [25, 'smite']],
     welcome: 'Sister Hester takes both your hands. "Then you\'ll heal, and bless, and suffer with the rest of us. Go gently."',
     trainerDescription: 'A gentle human woman in plain gray robes, with tired eyes and steady hands. Sister Hester moves between the pallets without hurrying, and always knows which patient needs her next.',
   },
   'holy warrior': {
     name: 'holy warrior', trainer: 'Mirko Dalan', caster: 'holy', god: true,
-    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [35, 'blessing']],
+    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [25, 'cleanse'], [35, 'blessing']],
     welcome: 'Mirko Dalan rests a hand on a sword hilt. "Then swear, and mean it. A blade in one hand and your god in the other."',
     trainerDescription: 'A tall human in plain mail with the scale of Praxas worked on his breastplate and a sword worn plain and sharp. Mirko speaks as if every word were an oath, and keeps every one.',
   },

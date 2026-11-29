@@ -100,6 +100,7 @@ to be simulated.
 | 5 | Blessing | 3 P | +10% to hit for 5 rounds; instant; can be cast before a fight |
 | 5 | Divine Inspiration | 5 P | One extra melee attack each round for 5 rounds; doesn't use your round |
 | 5 | Your god's gift | 4 P | See below |
+| 15 | Cleanse *(added 29 Nov 2026, poison half B)* | 3 P | Ends poison on you or a player here; instant; works out of a fight too |
 | 25 | Smite | 6 P | 4-10 + Spirit bonus; reaches close; long |
 
 ### Holy warrior (Stamina, plus a small Power pool)
@@ -113,6 +114,7 @@ Holy warriors add their Spirit bonus to Defence, as priests do (fixed 25 Nov).
 | 5 | Your god's gift | 4 P | See below |
 | 15 | Shield bash | 3 St | As the warrior's |
 | 25 | Mend | 4 P | As the priest's |
+| 25 | Cleanse *(added 29 Nov 2026, poison half B)* | 3 P | As the priest's |
 | 35 | Blessing | 3 P | As the priest's |
 
 ## The three gods

@@ -1442,8 +1442,15 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   Hit a round, 5 rounds; 81% won). Then "Yes, build half A
   (Recommended)". Building it, Claude found healing draughts are sold
   at Milena Kos's apothecary, not Ivas' Goods; the user picked "The
-  apothecary (Recommended)" for the antidote. Half A built. Open: the
-  go-ahead for half B (numbing poison on the frost spiders, Cleanse).
+  apothecary (Recommended)" for the antidote. Half A built. Then "let's
+  do half B". Measured (`sim/poison-numbing.js`, in the draft): every
+  numbing option costs 1 to 3 points against one frost spider; it only
+  touches weapon blows (spells don't roll to hit). Picked: numbing "Like
+  chill" (10% of landed bites, −20% to hit for 3 rounds, as frost's
+  chill on monsters); Cleanse "You or someone here (Recommended)" ("cast
+  cleanse", "cast cleanse me" or "cast cleanse <player here>"; instant,
+  uses your action in a fight, also out of one); "Build first, back up
+  later". Half B built, so poison is done.
 
 ## 7. Running it
 

@@ -252,6 +252,7 @@ weak: fire
 resists: frost
 keywords: spider
 spawn: web-hollow x2
+poison: numbing
 description:
   A spider as wide as a cart wheel, its body furred white and glittering
   with rime, hanging motionless in its web.

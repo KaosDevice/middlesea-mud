@@ -33,6 +33,12 @@ const SELF_INJURY = [1, 3];
 // 5 rounds. A new dose restarts the 5 rounds (no stacking). The same for
 // every venomous monster ("Same rules for all").
 const VENOM = { chance: 10, perRound: 1, rounds: 5 };
+// Poison, half B (the user's pick "Like chill", measured with
+// sim/poison-numbing.js): numbing poison, on 10% of landed bites, makes
+// your weapon blows 20% less likely to hit for 3 rounds (frost's chill
+// does the same to monsters). Spells don't roll to hit, so it doesn't
+// touch them.
+const NUMBING = { chance: 10, toHit: 20, rounds: 3 };
 // The temple's fee for curing poison, on top of its Hits (1 silver moon).
 const CURE_FEE_BITS = 10;
 
@@ -168,7 +174,7 @@ function coinsFor(level, kind, roll) {
 
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
-  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, CURE_FEE_BITS,
+  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,

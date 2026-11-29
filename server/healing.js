@@ -45,7 +45,7 @@ class Healing {
       ch.coins -= CURE_FEE_BITS;
       game.poison.cure(ch);
       cured = true;
-      lines.push(`${room.healer} presses a bitter poultice to the bite and draws out the venom. You are cured of poison, for ${I.formatMoney(CURE_FEE_BITS)}.`);
+      lines.push(`${room.healer} presses a bitter poultice to the bite and draws out the poison. You are cured of poison, for ${I.formatMoney(CURE_FEE_BITS)}.`);
     } else if (poisoned) {
       lines.push(`${room.healer} asks ${I.formatMoney(CURE_FEE_BITS)} to cure poison, and you can't pay it.`);
     }
@@ -93,11 +93,11 @@ class Healing {
     if (t.cures === 'poison') {
       if (!ch.poison) return player.send('You aren\'t poisoned.');
       ch.inventory.splice(ch.inventory.indexOf(item), 1);
-      game.poison.cure(ch);
+      const cured = game.poison.cure(ch);
       if (f) f.skipNext = true; // your basic attack is skipped this round
       game.save(player);
       game.toRoom(ch.room, `${ch.name} drinks ${inv.name(item)}.`, player);
-      return player.send(`You drink ${the(inv.name(item))}. {green}The venom's burn fades. You are no longer poisoned.{/}${f ? ' (It costs you your attack this round.)' : ''}`);
+      return player.send(`You drink ${the(inv.name(item))}. {green}${cured}{/}${f ? ' (It costs you your attack this round.)' : ''}`);
     }
     const max = pools(ch).hits;
     if (ch.hits >= max) return player.send('You aren\'t hurt.');

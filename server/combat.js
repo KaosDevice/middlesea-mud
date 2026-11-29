@@ -620,7 +620,9 @@ class Combat {
     // Range: ranged weapons +10% at far; long guns -10% in melee.
     // Fighting in the dark without a light: -20% to hit (the user's pick).
     const dark = this.game.canSee && !this.game.canSee(player) ? -20 : 0;
-    let mod = (opening ? 20 : 0) + (opts.mod || 0) + (e.bless > 0 ? 10 : 0) + (opts.offhand ? -20 : 0) + dark;
+    // Numbing poison (poison half B): -20% to hit while it lasts.
+    const numb = this.game.poison ? this.game.poison.toHitMod(ch) : 0;
+    let mod = (opening ? 20 : 0) + (opts.mod || 0) + (e.bless > 0 ? 10 : 0) + (opts.offhand ? -20 : 0) + dark + numb;
     if (w.place === 'ranged' && band === 2) mod += 10;
     if (w.firearm && w.twoHanded && band === 0) mod -= 10;
     // What you attack with: "with your knotted club", "with your fists",

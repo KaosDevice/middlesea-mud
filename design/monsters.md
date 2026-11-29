@@ -64,7 +64,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a musk ox | `near-tundra/musk-ox` | 12 | ordinary | 64 | 7-13 | 20 / 19 | animal (no coins), resists frost | Musk Ox Pasture x2 | a musk ox hide 60% | none | 120 | - |
 | a blood-cultist | `near-tundra/blood-cultist` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked, fights with a weapon | The Abandoned Camp x2 | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
 | a cult priest | `near-tundra/cult-priest` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked, fights with a weapon | The Sunken Hall | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
-| a frost-web spider | `near-tundra/frost-web-spider` | 14 | ordinary | 72 | 8-14 | 22 / 21 | animal (no coins), weak to fire, resists frost | Web Hollow x2 | none | none | 140 | - |
+| a frost-web spider | `near-tundra/frost-web-spider` | 14 | ordinary | 72 | 8-14 | 22 / 21 | animal (no coins), weak to fire, resists frost, numbing bite (10% of hits: -20% to hit for 3 rounds) | Web Hollow x2 | none | none | 140 | - |
 
 ## The old mines (`areas/old-mines.txt`)
 
@@ -100,7 +100,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a great elk | `tribe-lands/great-elk` | 21 | ordinary | 100 | 11-19 | 29 / 28 | animal (no coins) | The Reindeer Plain x2 | an elk hide 50% | none | 210 | - |
 | a frost wolf | `tribe-lands/frost-wolf` | 22 | ordinary | 104 | 12-20 | 30 / 29 | attacks on sight, fast, animal (no coins), resists frost | The Windward Slope | a frost wolf pelt 50% | none | 220 | The Hunters' Trail |
 | an old mammoth | `tribe-lands/old-mammoth` | 22 | tough | 208 | 15-25 | 30 / 29 | animal (no coins) | The Frozen Falls | a mammoth tusk 100% | none | 440 | - |
-| a frost spider | `tribe-lands/frost-spider` | 23 | ordinary | 108 | 12-21 | 31 / 30 | animal (no coins), weak to fire, resists frost | The Whale Bones x2 | none | none | 230 | The Silent Drum |
+| a frost spider | `tribe-lands/frost-spider` | 23 | ordinary | 108 | 12-21 | 31 / 30 | animal (no coins), weak to fire, resists frost, numbing bite (10% of hits: -20% to hit for 3 rounds) | The Whale Bones x2 | none | none | 230 | The Silent Drum |
 | a cave bear | `tribe-lands/cave-bear` | 24 | ordinary | 112 | 13-22 | 32 / 31 | attacks on sight, animal (no coins) | The Bear Gorge | a bear hide 50% | none | 240 | The Hunters' Trail |
 | a woolly rhinoceros | `tribe-lands/woolly-rhino` | 25 | ordinary | 116 | 13-22 | 33 / 32 | animal (no coins) | The Mammoth Trail | a rhinoceros hide 50% | none | 250 | - |
 | a blood-cult raider | `tribe-lands/cult-raider` | 26 | ordinary | 120 | 14-23 | 34 / 33 | waits to be attacked, fights with a weapon | The Burnt Camp x2 | none | 2 silver moons, 6 copper bits to 7 silver moons, 8 copper bits | 260 | The Burnt Camp |
