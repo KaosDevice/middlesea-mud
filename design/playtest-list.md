@@ -191,3 +191,10 @@ committed) or **committed** (with the commit).
   poisoned, paralyzed, etc.)". Picks in the notes (7.7, "GM invisible
   and GM kill"); then "Yes, build it (Recommended)". **Committed** (the
   commit named "GM commands: invis, kill, revive and heal").
+- 29 Nov 2026. "NPCs shouldn't react to invisible GMs things that block
+  visible pcs should block invisible gms", then straight after:
+  "shouldn't block". Then "every way block" and "GM Invis should take
+  you out of a fight immediately too"; picks in the notes (7.7,
+  "Invisible GMs, blocks and NPCs"); "Yes, build it (Recommended)".
+  **Committed** (the commit named "Invisible GMs pass blocks, leave
+  fights and aren't heard by NPCs").

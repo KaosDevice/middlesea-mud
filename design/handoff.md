@@ -407,7 +407,12 @@ the end of section 3).
   anywhere: full pools, no half experience; monsters here: healed, or a
   dead one back now, `combat.gmRevive`); `gm heal <player | me>` clears
   every condition (`gmHeal`: **add new conditions there when built**).
-  The status bar and GM screen show invisibility. Tests
+  The status bar and GM screen show invisibility. Since then (notes 7.7,
+  "Invisible GMs, blocks and NPCs"): `gm invis` ends your fight at once
+  (as if you'd left); while invisible you walk through every way block
+  (the cot, grey-zone tasks, the level-5 fog edge, quest blocks) and out
+  of fights (`move` in `server/game.js`, `sneak` in `stealth.js`), and
+  your "say" reaches no NPC (no say-tasks, no "say rope"). Tests
   `test/gm-commands.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
@@ -624,7 +629,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 437
+- `test/`: one file per step or piece (named in its entry above), 443
   tests in 54 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`

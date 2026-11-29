@@ -1879,6 +1879,23 @@ The user played the start zone and reported, in their words:
     does; a monster fighting an invisible GM shows as "fighting
     something you can't see"; other GMs see "<name> (invisible)" in
     "who".
+  - **Invisible GMs, blocks and NPCs (29 November 2026), open.** The
+    user: "NPCs shouldn't react to invisible GMs things that block
+    visible pcs should block invisible gms", then "shouldn't block".
+    Blocks today: lying on the cot, grey-zone tasks in a doorway, the
+    level-5 fog edge, quest steps that block an exit. Asked which to walk
+    through, the user wrote: "as well l as every way blockGM Invis should
+    take you out of a fight immediately too." NPC reactions: picked
+    "Spoken words only (Recommended)" (an invisible GM's "say" doesn't
+    solve say-tasks and the rope guards don't hear "say rope"; "talk",
+    shops, trainers and healers still answer). Then picked: "Every way
+    block (Recommended)" (gear level limits stay); when "gm invis" ends
+    the fight, "Like you left (Recommended)" (each monster turns on
+    anyone else fighting it, or stops and heals; no experience); and
+    "Yes, any exit (Recommended)" (an invisible GM walks out of a fight
+    they started, no flee roll). Then "Yes, build it (Recommended)":
+    built. Walking off the cot while invisible counts as standing up.
+    "up" or the exit word at the rope still calls the guards.
 
 ### 7.8 How we work (27 November 2026)
 

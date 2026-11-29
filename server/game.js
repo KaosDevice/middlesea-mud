@@ -764,9 +764,20 @@ class Game {
       const lying = this.zone.blocked(player, dir);
       return player.send(lying || 'You can\'t go that way.');
     }
-    if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
-    const blocked = this.zone.blocked(player, dir) || this.quests.blocked(player, dir);
-    if (blocked) return player.send(blocked);
+    // An invisible GM walks out of fights and through every way block (the
+    // user's picks, 29 November 2026); walls and missing exits still stop them.
+    if (this.invisible(player)) {
+      if (this.combat.inFight(player)) {
+        this.combat.disengage(player);
+        player.send('You walk away from the fight.');
+      }
+      const z = player.character.zone;
+      if (z && z.lying) z.lying = false; // off the cot without "stand"
+    } else {
+      if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
+      const blocked = this.zone.blocked(player, dir) || this.quests.blocked(player, dir);
+      if (blocked) return player.send(blocked);
+    }
     // Walking normally gives you away (use "sneak <direction>").
     this.stealth.reveal(player, 'You step out of hiding.');
     this.zone.beforeMove(player, from, this.rooms[from].exits[dir]);
@@ -850,6 +861,9 @@ class Game {
     if (lang === 'common') {
       player.send(`You say, "${said}"`);
       this.toRoom(player.character.room, `${name} says, "${said}"`, player);
+      // NPCs don't hear an invisible GM (the user's pick, "Spoken words
+      // only"): no say-tasks, and the rope guards don't hear "say rope".
+      if (this.invisible(player)) return undefined;
       if (this.quests.task(player, 'talk')) return undefined;
       // "say rope" at the east wall: the guards lower you, or haul you up.
       const room = this.rooms[player.character.room];
@@ -993,10 +1007,14 @@ class Game {
   gmInvis(player) {
     const ch = player.character;
     if (!ch.gmInvisible) {
+      // Out of any fight at once; the monsters act as if you'd left
+      // (the user's picks, "Like you left").
+      const fighting = this.combat.inFight(player);
+      if (fighting) this.combat.disengage(player);
       this.toRoom(ch.room, `${ch.name} vanishes.`, player); // said while still seen
       ch.gmInvisible = true;
       this.save(player);
-      return player.send('GM: you are invisible. Type "gm invis" again to be seen.');
+      return player.send(`GM: you are invisible${fighting ? ', and out of the fight' : ''}. Type "gm invis" again to be seen.`);
     }
     ch.gmInvisible = false;
     this.save(player);

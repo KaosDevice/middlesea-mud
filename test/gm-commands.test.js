@@ -232,6 +232,115 @@ test('gm heal clears every condition and leaves Hits alone', () => {
   assert.match(w.gm.text(), /GM: no player "nobody" in the world\./);
 });
 
+// ---------- Invisible GMs, blocks and NPCs (the user's picks, 29 November 2026) ----------
+
+const S = require('../server/zone-script');
+const freshZone = () => ({ started: true, lying: false, met: [], tasks: {}, items: [], itemIds: [] });
+
+test('gm invis takes you out of a fight at once; the monster stops and heals', () => {
+  const w = world();
+  w.game.leave(w.bob.p);
+  const m = w.combat.spawn(fighter(w.combat), YARD);
+  w.combat.engage(w.gm.p, m, 0);
+  m.hits = 1;
+  const xp = w.gm.p.character.xp || 0;
+  w.game.command(w.gm.p, 'gm invis');
+  assert.equal(w.combat.inFight(w.gm.p), false);
+  assert.equal(m.target, null);
+  assert.equal(m.hits, m.maxHits);
+  assert.equal(w.gm.p.character.xp || 0, xp);
+  assert.match(w.gm.text(), /out of the fight/);
+});
+
+test('an invisible GM walks out of a fight they started, by any exit', () => {
+  const w = world();
+  w.game.leave(w.bob.p);
+  w.game.command(w.gm.p, 'gm invis');
+  const m = w.combat.spawn(fighter(w.combat), YARD);
+  w.combat.engage(w.gm.p, m, 0);
+  const exit = Object.keys(w.game.rooms[YARD].exits)[0];
+  w.game.command(w.gm.p, exit);
+  assert.notEqual(w.gm.p.character.room, YARD);
+  assert.equal(w.combat.inFight(w.gm.p), false);
+  assert.match(w.gm.text(), /You walk away from the fight\./);
+});
+
+test('an invisible GM walks through grey-zone blocks: the cot, a task in a doorway, the level-5 fog edge', () => {
+  const w = world();
+  const ch = w.gm.p.character;
+  w.game.command(w.gm.p, 'gm invis');
+
+  // Lying on the cot in the Hall.
+  ch.zone = { ...freshZone(), lying: true };
+  ch.room = S.HALL;
+  const out = Object.keys(w.game.rooms[S.HALL].exits)[0];
+  w.game.command(w.gm.p, out);
+  assert.notEqual(ch.room, S.HALL);
+  assert.equal(ch.zone.lying, false);
+
+  // A task standing in a doorway (Gorm at the gate).
+  const task = S.tasks.find((t) => t.blocks);
+  ch.zone = freshZone();
+  ch.room = task.room;
+  w.game.command(w.gm.p, task.blocks.dir);
+  assert.equal(ch.room, w.game.rooms[task.room].exits[task.blocks.dir]);
+
+  // The fog edge at level 1.
+  ch.zone = freshZone();
+  ch.level = 1;
+  ch.room = S.FOG_EDGE;
+  w.game.command(w.gm.p, 'east');
+  assert.equal(ch.room, w.game.rooms[S.FOG_EDGE].exits.east);
+});
+
+test('a visible GM is still blocked, as before', () => {
+  const w = world();
+  const ch = w.gm.p.character;
+  const task = S.tasks.find((t) => t.blocks);
+  ch.zone = freshZone();
+  ch.room = task.room;
+  w.game.command(w.gm.p, task.blocks.dir);
+  assert.equal(ch.room, task.room);
+  assert.match(w.gm.text(), new RegExp(task.blocks.text.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+});
+
+test('an invisible GM passes a quest step that blocks an exit', () => {
+  const w = world();
+  const ch = w.gm.p.character;
+  const qs = w.game.quests;
+  const found = Object.entries(qs.script.quests).flatMap(([id, q]) => q.steps.map((s, i) => ({ id, i, s })))
+    .find(({ s }) => s.blocks && s.room);
+  assert.ok(found, 'a quest step with a block');
+  qs.state(ch).active[found.id] = { step: found.i, n: 0 };
+  ch.room = found.s.room;
+  assert.ok(qs.blocked(w.gm.p, found.s.blocks.dir), 'blocked while visible');
+  w.game.command(w.gm.p, 'gm invis');
+  w.game.command(w.gm.p, found.s.blocks.dir);
+  assert.equal(ch.room, w.game.rooms[found.s.room].exits[found.s.blocks.dir]);
+});
+
+test('NPCs don\'t hear an invisible GM: no say-tasks, no rope', () => {
+  const w = world();
+  const ch = w.gm.p.character;
+  w.game.command(w.gm.p, 'gm invis');
+  const task = S.tasks.find((t) => t.blocks && t.talk);
+  ch.zone = freshZone();
+  ch.room = task.room;
+  w.game.command(w.gm.p, 'say hello there');
+  assert.equal(ch.zone.tasks[task.id], undefined);
+  w.game.command(w.gm.p, 'gm invis'); // seen again: the same words solve it
+  w.game.command(w.gm.p, 'say hello there');
+  assert.ok(ch.zone.tasks[task.id], 'a visible GM solves it by speaking');
+  w.game.command(w.gm.p, 'gm invis');
+
+  const bottom = Object.values(w.game.rooms).find((r) => r.rope && r.rope.dir === 'up');
+  ch.room = bottom.id;
+  w.game.command(w.gm.p, 'say rope');
+  assert.ok(!w.gm.p.ropePending, 'the guards don\'t hear');
+  w.game.command(w.gm.p, 'up');
+  assert.ok(w.gm.p.ropePending, '"up" still works');
+});
+
 test('help gm lists the four, and the GM screen marks an invisible GM', () => {
   const w = world();
   w.game.command(w.gm.p, 'help gm');
