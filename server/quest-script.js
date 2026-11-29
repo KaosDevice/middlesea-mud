@@ -61,6 +61,17 @@ module.exports = {
       greet: 'Corporal Danek nods to you.',
       nothing: 'Corporal Danek nods. "Quiet out here, mostly. Mind the wolves."',
     },
+    // Karl of the Pig and Shield (the user's report, 29 November 2026:
+    // "karl isn't in the pig and shield"; lines approved). No quests.
+    karl: {
+      name: 'Karl',
+      keywords: ['karl', 'innkeeper', 'keeper'],
+      room: 'west-square/pig-and-shield',
+      here: 'Karl stands behind the long table, wiping a mug that is already clean.',
+      description: 'A broad, slow-spoken human with forearms like hams, and a face that remembers everyone who has ever owed him a copper. He keeps one eye on the door and one on the hearth.',
+      greet: 'Karl looks at you a moment, the way he looks at everyone, as if filing you away.',
+      nothing: 'Karl looks at you a moment, the way he looks at everyone, as if filing you away. "Sit by the fire. You\'ll mend faster in here than out there. And no, I won\'t say which came first, the pig or the shield."',
+    },
     // ---------- The near tundra (step 9; approved 26 November 2026) ----------
     urza: {
       name: 'Urza Two-Rivers',

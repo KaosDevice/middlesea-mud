@@ -81,6 +81,20 @@ class Accounts {
     this.store.saveAccount(account);
   }
 
+  // A new password for an account (npm run set-password; the user's yes,
+  // 29 November 2026). Saves a fresh salt and hash only, never the password.
+  setPassword(name, password) {
+    const account = typeof name === 'string' ? this.load(name.toLowerCase()) : null;
+    if (!account) throw new GameError(`There is no account called "${name}".`);
+    if (typeof password !== 'string' || password.length < MIN_PASSWORD) {
+      throw new GameError(`Passwords need at least ${MIN_PASSWORD} characters.`);
+    }
+    account.salt = crypto.randomBytes(16).toString('hex');
+    account.hash = hashPassword(password, account.salt);
+    this.store.saveAccount(account);
+    return account;
+  }
+
   createCharacter(account, name) {
     if (typeof name !== 'string' || !NAME_RE.test(name)) {
       throw new GameError('Character names are 3 to 16 letters, with no spaces or numbers.');

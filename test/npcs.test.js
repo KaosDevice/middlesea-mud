@@ -46,7 +46,7 @@ function whereAll() {
 
 test('every NPC has a description, and "look" and "examine" show it where they stand', () => {
   const npcs = allNpcs();
-  assert.equal(npcs.length, 30, '5 mentors, 13 quest people (Dorn and Rusk in the beast wastes), 7 shopkeepers, 6 trainers; Urza once');
+  assert.equal(npcs.length, 31, '5 mentors, 14 quest people (Dorn and Rusk in the beast wastes; Karl at the inn), 7 shopkeepers, 6 trainers; Urza once');
   for (const n of npcs) assert.ok(n.description && n.description.length > 40, `${n.name} has a description`);
   for (const spot of whereAll()) {
     const g = game({ inZone: spot.zone });
@@ -138,4 +138,16 @@ test('things you can use are bold white; dead monsters are gray', () => {
   const rat = z.game.combat.monstersIn('grey/practice-ring').find((m) => m.name === 'a fat yard rat');
   z.game.combat.monsterDies(rat, z.player);
   assert.match(z.say('look'), /\{grey\}The corpse of a fat yard rat\{\/\} lies here\./);
+});
+
+// The user, 29 November 2026: "karl isn't in the pig and shield". Lines
+// approved ("Yes, build him").
+test('Karl keeps the Pig and Shield: seen, looked at and talked to', () => {
+  const g = game();
+  g.at('west-square/pig-and-shield');
+  const look = g.say('look');
+  assert.match(look, /^The Pig and Shield\nKarl's common room/, 'the room text stays plain');
+  assert.match(look, /\{npc\}Karl\{\/\} stands behind the long table, wiping a mug that is already clean\./);
+  assert.match(g.say('look karl'), /^\{npc\}Karl\{\/\}: A broad, slow-spoken human with forearms like hams/);
+  assert.match(g.say('talk innkeeper'), /"Sit by the fire\. You'll mend faster in here than out there\. And no, I won't say which came first, the pig or the shield\."/);
 });

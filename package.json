@@ -13,7 +13,8 @@
     "check-all": "node scripts/check-all.js",
     "backup-prep": "node scripts/backup-prep.js",
     "backup-verify": "node scripts/backup-verify.js",
-    "restart": "node scripts/restart.js"
+    "restart": "node scripts/restart.js",
+    "set-password": "node scripts/set-password.js"
   },
   "engines": {
     "node": ">=22"

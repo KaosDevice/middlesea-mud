@@ -156,3 +156,8 @@ committed) or **committed** (with the commit).
   base 60% (Recommended)": 4%, 5%, 25%. Then "yup": **Committed** (the
   commit named "Readable runes, the ancestor post, the mastodon, easier
   fleeing").
+- 29 Nov 2026. "karl isn't in the pig and shield" (he's named in the
+  approved cast and the inn's text, but was never placed in the game).
+  Lines approved ("Yes, build him (Recommended)"): Karl stands behind
+  the long table; "look karl" and "talk karl" work. **Committed** (the
+  commit named "Karl at the Pig and Shield; a password reset").

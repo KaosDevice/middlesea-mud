@@ -621,7 +621,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - `npm run restart` stops the running game (port 4000, and the
   shortcut's window) and starts it again through the desktop shortcut,
   so changes are picked up. Anyone playing is dropped; characters
-  autosave.
+  autosave. (The stopping and starting are in `scripts/game-process.js`.)
+- `npm run set-password -- <login name>` gives an account a new password
+  (29 November; there's no other way, since only a salted hash is kept).
+  The user types it twice, hidden; it stops the running game first and
+  starts it again, since the game keeps accounts in memory. Claude never
+  types the user's password. Tests `test/set-password.test.js` use
+  `--data=<folder>`, which never stops the game.
 - `npm test` runs all tests; `npm run check-areas` checks the area files,
   the quests and the monster document; `npm run monsters` rewrites
   `design/monsters.md` (the master monster reference, generated from the

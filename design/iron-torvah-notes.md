@@ -1822,6 +1822,11 @@ The user played the start zone and reported, in their words:
     bandits). Picked "A: base 60% (Recommended)" (4%, 5%, 25%), then
     "yup" to build: the flee chance's base is 60%, not 50%; the rest of
     the rule is unchanged.
+  - **Karl at the Pig and Shield (29 November 2026).** The user: "karl
+    isn't in the pig and shield" (named in the cast, never placed).
+    Claude drafted his lines from the approved cast; the user picked
+    "Yes, build him (Recommended)". He stands behind the long table and
+    can be looked at and talked to; no quests.
 
 ### 7.8 How we work (27 November 2026)
 
@@ -1837,3 +1842,8 @@ The user played the start zone and reported, in their words:
   "Playtest list file (Recommended)" and "Restart command", then "Yes,
   build them (Recommended)". The user asked "what constitutes a sitting?"
   and, once told, picked "Once per sitting (Recommended)" for backups.
+- **Password reset (29 November 2026):** the user asked "what's the
+  password on the [GM login] account"; only a salted hash is kept, so it
+  can't be read back. The user: "add a reset", then "build it": `npm run
+  set-password -- <login name>` (typed twice, hidden; it stops and
+  restarts the running game). The user types the password.
