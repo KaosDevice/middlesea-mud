@@ -83,6 +83,13 @@ function fight(player, monsters, rng, opts = {}) {
   const L = p.level;
   // Step 9 (draft): fighting in the dark without a light, -20% to hit (opts.dark).
   const DARK = opts.dark ? -20 : 0;
+  // Poison (draft, design/poison-draft.md; sim/poison.js), off unless
+  // opts.poison = { chance, perRound, rounds }: a landed blow gives venom
+  // on chance% (a new dose restarts the timer, no stacking); at each
+  // round's end it takes perRound Hits. It can kill.
+  const PO = opts.poison || null;
+  let venom = 0;
+  let poisonDeath = false;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
   const log = { rounds: 0, stuns: 0, spoiled: 0, crits: 0, zeroSaves: 0 };
   const fx = { bless: 0, armour: 0, inspire: 0, stance: 0, evade: 0, kindle: 0, endure: 0, endureUsed: false };
@@ -285,6 +292,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (casting && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casting = null; log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
       if (atZero) { dead = true; break; }
+      if (PO && rng.pct(PO.chance)) venom = PO.rounds;
       if (p.hits - dmg <= 0 && fx.endure > 0 && !fx.endureUsed) { fx.endureUsed = true; p.hits = 1; continue; }
       p.hits -= dmg;
       if (p.hits <= 0) {
@@ -307,6 +315,11 @@ function fight(player, monsters, rng, opts = {}) {
       p.hits = Math.min(p.maxHits, p.hits + rng.range(heal.min, heal.max) + R.statBonus(p.s.spi));
       if (p.hits > 0) atZero = false;
     }
+    if (PO && venom > 0) {
+      venom--;
+      p.hits -= PO.perRound;
+      if (p.hits <= 0) { dead = true; poisonDeath = true; break; }
+    }
     if (reloadingNow && !reloadSpoiled) reloading = false;
     for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) if (fx[k] > 0) fx[k]--;
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
@@ -328,6 +341,10 @@ function fight(player, monsters, rng, opts = {}) {
     specials: log.specials || 0,
     // What's left for a next fight straight after (sim/west-road-mix.js).
     end: { hits: Math.max(0, p.hits), stam: p.stam, power: p.power },
+    // Poison (sim/poison.js): rounds of venom still to run after the fight,
+    // and whether venom itself struck the killing blow.
+    venomLeft: venom,
+    poisonDeath,
   };
 }
 

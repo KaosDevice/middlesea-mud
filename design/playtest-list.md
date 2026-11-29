@@ -19,6 +19,17 @@ committed) or **committed** (with the commit).
   in its room; hunters chase you when you flee, and gun-shy ones may run
   and creep back). The user wants it noted as an idea to plan later.
   **Waiting** for the user to say go.
+- 29 Nov 2026. An idea: "various types - a ticking damage kind that
+  does X amount of damage over X turns, a disabling kind that causes a
+  reduction to hit or damage over x time, one that drains X stamina or
+  power over x time. A cure poison could stop the effect either as a
+  potion or a spell." Claude's thoughts given in chat. Then "let's skip
+  the draining poison then, poison can kill you, no stacking but timer
+  restart is reasonable - draft it please". Drafted
+  (`design/poison-draft.md`), measured, picks in the notes (6.5). Half A
+  (venom): **Committed** (the commit named "Poison, half A: venomous
+  spiders, the antidote and the temple cure"). Half B
+  (numbing, Cleanse): **Waiting** for the user to say go.
 
 ## Done
 

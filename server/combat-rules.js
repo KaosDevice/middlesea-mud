@@ -27,6 +27,15 @@ const MISFIRE_PCT = 2;
 const MONSTER_CRIT_PCT = 3;
 const SELF_INJURY = [1, 3];
 
+// Poison, half A (design/poison-draft.md; the user's pick "Mild", 29
+// November 2026, measured with sim/poison.js): a venomous monster's blow
+// that lands poisons you 10% of the time; venom takes 1 Hit a round for
+// 5 rounds. A new dose restarts the 5 rounds (no stacking). The same for
+// every venomous monster ("Same rules for all").
+const VENOM = { chance: 10, perRound: 1, rounds: 5 };
+// The temple's fee for curing poison, on top of its Hits (1 silver moon).
+const CURE_FEE_BITS = 10;
+
 // The mage fix (approved 28 November 2026, design/mage-fix-draft.md):
 // while Mage Armour is up, monsters are 10% less likely to hit you; mage
 // spells do 25% more damage, and Thunderclap twice that again.
@@ -159,7 +168,7 @@ function coinsFor(level, kind, roll) {
 
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
-  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY,
+  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, CURE_FEE_BITS,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,

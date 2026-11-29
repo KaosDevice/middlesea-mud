@@ -211,6 +211,7 @@ level: 8
 flags: animal
 keywords: spider
 spawn: spider-scree x2 mixed
+poison: venom
 description:
   A spider with a body the size of a shield, white-furred against the
   frost, hanging very still in its web.
@@ -221,6 +222,7 @@ level: 8
 flags: animal
 keywords: web-mother, spider, mother
 spawn: serpent-stones
+poison: venom
 description:
   A spider as big as a pony, squatting in a nest of web that fills the
   stairway down. Smaller spiders crawl over its back.

@@ -120,8 +120,8 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a ravenous frost burrower | `west-road/ravenous-burrower` | 6 | ordinary | 40 | 4-8 | 14 / 13 | attacks on sight, animal (no coins) | The Ruined Signal Fire | a pair of burrower fangs 100% | none | 60 | - |
 | a tundra bandit | `west-road/tundra-bandit` | 7 | ordinary | 44 | 4-9 | 15 / 14 | sometimes attacks on sight (mixed pairs), fights with a weapon | Bandit Gully x2 mixed | a dagger 15%, a leather jerkin 10% | 7 copper bits to 2 silver moons, 1 copper bit | 70 | - |
 | the wolf mother | `west-road/wolf-mother` | 7 | ordinary | 44 | 4-9 | 15 / 14 | attacks on sight, fast, chases you when you flee, may run from gunfire, animal (no coins) | The Wolf Den | a wolf pelt 50% | none | 70 | - |
-| a tundra spider | `west-road/tundra-spider` | 8 | ordinary | 48 | 5-10 | 16 / 15 | sometimes attacks on sight (mixed pairs), animal (no coins) | Spider Scree x2 mixed | none | none | 80 | - |
-| the web-mother | `west-road/web-mother` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins) | The Serpent Stones | none | none | 80 | The Cold Altar |
+| a tundra spider | `west-road/tundra-spider` | 8 | ordinary | 48 | 5-10 | 16 / 15 | sometimes attacks on sight (mixed pairs), animal (no coins), venomous bite (10% of hits: 1 Hit a round for 5 rounds) | Spider Scree x2 mixed | none | none | 80 | - |
+| the web-mother | `west-road/web-mother` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins), venomous bite (10% of hits: 1 Hit a round for 5 rounds) | The Serpent Stones | none | none | 80 | The Cold Altar |
 | a cinder-wight | `west-road/cinder-wight` | 9 | ordinary | 52 | 5-10 | 17 / 16 | waits to be attacked, a spirit (nothing to hurt) | Under the Serpent Stones | none | 9 copper bits to 2 silver moons, 7 copper bits | 90 | The Cold Altar |
 
 ## Descriptions

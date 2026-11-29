@@ -10,6 +10,7 @@ const I = require('./items');
 const { Shops } = require('./shops');
 const { Death } = require('./death');
 const { Healing } = require('./healing');
+const { Poison } = require('./poison');
 const HELP_TOPICS = require('./help');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Quests } = require('./quests');
@@ -102,8 +103,8 @@ const HELP = [
   'get <item>, get all: pick things up. drop <item>: put it down.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
   'recover: once an hour, move your own corpse to West Square.',
-  'drink <potion>: drink a healing draught or remedy. In a fight it costs your attack that round.',
-  'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit.',
+  'drink <potion>: drink a healing draught, remedy or antidote. In a fight it costs your attack that round.',
+  'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit, and cured of poison for a silver moon.',
   'stand: get up.',
   'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
   'accept [number]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
@@ -145,7 +146,7 @@ const GM_HELP = [
   'gm kill <monster>: it dies at once and counts as your kill (corpse, loot, experience). gm kill all: every monster here.',
   'gm revive <player | me>: full Hits, Stamina and Power, and no half experience. Players anywhere, by name.',
   'gm revive <monster | all>: heal it (or all here) to full; if none is alive here, a dead one comes back now.',
-  'gm heal <player | me>: clear every condition (half experience, stunned, lost turns). Players anywhere, by name.',
+  'gm heal <player | me>: clear every condition (half experience, stunned, lost turns, poison). Players anywhere, by name.',
 ].join('\n');
 
 class Game {
@@ -168,6 +169,7 @@ class Game {
     this.combat.setWorld(monsters, spawns);
     this.death = new Death(this);
     this.healing = new Healing(this);
+    this.poison = new Poison(this);
     this.zone = new Zone(this);
     this.quests = new Quests(this);
     this.classes = new Classes(this);
@@ -307,6 +309,18 @@ class Game {
       const ch = player.character;
       if (!isReady(ch)) continue;
       if (this.combat.inFight(player)) continue; // only Stamina, per round, mid-fight
+      // Out of a fight, poison ticks every 6 seconds (a fight ticks it each round).
+      if (ch.poison) {
+        player.poisonClock = (player.poisonClock || 0) + seconds;
+        let died = false;
+        while (ch.poison && player.poisonClock >= R.ROUND_SOLO) {
+          player.poisonClock -= R.ROUND_SOLO;
+          if (this.poison.tick(player)) { died = true; break; }
+        }
+        if (!ch.poison) player.poisonClock = 0;
+        this.sendStatus(player);
+        if (died) continue;
+      } else player.poisonClock = 0;
       // Out of a fight, a round passes every 6 seconds for spells cast
       // beforehand (Mage Armour, Blessing).
       if (player.effects) {
@@ -395,6 +409,7 @@ class Game {
       wealth: I.shortMoney(ch.coins || 0), // the info bar's short form
       room: room ? (this.canSee(player) ? room.name : 'Darkness') : '',
       ...(this.invisible(player) ? { invisible: true } : {}), // "gm invis": the bar says so
+      ...(ch.poison ? { poisoned: ch.poison.rounds } : {}), // poison: rounds left
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
@@ -911,6 +926,7 @@ class Game {
       ...this.classes.scoreLines(ch, player),
       ...this.zone.scoreLines(ch),
       ...this.death.scoreLines(ch),
+      ...this.poison.scoreLines(ch),
     ];
     return player.send(lines.join('\n'));
   }
@@ -1078,6 +1094,7 @@ class Game {
     const target = this.gmPlayer(player, word);
     if (!target) return player.send(`GM: no player "${word}" in the world.`);
     target.character.penaltyUntil = null; // half experience after dying
+    this.poison.cure(target.character); // poison (half A: venom)
     const f = target.fight;
     if (f) {
       f.stunned = false; // stunned or knocked down

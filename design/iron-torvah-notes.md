@@ -1415,7 +1415,35 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
 
 ### 6.5 Anything else
 
-- Nothing more for now.
+- **Poison (29 November 2026), being drafted** (`design/poison-draft.md`).
+  The user's idea: "various types - a ticking damage kind that does X
+  amount of damage over X turns, a disabling kind that causes a
+  reduction to hit or damage over x time, one that drains X stamina or
+  power over x time. A cure poison could stop the effect either as a
+  potion or a spell." After Claude's thoughts: "let's skip the draining
+  poison then, poison can kill you, no stacking but timer restart is
+  reasonable - draft it please". Decided: two kinds (ticking and
+  disabling), no draining kind; poison can kill; a new dose restarts
+  the timer instead of stacking. Picked: "Existing spiders
+  (Recommended)" (tundra spider and web-mother venom, frost-web spider
+  and frost spider numbing, measured first); "'heal' cures, for a fee
+  (Recommended)" (1 silver moon on top of the Hits); the antidote "1
+  silver moon (Recommended)"; numbing lowers "To hit (Recommended)".
+  The cure spell (Cleanse): "Priests and holy warriors" and "Level
+  15, 3 Power (Recommended)" (priests at 15, holy warriors at 25;
+  instant, on yourself or another player, ends both kinds). Claude's
+  additions: picked "Green poison messages" and "Same rules for all";
+  "One of each at once" not picked, so one poison at a time (a new
+  dose of either kind replaces it and restarts the timer). Picked "Yes,
+  measure it (Recommended)" for half A (`sim/poison.js`, results in the
+  draft: the draft's 20%, 2 a round, 5 rounds takes the level-8
+  spiders from 86% won to 69%; the gentlest options cost about 5
+  points). Venom picked: "Mild (Recommended)" (10% of landed bites, 1
+  Hit a round, 5 rounds; 81% won). Then "Yes, build half A
+  (Recommended)". Building it, Claude found healing draughts are sold
+  at Milena Kos's apothecary, not Ivas' Goods; the user picked "The
+  apothecary (Recommended)" for the antidote. Half A built. Open: the
+  go-ahead for half B (numbing poison on the frost spiders, Cleanse).
 
 ## 7. Running it
 

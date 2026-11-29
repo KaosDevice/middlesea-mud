@@ -290,6 +290,18 @@ description:
   A stoppered clay vial of something green and bitter-smelling, sealed
   with a dab of wax and a halfling's thumbprint.
 
+# Poison, half A (design/poison-draft.md): sold at the apothecary.
+item: antidote
+name: a vial of antidote
+kind: potion
+cures: poison
+value: 1 moon
+keywords: antidote, vial
+description:
+  A thin glass vial of cloudy yellow liquid that smells of crushed
+  leaves and vinegar. A paper label reads "For bites and stings. Drink
+  it all."
+
 # ---------- Loot ----------
 
 item: wolf-pelt

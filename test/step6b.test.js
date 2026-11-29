@@ -39,7 +39,7 @@ function town(room, dice = scripted()) {
 test('the temple is up the steps from West Square, and says what healing costs', () => {
   const s = town('west-square/west-square');
   assert.match(s.say('up'), /The Temple of Ilomadar/);
-  assert.match(s.say('look'), /Sister Hester heals wounds for 1 copper bit a Hit\. Type "heal"\./);
+  assert.match(s.say('look'), /Sister Hester heals wounds for 1 copper bit a Hit, and cures poison for 1 silver moon\. Type "heal"\./);
   assert.match(s.say('down'), /West Square/);
 });
 

@@ -194,7 +194,7 @@ the end of section 3).
   room line names every journey; the Tundra's Edge and Kesh point to the
   tribe lands; help explains travel and barter.
 - **Player help** (notes 7.5; approved in `design/player-help-draft.md`):
-  `help` (or `?`, the user's addition) lists the topics (16 now), `help <topic>`
+  `help` (or `?`, the user's addition) lists the topics (18 now), `help <topic>`
   (or `? <topic>`) shows one (found by its id or
   words, e.g. "help barter", "help dark"), `help commands` the full
   command list, `help gm` the GM commands (GMs only). The game serves
@@ -414,6 +414,20 @@ the end of section 3).
   of fights (`move` in `server/game.js`, `sneak` in `stealth.js`), and
   your "say" reaches no NPC (no say-tasks, no "say rope"). Tests
   `test/gm-commands.test.js`.
+- **Poison, half A: venom** (29 November; notes 6.5, "Poison";
+  `design/poison-draft.md`, approved; measured with `node sim/poison.js`):
+  a monster line `poison: venom` (the tundra spider and the web-mother);
+  10% of its landed blows poison you, 1 Hit a round for 5 rounds (in a
+  fight each round, out of one every 6 seconds), a new dose restarts the
+  5 rounds; it can kill. Saved as `ch.poison`. Cures: a vial of antidote
+  (item line `cures: poison`, 1 silver moon at Milena Kos's apothecary),
+  the temple's "heal" (+1 silver moon), "gm heal", dying, or waiting.
+  Numbers `VENOM` and `CURE_FEE_BITS` in `server/combat-rules.js`; code
+  `server/poison.js` (the bite rolls the fumble dice). Green messages,
+  "Poisoned (n)" on the status bar, a score line, "help poison". Tests
+  `test/poison.test.js`. **Half B is next when the user says go:**
+  numbing poison (−15% to hit) on the frost-web and frost spiders, and
+  Cleanse (priests at 15, holy warriors at 25, 3 Power).
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -629,8 +643,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 443
-  tests in 54 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its entry above), 454
+  tests in 55 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -648,6 +662,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
     measures hiding; `node sim/effects.js` measures weapon effects;
     `node sim/gear.js` and `gear-tables.js` the gear list; `near-tundra.js`
     `old-mines.js` and `tribe-lands.js` the regions (the mines with a darkness option; the tribe lands with barter goods per hour);
+    `node sim/poison.js` measures venom on the level-8 spiders (the
+    simulator's poison option, off unless asked for);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

@@ -3,8 +3,12 @@
 // copper bit for each Hit it restores; a healing draught heals 10 Hits and
 // costs 2 silver moons (its price is in areas/common.txt). A draught can
 // be drunk mid-fight, but your basic attack is skipped that round.
+// Poison (design/poison-draft.md, 29 November 2026): "heal" also cures
+// poison, for 1 silver moon on top of the Hits; an antidote ("cures:
+// poison") cures it when drunk, and in a fight costs your attack.
 const I = require('./items');
 const { pools, isReady } = require('./characters');
+const { CURE_FEE_BITS } = require('./combat-rules');
 
 const HEAL_BITS_PER_HIT = 1;
 
@@ -19,7 +23,7 @@ class Healing {
   describeRoom(roomId) {
     const room = this.game.rooms[roomId];
     if (!room || !room.healer) return [];
-    return [`${room.healer} heals wounds for ${I.formatMoney(HEAL_BITS_PER_HIT)} a Hit. Type "heal".`];
+    return [`${room.healer} heals wounds for ${I.formatMoney(HEAL_BITS_PER_HIT)} a Hit, and cures poison for ${I.formatMoney(CURE_FEE_BITS)}. Type "heal".`];
   }
 
   // heal: as many Hits as you are missing, or as many as you can pay for.
@@ -32,19 +36,34 @@ class Healing {
     if (game.combat.inFight(player)) return player.send('Not in the middle of a fight!');
     game.inventory.setUp(ch);
     const missing = pools(ch).hits - ch.hits;
-    if (missing <= 0) return player.send(`${room.healer} looks you over. "You're not hurt. Go on with you."`);
-    const afford = Math.floor(ch.coins / HEAL_BITS_PER_HIT);
-    if (afford <= 0) {
-      return player.send(`${room.healer} asks ${I.formatMoney(HEAL_BITS_PER_HIT)} for each Hit she heals, and you have no coins.`);
+    const poisoned = Boolean(ch.poison);
+    if (missing <= 0 && !poisoned) return player.send(`${room.healer} looks you over. "You're not hurt. Go on with you."`);
+    const lines = [];
+    // Poison first: it's cured before any Hits, if you can pay for it.
+    let cured = false;
+    if (poisoned && ch.coins >= CURE_FEE_BITS) {
+      ch.coins -= CURE_FEE_BITS;
+      game.poison.cure(ch);
+      cured = true;
+      lines.push(`${room.healer} presses a bitter poultice to the bite and draws out the venom. You are cured of poison, for ${I.formatMoney(CURE_FEE_BITS)}.`);
+    } else if (poisoned) {
+      lines.push(`${room.healer} asks ${I.formatMoney(CURE_FEE_BITS)} to cure poison, and you can't pay it.`);
     }
+    const afford = Math.floor(ch.coins / HEAL_BITS_PER_HIT);
     const healed = Math.min(missing, afford);
+    if (healed <= 0 && !cured) {
+      if (missing > 0) lines.push(`${room.healer} asks ${I.formatMoney(HEAL_BITS_PER_HIT)} for each Hit she heals, and you have no coins.`);
+      return player.send(lines.join('\n'));
+    }
     const cost = healed * HEAL_BITS_PER_HIT;
     ch.coins -= cost;
     ch.hits += healed;
     player.regen.hits = 0;
     game.save(player);
-    const lines = [`${room.healer} lays her hands on your wounds and murmurs a prayer to Ilomadar.`];
-    lines.push(`You are healed of ${healed} Hit${healed === 1 ? '' : 's'}, for ${I.formatMoney(cost)}.`);
+    if (healed > 0) {
+      lines.push(`${room.healer} lays her hands on your wounds and murmurs a prayer to Ilomadar.`);
+      lines.push(`You are healed of ${healed} Hit${healed === 1 ? '' : 's'}, for ${I.formatMoney(cost)}.`);
+    }
     if (healed < missing) lines.push(`That is all you can pay for. Healing the rest would cost ${I.formatMoney((missing - healed) * HEAL_BITS_PER_HIT)} more.`);
     game.toRoom(ch.room, `${room.healer} tends to ${ch.name}'s wounds.`, player);
     return player.send(lines.join('\n'));
@@ -69,6 +88,16 @@ class Healing {
     if (f) {
       if (f.stunned) return player.send('You\'re knocked off your feet! Wait for the next round.');
       if (f.skipNext) return player.send('You have no time for that this round. Wait for the next one.');
+    }
+    // An antidote: it ends poison (and heals nothing).
+    if (t.cures === 'poison') {
+      if (!ch.poison) return player.send('You aren\'t poisoned.');
+      ch.inventory.splice(ch.inventory.indexOf(item), 1);
+      game.poison.cure(ch);
+      if (f) f.skipNext = true; // your basic attack is skipped this round
+      game.save(player);
+      game.toRoom(ch.room, `${ch.name} drinks ${inv.name(item)}.`, player);
+      return player.send(`You drink ${the(inv.name(item))}. {green}The venom's burn fades. You are no longer poisoned.{/}${f ? ' (It costs you your attack this round.)' : ''}`);
     }
     const max = pools(ch).hits;
     if (ch.hits >= max) return player.send('You aren\'t hurt.');

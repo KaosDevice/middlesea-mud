@@ -55,6 +55,7 @@
 //   resists: lightning                            (optional; no damage from those weapon effects)
 //   attacks: weapon | spirit                      (optional; default tooth and claw: what a
 //                                                  critical miss does, design/critical-misses-draft.md)
+//   poison: venom                                 (optional; its bites may poison, design/poison-draft.md)
 //   description:
 //     Indented lines.
 //
@@ -69,6 +70,7 @@
 //   shield: small | large   (shields only)
 //   capacity: <number>      (bags only: extra items you can carry)
 //   heals: <number>         (potions only: Hits it restores when drunk)
+//   cures: poison           (potions only: drinking it ends poison; a potion needs heals: or cures:)
 //   nudges: fight | sneak | talk | pray | study   (grey zone: picking it up nudges the tally)
 //   bonus: str +1, hea +1   (stat bonuses while worn; mastercrafted, rare and unique only)
 //   weight: cloth | light | medium | heavy   (armour for the body; not jewellery)
@@ -97,6 +99,7 @@ const LIGHT = ['sunlit', 'normal', 'dim', 'dark'];
 const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
 const REST = ['inn', 'campsite'];
 const MONSTER_KINDS = ['weak', 'ordinary', 'tough', 'named'];
+const POISON_KINDS = ['venom']; // poison half A (numbing comes in half B)
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study']; // the grey zone's five
 const CLASS_IDS = Object.keys(require('./class-data').CLASSES);
 // aggressive: attacks on sight. fast: closes two range bands a round.
@@ -161,7 +164,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, nudges: null, bonus: {}, effect: null, weight: null, light: null, trade: false, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, cures: null, nudges: null, bonus: {}, effect: null, weight: null, light: null, trade: false, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -228,6 +231,10 @@ function parseArea(text, file) {
           if (!ITEMS.LIGHTS.includes(value)) err(n, `Light must be one of: ${ITEMS.LIGHTS.join(', ')}.`);
           else item.light = value;
           break;
+        case 'cures':
+          if (value !== 'poison') err(n, 'Cures must be "poison".');
+          else item.cures = value;
+          break;
         case 'weight':
           if (!ITEMS.WEIGHTS.includes(value)) err(n, `Weight must be one of: ${ITEMS.WEIGHTS.join(', ')}.`);
           else item.weight = value;
@@ -247,7 +254,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -291,6 +298,10 @@ function parseArea(text, file) {
         case 'attacks':
           if (!['weapon', 'spirit'].includes(value)) err(n, `Attacks must be "weapon" or "spirit" (leave it out for tooth and claw), not "${value}".`);
           else monster.attacks = value;
+          break;
+        case 'poison':
+          if (!POISON_KINDS.includes(value)) err(n, `Poison must be one of: ${POISON_KINDS.join(', ')}.`);
+          else monster.poison = value;
           break;
         case 'weak':
         case 'resists':
@@ -475,7 +486,8 @@ function parseArea(text, file) {
     if (t.weight && (t.kind !== 'armour' || ITEMS.JEWELLERY_SLOTS.includes(t.slot))) err(t.line, `Only body armour has a weight ("${t.id}").`);
     if (t.kind === 'shield' && !t.shield) err(t.line, `Shield "${t.id}" needs "shield: small" or "shield: large".`);
     if (t.kind === 'bag' && !t.capacity) err(t.line, `Bag "${t.id}" needs a "capacity:".`);
-    if (t.kind === 'potion' && !t.heals) err(t.line, `Potion "${t.id}" needs a "heals:" number.`);
+    if (t.kind === 'potion' && !t.heals && !t.cures) err(t.line, `Potion "${t.id}" needs a "heals:" number or "cures: poison".`);
+    if (t.cures && t.kind !== 'potion') err(t.line, `Only potions can cure ("${t.id}").`);
     // The user's rules for better gear (25 November 2026): bonuses from
     // mastercrafted up; effects on rare and unique weapons, level 15 up.
     if (Object.keys(t.bonus).length && !ITEMS.BONUS_QUALITIES.includes(t.quality)) {
@@ -595,7 +607,7 @@ function buildWorld(files, startRoom) {
       const id = `${p.area.id}/${t.id}`;
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
-        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, nudges: t.nudges,
+        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, cures: t.cures, nudges: t.nudges,
         bonus: t.bonus, effect: t.effect, weight: t.weight, light: t.light, trade: t.trade,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
@@ -654,7 +666,7 @@ function buildWorld(files, startRoom) {
         else loot.push({ item: full, chance: l.chance });
       }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks,
+        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

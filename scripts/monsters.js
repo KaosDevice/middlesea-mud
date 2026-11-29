@@ -96,6 +96,8 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       // What a critical miss does to it (design/critical-misses-draft.md);
       // tooth and claw (the default) isn't written out.
       ...(m.attacks === 'weapon' ? ['fights with a weapon'] : m.attacks === 'spirit' ? ['a spirit (nothing to hurt)'] : []),
+      // Poison (design/poison-draft.md).
+      ...(m.poison === 'venom' ? ['venomous bite (10% of hits: 1 Hit a round for 5 rounds)'] : []),
     ];
     const habits = [...(mixed.has(id) ? ['sometimes attacks on sight (mixed pairs)'] : []), ...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : (mixed.has(id) ? [] : ['waits to be attacked'])), ...(band.has(id) ? ['fights in a war band (the band shares the coins and experience of one room-level monster)'] : []), ...elements].join(', ');
     const loot = m.loot.length ? m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`).join(', ') : 'none';

@@ -161,6 +161,17 @@ module.exports = [
     ],
   },
   {
+    id: 'poison',
+    title: 'Poison',
+    words: ['poison', 'poisoned', 'venom', 'antidote', 'cure', 'bite', 'spider'],
+    text: [
+      'Some creatures are venomous: spiders, so far. Now and then a bite that lands poisons you. Venom burns away 1 Hit a round for 5 rounds, in a fight or out of it, and running from the fight doesn\'t stop it. Venom can kill you.',
+      'Another bite while you\'re poisoned doesn\'t add more venom; it starts the 5 rounds again. While you\'re poisoned the status bar says "Poisoned", and "score" shows how many rounds are left.',
+      'To cure it: drink a vial of antidote (1 silver moon at Milena Kos\'s apothecary on Net-Menders\' Street; in a fight it costs your attack that round), or have Sister Hester at the Temple of Ilomadar cure you with "heal" (a silver moon, on top of a copper bit a Hit). Or wait: it wears off after 5 rounds.',
+      'Logging out doesn\'t cure poison. It waits until you come back.',
+    ],
+  },
+  {
     id: 'healing',
     title: 'Healing and resting',
     words: ['healing', 'heal', 'rest', 'potions'],

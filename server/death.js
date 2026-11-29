@@ -113,6 +113,7 @@ class Death {
     player.send(`${cap(the(killer.name))} strikes you down. Everything goes dark...`);
     game.toRoom(where, `${ch.name} falls to ${the(killer.name)} and dies!`, player);
     game.combat.disengage(player);
+    ch.poison = null; // dying clears poison (design/poison-draft.md)
 
     // In the grey zone death is gentler (the user's choice): you keep your
     // gear and get no experience penalty, and wake at the zone's menhir
