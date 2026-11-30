@@ -19,7 +19,7 @@
 // being cast is fight.casting.
 const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
-const { SKILLS } = require('./class-data');
+const { SKILLS, GODS } = require('./class-data');
 const { pools } = require('./characters');
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -144,6 +144,8 @@ class Skills {
     if (f.stunned || f.skipNext || f.lose > 0) return player.send('You have no time for that this round. Wait for the next one.');
     if (f.queued && f.queued.id !== id) say(`You change your mind about ${SKILLS[f.queued.id].name}.`);
     f.queued = { id, target: target || null };
+    // "cast hold" picks Hold Person or Hold Monster on your turn, so say neither yet.
+    if (id === 'hold-person' || id === 'hold-monster') return say('You prepare to cast a hold.');
     return say(skill.pool === 'power' ? `You prepare to cast ${skill.name}.` : `You get ready to ${skill.name.toLowerCase()}.`);
   }
 
@@ -417,6 +419,30 @@ class Skills {
         if (!this.misfired(player, skill)) this.hasteLands(player, tp);
         return true;
       }
+      case 'hold-person':
+      case 'hold-monster': {
+        if (!t) return false;
+        if (band > 0) { player.send(`${cap(the(t.name))} is too far away to hold. (It has to be next to you.)`); return false; }
+        if (f.holdUsed) { player.send('You have already used a hold in this fight.'); return false; }
+        const person = (combat.templates[t.template] || {}).attacks === 'weapon';
+        // "cast hold" picks the hold that works: Hold Monster on a beast if you know it.
+        let id = q.id;
+        if (id === 'hold-person' && !person && (ch.skills || []).includes('hold-monster')) id = 'hold-monster';
+        if (id === 'hold-person' && !person) { player.send(`Hold Person only works on people (foes that fight with a weapon). ${cap(the(t.name))} isn't one.`); return false; }
+        const spell = SKILLS[id];
+        if (!this.canPay(ch, spell)) { player.send(this.short(ch, spell)); return false; }
+        this.pay(ch, spell);
+        f.holdUsed = true;
+        if (this.misfired(player, spell)) return true;
+        if (combat.fumbles.pct(R.monsterSave(t.level, ch.level, t.kind === 'named'))) {
+          player.send(`${combat.name(t, true)} shrugs off your ${spell.name}.`);
+          return true;
+        }
+        this.monsterEffects(t).held = R.HOLD.rounds;
+        const god = GODS[ch.god] ? `You call on ${GODS[ch.god].name}, and ` : '';
+        player.send(`${god}${god ? combat.name(t) : combat.name(t, true)} freezes in place! (${spell.name}: it can't move or attack for ${R.HOLD.rounds} rounds.)`);
+        return true;
+      }
       case 'cleanse': {
         const tp = q.player;
         const here = tp && this.game.players.get(tp.character.name.toLowerCase()) === tp && tp.character.room === ch.room;
@@ -544,6 +570,7 @@ class Skills {
       for (const m of player.fight.foes.keys()) {
         if (m.target !== player || !m.effects) continue;
         for (const k of ['trick', 'rebuke', 'frost']) if (m.effects[k] > 0) m.effects[k]--;
+        if (m.effects.held > 0 && --m.effects.held === 0 && this.combat.monsters.has(m)) player.send(`${this.combat.name(m, true)} breaks free of the hold.`);
         if (m.effects.mark && m.effects.mark.by === player && --m.effects.mark.rounds <= 0) m.effects.mark = null;
       }
     }

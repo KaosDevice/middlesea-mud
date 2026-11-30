@@ -187,12 +187,13 @@ module.exports = [
   {
     id: 'conditions',
     title: 'Paralysis and slow',
-    words: ['conditions', 'paralysis', 'paralyzed', 'paralysed', 'frozen', 'slow', 'slowed', 'haste', 'hasted', 'swiftness'],
+    words: ['conditions', 'paralysis', 'paralyzed', 'paralysed', 'frozen', 'slow', 'slowed', 'haste', 'hasted', 'swiftness', 'hold', 'held'],
     text: [
       'Some creatures can paralyze you. Now and then a blow that lands freezes you for 2 rounds, unless your Will lets you shake it off. While you\'re frozen you can\'t attack, cast, drink, move or run away; you can still talk and look around. After it wears off you\'re safe from another freeze for 3 rounds.',
       'Some creatures can slow you. Now and then a blow that lands slows you for 5 rounds: you act only every other round, starting with the next one. Another slowing blow starts the 5 rounds again.',
       'A round passes every 6 seconds out of a fight. The status bar says "Paralyzed" or "Slowed", and "score" shows the rounds left.',
       'Mages can do this to creatures too: Slow (level 15) makes a creature act every other round for the rest of the fight, unless it shrugs it off.',
+      'Priests can hold creatures still: Hold Person (level 15; holy warriors at 25) works on people, foes that fight with a weapon, and Hold Monster (priests at 35) on anything. The foe has to be next to you; unless it shrugs it off, it can\'t move or attack for 4 rounds. 3 Power, once a fight. "cast hold <foe>" uses whichever of the two works.',
       '**Haste** is the opposite: two turns a round for 3 rounds. Mages learn it at level 30 ("cast haste", or "cast haste <name>" on another player here); anyone can drink a swiftness draught (10 silver moons at Milena Kos\'s apothecary; in a fight, drinking costs that round). A damage spell or Mend is cast again on the second turn; anything else, you attack. If you are hasted and slowed at once, they cancel out and you act once a round. The status bar says "Hasted".',
       'Cleanse (from a priest or holy warrior) ends both. You can\'t cast it on yourself while frozen, so someone else has to. Sister Hester\'s "heal" at the Temple of Ilomadar ends slow, for nothing. Or wait them out. Logging out doesn\'t end them.',
     ],

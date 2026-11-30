@@ -402,7 +402,7 @@ class Combat {
       } else {
         m.target = null;
         m.hits = m.maxHits;
-        if (m.effects) m.effects.slowed = null; // Slow lasts the fight, no longer
+        if (m.effects) { m.effects.slowed = null; m.effects.held = 0; } // Slow and holds last the fight, no longer
       }
     }
     player.fight = null;
@@ -480,6 +480,10 @@ class Combat {
     for (const [m, band] of [...f.foes.entries()]) {
       if (!player.fight) break; // the player fell
       if (m.target !== player || !this.monsters.has(m)) continue;
+      if (m.effects && m.effects.held > 0) { // a priest's hold: it can't move or attack
+        player.send(`${fightName(m, true)} strains against the hold.`);
+        continue;
+      }
       if (m.effects && m.effects.slowed) { // a mage's Slow: every other round, the first lost
         if (!m.effects.slowed.acts) {
           m.effects.slowed.acts = true;

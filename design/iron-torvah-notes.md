@@ -1523,7 +1523,10 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   slow/haste piece please": Slow, Haste and the swiftness draught built
   (Claude's choices: Haste's second turn recasts a damage spell or Mend,
   anything else is a normal attack; a Slowed monster loses its first
-  round, as slowed players do).
+  round, as slowed players do). Then "build the hold piece": the holds
+  built (Claude's choices: "cast hold <foe>" uses Hold Monster on a
+  non-person if you know it; a refused hold, too far or the wrong kind,
+  costs nothing).
 
 ## 7. Running it
 

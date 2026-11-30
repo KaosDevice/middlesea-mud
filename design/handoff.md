@@ -510,8 +510,17 @@ the end of section 3).
   moons, item line `hastes: yes`) is sold at Milena Kos's apothecary; in
   a fight drinking it costs that round. "Hasted (n)" on the status bar,
   a score line, "help haste" (in the "Paralysis and slow" topic). Tests
-  `test/slow-haste.test.js`. **Still to build:** Hold Person and Hold
-  Monster.
+  `test/slow-haste.test.js`.
+- **Hold Person and Hold Monster** (29 November; the third and last
+  piece of the same draft): priests learn Hold Person at 15 and Hold
+  Monster at 35, holy warriors Hold Person at 25. 3 Power, once a fight
+  (`f.holdUsed`), on a foe next to you; unless it saves (`monsterSave`),
+  it can't move or attack for 4 rounds (`HOLD`, `m.effects.held`,
+  counted down in `skills.tickRound`). Hold Person only works on foes
+  that fight with a weapon (`attacks: weapon`); "cast hold" uses Hold
+  Monster on anything else if you know it. Help in the "Paralysis and
+  slow" topic. Tests `test/holds.test.js`. The player-side draft is now
+  fully built.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -728,8 +737,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 502
-  tests in 60 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its entry above), 507
+  tests in 61 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

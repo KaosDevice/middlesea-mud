@@ -243,5 +243,7 @@ committed) or **committed** (with the commit).
   venom, Vesna's stall) **Committed** (the commit named "Use Poison: venom-coated weapons for rogues and scouts, and Vesna's stall").
 - 29 Nov 2026. "build slow/haste piece please": Slow (mages 15), Haste
   (mages 30, 900 bits) and the swiftness draught (10 moons, the
-  apothecary) **Committed** (the commit named "Slow and Haste for mages, and the swiftness draught"). The holds
-  next.
+  apothecary) **Committed** (the commit named "Slow and Haste for mages, and the swiftness draught").
+- 29 Nov 2026. "build the hold piece": Hold Person (priests 15, holy
+  warriors 25) and Hold Monster (priests 35) built and browser-checked,
+  **Committed** (the commit named "Hold Person and Hold Monster for priests and holy warriors"). The player-side draft is done.

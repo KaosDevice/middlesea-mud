@@ -1,9 +1,9 @@
 # Poisons, Slow, Haste and Holds for players: draft
 
 Drafted 29 November 2026 from the user's request (notes 6.5,
-"Paralysis, slow and haste"). **All questions answered; the first piece
-(Use Poison, blade venom, Vesna's stall) and the second (Slow, Haste,
-the swiftness draught) built.**
+"Paralysis, slow and haste"). **Approved and fully built** (Use Poison,
+blade venom and Vesna's stall; Slow, Haste and the swiftness draught;
+Hold Person and Hold Monster).
 Measured with `node sim/player-conditions.js 2000`.
 
 ## What the user asked

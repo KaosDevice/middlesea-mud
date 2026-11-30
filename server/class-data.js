@@ -44,6 +44,9 @@ const SKILLS = {
   // Slow and Haste (design/player-conditions-draft.md, the second piece; the user's picks, 29 November 2026).
   slow: { name: 'Slow', pool: 'power', amount: 3, verb: 'slow', timing: 'action', effect: 'Your target acts only every other round for the rest of the fight, unless it shrugs it off (stronger creatures more often). Reaches far; instant.' },
   haste: { name: 'Haste', pool: 'power', amount: 8, verb: 'haste', timing: 'action', precast: true, effect: 'Two turns a round for 3 rounds, on you or a player here: "cast haste" or "cast haste <name>". A damage spell or Mend you cast is cast again on the second turn. Instant; can be cast before a fight. Haste and slow cancel each other out.' },
+  // The holds (design/player-conditions-draft.md, the third piece; the user's picks, 29 November 2026).
+  'hold-person': { name: 'Hold Person', pool: 'power', amount: 3, verb: 'hold', timing: 'action', effect: 'A person-like foe next to you (one that fights with a weapon) can\'t move or attack for 4 rounds, unless it shrugs it off (stronger foes more often). Once a fight; instant.' },
+  'hold-monster': { name: 'Hold Monster', pool: 'power', amount: 3, verb: 'hold', timing: 'action', effect: 'Any foe next to you can\'t move or attack for 4 rounds, unless it shrugs it off (stronger foes more often). Once a fight; instant.' },
   // Players' poisons (design/player-conditions-draft.md; the user's picks, 29 November 2026).
   'use-poison': { name: 'Use Poison', pool: null, amount: 0, verb: 'apply', timing: 'command', effect: 'Coat your weapon with a dose of blade venom (sold only to those who know this, at Vesna\'s stall below Trainers\' Row): each blow that lands has a 50% chance to poison, for 1 to (2 + your level / 10) a round for 5 rounds, unless it shrugs it off. Out of a fight it lasts through your next fight; in one, it takes your attack and lasts that fight.' },
   // The gods' gifts.
@@ -85,13 +88,13 @@ const CLASSES = {
   },
   priest: {
     name: 'priest', trainer: 'Sister Hester', caster: 'divine', god: true,
-    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [15, 'cleanse'], [25, 'smite']],
+    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [15, 'cleanse'], [15, 'hold-person'], [25, 'smite'], [35, 'hold-monster']],
     welcome: 'Sister Hester takes both your hands. "Then you\'ll heal, and bless, and suffer with the rest of us. Go gently."',
     trainerDescription: 'A gentle human woman in plain gray robes, with tired eyes and steady hands. Sister Hester moves between the pallets without hurrying, and always knows which patient needs her next.',
   },
   'holy warrior': {
     name: 'holy warrior', trainer: 'Mirko Dalan', caster: 'holy', god: true,
-    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [25, 'cleanse'], [35, 'blessing']],
+    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [25, 'cleanse'], [25, 'hold-person'], [35, 'blessing']],
     welcome: 'Mirko Dalan rests a hand on a sword hilt. "Then swear, and mean it. A blade in one hand and your god in the other."',
     trainerDescription: 'A tall human in plain mail with the scale of Praxas worked on his breastplate and a sword worn plain and sharp. Mirko speaks as if every word were an oath, and keeps every one.',
   },
