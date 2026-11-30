@@ -1434,3 +1434,144 @@ level to 15, a quarter from 16 to 35, then 1), waiting for the user's yes.
 build with the base": the front-loaded Hits rule is approved, to be
 built only together with the Dex gear cap and the 3% level gap once the
 other classes are done. Nothing in the game changed yet.
+
+**Next class (30 November 2026):** the user: "priests".
+
+## 28. Priests on the base (30 November 2026)
+
+Simulator only; nothing in the game changed. The base is the user's
+pick: Dex gear cap +2, level gap 3%. `sim/priest-whatif.js` now takes
+`--gap=N` (0 unless given, so section 26 still reproduces) and has a
+part 5: `node sim/priest-whatif.js 2000 12345 --part=5 --gap=3`. The
+play base is the test priest never casting Smite (the best play in
+section 26, part 3); lifts are one at a time on top of it. Win % even /
+yellow / red (goals about 95 / about 65 / under 20):
+
+| Priest | Variant | L15 | L25 | L35 | L40 |
+|---|---|---|---|---|---|
+| Ilomadar | as built | 89/20/0 | 66/8/0 | 71/12/0 | 79/21/2 |
+| | play base | 89/20/0 | 89/23/1 | 88/33/3 | 91/45/10 |
+| | Mend at 1/3 (play) | 86/17/0 | 86/18/1 | 83/28/2 | 88/41/7 |
+| | Smite x1.5, keep 13 | 89/20/0 | 88/30/5 | 87/38/8 | 91/50/17 |
+| | free Blessing | 93/30/1 | 91/33/2 | 92/42/6 | 94/58/16 |
+| | Power x1.5 | 90/23/0 | 89/24/1 | 88/33/3 | 91/46/10 |
+| | +2 damage | 95/39/2 | 93/35/3 | 91/44/6 | 93/57/15 |
+| | warriors' armour (4+L) | 95/34/1 | 95/40/3 | 93/49/6 | 96/67/23 |
+| | flat +8 Hits | 94/36/0 | 93/37/2 | 92/45/5 | 94/56/14 |
+| | +16 Hits fading by 35 | 97/43/1 | 93/37/2 | 88/33/3 | 91/45/10 |
+| Krakatal | as built | 95/36/2 | 66/6/0 | 69/15/1 | 76/19/1 |
+| | play base | 95/36/2 | 93/33/2 | 90/43/6 | 93/54/14 |
+| | Mend at 1/3 (play) | 94/34/2 | 89/30/2 | 86/37/5 | 90/48/11 |
+| | Smite x1.5, keep 13 | 95/36/2 | 84/25/3 | 88/43/8 | 91/52/18 |
+| | free Blessing | 96/46/3 | 94/42/5 | 92/52/12 | 95/61/23 |
+| | Power x1.5 | 95/37/2 | 93/34/3 | 91/43/6 | 93/54/13 |
+| | +2 damage | 97/50/6 | 95/45/7 | 93/52/11 | 95/59/18 |
+| | warriors' armour (4+L) | 97/47/4 | 97/50/6 | 96/57/12 | 98/73/32 |
+| | flat +8 Hits | 98/52/4 | 96/48/6 | 95/55/10 | 97/65/19 |
+| | +16 Hits fading by 35 | 99/63/6 | 96/48/6 | 90/43/6 | 93/54/14 |
+| Praxas | as built | 91/22/0 | 77/12/0 | 79/21/2 | 86/30/5 |
+| | play base | 91/22/0 | 91/24/1 | 90/34/3 | 92/48/9 |
+| | Mend at 1/3 (play) | 89/20/0 | 86/21/1 | 86/27/2 | 89/39/7 |
+| | Smite x1.5, keep 13 | 91/22/0 | 95/55/17 | 95/62/22 | 97/69/33 |
+| | free Blessing | 94/33/0 | 94/37/3 | 94/47/8 | 95/61/17 |
+| | Power x1.5 | 91/26/0 | 90/26/2 | 90/36/4 | 92/48/10 |
+| | +2 damage | 97/42/2 | 94/37/5 | 93/45/6 | 95/57/15 |
+| | warriors' armour (4+L) | 96/34/0 | 97/43/3 | 95/49/7 | 97/68/24 |
+| | flat +8 Hits | 96/36/1 | 95/37/2 | 94/46/5 | 96/60/14 |
+| | +16 Hits fading by 35 | 98/47/1 | 95/37/2 | 90/34/3 | 92/48/9 |
+
+As built on this base (`--part=1 --gap=3`), from level 25 the test
+priest spends 33-54% of its turns on Smite and ends 49-89% of even
+fights with no Power, in 14-17 rounds (10-11 at level 15).
+
+Claude's reading:
+- **Never Smiting removes the dip at 25** (even 88-95 at every level),
+  as in section 26. Priests are then a few points under the even goal
+  and well under warriors on yellow (23-54, warriors 45-77).
+- **Unlike rogues, priests are short at every level**, so a lift that
+  fades doesn't fit: "+16 fading" helps only at 15.
+- **A flat +8 Hits fits every goal but yellow**: even 92-98, red 0-19,
+  yellow 36-65. +2 damage is close behind (even 91-97, red 2-18).
+  Free Blessing helps less.
+- **The warriors' armour curve** lifts even fights most (93-98) but
+  pushes red at 40 to 23-32.
+- **Smite x1.5 only pays for Praxas** (with Rebuke), where it
+  overshoots red (17-33). Power x1.5 does nothing once Smite isn't cast.
+- Smite as built is still a trap for a player who casts it on single
+  foes. That's a separate question from the priests' numbers.
+
+**Asked 30 November 2026, priests' next step; the user picked:** "Hits +
+Smite fix trials": flat +6/+8/+10 Hits and +8 Hits with +2 damage on the
+play base, and ways to make Smite worth casting without overshooting.
+Simulator only.
+
+**Part 6, flat Hits and Smite trials** (`node sim/priest-whatif.js 2000
+12345 --part=6 --gap=3`). Smite rows: the priest casts Smite, keeping 13
+Power back, with +8 Hits.
+
+| Priest | Variant | L15 | L25 | L35 | L40 |
+|---|---|---|---|---|---|
+| Ilomadar | play base | 89/20/0 | 89/23/1 | 88/33/3 | 91/45/10 |
+| | +6 Hits | 94/30/0 | 93/32/2 | 91/41/5 | 95/56/14 |
+| | +8 Hits | 94/36/0 | 93/37/2 | 92/45/5 | 94/56/14 |
+| | +10 Hits | 95/36/1 | 94/39/2 | 93/50/7 | 94/60/17 |
+| | +8 Hits, +2 damage | 98/54/4 | 97/50/7 | 95/57/9 | 96/64/21 |
+| | +8, Smite as built | 94/36/0 | 86/20/1 | 86/27/2 | 90/35/5 |
+| | +8, Smite x1.25 | 94/36/0 | 90/29/4 | 90/40/6 | 92/48/12 |
+| | +8, Smite x1.5 | 94/36/0 | 93/40/9 | 93/51/13 | 94/58/23 |
+| | +8, Smite x1.25 cost 4 | 94/36/0 | 91/34/4 | 90/38/7 | 93/50/16 |
+| Krakatal | play base | 95/36/2 | 93/33/2 | 90/43/6 | 93/54/14 |
+| | +6 Hits | 98/47/4 | 95/43/5 | 93/51/8 | 96/62/18 |
+| | +8 Hits | 98/52/4 | 96/48/6 | 95/55/10 | 97/65/19 |
+| | +10 Hits | 98/54/6 | 96/49/6 | 95/58/11 | 97/67/22 |
+| | +8 Hits, +2 damage | 99/67/12 | 98/61/14 | 96/65/18 | 97/69/28 |
+| | +8, Smite as built | 98/52/4 | 73/10/0 | 88/34/3 | 91/41/7 |
+| | +8, Smite x1.25 | 98/52/4 | 83/21/2 | 91/45/7 | 93/53/13 |
+| | +8, Smite x1.5 | 98/52/4 | 90/34/7 | 93/52/14 | 96/59/23 |
+| | +8, Smite x1.25 cost 4 | 98/52/4 | 92/35/5 | 90/41/8 | 93/51/14 |
+| Praxas | play base | 91/22/0 | 91/24/1 | 90/34/3 | 92/48/9 |
+| | +6 Hits | 95/32/0 | 94/33/2 | 93/43/5 | 96/60/14 |
+| | +8 Hits | 96/36/1 | 95/37/2 | 94/46/5 | 96/60/14 |
+| | +10 Hits | 97/37/1 | 95/38/2 | 95/52/7 | 97/63/16 |
+| | +8 Hits, +2 damage | 99/58/5 | 97/52/8 | 97/57/10 | 98/68/22 |
+| | +8, Smite as built | 96/36/1 | 93/34/3 | 92/41/5 | 95/51/11 |
+| | +8, Smite x1.25 | 96/36/1 | 95/50/11 | 96/59/15 | 97/66/25 |
+| | +8, Smite x1.5 | 96/36/1 | 97/67/25 | 98/72/29 | 99/78/40 |
+| | +8, Smite x1.25 cost 4 | 96/36/1 | 96/56/16 | 94/57/15 | 95/65/26 |
+
+Claude's reading:
+- **+8 Hits with +2 weapon damage comes closest to every goal** for all
+  three gods: even 95-99, yellow 50-69, red 4-28. Red at 40 (21-28) is
+  the general late problem, not a priest one.
+- +10 Hits adds little over +8; +6 is a little short.
+- **Smite:** with +8 Hits, casting Smite as built still costs Ilomadar
+  and Krakatal priests a lot (Krakatal at 25: 73 even, against 96 not
+  casting). x1.5 makes casting it about as good as not for those two.
+  For Praxas priests, Smite as built is already about even with not
+  casting it, and any lift overshoots red. So a Smite fix would differ
+  by god, or (simpler) leave Smite alone and say in its help that it's
+  for finishing or for foes weak to holy power.
+- Not yet measured: the whole package together (+8 Hits, +2 damage and
+  a Smite change).
+
+**Asked 30 November 2026, which priest package to measure and draft; the
+user picked:** "+8 Hits, +2 dmg, Smite help": +8 Hits and +2 weapon
+damage for priests, Smite's numbers left alone, its help saying it's for
+finishing a foe or for foes weak to holy power; measured with and
+without Smite before drafting.
+
+**Part 7, the priest package from level 5** (`--part=7 --gap=3`):
+drafted in `design/priest-fix-draft.md` (+8 Hits, +2 weapon damage,
+Smite's help line), waiting for the user's yes. Played without Smite it
+meets every goal from 15 to 35; it overshoots at 5-20 (most for
+Krakatal); casting Smite still costs 4-18 points on even fights from 25.
+
+**Asked 30 November 2026, the priest draft; the user picked:** "Trim
+early, then approve": measure the +8 Hits growing in to trim levels
+5-10; if it holds, mark the draft approved, to be built with the base.
+
+**Part 8, the early trim** (`--part=8 --gap=3`): the extra Hits growing
+in (+2 at 5, +5 at 10, +8 from 15) keeps red at 5-10 to 1-11 (flat +8:
+3-18), unchanged from 15. The trim held, so `design/priest-fix-draft.md`
+is approved, to be built with the base (the user: "Trim early, then
+approve").

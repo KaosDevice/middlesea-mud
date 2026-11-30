@@ -23,7 +23,10 @@
 // Each cell: win % even/yellow/red, then even fights' rounds and Power-dry %.
 // Part 4, Smite made worth casting (rule trials): Power cost 6 (as built)
 // or 4, damage x1 / x1.25 / x1.5, each with 4 or 13 Power kept back.
-// Usage: node sim/priest-whatif.js [fightsPerLine] [seed] [--part=1|2|3|4]
+// Parts 5 and 6 (section 28): the play base (never Smite) plus lifts,
+// then flat Hits and Smite trials; part 7 the package from level 5;
+// part 8 the package trimmed early.
+// Usage: node sim/priest-whatif.js [fightsPerLine] [seed] [--part=1|2|3|4|5|6|7|8] [--gap=N]
 const R = require('./rules');
 const { makeRng, fight } = require('./fight-skills');
 
@@ -33,13 +36,19 @@ const SEED = Number(args[1] || 12345);
 const PART = (process.argv.find((a) => a.startsWith('--part=')) || '').slice(7);
 const LEVELS = [15, 25, 35, 40];
 const DEXGEAR = 2;
+// --gap=N: the level-gap rule (N% a level a monster is above you), as in
+// sim/gear-classes.js. 0 unless given (section 26 ran without it); the
+// working base the user picked on 30 November 2026 is --gap=3.
+const GAP = Number((process.argv.find((x) => x.startsWith('--gap=')) || '--gap=0').slice(6));
 
 const CLASSES = ['priest:ilomadar', 'priest:krakatal', 'priest:praxas',
   'holy warrior:ilomadar', 'holy warrior:krakatal', 'holy warrior:praxas'];
 
 function player(cls, god, L, extra = {}, cap = true) {
   const weapon = god && god !== 'praxas' ? 'mace' : undefined;
-  const p = R.makePlayer(cls, L, { weapon, ...extra });
+  const { hitsFlat = null, ...rest } = extra;
+  const p = R.makePlayer(cls, L, { weapon, ...rest });
+  if (hitsFlat) { p.maxHits += hitsFlat(L); p.hits = p.maxHits; }
   if (cap && R.CLASSES[cls].grow.includes('dex')) {
     // Same as sim/gear-classes.js --dexgear=2.
     const g = Math.max(0, Math.floor((L - 5) / 5)) * (L >= 10 ? 1 : 0);
@@ -66,7 +75,7 @@ if (!PART || PART === '1') {
       const acts = {};
       let turns = 0, wins = 0, rounds = 0, lost = 0, wDmg = 0, sDmg = 0, pLeft = 0, dry = 0;
       for (let i = 0; i < N; i++) {
-        const r = fight(p, [R.monsterAtLevel(L)], rng, { precast: true, god });
+        const r = fight(p, [R.monsterAtLevel(L)], rng, { precast: true, gap: GAP, god });
         for (const [k, v] of Object.entries(r.acts)) { acts[k] = (acts[k] || 0) + v; turns += v; }
         rounds += r.rounds;
         wDmg += r.dealt.weapon; sDmg += r.dealt.spell;
@@ -119,7 +128,7 @@ if (!PART || PART === '2') {
           const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
           let w = 0;
           for (let i = 0; i < N; i++) {
-            if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, god, tune }).won) w++;
+            if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune }).won) w++;
           }
           wins.push(Math.round((100 * w) / N));
         }
@@ -148,7 +157,7 @@ if (!PART || PART === '3') {
           const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
           let w = 0;
           for (let i = 0; i < N; i++) {
-            const r = fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, god, tune: { smiteReserve: reserve } });
+            const r = fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune: { smiteReserve: reserve } });
             if (r.won) w++;
             if (diff === 0) { rounds += r.rounds; if (r.powerLeft < 4 / p.maxPower) dry++; }
           }
@@ -181,7 +190,7 @@ if (!PART || PART === '4') {
           const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
           let w = 0;
           for (let i = 0; i < N; i++) {
-            const r = fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, god, tune });
+            const r = fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune });
             if (r.won) w++;
             if (diff === 0) rounds += r.rounds;
           }
@@ -190,6 +199,156 @@ if (!PART || PART === '4') {
         cells.push(`${wins.join('/')} ${(rounds / N).toFixed(1)}r`);
       }
       console.log(`${short(entry).padEnd(12)}${name.padEnd(16)}${'(no Smite)'.padEnd(18)}${cells.map((c) => c.padEnd(18)).join('')}`);
+    }
+    console.log('');
+  }
+}
+
+// Part 5 (combat draft section 28, the user's pick "priests", 30 November
+// 2026): run with --gap=3 for the working base. The play base is the
+// test priest never casting Smite (the best play found in part 3); then
+// one lift at a time on top. Rule lifts unless marked "play".
+if (PART === '5') {
+  const NEVER = { smiteReserve: 9999 };
+  const fade = (n) => (L) => Math.max(0, Math.floor((n * (35 - L)) / 20));
+  const ROWS = [
+    ['as built', {}, {}],
+    ['play base', {}, NEVER],
+    ['Mend at 1/3 (play)', {}, { ...NEVER, mendAt: 1 / 3 }],
+    ['Smite x1.5, keep 13', {}, { smiteMult: 1.5, smiteReserve: 13 }],
+    ['free Blessing', {}, { ...NEVER, blessFree: true }],
+    ['Power x1.5', {}, { ...NEVER, holyPowerMult: 1.5 }],
+    ['+2 damage', {}, { ...NEVER, holyDmg: 2 }],
+    ['armour 4+L', { armour: (L) => 4 + L }, NEVER],
+    ['flat +8 Hits', { hitsFlat: () => 8 }, NEVER],
+    ['+16 Hits fading', { hitsFlat: fade(16) }, NEVER],
+  ];
+  console.log(`Part 5, priests' play base (never Smite) plus lifts: ${N} fights per cell, seed ${SEED}, Dex gear cap +2, gap ${GAP}%.`);
+  console.log('Each cell: win % even/yellow/red (goals about 95 / about 65 / under 20). "+16 fading" = 16 at 15, 8 at 25, none from 35.\n');
+  console.log(`${'priest'.padEnd(12)}${'variant'.padEnd(22)}${LEVELS.map((L) => `L${L}`.padEnd(12)).join('')}`);
+  for (const entry of CLASSES.filter((e) => e.startsWith('priest'))) {
+    const [cls, god] = entry.split(':');
+    for (const [name, popts, tune] of ROWS) {
+      const cells = LEVELS.map((L) => {
+        const extra = {};
+        if (popts.armour) extra.armour = popts.armour(L);
+        if (popts.hitsFlat) extra.hitsFlat = popts.hitsFlat;
+        const p = player(cls, god, L, extra);
+        return [0, 3, 5].map((diff) => {
+          const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
+          let w = 0;
+          for (let i = 0; i < N; i++) if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune }).won) w++;
+          return Math.round((100 * w) / N);
+        }).join('/');
+      });
+      console.log(`${short(entry).padEnd(12)}${name.padEnd(22)}${cells.map((c) => c.padEnd(12)).join('')}`);
+    }
+    console.log('');
+  }
+}
+
+// Part 6 (section 28, the user's pick "Hits + Smite fix trials"): run
+// with --gap=3. Flat extra Hits on the play base (never Smite), then a
+// priest that does cast Smite (13 Power kept back) with +8 Hits, Smite as
+// built or stronger/cheaper: is casting it then as good as not?
+if (PART === '6') {
+  const NEVER = { smiteReserve: 9999 };
+  const H = (n) => ({ hitsFlat: () => n });
+  const ROWS = [
+    ['play base', {}, NEVER],
+    ['+6 Hits', H(6), NEVER],
+    ['+8 Hits', H(8), NEVER],
+    ['+10 Hits', H(10), NEVER],
+    ['+8 Hits, +2 damage', H(8), { ...NEVER, holyDmg: 2 }],
+    ['+8, Smite as built', H(8), { smiteReserve: 13 }],
+    ['+8, Smite x1.25', H(8), { smiteReserve: 13, smiteMult: 1.25 }],
+    ['+8, Smite x1.5', H(8), { smiteReserve: 13, smiteMult: 1.5 }],
+    ['+8, Smite x1.25 cost 4', H(8), { smiteReserve: 13, smiteMult: 1.25, smiteCost: 4 }],
+  ];
+  console.log(`Part 6, flat Hits and Smite trials: ${N} fights per cell, seed ${SEED}, Dex gear cap +2, gap ${GAP}%.`);
+  console.log('Each cell: win % even/yellow/red (goals about 95 / about 65 / under 20). Smite rows cast it with 13 Power kept back.\n');
+  console.log(`${'priest'.padEnd(12)}${'variant'.padEnd(24)}${LEVELS.map((L) => `L${L}`.padEnd(12)).join('')}`);
+  for (const entry of CLASSES.filter((e) => e.startsWith('priest'))) {
+    const [cls, god] = entry.split(':');
+    for (const [name, extra, tune] of ROWS) {
+      const cells = LEVELS.map((L) => {
+        const p = player(cls, god, L, { ...extra });
+        return [0, 3, 5].map((diff) => {
+          const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
+          let w = 0;
+          for (let i = 0; i < N; i++) if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune }).won) w++;
+          return Math.round((100 * w) / N);
+        }).join('/');
+      });
+      console.log(`${short(entry).padEnd(12)}${name.padEnd(24)}${cells.map((c) => c.padEnd(12)).join('')}`);
+    }
+    console.log('');
+  }
+}
+
+// Part 7 (section 28, the user's pick "+8 Hits, +2 dmg, Smite help"): the
+// package (+8 Hits, +2 weapon damage, Smite unchanged) from level 5, run
+// with --gap=3, played three ways: never casting Smite, casting it with
+// 13 Power kept back, and casting it as the test priest does (4 kept back).
+if (PART === '7') {
+  const L7 = [5, 10, 15, 20, 25, 30, 35, 40];
+  const PKG = { hitsFlat: () => 8 };
+  const ROWS = [
+    ['as built', {}, {}],
+    ['package, never Smite', PKG, { smiteReserve: 9999, holyDmg: 2 }],
+    ['package, Smite keep 13', PKG, { smiteReserve: 13, holyDmg: 2 }],
+    ['package, Smite keep 4', PKG, { holyDmg: 2 }],
+  ];
+  console.log(`Part 7, the priest package from level 5: ${N} fights per cell, seed ${SEED}, Dex gear cap +2, gap ${GAP}%.`);
+  console.log('Each cell: win % even/yellow/red (goals about 95 / about 65 / under 20).\n');
+  console.log(`${'priest'.padEnd(12)}${'variant'.padEnd(24)}${L7.map((L) => `L${L}`.padEnd(11)).join('')}`);
+  for (const entry of CLASSES.filter((e) => e.startsWith('priest'))) {
+    const [cls, god] = entry.split(':');
+    for (const [name, extra, tune] of ROWS) {
+      const cells = L7.map((L) => {
+        const p = player(cls, god, L, { ...extra });
+        return [0, 3, 5].map((diff) => {
+          const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
+          let w = 0;
+          for (let i = 0; i < N; i++) if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune }).won) w++;
+          return Math.round((100 * w) / N);
+        }).join('/');
+      });
+      console.log(`${short(entry).padEnd(12)}${name.padEnd(24)}${cells.map((c) => c.padEnd(11)).join('')}`);
+    }
+    console.log(`${''.padEnd(12)}${'Hits as built'.padEnd(24)}${L7.map((L) => String(player(cls, god, L).maxHits).padEnd(11)).join('')}\n`);
+  }
+}
+
+// Part 8 (section 28, the user's pick "Trim early, then approve"): the
+// package with the extra Hits growing in (8 x level / 15, at most 8: +2
+// at 5, +5 at 10, +8 from 15), and the same with +1 damage (not +2) below
+// level 15. Never casting Smite; run with --gap=3.
+if (PART === '8') {
+  const L8 = [5, 10, 15, 20, 25];
+  const grow = (L) => Math.min(8, Math.floor((8 * L) / 15));
+  const ROWS = [
+    ['package (flat +8)', () => 8, () => 2],
+    ['Hits grow in', grow, () => 2],
+    ['Hits grow in, +1 dmg <15', grow, (L) => (L < 15 ? 1 : 2)],
+  ];
+  console.log(`Part 8, the priest package trimmed early: ${N} fights per cell, seed ${SEED}, Dex gear cap +2, gap ${GAP}%, never Smite.`);
+  console.log('Each cell: win % even/yellow/red (goals about 95 / about 65 / under 20).\n');
+  console.log(`${'priest'.padEnd(12)}${'variant'.padEnd(26)}${L8.map((L) => `L${L}`.padEnd(11)).join('')}`);
+  for (const entry of CLASSES.filter((e) => e.startsWith('priest'))) {
+    const [cls, god] = entry.split(':');
+    for (const [name, hits, dmg] of ROWS) {
+      const cells = L8.map((L) => {
+        const p = player(cls, god, L, { hitsFlat: hits });
+        const tune = { smiteReserve: 9999, holyDmg: dmg(L) };
+        return [0, 3, 5].map((diff) => {
+          const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
+          let w = 0;
+          for (let i = 0; i < N; i++) if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune }).won) w++;
+          return Math.round((100 * w) / N);
+        }).join('/');
+      });
+      console.log(`${short(entry).padEnd(12)}${name.padEnd(26)}${cells.map((c) => c.padEnd(11)).join('')}`);
     }
     console.log('');
   }

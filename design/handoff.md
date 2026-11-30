@@ -144,7 +144,18 @@ there too.
   Part 7: `design/rogue-hits-draft.md` (front-loaded Hits) is
   approved, to be built only together with the Dex cap and gap once the
   other classes are done (the user: "Approve, build with the base").
-  Next class not yet chosen. Nothing in the game changed.
+  Priests were next (the user, 30 November: "priests").
+  **Section 28:** on the base, a priest that never Smites has no dip at
+  25 (even 88-95) but is short at every level; a flat +8 Hits fits every
+  goal but yellow; Smite as built is still a trap. Part 6 (the user's
+  pick, "Hits + Smite fix trials"): +8 Hits with +2 weapon damage comes
+  closest for all three gods; Smite x1.5 makes casting it worthwhile for
+  Ilomadar and Krakatal but overshoots for Praxas. Part 7: drafted in
+  `design/priest-fix-draft.md` (+8 Hits, +2 weapon damage, Smite help
+  line; Hits growing in to +8 by 15) is approved, to be built only
+  with the base once the other classes are done (the user: "Trim early,
+  then approve"). Next class not yet chosen;
+  nothing in the game changed.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -364,7 +375,9 @@ there too.
     of growth away at a time (Dex, armour, Heavy blow, weapon);
     `node sim/priest-whatif.js` priests and holy warriors: where their
     turns go, one lift at a time, Power kept back before Smiting, and
-    Smite cost and damage (`--part=1` to `4`);
+    Smite cost and damage, the play base plus lifts, Hits and Smite trials, the package
+    from level 5 (`--part=1` to `7`,
+    `--gap=N`);
     `node sim/rogue-whatif.js` rogues on the base (cap + gap 3%): where
     the fights go, venom and hiding, tactics, small rule lifts, the new
     play base plus lifts, early-only Hits, per-level Hits rules (`--part=1` to `7`);
