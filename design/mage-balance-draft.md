@@ -1,6 +1,6 @@
 # Mages: trimmed and smoothed spell damage, and Blink as an escape (draft, 30 November 2026)
 
-**Status: approved, not built.** The user, 30 November 2026: "Approve"
+**Status: built 30 November 2026** (combat draft section 31; the user: "Yes, build it all"). Before that: approved. The user, 30 November 2026: "Approve"
 (with Claude's additions under rule 3 and the user's help wording). To be built
 together with the Dex gear cap and the 3% level gap (like the rogue,
 priest and holy warrior fixes). This changes numbers from the mage fix

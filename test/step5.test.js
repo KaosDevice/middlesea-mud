@@ -155,8 +155,9 @@ test('fights: your weapon, Strength, armour and shield all count', () => {
   a.dice.pcts.push(true, true); a.dice.ranges.push(5); // the beastman hits for 5
   a.combat.monsterAttacks(beast, you.player);
   assert.equal(you.ch.hits, 22 - 4, '5 less 1 for armour');
-  // Defence: Dexterity 9 + buckler 3 = 12 against the beastman's Attack 14.
-  assert.equal(a.dice.chances[0], R.hitChance(14, 12));
+  // Defence: Dexterity 9 + buckler 3 = 12 against the beastman's Attack 14,
+  // plus the level gap (3% a level it is above you; the class balance).
+  assert.equal(a.dice.chances[0], R.hitChance(14, 12, R.levelGap(beast.level, 1)));
 });
 
 test('bows shoot at range (+10% at far), and you switch to your hand weapon in melee', () => {
@@ -172,7 +173,7 @@ test('bows shoot at range (+10% at far), and you switch to your hand weapon in m
   a.dice.chances.length = 0;
   a.dice.pcts.push(false, false); // your arrow misses; the wolf closes (no roll), nothing else
   a.combat.round(you.player);
-  assert.equal(a.dice.chances[0], R.hitChance(9, wolf.defence, 10), 'shooting at far: +10%');
+  assert.equal(a.dice.chances[0], R.hitChance(9, wolf.defence, 10 - R.levelGap(wolf.level, 1)), 'shooting at far: +10% (less the level gap)');
   assert.match(you.text(), /You miss the tundra wolf/);
   assert.equal(you.player.fight.foes.get(wolf), 0, 'the wolf closed to melee (fast)');
   assert.equal(a.combat.chooseWeapon(you.player, 0).type, 'sword', 'in melee: the sword');

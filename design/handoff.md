@@ -78,7 +78,8 @@ there too.
 - Critical misses, misfires and monster critical hits (`test/critical-misses.test.js`)
 - Mixed pairs on the western road (`test/west-road-mix.test.js`)
 - The beast wastes (`test/beast-wastes-rules.test.js`, `test/step9-wastes.test.js`)
-- The mage fix (`test/mage-fix.test.js`)
+- The mage fix, Blink as an escape and spell smoothing (`test/mage-fix.test.js`)
+- The class balance: Dex gear cap, level gap, class Hits and damage (`test/class-balance.test.js`)
 - The map (`test/map.test.js`)
 - The GM screen (`test/gm-screen.test.js`)
 - Rooms and areas (`test/room-editor.test.js`)
@@ -173,8 +174,16 @@ there too.
   spell dice growing every level, Blink as an escape (the user's picks
   "Blink first, then smooth", "check it then draft", "Blink flees by
   itself") is approved (the user: "Approve"), to be built with the
-  base. Every class has now been looked at; what's next isn't chosen.
-  Nothing in the game changed.
+  base. Every class has now been looked at.
+  **Section 31 (built, 30 November 2026):** all four fixes measured
+  together on the base (`sim/all-classes.js`: every class even 92-100,
+  yellow mostly 42-78, red under 20 to 35), then built with the base
+  (the user: "Yes, build it all"): gear adds at most +2 Dex, the 3%
+  level gap, the rogue, priest, holy warrior and mage fixes, Blink as an
+  escape. Still open: red at level 40 is 17-37 for every class (the
+  shrinking red step, a monster question); Krakatal priests a little
+  high; the two +3 Dex items (engineer's gloves, captain's ring) now
+  give +2; Blink as an escape not played by a person.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -359,8 +368,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 507
-  tests in 61 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 521
+  tests in 63 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -370,7 +379,12 @@ there too.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
   - `node sim/run.js --precast --skills` (full class skills, holy
-    warriors, the four fixes, the mage fix) gives **f19072e1237b**.
+    warriors, the four fixes, the mage fix, and the class balance as
+    built via `sim/built.js`) gives **bbc65eda2884**; with `--before`
+    (the same run before the class balance) **f19072e1237b**.
+  - `node sim/all-classes.js` every class on the base with and without
+    its fix (section 31); `sim/built.js` is the game as built for the
+    simulator (its own defaults are the numbers before the balance).
   - `node sim/mage-fixes.js` measures the mage fix against the numbers
     before it; `node sim/beast-wastes.js` measures the beast wastes
     (`--before-mage-fix` for the old mage).

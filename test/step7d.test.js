@@ -107,10 +107,11 @@ test('firebolt: takes the round, lands at the end of it, grows with level', () =
   assert.match(out, /Your Firebolt flies!/);
   const s = R.spellAtLevel(3, 8, 5);
   assert.equal(s.max, 10);
-  // The mage fix (28 November 2026): mage spells do a quarter more, after
-  // the Intellect bonus and before armor.
-  assert.equal(R.MAGE_SPELL_MULT, 1.25);
-  assert.equal(rat.hits, 10 - Math.floor((10 + R.statBonus(9)) * R.MAGE_SPELL_MULT), '(10 plus Intellect bonus -1) x 1.25 = 11');
+  // The mage fix (28 November 2026): mage spells do more, after the
+  // Intellect bonus and before armor: a tenth since the class balance
+  // (30 November 2026; was a quarter).
+  assert.equal(R.MAGE_SPELL_MULT, 1.1);
+  assert.equal(rat.hits, 10 - Math.floor((10 + R.statBonus(9)) * R.MAGE_SPELL_MULT), '(10 plus Intellect bonus -1) x 1.1 = 9');
   assert.equal(h.ch.power, 14 - 4);
 });
 
@@ -134,7 +135,7 @@ test('starting a fight with a spell: "cast firebolt rat"', () => {
   assert.match(out, /You attack the mine rat!/);
   assert.match(out, /You begin to cast Firebolt/);
   assert.match(out, /Your Firebolt flies!/);
-  assert.equal(rat.hits, 10 - 11, '(10 - 1) x 1.25 = 11 (the mage fix): the rat dies');
+  assert.equal(rat.hits, 10 - 9, '(10 - 1) x 1.1 = 9 (the class balance; was x1.25)');
 });
 
 test('Mage Armour: cast before a fight, wears off out of a fight, takes blows down', () => {
@@ -177,7 +178,8 @@ test('Blessing (+10% to hit) and Divine Inspiration (an extra blow, free)', () =
   h.dice.pcts.push(true, false, true, false, false); h.dice.ranges.push(2, 2); // two hits, no crits; it misses
   const out = h.round();
   assert.equal((out.match(/You (graze|hit|maul)/g) || []).length, 2, 'two blows');
-  assert.equal(beast.hits, beast.maxHits - 2 * (2 - beast.armourRed), 'two blows of 2, less its armour');
+  // A priest's weapon blows do 2 more (the class balance, 30 November 2026).
+  assert.equal(beast.hits, beast.maxHits - 2 * (2 + 2 - beast.armourRed), 'two blows of 2 (+2 for a priest), less its armour');
 });
 
 test('two weapons: a second one-handed weapon goes in the off hand and strikes each round', () => {
@@ -273,10 +275,11 @@ test('kindle adds 1-3 fire to each hit, and doesn\'t use your round', () => {
   assert.equal(h.ch.power, 7 - 4);
   h.dice.pcts.push(true, false, false); h.dice.ranges.push(4, 3);
   h.round();
-  assert.equal(beast.hits, beast.maxHits - (4 + 3 - beast.armourRed), 'the same round\'s blow burns: mace 4 + fire 3, less its armour');
+  // A holy warrior's weapon blows do 1 more below level 15 (the class balance).
+  assert.equal(beast.hits, beast.maxHits - (4 + 1 + 3 - beast.armourRed), 'the same round\'s blow burns: mace 4 (+1 for a holy warrior) + fire 3, less its armour');
 });
 
-test('frost grip holds a foe at a distance; blink steps back; thunderclap hits every foe', () => {
+test('frost grip holds a foe at a distance; thunderclap hits every foe', () => {
   const h = hero('mage', { level: 35 });
   const far = h.spawn(RAT, 2);
   h.say('cast frost');
@@ -286,10 +289,6 @@ test('frost grip holds a foe at a distance; blink steps back; thunderclap hits e
   assert.match(out, /The mine rat struggles against the frost\./);
   assert.equal(h.player.fight.foes.get(far), 2);
   h.player.fight.foes.set(far, 0);
-  h.say('cast blink');
-  h.dice.pcts.push(false);
-  h.round();
-  assert.equal(h.player.fight.foes.get(far), 1, 'stepped back a band');
   const second = h.spawn(RAT, 0);
   far.hits = 10; second.hits = 10;
   h.say('cast thunderclap');

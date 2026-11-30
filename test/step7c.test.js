@@ -85,7 +85,7 @@ test('priests and holy warriors name a god; casters swap Stamina for Power', () 
   assert.match(out, /You learn: Mend, Blessing, Divine Inspiration and Kindle\./);
   assert.deepEqual(p.ch.skills, ['mend', 'blessing', 'divine-inspiration', 'kindle']);
   assert.equal(p.ch.caster, 'divine');
-  assert.deepEqual(pools(p.ch), { hits: 26, stamina: 0, power: 15 }, 'Spirit 10 + level 5');
+  assert.deepEqual(pools(p.ch), { hits: 28, stamina: 0, power: 15 }, 'Spirit 10 + level 5; Hits +2 for a level 5 priest (the class balance)');
   assert.equal(p.ch.power, 15);
   assert.equal(p.ch.stamina, 0);
   assert.match(p.say('score'), /You serve Krakatal, god of Fire\./);
@@ -94,7 +94,7 @@ test('priests and holy warriors name a god; casters swap Stamina for Power', () 
   h.say('join praxas');
   assert.equal(h.ch.className, 'holy warrior');
   assert.deepEqual(h.ch.skills, ['heavy-blow', 'rebuke']);
-  assert.deepEqual(pools(h.ch), { hits: 26, stamina: 26, power: 7 }, 'full Stamina; Power half of (10 + 5)');
+  assert.deepEqual(pools(h.ch), { hits: 28, stamina: 26, power: 7 }, 'full Stamina; Power half of (10 + 5); Hits +2 for a level 5 holy warrior (the class balance)');
 
   const m = arrived('west-square/orlov-workshop', { offered: ['mage', 'warrior'] });
   m.say('join');

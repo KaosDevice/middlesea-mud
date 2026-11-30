@@ -82,8 +82,44 @@ const CURE_FEE_BITS = 10;
 // while Mage Armour is up, monsters are 10% less likely to hit you; mage
 // spells do 25% more damage, and Thunderclap twice that again.
 const MAGE_ARMOUR_DODGE = 10;
-const MAGE_SPELL_MULT = 1.25;
+// Mage spell damage +10% (was +25%): design/mage-balance-draft.md,
+// approved 30 November 2026, built with the class balance base.
+const MAGE_SPELL_MULT = 1.1;
 const THUNDERCLAP_MULT = 2;
+
+// The class balance (combat draft sections 24-31; the user: "Yes, build it
+// all", 30 November 2026). The base:
+// - gear adds at most +2 Dexterity, however much it carries;
+// - a monster above you is 3% likelier to hit you and 3% harder to hit for
+//   each level it is above you.
+const GEAR_DEX_CAP = 2;
+const LEVEL_GAP_PCT = 3;
+function levelGap(monsterLevel, yourLevel) {
+  return LEVEL_GAP_PCT * Math.max(0, (monsterLevel || 1) - (yourLevel || 1));
+}
+// Extra Hits by class (design/rogue-hits-draft.md, priest-fix-draft.md,
+// holy-warrior-fix-draft.md): rogues get your level up to 15, then 3/4 less
+// a level, none from 35; priests +8 and holy warriors +6, growing in by 15.
+function classExtraHits(className, level) {
+  const L = level || 1;
+  if (className === 'rogue') return L <= 15 ? L : Math.max(0, Math.floor(15 - (3 * (L - 15)) / 4));
+  if (className === 'priest') return Math.min(8, Math.floor((8 * L) / 15));
+  if (className === 'holy warrior') return Math.min(6, Math.floor((6 * L) / 15));
+  return 0;
+}
+// Extra damage on every weapon blow: priests +2; holy warriors +1 below
+// level 15, +2 from 15. Added before Heavy blow multiplies the damage.
+function holyWeaponDamage(className, level) {
+  if (className === 'priest') return 2;
+  if (className === 'holy warrior') return (level || 1) < 15 ? 1 : 2;
+  return 0;
+}
+// Mage spell dice grow a little every level: 0.3 extra on average for each
+// level past the last 5-level step (whole points, plus a chance of one more).
+function mageSpellSmooth(level) {
+  const extra = 0.3 * ((level || 1) % 5);
+  return { whole: Math.floor(extra), chance: Math.round(100 * (extra % 1)) };
+}
 
 // Section 7: Will roll chance.
 function willChance(will, mod = 0) {
@@ -212,6 +248,7 @@ module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
   CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave, HASTE, HOLD,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
+  GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,

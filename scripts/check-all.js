@@ -1,5 +1,5 @@
 // Runs every check the project relies on and says plainly whether they pass:
-// the area checker, both combat fingerprints and all tests.
+// the area checker, the combat fingerprints and all tests.
 //
 //   npm run check-all
 //
@@ -12,7 +12,8 @@ const path = require('path');
 
 const FINGERPRINTS = {
   precast: '77a0b5d6b593',        // node sim/run.js --precast
-  skills: 'f19072e1237b',         // node sim/run.js --precast --skills (the mage fix, 28 Nov 2026; was c7e9389a5421)
+  skills: 'bbc65eda2884',         // node sim/run.js --precast --skills (the class balance, 30 Nov 2026; was f19072e1237b)
+  before: 'f19072e1237b',         // node sim/run.js --precast --skills --before (the skills run before the class balance)
 };
 
 function node(args, cwd) {
@@ -35,7 +36,7 @@ function checkAll(root = path.join(__dirname, '..')) {
   const areaLine = areas.out.trim().split('\n').pop();
   report(areas.ok, `area checker: ${areaLine}`);
 
-  for (const [name, args] of [['precast', ['sim/run.js', '--precast']], ['skills', ['sim/run.js', '--precast', '--skills']]]) {
+  for (const [name, args] of [['precast', ['sim/run.js', '--precast']], ['skills', ['sim/run.js', '--precast', '--skills']], ['before', ['sim/run.js', '--precast', '--skills', '--before']]]) {
     const got = fingerprintOf(node(args, root).out);
     const want = FINGERPRINTS[name];
     report(got === want, `fingerprint ${args.slice(1).join(' ')}: ${got || 'none'}${got === want ? '' : ` (should be ${want})`}`);

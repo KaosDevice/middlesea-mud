@@ -2,6 +2,7 @@
 // stats: point buy, ancestry adjustments, Hits, Stamina and Power.
 const { GameError } = require('./errors');
 const { STATS, STAT_NAMES, LANGUAGES, ANCESTRIES } = require('./ancestries');
+const { GEAR_DEX_CAP, classExtraHits } = require('./combat-rules');
 
 const BASE = 5;
 const POINTS = 30;
@@ -93,7 +94,9 @@ function pools(ch) {
   if (caster) power = (ch.caster === 'arcane' ? st.int : st.spi) + level + arcana;
   else if (holy) power = Math.floor((st.spi + level) / 2) + arcana;
   return {
-    hits: st.str + st.hea + level,
+    // Rogues, priests and holy warriors get extra Hits (the class balance,
+    // 30 November 2026); Stamina is unchanged.
+    hits: st.str + st.hea + level + classExtraHits(ch.className, level),
     stamina: caster ? 0 : st.str + st.hea + level,
     power,
   };
@@ -114,6 +117,8 @@ function gearBonus(ch) {
     const t = item && require('./items').itemView(itemTemplates[item.t], item);
     for (const [s, n] of Object.entries((t && t.bonus) || {})) total[s] = (total[s] || 0) + n;
   }
+  // Gear adds at most +2 Dexterity (the class balance, 30 November 2026).
+  if (total.dex > GEAR_DEX_CAP) total.dex = GEAR_DEX_CAP;
   return total;
 }
 

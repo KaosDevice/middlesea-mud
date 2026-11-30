@@ -1,6 +1,6 @@
 // Runs seeded fights for each test class, level and matchup, and compares
 // them with the goals in section 1 of design/combat-numbers-draft.md.
-// Usage: node sim/run.js [fightsPerMatchup] [seed] [--precast] [--skills]
+// Usage: node sim/run.js [fightsPerMatchup] [seed] [--precast] [--skills] [--before]
 const crypto = require('crypto');
 const R = require('./rules');
 
@@ -11,6 +11,12 @@ const PRECAST = process.argv.includes('--precast');
 // exactly the tuned one, and its fingerprint must not change.
 const SKILLS = process.argv.includes('--skills');
 const { makeRng, fight } = require(SKILLS ? './fight-skills' : './fight');
+// With --skills, the game as built since the class balance (30 November
+// 2026, sim/built.js): the Dex gear cap, the 3% level gap and each class's
+// fix. --before: the skills run as it was until then.
+const BEFORE = process.argv.includes('--before');
+const BUILT = SKILLS && !BEFORE;
+const { builtPlayer, builtOpts } = require('./built');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const N = Number(args[0] || 2000);
 const SEED = Number(args[1] || 12345);
@@ -49,7 +55,7 @@ for (const entry of CLASSES) {
   console.log(`${pad('lvl', 4)}${pad('vs', 10)}${padL('win%', 7)}    ${padL('rounds', 7)}    ${padL('lost%', 6)}    ${padL('stun%', 6)}`);
   for (const L of LEVELS) {
     const weapon = god && god !== 'praxas' ? 'mace' : undefined;
-    const player = R.makePlayer(cls, L, { weapon });
+    const player = BUILT ? builtPlayer(cls, L, { weapon }) : R.makePlayer(cls, L, { weapon });
     for (const mu of MATCHUPS) {
       const mL = L + mu.diff;
       if (mL < 1) continue;
@@ -57,7 +63,8 @@ for (const entry of CLASSES) {
       let wins = 0, rounds = 0, lost = 0, stunFights = 0, timeouts = 0;
       for (let i = 0; i < N; i++) {
         const mons = Array.from({ length: mu.count }, () => R.monsterAtLevel(mL));
-        const r = fight(player, mons, rng, { precast: PRECAST, god });
+        const base = { precast: PRECAST, god };
+        const r = fight(player, mons, rng, BUILT ? builtOpts(cls, L, mu.diff, base) : base);
         if (r.timedOut) timeouts++;
         if (r.stuns) stunFights++;
         if (r.won) { wins++; rounds += r.rounds; lost += r.lostPct; }

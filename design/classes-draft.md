@@ -91,7 +91,7 @@ to be simulated.
 | 5 | Mage Armour | 5 P | Blows reduced by 3 (+1 per 5 levels) for 10 rounds; instant; can be cast before a fight. **Since the mage fix (28 Nov 2026):** 50 rounds, and monsters 10% less likely to hit you; mage spells +25%, Thunderclap twice that again (`mage-fix-draft.md`) |
 | 15 | Frost grip | 5 P | 2-6 damage, and the target can't move closer for 2 rounds; reaches far, instant *(29 Nov 2026: the damage follows the frost rules; the hold works on anything)* |
 | 25 | Thunderclap | 8 P | 2-6 to every foe fighting you; long |
-| 35 | Blink | 6 P | Step back one range band at once; instant |
+| 35 | Blink | 6 P | Flee at once, at the "nothing in melee" chance (since 30 November 2026; was: step back one range band) |
 
 ### Priest (Power from Spirit)
 

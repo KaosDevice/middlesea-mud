@@ -28,17 +28,17 @@ const SKILLS = {
   'aimed-shot': { name: 'Aimed shot', pool: 'stamina', amount: 3, verb: 'aim', timing: 'next', effect: 'Your next ranged attack is +15% to hit.' },
   'quick-shot': { name: 'Quick shot', pool: 'stamina', amount: 5, verb: 'quickshot', timing: 'next', effect: 'A second bow shot this round. Once per fight.' },
   'mark-prey': { name: 'Mark prey', pool: 'stamina', amount: 4, verb: 'mark', timing: 'free', effect: 'Your attacks on the target do +2 damage for 5 rounds.' },
-  firebolt: { name: 'Firebolt', pool: 'power', amount: 4, verb: 'firebolt', timing: 'long', effect: '3-8 fire damage plus your Intellect bonus, and a quarter more on top. Double against monsters weak to fire; nothing against those that resist it. Reaches far; takes the round to cast.' },
+  firebolt: { name: 'Firebolt', pool: 'power', amount: 4, verb: 'firebolt', timing: 'long', effect: '3-8 fire damage plus your Intellect bonus, and a tenth more on top. Double against monsters weak to fire; nothing against those that resist it. Reaches far; takes the round to cast.' },
   // The user's idea and picks, 29 November 2026 (design/burning-draft.md).
-  'frost-dart': { name: 'Frost Dart', pool: 'power', amount: 4, verb: 'dart', timing: 'long', effect: '3-8 frost damage plus your Intellect bonus, and a quarter more on top. Double against monsters weak to frost; nothing against those that resist it. Reaches far; takes the round to cast.' },
+  'frost-dart': { name: 'Frost Dart', pool: 'power', amount: 4, verb: 'dart', timing: 'long', effect: '3-8 frost damage plus your Intellect bonus, and a tenth more on top. Double against monsters weak to frost; nothing against those that resist it. Reaches far; takes the round to cast.' },
   'mage-armour': { name: 'Mage Armour', pool: 'power', amount: 5, verb: 'armour', timing: 'action', precast: true, effect: 'Blows against you are reduced by 3 (+1 per 5 levels), and monsters are 10% less likely to hit you, for 50 rounds (5 minutes). Instant; can be cast before a fight.' },
-  'frost-grip': { name: 'Frost grip', pool: 'power', amount: 5, verb: 'frost', timing: 'action', effect: '2-7 frost damage (double against monsters weak to frost, none against those that resist it), and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
-  thunderclap: { name: 'Thunderclap', pool: 'power', amount: 8, verb: 'thunderclap', timing: 'long', effect: '5-15 damage to every foe fighting you. Takes the round to cast.' },
-  blink: { name: 'Blink', pool: 'power', amount: 6, verb: 'blink', timing: 'action', effect: 'Step back one range band at once. Instant.' },
+  'frost-grip': { name: 'Frost grip', pool: 'power', amount: 5, verb: 'frost', timing: 'action', effect: '2-6 frost damage (double against monsters weak to frost, none against those that resist it), and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
+  thunderclap: { name: 'Thunderclap', pool: 'power', amount: 8, verb: 'thunderclap', timing: 'long', effect: '4-13 damage to every foe fighting you. Takes the round to cast.' },
+  blink: { name: 'Blink', pool: 'power', amount: 6, verb: 'blink', timing: 'action', effect: 'Blink out of the fight: flee at once and escape the peril.' },
   mend: { name: 'Mend', pool: 'power', amount: 4, verb: 'mend', timing: 'long', precast: true, effect: 'Heal 4-8 Hits plus your Spirit bonus. Touch; takes the round to cast.' },
   blessing: { name: 'Blessing', pool: 'power', amount: 3, verb: 'blessing', timing: 'action', precast: true, effect: '+10% to hit for 5 rounds. Instant; can be cast before a fight.' },
   'divine-inspiration': { name: 'Divine Inspiration', pool: 'power', amount: 5, verb: 'inspiration', timing: 'free', effect: 'One extra melee attack each round for 5 rounds. Doesn\'t use your round.' },
-  smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast.' },
+  smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast. Costly: against a foe already at hand, a blow with Divine Inspiration usually does more. Best for a foe that\'s close but not yet at hand, or to finish one off.' },
   // Poison half B (the user's picks, 29 November 2026; design/poison-draft.md).
   cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing), paralysis and slow on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
   // Slow and Haste (design/player-conditions-draft.md, the second piece; the user's picks, 29 November 2026).

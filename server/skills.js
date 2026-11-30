@@ -369,12 +369,11 @@ class Skills {
         return true;
       }
       case 'blink': {
+        // Blink is an escape (the class balance, design/mage-balance-draft.md):
+        // it tries to flee at once, at the chance for having nothing in melee.
         this.pay(ch, skill);
         if (this.misfired(player, skill)) return true;
-        const room = this.game.rooms[ch.room];
-        const most = room && room.terrain === 'tunnel' ? 1 : 2;
-        for (const [m, b] of f.foes) f.foes.set(m, Math.min(most, b + 1));
-        player.send('You blink out of reach and reappear a few paces back.');
+        this.combat.flee(player, { blink: true });
         return true;
       }
       case 'dirty-trick': {
@@ -493,7 +492,12 @@ class Skills {
       return;
     }
     const s = R.spellAtLevel(min, max, ch.level || 1);
-    const roll = this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0);
+    let roll = this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0);
+    // Mage spell dice grow a little every level (the class balance).
+    if (ch.className === 'mage') {
+      const sm = R.mageSpellSmooth(ch.level);
+      roll += sm.whole + (sm.chance > 0 && this.rng.pct(sm.chance) ? 1 : 0);
+    }
     const dmg = Math.max(1, Math.floor(roll * mult * elMult) - m.armourRed);
     m.hits -= dmg;
     player.send(`Your ${name} strikes ${this.combat.name(m)}.${elMult > 1 ? ` It is weak to ${el}!` : ''}${ch.numbers ? ` (${dmg})` : ''}`);

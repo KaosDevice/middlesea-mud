@@ -1871,3 +1871,95 @@ Drafted with the package in `design/mage-balance-draft.md`; Blink's
 help line reworded by the user ("and escape the peril"). **Approved**
 (the user: "Approve"), to be built with the base. Every class has now
 been looked at on the base.
+
+
+## 31. Every class together, then built (30 November 2026)
+
+The user: "ok let's finish off the class balance stuff." **Asked how to
+finish; the user picked:** "Check all, then build" (one simulator run of
+the base with every approved fix switched on together, then build on a
+yes).
+
+**All classes together** (`node sim/all-classes.js 2000 12345`; new tool,
+run by a subagent). "Base" = Dex gear cap +2 and gap 3% only; "fixed" =
+the class's approved draft on the same base, with the test character's
+play from the drafts (rogues: venom from 15, no Evade; priests never
+Smite; holy warriors bless first from 35; mages never Blink). Buffs cast
+first, starting far. Win % even / yellow / red (goals about 95 / about
+65 / under 20):
+
+| Row | L5 | L10 | L15 | L20 | L25 | L30 | L35 | L40 |
+|---|---|---|---|---|---|---|---|---|
+| warrior | 100/46/2 | 99/63/11 | 97/45/6 | 98/62/15 | 98/48/11 | 98/66/21 | 98/63/20 | 99/80/37 |
+| scout | 100/73/6 | 100/86/20 | 97/51/5 | 96/66/16 | 96/62/14 | 92/58/15 | 96/69/26 | 95/73/35 |
+| rogue base | 95/5/0 | 93/22/0 | 80/10/0 | 91/30/2 | 85/17/1 | 86/28/3 | 88/33/5 | 91/44/11 |
+| rogue fixed | 98/10/0 | 99/43/1 | 97/42/2 | 98/62/11 | 97/48/7 | 95/55/10 | 94/55/11 | 95/65/21 |
+| mage base | 100/71/12 | 100/86/34 | 100/86/38 | 100/93/63 | 99/88/53 | 100/93/64 | 92/53/19 | 90/53/20 |
+| mage fixed | 100/47/1 | 98/68/10 | 98/57/5 | 99/76/26 | 97/68/20 | 98/76/29 | 95/65/18 | 92/62/21 |
+| priest Ilo base | 98/10/0 | 93/28/0 | 90/21/0 | 91/32/2 | 67/6/0 | 67/11/1 | 71/13/0 | 76/20/2 |
+| priest Ilo fixed | 100/47/1 | 99/65/5 | 97/55/4 | 97/66/12 | 95/48/7 | 95/62/13 | 95/55/12 | 96/64/22 |
+| priest Kra base | 100/38/1 | 98/41/2 | 94/35/2 | 94/48/8 | 63/6/0 | 67/10/0 | 68/15/1 | 76/18/2 |
+| priest Kra fixed | 100/73/9 | 100/78/12 | 100/66/11 | 99/74/26 | 98/59/14 | 97/70/20 | 96/63/17 | 97/69/28 |
+| priest Pra base | 98/12/0 | 96/35/0 | 92/24/0 | 93/34/2 | 77/13/0 | 80/18/1 | 78/22/2 | 85/33/4 |
+| priest Pra fixed | 100/54/2 | 100/71/8 | 99/59/6 | 98/65/15 | 96/51/7 | 97/65/13 | 96/59/11 | 97/67/23 |
+| hw Ilo base | 100/27/1 | 98/45/4 | 92/23/2 | 95/39/5 | 91/30/3 | 90/40/6 | 84/24/3 | 91/43/9 |
+| hw Ilo fixed | 100/46/2 | 99/63/10 | 98/46/6 | 98/58/15 | 95/43/8 | 96/52/10 | 92/39/8 | 96/59/18 |
+| hw Kra base | 100/43/2 | 99/55/7 | 93/30/2 | 95/45/7 | 93/32/5 | 91/43/7 | 84/25/3 | 92/43/10 |
+| hw Kra fixed | 100/59/7 | 100/70/16 | 98/52/8 | 98/61/16 | 97/48/9 | 96/54/11 | 94/46/10 | 96/61/22 |
+| hw Pra base | 100/35/1 | 99/51/4 | 92/23/1 | 94/39/6 | 92/31/3 | 93/40/6 | 92/38/5 | 96/56/15 |
+| hw Pra fixed | 100/55/4 | 100/68/10 | 98/46/6 | 98/61/15 | 97/46/9 | 97/55/12 | 94/42/8 | 96/62/17 |
+
+Claude's reading:
+- The fixes together match each one measured alone (they don't touch
+  each other).
+- Even fights: every class 92-100 at every level.
+- Yellow: the fixed classes mostly 42-78, the same band as warriors
+  (45-80). Weakest: holy warriors at 35 (39-46), rogues at 5-15 (10-43),
+  mages at 5 (47).
+- Red: under 20 for most cells to 35. Over it: level 40 for every class
+  (fixed classes 17-28, warriors and scouts 35-37: the shrinking red step
+  from section 26, a monster question, not a class one) and Krakatal
+  priests (26 at 20, 28 at 40; yellow 73-78 at 5-10).
+
+**Asked whether to build; the user:** "Yes, build it all". **Built 30
+November 2026:**
+- `server/combat-rules.js`: `GEAR_DEX_CAP` (2), `LEVEL_GAP_PCT` (3) and
+  `levelGap()`, `classExtraHits()`, `holyWeaponDamage()`,
+  `mageSpellSmooth()`; `MAGE_SPELL_MULT` 1.25 to 1.1.
+- `server/characters.js`: gear's Dexterity bonus capped at +2 in
+  `gearBonus()` (so score shows "+2 from gear"); the class's extra Hits
+  in `pools()` (existing characters get them at once).
+- `server/combat.js`: the level gap on your blows and monsters' blows
+  (using the monster's own level, also for war band members);
+  priests' and holy warriors' extra weapon damage (before Heavy blow and
+  an opening blow multiply it); `flee()` takes `{ blink: true }`.
+- `server/skills.js`: mage spell dice grow between steps (`spellDamage`,
+  mages only); Blink calls the flee at the "nothing in melee" chance. A
+  failed Blink says "You blink, but the fight holds you fast!" and
+  doesn't cost the next round (its own round and Power are already
+  spent); success says "You blink out of the fight and away <way>!"
+  (Claude's wording; the room sees "<name> vanishes in a blink, away
+  <way>!").
+- `server/class-data.js`: Blink's help line (the user's wording); Smite's
+  advice line (from `design/priest-fix-draft.md`); Firebolt and Frost
+  Dart "a tenth more on top" (was "a quarter"); Frost grip 2-6 (was 2-7)
+  and Thunderclap 4-13 (was 5-15) at level 1.
+- Simulator: new `sim/built.js` (the game as built, from the same rules
+  file) used by `sim/all-classes.js` and `sim/run.js --skills`; the
+  simulator's own defaults are unchanged, so the what-if tools of
+  sections 24-30 still measure what they did. `node sim/run.js --precast
+  --skills` is now **bbc65eda2884** (was f19072e1237b, now kept as
+  `--before`); `node sim/run.js --precast` is unchanged (77a0b5d6b593:
+  the plain tuned model has no level gap or class fixes).
+- Tests: `test/class-balance.test.js` (new) and Blink and spell-smoothing
+  tests in `test/mage-fix.test.js`; old tests updated for the new numbers.
+  521 tests pass.
+
+Not covered:
+- **Two items carry +3 Dexterity on their own** (the engineer's gloves in
+  the old mines, the captain's ring in the beast wastes); with the cap
+  each now gives +2 and the two together +2. Not decided whether to
+  change them.
+- No browser check: no screen changed; the tests drive the game's own
+  commands.
+- Blink as an escape hasn't been played by a person.

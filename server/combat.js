@@ -297,13 +297,17 @@ class Combat {
     return player.send(this.describe(player, m));
   }
 
-  flee(player) {
+  // opts.blink: the mage's Blink (the class balance): flee at the chance for
+  // having nothing in melee. A failed Blink has already cost its round and
+  // Power, so it doesn't lose the next round as a failed flee does.
+  flee(player, opts = {}) {
     if (!this.inFight(player)) return player.send('You aren\'t fighting anyone.');
     const f = player.fight;
+    const blink = Boolean(opts.blink);
     // A failed try uses your round, so only one try per round.
-    if (f.fleeTriedRound === f.rounds) return player.send('You\'re still trying to get away. Wait for the next round.');
+    if (!blink && f.fleeTriedRound === f.rounds) return player.send('You\'re still trying to get away. Wait for the next round.');
     f.fleeTriedRound = f.rounds;
-    const inMelee = [...f.foes.values()].filter((b) => b === 0).length;
+    const inMelee = blink ? 0 : [...f.foes.values()].filter((b) => b === 0).length;
     const chance = R.fleeChance(effectiveStats(player.character).dex, inMelee);
     // Not through a way that's blocked (grey zone), nor out of the zone.
     const here = player.character.room;
@@ -311,8 +315,9 @@ class Combat {
     const exits = Object.entries(this.game.rooms[here].exits)
       .filter(([dir, to]) => !zone || (!zone.blocked(player, dir) && !(zone.inZone(here) && !zone.inZone(to))))
       .map(([dir]) => dir);
-    if (!exits.length) return player.send('There is nowhere to run!');
+    if (!exits.length) return player.send(blink ? 'You blink, but there is nowhere to go!' : 'There is nowhere to run!');
     if (!this.rng.pct(chance)) {
+      if (blink) return player.send('You blink, but the fight holds you fast!');
       f.skipNext = true;
       return player.send('You try to flee, but can\'t get away!');
     }
@@ -322,9 +327,9 @@ class Combat {
       .filter((m) => m.target === player && m.flags.includes('hunter'))
       .filter(() => this.rng.pct(50))
       .map((m) => ({ m, hits: m.hits }));
-    player.send(`You flee ${dir}!`);
+    player.send(blink ? `You blink out of the fight and away ${dir}!` : `You flee ${dir}!`);
     this.disengage(player);
-    this.game.moveTo(player, dir, `${player.character.name} flees ${dir}!`);
+    this.game.moveTo(player, dir, blink ? `${player.character.name} vanishes in a blink, away ${dir}!` : `${player.character.name} flees ${dir}!`);
     for (const { m, hits } of followers) {
       if (!this.monsters.has(m) || m.target) continue;
       this.game.toRoom(m.room, `${cap(the(m.name))} runs after ${player.character.name}!`);
@@ -664,7 +669,9 @@ class Combat {
     const dark = this.game.canSee && !this.game.canSee(player) ? -20 : 0;
     // Numbing poison (poison half B): -20% to hit while it lasts.
     const numb = this.game.poison ? this.game.poison.toHitMod(ch) : 0;
-    let mod = (opening ? 20 : 0) + (opts.mod || 0) + (e.bless > 0 ? 10 : 0) + (opts.offhand ? -20 : 0) + dark + numb;
+    // Level gap (the class balance): -3% a level the monster is above you.
+    let mod = (opening ? 20 : 0) + (opts.mod || 0) + (e.bless > 0 ? 10 : 0) + (opts.offhand ? -20 : 0) + dark + numb
+      - R.levelGap(m.level, ch.level);
     if (w.place === 'ranged' && band === 2) mod += 10;
     if (w.firearm && w.twoHanded && band === 0) mod -= 10;
     // What you attack with: "with your knotted club", "with your fists",
@@ -684,7 +691,9 @@ class Combat {
     if (opts.offhand) bonus = Math.floor(R.statBonus(s.str) / 2);
     const close = w.closeBonus && band <= 1 ? w.closeBonus : 0; // blunderbuss
     const skillDmg = Math.floor(this.weaponSkill(ch) / 5);
-    let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg) * (opening ? 2 : 1);
+    // Priests and holy warriors: extra damage on every weapon blow (the class balance).
+    const holy = R.holyWeaponDamage(ch.className, ch.level);
+    let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg + holy) * (opening ? 2 : 1);
     dmg = Math.floor(dmg * (opts.mult || 1));
     // Critical blows: rogues get a dagger's extra chance (as in the
     // simulator); the off hand +5%; Precise strike +20%.
@@ -828,7 +837,8 @@ class Combat {
     // Evade, Dirty trick, Rebuke and Mage Armour make it harder to hit you
     // (Mage Armour's -10%: the mage fix, 28 November 2026).
     const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0) + (me.chill > 0 ? -20 : 0)
-      + (e.armour > 0 ? -R.MAGE_ARMOUR_DODGE : 0);
+      + (e.armour > 0 ? -R.MAGE_ARMOUR_DODGE : 0)
+      + R.levelGap(m.level, ch.level); // level gap (the class balance): +3% a level it is above you
     if (!this.rng.pct(R.hitChance(m.attack, defence, mod))) {
       player.send(`${name} misses you.`);
       return this.monsterCriticalMiss(m, player);

@@ -1,6 +1,6 @@
 # Holy warriors: +6 Hits and +2 weapon damage, growing in (draft, 30 November 2026)
 
-**Status: approved, not built.** The user, 30 November 2026: "Approve". To be built
+**Status: built 30 November 2026** (combat draft section 31; the user: "Yes, build it all"). Before that: approved. The user, 30 November 2026: "Approve". To be built
 together with the Dex gear cap and the 3% level gap once the other
 classes are done (like the rogue and priest fixes).
 

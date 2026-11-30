@@ -12,4 +12,5 @@ const run = args => fingerprintOf(spawnSync(process.execPath, ['sim/run.js', ...
 test('check-all knows the current combat fingerprints', () => {
   assert.strictEqual(run(['--precast']), FINGERPRINTS.precast);
   assert.strictEqual(run(['--precast', '--skills']), FINGERPRINTS.skills);
+  assert.strictEqual(run(['--precast', '--skills', '--before']), FINGERPRINTS.before);
 });
