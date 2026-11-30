@@ -214,6 +214,14 @@ there too.
     after a plan is agreed) and suggests a fresh chat, starting from this
     handoff. Measured 30 November: re-sending the conversation so far was
     two-thirds of every chat's cost (`node scripts/token-report.js`).
+17. **Number crunching goes to a cheaper model** (the user, 30 November
+    2026). Simulator batches, combat tests, many runs of a spell or
+    fight, and sweeps over settings go to a subagent on Sonnet (or Haiku
+    for plain run-and-tabulate jobs), not the main chat. The brief names
+    the exact `sim/` commands, seeds and run counts; the subagent returns
+    only a short table and what stands out. Say in one line when
+    handing off. The main chat still makes the design calls and shows
+    the user the numbers (rule 11). Not worth it for one quick run.
 
 ## Files
 
