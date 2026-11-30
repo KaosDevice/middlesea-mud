@@ -478,6 +478,17 @@ the end of section 3).
   Monster on anything else if you know it. Help in the "Paralysis and
   slow" topic. Tests `test/holds.test.js`. The player-side draft is now
   fully built.
+- **Karl's daily, Rats in the Cellar** (29 November 2026; decisions in the
+  notes, 5.7): two dim rooms under the Pig and Shield (`inn-cellar`, down;
+  `root-cellar`, north of it) with one and two level-7 giant rats
+  (`west-square/cellar-rat`), all in `areas/west-square.txt`. Karl's
+  quest `cellar-rats` in `server/quest-script.js`: kill 3, 25 bits and 50
+  experience, daily. New `maxLevel` on a quest (`quests.available`): not
+  offered above it, shown as "up to level 10"; once taken it can be
+  finished. New monster line `experience: up to level N`
+  (`server/areas.js`, `xpUpTo`; `combat.experienceFor` gives 0 above it).
+  Tests `test/cellar-rats.test.js`; the room-editor tests that used the
+  inn's free "down" now use the Root Cellar's.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

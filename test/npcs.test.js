@@ -149,5 +149,8 @@ test('Karl keeps the Pig and Shield: seen, looked at and talked to', () => {
   assert.match(look, /^The Pig and Shield\nKarl's common room/, 'the room text stays plain');
   assert.match(look, /\{npc\}Karl\{\/\} stands behind the long table, wiping a mug that is already clean\./);
   assert.match(g.say('look karl'), /^\{npc\}Karl\{\/\}: A broad, slow-spoken human with forearms like hams/);
+  // With his daily (test/cellar-rats.test.js) done for today, his own words.
+  assert.match(g.say('talk innkeeper'), /Rats in the Cellar/);
+  g.game.quests.state(g.ch).done['cellar-rats'] = new Date().toISOString();
   assert.match(g.say('talk innkeeper'), /"Sit by the fire\. You'll mend faster in here than out there\. And no, I won't say which came first, the pig or the shield\."/);
 });

@@ -59,6 +59,7 @@
 //   burns: yes                                    (optional; its blows may set you alight, design/burning-draft.md)
 //   paralyses: yes                                (optional; its blows may freeze you, design/conditions-draft.md)
 //   slows: yes                                    (optional; its blows may slow you, design/conditions-draft.md)
+//   experience: up to level 10                    (optional; no kill experience for characters above that level)
 //   description:
 //     Indented lines.
 //
@@ -267,7 +268,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -325,6 +326,14 @@ function parseArea(text, file) {
           if (value !== 'yes' && value !== 'no') err(n, `${field === 'paralyses' ? 'Paralyses' : 'Slows'} must be "yes" or "no".`);
           else monster[field] = value === 'yes';
           break;
+        case 'experience': {
+          // Karl's cellar rats (the user, 29 November 2026): "rats won't give
+          // victory exp to pcs over level" 10.
+          const up = /^up to level (\d+)$/.exec(value);
+          if (!up || Number(up[1]) < 1) err(n, 'Experience must be written like "up to level 10".');
+          else monster.xpUpTo = Number(up[1]);
+          break;
+        }
         case 'weak':
         case 'resists':
           for (const e of value.split(',').map((s) => s.trim()).filter(Boolean)) {
@@ -690,7 +699,7 @@ function buildWorld(files, startRoom) {
         else loot.push({ item: full, chance: l.chance });
       }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows,
+        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

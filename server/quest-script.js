@@ -13,7 +13,8 @@
 // quests: { id: quest }. A quest:
 //   giver: a person's id. title. daily: true for patrols (again 24 real
 //   hours after you hand one in); otherwise a story quest, done once.
-//   level: the suggested level (shown, not enforced).
+//   level: the suggested level (shown, not enforced). maxLevel: not
+//   offered to characters above it (shown); once taken, it can be finished.
 //   offer: what the giver says when offering it. accept: said on "accept".
 //   steps: done in order (see below). handIn: said when you hand it in.
 //   reward: { coins (copper bits), xp, items: [item ids] }.
@@ -62,7 +63,8 @@ module.exports = {
       nothing: 'Corporal Danek nods. "Quiet out here, mostly. Mind the wolves."',
     },
     // Karl of the Pig and Shield (the user's report, 29 November 2026:
-    // "karl isn't in the pig and shield"; lines approved). No quests.
+    // "karl isn't in the pig and shield"; lines approved). One daily, the
+    // cellar rats (below).
     karl: {
       name: 'Karl',
       keywords: ['karl', 'innkeeper', 'keeper'],
@@ -217,6 +219,25 @@ module.exports = {
       ],
       handIn: '"Good. The round\'s walked. Same again tomorrow."',
       reward: { coins: 70, xp: 100 },
+    },
+
+    // ---------- Karl's daily (the user, 29 November 2026) ----------
+    // "rats in the basement are getting into the beets ... quest asks for 3
+    // total with small exp and copper reward". Level limit 10 ("change
+    // level caps to 10"); 25 bits and 50 experience (the user's pick).
+    'cellar-rats': {
+      giver: 'karl',
+      title: 'Rats in the Cellar',
+      daily: true,
+      level: 8,
+      maxLevel: 10,
+      offer: '"Rats. In my cellar, in my beets. Three of them at least, big as cats. Clear them out and there\'s coin in it."',
+      accept: '"Down the steps behind the bar. Mind the hams."',
+      steps: [
+        { type: 'kill', monster: 'west-square/cellar-rat', count: 3, journal: 'Kill 3 giant rats in the cellars under the Pig and Shield (down from the common room, and north into the root cellar).' },
+      ],
+      handIn: '"That\'s the beets safe for a day or two. Here."',
+      reward: { coins: 25, xp: 50 },
     },
 
     // ---------- Fire Master Harg's story ----------

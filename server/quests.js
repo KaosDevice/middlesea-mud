@@ -143,6 +143,9 @@ class Quests {
     return Object.entries(this.script.quests)
       .filter(([id, q]) => q.giver === giver && !st.active[id])
       .filter(([id, q]) => (q.daily ? this.readyAt(ch, id) <= this.now() : !st.done[id]))
+      // maxLevel: not offered above it (Karl's cellar rats, the user: "quest
+      // won't be offered to pcs over level" 10). Once taken, it can be finished.
+      .filter(([, q]) => !q.maxLevel || (ch.level || 1) <= q.maxLevel)
       .map(([id]) => id);
   }
 
@@ -199,7 +202,7 @@ class Quests {
   }
 
   label(q) {
-    return `${q.daily ? 'a daily patrol' : 'a story quest'}${q.level ? `, suggested level ${q.level}` : ''}`;
+    return `${q.daily ? 'a daily patrol' : 'a story quest'}${q.level ? `, suggested level ${q.level}` : ''}${q.maxLevel ? `, up to level ${q.maxLevel}` : ''}`;
   }
 
   accept(player, rest) {

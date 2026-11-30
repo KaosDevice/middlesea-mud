@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-78 monsters in 7 areas.
+79 monsters in 8 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -127,6 +127,12 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | the web-mother | `west-road/web-mother` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins), venomous bite (10% of hits: 1 Hit a round for 5 rounds) | The Serpent Stones | none | none | 80 | The Cold Altar |
 | a cinder-wight | `west-road/cinder-wight` | 9 | ordinary | 52 | 5-10 | 17 / 16 | waits to be attacked, a spirit (nothing to hurt) | Under the Serpent Stones | none | 9 copper bits to 2 silver moons, 7 copper bits | 90 | The Cold Altar |
 
+## West Square and the west gate (`areas/west-square.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a giant rat | `west-square/cellar-rat` | 7 | ordinary | 44 | 4-9 | 15 / 14 | animal (no coins) | The Inn Cellar, The Root Cellar x2 | none | none | 70 | Rats in the Cellar |
+
 ## Descriptions
 
 - **a beastman wrecker** (`beast-wastes/wrecker`): A beastman with a dog's head and a sailor's coat torn at the seams, prying at the hull with an iron bar.
@@ -207,3 +213,4 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a tundra spider** (`west-road/tundra-spider`): A spider with a body the size of a shield, white-furred against the frost, hanging very still in its web.
 - **the web-mother** (`west-road/web-mother`): A spider as big as a pony, squatting in a nest of web that fills the stairway down. Smaller spiders crawl over its back.
 - **a cinder-wight** (`west-road/cinder-wight`): A crouching shape of grey ash and frost, the size of a man, that smells of cold smoke. Where it touches the altar, the stone is rimed with ice.
+- **a giant rat** (`west-square/cellar-rat`): A rat as big as a cat, its whiskers stained red with beet juice. It sits up on its haunches and stares at you as if you were the intruder.

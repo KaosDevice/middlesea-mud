@@ -113,7 +113,7 @@ test('exits both ways: added, then taken away, from both rooms', () => {
   w.ed.save('Warden', 'west-square/pig-and-shield', { name: 'The Pig and Shield', exits: { east: 'west-square/kos-apothecary' } });
   assert.equal(w.rooms()['west-square/pig-and-shield'].exits.east, 'west-square/kos-apothecary');
   assert.equal(w.rooms()['west-square/kos-apothecary'].exits.west, 'west-square/pig-and-shield');
-  assert.match(w.read('west-square'), /exits: north=west-square, east=kos-apothecary/);
+  assert.match(w.read('west-square'), /exits: north=west-square, down=inn-cellar, east=kos-apothecary/);
   assert.deepEqual(ken.seen, ['The world shifts subtly around you.'], 'the room at the other end hears it too');
   w.ed.save('Warden', 'west-square/pig-and-shield', { name: 'The Pig and Shield', exits: { east: '' } });
   assert.equal(w.rooms()['west-square/pig-and-shield'].exits.east, undefined);
@@ -137,10 +137,11 @@ test('a way back that would replace another exit is refused; unticked, one way s
 
 test('an exit into another area is written area/room, both ways', () => {
   const w = world();
-  w.ed.save('Warden', 'west-square/pig-and-shield', { name: 'The Pig and Shield', exits: { down: 'old-mines/sump' } });
-  assert.match(w.read('west-square'), /exits: north=west-square, down=old-mines\/sump/);
-  assert.equal(w.rooms()['old-mines/sump'].exits.up, 'west-square/pig-and-shield');
-  assert.match(w.read('old-mines'), /up=west-square\/pig-and-shield/);
+  // The Root Cellar's way down is free (the Pig and Shield's leads to the cellars).
+  w.ed.save('Warden', 'west-square/root-cellar', { name: 'The Root Cellar', exits: { down: 'old-mines/sump' } });
+  assert.match(w.read('west-square'), /exits: south=inn-cellar, down=old-mines\/sump/);
+  assert.equal(w.rooms()['old-mines/sump'].exits.up, 'west-square/root-cellar');
+  assert.match(w.read('old-mines'), /up=west-square\/root-cellar/);
   assert.equal(w.backups('old-mines').length, 1);
 });
 
@@ -162,15 +163,15 @@ test('a change the area checker rejects is not written, and says why', () => {
 
 test('new rooms: joined both ways, an id from the name, placed after the last room', () => {
   const w = world();
-  const r = w.ed.newRoom('Warden', { area: 'west-square', name: 'The Cellar Stair', from: 'west-square/pig-and-shield', dir: 'down', bothWays: true });
+  const r = w.ed.newRoom('Warden', { area: 'west-square', name: 'The Cellar Stair', from: 'west-square/root-cellar', dir: 'down', bothWays: true });
   assert.equal(r.id, 'west-square/cellar-stair');
-  assert.equal(r.text, 'Made The Cellar Stair, down of The Pig and Shield. The game has reloaded the areas.');
+  assert.equal(r.text, 'Made The Cellar Stair, down of The Root Cellar. The game has reloaded the areas.');
   const room = w.rooms()['west-square/cellar-stair'];
   assert.equal(room.name, 'The Cellar Stair');
-  assert.equal(room.exits.up, 'west-square/pig-and-shield');
-  assert.equal(room.light, w.rooms()['west-square/pig-and-shield'].light);
+  assert.equal(room.exits.up, 'west-square/root-cellar');
+  assert.equal(room.light, w.rooms()['west-square/root-cellar'].light);
   assert.equal(room.description, 'A new room. Describe it here.');
-  assert.equal(w.rooms()['west-square/pig-and-shield'].exits.down, 'west-square/cellar-stair');
+  assert.equal(w.rooms()['west-square/root-cellar'].exits.down, 'west-square/cellar-stair');
   const text = w.read('west-square');
   const lastRoomAt = text.lastIndexOf('\nroom: ');
   assert.equal(text.slice(lastRoomAt + 1).split('\n')[0], 'room: cellar-stair', 'it is the last room in the file');
@@ -180,7 +181,7 @@ test('new rooms: joined both ways, an id from the name, placed after the last ro
   assert.equal(again.id, 'west-square/cellar-stair-2');
   assert.throws(() => w.ed.newRoom('Warden', { area: 'west-square', name: 'X Room', from: 'west-square/pig-and-shield', dir: 'north' }), /The Pig and Shield already has a way north\./);
   // Walk into it, and it's on the map.
-  const p = w.join('Tavik', 'west-square/pig-and-shield');
+  const p = w.join('Tavik', 'west-square/root-cellar');
   w.game.command(p.player, 'down');
   assert.match(p.seen.join('\n'), /The Cellar Stair\nA new room\. Describe it here\./);
   assert.ok(p.player.character.mapped.includes('west-square/cellar-stair'));
@@ -228,12 +229,12 @@ test('files with Windows line endings keep them, and still read and save', () =>
   w.ed.save('Warden', 'west-square/pig-and-shield', {
     name: 'The Pig and Shield', description: 'Karl\'s common room, warm and loud.', exits: { east: 'west-square/kos-apothecary' },
   });
-  w.ed.newRoom('Warden', { area: 'west-square', name: 'The Cellar', from: 'west-square/pig-and-shield', dir: 'down' });
+  w.ed.newRoom('Warden', { area: 'west-square', name: 'The Cellar', from: 'west-square/root-cellar', dir: 'down' });
   const text = w.raw('west-square');
   assert.equal(text.split('\n').length, text.split('\r\n').length, 'every line still ends \\r\\n');
   assert.equal(w.rooms()['west-square/pig-and-shield'].description, 'Karl\'s common room, warm and loud.');
   assert.equal(w.rooms()['west-square/kos-apothecary'].exits.west, 'west-square/pig-and-shield');
-  assert.equal(w.rooms()['west-square/cellar'].exits.up, 'west-square/pig-and-shield');
+  assert.equal(w.rooms()['west-square/cellar'].exits.up, 'west-square/root-cellar');
 });
 
 test('the real area files are untouched by these tests', () => {

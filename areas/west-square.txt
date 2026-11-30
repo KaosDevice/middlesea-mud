@@ -70,11 +70,47 @@ name: The Pig and Shield
 light: normal
 terrain: indoors
 rest: inn
-exits: north=west-square
+exits: north=west-square, down=inn-cellar
 description:
   Karl's common room: low smoke-dark beams, long tables, and a hearth
   big enough to stand in. A dented militia shield hangs above the fire.
   Somewhere out in the yard a pig is complaining about something.
+
+# Karl's daily, "Rats in the Cellar" (the user, 29 November 2026: "rats in
+# the basement are getting into the beets"; two rooms, one rat then two).
+# Claude's descriptions, approved with the plan.
+room: inn-cellar
+name: The Inn Cellar
+light: dim
+terrain: indoors
+exits: up=pig-and-shield, north=root-cellar
+description:
+  Steep wooden steps lead down from the common room into a low cellar of
+  ale casks and hanging hams. A lantern on a hook by the stairs gives just
+  enough light to see the gnawed corners.
+
+room: root-cellar
+name: The Root Cellar
+light: dim
+terrain: indoors
+exits: south=inn-cellar
+description:
+  Sacks of beets and turnips are heaped against the walls, and half of
+  them have been chewed open. The floor is red with beet juice and small,
+  busy footprints.
+
+# Level 7, a fair fight for levels 5 to 9 (the user: "tougher rats", "yes
+# 7"); no kill experience above level 10, the quest's own limit.
+monster: cellar-rat
+name: a giant rat
+level: 7
+flags: animal
+keywords: rat, giant
+spawn: inn-cellar, root-cellar x2
+experience: up to level 10
+description:
+  A rat as big as a cat, its whiskers stained red with beet juice. It
+  sits up on its haunches and stares at you as if you were the intruder.
 
 room: trainers-row
 name: Trainers' Row

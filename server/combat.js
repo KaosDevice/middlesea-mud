@@ -932,6 +932,9 @@ class Combat {
   // them", 28 November 2026).
   experienceFor(player, m) {
     const level = player.character.level || 1;
+    // "experience: up to level N" in the area file: none above that level.
+    const t = this.templates[m.template];
+    if (t && t.xpUpTo && level > t.xpUpTo) return 0;
     if (!m.band) return R.experienceFor(level, m);
     return Math.round(R.experienceFor(level, { level: m.band.level, kind: m.kind }) / m.band.size);
   }

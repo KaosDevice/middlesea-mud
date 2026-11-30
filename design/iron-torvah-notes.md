@@ -1371,6 +1371,27 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   user: "Yes, build it". `npm run monsters` writes `design/monsters.md`.
 - **Where Fire Master Harg is found:** "A new small temple": a Temple of
   Krakatal (a forge-shrine) near West Square, one or two rooms.
+- **Karl's daily, "Rats in the Cellar" (29 November 2026).** The user: "I
+  want Karl to have a daily quest - rats in the basement are getting into
+  the beets. we'll need 2 rooms 1 down from pig and shield next room north
+  of it. room 1 will have 1 giant rat, 2nd room 2. quest asks foe 3 total
+  with small exp and copper reward, quest won't be offered to pcs over
+  level 5, rats won't give victory exp to pcs over level 5." Then, in the
+  question box: "make level cap, etc 10, my mistake make challenges
+  comperable", "25 bits, 50 exp (Recommended)", "Dim (Recommended)",
+  "change level caps to 10"; "tougher rats because of level changes
+  please"; "no pc under level 5 will encounter these rats"; "yes 7".
+  - Rooms: the Inn Cellar (down from the Pig and Shield) and the Root
+    Cellar (north of it), both dim. Rats: level 7, ordinary, animals (a
+    fair fight for levels 5 to 9, an easy kill at 10).
+  - The quest: kill 3, suggested level 8, not offered above level 10; 25
+    bits and 50 experience; again 24 hours after handing it in.
+  - No kill experience from the rats above level 10 (a new area-file line,
+    `experience: up to level 10`, any monster can use).
+  - Not picked by the user, Claude's recommendation: taken at level 10, it
+    can still be finished after reaching 11.
+  - Claude's wording for the rooms, the rat and Karl's lines, shown in the
+    plan before the "yes 7".
 
 ## 6. Middle Sea mechanics
 
