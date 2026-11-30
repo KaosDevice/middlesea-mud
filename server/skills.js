@@ -36,7 +36,10 @@ const ROUNDS = {
 const SET_ON_TURN = { bless: 1, armour: 1 };
 // Words for "on me", and the moves and spells that work on you.
 const SELF_WORDS = ['self', 'me', 'myself'];
-const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink'];
+const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste'];
+// Spells a hasted player casts again on their second turn (the second
+// piece): the damage spells and Mend.
+const REPEATS = ['firebolt', 'frost-dart', 'smite', 'thunderclap', 'mend'];
 
 class Skills {
   constructor(game) {
@@ -99,6 +102,7 @@ class Skills {
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
     if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters
+    if (id === 'haste') return this.haste(player, targetWord); // on you or another player
     // "self", "me" or "myself" means "on me" (the user's yes, 27 November
     // 2026): fine for what works on you, refused for what is aimed.
     if (SELF_WORDS.includes(String(targetWord || '').trim().toLowerCase())) {
@@ -172,6 +176,51 @@ class Skills {
     if (f.queued && f.queued.id !== 'cleanse') player.send(`You change your mind about ${SKILLS[f.queued.id].name}.`);
     f.queued = { id: 'cleanse', target: null, player: target };
     return player.send('You prepare to cast Cleanse.');
+  }
+
+  // ---------- Haste (the second piece; the user's picks, 29 November 2026) ----------
+  // "cast haste" or "cast haste me": on yourself; "cast haste <name>": on a
+  // player here. Out of a fight it's cast at once (its rounds then pass
+  // every 6 seconds); in a fight it waits for your turn, like Cleanse.
+
+  haste(player, word) {
+    const ch = player.character;
+    const skill = SKILLS.haste;
+    const target = this.cleanseTarget(player, word);
+    if (!target) return player.send(`You don't see "${word}" here.`);
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    if (!this.combat.inFight(player)) {
+      this.pay(ch, skill);
+      if (!this.misfired(player, skill)) this.hasteLands(player, target);
+      return this.game.save(player);
+    }
+    const f = player.fight;
+    if (f.stunned || f.skipNext || f.lose > 0) return player.send('You have no time for that this round. Wait for the next one.');
+    if (f.queued && f.queued.id !== 'haste') player.send(`You change your mind about ${SKILLS[f.queued.id].name}.`);
+    f.queued = { id: 'haste', target: null, player: target };
+    return player.send('You prepare to cast Haste.');
+  }
+
+  // Haste on a player (the spell or a swiftness draught). In a fight the
+  // round it's cast in doesn't count, as Blessing.
+  hasteOn(target) {
+    this.effects(target).haste = R.HASTE.rounds + (this.combat.inFight(target) ? 1 : 0);
+    const slowed = target.character.slow ? ' (Haste and slow cancel each other out while both last.)' : '';
+    this.game.sendStatus(target);
+    return `The world seems to slow around you. (Haste: two turns a round, ${R.HASTE.rounds} rounds.)${slowed}`;
+  }
+
+  hasteLands(player, target) {
+    const line = this.hasteOn(target);
+    if (target === player) return player.send(`You cast Haste. ${line}`);
+    player.send(`You cast Haste on ${target.character.name}.`);
+    return target.send(`${player.character.name} casts Haste on you. ${line}`);
+  }
+
+  // A long spell starts: a hasted player may have a second one going.
+  startCasting(f, c) {
+    if (f.casting) f.casting2 = c;
+    else f.casting = c;
   }
 
   // What Cleanse ends: poison, paralysis and slow (conditions half A).
@@ -346,6 +395,28 @@ class Skills {
         player.send(`You rebuke ${combat.name(t)} in the name of Praxas! (It is -10% to hit and does 2 less damage for 5 rounds.)`);
         return true;
       }
+      case 'slow': {
+        if (!t) return false;
+        const me = this.monsterEffects(t);
+        if (me.slowed) { player.send(`${cap(the(t.name))} is already slowed.`); return false; }
+        this.pay(ch, skill);
+        if (this.misfired(player, skill)) return true;
+        if (combat.fumbles.pct(R.monsterSave(t.level, ch.level, t.kind === 'named'))) {
+          player.send(`${combat.name(t, true)} shrugs off your Slow.`);
+          return true;
+        }
+        me.slowed = { acts: false };
+        player.send(`${combat.name(t, true)} slows to a crawl! (It acts only every other round for the rest of the fight.)`);
+        return true;
+      }
+      case 'haste': {
+        const tp = q.player;
+        const here = tp && this.game.players.get(tp.character.name.toLowerCase()) === tp && tp.character.room === ch.room;
+        if (!here) { player.send('They aren\'t here any more.'); return false; }
+        this.pay(ch, skill);
+        if (!this.misfired(player, skill)) this.hasteLands(player, tp);
+        return true;
+      }
       case 'cleanse': {
         const tp = q.player;
         const here = tp && this.game.players.get(tp.character.name.toLowerCase()) === tp && tp.character.room === ch.room;
@@ -367,13 +438,13 @@ class Skills {
         if (!t) return false;
         if (q.id === 'smite' && band > 1) { player.send(`${cap(the(t.name))} is too far away to smite.`); return false; }
         this.pay(ch, skill);
-        f.casting = { id: q.id, target: t };
+        this.startCasting(f, { id: q.id, target: t });
         player.send(`You begin to cast ${skill.name}...`);
         return true;
       case 'thunderclap':
       case 'mend':
         this.pay(ch, skill);
-        f.casting = { id: q.id, target: null };
+        this.startCasting(f, { id: q.id, target: null });
         player.send(`You begin to cast ${skill.name}...`);
         return true;
       default:
@@ -406,9 +477,17 @@ class Skills {
   // At the end of the round: a long spell that wasn't spoiled lands.
   finishCasting(player) {
     const f = player.fight;
-    const c = f && f.casting;
-    if (!c) return;
+    if (!f) return;
+    const both = [f.casting, f.casting2].filter(Boolean); // a hasted player may cast two
     f.casting = null;
+    f.casting2 = null;
+    for (const c of both) {
+      if (!player.fight) return;
+      this.landCast(player, f, c);
+    }
+  }
+
+  landCast(player, f, c) {
     const name = SKILLS[c.id].name;
     if (this.misfired(player, SKILLS[c.id])) return; // the Power was spent when casting began
     if (c.id === 'mend') {
@@ -435,9 +514,15 @@ class Skills {
     if (!f || !f.casting) return;
     const ch = player.character;
     if (this.rng.pct(R.spoilChance(effectiveStats(ch).wil, Boolean(this.game.inventory.shieldBonus(ch))))) {
-      player.send(`The blow spoils your ${SKILLS[f.casting.id].name}!`);
-      f.casting = null;
+      const which = f.casting2 ? 'casting2' : 'casting'; // the latest spell first
+      player.send(`The blow spoils your ${SKILLS[f[which].id].name}!`);
+      f[which] = null;
     }
+  }
+
+  // Haste's second turn: the spell to cast again, if the first turn cast one.
+  repeats(id) {
+    return REPEATS.includes(id);
   }
 
   // ---------- Counting down ----------
@@ -446,7 +531,7 @@ class Skills {
   // monsters fighting them.
   tickRound(player) {
     const e = this.effects(player);
-    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) {
+    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'haste']) {
       if (!(e[k] > 0)) continue;
       e[k]--;
       // Mage Armour warns 3 rounds before it ends, and both lines are
@@ -474,6 +559,7 @@ const WEARS_OFF = {
   evade: 'You stop evading.',
   kindle: 'The flames on your weapon die down.',
   endure: 'Ilomadar\'s patience leaves you.',
+  haste: 'You come back up to speed.',
 };
 
 module.exports = { Skills, ROUNDS };

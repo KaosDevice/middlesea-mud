@@ -105,6 +105,17 @@ class Healing {
       if (f.stunned) return player.send('You\'re knocked off your feet! Wait for the next round.');
       if (f.skipNext) return player.send('You have no time for that this round. Wait for the next one.');
     }
+    // A swiftness draught: Haste for 3 rounds (the second piece of
+    // design/player-conditions-draft.md). In a fight it costs your attack
+    // this round, and the 3 rounds start after it.
+    if (t.hastes) {
+      ch.inventory.splice(ch.inventory.indexOf(item), 1);
+      if (f) f.skipNext = true;
+      const line = game.skills.hasteOn(player);
+      game.save(player);
+      game.toRoom(ch.room, `${ch.name} drinks ${inv.name(item)}.`, player);
+      return player.send(`You drink ${the(inv.name(item))}. ${line}${f ? ' (Drinking costs you your attack this round.)' : ''}`);
+    }
     // An antidote: it ends poison (and heals nothing).
     if (t.cures === 'poison') {
       if (!ch.poison) return player.send('You aren\'t poisoned.');

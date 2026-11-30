@@ -41,6 +41,9 @@ const SKILLS = {
   smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast.' },
   // Poison half B (the user's picks, 29 November 2026; design/poison-draft.md).
   cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing), paralysis and slow on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
+  // Slow and Haste (design/player-conditions-draft.md, the second piece; the user's picks, 29 November 2026).
+  slow: { name: 'Slow', pool: 'power', amount: 3, verb: 'slow', timing: 'action', effect: 'Your target acts only every other round for the rest of the fight, unless it shrugs it off (stronger creatures more often). Reaches far; instant.' },
+  haste: { name: 'Haste', pool: 'power', amount: 8, verb: 'haste', timing: 'action', precast: true, effect: 'Two turns a round for 3 rounds, on you or a player here: "cast haste" or "cast haste <name>". A damage spell or Mend you cast is cast again on the second turn. Instant; can be cast before a fight. Haste and slow cancel each other out.' },
   // Players' poisons (design/player-conditions-draft.md; the user's picks, 29 November 2026).
   'use-poison': { name: 'Use Poison', pool: null, amount: 0, verb: 'apply', timing: 'command', effect: 'Coat your weapon with a dose of blade venom (sold only to those who know this, at Vesna\'s stall below Trainers\' Row): each blow that lands has a 50% chance to poison, for 1 to (2 + your level / 10) a round for 5 rounds, unless it shrugs it off. Out of a fight it lasts through your next fight; in one, it takes your attack and lasts that fight.' },
   // The gods' gifts.
@@ -76,7 +79,7 @@ const CLASSES = {
   },
   mage: {
     name: 'mage', trainer: 'Velimir Orlov', caster: 'arcane', god: false,
-    skills: [[5, 'firebolt'], [5, 'frost-dart'], [5, 'mage-armour'], [15, 'frost-grip'], [25, 'thunderclap'], [35, 'blink']],
+    skills: [[5, 'firebolt'], [5, 'frost-dart'], [5, 'mage-armour'], [15, 'frost-grip'], [15, 'slow'], [25, 'thunderclap'], [30, 'haste'], [35, 'blink']],
     welcome: 'Velimir Orlov shoos two apprentices aside to shake your hand. "Fire first, then armour. The rest is practice, and paying me."',
     trainerDescription: 'A thin, harried human in a robe singed at the cuffs, with two tired apprentices and a lot to say about the price of candles. Velimir talks about magic like any other trade: with chalk, figures and a scowl.',
   },
@@ -105,7 +108,9 @@ const GODS = {
 
 // Training prices in copper bits, by the level a skill is learned at.
 // Level 5 skills come free on joining. (1 gold tower = 100 bits.)
-const PRICES = { 5: 0, 15: 200, 25: 600, 35: 1200 };
+// Level 30 (Haste, the only skill there): 900 bits, the user's pick, 29
+// November 2026.
+const PRICES = { 5: 0, 15: 200, 25: 600, 30: 900, 35: 1200 };
 
 const JOIN_LEVEL = 5;
 

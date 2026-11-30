@@ -61,6 +61,10 @@ const SLOW = { chance: 10, rounds: 5 };
 // target, unless it saves; venom takes 1 to (2 + your level / 10) Hits a
 // round for 5 rounds (burnMax).
 const PLAYER_VENOM = { chance: 50, rounds: 5 };
+// Haste (the second piece; the user's picks): two turns a round for 3
+// rounds, from the mages' spell (level 30, 8 Power) or a swiftness
+// draught. Haste and slow cancel each other out.
+const HASTE = { rounds: 3 };
 // A monster's chance to shrug off your venom (and, later, Slow and the
 // holds): 25% at your level, 5% more per level above you and 5% less per
 // level below, 5% to 95%; named monsters 25% more.
@@ -202,7 +206,7 @@ function coinsFor(level, kind, roll) {
 
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
-  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave,
+  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave, HASTE,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,

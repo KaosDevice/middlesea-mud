@@ -495,8 +495,23 @@ the end of section 3).
   `server/use-poison.js`. "Venom on weapon" on the status bar, a score
   line, "help poison". "app" is still appeal (`KEEP_SHORT` in
   `server/game.js`); "appl" is apply. Tests `test/use-poison.test.js`.
-  **Still to build:** Slow, Haste (mages at 30, a new 900-bit training
-  level) and the swiftness draught; then Hold Person and Hold Monster.
+- **Slow, Haste and the swiftness draught** (29 November; the second
+  piece of the same draft): mages learn **Slow** at 15 (3 Power, action,
+  reaches far): unless the monster saves (`monsterSave`), it acts every
+  other round, the first lost, for the rest of the fight
+  (`m.effects.slowed`, cleared when nobody is fighting it). **Haste** at
+  30, a new training level (`PRICES[30]` = 900 bits): 8 Power, on you or
+  a player here ("cast haste <name>"), castable before a fight; two
+  turns a round for 3 rounds (`HASTE`, `player.effects.haste`, rounds
+  pass every 6 seconds out of a fight). The second turn repeats a damage
+  spell or Mend (`REPEATS` in `server/skills.js`; a second long spell is
+  `f.casting2`), otherwise a normal attack (`combat.playerTurn`). Haste
+  and slow cancel out (one turn a round). The **swiftness draught** (10
+  moons, item line `hastes: yes`) is sold at Milena Kos's apothecary; in
+  a fight drinking it costs that round. "Hasted (n)" on the status bar,
+  a score line, "help haste" (in the "Paralysis and slow" topic). Tests
+  `test/slow-haste.test.js`. **Still to build:** Hold Person and Hold
+  Monster.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -713,8 +728,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 494
-  tests in 59 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its entry above), 502
+  tests in 60 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

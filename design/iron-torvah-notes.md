@@ -1519,7 +1519,11 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   scouts 25 (Recommended)"; doses "One fight, 2 moons (Recommended)";
   build "Three pieces (Recommended)". Then "Yes, build it": the first
   piece built (Claude's choices: Vesna's stall is a back cellar west of
-  Lida Sokol's; "app" stays appeal, "appl" is apply).
+  Lida Sokol's; "app" stays appeal, "appl" is apply). Then "build
+  slow/haste piece please": Slow, Haste and the swiftness draught built
+  (Claude's choices: Haste's second turn recasts a damage spell or Mend,
+  anything else is a normal attack; a Slowed monster loses its first
+  round, as slowed players do).
 
 ## 7. Running it
 

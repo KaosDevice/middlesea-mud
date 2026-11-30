@@ -74,7 +74,7 @@ class Conditions {
   // At the start of your turn in a fight (combat.round): true if this
   // condition takes the turn. Paralysis counts down here, one lost turn a
   // round, so a freeze costs its full 2 turns.
-  turnLost(player) {
+  turnLost(player, { ignoreSlow = false } = {}) {
     const ch = player.character;
     if (ch.paralysis) {
       if (player.fight) player.fight.stunned = false; // already down
@@ -82,7 +82,7 @@ class Conditions {
       this.thaw(player);
       return true;
     }
-    if (ch.slow) {
+    if (ch.slow && !ignoreSlow) { // haste and slow cancel out
       if (!ch.slow.acts) {
         ch.slow.acts = true;
         player.send('You\'re too slow to act this round.');

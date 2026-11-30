@@ -66,7 +66,7 @@ test('"help commands" is the full list, with the drink and shop lines brought up
   const w = world();
   const out = w.say('help commands');
   assert.match(out, /^Commands:/);
-  assert.match(out, /drink <potion>: drink a healing draught, remedy or antidote\./);
+  assert.match(out, /drink <potion>: drink a healing draught, remedy, antidote or swiftness draught\./);
   assert.match(out, /At a barter shop, prices are in trade goods \(help barter\)\./);
   assert.match(out, /help \(or \?\): the help topics\. help <topic> \(or \? <topic>\): one topic\. help commands: this list\./);
   assert.doesNotMatch(out, /GM commands/);

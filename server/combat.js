@@ -402,12 +402,39 @@ class Combat {
       } else {
         m.target = null;
         m.hits = m.maxHits;
+        if (m.effects) m.effects.slowed = null; // Slow lasts the fight, no longer
       }
     }
     player.fight = null;
   }
 
   // ---------- A round ----------
+
+  // One turn for the player: the action or spell q if it can be done,
+  // otherwise a normal attack (or closing in, or reloading). Returns q if
+  // it was used.
+  playerTurn(player, q) {
+    const f = player.fight;
+    if (!f || !f.foes.size) return null;
+    if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
+    const skills = this.game.skills;
+    if (q && skills && skills.takeTurn(player, q)) return q;
+    if (!f.foes.size) return null;
+    if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
+    const t = f.target;
+    const band = f.foes.get(t);
+    const w = this.chooseWeapon(player, band);
+    if (w && w.firearm && f.reloading) {
+      f.reloadingNow = true; // a hit this round means reloading again
+      player.send('You reload.');
+    } else if (!w) {
+      f.foes.set(t, band - 1);
+      player.send(band - 1 === 0 ? `You close to melee with ${fightName(t)}.` : `You close in on ${fightName(t)}.`);
+    } else {
+      this.attackRound(player, t, w, band);
+    }
+    return null;
+  }
 
   round(player, { prompt = true } = {}) {
     const f = player.fight;
@@ -420,8 +447,12 @@ class Combat {
     const ch = player.character;
     f.rounds++;
 
-    // The player acts. Paralysis or slow may take the turn (conditions half A).
-    if (this.game.conditions && this.game.conditions.turnLost(player)) {
+    // The player acts. Paralysis or slow may take the turn (conditions half
+    // A); haste gives a second turn (the second piece). With both haste and
+    // slow, you act once a round, as normal (they cancel out).
+    const hasted = Boolean(player.effects && player.effects.haste > 0);
+    const evened = hasted && Boolean(ch.slow);
+    if (this.game.conditions && this.game.conditions.turnLost(player, { ignoreSlow: evened })) {
       // frozen, or slowed this round
     } else if (f.stunned) {
       f.stunned = false;
@@ -432,25 +463,15 @@ class Combat {
       f.lose--;
       player.send('You get your balance back.');
     } else {
-      if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
       // A move or spell waiting for your turn goes first (build step 7).
       const q = f.queued;
       f.queued = null;
+      const used = this.playerTurn(player, q);
+      // Haste: a second turn. A damage spell or Mend is cast again;
+      // anything else, a normal attack.
       const skills = this.game.skills;
-      if (!(q && skills && skills.takeTurn(player, q)) && f.foes.size) {
-        if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
-        const t = f.target;
-        const band = f.foes.get(t);
-        const w = this.chooseWeapon(player, band);
-        if (w && w.firearm && f.reloading) {
-          f.reloadingNow = true; // a hit this round means reloading again
-          player.send('You reload.');
-        } else if (!w) {
-          f.foes.set(t, band - 1);
-          player.send(band - 1 === 0 ? `You close to melee with ${fightName(t)}.` : `You close in on ${fightName(t)}.`);
-        } else {
-          this.attackRound(player, t, w, band);
-        }
+      if (hasted && !evened && player.fight === f && f.foes.size && !f.lose && !f.stunned) {
+        this.playerTurn(player, used && skills && skills.repeats(used.id) ? { ...used } : null);
       }
     }
 
@@ -459,6 +480,14 @@ class Combat {
     for (const [m, band] of [...f.foes.entries()]) {
       if (!player.fight) break; // the player fell
       if (m.target !== player || !this.monsters.has(m)) continue;
+      if (m.effects && m.effects.slowed) { // a mage's Slow: every other round, the first lost
+        if (!m.effects.slowed.acts) {
+          m.effects.slowed.acts = true;
+          player.send(`${fightName(m, true)} moves sluggishly.`);
+          continue;
+        }
+        m.effects.slowed.acts = false;
+      }
       if (band > 0) {
         if (m.effects && m.effects.frost > 0) { // Frost grip: it can't move closer
           player.send(`${fightName(m, true)} struggles against the frost.`);

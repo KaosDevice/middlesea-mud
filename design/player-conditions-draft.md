@@ -2,7 +2,8 @@
 
 Drafted 29 November 2026 from the user's request (notes 6.5,
 "Paralysis, slow and haste"). **All questions answered; the first piece
-(Use Poison, blade venom, Vesna's stall) built.**
+(Use Poison, blade venom, Vesna's stall) and the second (Slow, Haste,
+the swiftness draught) built.**
 Measured with `node sim/player-conditions.js 2000`.
 
 ## What the user asked

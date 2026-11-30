@@ -241,4 +241,7 @@ committed) or **committed** (with the commit).
   drafted (`design/player-conditions-draft.md`), measured, picks in the
   notes (6.5). "Yes, build it": the first piece (Use Poison, blade
   venom, Vesna's stall) **Committed** (the commit named "Use Poison: venom-coated weapons for rogues and scouts, and Vesna's stall").
-  Slow, Haste and the swiftness draught next; then the holds.
+- 29 Nov 2026. "build slow/haste piece please": Slow (mages 15), Haste
+  (mages 30, 900 bits) and the swiftness draught (10 moons, the
+  apothecary) **Committed** (the commit named "Slow and Haste for mages, and the swiftness draught"). The holds
+  next.

@@ -111,7 +111,7 @@ const HELP = [
   'get <item>, get all: pick things up. drop <item>: put it down.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
   'recover: once an hour, move your own corpse to West Square.',
-  'drink <potion>: drink a healing draught, remedy or antidote. In a fight it costs your attack that round.',
+  'drink <potion>: drink a healing draught, remedy, antidote or swiftness draught. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit, and cured of poison for a silver moon.',
   'roll: drop and roll to put out flames when you\'re burning. In a fight it costs your attack that round.',
   'stand: get up.',
@@ -360,10 +360,14 @@ class Game {
       // beforehand (Mage Armour, Blessing).
       if (player.effects) {
         player.effectClock = (player.effectClock || 0) + seconds;
+        const hasted = player.effects.haste > 0;
+        let ticked = false;
         while (player.effectClock >= R.ROUND_SOLO) {
           player.effectClock -= R.ROUND_SOLO;
           this.skills.tickRound(player);
+          ticked = true;
         }
+        if (hasted && ticked) this.sendStatus(player); // the status bar's "Hasted (n)" counts down
       }
       const max = pools(ch);
       const room = this.rooms[ch.room];
@@ -450,6 +454,7 @@ class Game {
       ...(ch.paralysis ? { paralyzed: ch.paralysis.rounds } : {}), // paralysis: rounds left
       ...(ch.slow ? { slowed: ch.slow.rounds } : {}), // slow: rounds left
       ...(this.usePoison.coated(player) ? { venomCoat: true } : {}), // your weapon is coated
+      ...(player.effects && player.effects.haste > 0 ? { hasted: player.effects.haste } : {}), // haste: rounds left
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
@@ -982,6 +987,7 @@ class Game {
       ...this.burning.scoreLines(ch),
       ...this.conditions.scoreLines(ch),
       ...this.usePoison.scoreLines(player),
+      ...(player.effects && player.effects.haste > 0 ? [`Hasted: two turns a round, ${player.effects.haste} round${player.effects.haste === 1 ? '' : 's'} left.`] : []),
     ];
     return player.send(lines.join('\n'));
   }

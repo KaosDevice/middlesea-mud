@@ -311,7 +311,7 @@ light: normal
 terrain: indoors
 exits: north=net-menders-street
 shop: Milena Kos's apothecary
-sells: common/healing-draught, common/antidote
+sells: common/healing-draught, common/antidote, common/swiftness-draught
 likes: thing
 refuses: weapon, armour, shield, ammo, bag
 description:

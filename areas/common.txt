@@ -302,6 +302,19 @@ description:
   leaves and vinegar. A paper label reads "For bites and stings. Drink
   it all."
 
+# Haste (design/player-conditions-draft.md, the second piece): sold at the
+# apothecary, 10 moons (the user's pick).
+item: swiftness-draught
+name: a swiftness draught
+kind: potion
+hastes: yes
+value: 10 moons
+keywords: swiftness, draught, potion
+description:
+  A tall, narrow bottle of something clear that fizzes when you tilt it,
+  sealed with red wax and a halfling's thumbprint. It smells of mint and
+  lightning.
+
 # Players' poisons (design/player-conditions-draft.md): sold at Vesna's
 # stall, only to rogues and scouts who know Use Poison. "apply venom".
 item: blade-venom
