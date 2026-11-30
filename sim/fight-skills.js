@@ -71,9 +71,23 @@ function fight(player, monsters, rng, opts = {}) {
     // bowDex - share of the Dexterity bonus a bow adds to damage (1 as
     // built; draft trial in sim/trim-ws.js, combat draft section 25).
     bowDex: 1,
+    // Priest and holy warrior trials (sim/priest-whatif.js, combat draft
+    // section 26), all as built by default:
+    // blessFree - Blessing doesn't use the round (cast as a free move).
+    // mendAt - Mend when below this share of Hits (0.5 as built; 0 = never).
+    // smiteFrom - the level priests get Smite (25 as built).
+    // smiteMult - Smite damage multiplier.
+    // holyPowerMult - Power pool multiplier for priests and holy warriors.
+    // holyDmg - extra damage on priests' and holy warriors' weapon blows.
+    // smiteReserve - Power the test priest keeps back when it Smites (a
+    //   tactic, not a rule: 4 as built, i.e. Smite with 10 or more).
+    // smiteCost - Smite's Power cost (6 as built).
+    blessFree: false, mendAt: 0.5, smiteFrom: 25, smiteMult: 1, holyPowerMult: 1, holyDmg: 0, smiteReserve: 4, smiteCost: 6,
     ...(opts.tune || {}),
   };
   if (p.cls === 'mage' && T.powerPerLevel) { p.maxPower += Math.floor(T.powerPerLevel * p.level); p.power = p.maxPower; }
+  const HOLY = p.cls === 'priest' || p.cls === 'holy warrior';
+  if (HOLY && T.holyPowerMult !== 1) { p.maxPower = Math.floor(p.maxPower * T.holyPowerMult); p.power = p.maxPower; }
   let lose = 0; // your turns lost to a critical miss (and picking up a dropped weapon)
   // On one of your missed weapon blows: a critical miss?
   const fumble = () => {
@@ -146,6 +160,11 @@ function fight(player, monsters, rng, opts = {}) {
   let poisonDeath = false;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
   const log = { rounds: 0, stuns: 0, spoiled: 0, crits: 0, zeroSaves: 0 };
+  // What each of your turns went on, and damage dealt by source
+  // (sim/priest-whatif.js). Counting only: it uses no dice.
+  const acts = {};
+  const tally = (k) => { acts[k] = (acts[k] || 0) + 1; };
+  const dealt = { weapon: 0, spell: 0 };
   const fx = { bless: 0, armour: 0, inspire: 0, stance: 0, evade: 0, kindle: 0, endure: 0, endureUsed: false };
   if (opts.precast && p.cls === 'priest') fx.bless = 6;
   if ((opts.precast || T.armourUp) && p.cls === 'mage') fx.armour = T.armourRounds;
@@ -170,12 +189,14 @@ function fight(player, monsters, rng, opts = {}) {
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? Math.floor(R.statBonus(p.s.dex) * T.bowDex) : R.statBonus(p.s.str);
     dmg += p.skillDmg;
+    if (HOLY) dmg += T.holyDmg;
     dmg = Math.floor(dmg * mult);
     const critExtra = ((weapon.crit && p.cls === 'rogue') ? weapon.crit : 0) + (extra.critExtra || 0);
     if (rng.pct(R.critChance(p.s.dex, critExtra))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
     if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
     if (target.fx.mark > 0) dmg += 2;
     target.hits -= Math.max(1, dmg - target.armourRed);
+    dealt.weapon += Math.max(1, dmg - target.armourRed);
     if (E && weapon === p.weapon) element(target);
     if (PP) poisonOn(target);
     return true;
@@ -203,7 +224,9 @@ function fight(player, monsters, rng, opts = {}) {
     const s = R.spellAtLevel(min, max, p.level);
     let dmg = rng.range(s.min, s.max) + (bonusStat ? R.statBonus(p.s[bonusStat]) : 0);
     if (p.cls === 'mage' && T.spellMult * mult !== 1) dmg = Math.floor(dmg * T.spellMult * mult);
+    if (p.cls !== 'mage' && mult !== 1) dmg = Math.floor(dmg * mult);
     target.hits -= Math.max(1, dmg - target.armourRed);
+    dealt.spell += Math.max(1, dmg - target.armourRed);
   }
 
   function offhand(t) {
@@ -245,6 +268,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (!T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && stam(5)) { p.stam -= 5; fx.evade = 3; }
     if (T.kindleFree && god === 'krakatal' && fx.kindle === 0 && t.dist <= 1 && power(4)) { p.power -= 4; fx.kindle = 5; }
     if (p.cls === 'scout' && has(35) && !t.fx.mark && stam(4)) { p.stam -= 4; t.fx.mark = 5; }
+    if (T.blessFree && (p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) { p.power -= 3; fx.bless = 6; }
 
     if (p.cls === 'mage') {
       if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; }
@@ -265,20 +289,20 @@ function fight(player, monsters, rng, opts = {}) {
     } else if (PH && (p.cls === 'priest' || (PH.hw && p.cls === 'holy warrior')) && t.dist === 0 && !(t.fx.held > 0) && (t.holdTries || 0) < PH.tries && power(PH.cost)) {
       p.power -= PH.cost; t.holdTries = (t.holdTries || 0) + 1;
       if (!rng.pct(PH.save)) t.fx.held = PH.rounds;
-    } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits / 2 && power(4)) {
-      p.power -= 4; casting = { kind: 'mend' };
-    } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) {
-      p.power -= 3; fx.bless = 6;
+    } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits * T.mendAt && power(4)) {
+      p.power -= 4; casting = { kind: 'mend' }; tally('mend');
+    } else if (!T.blessFree && (p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) {
+      p.power -= 3; fx.bless = 6; tally('bless');
     } else if ((p.cls === 'priest' || p.cls === 'holy warrior') && gift(t)) {
-      // the god's gift used the turn
+      tally('gift'); // the god's gift used the turn
     } else if (T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0 && !trickUsed && stam(3)) {
       // Dirty trick taking the round: once per fight, on reaching melee.
       p.stam -= 3; t.fx.trick = 4; trickUsed = true;
     } else if (T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && p.hits < p.maxHits * 0.7 && stam(5)) {
       // Evade taking the round: when hurt.
       p.stam -= 5; fx.evade = 4;
-    } else if (p.cls === 'priest' && has(25) && t.dist <= 1 && power(10)) {
-      p.power -= 6; casting = { kind: 'smite', target: t };
+    } else if (p.cls === 'priest' && has(T.smiteFrom) && t.dist <= 1 && power(T.smiteCost + T.smiteReserve)) {
+      p.power -= T.smiteCost; casting = { kind: 'smite', target: t }; tally('smite');
     } else if (w.firearm) {
       if (reloading) { reloadingNow = true; }
       else {
@@ -295,14 +319,15 @@ function fight(player, monsters, rng, opts = {}) {
       playerHits(t, w, mod, mult);
       if (quick && t.hits > 0 && stam(T.quickCost)) { p.stam -= T.quickCost; quickUsed = true; playerHits(t, w, (t.dist === 2 ? 10 : 0) + T.quickMod, 1); }
     } else if (t.dist > 0) {
-      t.dist--;
+      t.dist--; tally('close');
     } else if ((p.cls === 'warrior' || (p.cls === 'holy warrior' && has(15))) && !bashed && stam(7) && p.shield) {
       // Shield bash: uses the round; once per fight, on first reaching melee.
-      bashed = true;
+      bashed = true; tally('bash');
       p.stam -= 3;
       t.hits -= Math.max(1, rng.range(1, 3) - t.armourRed);
       if (t.hits > 0 && rng.pct(30)) t.fx.stunned = true;
     } else {
+      tally(HOLY && p.maxPower && p.power < 4 ? 'blow (no Power)' : 'blow');
       if (p.cls === 'priest' && fx.inspire === 0 && power(9)) { p.power -= 5; fx.inspire = 5; }
       let mod = 0, mult = 1;
       const extra = {};
@@ -401,7 +426,7 @@ function fight(player, monsters, rng, opts = {}) {
         if (FIRE === 1) spell(casting.target, 3, 8, 'int');
         else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
       }
-      if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi');
+      if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi', T.smiteMult);
       if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
       if (casting && casting.kind === 'mend') {
         const heal = R.spellAtLevel(4, 8, p.level);
@@ -453,6 +478,10 @@ function fight(player, monsters, rng, opts = {}) {
     lostTurns,
     frozenTimes: log.frozen || 0,
     poisonDeath,
+    // sim/priest-whatif.js: what your turns went on, and damage by source.
+    acts,
+    dealt,
+    powerLeft: p.maxPower ? p.power / p.maxPower : null,
   };
 }
 

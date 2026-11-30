@@ -121,8 +121,15 @@ there too.
   Trials so far (simulator only, all in section 25): Dex counts half,
   monsters growing faster from 20, warrior and scout trims, and gear
   adding at most +2 Dex. The Dex gear cap flattens the late climb best
-  without touching level 15, but drops priests' even fights. No fix
-  chosen yet; nothing in the game changed.
+  without touching level 15, but drops priests' even fights. **Section
+  26:** the priests' dip at 25 is mostly the test priest Smiting until
+  it runs out of Power (Smite as built is worse than a weapon blow with
+  Divine Inspiration; only x1.5 damage makes it worth casting); a red
+  monster's step (+20 Hits, +5 Attack and Defence) shrinks with level,
+  so no class can meet "about 95 even, under 20 red" late on; the Dex
+  cap plus a level gap of about 3% puts warriors and scouts near every
+  goal, leaving rogues, priests and holy warriors weak on yellow and
+  mages strong at 15-25. No fix chosen yet; nothing in the game changed.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -340,6 +347,9 @@ there too.
     `node sim/class-growth.js` no-dice breakdown of each class against
     a monster N levels up; `node sim/growth-whatif.js` takes one source
     of growth away at a time (Dex, armour, Heavy blow, weapon);
+    `node sim/priest-whatif.js` priests and holy warriors: where their
+    turns go, one lift at a time, Power kept back before Smiting, and
+    Smite cost and damage (`--part=1` to `4`);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

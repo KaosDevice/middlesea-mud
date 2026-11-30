@@ -984,3 +984,286 @@ monster growth and the warrior trims brings warriors near the red goal
 40. Monster growth is too hard on priests and holy warriors. What's
 left after the cap: scouts still beat red 49-67% at 40; priests and holy
 warriors need lifting on even fights; rogues are still weak early.
+
+## 26. What holds priests and holy warriors back (30 November 2026)
+
+The user: "continue combat balancing". Asked 30 November 2026, with the
+Dex gear cap as the working base, what to try next; the user picked:
+"Find what holds priests" (measurement only: why priests and holy
+warriors fall short on even fights, then fixes aimed at the real cause).
+
+New tool: `sim/priest-whatif.js` (part 1: where the turns go; part 2: one
+lift at a time). New switches in `sim/fight-skills.js` (blessFree,
+mendAt, smiteFrom, smiteMult, holyPowerMult, holyDmg) are all off by
+default; both fingerprints unchanged, 512 tests pass.
+
+**Where the turns go** (`node sim/priest-whatif.js 2000 12345 --part=1`;
+even fights, Dex gear cap +2). Damage a round is weapon + spell; Power
+"dry" = under 4 Power left when the fight ends:
+
+| Class | Level | Win % | Rounds | Damage a round | Power dry % | Top turns (% of turns) |
+|---|---|---|---|---|---|---|
+| Priest (Praxas) | 15 | 92 | 11.0 | 7.1 + 0 | 11 | blow 59, Mend 11, Bless 9 |
+| Priest (Praxas) | 25 | 77 | 13.7 | 2.9 + 5.4 | 74 | Smite 42, blow with no Power 21, blow 16 |
+| Priest (Praxas) | 40 | 86 | 15.4 | 2.5 + 8.9 | 49 | Smite 54, blow 12, blow with no Power 10 |
+| Priest (Krakatal) | 25 | 66 | 13.8 | 3.9 + 3.9 | 89 | Smite 33, blow with no Power 28, blow 15 |
+| Priest (Ilomadar) | 25 | 68 | 15.0 | 2.8 + 4.3 | 71 | Smite 37, blow with no Power 20, blow 16 |
+| Holy warrior (Krakatal) | 35 | 84 | 13.2 | 12.1 + 0 | 60 | blow 41, Bless 18, Mend 13 |
+| Holy warrior (Praxas) | 40 | 95 | 13.1 | 14.4 + 0 | 15 | blow 54, Bless 18, Mend 10 |
+| Warrior (for comparison) | 25 / 40 | 97 / 99 | 9.0 / 8.6 | 14.0 / 22.4 | - | blow 78 |
+
+Hit chances are not the problem: priests hit even monsters 80-88% and
+are hit 32-48%, close to the warrior. Holy warriors hit 74-76% (no
+Dexterity raises).
+
+**One lift at a time** (`--part=2`, the same dice for every line). Win %
+even / yellow / red:
+
+| Class | Lift | Level 15 | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|---|---|
+| Priest (Ilomadar) | cap (the base) | 89/48/8 | 66/21/4 | 71/35/11 | 79/49/22 |
+| | no cap (today) | 89/48/8 | 77/32/8 | 88/61/29 | 95/78/57 |
+| | free Bless | 93/56/13 | 69/24/5 | 74/42/14 | 80/54/28 |
+| | Mend at 1/3 | 86/42/7 | 61/18/4 | 62/30/11 | 72/41/18 |
+| | Power x1.5 | 90/50/11 | 76/30/8 | 73/40/13 | 80/52/30 |
+| | armour 4 + level | 95/62/13 | 78/33/9 | 80/48/17 | 89/66/36 |
+| | +2 damage | 95/64/23 | 74/28/7 | 73/39/15 | 81/52/28 |
+| | Smite at 15 | 78/30/4 | 66/21/4 | 71/35/11 | 79/49/22 |
+| | Smite x1.5 | 89/48/8 | 86/49/22 | 86/63/33 | 91/71/53 |
+| Priest (Krakatal) | cap | 95/61/22 | 66/20/5 | 69/35/13 | 76/43/18 |
+| | no cap | 95/61/22 | 76/30/8 | 86/62/32 | 94/77/50 |
+| | free Bless | 96/69/27 | 71/24/6 | 74/42/15 | 80/48/23 |
+| | Mend at 1/3 | 94/60/22 | 61/18/3 | 65/33/11 | 67/36/16 |
+| | Power x1.5 | 95/63/23 | 77/32/9 | 73/41/13 | 80/52/28 |
+| | armour 4 + level | 97/72/30 | 77/31/7 | 80/46/18 | 86/58/29 |
+| | +2 damage | 97/73/36 | 74/29/7 | 75/41/17 | 79/49/25 |
+| | Smite at 15 | 65/18/2 | 66/20/5 | 69/35/13 | 76/43/18 |
+| | Smite x1.5 | 95/61/22 | 84/43/21 | 85/61/35 | 90/69/49 |
+| Priest (Praxas) | cap | 91/50/8 | 77/33/9 | 79/45/17 | 86/56/31 |
+| | no cap | 91/50/8 | 86/45/16 | 92/68/40 | 97/84/66 |
+| | free Bless | 94/62/13 | 82/39/12 | 83/51/21 | 90/65/37 |
+| | Mend at 1/3 | 89/48/8 | 74/32/8 | 73/38/13 | 80/51/25 |
+| | Power x1.5 | 91/54/12 | 85/45/17 | 83/51/22 | 88/63/41 |
+| | armour 4 + level | 96/65/13 | 86/47/13 | 86/56/23 | 94/74/45 |
+| | +2 damage | 97/70/27 | 83/45/16 | 83/52/21 | 89/62/35 |
+| | Smite at 15 | 84/34/4 | 77/33/9 | 79/45/17 | 86/56/31 |
+| | Smite x1.5 | 91/50/8 | 94/72/46 | 95/78/53 | 97/85/69 |
+| Holy warrior (Ilomadar) | cap (same as no cap) | 91/51/17 | 92/58/31 | 83/55/28 | 90/73/50 |
+| | free Bless | 91/51/17 | 92/58/31 | 91/69/43 | 95/82/66 |
+| | Mend at 1/3 | 91/51/17 | 90/52/26 | 79/47/22 | 87/63/39 |
+| | Power x1.5 | 91/51/17 | 91/58/33 | 85/57/26 | 91/72/52 |
+| | +2 damage | 95/67/31 | 93/66/40 | 87/59/33 | 92/75/56 |
+| Holy warrior (Krakatal) | cap (same as no cap) | 92/54/21 | 92/61/35 | 83/55/27 | 92/72/49 |
+| | free Bless | 92/54/21 | 92/61/35 | 92/71/46 | 96/83/67 |
+| | Mend at 1/3 | 92/54/21 | 91/58/29 | 80/46/23 | 88/65/44 |
+| | Power x1.5 | 92/54/21 | 92/63/36 | 87/58/30 | 92/74/51 |
+| | +2 damage | 96/65/35 | 94/68/40 | 86/60/34 | 93/76/55 |
+| Holy warrior (Praxas) | cap (same as no cap) | 92/52/16 | 93/58/35 | 92/65/39 | 94/81/59 |
+| | free Bless | 92/52/16 | 93/58/35 | 92/71/45 | 95/85/69 |
+| | Mend at 1/3 (*) | 92/52/16 | 90/54/28 | 88/60/33 | 93/74/52 |
+| | Power x1.5 | 92/52/16 | 93/62/35 | 91/67/40 | 94/81/62 |
+| | +2 damage | 96/66/30 | 94/69/43 | 94/70/47 | 97/85/67 |
+
+(*) Run by a subagent, which mistyped this one row and then gave the
+corrected row, used here.
+
+Claude's reading:
+- **Priests: the drop at 25 is Smite and Power.** From level 25 the test
+  priest spends a third to half of its turns on Smite, and by the end of
+  an even fight 49-89% have run out of Power. With no Power there's no
+  Divine Inspiration (its extra blow), so weapon damage falls from about
+  7-10 a round at 15 to about 3, and there's no Mend. Fights last 14-17
+  rounds against the warrior's 9. Smite earlier makes it worse; Smite
+  x1.5 is the only lift that reaches the even-fight goal for Praxas
+  (94-97) but it overshoots red (46-69) and still leaves Ilomadar and
+  Krakatal at 84-91 even.
+- Part of this may be the test priest's tactics (Claude's sim choices,
+  not game rules): it Smites whenever it has 10 Power, leaving little for
+  Mend and Inspiration. A real player might hold Power back.
+- **Holy warriors are close.** Even fights 91-95 except a dip at 35 for
+  Ilomadar and Krakatal (83-84), where Blessing arrives and takes 18% of
+  their turns. Free Blessing fixes 35 (91-92) but raises red at 40 to
+  66-69.
+- **Red fights at 40 are above the goal for every class here** (priests
+  22-31 with the cap, holy warriors 49-59), so lifting even fights will
+  push red further up. Their fights are long and swingy, so even and red
+  results move together.
+
+**Asked 30 November 2026, what to try next; the user picked:**
+1. Priests: "Smarter priest tactics" (change only the test priest's
+   play: Smite only while enough Power is kept back for Mend and
+   Inspiration; try a few reserves).
+2. Holy warriors: "Leave for now" (fix priests first).
+
+**Power kept back before Smiting, measured** (`node sim/priest-whatif.js
+2000 12345 --part=3`; tactics only, the new `smiteReserve` switch, 4 as
+built; the same dice for every line, and the "as built" lines match part
+2's). Win % even / yellow / red, then even fights' rounds:
+
+| Priest | Reserve | Level 15 | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|---|---|
+| Ilomadar | 4 (as built) | 89/48/8, 10.1 | 66/21/4, 15.1 | 71/35/11, 15.7 | 79/49/22, 16.5 |
+| | 13 | same | 80/32/10, 13.1 | 78/43/16, 14.7 | 84/57/30, 15.2 |
+| | 25 | same | 85/40/13, 12.5 | 83/50/20, 14.2 | 87/61/40, 14.3 |
+| | never Smite | same | 89/53/19, 11.3 | 88/59/30, 11.5 | 91/72/47, 11.4 |
+| Krakatal | 4 (as built) | 95/61/22, 7.6 | 66/20/5, 13.8 | 69/35/13, 14.3 | 76/43/18, 15.2 |
+| | 13 | same | 65/24/5, 13.8 | 80/54/22, 12.9 | 85/61/34, 13.4 |
+| | 25 | same | 85/44/18, 11.2 | 82/52/22, 12.7 | 86/64/38, 13.1 |
+| | never Smite | same | 93/61/30, 9.3 | 90/70/40, 10.1 | 93/78/57, 10.0 |
+| Praxas | 4 (as built) | 91/50/8, 11.0 | 77/33/9, 13.8 | 79/45/17, 15.0 | 86/56/31, 15.5 |
+| | 13 | same | 87/47/18, 11.9 | 87/60/25, 13.3 | 91/71/41, 13.6 |
+| | 25 | same | 92/58/27, 11.2 | 89/60/29, 13.0 | 92/75/52, 12.8 |
+| | never Smite | same | 91/52/20, 12.3 | 90/65/33, 12.7 | 92/76/55, 12.3 |
+
+(Reserves 9 and 17 fall between their neighbours; full output from the
+command.) With no Smite, 0-6% of even fights end with no Power, against
+50-88% as built.
+
+Claude's reading:
+- **Most of the priests' dip at 25 is how the test priest plays.** A
+  priest that never Smites wins 89-93% of even fights at 25-40 (as built
+  66-86%), in 9-12 rounds instead of 14-17. Smite as built is a worse
+  use of a turn and Power than a weapon blow with Divine Inspiration
+  (5 Power for an extra blow over 5 rounds) and Mend held in reserve.
+- So **Smite is a trap as built**: a player who uses it on single foes
+  does worse than one who doesn't. That's a rules question (Smite's cost
+  or damage), separate from the test priest's tactics.
+- Even with the better play, priests are still a little under the even
+  goal (88-93 against about 95), and red rises above the goal at 35-40
+  (30-57 against under 20): the same long, swingy fights seen for holy
+  warriors.
+
+**Asked 30 November 2026, what next; the user picked:** "Make Smite worth
+it" (Smite cheaper, 6 to 4 Power, and/or stronger, x1.25 or x1.5, with
+the test priest keeping Power back for Mend and Inspiration; simulator
+only).
+
+**Smite trials, measured** (`node sim/priest-whatif.js 2000 12345
+--part=4`; new `smiteCost` switch, 6 as built; the same dice for every
+line; the as-built, reserve-13 and never-Smite lines match part 3). Win %
+even / yellow / red at levels 25 / 35 / 40 (Smite starts at 25), Power
+kept back 13 unless shown:
+
+| Smite | Ilomadar | Krakatal | Praxas |
+|---|---|---|---|
+| As built (cost 6, x1, keep 4) | 66/21/4, 71/35/11, 79/49/22 | 66/20/5, 69/35/13, 76/43/18 | 77/33/9, 79/45/17, 86/56/31 |
+| Cost 6, x1 | 80/32/10, 78/43/16, 84/57/30 | 65/24/5, 80/54/22, 85/61/34 | 87/47/18, 87/60/25, 91/71/41 |
+| Cost 4, x1 | 80/36/11, 76/45/16, 81/57/34 | 81/41/16, 78/45/19, 82/59/34 | 89/52/21, 85/54/26, 90/69/45 |
+| Cost 6, x1.25 | 85/44/17, 83/55/25, 88/67/43 | 76/35/12, 84/59/31, 90/69/47 | 92/62/32, 93/70/43, 94/79/59 |
+| Cost 4, x1.25 | 87/47/21, 82/53/27, 87/67/45 | 87/47/23, 82/56/29, 88/67/46 | 94/66/38, 91/70/42, 92/77/59 |
+| Cost 6, x1.5 | 88/52/28, 87/64/38, 91/75/54 | 84/46/22, 88/67/43, 91/73/57 | 95/76/50, 95/82/56, 97/86/72 |
+| Cost 4, x1.5 | 89/56/30, 87/63/38, 91/73/56 | 90/57/33, 87/67/38, 92/74/55 | 97/78/56, 95/80/59, 97/86/71 |
+| Never Smite | 89/53/19, 88/59/30, 91/72/47 | 93/61/30, 90/70/40, 93/78/57 | 91/52/20, 90/65/33, 92/76/55 |
+
+Keeping only 4 Power back is worse in every line (full output from the
+command). With x1.5, even fights last 8-11 rounds (as built 14-17).
+
+Claude's reading:
+- **Damage matters, cost hardly does.** Cost 4 alone barely moves
+  anything; x1.5 makes Smite about as good as not casting it for
+  Ilomadar and Krakatal, and better for Praxas.
+- **No Smite change gets Ilomadar and Krakatal to the even goal.** Their
+  best is 88-93 (never Smiting, or x1.5), so the rest of their gap isn't
+  Smite. Praxas reaches 95-97 with x1.5, thanks to Rebuke.
+- **Even and red move together.** Every line that lifts even fights
+  lifts red ones more: Praxas with x1.5 beats red 50-72% (goal under
+  20). Warriors with the cap show the same shape (25: 97/75/51). Hitting
+  "about 95 even and under 20 red" at once may not be possible for
+  priests without changing how much tougher a red monster is (not yet
+  measured).
+
+**Asked 30 November 2026, what next; the user picked:** "Measure even vs
+red gap" (why even and red results move together for every class: how
+much tougher a red monster really is, no dice, before picking a Smite
+number).
+
+**Even against red, no dice** (`node sim/class-growth.js 0`, then `3` and
+`5`; tuned character, weapon blows only, Dex uncapped). "Race" = rounds
+you'd last / rounds you need to kill it. Red's race as a share of
+even's:
+
+| Class | Level 15 | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|---|
+| Warrior (race even → red) | 2.08 → 0.75 (36%) | 2.39 → 1.03 (43%) | 2.59 → 1.25 (48%) | 3.39 → 1.71 (50%) |
+| Holy warrior | 1.61 → 0.58 (36%) | 1.55 → 0.67 (43%) | 1.37 → 0.66 (48%) | 1.59 → 0.82 (52%) |
+| Scout | 1.17 → 0.46 (39%) | 1.28 → 0.62 (48%) | 1.32 → 0.73 (55%) | 1.56 → 0.90 (58%) |
+| Rogue | 1.16 → 0.40 (34%) | 1.54 → 0.69 (45%) | 1.77 → 0.91 (51%) | 2.12 → 1.13 (53%) |
+
+Why the red step shrinks with level:
+- **Hits:** a monster has 16 + 4 x level Hits, so 5 levels up is always
+  +20 Hits: +26% at level 15, +17% at 25, +11% at 40.
+- **Hit chances:** 5 levels up is always +5 Attack and Defence (10% each
+  way), whatever the level. Scouts and rogues already hit 95% (the cap)
+  at 35-40, so red's extra Defence does nothing to them.
+- Monster damage grows a little (about +1 to +2 a blow).
+
+Claude's reading: the goals (about 95 even, under 20 red) need red to be
+about three times harder than even in race terms (a share of about 35%,
+as at level 15, where warriors sit near the goals: 97/70/34). By 40 red
+is only about twice as hard (50-58%), so **no class can meet both goals
+late on** with today's monster steps, whatever is done to the class.
+This is the high-level runaway seen in sections 24-25 from another side.
+Two rule ideas follow from it (not yet tried together):
+- the level-gap rule from section 24 (a monster above you hits more and
+  is harder to hit, N% a level), which widens the red step without
+  touching even fights; it was set aside because the classes were far
+  apart, but the Dex gear cap has narrowed that;
+- monster Hits growing faster than 4 a level, or 5 levels up adding a
+  share of Hits rather than a flat 20 (this changes even fights too).
+
+**Asked 30 November 2026, what to try next; the user picked:** "Dex cap +
+level gap" (every class with the Dex gear cap plus the level-gap rule at
+2, 3 and 4% a level; simulator only).
+
+**Dex cap + level gap, measured** (`node sim/gear-classes.js 2000 12345
+--only=tuned --dexgear=2 --gap=N`; gap 0 matches the cap results above).
+The gap only touches monsters above you, so green and even fights and
+even fights' Hits lost and rounds don't change. Even, then yellow / red
+at gap 0 / 2 / 3 / 4:
+
+| Class | Level | Even | Yellow, gap 0 / 2 / 3 / 4 | Red, gap 0 / 2 / 3 / 4 |
+|---|---|---|---|---|
+| Warrior | 15 | 97 | 69 / 54 / 45 / 36 | 32 / 11 / 5 / 2 |
+| | 25 | 97 | 75 / 60 / 49 / 40 | 51 / 21 / 11 / 5 |
+| | 35 | 98 | 87 / 71 / 64 / 55 | 64 / 30 / 19 / 10 |
+| | 40 | 99 | 93 / 84 / 79 / 72 | 82 / 55 / 38 / 26 |
+| Scout | 15 | 96 | 70 / 60 / 50 / 41 | 30 / 11 / 4 / 2 |
+| | 25 | 95 | 75 / 66 / 63 / 54 | 46 / 26 / 14 / 7 |
+| | 35 | 95 | 80 / 75 / 71 / 64 | 59 / 37 / 24 / 14 |
+| | 40 | 95 | 82 / 76 / 72 / 69 | 67 / 49 / 34 / 22 |
+| Rogue | 15 | 79 | 32 / 15 / 11 / 5 | 3 / 0 / 0 / 0 |
+| | 25 | 84 | 44 / 25 / 18 / 11 | 15 / 3 / 1 / 0 |
+| | 35 | 88 | 61 / 43 / 32 / 24 | 36 / 10 / 4 / 1 |
+| | 40 | 91 | 72 / 55 / 47 / 34 | 51 / 20 / 11 / 4 |
+| Mage | 15 | 99 | 90 / 88 / 86 / 85 | 51 / 41 / 37 / 34 |
+| | 25 | 100 | 93 / 90 / 87 / 87 | 73 / 63 / 52 / 45 |
+| | 35 | 92 | 68 / 61 / 55 / 52 | 38 / 25 / 18 / 11 |
+| | 40 | 90 | 70 / 59 / 55 / 49 | 43 / 28 / 20 / 14 |
+| Priest (Ilomadar) | 15 / 25 / 35 / 40 | 90 / 65 / 70 / 77 | 46-22-34-47 → gap 3: 19 / 6 / 12 / 21 | 9-4-11-22 → gap 3: 0 / 0 / 1 / 2 |
+| Priest (Krakatal) | 15 / 25 / 35 / 40 | 94 / 66 / 69 / 77 | 62-20-38-44 → gap 3: 35 / 5 / 15 / 18 | 21-4-13-20 → gap 3: 2 / 0 / 2 / 1 |
+| Priest (Praxas) | 15 / 25 / 35 / 40 | 91 / 79 / 80 / 84 | 51-32-46-59 → gap 3: 23 / 13 / 22 / 31 | 8-9-16-32 → gap 3: 0 / 1 / 1 / 4 |
+| Holy warrior (Ilomadar) | 15 / 25 / 35 / 40 | 92 / 91 / 84 / 92 | 51-59-53-70 → gap 3: 21 / 30 / 26 / 41 | 20-31-27-50 → gap 3: 2 / 3 / 3 / 8 |
+| Holy warrior (Krakatal) | 15 / 25 / 35 / 40 | 91 / 93 / 83 / 92 | 54-61-54-73 → gap 3: 27 / 34 / 27 / 44 | 21-33-26-50 → gap 3: 3 / 4 / 2 / 9 |
+| Holy warrior (Praxas) | 15 / 25 / 35 / 40 | 93 / 93 / 91 / 95 | 52-62-66-81 → gap 3: 23 / 32 / 36 / 55 | 16-33-39-62 → gap 3: 2 / 3 / 5 / 15 |
+
+(Priest and holy warrior rows give gap 0 at the four levels, then gap 3;
+gaps 2 and 4 are in the command's output. The priests here use the
+as-built Smite tactics: part 3 above showed better play lifts their even
+fights at 25-40 to about 89-93.)
+
+Claude's reading:
+- **The cap plus a gap of about 3% puts warriors and scouts near every
+  goal at every level** (even 95-99, yellow 45-79, red 4-24), except red
+  at level 40 (34-38). That's the slope problem largely solved.
+- **But it leaves the other classes too weak on yellow monsters:**
+  rogues 11-47, priests 5-31, holy warriors 21-55 (goal about 65). They
+  also sit below the even goal (rogues 79-91, priests 65-84 as built,
+  holy warriors 83-95).
+- **Mages stay strong at 15-25** (yellow 86-87, red 37-52 at gap 3).
+- So with the cap and a gap as the base, what's left is class by class:
+  lift rogues, priests and holy warriors, and trim mages at 15-25.
+
+**Open (30 November 2026):** whether to take the Dex cap plus a gap
+(and which size) as the working base, and which class to work on next.
+Not yet answered.
+
