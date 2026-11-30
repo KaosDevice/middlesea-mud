@@ -1263,7 +1263,174 @@ Claude's reading:
 - So with the cap and a gap as the base, what's left is class by class:
   lift rogues, priests and holy warriors, and trim mages at 15-25.
 
-**Open (30 November 2026):** whether to take the Dex cap plus a gap
-(and which size) as the working base, and which class to work on next.
-Not yet answered.
+**Asked 30 November 2026, the base and the first class; the user
+picked:** "Dex cap + gap 3%" (gear adds at most +2 Dex, monsters above
+you 3% harder a level) as the working base for class-by-class trials,
+and "Rogues" first. Simulator only; nothing in the game changed.
 
+
+## 27. What holds rogues back (30 November 2026)
+
+Simulator only; nothing in the game changed. The base is the user's pick
+above: the tuned test character, gear adds at most +2 Dex, level gap 3%
+a level. New tool `node sim/rogue-whatif.js 2000 12345 --part=1` to `4`
+(new switches in `sim/fight-skills.js`, all as built by default: both
+fingerprints unchanged). Goals: about 95 even, about 65 yellow, under 20
+red.
+
+**Part 1, where the fights go** (even, then yellow; damage a round is
+main hand + off hand):
+
+| Class | Level | Win even / yellow | Rounds (even) | Hits lost in even wins | Damage a round (even) | Hit you→it / it→you (even) | Hits, armour cut |
+|---|---|---|---|---|---|---|---|
+| Rogue | 15 | 80 / 10 | 9.6 | 66% | 4.8 + 3.0 = 7.8 | 92 / 50 | 43, 2 |
+| | 25 | 85 / 19 | 10.3 | 60% | 7.1 + 4.2 = 11.3 | 95 / 46 | 59, 4 |
+| | 35 | 88 / 31 | 9.4 | 57% | 11.1 + 5.8 = 16.9 | 95 / 44 | 76, 5 |
+| | 40 | 91 / 46 | 9.3 | 51% | 12.4 + 7.1 = 19.5 | 95 / 40 | 84, 6 |
+| Scout | 15 | 96 / 52 | 7.7 | 51% | 10.5 | 92 / 50 | 42, 2 |
+| | 40 | 95 / 72 | 8.2 | 51% | 22.7 | 95 / 40 | 83, 6 |
+| Warrior | 15 | 97 / 44 | 8.9 | 48% | 9.2 | 84 / 48 | 48, 4 |
+| | 40 | 100 / 77 | 8.6 | 40% | 22.4 | 92 / 40 | 90, 11 |
+
+Rogues' turns: blows 61-79%, closing in about 10%, Dirty trick 10-12%
+at 15, Evade 11-18% from 25.
+
+**Part 2, what rogues already have but the balance runs leave out**
+(the test rogue's play only, no rule change):
+
+| Variant | L15 | L25 | L35 | L40 |
+|---|---|---|---|---|
+| base | 80/9/0 | 83/18/1 | 88/35/4 | 90/44/10 |
+| venom (coated before the fight, as built) | 87/19/0 | 90/28/2 | 91/42/7 | 94/56/14 |
+| hidden (every fight opened from hiding) | 87/19/0 | 90/29/3 | 93/47/10 | 95/58/19 |
+| venom + hidden | 92/30/1 | 93/39/5 | 95/54/15 | 96/68/26 |
+
+**Part 3, the test rogue's tactics** (no rule change):
+
+| Variant | L15 | L25 | L35 | L40 |
+|---|---|---|---|---|
+| as built | 80/9/0 | 83/18/1 | 88/35/4 | 90/44/10 |
+| Dirty trick never | 82/12/0 | 84/20/1 | 89/37/5 | 92/49/11 |
+| Dirty trick renewed when it runs out | 70/6/0 | 76/10/0 | 82/20/1 | 88/34/4 |
+| Evade never | 80/9/0 | 89/25/1 | 92/45/7 | 93/58/17 |
+| Evade at half Hits | 80/9/0 | 83/18/1 | 89/36/4 | 92/46/10 |
+| Evade whenever it runs out | 80/9/0 | 83/15/1 | 87/31/4 | 90/43/9 |
+| no Precise strike | 80/9/0 | 83/18/1 | 85/26/2 | 88/39/7 |
+
+**Part 4, small rule lifts, one at a time:**
+
+| Variant | L15 | L25 | L35 | L40 |
+|---|---|---|---|---|
+| as built | 80/9/0 | 83/18/1 | 88/35/4 | 90/44/10 |
+| Dirty trick 15% | 83/11/0 | 86/19/1 | 90/38/5 | 93/50/13 |
+| Evade 15% | 80/9/0 | 86/21/1 | 92/42/6 | 93/53/13 |
+| both 15% | 83/11/0 | 90/25/2 | 95/44/7 | 95/57/15 |
+| neither takes your round (10%) | 91/24/0 | 99/65/17 | 99/80/36 | 100/88/52 |
+| off hand adds full Strength bonus | 85/13/0 | 87/23/2 | 91/41/7 | 93/52/14 |
+| off hand -10% to hit (not -20%) | 83/14/0 | 86/23/1 | 89/37/5 | 92/50/13 |
+| dagger critical chance +10 (not +5) | 81/11/0 | 83/20/1 | 89/37/5 | 92/46/12 |
+| +1 Hit every 2 levels | 89/17/0 | 93/30/2 | 96/49/10 | 97/67/22 |
+| priests' armour (4 + 3/4 of the level) | 86/16/0 | 88/22/1 | 93/41/6 | 95/55/14 |
+
+Claude's reading:
+- **Rogues hit as often as scouts but deal less damage a round** (74%
+  of a scout's at 15, 86% at 40), so their fights last 1-2 rounds
+  longer, and they lose more Hits winning (51-66% against 40-51%).
+- **The rogue is shown short in the balance runs:** venom and hiding,
+  which rogues already have, each lift yellow by about 10 points; both
+  together lift even fights to 92-96 and yellow to 30-68. How often a
+  player really coats a blade or opens from hiding hasn't been played.
+- **Evade as built costs more than it gives:** a round spent for 10%
+  less chance to be hit. Never using it is better at every level from
+  25 (yellow +7 to +14). Dirty trick once a fight about breaks even;
+  using it again whenever it runs out is clearly worse.
+- **No single small lift reaches the yellow goal before 40.** The
+  strongest is more Hits (+1 every 2 levels: yellow +8 to +23, red 22
+  at 40). Freeing both skills from taking the round overshoots badly
+  (red 36-52 at 35-40).
+- Level 15 stays weakest in every trial (yellow 9-30).
+
+**Asked 30 November 2026, rogues' next step; the user picked:** "New
+play base, then lifts": the test rogue coats its blade with venom and
+never Evades (both play only), with hiding kept as its own column; then
+the strongest rule lifts on top, alone and in pairs. Simulator only.
+
+**Part 5, the new play base plus lifts** (`node sim/rogue-whatif.js
+2000 12345 --part=5`; the base coats with venom and never Evades).
+Fights started seen, then every fight opened from hiding:
+
+| Variant | L15 | L25 | L35 | L40 | Hidden: L15 | L25 | L35 | L40 |
+|---|---|---|---|---|---|---|---|---|
+| as built | 80/9/0 | 83/18/1 | 88/35/4 | 90/44/10 | 87/19/0 | 90/29/3 | 93/47/10 | 95/58/19 |
+| new play base | 87/19/0 | 93/35/4 | 94/53/13 | 96/64/22 | 92/30/1 | 96/46/8 | 97/66/24 | 98/78/38 |
+| +1 Hit / 2 levels | 95/30/1 | 98/52/8 | 99/71/24 | 99/83/40 | 97/44/2 | 99/68/17 | 99/83/40 | 100/90/58 |
+| +1 Hit / 3 levels | 94/27/0 | 97/47/7 | 98/64/19 | 99/78/34 | 95/41/2 | 98/65/14 | 99/80/33 | 100/88/52 |
+| +1 Hit / 4 levels | 91/24/0 | 96/45/5 | 97/62/15 | 98/76/33 | 94/37/1 | 98/59/13 | 98/77/30 | 99/86/49 |
+| priests' armour | 93/25/0 | 96/41/4 | 97/62/15 | 98/71/29 | 95/39/1 | 98/55/10 | 99/77/30 | 99/83/47 |
+| off hand full Str | 91/22/1 | 94/43/6 | 95/57/18 | 97/69/30 | 94/35/1 | 97/56/12 | 98/72/31 | 98/81/45 |
+| off hand -10% | 90/23/1 | 94/42/6 | 95/56/15 | 96/67/28 | 94/35/2 | 96/54/10 | 97/71/28 | 98/80/42 |
+| Dirty trick 15% | 89/20/0 | 94/38/5 | 96/56/13 | 96/67/26 | 94/31/1 | 97/53/11 | 98/68/26 | 98/80/41 |
+| Hit/3 + full Str | 94/34/1 | 97/57/11 | 98/72/26 | 99/83/45 | 97/46/3 | 99/70/20 | 99/85/40 | 99/90/60 |
+| Hit/3 + priests' armour | 97/34/1 | 98/54/9 | 99/75/26 | 99/85/42 | 98/48/2 | 99/69/17 | 100/86/43 | 100/91/58 |
+| Hit/4 + full Str | 93/31/1 | 97/55/9 | 98/68/23 | 99/81/39 | 96/43/3 | 99/67/17 | 99/81/38 | 99/89/56 |
+| armour + full Str | 94/33/1 | 96/49/8 | 98/68/22 | 99/78/37 | 97/44/2 | 98/62/15 | 99/81/39 | 99/87/52 |
+
+Claude's reading:
+- **Played well, rogues are already about right from 35** (seen: yellow
+  53-64, red 13-22), with no rule change. What's left is levels 15-25:
+  even 87-93, yellow 19-35.
+- **Every lift that helps 15-25 overshoots at 35-40**, because each one
+  grows with level (Hits per level, armour per level, Strength bonus).
+  Opened from hiding, even the play base alone is over the red goal at
+  35-40 (24-38).
+- For comparison, with the same base (gap 3%) warriors get 45-50 and
+  scouts 50-63 on yellow at 15-25 (section 26), so the yellow goal of
+  65 isn't met by any class at 15.
+- Not yet tried: a lift that doesn't grow with level (a flat number of
+  Hits, or something that fades by 35).
+
+**Asked 30 November 2026, rogues' next step; the user picked:** "Try
+early-only lifts": on the new play base, a flat +4, +8 or +12 Hits, and
+a bonus that fades out by level 35, seen and hidden. Simulator only.
+
+**Part 6, early-only lifts** (`node sim/rogue-whatif.js 2000 12345
+--part=6`, on the new play base). "Fading" = N x (35 - level) / 20
+extra Hits: +16 fading is +16 at 15, +8 at 25, none from 35.
+
+| Variant | L15 | L25 | L35 | L40 | Hidden: L15 | L25 | L35 | L40 |
+|---|---|---|---|---|---|---|---|---|
+| new play base | 87/19/0 | 93/35/4 | 94/53/13 | 96/64/22 | 92/30/1 | 96/46/8 | 97/66/24 | 98/78/38 |
+| flat +4 Hits | 92/25/1 | 96/41/5 | 95/55/14 | 97/68/26 | 95/38/1 | 98/56/10 | 98/71/25 | 99/79/43 |
+| flat +8 Hits | 96/30/1 | 97/47/7 | 97/62/15 | 98/74/30 | 97/44/3 | 98/65/14 | 98/77/30 | 99/83/46 |
+| flat +12 Hits | 97/38/1 | 98/52/8 | 98/66/19 | 99/76/33 | 98/50/4 | 99/68/17 | 99/79/33 | 100/86/51 |
+| +12 fading by 35 | 97/38/1 | 96/45/5 | 94/53/13 | 96/64/22 | 98/50/4 | 98/59/13 | 97/66/24 | 98/78/38 |
+| +16 fading by 35 | 98/45/2 | 97/47/7 | 94/53/13 | 96/64/22 | 99/58/4 | 98/65/14 | 97/66/24 | 98/78/38 |
+
+Claude's reading:
+- **A flat +8 Hits** lifts even fights to 96-98 and yellow at 15-25 to
+  30-47, but still nudges level 40 up (red 30 seen, against 22).
+- **+16 fading by 35** gives the same early lift or more (seen: 98/45/2
+  at 15, 97/47/7 at 25) and leaves 35-40 exactly as the play base. That
+  puts rogues at 15-25 level with warriors (45-50 yellow) and near
+  scouts (50-63).
+- A rogue's Hits still rise every level with the fading bonus (e.g. 43
+  + 16 = 59 at 15, 59 + 8 = 67 at 25, 76 at 35), but it's an odd rule to
+  explain in the game; a front-loaded Hits rule for rogues (more Hits a
+  level early, fewer later) would land the same place.
+- Left as found at 35-40: red 22 seen at 40 and 24-38 opened from
+  hiding, which is the general late problem from section 26, not a
+  rogue one.
+
+**Asked 30 November 2026, which rogue direction to draft; the user
+picked:** "Front-loaded Hits" (rogues gain more Hits a level early and
+fewer later, landing like "+16 fading by 35"). Drafting only; nothing
+is built until the user approves the draft.
+
+**Part 7, front-loaded Hits as a per-level rule** (`--part=7`, levels
+5-40): drafted in `design/rogue-hits-draft.md` (rogues gain 2 Hits a
+level to 15, a quarter from 16 to 35, then 1), waiting for the user's yes.
+
+**Asked 30 November 2026, the rogue draft; the user picked:** "Approve,
+build with the base": the front-loaded Hits rule is approved, to be
+built only together with the Dex gear cap and the 3% level gap once the
+other classes are done. Nothing in the game changed yet.

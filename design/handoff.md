@@ -129,7 +129,22 @@ there too.
   so no class can meet "about 95 even, under 20 red" late on; the Dex
   cap plus a level gap of about 3% puts warriors and scouts near every
   goal, leaving rogues, priests and holy warriors weak on yellow and
-  mages strong at 15-25. No fix chosen yet; nothing in the game changed.
+  mages strong at 15-25. **Class by class (the user, 30 November):**
+  base "Dex cap + gap 3%", rogues first. **Section 27:** rogues hit as
+  often as scouts but deal less a round; venom and hiding (left out of
+  the balance runs) each add about 10 on yellow; Evade as built costs
+  more than it gives; no single small lift reaches yellow 65 before 40
+  (+1 Hit every 2 levels comes closest). Part 5 (the user's pick, "New
+  play base, then lifts"): a rogue played with venom and without Evade
+  is about right from 35 with no rule change; levels 15-25 stay weak,
+  and every lift tried grows with level, so it overshoots at 35-40.
+  Part 6 (the user's pick, "Try early-only lifts"): +16 Hits at 15
+  fading to none by 35 lifts 15-25 to about the warriors' level and
+  leaves 35-40 untouched; a flat +8 does similar early but nudges 40.
+  Part 7: `design/rogue-hits-draft.md` (front-loaded Hits) is
+  approved, to be built only together with the Dex cap and gap once the
+  other classes are done (the user: "Approve, build with the base").
+  Next class not yet chosen. Nothing in the game changed.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -350,6 +365,9 @@ there too.
     `node sim/priest-whatif.js` priests and holy warriors: where their
     turns go, one lift at a time, Power kept back before Smiting, and
     Smite cost and damage (`--part=1` to `4`);
+    `node sim/rogue-whatif.js` rogues on the base (cap + gap 3%): where
+    the fights go, venom and hiding, tactics, small rule lifts, the new
+    play base plus lifts, early-only Hits, per-level Hits rules (`--part=1` to `7`);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

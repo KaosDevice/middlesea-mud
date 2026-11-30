@@ -83,6 +83,19 @@ function fight(player, monsters, rng, opts = {}) {
     //   tactic, not a rule: 4 as built, i.e. Smite with 10 or more).
     // smiteCost - Smite's Power cost (6 as built).
     blessFree: false, mendAt: 0.5, smiteFrom: 25, smiteMult: 1, holyPowerMult: 1, holyDmg: 0, smiteReserve: 4, smiteCost: 6,
+    // Rogue trials (sim/rogue-whatif.js, combat draft section 27), all as
+    // built by default. Tactics (no rule change):
+    // trickUse - 'once' (as built: once per fight on reaching melee),
+    //   'renew' (again whenever it has run out) or 'never'.
+    // evadeAt - Evade when below this share of Hits (0.7 as built; 0 =
+    //   never; 1 = whenever it has run out).
+    // precise - false: the test rogue never uses Precise strike.
+    // Rules:
+    // offStr - share of the Strength bonus the off-hand blow adds (0.5 as built).
+    // offMod - the off-hand blow's to-hit modifier (-20 as built).
+    // rogueCrit - critical chance a rogue's dagger adds (as built: the
+    //   weapon's own, 5); a number replaces it on main and off hand.
+    trickUse: 'once', evadeAt: 0.7, precise: true, offStr: 0.5, offMod: -20, rogueCrit: null,
     ...(opts.tune || {}),
   };
   if (p.cls === 'mage' && T.powerPerLevel) { p.maxPower += Math.floor(T.powerPerLevel * p.level); p.power = p.maxPower; }
@@ -191,7 +204,7 @@ function fight(player, monsters, rng, opts = {}) {
     dmg += p.skillDmg;
     if (HOLY) dmg += T.holyDmg;
     dmg = Math.floor(dmg * mult);
-    const critExtra = ((weapon.crit && p.cls === 'rogue') ? weapon.crit : 0) + (extra.critExtra || 0);
+    const critExtra = ((weapon.crit && p.cls === 'rogue') ? (T.rogueCrit ?? weapon.crit) : 0) + (extra.critExtra || 0);
     if (rng.pct(R.critChance(p.s.dex, critExtra))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
     if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
     if (target.fx.mark > 0) dmg += 2;
@@ -232,13 +245,14 @@ function fight(player, monsters, rng, opts = {}) {
   function offhand(t) {
     if (!p.offhand || t.hits <= 0) return;
     const off = p.offhand;
-    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW() - GAP(t));
+    const ch = R.hitChance(p.attack, t.defence, T.offMod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW() - GAP(t));
     if (rng.pct(ch)) {
-      let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) / 2) + p.skillDmg;
-      if (rng.pct(R.critChance(p.s.dex, 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
+      let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) * T.offStr) + p.skillDmg;
+      if (rng.pct(R.critChance(p.s.dex, p.cls === 'rogue' ? (T.rogueCrit ?? 5) : 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
       if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
       if (t.fx.mark > 0) dmg += 2;
       t.hits -= Math.max(1, dmg - t.armourRed);
+      dealt.off = (dealt.off || 0) + Math.max(1, dmg - t.armourRed);
       if (PP) poisonOn(t);
     } else fumble();
   }
@@ -295,12 +309,13 @@ function fight(player, monsters, rng, opts = {}) {
       p.power -= 3; fx.bless = 6; tally('bless');
     } else if ((p.cls === 'priest' || p.cls === 'holy warrior') && gift(t)) {
       tally('gift'); // the god's gift used the turn
-    } else if (T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0 && !trickUsed && stam(3)) {
+    } else if (T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0
+      && (T.trickUse === 'once' ? !trickUsed : T.trickUse === 'renew' ? !(t.fx.trick > 0) : false) && stam(3)) {
       // Dirty trick taking the round: once per fight, on reaching melee.
-      p.stam -= 3; t.fx.trick = 4; trickUsed = true;
-    } else if (T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && p.hits < p.maxHits * 0.7 && stam(5)) {
+      p.stam -= 3; t.fx.trick = 4; trickUsed = true; tally('trick');
+    } else if (T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && (p.hits < p.maxHits * T.evadeAt || T.evadeAt >= 1) && stam(5)) {
       // Evade taking the round: when hurt.
-      p.stam -= 5; fx.evade = 4;
+      p.stam -= 5; fx.evade = 4; tally('evade');
     } else if (p.cls === 'priest' && has(T.smiteFrom) && t.dist <= 1 && power(T.smiteCost + T.smiteReserve)) {
       p.power -= T.smiteCost; casting = { kind: 'smite', target: t }; tally('smite');
     } else if (w.firearm) {
@@ -335,7 +350,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (opening) { mod += 20; mult = 2; opening = false; }
       else if (p.cls === 'warrior' && has(25) && inMelee.length >= 2 && stam(5)) { p.stam -= 5; cleave = true; }
       else if ((p.cls === 'warrior' || p.cls === 'holy warrior') && stam(T.heavyCost)) { p.stam -= T.heavyCost; mod += T.heavyMod; mult = T.heavyMult; }
-      if (p.cls === 'rogue' && has(35) && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
+      if (p.cls === 'rogue' && has(35) && T.precise && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
       const hit = playerHits(t, w, mod, mult, extra);
       if (cleave && hit) { const o = inMelee.find((m) => m !== t && m.hits > 0); if (o) playerHits(o, w, 0, 1); }
       if (fx.inspire > 0 && t.hits > 0) playerHits(t, w, 0, 1);
@@ -450,7 +465,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (reloadingNow && !reloadSpoiled) reloading = false;
     for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) if (fx[k] > 0) fx[k]--;
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
-    if (PP) for (const m of ms) if (m.fx.venom > 0 && m.hits > 0) m.hits -= rng.range(PP.min, PP.max);
+    if (PP) for (const m of ms) if (m.fx.venom > 0 && m.hits > 0) { const v = rng.range(PP.min, PP.max); m.hits -= v; dealt.venom = (dealt.venom || 0) + v; }
     for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill', 'venom', 'pnumb', 'slow', 'held']) if (m.fx[k] > 0) m.fx[k]--;
     if (p.maxStam && log.rounds % 2 === 0) p.stam = Math.min(p.maxStam, p.stam + 1);
     for (const m of ms) {
