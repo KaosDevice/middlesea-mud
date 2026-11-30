@@ -212,6 +212,13 @@ there too.
 15. **What the user reports from playing goes in
     `design/playtest-list.md`**, in the user's words, with its status
     (waiting, fixed, committed). Move it to "Done" once committed.
+16. **Shorter chats** (the user's picks, 30 November 2026: "Shorter
+    chats", "Past ~200k tokens"). One feature, one half-build or one batch
+    of playtest notes per chat. When the conversation passes about 200k
+    tokens, Claude says so at the next natural stop (after a commit, or
+    after a plan is agreed) and suggests a fresh chat, starting from this
+    handoff. Measured 30 November: re-sending the conversation so far was
+    two-thirds of every chat's cost (`node scripts/token-report.js`).
 
 ## Files
 
@@ -362,6 +369,9 @@ there too.
   `npm run make-gear` rewrites `areas/gear.txt` and the four shops' gear
   lists and Brannoc's barter list from the approved formulas (never edit
   those by hand either).
+- `node scripts/token-report.js` measures where a chat's tokens went
+  (the newest chat; `--recent 3` for the last three, or give transcript
+  files). Copies made when a chat is resumed are counted once.
 - **To make an account a GM:** stop the server, open
   `data/accounts/<login>.json`, add `"gm": true,` under the `"key"` line,
   start again (save it without a byte-order mark). GM commands: `gm set`,
