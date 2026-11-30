@@ -295,7 +295,8 @@ the end of section 3).
   spells +25%; Thunderclap twice that again. Numbers in
   `server/combat-rules.js` (MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT,
   THUNDERCLAP_MULT). Measured: `node sim/mage-fixes.js`. Tests
-  `test/mage-fix.test.js`. Mages still lose to named monsters.
+  `test/mage-fix.test.js`. Mages still lose to named monsters. (Spells
+  +10% since the class balance, 30 November 2026.)
 - **The map** (step 10, `design/map-draft.md`): `server/map.js` lays each
   area out from its exits, one floor at a time, widening where two rooms
   would share a spot (no changes to rooms or rules). A room goes on a
@@ -489,6 +490,20 @@ the end of section 3).
   (`server/areas.js`, `xpUpTo`; `combat.experienceFor` gives 0 above it).
   Tests `test/cellar-rats.test.js`; the room-editor tests that used the
   inn's free "down" now use the Root Cellar's.
+- **The class balance** (30 November 2026; combat draft sections 24-31,
+  the drafts `design/rogue-hits-draft.md`, `priest-fix-draft.md`,
+  `holy-warrior-fix-draft.md`, `mage-balance-draft.md`): gear adds at
+  most +2 Dexterity; a monster above you is 3% likelier to hit you and
+  harder to hit for each level it's above you; rogues get front-loaded
+  Hits; priests +8 Hits (growing in) and +2 weapon damage; holy warriors
+  +6 Hits (growing in) and +1/+2 weapon damage; mage spells +10% (was
+  +25%) with dice growing every level; Blink flees at once. Rules in
+  `server/combat-rules.js` (`GEAR_DEX_CAP`, `levelGap`,
+  `classExtraHits`, `holyWeaponDamage`, `mageSpellSmooth`), used by
+  `server/characters.js`, `server/combat.js` and `server/skills.js`;
+  help lines in `server/class-data.js`. Measured: `node
+  sim/all-classes.js`; `sim/built.js` is the game as built for the
+  simulator. Tests `test/class-balance.test.js`, `test/mage-fix.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

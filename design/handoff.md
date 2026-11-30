@@ -78,8 +78,7 @@ there too.
 - Critical misses, misfires and monster critical hits (`test/critical-misses.test.js`)
 - Mixed pairs on the western road (`test/west-road-mix.test.js`)
 - The beast wastes (`test/beast-wastes-rules.test.js`, `test/step9-wastes.test.js`)
-- The mage fix, Blink as an escape and spell smoothing (`test/mage-fix.test.js`)
-- The class balance: Dex gear cap, level gap, class Hits and damage (`test/class-balance.test.js`)
+- The mage fix (`test/mage-fix.test.js`)
 - The map (`test/map.test.js`)
 - The GM screen (`test/gm-screen.test.js`)
 - Rooms and areas (`test/room-editor.test.js`)
@@ -98,6 +97,7 @@ there too.
 - Slow, Haste and the swiftness draught (`test/slow-haste.test.js`)
 - Hold Person and Hold Monster (`test/holds.test.js`)
 - Karl's daily, Rats in the Cellar (`test/cellar-rats.test.js`)
+- The class balance, 30 November: Dex gear cap, level gap, class fixes, Blink as an escape (`test/class-balance.test.js`, `test/mage-fix.test.js`)
 
 ## Known gaps and open items
 
