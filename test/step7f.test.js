@@ -97,6 +97,22 @@ test('speaking and walking normally give you away', () => {
   assert.equal(r.player.hidden, false);
 });
 
+test('nobody sees what a hidden player does (except attacking)', () => {
+  const w = world();
+  const r = w.join('Ana', 'rogue', 'west-square/west-square');
+  const here = w.join('Bor', null, 'west-square/west-square');
+  r.ch.inventory = [{ t: 'common/dagger' }];
+  r.player.hidden = true;
+  here.seen.length = 0;
+  assert.match(r.say('drop dagger'), /You drop/);
+  assert.match(r.say('get dagger'), /You (pick up|get|take)/);
+  assert.equal(here.text(), '', 'nobody saw the drop or the pick-up');
+  assert.equal(r.player.hidden, true, 'still hidden');
+  r.player.hidden = false;
+  r.say('drop dagger');
+  assert.match(here.text(), /Ana drops/, 'seen once out of hiding');
+});
+
 test('sneak: a roll each step; nobody sees you go or come, unless you stumble', () => {
   const w = world();
   const r = w.join('Ana', 'rogue', 'west-square/west-square');

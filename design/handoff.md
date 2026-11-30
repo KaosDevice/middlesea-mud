@@ -108,8 +108,6 @@ there too.
   none of their fights with named monsters (0-4%), or with tough
   monsters at their level. Tuning was paused by the user; nothing has
   been changed without the user's choice.
-- **Hidden players** still show "Ana picks up..." to the room when they get
-  or drop things (not decided either way).
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -124,9 +122,6 @@ there too.
   fight and also spawns fresh ones, so a hunter's room can briefly hold
   two. Only happens when someone edits areas mid-fight; not decided
   either way.
-- **Grey zone timing:** tasks give 190 of the 400 experience needed for
-  level 5; the rest comes from Wilds monsters. Real playing time (target
-  about 30 minutes) hasn't been measured by a person playing.
 - **Not built yet:** from the GM screen: new areas, monsters, items,
   shops and trainers (rooms themselves can be edited and made); bind rings; folk beliefs; factions; reputation;
   generated dungeons; telnet; the other gods.

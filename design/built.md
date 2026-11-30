@@ -503,6 +503,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `read`; a hidden tally (task 1, mentor 2; items were 1/2 until 27
   November 2026, now 0) picks the two classes offered. Level 5 to enter the fog; `start over` there; the fog leads one
   way to West Square. Dying in the zone is gentler (keep everything).
+  Two players took about 20 minutes to get through it (30 November 2026;
+  target was about 30, the user called it close enough).
   Older characters are moved into the Hall and keep everything. Code:
   `server/zone.js`, words in `server/zone-script.js`, rooms in
   `areas/grey-zone.txt`.
@@ -521,5 +523,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   older characters); rogues and scouts `hide` and `sneak <direction>`
   (chance 40% + 3% per Dexterity over 10 + level, 5-95%, +15% ancestry
   bonus where it applies); the opening strike starts in melee with a hand
-  weapon, at close with a bow or gun. Code: `server/raises.js`,
+  weapon, at close with a bow or gun. Nobody sees what a hidden player
+  does (getting, dropping, drinking and so on); attacking, walking and
+  speaking bring them out of hiding first, so those are seen (the user's
+  pick, 30 November 2026; `game.toRoom`). Code: `server/raises.js`,
   `server/stealth.js`.

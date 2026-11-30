@@ -399,6 +399,11 @@ class Game {
 
   toRoom(roomId, text, except) {
     if (this.namesInvisible(text)) return; // nobody sees what an invisible GM does
+    // Nobody sees what a hidden player does (the user's pick, 30 November
+    // 2026). Messages about a player's own action leave that player out
+    // (except); attacking, walking and speaking bring them out of hiding
+    // first, so those are still seen.
+    if (except && except.hidden) return;
     for (const p of this.inRoom(roomId, except)) p.send(text);
   }
 
