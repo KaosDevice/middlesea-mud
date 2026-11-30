@@ -686,3 +686,111 @@ costs a further 10 to 25 points on top. The stat bonuses the tuning
 assumes (+1 main stats and Health per 5 levels from level 10; +7 each by
 level 40) matter more than anything else in the gear: without them even
 fights at level 25+ drop to about half won.
+
+## 24. Balancing restarted: today's baseline (30 November 2026)
+
+The user: "let's do the combat balancing and testing". Both fingerprints
+match (`77a0b5d6b593`, `f19072e1237b`). `node sim/run.js --precast
+--skills`, 2000 fights a line, seed 12345. Win % green / even / yellow /
+red (goals almost always / about 95 / about 65 / under 20):
+
+| Class | Level 5 | Level 15 | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|---|---|
+| Warrior | 100/100/71/22 | 100/97/73/35 | 100/99/84/61 | 100/100/96/84 | 100/100/99/95 |
+| Rogue | 100/94/19/0 | 99/80/30/3 | 99/91/58/27 | 100/95/82/58 | 100/98/92/79 |
+| Scout | 100/100/90/35 | 100/96/70/29 | 100/98/86/66 | 100/99/94/83 | 100/100/97/92 |
+| Mage | 100/100/79/21 | 100/100/92/52 | 100/100/94/74 | 100/92/71/40 | 100/90/68/42 |
+| Priest (Ilomadar) | 100/98/32/1 | 100/90/49/8 | 96/78/32/8 | 99/87/59/31 | 100/94/79/58 |
+| Priest (Krakatal) | 100/100/64/12 | 100/94/62/21 | 97/75/32/8 | 98/87/61/30 | 100/94/76/50 |
+| Priest (Praxas) | 100/98/35/1 | 100/92/52/9 | 98/85/46/15 | 99/92/71/39 | 100/97/86/65 |
+| Holy warrior (Ilomadar) | 100/100/54/9 | 100/91/53/18 | 99/91/59/32 | 97/83/51/27 | 99/91/70/50 |
+| Holy warrior (Krakatal) | 100/100/68/21 | 100/92/54/22 | 99/92/61/37 | 98/84/53/27 | 99/92/71/52 |
+| Holy warrior (Praxas) | 100/100/61/12 | 100/94/50/16 | 100/94/61/33 | 99/91/68/39 | 100/95/82/61 |
+
+Even fights, % Hits lost / rounds (goals 30-50 / 5-8):
+
+| Class | Level 5 | Level 15 | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|---|---|
+| Warrior | 29/7.9 | 49/8.9 | 43/8.7 | 34/8.3 | 27/7.8 |
+| Rogue | 57/8.8 | 68/9.9 | 55/10.2 | 44/9.0 | 36/8.7 |
+| Scout | 21/5.3 | 51/7.7 | 42/7.4 | 35/7.0 | 31/7.0 |
+| Mage | 10/4.5 | 21/6.7 | 37/7.6 | 44/9.3 | 50/10.2 |
+| Priest (Ilomadar) | 32/7.1 | 35/10.2 | 49/15.1 | 41/15.2 | 34/15.0 |
+| Priest (Krakatal) | 23/4.9 | 33/7.7 | 55/13.9 | 47/13.9 | 39/14.7 |
+| Priest (Praxas) | 30/9.0 | 36/11.0 | 46/13.4 | 37/14.3 | 30/14.2 |
+| Holy warrior (Ilomadar) | 35/8.3 | 61/10.3 | 40/12.1 | 44/15.0 | 40/14.2 |
+| Holy warrior (Krakatal) | 28/7.0 | 53/9.0 | 44/10.9 | 52/13.2 | 44/12.8 |
+| Holy warrior (Praxas) | 26/9.3 | 51/10.8 | 40/12.8 | 40/13.8 | 36/13.2 |
+
+What stands out (Claude's reading):
+- From level 25 nearly every class beats red monsters far too often
+  (warriors 95% and scouts 92% at 40).
+- Since the mage fix, mages are strong at levels 15-25 (52-74% against
+  red), then fall back at 35-40.
+- Rogues are weak at 5-15 (19-30% against yellow; 80% even at 15).
+- Priests dip at level 25 (75-85% even), and priests' and holy warriors'
+  fights run 12-15 rounds from level 25 (goal 5-8).
+- These test characters carry the tuning's assumed gear bonuses (+1 main
+  stats and Health per 5 levels from level 10). Section 23 found plain
+  shop gear much weaker, so the high-level gap may partly be that
+  assumption.
+
+**Asked 30 November 2026; the user picked:**
+1. Which kind of character to balance for: "Measure both first".
+2. Which gap this chat works on first: "High-level runaway".
+
+**Both gear kinds measured** (`node sim/gear-classes.js`, 2000 fights a
+line, seed 12345). Win % against red monsters, tuned / shop gear plus half
+bonuses / six mastercrafted pieces:
+
+| Class | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|
+| Warrior | 62 / 38 / 69 | 85 / 51 / 88 | 96 / 80 / 92 |
+| Scout | 65 / 39 / 65 | 82 / 51 / 84 | 91 / 70 / 84 |
+| Rogue | 26 / 9 / 27 | 60 / 24 / 63 | 78 / 54 / 73 |
+| Mage | 73 / 54 / 80 | 38 / 18 / 45 | 43 / 24 / 40 |
+| Priest (Praxas) | 14 / 4 / 19 | 40 / 12 / 45 | 66 / 33 / 59 |
+
+In shop gear plus half bonuses, even fights fall well below the goal for
+priests (49-65% at level 25), holy warriors (75-87%) and rogues (70-79%
+at 15-35). Six mastercrafted pieces sit close to the tuned character.
+
+**Why the high-level gap happens:** a player's Attack and Defence grow
+about 1.4 a level (half the level, a skill rank every two levels,
+Dexterity raises and gear); a monster's grow 1 a level. Against a red
+monster (5 levels up), a tuned warrior hits 74% and is hit 58% at level
+15, but hits 92% and is hit 40% at level 40.
+
+**Asked 30 November 2026, which fixes to try in the simulator; the user
+picked:** "Level gap counts" (2%, 3% and 4% a level).
+
+**Level gap, measured** (simulator only: `node sim/gear-classes.js 2000
+12345 --gap=N`; the option is off by default, so both approved
+fingerprints are unchanged). Spells always land, so the gap touches
+weapon blows and monsters' attacks only. Win % yellow / red, tuned
+character, gap 0 / 2 / 3 / 4 % a level:
+
+| Class | Level 15 | Level 25 | Level 40 |
+|---|---|---|---|
+| Warrior | 69/32, 54/11, 45/5, 36/2 | 85/62, 72/32, 63/20, 53/10 | 99/96, 97/82, 95/69, 91/56 |
+| Scout | 70/30, 60/11, 50/4, 41/2 | 87/65, 80/45, 78/32, 73/20 | 97/91, 95/82, 93/76, 92/69 |
+| Rogue | 32/3, 15/0, 11/0, 5/0 | 58/26, 36/6, 27/2, 21/1 | 90/78, 81/53, 76/36, 69/22 |
+| Mage | 90/51, 88/41, 86/37, 85/34 | 93/73, 90/63, 87/52, 87/45 | 70/43, 59/28, 55/20, 49/14 |
+| Priest (Praxas) | 51/8, 32/1, 23/0, 15/0 | 45/14, 28/3, 20/1, 14/0 | 85/66, 70/33, 61/18, 52/10 |
+| Holy warrior (Praxas) | 52/16, 32/4, 23/2, 17/0 | 62/33, 41/9, 32/3, 22/1 | 81/62, 66/27, 55/15, 44/6 |
+
+Shop gear plus half bonuses, gap 3: warriors 35/4, 37/6, 76/39; scouts
+41/3, 56/11, 76/46; priests (Praxas) 11/0, 5/0, 33/5 at levels 15, 25
+and 40.
+
+Claude's reading: the gap pulls every class down by about the same
+amount, but the classes start far apart. At 4% warriors and scouts still
+beat red monsters 56-69% at level 40, while priests, holy warriors and
+rogues fall to 5-25% against yellow monsters at levels 15-25 (goal about
+65). The bigger problem is the spread between classes: warriors and
+scouts grow much faster late on than the rest.
+
+**Asked 30 November 2026, what to do next with the high-level gap; the
+user picked:** "Pause here". Nothing in the game changed. The
+recommended next step, not yet agreed: measure why warriors and scouts
+grow faster late on, then try class-side trims in the simulator.

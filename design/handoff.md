@@ -107,7 +107,13 @@ there too.
   region's measurements; after the mage fix, mages still win almost
   none of their fights with named monsters (0-4%), or with tough
   monsters at their level. Tuning was paused by the user; nothing has
-  been changed without the user's choice.
+  been changed without the user's choice. **Restarted 30 November 2026
+  (combat draft section 24):** fresh baseline (mages now strong at
+  15-25), both gear kinds measured, the cause of the high-level gap
+  found (players' Attack and Defence grow about 1.4 a level, monsters'
+  1), and a "level gap" rule tried at 2-4% (it hits every class equally,
+  so it doesn't fit alone). The user paused there; nothing in the game
+  changed. Not yet agreed: why warriors and scouts pull ahead late on.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -320,6 +326,8 @@ there too.
     `paralyse`, `slow` and `haste`, off unless asked for);
     `node sim/player-conditions.js` players' venom, Slow, Hold and Haste
     (options `pPoison`, `pSlow`, `pHold`, off unless asked for);
+    `node sim/gear-classes.js` every class in three kinds of gear, with
+    the draft level-gap option `--gap=N` (off unless asked for);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

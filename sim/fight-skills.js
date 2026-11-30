@@ -133,6 +133,10 @@ function fight(player, monsters, rng, opts = {}) {
   //   "tries" times a fight; unless it saves, it does nothing for "rounds".
   const PP = opts.pPoison || null;
   const PSL = opts.pSlow || null;
+  // Level gap (draft, 30 November 2026, combat draft section 24): opts.gap
+  // = percent per level a monster is above you; it is that much likelier
+  // to hit you and that much harder to hit. Off unless given.
+  const GAP = (m) => (opts.gap ? opts.gap * Math.max(0, m.level - L) : 0);
   const PH = opts.pHold || null;
   const poisonOn = (t) => { if (PP && t.hits > 0 && rng.pct(PP.chance) && !rng.pct(PP.save || 0)) t.fx[PP.kind === 'numbing' ? 'pnumb' : 'venom'] = PP.rounds; };
   let lostTurns = 0;
@@ -158,7 +162,7 @@ function fight(player, monsters, rng, opts = {}) {
   const power = (n) => p.power >= n;
 
   function playerHits(target, weapon, mod, mult, extra = {}) {
-    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW());
+    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW() - GAP(target));
     if (!rng.pct(ch)) { fumble(); return false; }
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? R.statBonus(p.s.dex) : R.statBonus(p.s.str);
@@ -202,7 +206,7 @@ function fight(player, monsters, rng, opts = {}) {
   function offhand(t) {
     if (!p.offhand || t.hits <= 0) return;
     const off = p.offhand;
-    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW());
+    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW() - GAP(t));
     if (rng.pct(ch)) {
       let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) / 2) + p.skillDmg;
       if (rng.pct(R.critChance(p.s.dex, 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
@@ -351,7 +355,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (m.fx.skip > 0) { m.fx.skip--; continue; } // a critical miss
       attackers++;
       const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0) + (m.fx.pnumb > 0 ? -PP.toHit : 0)
-        + (fx.armour > 0 ? -T.armourDef : 0);
+        + (fx.armour > 0 ? -T.armourDef : 0) + GAP(m);
       if (!rng.pct(R.hitChance(m.attack, p.defence, mod))) {
         if (T.monsterCritMiss && rng.pct(5)) {
           m.fx.skip = 1;
