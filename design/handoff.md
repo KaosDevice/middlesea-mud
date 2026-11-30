@@ -476,7 +476,27 @@ the end of section 3).
   `test/conditions.test.js`. **Half B still to build:** Haste (two turns
   a round for 3 rounds) from a swiftness draught (10 moons, apothecary)
   and a mage spell at 30 (8 Power, yourself or a player here); haste
-  cancels slow.
+  cancels slow. (Superseded: haste is now part of the player-side
+  draft below.)
+- **Use Poison, players' venom** (29 November; notes 6.5;
+  `design/player-conditions-draft.md`, the first of three pieces;
+  measured with `node sim/player-conditions.js`): rogues learn **Use
+  Poison** at 15, scouts at 25 (a "command" skill, verb `apply`). A pot
+  of blade venom (`common/blade-venom`, item line `coats: venom`, 2
+  moons) is sold only to those who know it, by **Vesna** in the new
+  **Back Cellar** west of Sokol's Locks. "apply venom": out of a fight
+  it sets `ch.weaponPoison` (saved) and moves to the next fight when it
+  starts (`f.venomCoat`); in a fight it costs your attack and lasts that
+  fight. Each landed blow: 50% to poison unless the monster saves
+  (`PLAYER_VENOM`, `monsterSave` in `server/combat-rules.js`: 25% at
+  your level, +/-5% a level, 5-95%, named +25%); spirits can't be
+  poisoned. Venom: 1 to (2 + your level/10) a round for 5 rounds,
+  ticked in `combat.elementsTick`; its kill is yours. Code
+  `server/use-poison.js`. "Venom on weapon" on the status bar, a score
+  line, "help poison". "app" is still appeal (`KEEP_SHORT` in
+  `server/game.js`); "appl" is apply. Tests `test/use-poison.test.js`.
+  **Still to build:** Slow, Haste (mages at 30, a new 900-bit training
+  level) and the swiftness draught; then Hold Person and Hold Monster.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -693,8 +713,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 486
-  tests in 58 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its entry above), 494
+  tests in 59 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -719,6 +739,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
     attacks (options `fire` and `burn`, off unless asked for);
     `node sim/conditions.js` paralysis, slow and haste (options
     `paralyse`, `slow` and `haste`, off unless asked for);
+    `node sim/player-conditions.js` players' venom, Slow, Hold and Haste
+    (options `pPoison`, `pSlow`, `pHold`, off unless asked for);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

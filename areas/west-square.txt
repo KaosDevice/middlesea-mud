@@ -139,11 +139,29 @@ name: Sokol's Locks
 light: dim
 terrain: indoors
 trainer: rogue
-exits: up=row-east
+exits: up=row-east, west=back-cellar
 description:
   A cellar workshop lined with locks of every size, many of them open.
   Lida Sokol, a locksmith who knows more about locks than an honest one
-  should, looks up from a vice without seeming surprised to see you.
+  should, looks up from a vice without seeming surprised to see you. A
+  low door in the west wall is propped open with a brick.
+
+# Players' poisons (design/player-conditions-draft.md; the user's "sold via
+# a vendor by the trainer"). Claude's draft room and shopkeeper. Vesna
+# sells only to those who know Use Poison (server/shops.js).
+room: back-cellar
+name: The Back Cellar
+light: dim
+terrain: indoors
+exits: east=sokol-locks
+shop: Vesna's poisons
+sells: common/blade-venom
+buys: nothing
+description:
+  A low, damp room behind the locksmith's, lit by a single shaded candle.
+  Shelves of small clay pots line the walls, each one with a scratched
+  mark on the lid. Vesna, an old woman wrapped in shawls, sits on a stool
+  by the door and watches your hands more than your face.
 
 room: dalan-chapel
 name: The Chapel of Praxas

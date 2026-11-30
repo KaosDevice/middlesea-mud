@@ -95,6 +95,7 @@ class Skills {
     if (!id) return player.send(`You don't know a skill called "${word}".`);
     const skill = SKILLS[id];
     if (id === 'hide') return this.game.stealth.hide(player);
+    if (id === 'use-poison') return this.game.usePoison.apply(player, targetWord);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
     if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters

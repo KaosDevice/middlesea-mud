@@ -171,6 +171,7 @@ module.exports = [
       'Another bite while you\'re poisoned doesn\'t add more; it starts the rounds again. You carry one poison at a time. The status bar says "Poisoned" or "Numbed", and "score" shows how many rounds are left.',
       'To cure it: drink a vial of antidote (1 silver moon at Milena Kos\'s apothecary on Net-Menders\' Street; in a fight it costs your attack that round), have Sister Hester at the Temple of Ilomadar cure you with "heal" (a silver moon, on top of a copper bit a Hit), or ask a priest (level 15) or holy warrior (level 25) to "cast cleanse <your name>". Or wait for it to wear off.',
       'Logging out doesn\'t cure poison. It waits until you come back.',
+      '**Using poison yourself:** rogues (level 15) and scouts (level 25) can learn Use Poison. Vesna sells pots of blade venom (2 silver moons) in the back cellar behind Lida Sokol\'s locks, only to those who know it. "apply venom" coats your weapon: out of a fight it lasts through your next fight; in a fight it costs your attack that round and lasts the rest of the fight. Each blow that lands has an even chance to poison the creature for 5 rounds, unless it shrugs it off (stronger creatures more often). Spirits can\'t be poisoned.',
     ],
   },
   {

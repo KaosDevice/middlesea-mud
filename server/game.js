@@ -13,6 +13,7 @@ const { Healing } = require('./healing');
 const { Poison } = require('./poison');
 const { Burning } = require('./burning');
 const { Conditions } = require('./conditions');
+const { UsePoison } = require('./use-poison');
 const HELP_TOPICS = require('./help');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Quests } = require('./quests');
@@ -53,10 +54,13 @@ const SHORT_COMMANDS = [
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
-  'roll',
+  'roll', 'apply',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
+// Short words that stay with the older command when a newer one shares
+// them: "app" is still appeal ("appl" is apply, Use Poison).
+const KEEP_SHORT = { app: 'appeal' };
 
 // The east wall's rope (the beast wastes, design/beast-wastes-draft.md).
 const ROPE_WAIT_SECONDS = 6;
@@ -76,6 +80,7 @@ const FULL_WORD_ONLY = ['quit', 'start', 'abandon', 'join', 'raise', 'sell', 'fa
 function shortCommand(word) {
   const w = String(word || '').toLowerCase();
   if (w.length < 3 || FULL_WORD_ONLY.some((c) => c.startsWith(w))) return [];
+  if (KEEP_SHORT[w]) return [KEEP_SHORT[w]];
   return [...new Set(SHORT_COMMANDS.filter((c) => c.startsWith(w)).map((c) => SAME_COMMAND[c] || c))];
 }
 
@@ -113,6 +118,7 @@ const HELP = [
   'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
   'accept [number]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
   'sneak, pray, read <something>: other ways to solve a problem (in the grey zone, and in some quests).',
+  'apply <poison>: (rogues and scouts with Use Poison) coat your weapon with venom. In a fight it costs your attack that round.',
   'hide: (rogues and scouts) hide; your next "kill" is a strike from hiding. sneak <direction>: move while hidden.',
   'fast start: on your cot, if this account already has a level 5+ character: a few questions, then on to the fog at level 5.',
   'start over: in the fog only, go back to level 1 and begin the grey zone again.',
@@ -176,6 +182,7 @@ class Game {
     this.poison = new Poison(this);
     this.burning = new Burning(this);
     this.conditions = new Conditions(this);
+    this.usePoison = new UsePoison(this);
     this.zone = new Zone(this);
     this.quests = new Quests(this);
     this.classes = new Classes(this);
@@ -442,6 +449,7 @@ class Game {
       ...(ch.burning ? { burning: ch.burning.rounds } : {}), // burning: rounds left
       ...(ch.paralysis ? { paralyzed: ch.paralysis.rounds } : {}), // paralysis: rounds left
       ...(ch.slow ? { slowed: ch.slow.rounds } : {}), // slow: rounds left
+      ...(this.usePoison.coated(player) ? { venomCoat: true } : {}), // your weapon is coated
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
@@ -573,6 +581,7 @@ class Game {
         break;
       case 'heal': return this.healing.heal(player);
       case 'roll': return this.burning.roll(player); // put out burning
+      case 'apply': return this.usePoison.apply(player, rest); // coat your weapon with venom
       case 'drink':
       case 'quaff': return this.healing.drink(player, rest);
       case 'exa':
@@ -972,6 +981,7 @@ class Game {
       ...this.poison.scoreLines(ch),
       ...this.burning.scoreLines(ch),
       ...this.conditions.scoreLines(ch),
+      ...this.usePoison.scoreLines(player),
     ];
     return player.send(lines.join('\n'));
   }

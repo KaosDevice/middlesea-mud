@@ -94,6 +94,23 @@ module.exports = {
       },
     ],
   },
+  // Players' poisons (design/player-conditions-draft.md). Claude's draft words.
+  'west-square/back-cellar': {
+    name: 'Vesna',
+    keywords: ['vesna', 'poisoner', 'shopkeeper'],
+    greet: 'Vesna doesn\'t get up. "Lida sent you, or you found the door yourself. Either way, keep your hands where I can see them."',
+    description: 'A small old woman wrapped in three shawls, with clever, stained fingers and no eyebrows. Vesna has the calm of someone who knows exactly what is in every pot on her shelves.',
+    topics: [
+      {
+        label: 'Ask about the venom',
+        text: '"Smear it on the edge, not your thumb. It\'ll stay wet for one good fight, no longer. Spiders on the western road, mostly, boiled down. They owe us that much."',
+      },
+      {
+        label: 'Ask who she sells to',
+        text: '"People who know what they\'re doing. Lida\'s lot, and Urza\'s, once they\'ve learned. I don\'t sell to fools. Fools end up poisoning themselves, and then their friends come looking for me."',
+      },
+    ],
+  },
   'grey/stores': {
     name: 'the quartermaster',
     keywords: ['quartermaster', 'shopkeeper'],

@@ -205,6 +205,8 @@ class Shops {
     const entry = this.findForSale(shop, m[1], ch);
     if (!entry) return player.send(`${cap(shop.name)} doesn't sell "${m[1]}". Type "list" to see what it does.`);
     const t = inv.templates[entry.item];
+    // Poisons are sold only to those who know Use Poison (design/player-conditions-draft.md).
+    if (t.coats && this.game.usePoison && !this.game.usePoison.knows(ch)) return player.send(`${cap(shop.name)} won't sell poison to someone who doesn't know how to use it. (Rogues learn Use Poison at 15, scouts at 25.)`);
     const count = t.kind === 'ammo' ? Number(m[2] || DEFAULT_AMMO_BUY) : 1;
     if (count < 1) return player.send('Buy how many?');
     const left = this.left(roomId, shop, entry);

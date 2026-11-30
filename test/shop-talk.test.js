@@ -34,7 +34,7 @@ function world({ at = 'west-square/ivas-goods', level = 25 } = {}) {
 test('the seven approved shopkeepers, each in a real shop, with their menus', () => {
   const w = world();
   assert.deepEqual(Object.values(TALK).map((k) => k.name),
-    ['Ivas', 'Ondra Broznez', 'Zora Pell', 'Taras Icebreak', 'Milena Kos', 'the quartermaster', 'Brannoc Many-Knots']);
+    ['Ivas', 'Ondra Broznez', 'Zora Pell', 'Taras Icebreak', 'Milena Kos', 'Vesna', 'the quartermaster', 'Brannoc Many-Knots']);
   assert.deepEqual(validateTalk(w.game.rooms), []);
   for (const room of Object.keys(w.game.rooms)) {
     if (w.game.rooms[room].shop && room.split('/')[0] !== 'proving-ground') assert.ok(TALK[room], `${room} has a shopkeeper who talks`);

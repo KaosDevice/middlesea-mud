@@ -233,3 +233,12 @@ committed) or **committed** (with the commit).
   with the grave ghoul and mud-lurker test monsters, **Committed** (the
   commit named "Paralysis and slow, half A: freezing and slowing
   monster blows"). Half B (haste) waits.
+- 29 Nov 2026. "so here's my thoughts about this stuff for players -
+  only scouts and rogues get poisons, they are sold via a vendor by the
+  trainer, they'd need to have the Use Poison skill to use them, Mages
+  would have haste and slow spells slow first haste late, priests would
+  get Paralyze (Hold Monster, Hold Person, ,etc)". Then "Yes, draft it":
+  drafted (`design/player-conditions-draft.md`), measured, picks in the
+  notes (6.5). "Yes, build it": the first piece (Use Poison, blade
+  venom, Vesna's stall) **Committed** (the commit named "Use Poison: venom-coated weapons for rogues and scouts, and Vesna's stall").
+  Slow, Haste and the swiftness draught next; then the holds.

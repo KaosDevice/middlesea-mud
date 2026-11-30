@@ -198,7 +198,10 @@ class Combat {
 
   // Add a monster to a player's fight at a range band (2 far, 1 close, 0 melee).
   engage(player, monster, band) {
-    if (!player.fight) player.fight = this.newFight();
+    if (!player.fight) {
+      player.fight = this.newFight();
+      if (this.game.usePoison) this.game.usePoison.startFight(player); // a coat of venom put on beforehand
+    }
     const f = player.fight;
     const room = this.game.rooms[player.character.room];
     // Tunnels and narrow places have no "far".
@@ -669,6 +672,7 @@ class Combat {
     const how = w.firearm ? `${shot} ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${withWhat}`;
     player.send(`${crit ? 'A critical blow! ' : ''}${how}.${moves}${num}`);
     if (w.effect && !opts.offhand && m.hits > 0) this.element(player, m, w);
+    if (this.game.usePoison && m.hits > 0) this.game.usePoison.hit(player, m); // a venom-coated weapon
     if (m.hits <= 0) { this.monsterDies(m, player); return true; }
     if (w.firearm) this.moraleCheck(m, dmg); // gun-shy monsters may run
     return true;
@@ -776,6 +780,7 @@ class Combat {
         if (m.hits <= 0) { this.monsterDies(m, player); continue; }
       }
       if (e.chill > 0 && --e.chill === 0) player.send(`${fightName(m, true)} shakes off the chill.`);
+      if (e.venom && this.game.usePoison && this.game.usePoison.tick(player, m)) continue; // your venom
     }
   }
 

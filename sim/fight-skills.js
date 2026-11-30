@@ -121,6 +121,20 @@ function fight(player, monsters, rng, opts = {}) {
   let slowActs = false;
   const SLOW = () => (slow > 0 && SL.toHit ? -SL.toHit : 0);
   const HASTE = opts.haste || 0;
+  // The player side (design/player-conditions-draft.md), all off unless given:
+  // opts.pPoison = { kind: 'venom' | 'numbing', chance, rounds, min, max,
+  //   toHit, save }: a poisoned weapon; each landed blow (main or off hand)
+  //   poisons the target on chance% unless it saves (save%). Venom takes
+  //   min-max a round; numbing makes it toHit% less likely to hit you.
+  // opts.pSlow = { rounds, cost, save }: a mage casts Slow once on the
+  //   target (takes the turn); unless it saves, it acts every other round.
+  // opts.pHold = { rounds, cost, save, tries, hw }: a priest (and a holy
+  //   warrior if hw) casts Hold when the target reaches melee, up to
+  //   "tries" times a fight; unless it saves, it does nothing for "rounds".
+  const PP = opts.pPoison || null;
+  const PSL = opts.pSlow || null;
+  const PH = opts.pHold || null;
+  const poisonOn = (t) => { if (PP && t.hits > 0 && rng.pct(PP.chance) && !rng.pct(PP.save || 0)) t.fx[PP.kind === 'numbing' ? 'pnumb' : 'venom'] = PP.rounds; };
   let lostTurns = 0;
   let poisonDeath = false;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
@@ -156,6 +170,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (target.fx.mark > 0) dmg += 2;
     target.hits -= Math.max(1, dmg - target.armourRed);
     if (E && weapon === p.weapon) element(target);
+    if (PP) poisonOn(target);
     return true;
   }
 
@@ -194,6 +209,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
       if (t.fx.mark > 0) dmg += 2;
       t.hits -= Math.max(1, dmg - t.armourRed);
+      if (PP) poisonOn(t);
     } else fumble();
   }
 
@@ -225,6 +241,10 @@ function fight(player, monsters, rng, opts = {}) {
 
     if (p.cls === 'mage') {
       if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; }
+      else if (PSL && !t.slowTried && power(PSL.cost)) {
+        p.power -= PSL.cost; t.slowTried = true;
+        if (!rng.pct(PSL.save)) { t.fx.slow = PSL.rounds; t.fx.slowActs = false; }
+      }
       else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits / 2 && power(6)) {
         p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1);
       } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; }
@@ -235,6 +255,9 @@ function fight(player, monsters, rng, opts = {}) {
       else if (power(T.boltCost)) { p.power -= T.boltCost; casting = { kind: 'firebolt', target: t }; }
       else if (t.dist > 0) { t.dist--; }
       else playerHits(t, w, 0, 1);
+    } else if (PH && (p.cls === 'priest' || (PH.hw && p.cls === 'holy warrior')) && t.dist === 0 && !(t.fx.held > 0) && (t.holdTries || 0) < PH.tries && power(PH.cost)) {
+      p.power -= PH.cost; t.holdTries = (t.holdTries || 0) + 1;
+      if (!rng.pct(PH.save)) t.fx.held = PH.rounds;
     } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits / 2 && power(4)) {
       p.power -= 4; casting = { kind: 'mend' };
     } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) {
@@ -313,6 +336,11 @@ function fight(player, monsters, rng, opts = {}) {
     // --- Monsters act (at most three attack) ---
     let attackers = 0;
     for (const m of present()) {
+      if (m.fx.held > 0) continue; // held by a priest
+      if (m.fx.slow > 0) { // slowed by a mage: every other round
+        if (!m.fx.slowActs) { m.fx.slowActs = true; continue; }
+        m.fx.slowActs = false;
+      }
       if (m.dist > 0) {
         if (m.fx.frost > 0) continue;
         m.dist = Math.max(0, m.dist - m.speed);
@@ -322,7 +350,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (m.fx.stunned) { m.fx.stunned = false; continue; }
       if (m.fx.skip > 0) { m.fx.skip--; continue; } // a critical miss
       attackers++;
-      const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0)
+      const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0) + (m.fx.pnumb > 0 ? -PP.toHit : 0)
         + (fx.armour > 0 ? -T.armourDef : 0);
       if (!rng.pct(R.hitChance(m.attack, p.defence, mod))) {
         if (T.monsterCritMiss && rng.pct(5)) {
@@ -390,7 +418,8 @@ function fight(player, monsters, rng, opts = {}) {
     if (reloadingNow && !reloadSpoiled) reloading = false;
     for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) if (fx[k] > 0) fx[k]--;
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
-    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill']) if (m.fx[k] > 0) m.fx[k]--;
+    if (PP) for (const m of ms) if (m.fx.venom > 0 && m.hits > 0) m.hits -= rng.range(PP.min, PP.max);
+    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill', 'venom', 'pnumb', 'slow', 'held']) if (m.fx[k] > 0) m.fx[k]--;
     if (p.maxStam && log.rounds % 2 === 0) p.stam = Math.min(p.maxStam, p.stam + 1);
     for (const m of ms) {
       if (m.away > 0 && --m.away === 0 && !rng.pct(50)) m.hits = 0;

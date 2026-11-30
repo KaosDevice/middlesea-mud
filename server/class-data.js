@@ -41,6 +41,8 @@ const SKILLS = {
   smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast.' },
   // Poison half B (the user's picks, 29 November 2026; design/poison-draft.md).
   cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing), paralysis and slow on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
+  // Players' poisons (design/player-conditions-draft.md; the user's picks, 29 November 2026).
+  'use-poison': { name: 'Use Poison', pool: null, amount: 0, verb: 'apply', timing: 'command', effect: 'Coat your weapon with a dose of blade venom (sold only to those who know this, at Vesna\'s stall below Trainers\' Row): each blow that lands has a 50% chance to poison, for 1 to (2 + your level / 10) a round for 5 rounds, unless it shrugs it off. Out of a fight it lasts through your next fight; in one, it takes your attack and lasts that fight.' },
   // The gods' gifts.
   endure: { name: 'Endure', pool: 'power', amount: 4, verb: 'endure', timing: 'action', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
   kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit (double against monsters weak to fire, none against those that resist it). Doesn\'t use your round.' },
@@ -62,13 +64,13 @@ const CLASSES = {
   },
   rogue: {
     name: 'rogue', trainer: 'Lida Sokol', caster: null, god: false,
-    skills: [[5, 'two-weapons'], [5, 'hide'], [15, 'dirty-trick'], [25, 'evade'], [35, 'precise-strike']],
+    skills: [[5, 'two-weapons'], [5, 'hide'], [15, 'dirty-trick'], [15, 'use-poison'], [25, 'evade'], [35, 'precise-strike']],
     welcome: 'Lida Sokol looks you over like a lock worth picking. "You\'ll do. Two blades, and learn to be where nobody\'s looking."',
     trainerDescription: 'A quiet human locksmith with a jeweler\'s loupe on a cord and a ring of picks at her belt. Lida never seems surprised to see anyone, even when the door was locked.',
   },
   scout: {
     name: 'scout', trainer: 'Urza Two-Rivers', caster: null, god: false,
-    skills: [[5, 'aimed-shot'], [5, 'hide'], [15, 'two-weapons'], [25, 'quick-shot'], [35, 'mark-prey']],
+    skills: [[5, 'aimed-shot'], [5, 'hide'], [15, 'two-weapons'], [25, 'quick-shot'], [25, 'use-poison'], [35, 'mark-prey']],
     welcome: 'Urza Two-Rivers nods once. "The tundra will try to kill you. Shoot first, and aim. I\'ll teach you the rest when you\'ve earned it."',
     trainerDescription: 'A rangy half-orc with a weathered face and two blue lines tattooed down one cheek, one for each river of a western tribe\'s home. Urza wears tundra furs even in the city, and has a bowstring always half-restrung.',
   },

@@ -55,6 +55,18 @@ const burnMax = (level) => 2 + Math.floor((level || 1) / 10);
 // rounds: you act only every other round (the first one lost), no minus.
 const PARALYSIS = { chance: 10, rounds: 2, safe: 3 };
 const SLOW = { chance: 10, rounds: 5 };
+// Players' venom (design/player-conditions-draft.md, the first piece; the
+// user's picks, 29 November 2026, measured with sim/player-conditions.js):
+// with a coated weapon, each landed blow has a 50% chance to poison the
+// target, unless it saves; venom takes 1 to (2 + your level / 10) Hits a
+// round for 5 rounds (burnMax).
+const PLAYER_VENOM = { chance: 50, rounds: 5 };
+// A monster's chance to shrug off your venom (and, later, Slow and the
+// holds): 25% at your level, 5% more per level above you and 5% less per
+// level below, 5% to 95%; named monsters 25% more.
+function monsterSave(monsterLevel, yourLevel, named = false) {
+  return clamp(25 + 5 * ((monsterLevel || 1) - (yourLevel || 1)) + (named ? 25 : 0), 5, 95);
+}
 // The temple's fee for curing poison, on top of its Hits (1 silver moon).
 const CURE_FEE_BITS = 10;
 
@@ -190,7 +202,7 @@ function coinsFor(level, kind, roll) {
 
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
-  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW,
+  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,

@@ -1503,7 +1503,23 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   potion "10 moons, apothecary (Recommended)"; ticked "Cures
   (Recommended)", "Haste cancels slow (Recommended)" and "Build in
   halves (Recommended)"; "Players can't freeze monsters" not ticked,
-  then asked again: "Monsters only".
+  then asked again: "Monsters only". Half A (monsters paralysing and
+  slowing players, two GM test monsters) built and committed.
+  Then the player side: "so here's my thoughts about this stuff for
+  players - only scouts and rogues get poisons, they are sold via a
+  vendor by the trainer, they'd need to have the Use Poison skill to use
+  them, Mages would have haste and slow spells slow first haste late,
+  priests would get Paralyze (Hold Monster, Hold Person, ,etc)". After
+  Claude's thoughts: "Yes, draft it" (`design/player-conditions-draft.md`,
+  measured with `sim/player-conditions.js`; haste folds into it).
+  Picked: "Venom, 50% of hits (Recommended)"; saves "By level
+  (Recommended)"; spells "As recommended (Recommended)" (Slow at 15,
+  Hold Person 15, Hold Monster 35, holy warriors Hold Person 25); Haste
+  "30, new price", "900 bits (Recommended)"; Use Poison "Rogues 15,
+  scouts 25 (Recommended)"; doses "One fight, 2 moons (Recommended)";
+  build "Three pieces (Recommended)". Then "Yes, build it": the first
+  piece built (Claude's choices: Vesna's stall is a back cellar west of
+  Lida Sokol's; "app" stays appeal, "appl" is apply).
 
 ## 7. Running it
 

@@ -302,6 +302,19 @@ description:
   leaves and vinegar. A paper label reads "For bites and stings. Drink
   it all."
 
+# Players' poisons (design/player-conditions-draft.md): sold at Vesna's
+# stall, only to rogues and scouts who know Use Poison. "apply venom".
+item: blade-venom
+name: a pot of blade venom
+kind: thing
+coats: venom
+value: 2 moons
+keywords: venom, poison, pot
+description:
+  A small clay pot stoppered with wax, the size of a thumb. Inside is a
+  dark, tarry paste that smells faintly of bitter almonds. Someone has
+  scratched a skull into the lid, in case the smell wasn't enough.
+
 # ---------- Loot ----------
 
 item: wolf-pelt

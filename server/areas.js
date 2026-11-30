@@ -74,6 +74,7 @@
 //   capacity: <number>      (bags only: extra items you can carry)
 //   heals: <number>         (potions only: Hits it restores when drunk)
 //   cures: poison           (potions only: drinking it ends poison; a potion needs heals: or cures:)
+//   coats: venom            (things only: a dose for coating a weapon with "apply"; needs Use Poison, design/player-conditions-draft.md)
 //   nudges: fight | sneak | talk | pray | study   (grey zone: picking it up nudges the tally)
 //   bonus: str +1, hea +1   (stat bonuses while worn; mastercrafted, rare and unique only)
 //   weight: cloth | light | medium | heavy   (armour for the body; not jewellery)
@@ -167,7 +168,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, cures: null, nudges: null, bonus: {}, effect: null, weight: null, light: null, trade: false, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, cures: null, coats: null, nudges: null, bonus: {}, effect: null, weight: null, light: null, trade: false, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -233,6 +234,10 @@ function parseArea(text, file) {
         case 'light':
           if (!ITEMS.LIGHTS.includes(value)) err(n, `Light must be one of: ${ITEMS.LIGHTS.join(', ')}.`);
           else item.light = value;
+          break;
+        case 'coats':
+          if (value !== 'venom') err(n, 'Coats must be "venom".');
+          else item.coats = value;
           break;
         case 'cures':
           if (value !== 'poison') err(n, 'Cures must be "poison".');
@@ -500,6 +505,7 @@ function parseArea(text, file) {
     if (t.kind === 'bag' && !t.capacity) err(t.line, `Bag "${t.id}" needs a "capacity:".`);
     if (t.kind === 'potion' && !t.heals && !t.cures) err(t.line, `Potion "${t.id}" needs a "heals:" number or "cures: poison".`);
     if (t.cures && t.kind !== 'potion') err(t.line, `Only potions can cure ("${t.id}").`);
+    if (t.coats && t.kind !== 'thing') err(t.line, `Only things can coat a weapon ("${t.id}").`);
     // The user's rules for better gear (25 November 2026): bonuses from
     // mastercrafted up; effects on rare and unique weapons, level 15 up.
     if (Object.keys(t.bonus).length && !ITEMS.BONUS_QUALITIES.includes(t.quality)) {
@@ -619,7 +625,7 @@ function buildWorld(files, startRoom) {
       const id = `${p.area.id}/${t.id}`;
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
-        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, cures: t.cures, nudges: t.nudges,
+        level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, cures: t.cures, coats: t.coats, nudges: t.nudges,
         bonus: t.bonus, effect: t.effect, weight: t.weight, light: t.light, trade: t.trade,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
