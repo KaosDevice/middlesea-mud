@@ -1724,3 +1724,150 @@ Claude's reading:
 damage below 15 and +2 from 15). **Approved** (the user: "Approve"),
 to be built with the base once the other classes are done. Next class
 not yet chosen.
+
+
+## 30. Mages on the base (30 November 2026)
+
+The user: "mages next". Simulator only; nothing in the game changed. The
+base is the user's pick: Dex gear cap +2 (it doesn't touch mages, who
+don't raise Dexterity), level gap 3%. New tool `sim/mage-whatif.js`
+(part 1); `sim/fight-skills.js` now counts a mage's turns (counting
+only; both fingerprints unchanged). Run by a subagent: `node
+sim/mage-whatif.js 2000 12345 --part=1`.
+
+**Part 1a, win % even / yellow / red** (goals about 95 / about 65 /
+under 20). "Waits" = Mage Armour cast first, starting far (as in every
+balance run); "on sight" = the monster jumps you, close, no buffs:
+
+| | L15 | L19 | L20 | L24 | L25 | L29 | L30 | L34 | L35 | L39 | L40 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mage, waits | 99/86/36 | 96/43/15 | 100/94/62 | 97/62/28 | 100/88/51 | 98/64/30 | 100/94/63 | 97/70/34 | 92/56/17 | 77/20/5 | 90/55/21 |
+| Mage, on sight | 92/37/4 | 70/8/0 | 89/44/7 | 66/11/1 | 87/28/4 | 71/12/1 | 86/40/7 | 66/16/2 | 38/4/0 | 20/1/0 | 35/5/0 |
+| Warrior, waits | 97/45/6 | 89/19/1 | 98/62/15 | 95/36/6 | 98/48/11 | 94/32/5 | 98/66/21 | 96/50/12 | 98/63/20 | 96/47/12 | 99/80/37 |
+
+**Part 1b, even fights ("waits") in detail:**
+
+| | Level | Win % | Rounds | Damage a round | Hit you→it / it→you | Hits | Power dry % | Turns (% of turns) |
+|---|---|---|---|---|---|---|---|---|
+| Mage | 15 / 20 / 25 / 30 | 99 / 100 / 100 / 100 | 6.8 / 7.3 / 7.6 / 7.8 | 12.1 / 14.3 / 16.3 / 18.7 | 74-76 / 66-68 | 34 / 41 / 47 / 54 | 17 / 2 / 1 / 0 | Firebolt 83-87, Frost grip 13-15 |
+| Mage | 34 | 97 | 8.7 | 18.6 | 76/66 | 58 | 0 | Firebolt 88, Frost grip 12 |
+| Mage | 35 / 39 / 40 | 92 / 77 / 90 | 9.9 / 12.6 / 11.0 | 16.6 / 13.8 / 16.8 | 74-76 / 66-68 | 61 / 65 / 67 | 26 / 50 / 34 | Firebolt 56-69, Blink 13-22, blow with no Power 8-14, Frost grip 8-10 |
+| Warrior | 15 / 25 / 35 / 40 | 98 / 97 / 98 / 99 | 8.6-9.1 | 9.2 / 13.9 / 18.7 / 22.4 | 84-92 / 40-48 | 48 / 65 / 82 / 90 | - | blow 77-79 |
+
+(The "it→you" chance for mages is before Mage Armour's -10.)
+
+Claude's reading:
+- **Mages go up in steps.** Spell damage and Intellect rise every 5
+  levels, monsters every level. Right at a step (15, 20, 25, 30) mages
+  are far too strong: yellow 86-94, red 36-63. On the level before
+  (19, 24, 29, 34) they're near the goals: yellow 43-70, red 15-34.
+  Warriors step too, but much less.
+- **From 35 the test mage spends 13-22% of its turns on Blink** (it
+  blinks at half Hits in melee), runs out of Power in 26-50% of even
+  fights, and its damage falls. That's the drop at 35-40 (even 77-92).
+  The Blink habit is Claude's simulator choice, not a game rule, like
+  the priests' Smite habit.
+- **Jumped without Mage Armour, mages lose a lot** (even 66-71 on the
+  levels before a step, 20-38 from 35). The balance goals are measured
+  with buffs first; how often a real mage is caught without Mage Armour
+  (it lasts 5 minutes) hasn't been played.
+- Hit chances aren't the problem: mages hit 74-76% and are hit 56-58%
+  with Mage Armour up.
+
+**Asked 30 November 2026, what to try next; the user picked:** "Blink
+first, then smooth": change only the test mage's Blink habit (never, or
+only when very low), then rule trials to flatten the steps: spell damage
+growing a little every level instead of every 5, with the +25% spell
+damage trimmed (x1.1, x1.0). Simulator only.
+
+New switches in `sim/fight-skills.js` (off unless asked for; both
+fingerprints unchanged): `blinkAt` (the Hits share at which the test
+mage Blinks in melee; half as built, a tactic) and `spellSmooth` (mage
+spell dice grow about +0.3 a level on average instead of +1/+2 every 5
+levels; the same as built at each step level, so it lifts the levels in
+between).
+
+**Part 2, Blink habit, smoothing and trims** (`node sim/mage-whatif.js
+2000 12345 --part=2`; "waits" fights; run by a subagent). Win % even /
+yellow / red:
+
+| Variant | L15 | L19 | L20 | L24 | L25 | L29 | L30 | L34 | L35 | L39 | L40 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| as built | 99/86/36 | 96/43/15 | 100/94/62 | 97/62/28 | 100/88/51 | 98/64/30 | 100/94/63 | 97/70/34 | 92/56/17 | 77/20/5 | 90/55/21 |
+| Blink at 1/4 | same | same | same | same | same | same | same | same | 99/81/41 | 89/41/15 | 97/80/44 |
+| never Blink | same | same | same | same | same | same | same | same | 100/89/52 | 95/60/28 | 98/87/56 |
+| Blink 1/4, smooth | 100/84/38 | 99/69/33 | 100/93/59 | 98/75/43 | 99/89/53 | 99/77/44 | 100/95/65 | 99/81/50 | 98/81/40 | 94/55/23 | 98/78/43 |
+| Blink 1/4, x1.1 | 98/58/4 | 84/9/1 | 98/77/24 | 89/28/6 | 98/67/19 | 91/30/7 | 99/77/29 | 88/40/8 | 90/50/7 | 73/17/2 | 89/49/11 |
+| Blink 1/4, x1.0 | 95/39/0 | 71/2/0 | 96/62/9 | 82/13/1 | 95/50/7 | 83/15/2 | 95/61/15 | 80/22/2 | 81/29/2 | 56/6/0 | 75/27/3 |
+| Blink 1/4, smooth x1.1 | 98/59/5 | 94/29/6 | 99/75/24 | 94/47/17 | 98/67/19 | 95/46/15 | 99/77/30 | 94/51/16 | 91/50/8 | 83/25/6 | 87/47/9 |
+| Blink 1/4, smooth x1.0 | 95/40/1 | 88/12/1 | 96/63/7 | 90/28/6 | 95/50/7 | 93/32/6 | 95/63/14 | 87/34/6 | 82/29/2 | 68/12/2 | 75/26/4 |
+| no Blink, smooth | 100/84/38 | 99/69/33 | 100/93/59 | 98/75/43 | 99/89/53 | 99/77/44 | 100/95/65 | 99/81/50 | 99/89/54 | 97/73/42 | 99/87/55 |
+| no Blink, x1.1 | 98/58/4 | 84/9/1 | 98/77/24 | 89/28/6 | 98/67/19 | 91/30/7 | 99/77/29 | 88/40/8 | 95/64/19 | 82/28/6 | 93/64/22 |
+| no Blink, x1.0 | 95/39/0 | 71/2/0 | 96/62/9 | 82/13/1 | 95/50/7 | 83/15/2 | 95/61/15 | 80/22/2 | 90/44/7 | 72/12/2 | 84/40/7 |
+| no Blink, smooth x1.1 | 98/59/5 | 94/29/6 | 99/75/24 | 94/47/17 | 98/67/19 | 95/46/15 | 99/77/30 | 94/51/16 | 95/65/17 | 90/40/13 | 92/62/21 |
+| no Blink, smooth x1.0 | 95/40/1 | 88/12/1 | 96/63/7 | 90/28/6 | 95/50/7 | 93/32/6 | 95/63/14 | 87/34/6 | 90/45/5 | 79/22/4 | 85/41/8 |
+
+(Blink comes at 35, so the Blink rows match "as built" below it.)
+
+Claude's reading:
+- **Never Blinking removes the drop at 35-40** (even 95-100) and then
+  overshoots like 15-30 (red 28-56). Blink as built is a trap for the
+  test mage, like Smite for priests: in a close fight it costs a turn
+  and Power and the monster closes again.
+- **Smoothing lifts the levels before each step but doesn't flatten the
+  steps**: most of the jump comes from the stat raises and the gear
+  assumption every 5 levels, which every class has.
+- **A trim is what brings red down.** x1.1 alone leaves the levels
+  before a step too weak (even 84-91 at 19-34); x1.0 is too weak
+  everywhere.
+- **"No Blink, smooth x1.1" comes closest:** even 90-99, yellow 29-77,
+  red 5-30. That's about the warrior's shape on this base (even 89-99,
+  yellow 19-80, red 1-37): the steps remain, as they do for warriors.
+- Not yet measured: levels 5-10 and "on sight" fights with any of
+  these.
+
+**Asked 30 November 2026, what next; the user picked:** "check it then
+draft" (measure "no Blink, smooth x1.1" from level 5 and on sight, then
+draft it, with Blink's numbers unchanged and a line of advice in its
+help), and asked: "does Blink help with mages trying to flee a combat?
+I feel like it should."
+
+**Blink and fleeing, tested in the real game** (a scratch test, not
+kept: a level-35 mage in the proving yard Blinks away from a rat, a fire
+imp and a grave ghoul, then flees). Claude first read the code as saying
+yes; the test says **no, not as built**. Blink is resolved with the
+round, and every monster closed back to melee in that same round ("The
+mine rat closes to melee with you."), so the flee try after it was at
+42% (one monster in melee), the same as without Blink. Typing flee
+before the round ends doesn't help either: the flee roll happens at
+once, while the monster is still in melee. So against monsters that
+close in, Blink as built only spends a turn and 6 Power, in the game as
+in the simulator. Fleeing (section 9): 60% + 3% a Dexterity point over
+10, -15% for each monster in melee, +20% if none is.
+
+**Part 3, the package from level 5** (`node sim/mage-whatif.js 2000
+12345 --part=3`; package = smoothed spell dice, x1.1 spell damage, the
+test mage never Blinking; run by a subagent). Win % even / yellow / red:
+
+| Variant | L5 | L9 | L10 | L14 | L15 | L19 | L20 | L24 | L25 | L29 | L30 | L34 | L35 | L39 | L40 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| as built, waits | 100/70/13 | 92/17/2 | 100/87/37 | 98/51/14 | 99/86/36 | 96/43/15 | 100/94/62 | 97/62/28 | 100/88/51 | 98/64/30 | 100/94/63 | 97/70/34 | 92/56/17 | 77/20/5 | 90/55/21 |
+| package, waits | 100/47/1 | 91/14/1 | 99/69/11 | 96/41/8 | 98/59/5 | 94/29/6 | 99/75/24 | 94/47/17 | 98/67/19 | 95/46/15 | 99/77/30 | 94/51/16 | 95/65/17 | 90/40/13 | 92/62/21 |
+| as built, on sight | 95/20/0 | 60/1/0 | 87/31/1 | 70/5/0 | 92/37/4 | 70/8/0 | 89/44/7 | 66/11/1 | 87/28/4 | 71/12/1 | 86/40/7 | 66/16/2 | 38/4/0 | 20/1/0 | 35/5/0 |
+| package, on sight | 93/8/0 | 58/0/0 | 78/11/0 | 66/2/0 | 80/15/0 | 63/3/0 | 80/25/1 | 59/8/0 | 74/13/1 | 63/7/1 | 76/23/2 | 60/9/0 | 62/12/0 | 46/6/0 | 57/13/1 |
+
+Claude's reading:
+- **With buffs first, the package fits from level 5**: even 90-100, red
+  1-30, over 20 only at the step levels 20, 30 and 40, as for warriors.
+  Levels 5-10 come down from red 13-37 to 1-11.
+- **Jumped without Mage Armour, the package is weaker at 5-30** (even
+  58-93, about 2-13 below as built) because of the trim, and **stronger
+  at 35-40** (46-62, against 20-38) because it never Blinks.
+
+**Asked 30 November 2026, how Blink and fleeing should work; the user
+picked:** "Blink flees by itself" (casting Blink tries to flee at once
+at the "nothing in melee" chance; it no longer steps back a band).
+Drafted with the package in `design/mage-balance-draft.md`; Blink's
+help line reworded by the user ("and escape the peril"). **Approved**
+(the user: "Approve"), to be built with the base. Every class has now
+been looked at on the base.

@@ -164,7 +164,17 @@ there too.
   weapon damage below 15 and +2 from 15 (the user's picks "+6 Hits, +2
   dmg, trim early" and "Grow in, +1 dmg below 15") is approved (the
   user: "Approve"), to be built with the base once the other classes
-  are done. Next class not yet chosen; nothing in the game changed.
+  are done. Mages were next (the user, 30 November).
+  **Section 30:** on the base, mages go up in steps (far too strong at
+  15, 20, 25, 30; near the goals the level before), the test mage wastes
+  turns on Blink from 35, and Blink doesn't help fleeing (tested in the
+  game: the monster closes again in the same round). Drafted in
+  `design/mage-balance-draft.md`: spell damage +10% instead of +25%,
+  spell dice growing every level, Blink as an escape (the user's picks
+  "Blink first, then smooth", "check it then draft", "Blink flees by
+  itself") is approved (the user: "Approve"), to be built with the
+  base. Every class has now been looked at; what's next isn't chosen.
+  Nothing in the game changed.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -387,6 +397,9 @@ there too.
     Smite cost and damage, the play base plus lifts, Hits and Smite trials, the package
     from level 5, the early trim, then holy warriors blessing first
     plus lifts and their early trim (`--part=1` to `10`, `--gap=N`);
+    `node sim/mage-whatif.js` mages on the base: where the fights go,
+    the Blink habit, smoothed and trimmed spell damage, the package from
+    level 5 (`--part=1` to `3`);
     `node sim/rogue-whatif.js` rogues on the base (cap + gap 3%): where
     the fights go, venom and hiding, tactics, small rule lifts, the new
     play base plus lifts, early-only Hits, per-level Hits rules (`--part=1` to `7`);

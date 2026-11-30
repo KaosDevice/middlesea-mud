@@ -68,6 +68,12 @@ function fight(player, monsters, rng, opts = {}) {
     armourRounds: 50, armourUp: false, armourDef: 10, armourExtra: 0, boltSafe: false, spellMult: 1.25, blink: true,
     // clapMult - Thunderclap damage multiplier (on top of spellMult).
     powerPerLevel: 0, boltCost: 4, clapMult: 2,
+    // Mage trials (sim/mage-whatif.js, combat draft section 30), as built by default:
+    // blinkAt - the test mage Blinks in melee below this share of Hits
+    //   (0.5 as built; a tactic, not a rule; blink: false = never).
+    // spellSmooth - mage spell dice grow a little every level (on average
+    //   +0.3 a level) instead of +1/+2 every 5 levels; the same at each step.
+    blinkAt: 0.5, spellSmooth: false,
     // bowDex - share of the Dexterity bonus a bow adds to damage (1 as
     // built; draft trial in sim/trim-ws.js, combat draft section 25).
     bowDex: 1,
@@ -240,6 +246,11 @@ function fight(player, monsters, rng, opts = {}) {
   function spell(target, min, max, bonusStat, mult = 1) {
     const s = R.spellAtLevel(min, max, p.level);
     let dmg = rng.range(s.min, s.max) + (bonusStat ? R.statBonus(p.s[bonusStat]) : 0);
+    if (T.spellSmooth && p.cls === 'mage') {
+      // The average of +1 min / +2 max (1.5) spread over the 5 levels before the next step.
+      const extra = 0.3 * (p.level % 5);
+      dmg += Math.floor(extra) + (rng.pct(Math.round(100 * (extra % 1))) ? 1 : 0);
+    }
     if (p.cls === 'mage' && T.spellMult * mult !== 1) dmg = Math.floor(dmg * T.spellMult * mult);
     if (p.cls !== 'mage' && mult !== 1) dmg = Math.floor(dmg * mult);
     target.hits -= Math.max(1, dmg - target.armourRed);
@@ -289,21 +300,21 @@ function fight(player, monsters, rng, opts = {}) {
     if (T.blessFree && (p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) { p.power -= 3; fx.bless = 6; }
 
     if (p.cls === 'mage') {
-      if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; }
+      if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; tally('Mage Armour'); }
       else if (PSL && !t.slowTried && power(PSL.cost)) {
-        p.power -= PSL.cost; t.slowTried = true;
+        p.power -= PSL.cost; t.slowTried = true; tally('Slow');
         if (!rng.pct(PSL.save)) { t.fx.slow = PSL.rounds; t.fx.slowActs = false; }
       }
-      else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits / 2 && power(6)) {
-        p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1);
-      } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; }
+      else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits * T.blinkAt && power(6)) {
+        p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1); tally('Blink');
+      } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; tally('Thunderclap'); }
       else if (has(15) && t.dist > 0 && !t.frosted && power(5)) {
-        p.power -= 5; t.frosted = true;
+        p.power -= 5; t.frosted = true; tally('Frost grip');
         if (!(T.misfirePct && rng.pct(T.misfirePct))) { spell(t, 2, 6, null); t.fx.frost = 2; }
       }
-      else if (power(T.boltCost)) { p.power -= T.boltCost; casting = { kind: 'firebolt', target: t }; }
-      else if (t.dist > 0) { t.dist--; }
-      else playerHits(t, w, 0, 1);
+      else if (power(T.boltCost)) { p.power -= T.boltCost; casting = { kind: 'firebolt', target: t }; tally('Firebolt'); }
+      else if (t.dist > 0) { t.dist--; tally('close'); }
+      else { playerHits(t, w, 0, 1); tally('blow (no Power)'); }
     } else if (PH && (p.cls === 'priest' || (PH.hw && p.cls === 'holy warrior')) && t.dist === 0 && !(t.fx.held > 0) && (t.holdTries || 0) < PH.tries && power(PH.cost)) {
       p.power -= PH.cost; t.holdTries = (t.holdTries || 0) + 1;
       if (!rng.pct(PH.save)) t.fx.held = PH.rounds;
