@@ -1,7 +1,7 @@
 # The tribe lands (step 9, third region): draft for approval
 
 Claude's draft, 26 November 2026. **Approved by the user on 26 November
-2026 ("Approve, build it")**, to be built in two halves (barter, then the
+2026 ("Approve, build it")**, built in two halves (barter, then the
 region). It follows the
 user's picks (notes, "The tribe lands"): levels 20 to 30; "travel tribes"
 from the near tundra's Tundra's Edge; three or more small camps; barter

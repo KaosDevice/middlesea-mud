@@ -1,7 +1,7 @@
 # The old mines (step 9, second region): draft for approval
 
 Claude's draft, 26 November 2026. **Approved by the user on 26 November
-2026 ("Approve, build it")**, to be built in two halves (darkness and
+2026 ("Approve, build it")**, built in two halves (darkness and
 lights, then the mines). It
 follows the user's picks (notes, "The old mines"): levels 15 to 25 in
 three depths; entered from an adit at the top of Gate Lane; darkness

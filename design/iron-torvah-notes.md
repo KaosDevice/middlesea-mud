@@ -1415,7 +1415,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
 
 ### 6.5 Anything else
 
-- **Poison (29 November 2026), being drafted** (`design/poison-draft.md`).
+- **Poison (29 November 2026), built** (`design/poison-draft.md`).
   The user's idea: "various types - a ticking damage kind that does X
   amount of damage over X turns, a disabling kind that causes a
   reduction to hit or damage over x time, one that drains X stamina or
@@ -1451,7 +1451,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   cleanse", "cast cleanse me" or "cast cleanse <player here>"; instant,
   uses your action in a fight, also out of one); "Build first, back up
   later". Half B built, so poison is done.
-- **Burning (29 November 2026), being drafted** (`design/burning-draft.md`).
+- **Burning (29 November 2026), built** (`design/burning-draft.md`).
   The user asked "do we have burning damage rules in place?" (Claude:
   only players burning monsters, with fire weapons and Kindle; "weak to
   fire" doesn't count for Kindle or Firebolt). Then: "make kindle and
@@ -1484,7 +1484,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   weak to frost.
   The user's message when it catches: "You're on fire! Maybe rolling
   will help!"
-- **Paralysis, slow and haste (29 November 2026), being drafted**
+- **Paralysis, slow and haste (29 November 2026), built**
   (`design/conditions-draft.md`). The user asked "do we have paralysis
   rules?" (Claude: no; the nearest are being knocked down, lost turns,
   stunned monsters, Frost grip and numbing, all one round or less).

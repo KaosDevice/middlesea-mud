@@ -1,4 +1,9 @@
-# NPC descriptions and colors: draft for approval
+# NPC descriptions and colors: draft
+
+**Status: approved and built** (the user: "approved"; notes 7.7, with the
+user's notes on five drafts recorded below). The descriptions now live
+with each NPC's data in `server/` (see the handoff); later NPCs (Karl,
+Vesna) were added there directly.
 
 The user asked (27 November 2026): "npcs need to have descriptions that
 can be looked at". The user picked "Draft file first (Recommended)".

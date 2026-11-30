@@ -232,7 +232,8 @@ committed) or **committed** (with the commit).
   (6.5); speed renamed Haste. "Yes, build half A": paralysis and slow,
   with the grave ghoul and mud-lurker test monsters, **Committed** (the
   commit named "Paralysis and slow, half A: freezing and slowing
-  monster blows"). Half B (haste) waits.
+  monster blows"). Half B (haste) was built with the player side,
+  below.
 - 29 Nov 2026. "so here's my thoughts about this stuff for players -
   only scouts and rogues get poisons, they are sold via a vendor by the
   trainer, they'd need to have the Use Poison skill to use them, Mages
@@ -240,10 +241,13 @@ committed) or **committed** (with the commit).
   get Paralyze (Hold Monster, Hold Person, ,etc)". Then "Yes, draft it":
   drafted (`design/player-conditions-draft.md`), measured, picks in the
   notes (6.5). "Yes, build it": the first piece (Use Poison, blade
-  venom, Vesna's stall) **Committed** (the commit named "Use Poison: venom-coated weapons for rogues and scouts, and Vesna's stall").
+  venom, Vesna's stall) **Committed** (the commit named "Use Poison:
+  venom-coated weapons for rogues and scouts, and Vesna's stall").
 - 29 Nov 2026. "build slow/haste piece please": Slow (mages 15), Haste
   (mages 30, 900 bits) and the swiftness draught (10 moons, the
-  apothecary) **Committed** (the commit named "Slow and Haste for mages, and the swiftness draught").
+  apothecary) **Committed** (the commit named "Slow and Haste for
+  mages, and the swiftness draught").
 - 29 Nov 2026. "build the hold piece": Hold Person (priests 15, holy
-  warriors 25) and Hold Monster (priests 35) built and browser-checked,
-  **Committed** (the commit named "Hold Person and Hold Monster for priests and holy warriors"). The player-side draft is done.
+  warriors 25) and Hold Monster (priests 35) **Committed** (the commit
+  named "Hold Person and Hold Monster for priests and holy warriors").
+  The player-side draft is done.

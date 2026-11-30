@@ -2,7 +2,8 @@
 
 Drafted 29 November 2026 from the user's request (notes 6.5,
 "Paralysis, slow and haste"). **Approved; half A built** (paralysis,
-slow and the two test monsters); half B (haste) not yet.
+slow and the two test monsters). Half B (haste) moved to
+`design/player-conditions-draft.md` and is built there.
 Measured with `node sim/conditions.js 2000`.
 
 ## What the user asked
