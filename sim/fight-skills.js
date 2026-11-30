@@ -68,6 +68,9 @@ function fight(player, monsters, rng, opts = {}) {
     armourRounds: 50, armourUp: false, armourDef: 10, armourExtra: 0, boltSafe: false, spellMult: 1.25, blink: true,
     // clapMult - Thunderclap damage multiplier (on top of spellMult).
     powerPerLevel: 0, boltCost: 4, clapMult: 2,
+    // bowDex - share of the Dexterity bonus a bow adds to damage (1 as
+    // built; draft trial in sim/trim-ws.js, combat draft section 25).
+    bowDex: 1,
     ...(opts.tune || {}),
   };
   if (p.cls === 'mage' && T.powerPerLevel) { p.maxPower += Math.floor(T.powerPerLevel * p.level); p.power = p.maxPower; }
@@ -165,7 +168,7 @@ function fight(player, monsters, rng, opts = {}) {
     const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW() - GAP(target));
     if (!rng.pct(ch)) { fumble(); return false; }
     let dmg = rng.range(weapon.min, weapon.max);
-    if (!weapon.firearm) dmg += weapon.dexBonus ? R.statBonus(p.s.dex) : R.statBonus(p.s.str);
+    if (!weapon.firearm) dmg += weapon.dexBonus ? Math.floor(R.statBonus(p.s.dex) * T.bowDex) : R.statBonus(p.s.str);
     dmg += p.skillDmg;
     dmg = Math.floor(dmg * mult);
     const critExtra = ((weapon.crit && p.cls === 'rogue') ? weapon.crit : 0) + (extra.critExtra || 0);

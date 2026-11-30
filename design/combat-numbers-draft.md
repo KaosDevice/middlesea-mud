@@ -794,3 +794,193 @@ scouts grow much faster late on than the rest.
 user picked:** "Pause here". Nothing in the game changed. The
 recommended next step, not yet agreed: measure why warriors and scouts
 grow faster late on, then try class-side trims in the simulator.
+
+## 25. Why warriors and scouts pull ahead late on (30 November 2026)
+
+The user: "ok back to combat balancing and testing". Asked 30 November
+2026; the user picked:
+1. Next step: "Find why W/S pull ahead" (measurement only).
+2. Which character the balance aims at: "Tuned / 6 mastercrafted" (the
+   tuned test character, which six mastercrafted pieces nearly match).
+
+**No-dice breakdown** (`node sim/class-growth.js`, against a monster 5
+levels up; weapon blows only, no spells, gifts or most skills). "Race" =
+rounds you'd last / rounds you need to kill it (above 1 = you're ahead):
+warrior 0.75 / 1.03 / 1.25 / 1.71 at levels 15 / 25 / 35 / 40; scout
+0.46 / 0.62 / 0.73 / 0.90; rogue 0.40 / 0.69 / 0.91 / 1.13; holy warrior
+0.58 / 0.67 / 0.66 / 0.82. A warrior's hit chance against red goes 64% to
+82% and red's against the warrior 58% to 40%; damage per landed blow
+grows 2.3 times while monster Health doubles. Holy warriors (same sword,
+armour and Heavy blow, no Dexterity raises) stay flat.
+
+**Taking one source of growth away at a time** (`node
+sim/growth-whatif.js 2000 12345`). Win % yellow / red, tuned character:
+
+| Class | Change | Level 15 | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|---|---|
+| Warrior | as is | 71/35 | 85/62 | 96/82 | 99/96 |
+| Warrior | no Dex growth | 45/13 | 47/18 | 51/25 | 63/39 |
+| Warrior | armour 4 + level/2 | 55/22 | 71/42 | 87/69 | 95/86 |
+| Warrior | no Heavy blow | 39/7 | 59/23 | 83/51 | 94/80 |
+| Warrior | weapon stays item level 15 | 71/34 | 72/41 | 84/56 | 94/79 |
+| Scout | as is | 69/32 | 86/65 | 93/83 | 97/91 |
+| Scout | no Dex growth | 25/3 | 18/2 | 23/4 | 25/7 |
+| Scout | weapon stays item level 15 | 68/30 | 64/33 | 71/42 | 75/55 |
+| Rogue | as is | 32/3 | 57/28 | 82/61 | 91/79 |
+| Rogue | no Dex growth | 10/0 | 11/1 | 18/5 | 22/8 |
+| Rogue | weapon stays item level 15 | 30/3 | 25/5 | 38/12 | 50/21 |
+| Holy warrior | as is | 46/14 | 60/33 | 53/26 | 72/48 |
+| Holy warrior | no Dex growth | 45/14 | 59/33 | 53/24 | 72/50 |
+| Holy warrior | armour 4 + level/2 | 29/8 | 38/16 | 29/10 | 44/22 |
+| Holy warrior | no Heavy blow | 16/2 | 37/11 | 30/8 | 50/25 |
+| Holy warrior | weapon stays item level 15 | 44/11 | 47/18 | 31/8 | 45/21 |
+
+Claude's reading: Dexterity growth carries the late lead. Each point
+adds 1 to both Attack and Defence (and crits; for bows, damage too).
+Without it a warrior at 40 beats red 39% instead of 96%. Armour, Heavy
+blow and weapon growth each matter much less. Most of the warrior's
+Dexterity at 40 comes from the tuning's gear assumption (+7, against +5
+from level raises; Dexterity 23 in all). Classes that don't raise
+Dexterity (holy warriors, mages) don't run away. Scouts and rogues lean
+on Dexterity at every level, so simply taking its growth away would
+break them.
+
+**Asked 30 November 2026, which fixes to try in the simulator; the user
+picked:** "Dex counts half above 16" (each Dexterity point above the
+threshold adds half a point to Attack and Defence; tried at 14, 16 and
+18). Crits and bow damage still use full Dexterity in this trial.
+
+**Dex counts half, measured** (`node sim/gear-classes.js 2000 12345
+--only=tuned --dexcap=T`; simulator only, off by default). Win % against
+red monsters at levels 15 / 25 / 35 / 40, today / threshold 14 / 16 / 18:
+
+| Class | Today | Above 14 | Above 16 | Above 18 |
+|---|---|---|---|---|
+| Warrior | 32/62/85/96 | 28/52/65/82 | 32/57/70/87 | 32/62/77/90 |
+| Scout | 30/65/82/91 | 18/45/67/78 | 20/49/69/80 | 25/55/71/82 |
+| Rogue | 3/26/60/78 | 1/6/22/39 | 2/9/28/46 | 2/13/37/53 |
+| Priest (Praxas) | 8/14/40/66 | 8/12/21/37 | 8/14/27/43 | 8/14/34/51 |
+
+Mages and holy warriors don't change (their Dexterity stays below 14).
+At threshold 16 rogues win 68-76% of even fights at levels 15-25 (goal
+about 95) and 20-32% against yellow; Ilomadar and Krakatal priests 75-79%
+of even fights at 25.
+
+Claude's reading: it doesn't fit alone. Warriors still beat red monsters
+87% at level 40 (goal under 20), while rogues, already the weakest
+early on, lose most: they start with high Dexterity, so they pass the
+threshold first. The spread between warriors and holy warriors barely
+narrows (87 against 50-62 at 40).
+
+**Asked 30 November 2026, what to try next; the user picked:** "Monsters
+grow faster late" (from level 20, monsters' Attack and Defence grow 1.2,
+1.3 or 1.4 a level instead of 1; simulator only).
+
+**Monsters grow faster late, measured** (`node sim/gear-classes.js 2000
+12345 --only=tuned --mgrow=X`; simulator only). Level 15 doesn't change
+(its red monster is level 20). Level 40, win % even / red, today / 1.2 /
+1.3 / 1.4 ("today" from section 24's first table, `sim/run.js`):
+
+| Class | Today | 1.2 | 1.3 | 1.4 |
+|---|---|---|---|---|
+| Warrior | 100/95 | 100/82 | 99/66 | 97/56 |
+| Scout | 100/92 | 99/82 | 98/74 | 97/69 |
+| Rogue | 98/79 | 93/53 | 88/35 | 82/22 |
+| Mage | 90/42 | 83/28 | 77/18 | 73/14 |
+| Priest (Praxas) | 97/65 | 88/33 | 81/15 | 73/10 |
+| Priest (Ilomadar / Krakatal) | 94/58, 94/50 | 81/23, 80/20 | 72/11, 71/9 | 63/6, 58/4 |
+| Holy warrior (Praxas) | 95/61 | 85/27 | 77/14 | 65/6 |
+| Holy warrior (Ilomadar / Krakatal) | 91/50, 92/52 | 77/19, 76/19 | 66/7, 65/8 | 52/4, 54/3 |
+
+At level 35, 1.3: holy warriors win 56-69% of even fights, priests
+64-74%, mages 85%. Priests' and holy warriors' fights grow to 14-17
+rounds.
+
+Claude's reading: it brings red wins near the goal for holy warriors,
+priests and mages, but their even fights fall well below the goal (about
+95) before warriors and scouts come anywhere near it (66-74% against red
+at 1.3). It shows the real problem is the spread between classes, not
+monsters overall: warriors and scouts need a trim of their own, and
+holy warriors and priests are already at the edge on even fights.
+
+**Asked 30 November 2026, what to try next; the user picked:** "Trim
+warriors and scouts" (warriors: armour 4 + 3/4 of the level, Heavy blow
++35%; scouts: the bow adds half its Dexterity bonus; each alone, then
+together, with monster growth off and at 1.2; simulator only).
+
+**Warrior and scout trims, measured** (`node sim/trim-ws.js 2000 12345`;
+simulator only, the same dice for every line). Win % even / yellow / red:
+
+| Monsters grow | Trim | Level 15 | Level 25 | Level 35 | Level 40 |
+|---|---|---|---|---|---|
+| 1 (as built) | warrior as is | 97/70/34 | 99/85/62 | 100/97/84 | 100/99/96 |
+| 1 | warrior armour 4 + 3/4 level | 95/62/28 | 97/76/51 | 99/93/79 | 100/98/91 |
+| 1 | warrior Heavy blow +35% | 95/59/23 | 97/77/47 | 99/94/75 | 100/98/92 |
+| 1 | warrior both | 91/51/17 | 94/65/37 | 98/89/67 | 99/95/84 |
+| 1 | scout as is | 97/68/30 | 98/86/62 | 99/94/81 | 99/97/91 |
+| 1 | scout bow half Dex | 87/43/10 | 91/63/32 | 95/84/58 | 97/88/72 |
+| 1.2 from 20 | warrior as is | 97/70/34 | 98/75/49 | 99/87/64 | 99/93/82 |
+| 1.2 | warrior both | 91/51/17 | 91/51/27 | 95/71/43 | 96/79/60 |
+| 1.2 | scout as is | 97/68/30 | 98/82/56 | 98/90/73 | 99/92/84 |
+| 1.2 | scout bow half Dex | 87/43/10 | 89/56/24 | 92/70/44 | 93/75/54 |
+
+(Armour alone and Heavy blow alone at 1.2: warrior red 28/37/57/72 and
+23/35/50/74.)
+
+Claude's reading: these trims lower the whole curve by about the same
+amount at every level, but the problem is the slope (warriors and scouts
+gain too fast after 15). Strong enough to matter at 40, they already
+push warriors and scouts below the goals at 15 (scouts with half bow
+Dex: 87% even, 43% yellow). Warriors with both trims and monsters at 1.2
+still beat red 60% at 40. What's needed is something that only grows
+with level; of the measured causes, that's the Dexterity from the gear
+assumption (+7 by 40, +2 at 15).
+
+**Asked 30 November 2026, what next; the user picked:** "Revisit
+late-game goals" (whether "under 20% against red" at levels 35-40 is the
+right goal, before tuning further).
+
+**Asked 30 November 2026, should the late-game goals change; the user
+picked:** "Same goals at every level" (keep about 95 / 65 / under 20 at
+every level; tuning should fix the slope itself, even if the fix is a
+gear rule).
+
+**Correction (Claude, same day):** the question said the late lead would
+keep growing to about 3 times its level-40 size by level 100. That was
+wrong. Weapon skill stops at rank 20 (reached at level 40) and stat
+raises stop at 25 (`server/raises.js`), so past 40 a player's Attack and
+Defence grow about half a point a level against monsters' 1: under
+today's rules the lead shrinks after 40. The runaway is a problem of
+levels 20-40, where skill ranks, raises and gear all still grow. Told to
+the user straight away.
+
+**Asked again after the correction; the user picked:** "Same goals; try
+Dex gear cap" (gear adds at most +2 Dexterity; alone, then with monsters
+at 1.2, then also with the warrior trims; simulator only).
+
+**Dex gear cap, measured** (`node sim/gear-classes.js 2000 12345
+--only=tuned --dexgear=2`, then adding `--mgrow=1.2`, then `--wtrim`;
+simulator only). Win % even / yellow / red at levels 15 / 25 / 35 / 40
+(level 15 never changes: gear gives only +2 there):
+
+| Class | Today (yellow / red only, section 24, same tool and seed) | Cap +2 | Cap + monsters 1.2 | Cap + 1.2 + warrior trims |
+|---|---|---|---|---|
+| Warrior | 25: 85/62, 40: 99/96 | 25: 97/75/51, 40: 99/93/82 | 25: 96/65/38, 40: 97/76/55 | 15: 90/50/15, 25: 83/41/16, 40: 84/51/28 |
+| Scout | 25: 87/65, 40: 97/91 | 25: 95/75/46, 40: 95/82/67 | 25: 94/70/38, 40: 90/70/49 | as before |
+| Rogue | 25: 58/26, 40: 90/78 | 25: 84/44/15, 40: 91/72/51 | 25: 80/30/8, 40: 79/43/20 | as before |
+| Priest (Praxas) | 25: 45/14, 40: 85/66 | 25: 79/32/9, 40: 84/59/32 | 25: 74/23/4, 40: 66/29/10 | as before |
+| Priest (Ilomadar / Krakatal) | even / yellow / red from `sim/run.js` (another seed): 25: 78/32/8, 75/32/8; 40: 94/79/58, 94/76/50 | 25: 65/22/4, 66/20/4; 40: 77/47/22, 77/44/20 | 40: 57/17/6, 51/17/4 | as before |
+| Holy warrior (all gods) | unchanged by the cap (no Dex raises) | same | 40: 76-85 / 39-52 / 19-27 | as before |
+
+Even fights at 40 with all three: warriors lose 64% of their Hits over
+10 rounds (goal 30-50 / 5-8).
+
+Claude's reading: the cap does what it was meant to: it flattens the
+late climb without touching level 15 (warriors against red at 40: 96 to
+82; scouts 91 to 67; rogues 78 to 51). But priests raise Dexterity too,
+and their even fights fall to 65-79% at level 25 (goal about 95). Adding
+monster growth and the warrior trims brings warriors near the red goal
+(15-28%), but their even fights drop to 83-90% and priests' to 51-66% at
+40. Monster growth is too hard on priests and holy warriors. What's
+left after the cap: scouts still beat red 49-67% at 40; priests and holy
+warriors need lifting on even fights; rogues are still weak early.

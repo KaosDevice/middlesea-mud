@@ -113,7 +113,16 @@ there too.
   found (players' Attack and Defence grow about 1.4 a level, monsters'
   1), and a "level gap" rule tried at 2-4% (it hits every class equally,
   so it doesn't fit alone). The user paused there; nothing in the game
-  changed. Not yet agreed: why warriors and scouts pull ahead late on.
+  changed. **Cause found (combat draft section 25):** Dexterity growth
+  (+1 Attack and Defence a point, mostly from the gear assumption) carries
+  warriors', scouts' and rogues' late lead; armour, Heavy blow and weapon
+  growth matter much less. Balance aims at the tuned / six-mastercrafted
+  character (the user, 30 November), with the same goals at every level.
+  Trials so far (simulator only, all in section 25): Dex counts half,
+  monsters growing faster from 20, warrior and scout trims, and gear
+  adding at most +2 Dex. The Dex gear cap flattens the late climb best
+  without touching level 15, but drops priests' even fights. No fix
+  chosen yet; nothing in the game changed.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -328,6 +337,9 @@ there too.
     (options `pPoison`, `pSlow`, `pHold`, off unless asked for);
     `node sim/gear-classes.js` every class in three kinds of gear, with
     the draft level-gap option `--gap=N` (off unless asked for);
+    `node sim/class-growth.js` no-dice breakdown of each class against
+    a monster N levels up; `node sim/growth-whatif.js` takes one source
+    of growth away at a time (Dex, armour, Heavy blow, weapon);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.
