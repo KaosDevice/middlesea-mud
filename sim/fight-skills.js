@@ -82,7 +82,11 @@ function fight(player, monsters, rng, opts = {}) {
     // smiteReserve - Power the test priest keeps back when it Smites (a
     //   tactic, not a rule: 4 as built, i.e. Smite with 10 or more).
     // smiteCost - Smite's Power cost (6 as built).
+    // hwBlessFirst - the test holy warrior casts Blessing before the fight
+    //   (from 35), as the test priest already does (a tactic, not a rule;
+    //   combat draft section 29). Off as built.
     blessFree: false, mendAt: 0.5, smiteFrom: 25, smiteMult: 1, holyPowerMult: 1, holyDmg: 0, smiteReserve: 4, smiteCost: 6,
+    hwBlessFirst: false,
     // Rogue trials (sim/rogue-whatif.js, combat draft section 27), all as
     // built by default. Tactics (no rule change):
     // trickUse - 'once' (as built: once per fight on reaching melee),
@@ -179,7 +183,7 @@ function fight(player, monsters, rng, opts = {}) {
   const tally = (k) => { acts[k] = (acts[k] || 0) + 1; };
   const dealt = { weapon: 0, spell: 0 };
   const fx = { bless: 0, armour: 0, inspire: 0, stance: 0, evade: 0, kindle: 0, endure: 0, endureUsed: false };
-  if (opts.precast && p.cls === 'priest') fx.bless = 6;
+  if (opts.precast && (p.cls === 'priest' || (T.hwBlessFirst && p.cls === 'holy warrior' && L >= 35))) fx.bless = 6;
   if ((opts.precast || T.armourUp) && p.cls === 'mage') fx.armour = T.armourRounds;
   let stunned = false;
   let reloading = false;

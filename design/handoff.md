@@ -154,8 +154,17 @@ there too.
   `design/priest-fix-draft.md` (+8 Hits, +2 weapon damage, Smite help
   line; Hits growing in to +8 by 15) is approved, to be built only
   with the base once the other classes are done (the user: "Trim early,
-  then approve"). Next class not yet chosen;
-  nothing in the game changed.
+  then approve"). Holy warriors were next (the user, 30 November).
+  **Section 29:** on the base, holy warriors are a few points short on
+  even fights, with a dip at 35 when Blessing arrives, and well short
+  on yellow; red is fine. Blessing before the fight (a tactic; the new
+  simulator switch `hwBlessFirst`) helps Ilomadar and Krakatal at 35;
+  +2 damage does most of the work on yellow. Drafted in
+  `design/holy-warrior-fix-draft.md`: +6 Hits growing in by 15, +1
+  weapon damage below 15 and +2 from 15 (the user's picks "+6 Hits, +2
+  dmg, trim early" and "Grow in, +1 dmg below 15") is approved (the
+  user: "Approve"), to be built with the base once the other classes
+  are done. Next class not yet chosen; nothing in the game changed.
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -376,8 +385,8 @@ there too.
     `node sim/priest-whatif.js` priests and holy warriors: where their
     turns go, one lift at a time, Power kept back before Smiting, and
     Smite cost and damage, the play base plus lifts, Hits and Smite trials, the package
-    from level 5 (`--part=1` to `7`,
-    `--gap=N`);
+    from level 5, the early trim, then holy warriors blessing first
+    plus lifts and their early trim (`--part=1` to `10`, `--gap=N`);
     `node sim/rogue-whatif.js` rogues on the base (cap + gap 3%): where
     the fights go, venom and hiding, tactics, small rule lifts, the new
     play base plus lifts, early-only Hits, per-level Hits rules (`--part=1` to `7`);

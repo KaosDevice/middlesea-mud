@@ -26,7 +26,9 @@
 // Parts 5 and 6 (section 28): the play base (never Smite) plus lifts,
 // then flat Hits and Smite trials; part 7 the package from level 5;
 // part 8 the package trimmed early.
-// Usage: node sim/priest-whatif.js [fightsPerLine] [seed] [--part=1|2|3|4|5|6|7|8] [--gap=N]
+// Part 9 (section 29): holy warriors blessing before the fight, then
+// lifts on top; part 10 that package trimmed early.
+// Usage: node sim/priest-whatif.js [fightsPerLine] [seed] [--part=1..10] [--gap=N]
 const R = require('./rules');
 const { makeRng, fight } = require('./fight-skills');
 
@@ -341,6 +343,79 @@ if (PART === '8') {
       const cells = L8.map((L) => {
         const p = player(cls, god, L, { hitsFlat: hits });
         const tune = { smiteReserve: 9999, holyDmg: dmg(L) };
+        return [0, 3, 5].map((diff) => {
+          const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
+          let w = 0;
+          for (let i = 0; i < N; i++) if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune }).won) w++;
+          return Math.round((100 * w) / N);
+        }).join('/');
+      });
+      console.log(`${short(entry).padEnd(12)}${name.padEnd(26)}${cells.map((c) => c.padEnd(11)).join('')}`);
+    }
+    console.log('');
+  }
+}
+
+// Part 9 (combat draft section 29, the user's pick "Bless first, then
+// lifts", 30 November 2026): run with --gap=3. The play base is the test
+// holy warrior casting Blessing before each fight from 35 (a tactic, not
+// a rule); then lifts on top: +2 weapon damage, flat +6/+8 Hits, and the
+// two together. From level 5, to see any early overshoot.
+if (PART === '9') {
+  const L9 = [5, 10, 15, 20, 25, 30, 35, 40];
+  const BF = { hwBlessFirst: true };
+  const H = (n) => ({ hitsFlat: () => n });
+  const ROWS = [
+    ['as built', {}, {}],
+    ['bless first (play)', {}, BF],
+    ['+2 damage', {}, { ...BF, holyDmg: 2 }],
+    ['+6 Hits', H(6), BF],
+    ['+8 Hits', H(8), BF],
+    ['+6 Hits, +2 damage', H(6), { ...BF, holyDmg: 2 }],
+    ['+8 Hits, +2 damage', H(8), { ...BF, holyDmg: 2 }],
+  ];
+  console.log(`Part 9, holy warriors blessing first, then lifts: ${N} fights per cell, seed ${SEED}, Dex gear cap +2, gap ${GAP}%.`);
+  console.log('Each cell: win % even/yellow/red (goals about 95 / about 65 / under 20). Lifts are on top of blessing first.\n');
+  console.log(`${'class'.padEnd(12)}${'variant'.padEnd(22)}${L9.map((L) => `L${L}`.padEnd(11)).join('')}`);
+  for (const entry of CLASSES.filter((e) => e.startsWith('holy warrior'))) {
+    const [cls, god] = entry.split(':');
+    for (const [name, extra, tune] of ROWS) {
+      const cells = L9.map((L) => {
+        const p = player(cls, god, L, { ...extra });
+        return [0, 3, 5].map((diff) => {
+          const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
+          let w = 0;
+          for (let i = 0; i < N; i++) if (fight(p, [R.monsterAtLevel(L + diff)], rng, { precast: true, gap: GAP, god, tune }).won) w++;
+          return Math.round((100 * w) / N);
+        }).join('/');
+      });
+      console.log(`${short(entry).padEnd(12)}${name.padEnd(22)}${cells.map((c) => c.padEnd(11)).join('')}`);
+    }
+    console.log('');
+  }
+}
+
+// Part 10 (section 29, the user's pick "+6 Hits, +2 dmg, trim early"):
+// holy warriors blessing first with +6 Hits and +2 weapon damage, the
+// extra Hits growing in (6 x level / 15, at most 6: +2 at 5, +4 at 10, +6
+// from 15), and the same with +1 damage (not +2) below 15. Run with --gap=3.
+if (PART === '10') {
+  const L10 = [5, 10, 15, 20, 25];
+  const grow = (L) => Math.min(6, Math.floor((6 * L) / 15));
+  const ROWS = [
+    ['flat +6, +2 dmg', () => 6, () => 2],
+    ['Hits grow in', grow, () => 2],
+    ['Hits grow in, +1 dmg <15', grow, (L) => (L < 15 ? 1 : 2)],
+  ];
+  console.log(`Part 10, the holy warrior package trimmed early: ${N} fights per cell, seed ${SEED}, Dex gear cap +2, gap ${GAP}%, blessing first.`);
+  console.log('Each cell: win % even/yellow/red (goals about 95 / about 65 / under 20).\n');
+  console.log(`${'class'.padEnd(12)}${'variant'.padEnd(26)}${L10.map((L) => `L${L}`.padEnd(11)).join('')}`);
+  for (const entry of CLASSES.filter((e) => e.startsWith('holy warrior'))) {
+    const [cls, god] = entry.split(':');
+    for (const [name, hits, dmg] of ROWS) {
+      const cells = L10.map((L) => {
+        const p = player(cls, god, L, { hitsFlat: hits });
+        const tune = { hwBlessFirst: true, holyDmg: dmg(L) };
         return [0, 3, 5].map((diff) => {
           const rng = makeRng(SEED + 1000 * CLASSES.indexOf(entry) + 10 * L + diff);
           let w = 0;

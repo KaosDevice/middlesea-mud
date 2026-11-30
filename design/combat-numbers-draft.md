@@ -1575,3 +1575,152 @@ in (+2 at 5, +5 at 10, +8 from 15) keeps red at 5-10 to 1-11 (flat +8:
 3-18), unchanged from 15. The trim held, so `design/priest-fix-draft.md`
 is approved, to be built with the base (the user: "Trim early, then
 approve").
+
+
+## 29. Holy warriors on the base (30 November 2026)
+
+The user: "class balance and fine tuning holy warriors". Simulator only;
+nothing in the game changed. The base is the user's pick: Dex gear cap
++2, level gap 3%. Commands: `node sim/priest-whatif.js 2000 12345
+--part=1 --gap=3` and `--part=2 --gap=3` (no new code; run by a
+subagent).
+
+**Where the turns go** (part 1, even fights):
+
+| Holy warrior | Level | Win % | Rounds | Damage a round | Power dry % | Top turns (% of turns) |
+|---|---|---|---|---|---|---|
+| Ilomadar | 15 / 25 / 35 / 40 | 92 / 91 / 83 / 91 | 10.4 / 12.2 / 14.7 / 14.2 | 7.8 / 10.0 / 10.7 / 13.0 | 0 / 17 / 29 / 21 | at 35: blow 45, Mend 19, Bless 18 |
+| Krakatal | 15 / 25 / 35 / 40 | 92 / 92 / 84 / 91 | 9.1 / 10.8 / 13.2 / 12.8 | 9.0 / 11.4 / 12.1 / 14.5 | 12 / 36 / 60 / 43 | at 35: blow 41, Bless 18, Mend 13 |
+| Praxas | 15 / 25 / 35 / 40 | 93 / 92 / 91 / 95 | 11.0 / 12.9 / 13.8 / 13.1 | 7.4 / 9.5 / 11.9 / 14.4 | 0 / 20 / 24 / 15 | at 35: blow 52, Bless 18, Mend 12 |
+| Warrior (comparison) | 15 / 25 / 35 / 40 | 96 / 97 / 98 / 99 | 9.0 / 9.1 / 9.1 / 8.6 | 9.2 / 14.0 / 18.7 / 22.4 | - | blow 77-78 |
+
+Holy warriors hit even monsters 74-76% (warriors 84-92) and are hit
+42-52% (warriors 40-48).
+
+**One lift at a time** (part 2). Win % even / yellow / red (goals about
+95 / about 65 / under 20). "No cap" rows equal "cap" for every god (holy
+warriors take no Dexterity raises), so they're left out:
+
+| Holy warrior | Variant | L15 | L25 | L35 | L40 |
+|---|---|---|---|---|---|
+| Ilomadar | base | 91/25/1 | 92/29/3 | 83/25/3 | 90/43/8 |
+| | free Blessing | 91/25/1 | 92/29/3 | 91/42/7 | 95/60/19 |
+| | Mend at 1/3 | 91/25/1 | 90/24/2 | 79/20/2 | 87/33/6 |
+| | Power x1.5 | 91/25/1 | 91/29/3 | 85/25/3 | 91/44/8 |
+| | +2 damage | 95/40/4 | 93/36/5 | 87/31/4 | 92/47/11 |
+| Krakatal | base | 92/27/2 | 92/31/4 | 83/27/2 | 92/40/9 |
+| | free Blessing | 92/27/2 | 92/31/4 | 92/43/10 | 96/60/19 |
+| | Mend at 1/3 | 92/27/2 | 91/29/3 | 80/22/2 | 88/37/8 |
+| | Power x1.5 | 92/27/2 | 92/34/4 | 87/29/3 | 92/45/10 |
+| | +2 damage | 96/40/6 | 94/40/6 | 86/31/3 | 93/49/13 |
+| Praxas | base | 92/23/1 | 93/31/3 | 92/36/5 | 94/54/16 |
+| | free Blessing | 92/23/1 | 93/31/3 | 92/43/8 | 95/62/20 |
+| | Mend at 1/3 | 92/23/1 | 90/25/2 | 88/30/4 | 93/48/11 |
+| | Power x1.5 | 92/23/1 | 93/32/3 | 91/40/6 | 94/56/14 |
+| | +2 damage | 96/39/4 | 94/39/6 | 94/43/9 | 97/61/19 |
+
+Claude's reading:
+- **Red is already fine** (1-16), so there's room to lift.
+- **Even fights are a few points short everywhere** (91-95), with a dip
+  at 35 for Ilomadar and Krakatal (83-84). **Yellow is well short**
+  (23-54, goal about 65).
+- **The dip at 35 is Blessing.** It arrives at 35 and takes 18% of the
+  turns; Krakatal also runs dry of Power in 60% of even fights there.
+  Free Blessing removes the dip (91-92) and lifts 40 to 95-96.
+- **The test holy warrior never casts Blessing before a fight**, though
+  the spell says it can be (the simulator pre-casts it only for priests).
+  That's Claude's simulator choice, not a game rule, and likely part of
+  the dip: a real player would bless before engaging.
+- **+2 damage is the only lift that helps at 15-25**, but alone it leaves
+  yellow at 31-61.
+- Like priests, holy warriors are short at every level, so a lift that
+  fades with level won't fit; their damage grows much more slowly than
+  the warrior's (7-9 to 13-14 a round, against 9 to 22).
+
+**Asked 30 November 2026, what to try next; the user picked:** "Bless
+first, then lifts": the test holy warrior casts Blessing before each
+fight (tactics only), then lifts on top: +2 damage, flat +6/+8 Hits,
+and the two together. Simulator only.
+
+New switch `hwBlessFirst` in `sim/fight-skills.js` (off unless asked
+for; both fingerprints unchanged): from 35 the test holy warrior starts
+each fight blessed, at no Power cost, as the test priest already does.
+
+**Part 9, blessing first, then lifts** (`node sim/priest-whatif.js 2000
+12345 --part=9 --gap=3`; run by a subagent). Lifts are on top of
+blessing first. Win % even / yellow / red:
+
+| Holy warrior | Variant | L5 | L10 | L15 | L20 | L25 | L30 | L35 | L40 |
+|---|---|---|---|---|---|---|---|---|---|
+| Ilomadar | as built | 100/27/1 | 98/44/4 | 91/25/1 | 95/42/5 | 92/29/3 | 91/42/5 | 83/25/3 | 90/43/8 |
+| | bless first (play) | 100/27/1 | 98/44/4 | 91/25/1 | 95/42/5 | 92/29/3 | 91/42/5 | 88/31/4 | 93/49/12 |
+| | +2 damage | 100/56/7 | 99/63/12 | 95/40/4 | 97/54/11 | 93/36/5 | 93/47/8 | 90/36/6 | 94/56/15 |
+| | +6 Hits | 100/37/1 | 99/56/5 | 95/31/2 | 97/49/9 | 94/35/5 | 94/46/7 | 90/37/5 | 94/56/14 |
+| | +8 Hits | 100/43/2 | 99/59/6 | 96/34/2 | 97/51/9 | 95/36/3 | 94/47/7 | 92/38/5 | 95/56/15 |
+| | +6 Hits, +2 damage | 100/67/11 | 100/74/17 | 98/47/6 | 98/61/15 | 96/44/7 | 96/52/10 | 92/43/8 | 96/62/19 |
+| | +8 Hits, +2 damage | 100/71/13 | 100/78/19 | 98/52/6 | 99/63/17 | 97/43/8 | 96/54/11 | 93/44/8 | 96/62/20 |
+| Krakatal | as built | 100/42/2 | 99/53/8 | 92/27/2 | 94/44/8 | 92/31/4 | 92/42/6 | 83/27/2 | 92/40/9 |
+| | bless first (play) | 100/42/2 | 99/53/8 | 92/27/2 | 94/44/8 | 92/31/4 | 92/42/6 | 90/35/6 | 94/52/13 |
+| | +2 damage | 100/64/12 | 100/69/16 | 96/40/6 | 97/53/13 | 94/40/6 | 95/53/10 | 92/41/8 | 95/59/18 |
+| | +6 Hits | 100/57/6 | 100/64/11 | 96/36/4 | 97/53/10 | 96/38/5 | 95/49/9 | 93/40/7 | 96/56/17 |
+| | +8 Hits | 100/62/7 | 100/68/13 | 97/38/4 | 97/56/11 | 96/39/6 | 95/52/9 | 93/40/7 | 96/59/17 |
+| | +6 Hits, +2 damage | 100/77/19 | 100/78/24 | 98/49/9 | 98/64/19 | 96/48/10 | 96/56/12 | 94/47/9 | 96/62/22 |
+| | +8 Hits, +2 damage | 100/80/22 | 100/80/27 | 98/52/11 | 99/65/20 | 96/51/10 | 96/58/13 | 94/49/10 | 96/65/22 |
+| Praxas | as built | 100/34/1 | 99/52/5 | 92/23/1 | 95/38/5 | 93/31/3 | 93/42/5 | 92/36/5 | 94/54/16 |
+| | bless first (play) | 100/34/1 | 99/52/5 | 92/23/1 | 95/38/5 | 93/31/3 | 93/42/5 | 88/31/4 | 93/51/14 |
+| | +2 damage | 100/63/9 | 100/70/13 | 96/39/4 | 97/52/10 | 94/39/6 | 94/50/8 | 91/40/6 | 96/55/16 |
+| | +6 Hits | 100/44/2 | 100/63/7 | 96/32/2 | 97/45/7 | 96/36/5 | 95/47/7 | 90/36/4 | 95/56/14 |
+| | +8 Hits | 100/49/2 | 100/66/8 | 96/34/3 | 97/49/8 | 96/38/4 | 95/50/7 | 92/37/5 | 95/55/15 |
+| | +6 Hits, +2 damage | 100/74/14 | 100/79/21 | 98/49/7 | 98/58/14 | 96/46/7 | 96/54/12 | 93/43/6 | 96/60/18 |
+| | +8 Hits, +2 damage | 100/77/16 | 100/82/21 | 98/52/8 | 99/60/15 | 97/48/7 | 96/57/12 | 94/44/8 | 96/61/20 |
+
+Claude's reading:
+- **Blessing first helps Ilomadar and Krakatal at 35-40** (35: 83-84
+  up to 88-90) but doesn't remove the dip alone. For Praxas it comes out
+  lower at 35 (92 to 88), which isn't explained yet.
+- **+2 damage does most of the work on yellow**; extra Hits alone barely
+  move it. Together, +6 or +8 Hits with +2 damage give even 92-99 from
+  15, yellow 43-65 and red 6-22.
+- **Yellow stays short at 25-35** (43-58) with every variant. Warriors
+  are short there too on this base (yellow 45-77), so this is partly the
+  general yellow problem, not only a holy warrior one.
+- **Levels 5-10 overshoot** with the packages (yellow 67-82, red 11-27,
+  most for Krakatal), like the priests before their early trim.
+- +6 and +8 Hits differ by only 1-4 points; +6 keeps Krakatal's red a
+  little lower.
+
+**Asked 30 November 2026, what next; the user picked:** "+6 Hits, +2
+dmg, trim early": measure +6 Hits and +2 weapon damage with the Hits
+growing in by 15; if it holds, draft it for approval, to be built with
+the base.
+
+**Part 10, the early trim** (`node sim/priest-whatif.js 2000 12345
+--part=10 --gap=3`; blessing first; run by a subagent). Hits grow in as
+6 x level / 15, at most 6 (+2 at 5, +4 at 10, +6 from 15). From 15 the
+rows match part 9's "+6 Hits, +2 damage". Win % even / yellow / red:
+
+| Holy warrior | Variant | L5 | L10 | L15 | L20 | L25 |
+|---|---|---|---|---|---|---|
+| Ilomadar | flat +6, +2 damage | 100/67/11 | 100/74/17 | 98/47/6 | 98/61/15 | 96/44/7 |
+| | Hits grow in | 100/60/8 | 100/72/15 | same | same | same |
+| | grow in, +1 damage below 15 | 100/46/4 | 99/65/10 | same | same | same |
+| Krakatal | flat +6, +2 damage | 100/77/19 | 100/78/24 | 98/49/9 | 98/64/19 | 96/48/10 |
+| | Hits grow in | 100/70/15 | 100/75/22 | same | same | same |
+| | grow in, +1 damage below 15 | 100/60/7 | 100/68/15 | same | same | same |
+| Praxas | flat +6, +2 damage | 100/74/14 | 100/79/21 | 98/49/7 | 98/58/14 | 96/46/7 |
+| | Hits grow in | 100/66/10 | 100/77/18 | same | same | same |
+| | grow in, +1 damage below 15 | 100/53/4 | 100/69/11 | same | same | same |
+
+Claude's reading:
+- **Growing the Hits in trims less than it did for priests** (red at 10:
+  15-22, against 17-24 flat). For holy warriors the +2 damage does most
+  of the early lift, and Krakatal stays over the red goal at 10 (22).
+- **+1 damage below 15 (as well as the Hits growing in) meets every goal
+  at 5-10** for all three gods: yellow 46-69, red 4-15.
+
+**Asked 30 November 2026, which early trim to draft; the user picked:**
+"Grow in, +1 dmg below 15". Drafted in
+`design/holy-warrior-fix-draft.md` (+6 Hits growing in by 15, +1 weapon
+damage below 15 and +2 from 15). **Approved** (the user: "Approve"),
+to be built with the base once the other classes are done. Next class
+not yet chosen.
