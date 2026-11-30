@@ -291,7 +291,7 @@ test('Cleanse is on the priest list at 15 and the holy warrior list at 25, for 3
 test('cast cleanse on yourself, out of a fight: cured, 3 Power spent; not poisoned costs nothing', () => {
   const w = priest(world());
   w.game.command(w.player, 'cast cleanse');
-  assert.match(w.text(), /You aren't poisoned\./);
+  assert.match(w.text(), /You aren't poisoned, paralyzed or slowed\./); // Cleanse ends those too (conditions half A)
   assert.equal(w.ch.power, 20);
   w.ch.poison = { kind: 'numbing', rounds: 3, from: 'the frost spider' };
   w.clear();

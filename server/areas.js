@@ -57,6 +57,8 @@
 //                                                  critical miss does, design/critical-misses-draft.md)
 //   poison: venom | numbing                       (optional; its bites may poison, design/poison-draft.md)
 //   burns: yes                                    (optional; its blows may set you alight, design/burning-draft.md)
+//   paralyses: yes                                (optional; its blows may freeze you, design/conditions-draft.md)
+//   slows: yes                                    (optional; its blows may slow you, design/conditions-draft.md)
 //   description:
 //     Indented lines.
 //
@@ -255,7 +257,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -307,6 +309,11 @@ function parseArea(text, file) {
         case 'burns':
           if (value !== 'yes' && value !== 'no') err(n, 'Burns must be "yes" or "no".');
           else monster.burns = value === 'yes';
+          break;
+        case 'paralyses':
+        case 'slows':
+          if (value !== 'yes' && value !== 'no') err(n, `${field === 'paralyses' ? 'Paralyses' : 'Slows'} must be "yes" or "no".`);
+          else monster[field] = value === 'yes';
           break;
         case 'weak':
         case 'resists':
@@ -671,7 +678,7 @@ function buildWorld(files, startRoom) {
         else loot.push({ item: full, chance: l.chance });
       }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns,
+        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

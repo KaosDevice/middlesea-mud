@@ -1484,6 +1484,26 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   weak to frost.
   The user's message when it catches: "You're on fire! Maybe rolling
   will help!"
+- **Paralysis, slow and haste (29 November 2026), being drafted**
+  (`design/conditions-draft.md`). The user asked "do we have paralysis
+  rules?" (Claude: no; the nearest are being knocked down, lost turns,
+  stunned monsters, Frost grip and numbing, all one round or less).
+  Then: "I think paralysis would freeze you (no move/caast/flee) for X
+  rounds, conditional of being cured, we could also have a slow effect
+  that causes you to attack every other turn and at a minus also could
+  be cured or X number of turns. oh and also a speed effect, attack or
+  cast twice a turn for X number of turns." After Claude's thoughts:
+  "Yes, draft all three". Measured with `sim/conditions.js` (in the
+  draft). Picked: paralysis "10%, 2 rounds (Recommended)" (10% of
+  landed blows, 2 rounds, a Will roll resists it, 3 safe rounds after);
+  slow "5 rounds, no minus" (every other round); monsters "GM test ones
+  only (Recommended)"; haste from "Both, call it Haste not speed." (a
+  potion and a spell). Then: the spell "Mages at 30 (Recommended)" (8
+  Power, yourself or a player here); "3 rounds (Recommended)"; the
+  potion "10 moons, apothecary (Recommended)"; ticked "Cures
+  (Recommended)", "Haste cancels slow (Recommended)" and "Build in
+  halves (Recommended)"; "Players can't freeze monsters" not ticked,
+  then asked again: "Monsters only".
 
 ## 7. Running it
 

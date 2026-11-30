@@ -102,6 +102,26 @@ function fight(player, monsters, rng, opts = {}) {
   // Fire weakness for Kindle and Firebolt (draft): opts.fire = 'weak'
   // (double) or 'resist' (none), or a number to multiply by; off unless given.
   const FIRE = typeof opts.fire === 'number' ? opts.fire : opts.fire === 'weak' ? 2 : opts.fire === 'resist' ? 0 : 1;
+  // Paralysis, slow and speed (draft, design/conditions-draft.md;
+  // sim/conditions.js), all off unless given:
+  // opts.paralyse = { chance, rounds, will, immune }: a landed blow freezes
+  //   you on chance% (if will, a Will roll resists it); you lose your turns
+  //   while it lasts (no new freeze while frozen); afterwards "immune"
+  //   rounds when it can't happen again.
+  // opts.slow = { chance, rounds, toHit }: a landed blow slows you on
+  //   chance% (a new one restarts the timer); while slowed you act only
+  //   every other round (the first one lost), and toHit% less likely to hit.
+  // opts.haste = N: you act twice a round for the fight's first N rounds
+  //   (as if from a potion or spell just before the fight).
+  const PA = opts.paralyse || null;
+  let frozen = 0;
+  let immune = 0;
+  const SL = opts.slow || null;
+  let slow = 0;
+  let slowActs = false;
+  const SLOW = () => (slow > 0 && SL.toHit ? -SL.toHit : 0);
+  const HASTE = opts.haste || 0;
+  let lostTurns = 0;
   let poisonDeath = false;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
   const log = { rounds: 0, stuns: 0, spoiled: 0, crits: 0, zeroSaves: 0 };
@@ -124,7 +144,7 @@ function fight(player, monsters, rng, opts = {}) {
   const power = (n) => p.power >= n;
 
   function playerHits(target, weapon, mod, mult, extra = {}) {
-    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB());
+    const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW());
     if (!rng.pct(ch)) { fumble(); return false; }
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? R.statBonus(p.s.dex) : R.statBonus(p.s.str);
@@ -167,7 +187,7 @@ function fight(player, monsters, rng, opts = {}) {
   function offhand(t) {
     if (!p.offhand || t.hits <= 0) return;
     const off = p.offhand;
-    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK + NUMB());
+    const ch = R.hitChance(p.attack, t.defence, -20 + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW());
     if (rng.pct(ch)) {
       let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) / 2) + p.skillDmg;
       if (rng.pct(R.critChance(p.s.dex, 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
@@ -187,91 +207,107 @@ function fight(player, monsters, rng, opts = {}) {
     return false;
   }
 
+  let casts = []; // spells landing at this round's end (two with speed)
+  let reloadingNow = false;
+  // Your turn: everything you do in one round (twice with speed).
+  function act() {
+    const t = present().sort((a, b) => a.dist - b.dist)[0];
+    if (!t) return;
+    const inMelee = present().filter((m) => m.dist === 0);
+    let casting = null;
+    const w = p.weapon;
+    // Free moves first: they don't use the round.
+    if (p.cls === 'warrior' && has(35) && fx.stance === 0 && t.dist === 0 && stam(6)) { p.stam -= 6; fx.stance = 5; }
+    if (!T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0 && !t.fx.trick && stam(3)) { p.stam -= 3; t.fx.trick = 3; }
+    if (!T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && stam(5)) { p.stam -= 5; fx.evade = 3; }
+    if (T.kindleFree && god === 'krakatal' && fx.kindle === 0 && t.dist <= 1 && power(4)) { p.power -= 4; fx.kindle = 5; }
+    if (p.cls === 'scout' && has(35) && !t.fx.mark && stam(4)) { p.stam -= 4; t.fx.mark = 5; }
+
+    if (p.cls === 'mage') {
+      if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; }
+      else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits / 2 && power(6)) {
+        p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1);
+      } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; }
+      else if (has(15) && t.dist > 0 && !t.frosted && power(5)) {
+        p.power -= 5; t.frosted = true;
+        if (!(T.misfirePct && rng.pct(T.misfirePct))) { spell(t, 2, 6, null); t.fx.frost = 2; }
+      }
+      else if (power(T.boltCost)) { p.power -= T.boltCost; casting = { kind: 'firebolt', target: t }; }
+      else if (t.dist > 0) { t.dist--; }
+      else playerHits(t, w, 0, 1);
+    } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits / 2 && power(4)) {
+      p.power -= 4; casting = { kind: 'mend' };
+    } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) {
+      p.power -= 3; fx.bless = 6;
+    } else if ((p.cls === 'priest' || p.cls === 'holy warrior') && gift(t)) {
+      // the god's gift used the turn
+    } else if (T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0 && !trickUsed && stam(3)) {
+      // Dirty trick taking the round: once per fight, on reaching melee.
+      p.stam -= 3; t.fx.trick = 4; trickUsed = true;
+    } else if (T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && p.hits < p.maxHits * 0.7 && stam(5)) {
+      // Evade taking the round: when hurt.
+      p.stam -= 5; fx.evade = 4;
+    } else if (p.cls === 'priest' && has(25) && t.dist <= 1 && power(10)) {
+      p.power -= 6; casting = { kind: 'smite', target: t };
+    } else if (w.firearm) {
+      if (reloading) { reloadingNow = true; }
+      else {
+        playerHits(t, w, (t.dist === 2 ? 10 : 0) + (t.dist === 0 ? -10 : 0), 1);
+        reloading = true;
+      }
+    } else if (w.ranged) {
+      let mod = t.dist === 2 ? 10 : 0;
+      const quick = p.cls === 'scout' && has(25) && stam(T.quickCost) && !(T.quickOnce && quickUsed);
+      if (p.cls === 'scout' && stam(3) && !(quick && T.quickNoAim)) { p.stam -= 3; mod += 15; }
+      // An opening strike from hiding works with a bow too (as in the game).
+      let mult = 1;
+      if (opening) { mod += 20; mult = 2; opening = false; }
+      playerHits(t, w, mod, mult);
+      if (quick && t.hits > 0 && stam(T.quickCost)) { p.stam -= T.quickCost; quickUsed = true; playerHits(t, w, (t.dist === 2 ? 10 : 0) + T.quickMod, 1); }
+    } else if (t.dist > 0) {
+      t.dist--;
+    } else if ((p.cls === 'warrior' || (p.cls === 'holy warrior' && has(15))) && !bashed && stam(7) && p.shield) {
+      // Shield bash: uses the round; once per fight, on first reaching melee.
+      bashed = true;
+      p.stam -= 3;
+      t.hits -= Math.max(1, rng.range(1, 3) - t.armourRed);
+      if (t.hits > 0 && rng.pct(30)) t.fx.stunned = true;
+    } else {
+      if (p.cls === 'priest' && fx.inspire === 0 && power(9)) { p.power -= 5; fx.inspire = 5; }
+      let mod = 0, mult = 1;
+      const extra = {};
+      let cleave = false;
+      if (opening) { mod += 20; mult = 2; opening = false; }
+      else if (p.cls === 'warrior' && has(25) && inMelee.length >= 2 && stam(5)) { p.stam -= 5; cleave = true; }
+      else if ((p.cls === 'warrior' || p.cls === 'holy warrior') && stam(T.heavyCost)) { p.stam -= T.heavyCost; mod += T.heavyMod; mult = T.heavyMult; }
+      if (p.cls === 'rogue' && has(35) && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
+      const hit = playerHits(t, w, mod, mult, extra);
+      if (cleave && hit) { const o = inMelee.find((m) => m !== t && m.hits > 0); if (o) playerHits(o, w, 0, 1); }
+      if (fx.inspire > 0 && t.hits > 0) playerHits(t, w, 0, 1);
+      offhand(t);
+    }
+    if (casting) casts.push(casting);
+  }
+
   while (!dead && remaining().length > 0 && log.rounds < MAX_ROUNDS) {
     log.rounds++;
-    let casting = null;
+    casts = [];
     let reloadSpoiled = false;
-    let reloadingNow = false;
-    const targets = present();
-    const t = targets.sort((a, b) => a.dist - b.dist)[0];
-    const inMelee = present().filter((m) => m.dist === 0);
+    reloadingNow = false;
 
     if (stunned) {
       stunned = false;
     } else if (lose > 0) {
       lose--; // a critical miss (or picking your weapon back up)
-    } else if (t) {
-      const w = p.weapon;
-      // Free moves first: they don't use the round.
-      if (p.cls === 'warrior' && has(35) && fx.stance === 0 && t.dist === 0 && stam(6)) { p.stam -= 6; fx.stance = 5; }
-      if (!T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0 && !t.fx.trick && stam(3)) { p.stam -= 3; t.fx.trick = 3; }
-      if (!T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && stam(5)) { p.stam -= 5; fx.evade = 3; }
-      if (T.kindleFree && god === 'krakatal' && fx.kindle === 0 && t.dist <= 1 && power(4)) { p.power -= 4; fx.kindle = 5; }
-      if (p.cls === 'scout' && has(35) && !t.fx.mark && stam(4)) { p.stam -= 4; t.fx.mark = 5; }
-
-      if (p.cls === 'mage') {
-        if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; }
-        else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits / 2 && power(6)) {
-          p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1);
-        } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; }
-        else if (has(15) && t.dist > 0 && !t.frosted && power(5)) {
-          p.power -= 5; t.frosted = true;
-          if (!(T.misfirePct && rng.pct(T.misfirePct))) { spell(t, 2, 6, null); t.fx.frost = 2; }
-        }
-        else if (power(T.boltCost)) { p.power -= T.boltCost; casting = { kind: 'firebolt', target: t }; }
-        else if (t.dist > 0) { t.dist--; }
-        else playerHits(t, w, 0, 1);
-      } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits / 2 && power(4)) {
-        p.power -= 4; casting = { kind: 'mend' };
-      } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) {
-        p.power -= 3; fx.bless = 6;
-      } else if ((p.cls === 'priest' || p.cls === 'holy warrior') && gift(t)) {
-        // the god's gift used the turn
-      } else if (T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0 && !trickUsed && stam(3)) {
-        // Dirty trick taking the round: once per fight, on reaching melee.
-        p.stam -= 3; t.fx.trick = 4; trickUsed = true;
-      } else if (T.evadeAction && p.cls === 'rogue' && has(25) && t.dist === 0 && fx.evade === 0 && p.hits < p.maxHits * 0.7 && stam(5)) {
-        // Evade taking the round: when hurt.
-        p.stam -= 5; fx.evade = 4;
-      } else if (p.cls === 'priest' && has(25) && t.dist <= 1 && power(10)) {
-        p.power -= 6; casting = { kind: 'smite', target: t };
-      } else if (w.firearm) {
-        if (reloading) { reloadingNow = true; }
-        else {
-          playerHits(t, w, (t.dist === 2 ? 10 : 0) + (t.dist === 0 ? -10 : 0), 1);
-          reloading = true;
-        }
-      } else if (w.ranged) {
-        let mod = t.dist === 2 ? 10 : 0;
-        const quick = p.cls === 'scout' && has(25) && stam(T.quickCost) && !(T.quickOnce && quickUsed);
-        if (p.cls === 'scout' && stam(3) && !(quick && T.quickNoAim)) { p.stam -= 3; mod += 15; }
-        // An opening strike from hiding works with a bow too (as in the game).
-        let mult = 1;
-        if (opening) { mod += 20; mult = 2; opening = false; }
-        playerHits(t, w, mod, mult);
-        if (quick && t.hits > 0 && stam(T.quickCost)) { p.stam -= T.quickCost; quickUsed = true; playerHits(t, w, (t.dist === 2 ? 10 : 0) + T.quickMod, 1); }
-      } else if (t.dist > 0) {
-        t.dist--;
-      } else if ((p.cls === 'warrior' || (p.cls === 'holy warrior' && has(15))) && !bashed && stam(7) && p.shield) {
-        // Shield bash: uses the round; once per fight, on first reaching melee.
-        bashed = true;
-        p.stam -= 3;
-        t.hits -= Math.max(1, rng.range(1, 3) - t.armourRed);
-        if (t.hits > 0 && rng.pct(30)) t.fx.stunned = true;
-      } else {
-        if (p.cls === 'priest' && fx.inspire === 0 && power(9)) { p.power -= 5; fx.inspire = 5; }
-        let mod = 0, mult = 1;
-        const extra = {};
-        let cleave = false;
-        if (opening) { mod += 20; mult = 2; opening = false; }
-        else if (p.cls === 'warrior' && has(25) && inMelee.length >= 2 && stam(5)) { p.stam -= 5; cleave = true; }
-        else if ((p.cls === 'warrior' || p.cls === 'holy warrior') && stam(T.heavyCost)) { p.stam -= T.heavyCost; mod += T.heavyMod; mult = T.heavyMult; }
-        if (p.cls === 'rogue' && has(35) && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
-        const hit = playerHits(t, w, mod, mult, extra);
-        if (cleave && hit) { const o = inMelee.find((m) => m !== t && m.hits > 0); if (o) playerHits(o, w, 0, 1); }
-        if (fx.inspire > 0 && t.hits > 0) playerHits(t, w, 0, 1);
-        offhand(t);
-      }
+    } else if (frozen > 0) {
+      frozen--; lostTurns++; // paralysed
+      if (frozen === 0) immune = PA.immune || 0;
+    } else if (slow > 0 && !slowActs) {
+      slowActs = true; lostTurns++; // slowed: this round lost
+    } else {
+      if (slow > 0) slowActs = false;
+      act();
+      if (HASTE && log.rounds <= HASTE) act(); // speed: a second turn
     }
 
     // --- Monsters act (at most three attack) ---
@@ -302,11 +338,15 @@ function fight(player, monsters, rng, opts = {}) {
       let raw = rng.range(m.min, m.max);
       if (T.monsterCritPct && rng.pct(T.monsterCritPct)) raw = Math.floor(raw * 1.5);
       const dmg = Math.max(1, raw - reduce);
-      if (casting && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casting = null; log.spoiled++; }
+      if (casts.length && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casts.pop(); log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
       if (atZero) { dead = true; break; }
       if (BU && rng.pct(BU.chance)) burning = BU.rounds;
       if (PO && rng.pct(PO.chance)) { if (PO.kind === 'numbing') numb = PO.rounds; else venom = PO.rounds; }
+      if (PA && frozen === 0 && immune === 0 && rng.pct(PA.chance) && !(PA.will && rng.pct(R.willChance(p.s.wil)))) {
+        frozen = PA.rounds; log.frozen = (log.frozen || 0) + 1;
+      }
+      if (SL && rng.pct(SL.chance)) { if (slow === 0) slowActs = false; slow = SL.rounds; }
       if (p.hits - dmg <= 0 && fx.endure > 0 && !fx.endureUsed) { fx.endureUsed = true; p.hits = 1; continue; }
       p.hits -= dmg;
       if (p.hits <= 0) {
@@ -320,19 +360,23 @@ function fight(player, monsters, rng, opts = {}) {
     if (dead) break;
 
     // --- End of round ---
-    if (casting && T.misfirePct && rng.pct(T.misfirePct)) casting = null; // a misfire: Power spent, no effect
-    if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) {
-      if (FIRE === 1) spell(casting.target, 3, 8, 'int');
-      else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
-    }
-    if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi');
-    if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
-    if (casting && casting.kind === 'mend') {
-      const heal = R.spellAtLevel(4, 8, p.level);
-      p.hits = Math.min(p.maxHits, p.hits + rng.range(heal.min, heal.max) + R.statBonus(p.s.spi));
-      if (p.hits > 0) atZero = false;
+    for (let casting of casts) {
+      if (casting && T.misfirePct && rng.pct(T.misfirePct)) casting = null; // a misfire: Power spent, no effect
+      if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) {
+        if (FIRE === 1) spell(casting.target, 3, 8, 'int');
+        else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
+      }
+      if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi');
+      if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
+      if (casting && casting.kind === 'mend') {
+        const heal = R.spellAtLevel(4, 8, p.level);
+        p.hits = Math.min(p.maxHits, p.hits + rng.range(heal.min, heal.max) + R.statBonus(p.s.spi));
+        if (p.hits > 0) atZero = false;
+      }
     }
     if (numb > 0) numb--;
+    if (slow > 0 && --slow === 0) slowActs = false;
+    if (frozen === 0 && immune > 0) immune--;
     if (BU && burning > 0) {
       burning--;
       p.hits -= rng.range(BU.min, BU.max);
@@ -368,6 +412,10 @@ function fight(player, monsters, rng, opts = {}) {
     // and whether venom itself struck the killing blow.
     venomLeft: venom,
     burningLeft: burning,
+    // Paralysis and slow (sim/conditions.js): turns lost to them, and how
+    // many times you were frozen.
+    lostTurns,
+    frozenTimes: log.frozen || 0,
     poisonDeath,
   };
 }

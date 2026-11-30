@@ -249,7 +249,7 @@
 
   function showStatus(s) {
     $('status-bar').hidden = false;
-    $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}${s.invisible ? ' (invisible, GM)' : ''}${s.poisoned ? ` · ${s.poisonWord || 'Poisoned'} (${s.poisoned})` : ''}${s.burning ? ` · Burning (${s.burning})` : ''}`;
+    $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}${s.invisible ? ' (invisible, GM)' : ''}${s.poisoned ? ` · ${s.poisonWord || 'Poisoned'} (${s.poisoned})` : ''}${s.burning ? ` · Burning (${s.burning})` : ''}${s.paralyzed ? ` · Paralyzed (${s.paralyzed})` : ''}${s.slowed ? ` · Slowed (${s.slowed})` : ''}`;
     $('st-room').textContent = s.room;
     $('st-xp').textContent = s.xpNext === null ? 'Highest level' : `XP ${s.xp}/${s.xpNext}`;
     $('st-coins').textContent = s.wealth; // "Wealth: 2g,6s,8c"

@@ -38,13 +38,20 @@ class Healing {
     const missing = pools(ch).hits - ch.hits;
     const poisoned = Boolean(ch.poison);
     const burning = Boolean(ch.burning);
-    if (missing <= 0 && !poisoned && !burning) return player.send(`${room.healer} looks you over. "You're not hurt. Go on with you."`);
+    const slowed = Boolean(ch.slow);
+    if (missing <= 0 && !poisoned && !burning && !slowed) return player.send(`${room.healer} looks you over. "You're not hurt. Go on with you."`);
     const lines = [];
     // Burning: put out at once, for nothing (Claude's choice; burning
     // half B, design/burning-draft.md).
     if (burning) {
       game.burning.putOut(ch);
       lines.push(`${room.healer} throws a bowl of water over you. {orange}The flames hiss out.{/}`);
+      if (missing <= 0 && !poisoned && !slowed) { game.save(player); return player.send(lines.join('\n')); }
+    }
+    // Slow: ended at once, for nothing, like burning (conditions half A).
+    if (slowed) {
+      game.conditions.unslow(ch);
+      lines.push(`${room.healer} rubs a sharp-smelling salve into your arms and legs. You feel quick again.`);
       if (missing <= 0 && !poisoned) { game.save(player); return player.send(lines.join('\n')); }
     }
     // Poison first: it's cured before any Hits, if you can pay for it.
@@ -61,7 +68,7 @@ class Healing {
     const healed = Math.min(missing, afford);
     if (healed <= 0 && !cured) {
       if (missing > 0) lines.push(`${room.healer} asks ${I.formatMoney(HEAL_BITS_PER_HIT)} for each Hit she heals, and you have no coins.`);
-      if (burning) game.save(player);
+      if (burning || slowed) game.save(player);
       return player.send(lines.join('\n'));
     }
     const cost = healed * HEAL_BITS_PER_HIT;

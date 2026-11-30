@@ -40,7 +40,7 @@ const SKILLS = {
   'divine-inspiration': { name: 'Divine Inspiration', pool: 'power', amount: 5, verb: 'inspiration', timing: 'free', effect: 'One extra melee attack each round for 5 rounds. Doesn\'t use your round.' },
   smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast.' },
   // Poison half B (the user's picks, 29 November 2026; design/poison-draft.md).
-  cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing) on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
+  cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing), paralysis and slow on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
   // The gods' gifts.
   endure: { name: 'Endure', pool: 'power', amount: 4, verb: 'endure', timing: 'action', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
   kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit (double against monsters weak to fire, none against those that resist it). Doesn\'t use your round.' },

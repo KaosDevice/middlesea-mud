@@ -222,3 +222,14 @@ committed) or **committed** (with the commit).
   "let's do B and add orange": half B (burning, "roll", the fire imp,
   orange messages) **Committed** (the commit named "Burning, half B:
   flame attacks, roll, the fire imp and orange text").
+- 29 Nov 2026. "do we have paralysis rules?" (no). Then: "I think
+  paralysis would freeze you (no move/caast/flee) for X rounds,
+  conditional of being cured, we could also have a slow effect that
+  causes you to attack every other turn and at a minus also could be
+  cured or X number of turns. oh and also a speed effect, attack or cast
+  twice a turn for X number of turns." Then "Yes, draft all three".
+  Drafted (`design/conditions-draft.md`), measured, picks in the notes
+  (6.5); speed renamed Haste. "Yes, build half A": paralysis and slow,
+  with the grave ghoul and mud-lurker test monsters, **Committed** (the
+  commit named "Paralysis and slow, half A: freezing and slowing
+  monster blows"). Half B (haste) waits.

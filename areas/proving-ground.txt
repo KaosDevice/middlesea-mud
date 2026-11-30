@@ -130,6 +130,27 @@ description:
   A spindly, knee-high thing of glowing coals and smoke, grinning with a
   mouth full of embers. It leaves scorch marks where it hops.
 
+# Paralysis and slow, half A (design/conditions-draft.md): no real
+# monster does either yet, so two test ones, spawned by GMs only
+# ("gm spawn grave-ghoul", "gm spawn mud-lurker").
+monster: grave-ghoul
+name: a grave ghoul
+level: 10
+paralyses: yes
+keywords: ghoul, grave
+description:
+  A hunched, grey-skinned thing with long yellow nails and a smell of old
+  earth. Its touch leaves a cold that creeps into the muscles.
+
+monster: mud-lurker
+name: a mud-lurker
+level: 10
+slows: yes
+keywords: lurker, mud
+description:
+  A squat, toad-like creature coated in thick grey mud. Every swipe of its
+  arms leaves a sticky, clinging slime behind.
+
 item: test-ring
 name: a test ring of might
 kind: armour

@@ -417,8 +417,10 @@ class Combat {
     const ch = player.character;
     f.rounds++;
 
-    // The player acts.
-    if (f.stunned) {
+    // The player acts. Paralysis or slow may take the turn (conditions half A).
+    if (this.game.conditions && this.game.conditions.turnLost(player)) {
+      // frozen, or slowed this round
+    } else if (f.stunned) {
       f.stunned = false;
       player.send('You struggle back to your feet.');
     } else if (f.skipNext) {
@@ -493,6 +495,8 @@ class Combat {
     if (this.game.poison && this.game.poison.tick(player)) return;
     // Burning, the same way (burning half B); it can kill too.
     if (this.game.burning && this.game.burning.tick(player)) return;
+    // Slow and paralysis's safe rounds count down (conditions half A).
+    if (this.game.conditions) this.game.conditions.tick(player, { inFight: true });
     // A reload takes the round after firing; a hit during it means
     // reloading again next round.
     if (f.reloadingNow) {
@@ -840,6 +844,7 @@ class Combat {
     player.send(`${name} ${verbs} you${extra}.${num}`);
     if (this.game.poison) this.game.poison.bitten(player, m); // a venomous bite may poison
     if (this.game.burning) this.game.burning.hit(player, m); // a flame attack may set you alight
+    if (this.game.conditions) this.game.conditions.hit(player, m); // it may paralyse or slow you
     // A big blow: roll Will or lose your next round. Dwarves are Steady.
     if (dmg >= Math.ceil(max / 3)) {
       const steady = ch.ancestry === 'dwarf' ? 10 : 0;

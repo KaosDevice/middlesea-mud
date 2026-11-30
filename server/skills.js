@@ -159,7 +159,7 @@ class Skills {
     const skill = SKILLS.cleanse;
     const target = this.cleanseTarget(player, word);
     if (!target) return player.send(`You don't see "${word}" here.`);
-    if (!target.character.poison) return player.send(target === player ? 'You aren\'t poisoned.' : `${target.character.name} isn't poisoned.`);
+    if (!this.cleansable(target.character)) return player.send(target === player ? 'You aren\'t poisoned, paralyzed or slowed.' : `${target.character.name} isn't poisoned, paralyzed or slowed.`);
     if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
     if (!this.combat.inFight(player)) {
       this.pay(ch, skill);
@@ -173,13 +173,25 @@ class Skills {
     return player.send('You prepare to cast Cleanse.');
   }
 
+  // What Cleanse ends: poison, paralysis and slow (conditions half A).
+  cleansable(ch) {
+    return Boolean(ch.poison || ch.paralysis || ch.slow);
+  }
+
   cleanseLands(player, target) {
-    const cured = this.game.poison.cure(target.character);
+    const tch = target.character;
+    const ended = [tch.poison && 'poison', tch.paralysis && 'paralysis', tch.slow && 'slow'].filter(Boolean);
+    const poison = this.game.poison.cure(tch);
+    const lines = [poison && `{green}${poison}{/}`];
+    if (this.game.conditions.unfreeze(tch)) lines.push('You can move again.');
+    if (this.game.conditions.unslow(tch)) lines.push('You feel quick again.');
+    const cured = lines.filter(Boolean).join(' ');
     if (target === player) {
-      player.send(`You cast Cleanse. {green}${cured}{/}`);
+      player.send(`You cast Cleanse. ${cured}`);
     } else {
-      player.send(`You cast Cleanse on ${target.character.name}. {green}The poison leaves them.{/}`);
-      target.send(`${player.character.name} casts Cleanse on you. {green}${cured}{/}`);
+      const what = ended.length > 1 ? `${ended.slice(0, -1).join(', ')} and ${ended[ended.length - 1]}` : ended[0];
+      player.send(`You cast Cleanse on ${tch.name}. {green}${what === 'poison' ? 'The poison leaves them.' : `It ends their ${what}.`}{/}`);
+      target.send(`${player.character.name} casts Cleanse on you. ${cured}`);
       this.game.save(target);
       this.game.sendStatus(target);
     }
@@ -336,7 +348,7 @@ class Skills {
       case 'cleanse': {
         const tp = q.player;
         const here = tp && this.game.players.get(tp.character.name.toLowerCase()) === tp && tp.character.room === ch.room;
-        if (!here || !tp.character.poison) { player.send('There\'s no poison left to cleanse.'); return false; }
+        if (!here || !this.cleansable(tp.character)) { player.send('There\'s nothing left to cleanse.'); return false; }
         this.pay(ch, skill);
         if (!this.misfired(player, skill)) this.cleanseLands(player, tp);
         return true;

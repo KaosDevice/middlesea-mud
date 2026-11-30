@@ -46,6 +46,15 @@ const NUMBING = { chance: 10, toHit: 20, rounds: 3 };
 // monsters with. It can kill.
 const BURNING = { chance: 10, rounds: 3 };
 const burnMax = (level) => 2 + Math.floor((level || 1) / 10);
+// Paralysis and slow (design/conditions-draft.md, half A; the user's
+// picks, 29 November 2026, measured with sim/conditions.js). Paralysis:
+// 10% of a paralysing monster's landed blows freeze you for 2 rounds
+// (no attacks, spells, potions, moving or fleeing) unless a Will roll
+// resists it; no new freeze while frozen, and 3 safe rounds after one
+// ends. Slow: 10% of a slowing monster's landed blows slow you for 5
+// rounds: you act only every other round (the first one lost), no minus.
+const PARALYSIS = { chance: 10, rounds: 2, safe: 3 };
+const SLOW = { chance: 10, rounds: 5 };
 // The temple's fee for curing poison, on top of its Hits (1 silver moon).
 const CURE_FEE_BITS = 10;
 
@@ -181,7 +190,7 @@ function coinsFor(level, kind, roll) {
 
 module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
-  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax,
+  CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,

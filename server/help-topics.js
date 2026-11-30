@@ -184,6 +184,17 @@ module.exports = [
     ],
   },
   {
+    id: 'conditions',
+    title: 'Paralysis and slow',
+    words: ['conditions', 'paralysis', 'paralyzed', 'paralysed', 'frozen', 'slow', 'slowed'],
+    text: [
+      'Some creatures can paralyze you. Now and then a blow that lands freezes you for 2 rounds, unless your Will lets you shake it off. While you\'re frozen you can\'t attack, cast, drink, move or run away; you can still talk and look around. After it wears off you\'re safe from another freeze for 3 rounds.',
+      'Some creatures can slow you. Now and then a blow that lands slows you for 5 rounds: you act only every other round, starting with the next one. Another slowing blow starts the 5 rounds again.',
+      'A round passes every 6 seconds out of a fight. The status bar says "Paralyzed" or "Slowed", and "score" shows the rounds left.',
+      'Cleanse (from a priest or holy warrior) ends both. You can\'t cast it on yourself while frozen, so someone else has to. Sister Hester\'s "heal" at the Temple of Ilomadar ends slow, for nothing. Or wait them out. Logging out doesn\'t end them.',
+    ],
+  },
+  {
     id: 'healing',
     title: 'Healing and resting',
     words: ['healing', 'heal', 'rest', 'potions'],

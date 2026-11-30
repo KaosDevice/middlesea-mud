@@ -36,7 +36,7 @@ test('the 17 approved topics, in order, each with words to find it by', () => {
   // "Using skills and spells" added 27 November 2026; "The map" 28 November.
   assert.deepEqual(H.TOPICS.map((t) => t.title), [
     'Starting out', 'Looking and moving', 'The map', 'Talking, people and quests', 'Fighting', 'Classes and gods',
-    'Using skills and spells', 'Ancestries and languages', 'Stats and raises', 'Death and menhirs', 'Poison', 'Burning', 'Healing and resting', 'Darkness and lights',
+    'Using skills and spells', 'Ancestries and languages', 'Stats and raises', 'Death and menhirs', 'Poison', 'Burning', 'Paralysis and slow', 'Healing and resting', 'Darkness and lights',
     'Gear', 'Money and shops', 'Barter', 'Travel and the regions', 'Hiding and sneaking',
   ]);
   for (const t of H.TOPICS) assert.ok(t.words.length >= 2 && t.text.length >= 1, t.id);

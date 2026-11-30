@@ -115,6 +115,9 @@ class Death {
     game.combat.disengage(player);
     ch.poison = null; // dying clears poison (design/poison-draft.md)
     ch.burning = null; // and puts out burning (design/burning-draft.md)
+    ch.paralysis = null; // and ends paralysis and slow (design/conditions-draft.md)
+    delete ch.paralysisSafe;
+    ch.slow = null;
 
     // In the grey zone death is gentler (the user's choice): you keep your
     // gear and get no experience penalty, and wake at the zone's menhir

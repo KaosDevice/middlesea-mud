@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-76 monsters in 7 areas.
+78 monsters in 7 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -92,6 +92,8 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a beastman raider | `proving-ground/beastman` | 6 | ordinary | 40 | 4-8 | 14 / 13 | attacks on sight, fast, chases you when you flee, fights with a weapon | The Beast Tunnel | a hand axe 10% | 6 copper bits to 1 silver moon, 8 copper bits | 60 | - |
 | a fire imp | `proving-ground/fire-imp` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, weak to frost, resists fire, flame attack (10% of hits: burns 1-3 a round for 3 rounds) | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
 | a frost wisp | `proving-ground/frost-wisp` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, weak to fire, resists frost, a spirit (nothing to hurt) | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
+| a grave ghoul | `proving-ground/grave-ghoul` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, paralyses (10% of hits, Will resists: frozen 2 rounds) | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
+| a mud-lurker | `proving-ground/mud-lurker` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, slows (10% of hits: every other round for 5 rounds) | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
 
 ## The tribe lands (`areas/tribe-lands.txt`)
 
@@ -181,6 +183,8 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a beastman raider** (`proving-ground/beastman`): A man's body with a boar's head, tusks yellowed and chipped, breathing hard through a snout that drips in the cold.
 - **a fire imp** (`proving-ground/fire-imp`): A spindly, knee-high thing of glowing coals and smoke, grinning with a mouth full of embers. It leaves scorch marks where it hops.
 - **a frost wisp** (`proving-ground/frost-wisp`): A drifting knot of freezing mist with a cold blue light at its heart.
+- **a grave ghoul** (`proving-ground/grave-ghoul`): A hunched, grey-skinned thing with long yellow nails and a smell of old earth. Its touch leaves a cold that creeps into the muscles.
+- **a mud-lurker** (`proving-ground/mud-lurker`): A squat, toad-like creature coated in thick grey mud. Every swipe of its arms leaves a sticky, clinging slime behind.
 - **a tusked walrus** (`tribe-lands/walrus`): A huge brown walrus, wrinkled and scarred, propped on its flippers on the shingle. Its long tusks are yellow and chipped.
 - **a great elk** (`tribe-lands/great-elk`): An elk taller than a horse, with antlers spread wide as a sledge, pawing the snow for grazing.
 - **a frost wolf** (`tribe-lands/frost-wolf`): A long, pale wolf with rime frozen in its fur and eyes like chips of ice. It has your scent.

@@ -457,6 +457,26 @@ the end of section 3).
   score line, "help burning". No real monster burns yet: the **fire
   imp** in the proving ground ("gm spawn fire-imp"; resists fire, weak
   to frost) is for testing. Tests `test/burning.test.js`.
+- **Paralysis and slow, half A** (29 November; notes 6.5, "Paralysis,
+  slow and haste"; `design/conditions-draft.md`, approved; measured with
+  `node sim/conditions.js`): monster lines `paralyses: yes` and `slows:
+  yes` (monsters only, to players). Paralysis: 10% of landed blows, a
+  Will roll resists (dwarves Steady), frozen 2 rounds (lost turns; only
+  talking, looking and checking commands work, `FROZEN_OK`), no new
+  freeze while frozen and 3 safe rounds after. Slow: 10% of landed
+  blows, 5 rounds, you act every other round (the first lost), a new
+  slow restarts it. Rules `PARALYSIS`, `SLOW` in
+  `server/combat-rules.js`; code `server/conditions.js`. Rounds pass in
+  a fight or every 6 seconds out of one. Saved as `ch.paralysis`,
+  `ch.paralysisSafe`, `ch.slow`. Cures: Cleanse (both; it now ends
+  poison, paralysis and slow), the temple's "heal" (slow, free), "gm
+  heal", dying. "Paralyzed (n)" / "Slowed (n)" on the status bar, score
+  lines, "help conditions". Test monsters only: the **grave ghoul** and
+  the **mud-lurker** in the proving ground (GM spawn). Tests
+  `test/conditions.test.js`. **Half B still to build:** Haste (two turns
+  a round for 3 rounds) from a swiftness draught (10 moons, apothecary)
+  and a mage spell at 30 (8 Power, yourself or a player here); haste
+  cancels slow.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
@@ -673,8 +693,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `beast-wastes.txt` (25 rooms: the beast wastes, levels 30 to 40),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (5 rooms: hidden GM test area).
-- `test/`: one file per step or piece (named in its entry above), 476
-  tests in 57 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its entry above), 486
+  tests in 58 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -697,6 +717,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
     simulator's poison option, off unless asked for); `node
     sim/burning.js` fire weakness for Kindle and Firebolt and burning
     attacks (options `fire` and `burn`, off unless asked for);
+    `node sim/conditions.js` paralysis, slow and haste (options
+    `paralyse`, `slow` and `haste`, off unless asked for);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

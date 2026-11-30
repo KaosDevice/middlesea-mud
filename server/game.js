@@ -12,6 +12,7 @@ const { Death } = require('./death');
 const { Healing } = require('./healing');
 const { Poison } = require('./poison');
 const { Burning } = require('./burning');
+const { Conditions } = require('./conditions');
 const HELP_TOPICS = require('./help');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Quests } = require('./quests');
@@ -149,7 +150,7 @@ const GM_HELP = [
   'gm kill <monster>: it dies at once and counts as your kill (corpse, loot, experience). gm kill all: every monster here.',
   'gm revive <player | me>: full Hits, Stamina and Power, and no half experience. Players anywhere, by name.',
   'gm revive <monster | all>: heal it (or all here) to full; if none is alive here, a dead one comes back now.',
-  'gm heal <player | me>: clear every condition (half experience, stunned, lost turns, poison, burning). Players anywhere, by name.',
+  'gm heal <player | me>: clear every condition (half experience, stunned, lost turns, poison, burning, paralysis, slow). Players anywhere, by name.',
 ].join('\n');
 
 class Game {
@@ -174,6 +175,7 @@ class Game {
     this.healing = new Healing(this);
     this.poison = new Poison(this);
     this.burning = new Burning(this);
+    this.conditions = new Conditions(this);
     this.zone = new Zone(this);
     this.quests = new Quests(this);
     this.classes = new Classes(this);
@@ -337,6 +339,16 @@ class Game {
         this.sendStatus(player);
         if (died) continue;
       } else player.burnClock = 0;
+      // Paralysis and slow count down the same way (conditions half A).
+      if (this.conditions.ticking(ch)) {
+        player.condClock = (player.condClock || 0) + seconds;
+        while (this.conditions.ticking(ch) && player.condClock >= R.ROUND_SOLO) {
+          player.condClock -= R.ROUND_SOLO;
+          this.conditions.tick(player);
+        }
+        if (!this.conditions.ticking(ch)) player.condClock = 0;
+        this.sendStatus(player);
+      } else player.condClock = 0;
       // Out of a fight, a round passes every 6 seconds for spells cast
       // beforehand (Mage Armour, Blessing).
       if (player.effects) {
@@ -428,6 +440,8 @@ class Game {
       // Poison: rounds left, and "Poisoned" (venom) or "Numbed" (numbing).
       ...(ch.poison ? { poisoned: ch.poison.rounds, poisonWord: this.poison.statusWord(ch) } : {}),
       ...(ch.burning ? { burning: ch.burning.rounds } : {}), // burning: rounds left
+      ...(ch.paralysis ? { paralyzed: ch.paralysis.rounds } : {}), // paralysis: rounds left
+      ...(ch.slow ? { slowed: ch.slow.rounds } : {}), // slow: rounds left
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
@@ -476,6 +490,8 @@ class Game {
     const rest = space === -1 ? '' : text.slice(space + 1).trim();
 
     const dir = DIR_ALIASES[verb] || (DIRECTIONS.includes(verb) ? verb : null);
+    // Paralyzed: only talking, looking and checking things (conditions half A).
+    if (this.conditions.frozen(player.character) && !this.frozenMayUse(verb)) return player.send('You can\'t move! You\'re paralyzed.');
     if (dir) return this.move(player, dir);
     if (MOVE_VERBS.includes(verb)) return this.skills.use(player, verb, rest);
 
@@ -587,6 +603,14 @@ class Game {
     if (matches.length === 1) return this.runCommand(player, rest ? `${matches[0]} ${rest}` : matches[0]);
     if (matches.length > 1) return player.send(`"${verb}" could be ${matches.slice(0, -1).join(', ')} or ${matches[matches.length - 1]}. Type a few more letters.`);
     return player.send(`Unknown command "${verb}". Type "help" (or "?") for the help topics, or "help commands" for every command.`);
+  }
+
+  // A word a paralyzed player may still use, in full or by its first
+  // letters ("inv", "sco").
+  frozenMayUse(verb) {
+    if (this.conditions.allowedFrozen(verb)) return true;
+    const matches = shortCommand(verb);
+    return matches.length === 1 && this.conditions.allowedFrozen(matches[0]);
   }
 
   // "help": the topics; "help <topic>"; "help commands"; "help gm" (GMs).
@@ -947,6 +971,7 @@ class Game {
       ...this.death.scoreLines(ch),
       ...this.poison.scoreLines(ch),
       ...this.burning.scoreLines(ch),
+      ...this.conditions.scoreLines(ch),
     ];
     return player.send(lines.join('\n'));
   }
@@ -1116,6 +1141,8 @@ class Game {
     target.character.penaltyUntil = null; // half experience after dying
     this.poison.cure(target.character); // poison (venom or numbing)
     this.burning.putOut(target.character); // burning
+    this.conditions.unfreeze(target.character); // paralysis
+    this.conditions.unslow(target.character); // slow
     const f = target.fight;
     if (f) {
       f.stunned = false; // stunned or knocked down
