@@ -257,6 +257,7 @@ module.exports = [
       'Where to go, by level:',
       [
         '**The western road** (levels 5 to 10): west from the menhir outside the West Gate. The militia\'s Captain Vorta, at the gate, has work.',
+        '**The docks** (levels 5 to 10): from West Square go east along Harbour Road to Net-Menders\' Street, then north to Dockside. Brakka Ironfin, the barkeep of the Ice Devil\'s Horn, has work; ice crabs are under the docks.',
         '**The near tundra** (levels 10 to 15): "travel tundra" from the Old Watchtower, out along the western road.',
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
         '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west.',

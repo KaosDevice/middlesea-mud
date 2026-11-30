@@ -1392,6 +1392,52 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
     can still be finished after reaching 11.
   - Claude's wording for the rooms, the rat and Karl's lines, shown in the
     plan before the "yes 7".
+- **Ice crabs under the docks (30 November 2026).** The user: "I'd like to
+  add a few rooms along the harbor and a quest giver. With the changing of
+  the seasons ice crabs have become a problem under the docks, getting
+  into nets and a big one even attacking fishermen! The quest and area
+  would be aimed at level 5-10 PCs, with ice crabs, and Big hungry ice
+  crab as the boss at the end. the first room would be down from the
+  harbor to Under the Docks, then east to Under the Warf, to by the Sewer
+  Outlet - where the big hungry ice crab lives. 1 crab under the docks, 2
+  under the wharfs." And: "The sewer outlet could eventually become the
+  entrance, to a sewer dungeon under the city that could have up/down
+  entrances into the city and maybe a secret one under the walls outside
+  the city to the west. But we can get into all that later. Let's just do
+  the crab section."
+  - A fact Claude found: there is no harbour room yet. Harbour Road
+    "slopes east and down towards the harbour", but its east exit is
+    Net-Menders' Street. Sea Square ("by the docks") and Petr Solny
+    (dockmaster at Sea Square, an approved quest giver) are in the notes
+    but not built.
+  - The user's answers (30 November 2026):
+    - Harbour room: "A road(and room) called Dockside that could have
+      warehouses (in the description), maybe a salty tavern (room) and
+      half orc barkeep we could connect to and use later, the barkeep
+      could even be our quest giver. We could call the tavern 'The Ice
+      Devil's Horn'".
+    - Quest giver: "is the dockmaster giving out other quests?" (Claude's
+      answer: no; Petr Solny isn't built and has no quests yet.)
+    - Quest shape: "Once, plus a daily".
+    - The big hungry ice crab: "Tough, level 9 (Recommended)".
+  - Then, in the question box: Dockside "North from Net-Menders' Street
+    (Recommended)"; the Ice Devil's Horn "West (Recommended)" of
+    Dockside; the quest givers "Barkeep story, Petr daily" (the half-orc
+    barkeep gives the one-time story, Petr Solny, built now on Dockside,
+    gives the daily).
+  - Claude drafted the rooms, crabs, the barkeep, Petr, the quest text and
+    rewards in `design/ice-crabs-draft.md`, with simulator numbers
+    (`sim/ice-crabs.js`): the tough level 9 crab is won by almost nobody
+    below level 10.
+  - The user's picks after the measurements (30 November 2026): the big
+    crab "Ordinary, level 10 (Recommended)" (replaces "Tough, level 9");
+    level limits "No limits"; rewards "As drafted (Recommended)"; of
+    Claude's additions, "Daily only after the story", "Big crab attacks
+    on sight" and "A Dockside line in help" (the fourth, "The Horn isn't
+    a resting place", not ticked: the Horn gets no rest line, the
+    default, so it heals at normal speed unless the user says otherwise).
+  - Go-ahead: "Yes, build it" (30 November 2026). Built; see
+    `design/built.md`.
 
 ## 6. Middle Sea mechanics
 

@@ -146,6 +146,9 @@ class Quests {
       // maxLevel: not offered above it (Karl's cellar rats, the user: "quest
       // won't be offered to pcs over level" 10). Once taken, it can be finished.
       .filter(([, q]) => !q.maxLevel || (ch.level || 1) <= q.maxLevel)
+      // after: not offered until that quest is finished (Petr's daily after
+      // Brakka's story, design/ice-crabs-draft.md, 30 November 2026).
+      .filter(([, q]) => !q.after || st.done[q.after])
       .map(([id]) => id);
   }
 

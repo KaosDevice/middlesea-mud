@@ -504,6 +504,21 @@ the end of section 3).
   help lines in `server/class-data.js`. Measured: `node
   sim/all-classes.js`; `sim/built.js` is the game as built for the
   simulator. Tests `test/class-balance.test.js`, `test/mage-fix.test.js`.
+- **Dockside and the ice crabs** (30 November 2026; decisions in the
+  notes, 5.7, and `design/ice-crabs-draft.md`): Dockside north of
+  Net-Menders' Street, the Ice Devil's Horn west of it, then down to
+  Under the Docks (1 ice crab), east to Under the Wharf (2) and By the
+  Sewer Outlet (the big hungry ice crab), all in
+  `areas/west-square.txt`. Ice crabs level 7, ordinary; the big one
+  ordinary level 10, attacks on sight (measured first: tough level 9
+  was won by almost nobody below 10, `node sim/ice-crabs.js`). Brakka
+  Ironfin's story "Crabs Under the Docks" (3 crabs, then the big one;
+  250 bits, 450 experience, the crab-shell charm) and Petr Solny's daily
+  "Clear the Nets" (3 crabs; 50 bits, 100 experience), in
+  `server/quest-script.js`. New quest field `after` (`quests.available`):
+  not offered until that quest is done. A "travel" help line. Tests
+  `test/ice-crabs.test.js`; `test/npcs.test.js` counts the two new
+  people.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

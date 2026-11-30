@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-79 monsters in 8 areas.
+81 monsters in 8 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -132,6 +132,8 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a giant rat | `west-square/cellar-rat` | 7 | ordinary | 44 | 4-9 | 15 / 14 | animal (no coins) | The Inn Cellar, The Root Cellar x2 | none | none | 70 | Rats in the Cellar |
+| an ice crab | `west-square/ice-crab` | 7 | ordinary | 44 | 4-9 | 15 / 14 | animal (no coins), resists frost | Under the Docks, Under the Wharf x2 | none | none | 70 | Crabs Under the Docks, Clear the Nets |
+| the big hungry ice crab | `west-square/big-ice-crab` | 10 | ordinary | 56 | 6-11 | 18 / 17 | attacks on sight, animal (no coins), resists frost | By the Sewer Outlet | none | none | 100 | Crabs Under the Docks |
 
 ## Descriptions
 
@@ -214,3 +216,5 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **the web-mother** (`west-road/web-mother`): A spider as big as a pony, squatting in a nest of web that fills the stairway down. Smaller spiders crawl over its back.
 - **a cinder-wight** (`west-road/cinder-wight`): A crouching shape of grey ash and frost, the size of a man, that smells of cold smoke. Where it touches the altar, the stone is rimed with ice.
 - **a giant rat** (`west-square/cellar-rat`): A rat as big as a cat, its whiskers stained red with beet juice. It sits up on its haunches and stares at you as if you were the intruder.
+- **an ice crab** (`west-square/ice-crab`): A crab as wide as a shield, its blue-white shell coated in a crust of ice. It picks at a torn net with one claw and watches you with the other raised.
+- **the big hungry ice crab** (`west-square/big-ice-crab`): An ice crab the size of a rowboat, its shell thick with ice and old fishhooks. One claw is far bigger than the other, and it clacks it open and shut as it comes for you.

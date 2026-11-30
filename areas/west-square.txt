@@ -263,12 +263,12 @@ room: net-menders-street
 name: Net-Menders' Street
 light: normal
 terrain: city
-exits: west=harbour-road, south=kos-apothecary, east=east-wall-foot
+exits: west=harbour-road, south=kos-apothecary, east=east-wall-foot, north=dockside
 description:
   Nets hang drying from poles along both sides of the street, and old
   men and women sit mending them on upturned crates, talking in the
   city's patois. Further east the street runs on to the foot of the
-  city's east wall.
+  city's east wall. To the north it opens onto Dockside and the harbor.
 
 # The east wall (the beast wastes, approved 28 November 2026,
 # design/beast-wastes-draft.md). There is no gate: the guards lower you on
@@ -354,3 +354,109 @@ description:
   Bunches of drying herbs hang from every beam, and jars of murky
   liquids line the shelves. A small sign by the door reads: "Healing
   draughts sold. Pelts and herbs bought."
+
+# ---------- Dockside and the ice crabs (the user, 30 November 2026) ----------
+# design/ice-crabs-draft.md, approved ("Yes, build it"). Dockside is north
+# of Net-Menders' Street; the Ice Devil's Horn west of it (Brakka Ironfin,
+# the story); Petr Solny on Dockside (the daily). Down to Under the Docks
+# (1 ice crab), east to Under the Wharf (2), east to By the Sewer Outlet
+# (the big hungry ice crab). The outlet's grate is the way into a sewer
+# dungeon later; not an exit yet. Claude's descriptions, approved.
+
+room: dockside
+name: Dockside
+light: sunlit
+terrain: city
+exits: south=net-menders-street, west=ice-devils-horn, down=under-docks
+description:
+  A cobbled road along the top of the quay, with stone warehouses on the
+  landward side, their wide doors open on barrels of salt fish and bales
+  of hides. Below the quay the fishing boats knock together on the cold
+  water of the harbor. Tarred ladders lead down between the pilings. To
+  the west, a lantern hangs over the door of a tavern; Net-Menders'
+  Street runs south.
+
+room: ice-devils-horn
+name: The Ice Devil's Horn
+light: normal
+terrain: indoors
+exits: east=dockside
+description:
+  A low, smoky tavern that smells of beer, wet wool and fish stew. A
+  long, twisted horn, pale as ice and longer than a man is tall, is
+  nailed above the bar. Fishers sit along the walls with their boots
+  steaming by the stove, arguing about the weather.
+
+room: under-docks
+name: Under the Docks
+light: dim
+terrain: city
+exits: up=dockside, east=under-wharf
+description:
+  A narrow walkway of slick planks under the quay, between rows of
+  pilings crusted with ice and barnacles. Gray light comes down through
+  the gaps overhead, along with the thump of boots. Torn nets hang from
+  the beams, cut clean through.
+
+room: under-wharf
+name: Under the Wharf
+light: dim
+terrain: city
+exits: west=under-docks, east=sewer-outlet
+description:
+  The pilings stand closer here, under the wide wharf where the bigger
+  boats tie up. The water slops over the planks at every swell, and the
+  cold bites through your boots. Bits of shell and fish bones are
+  scattered everywhere.
+
+room: sewer-outlet
+name: By the Sewer Outlet
+light: dim
+terrain: city
+exits: west=under-wharf
+description:
+  The walkway ends at the seawall, where a round stone tunnel as tall as
+  a dwarf pours the city's waste into the harbor. A rusted grate bars the
+  tunnel. The stink is terrible, and the rocks around the outlet are
+  piled with cracked shells, ripped netting and a fisher's lost boot.
+
+monster: ice-crab
+name: an ice crab
+level: 7
+flags: animal
+resists: frost
+keywords: crab, ice
+spawn: under-docks, under-wharf x2
+description:
+  A crab as wide as a shield, its blue-white shell coated in a crust of
+  ice. It picks at a torn net with one claw and watches you with the
+  other raised.
+
+# The user's pick after the measurements: "Ordinary, level 10" (was tough
+# level 9). Attacks on sight (the user's yes).
+monster: big-ice-crab
+name: the big hungry ice crab
+level: 10
+flags: aggressive, animal
+resists: frost
+keywords: crab, big, hungry, ice
+spawn: sewer-outlet
+description:
+  An ice crab the size of a rowboat, its shell thick with ice and old
+  fishhooks. One claw is far bigger than the other, and it clacks it
+  open and shut as it comes for you.
+
+# Brakka's reward for "Crabs Under the Docks" (the user: "As drafted").
+item: crab-shell-charm
+name: the crab-shell charm
+kind: armour
+slot: trinket
+armour: 0
+level: 9
+quality: rare
+bonus: hea +1
+value: 3 towers
+keywords: charm, crab, shell
+description:
+  A disk of blue-white shell from the big hungry ice crab, drilled and
+  hung on a cord. It's always cold to the touch.

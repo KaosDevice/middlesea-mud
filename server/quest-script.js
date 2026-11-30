@@ -16,6 +16,8 @@
 //   level: the suggested level (shown, not enforced). maxLevel: not
 //   offered to characters above it (shown); once taken, it can be finished.
 //   offer: what the giver says when offering it. accept: said on "accept".
+//   after: a quest id; not offered until you have finished that quest
+//   (Petr's daily after Brakka's story, 30 November 2026).
 //   steps: done in order (see below). handIn: said when you hand it in.
 //   reward: { coins (copper bits), xp, items: [item ids] }.
 //
@@ -73,6 +75,29 @@ module.exports = {
       description: 'A broad, slow-spoken human with forearms like hams, and a face that remembers everyone who has ever owed him a copper. He keeps one eye on the door and one on the hearth.',
       greet: 'Karl looks at you a moment, the way he looks at everyone, as if filing you away.',
       nothing: 'Karl looks at you a moment, the way he looks at everyone, as if filing you away. "Sit by the fire. You\'ll mend faster in here than out there. And no, I won\'t say which came first, the pig or the shield."',
+    },
+    // ---------- Dockside (the user, 30 November 2026; design/ice-crabs-draft.md) ----------
+    // The half-orc barkeep was the user's idea ("the barkeep could even be
+    // our quest giver"); the name and lines are Claude's, approved. Petr
+    // Solny is the approved cast's dockmaster, on Dockside since Sea Square
+    // isn't built.
+    brakka: {
+      name: 'Brakka Ironfin',
+      keywords: ['brakka', 'ironfin', 'barkeep', 'keeper'],
+      room: 'west-square/ice-devils-horn',
+      here: 'Brakka Ironfin is behind the bar, pouring a beer and listening to the fishers complain.',
+      description: 'A broad half-orc with a shaved head, a gold ring through one tusk, and forearms covered in old net scars. Brakka fished these waters for twenty years before buying the tavern, and still checks the sky through the window every few minutes.',
+      greet: 'Brakka Ironfin sets down the jug and leans on the bar.',
+      nothing: '"Sit down, warm up, buy something," says Brakka Ironfin. "The horn? An ice devil\'s. No, I won\'t say who killed it."',
+    },
+    petr: {
+      name: 'Petr Solny',
+      keywords: ['petr', 'solny', 'dockmaster'],
+      room: 'west-square/dockside',
+      here: 'Petr Solny, the dockmaster, is here, checking a list of barrels against his ledger.',
+      description: 'A lean, gray-bearded human in an oilskin coat, with a ledger under one arm and a pencil behind each ear. He counts every barrel that comes off a boat and frowns at the ones that are short.',
+      greet: 'Petr Solny looks up from the ledger.',
+      nothing: '"Busy," says Petr Solny, without looking up. "Come back when I\'m not."',
     },
     // ---------- The near tundra (step 9; approved 26 November 2026) ----------
     urza: {
@@ -238,6 +263,37 @@ module.exports = {
       ],
       handIn: '"That\'s the beets safe for a day or two. Here."',
       reward: { coins: 25, xp: 50 },
+    },
+
+    // ---------- Dockside: Brakka's story and Petr's daily (30 November 2026) ----------
+    // design/ice-crabs-draft.md: crabs first, then the big one; rewards "As
+    // drafted"; no level limits; the daily only after the story.
+    'docks-crabs': {
+      giver: 'brakka',
+      title: 'Crabs Under the Docks',
+      level: 9,
+      offer: '"You\'ve seen the nets drying on Net-Menders\' Street? Half of them are cut to pieces. Ice crabs. Every autumn when the water turns cold they come up under the docks, but never this many. And a big one, hungry, has started going for the fishers themselves. It took a bite out of old Yarek\'s leg yesterday. Clear them out from under there."',
+      accept: '"Down the ladders on Dockside. Watch your footing, the planks are icy."',
+      steps: [
+        { type: 'kill', monster: 'west-square/ice-crab', count: 3, journal: 'Kill 3 ice crabs under the docks (down from Dockside) and under the wharf (east of there).' },
+        { type: 'kill', monster: 'west-square/big-ice-crab', count: 1, journal: 'Kill the big hungry ice crab by the sewer outlet, east of Under the Wharf.' },
+      ],
+      handIn: '"Dead? Good. Yarek will want a claw for his mantel." Brakka slides a pouch across the bar, and a little charm made from a piece of the big crab\'s shell. "For luck. You\'ll need it, the way you live."',
+      reward: { coins: 250, xp: 450, items: ['west-square/crab-shell-charm'] },
+    },
+    'clear-the-nets': {
+      giver: 'petr',
+      title: 'Clear the Nets',
+      daily: true,
+      level: 7,
+      after: 'docks-crabs',
+      offer: '"The ice crabs keep coming up the outlet. Three of them a day is about what the nets can stand. Kill three and I\'ll pay for it out of the harbor dues."',
+      accept: '"Under the docks. You know the way."',
+      steps: [
+        { type: 'kill', monster: 'west-square/ice-crab', count: 3, journal: 'Kill 3 ice crabs under the docks or under the wharf.' },
+      ],
+      handIn: '"Three. Good." Petr Solny writes it in the ledger and counts out the coins.',
+      reward: { coins: 50, xp: 100 },
     },
 
     // ---------- Fire Master Harg's story ----------
