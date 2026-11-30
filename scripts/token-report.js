@@ -134,7 +134,7 @@ function analyse(file) {
   // Measure what each call added, and how many later calls re-read it.
   const kinds = {};      // kind -> {added, writeCost, rereadTok, rereadCost, outTok, outCost, items}
   const files = {};      // path -> {reads, tokens, rereadTok}
-  const K = k => (kinds[k] = kinds[k] || { added: 0, rereadTok: 0, outTok: 0, items: 0 });
+  const K = k => (kinds[k] = kinds[k] || { added: 0, addCost: 0, rereadTok: 0, outTok: 0, items: 0 });
   // later-calls count per segment
   const segCount = {};
   calls.forEach(c => { segCount[c.segment] = (segCount[c.segment] || 0) + 1; });
@@ -148,7 +148,10 @@ function analyse(file) {
     if (c.segment !== prevSeg || prevCtx === null) {
       delta = c.ctx;
       const label = c.segment === 0 ? 'setup (system prompt, tools, instructions)' : 'compaction summary + setup';
+      // Price the setup at what this call actually paid for its input: much of
+      // it is usually read from a cache left by earlier sessions, not written.
       const k = K(label); k.added += delta; k.rereadTok += delta * later; k.items++;
+      k.addCost += (c.input * PRICE.input + c.read * PRICE.read + c.write1h * PRICE.write1h + c.write5m * PRICE.write5m) / M;
       c.before = [];
     } else {
       delta = Math.max(0, c.ctx - prevCtx);
@@ -156,7 +159,7 @@ function analyse(file) {
       for (const p of c.before) {
         const share = delta * p.est / tot;
         const k = K(p.kind);
-        k.added += share; k.rereadTok += share * later; if (p.result) k.items++;
+        k.added += share; k.addCost += share * PRICE.write1h / M; k.rereadTok += share * later; if (p.result) k.items++;
         if (p.file) {
           const f = files[p.file] = files[p.file] || { reads: 0, tokens: 0, rereadTok: 0 };
           f.reads++; f.tokens += share; f.rereadTok += share * later;
@@ -178,7 +181,7 @@ function analyse(file) {
   for (const c of calls) { tot.input += c.input; tot.read += c.read; tot.write += c.write; tot.output += c.output; c.cost = cost(c); tot.cost += c.cost; }
   const peak = Math.max(0, ...calls.map(c => c.ctx));
   for (const k of Object.values(kinds)) {
-    k.writeCost = k.added * PRICE.write1h / M;
+    k.writeCost = k.addCost;
     k.rereadCost = k.rereadTok * PRICE.read / M;
     k.outCost = k.outTok * PRICE.output / M;
     k.total = k.writeCost + k.rereadCost + k.outCost;
@@ -246,7 +249,11 @@ function print(a, showTurns) {
   for (const [f, v] of fr) console.log(lpad(v.reads + 'x', 4) + lpad(fmt(v.tokens), 7) + ' tok ' + lpad(usd(v.tokens * PRICE.write1h / M + v.rereadTok * PRICE.read / M), 7) + '  ' + f.replace(/.*MiddleSea MUD[\\/]/, ''));
   console.log(`\nSetup at first call ${fmt(a.setup)}; context after first turn ${fmt(a.restartCtx)}; first turn cost ${usd(a.restartCost)}`);
   console.log(`Restart simulation (no compaction, replayed growth ${usd(a.simBase.total)}):`);
-  for (const s of a.sims) console.log(`  new session past ${fmt(s.cap)}: ${s.restarts} restarts, ${usd(s.total)} (${Math.round(100 * (1 - s.total / a.simBase.total))}% less)`);
+  for (const s of a.sims) {
+    const pct = Math.round(100 * (1 - s.total / a.simBase.total));
+    const change = pct > 0 ? `${pct}% less` : pct < 0 ? `${-pct}% more` : 'no change';
+    console.log(`  new session past ${fmt(s.cap)}: ${s.restarts} restarts, ${usd(s.total)} (${change})`);
+  }
   console.log('\nMost expensive turns:');
   for (const r of [...a.turns].sort((x, y) => y.cost - x.cost).slice(0, showTurns ? 999 : 8))
     console.log(lpad('#' + r.idx, 4) + lpad(r.calls, 4) + ' calls' + lpad(usd(r.cost), 8) + '  re-send ' + lpad(Math.round(100 * r.resendCost / r.cost) + '%', 4) + '  starts at ' + lpad(fmt(r.startCtx), 5) + '  ' + r.text);
