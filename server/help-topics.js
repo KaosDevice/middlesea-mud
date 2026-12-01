@@ -15,7 +15,7 @@ module.exports = [
     title: 'Starting out',
     words: ['start', 'new', 'newbie', 'begin'],
     text: [
-      'Welcome to Iron Torvah, the dwarven city on the Middle Sea, five months after the Burn. Autumn is here and winter is coming.',
+      'Welcome to Iron Torvah, the dwarven city on the Middle Sea. The world is in flux, Autumn is here and Winter is on its way.',
       'New characters wake on a cot in the Grey Hall. What happens there is for you to find out; when you leave it, at level 5, you come out in West Square, just inside the city\'s west gate.',
       'A few things worth knowing from the start:',
       [
@@ -71,6 +71,7 @@ module.exports = [
       '"say <words>", or just \'<words>, speaks to everyone in the room. Each character speaks Common and at least one other language; "language" lists yours, and "language <name>" switches to it.',
       'Some people have work for you. "talk <name>" to hear what they offer, then "accept" (or "accept 2" when there\'s a list). Your journal keeps track: "journal", "j" or "quests" shows what you\'ve taken on, what to do next and where, and how far along you are. When a job is done, go back and "talk" to the person who gave it to collect your reward.',
       'Daily patrols can be done again 24 hours after you hand them in. Story quests are done once. "abandon <quest>" drops one.',
+      'There will also be chain or story quests, with one part of the tale leading to the next as you look for answers.',
       'Some quests can be solved in more than one way: fighting, sneaking past, saying the right thing, praying, or reading what\'s written there. Look around: the quest usually hints at what might work.',
     ],
   },
@@ -205,6 +206,7 @@ module.exports = [
     text: [
       'Hits, Stamina and Power come back by themselves over time, three times as fast at an inn (the Pig and Shield, on West Square) or a campsite (each region has one).',
       'At the Temple of Ilomadar, "heal" restores your Hits for a copper bit a Hit. Healing draughts (Milena Kos\'s apothecary) and the tribes\' healing remedies heal 10 Hits: "drink <potion>". In a fight, drinking costs you your attack that round. Priests can also heal ("cast mend").',
+      'Some places allow you to rest and heal more quickly, but you\'ll have to find out where on your own.',
     ],
   },
   {
@@ -263,7 +265,8 @@ module.exports = [
         '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west.',
         '**The beast wastes** (levels 30 to 40): east of the city, over the wall. From West Square go east along Harbour Road and Net-Menders\' Street to the Foot of the East Wall, climb up, and the guards lower you on a rope ("say rope" at the bottom to come back). Or walk through the old mines\' Beast Tunnel. Beastmen there fight in war bands of two or three.',
       ],
-      'Each region has a campsite to rest at and a menhir, never in the same place. More of the world opens up later.',
+      'Each region has a campsite to rest at and a menhir, never in the same place.',
+      'New regions and hidden paths open all the time, so keep your eyes peeled and revisit old areas now and then.',
     ],
   },
   {
