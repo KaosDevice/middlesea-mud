@@ -1680,6 +1680,37 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       Then "Yes, build it as drafted (Recommended)" (3 December 2026).
       Approved, to be built.
     - Held for later (the user): the patrolling monster on the cliff top.
+  - **Patrols on the cliff top (3 December 2026), open.** The user: "ok
+    for the top level, I'd like to have two different mobs patrolling. 1
+    would be a group of scaled ones scouting and keeping an eye out and
+    the other would be an oversized skua type sea roc kind of bird that
+    would swoop down, they'd go back and forth in the rooms along the top
+    in opposite directions going from room to room every 15 minutes, if
+    killed the bird would spawn at the west most room and the scouts at
+    the east most."
+    - Facts Claude found: nothing moves between rooms yet (new code);
+      areas refill every 10 minutes; war bands (fight together, come back
+      together) already exist from the Beast Wastes.
+    - The user's picks (3 December 2026): scouts "3, a war band
+      (Recommended)" (attack on sight, fight together); levels "Scouts 14,
+      bird 17 tough (Recommended)"; the bird "Swoops: attacks on sight
+      (Recommended)" (may follow you when you flee); coming back "Usual
+      10-minute refill (Recommended)", at their starting rooms.
+    - Then: at 15 minutes in a fight "Finishes the fight first
+      (Recommended)"; when they meet "They ignore each other
+      (Recommended)"; "Yes, always walking (Recommended)" when nobody is
+      up there; "Yes, measure first (Recommended)".
+    - Claude's draft: `design/cliff-patrols-draft.md`. Measured 3
+      December 2026 (draft section 5): three scouts at 14 and a tough 17
+      roc beat almost everyone. The user then picked scouts "8 each
+      (Recommended)" and the roc "Tough, level 15 (Recommended)" (to be
+      measured), and ticked all four of Claude's additions: "Stays on the
+      cliff top", "Restart and hidden players", "GM list and help line",
+      "Names, lines, trophies".
+    - Measured the roc at tough 14, 15 and 16 (draft section 5): at 15
+      a level 16 player wins 59% (middle), level 18 77%. Asked whether
+      to build in a fresh chat together with the shore wanderers; the
+      user: "Yes, fresh chat" (3 December 2026). Approved, to be built.
 
 ## 7. Running it
 

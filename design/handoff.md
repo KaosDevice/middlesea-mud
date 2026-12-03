@@ -44,8 +44,10 @@ packages.
   "enter"/"exit" exits. No monsters yet: **next is wandering scaled
   ones on the shore** (`design/scaled-ones-draft.md`: **approved, build next**; measured
   with `node sim/scaled-ones.js`; a group has at most one clawed kind,
-  see the draft's status line). The
-  cliff top's patrolling monster is held for later. Before that (30 November): the class balance, then
+  see the draft's status line), **built together with the cliff-top
+  patrols** (`design/cliff-patrols-draft.md`: approved 3 December 2026,
+  "Yes, fresh chat"; the scouts at level 8 each and the roc tough at 15,
+  per its status line; measured with `node sim/cliff-patrols.js`). Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's
