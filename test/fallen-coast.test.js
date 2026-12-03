@@ -2,8 +2,9 @@
 // "Yes, build it"): southwest from the Serpent Stones to the Broken Cliff,
 // down to a shore of four rooms, up from the Boulder Strand to a cliff top
 // of four rooms, and a broken lighthouse ("enter" from the headland; ground,
-// middle and lamp room, a trap door down to the cellar). Rooms only: no
-// monsters yet. Also the new "in" and "out" exits ("enter", "exit", "leave").
+// middle and lamp room, a trap door down to the cellar). Also the new "in"
+// and "out" exits ("enter", "exit", "leave"). Its monsters are tested in
+// test/scaled-ones.test.js and test/cliff-patrols.test.js.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -32,8 +33,14 @@ function join(made, login, name, room) {
   return { player, ch, seen, say };
 }
 
-function world(room = 'west-road/serpent-stones') {
+// The rooms' own tests: the cliff top's patrols (test/cliff-patrols.test.js)
+// are taken away so they don't stop the walk. The shore's wanderers never
+// turn up here (a test that passes rng gets no wanderer dice).
+function world(room = 'west-road/serpent-stones', { patrols = false } = {}) {
   const made = createServer({ dataDir: tempDir(), log: () => {}, rng: { pct: () => true, range: (lo, hi) => hi } });
+  if (!patrols) {
+    for (const m of [...made.game.combat.monsters]) if (m.room.startsWith('fallen-coast/')) made.game.combat.monsters.delete(m);
+  }
   return { ...made, ...join(made, 'Tester', 'Ana', room) };
 }
 
@@ -51,10 +58,15 @@ test('13 rooms, every exit leads back the way it came, no menhir or campsite', (
   assert.equal(w.game.rooms['west-road/serpent-stones'].exits.southwest, F('broken-cliff'));
 });
 
-test('no monsters yet: they come next, by random generation', () => {
-  const w = world();
+test('at the start only the two patrols are out: scouts at the Gully Edge, the roc on the headland', () => {
+  const w = world('west-road/serpent-stones', { patrols: true });
   const ids = Object.keys(w.game.rooms).filter((id) => id.startsWith('fallen-coast/'));
-  for (const id of ids) assert.equal(w.game.combat.monstersIn(id).length, 0, id);
+  for (const id of ids) {
+    const names = w.game.combat.monstersIn(id).map((m) => m.name);
+    if (id === F('gully-edge')) assert.deepEqual(names, ['a scaled scout', 'a scaled scout', 'a scaled scout']);
+    else if (id === F('lighthouse-headland')) assert.deepEqual(names, ['a sea roc']);
+    else assert.deepEqual(names, [], id);
+  }
 });
 
 test('the walk: cliff, shore, the climb, cliff top, lighthouse and back', () => {

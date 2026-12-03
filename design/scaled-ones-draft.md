@@ -1,6 +1,6 @@
 # Wandering scaled ones on the Fallen Coast shore (draft)
 
-**Status: approved, not built yet (3 December 2026).** The user ticked
+**Status: built 3 December 2026** (`design/built.md`, "The Fallen Coast's monsters"). Approved 3 December 2026. The user ticked
 all of Claude's additions in section 4, then, after the measurements
 (section 5), picked "At most one clawed per group (Recommended)" and
 "Yes, build it as drafted (Recommended)". **That pick changes section 1

@@ -2,9 +2,14 @@
 # levels about 10 to 18. The user's request and picks, 3 December 2026
 # (notes 6.5; design/fallen-coast-draft.md). A cliff face with a path
 # down, a bleak shore of four rooms and a windswept cliff top of four
-# rooms running east to west, and a broken lighthouse. Rooms only for
-# now: the monsters come next, by random generation. No menhir and no
+# rooms running east to west, and a broken lighthouse. No menhir and no
 # campsite out here.
+#
+# Monsters (approved 3 December 2026): scaled ones wander the four shore
+# rooms, coming and going from the sea ("wanders:", server/wander.js,
+# design/scaled-ones-draft.md); two patrols walk the cliff top, the scaled
+# scouts from the east and the sea roc from the west ("patrol:",
+# server/patrol.js, design/cliff-patrols-draft.md).
 
 area: fallen-coast
 name: The Fallen Coast
@@ -24,6 +29,7 @@ description:
 # ---------- The lower row: the shore, east to west ----------
 
 room: cliff-foot
+wanders: scaled-crawler, scaled-lurker, scaled-spear-bearer, scaled-raider | levels 10-18
 name: The Foot of the Cliff
 light: sunlit
 terrain: wild
@@ -35,6 +41,7 @@ description:
   spray drifts over everything. The shore runs west under the cliff.
 
 room: boulder-strand
+wanders: scaled-crawler, scaled-lurker, scaled-spear-bearer, scaled-raider | levels 10-18
 name: The Boulder Strand
 light: sunlit
 terrain: wild
@@ -46,6 +53,7 @@ description:
   goes on east and west.
 
 room: scree-run
+wanders: scaled-crawler, scaled-lurker, scaled-spear-bearer, scaled-raider | levels 10-18
 name: The Scree Run
 light: sunlit
 terrain: wild
@@ -57,6 +65,7 @@ description:
   east and west.
 
 room: wreck-rocks
+wanders: scaled-crawler, scaled-lurker, scaled-spear-bearer, scaled-raider | levels 10-18
 name: The Wreck Rocks
 light: sunlit
 terrain: wild
@@ -156,3 +165,126 @@ description:
   A cold cellar cut into the rock under the tower, reached by a ladder
   from the trap door. Water drips from the ceiling, and the floor is
   wet. Old casks line one wall. It is completely dark.
+
+# ---------- The shore's wandering scaled ones ----------
+# Their level here is only for "gm spawn": when they wander in, it is set
+# by the players in the room (server/wander.js). The clawed kinds attack
+# on sight; the armed kinds wait. A group has at most one clawed kind.
+
+monster: scaled-crawler
+name: a scaled crawler
+level: 14
+flags: aggressive, hunter
+loot: scaled-hide 30%
+arrives: {Name} drags itself up out of the surf. | {Count} scaled ones climb out of the waves: {list}.
+leaves: {The} slips back into the sea.
+description:
+  A hunched, man-sized thing with gray-green scales, a wide fish mouth
+  full of needle teeth and webbed hands tipped with black claws. It moves
+  over the rocks on all fours, fast and low, and its round eyes never
+  blink.
+
+monster: scaled-lurker
+name: a scaled lurker
+level: 14
+flags: aggressive
+loot: scaled-hide 30%
+arrives: {Name} drags itself up out of the surf. | {Count} scaled ones climb out of the waves: {list}.
+leaves: {The} slips back into the sea.
+description:
+  A pale, heavy creature with a ridge of fins down its back and scales
+  crusted with barnacles. It crouches among the boulders like one of them
+  until it moves. Its gills flutter in the cold air.
+
+monster: scaled-spear-bearer
+name: a scaled spear-bearer
+level: 14
+attacks: weapon
+keywords: spear-bearer, bearer, scaled
+loot: bone-fetish 30%
+arrives: {Name} drags itself up out of the surf. | {Count} scaled ones climb out of the waves: {list}.
+leaves: {The} slips back into the sea.
+description:
+  A tall, scaled figure that walks upright, in a harness of cracked black
+  leather. It carries a spear tipped with a long, sharpened bone and
+  watches you with its head tilted, the way a bird watches a worm.
+
+monster: scaled-raider
+name: a scaled raider
+level: 14
+attacks: weapon
+loot: bone-fetish 30%
+arrives: {Name} drags itself up out of the surf. | {Count} scaled ones climb out of the waves: {list}.
+leaves: {The} slips back into the sea.
+description:
+  A broad, scaled figure in a jerkin of stitched sealskin, carrying a club
+  made from a whale's jawbone and a round leather shield. Strings of
+  shells and small bones rattle at its belt.
+
+# ---------- The cliff top's patrols ----------
+# One room every 15 minutes, back and forth, in opposite directions. The
+# scouts are a war band of three at level 8 each, counted as one level-14
+# monster for danger color, coins and experience; the roc is tough, level
+# 15 (the user's picks after measuring, 3 December 2026).
+
+monster: scaled-scout
+name: a scaled scout
+level: 8
+flags: aggressive
+attacks: weapon
+loot: bone-fetish 30%
+spawn: gully-edge x3 band 14
+patrol: gully-edge, wind-top, scrub-heath, lighthouse-headland | every 15 minutes
+arrives: A scaled scout comes along the cliff top from the {from}, keeping low. | {Count} scaled scouts come along the cliff top from the {from}, keeping low.
+leaves: The scaled scout moves on {to}, keeping low. | The scaled scouts move on {to}, keeping low.
+description:
+  A lean, scaled figure crouched low against the wind, a bone-tipped spear
+  in its webbed hand. Its round eyes sweep the heath without blinking, and
+  now and then it lifts its head and tastes the air.
+
+monster: sea-roc
+name: a sea roc
+level: 15
+kind: tough
+flags: aggressive, hunter, animal
+keywords: roc, bird
+loot: sea-roc-feather 50%
+spawn: lighthouse-headland
+patrol: lighthouse-headland, scrub-heath, wind-top, gully-edge | every 15 minutes
+arrives: A huge shadow sweeps over the heath, and a sea roc drops onto a rock, folding its wings.
+leaves: The sea roc throws itself into the wind and glides away {to}.
+description:
+  A gray-brown sea bird the size of a fishing boat, with a hooked black
+  beak as long as a man's arm and wings that blot out the sky when they
+  open. It rides the wind above the cliffs, watching for anything small
+  enough to carry off.
+
+# ---------- Trophies ----------
+
+item: scaled-hide
+name: a scaled hide
+kind: thing
+value: 2 moons
+keywords: hide, scaled
+description:
+  A stiff, gray-green hide covered in overlapping scales, each one as
+  hard as a fingernail. It still smells of the sea.
+
+item: bone-fetish
+name: a bone fetish
+kind: thing
+value: 2 moons
+keywords: fetish, bone
+description:
+  Small bones and shells bound together with dried weed into the rough
+  shape of a fish. Whatever it means to the scaled ones, a collector in
+  the city will pay for it.
+
+item: sea-roc-feather
+name: a sea roc feather
+kind: thing
+value: 4 moons
+keywords: feather, roc
+description:
+  A gray-brown flight feather as long as your leg, its quill as thick as
+  a thumb. Fletchers and hat-makers pay well for these.

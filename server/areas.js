@@ -23,6 +23,8 @@
 //                                                  description read as the new ones, for them)
 //   rope: <direction> <area>/<room>               (optional: the guards' rope, that way or "say rope")
 //   search: <level>                               (optional: wreckage to "search", worth a monster of that level)
+//   wanders: <monster>, <monster> | levels 10-18  (optional: wandering monsters come and go here,
+//                                                  server/wander.js, design/scaled-ones-draft.md)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
 //   trainer: warrior | rogue | scout | mage | priest | holy warrior   (optional: that class's trainer is here)
 //   shop: <shop name>                             (optional: this room is a shop)
@@ -60,6 +62,17 @@
 //   paralyses: yes                                (optional; its blows may freeze you, design/conditions-draft.md)
 //   slows: yes                                    (optional; its blows may slow you, design/conditions-draft.md)
 //   experience: up to level 10                    (optional; no kill experience for characters above that level)
+//   patrol: <room>, <room>, <room> | every 15 minutes  (optional; it walks these rooms back and
+//                                                  forth, starting at the first, which must be
+//                                                  its spawn room; server/patrol.js,
+//                                                  design/cliff-patrols-draft.md)
+//   arrives: <one> | <more>                       (optional; what a room sees when it comes, or
+//   leaves: <one> | <more>                         goes: for one, and for a group. Words in
+//                                                  braces are filled in: {Name} "A scaled
+//                                                  crawler", {name}, {The} "The scaled
+//                                                  crawler", {the}, {Count} "Two", {count},
+//                                                  {list} "a scaled raider and a scaled
+//                                                  lurker", {from} and {to} a direction)
 //   description:
 //     Indented lines.
 //
@@ -168,7 +181,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, writing: null, questDone: [], trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null,
+        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null,
       };
       rooms.push(room);
       monster = null;
@@ -279,7 +292,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -343,6 +356,25 @@ function parseArea(text, file) {
           const up = /^up to level (\d+)$/.exec(value);
           if (!up || Number(up[1]) < 1) err(n, 'Experience must be written like "up to level 10".');
           else monster.xpUpTo = Number(up[1]);
+          break;
+        }
+        case 'patrol': {
+          // "patrol: gully-edge, wind-top | every 15 minutes": it walks these
+          // rooms back and forth (the user's request, 3 December 2026,
+          // design/cliff-patrols-draft.md). Run by server/patrol.js.
+          const pt = /^([^|]+)\|\s*every\s+(\d+)\s+minutes?$/.exec(value);
+          const path = pt ? pt[1].split(',').map((x) => x.trim()).filter(Boolean) : [];
+          if (!pt || path.length < 2 || Number(pt[2]) < 1) err(n, 'Patrol must be two rooms or more, then how often it moves: "patrol: gully-edge, wind-top | every 15 minutes".');
+          else monster.patrol = { rooms: path, every: Number(pt[2]) * 60, line: n };
+          break;
+        }
+        case 'arrives':
+        case 'leaves': {
+          // What the room sees: "<for one> | <for a group>" (the group's
+          // words are optional).
+          const parts = value.split('|').map((x) => x.trim());
+          if (parts.length > 2 || !parts[0]) err(n, `${field === 'arrives' ? 'Arrives' : 'Leaves'} must be the words for one, then optionally " | " and the words for a group.`);
+          else monster[field] = { one: parts[0], more: parts[1] || null };
           break;
         }
         case 'weak':
@@ -445,6 +477,17 @@ function parseArea(text, file) {
         const lv = Number(value);
         if (!Number.isInteger(lv) || lv < 1 || lv > 40) err(n, 'Search must be a level from 1 to 40, like "search: 34".');
         else room.search = lv;
+        break;
+      }
+      case 'wanders': {
+        // "wanders: scaled-crawler, scaled-raider | levels 10-18": creatures
+        // that come and go here (the user's request, 3 December 2026,
+        // design/scaled-ones-draft.md). Run by server/wander.js.
+        const wd = /^([^|]+)\|\s*levels\s+(\d+)\s*-\s*(\d+)$/.exec(value);
+        const kinds = wd ? wd[1].split(',').map((x) => x.trim()).filter(Boolean) : [];
+        if (!wd || !kinds.length) err(n, 'Wanders must be monsters, then their levels: "wanders: scaled-crawler, scaled-raider | levels 10-18".');
+        else if (Number(wd[2]) < 1 || Number(wd[3]) > 40 || Number(wd[2]) > Number(wd[3])) err(n, 'Wanders\' levels must run low to high, from 1 to 40, like "levels 10-18".');
+        else room.wanders = { monsters: kinds, min: Number(wd[2]), max: Number(wd[3]), line: n };
         break;
       }
       case 'trainer':
@@ -592,6 +635,7 @@ function buildWorld(files, startRoom) {
         questDone: r.questDone.map(({ quest, from, to }) => ({ quest, from, to })),
         rope: null, // resolved below: { dir, to }
         search: r.search,
+        wanders: null, // resolved below, once monsters are known: { monsters, min, max }
         trainer: r.trainer,
         floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
@@ -711,6 +755,8 @@ function buildWorld(files, startRoom) {
       }
       monsters[id] = {
         id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
+        patrol: null, // resolved below: { rooms, every }
+        arrives: m.arrives, leaves: m.leaves,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -724,6 +770,35 @@ function buildWorld(files, startRoom) {
           errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `Monster "${m.id}" is level ${m.level}, so a band built for level ${s.band} would be no harder than one of them. A band's level is the room's, above its members'.` });
         } else spawns.push({ monster: id, room: full, count: s.count, ...(s.mixed ? { mixed: true } : {}), ...(s.band ? { band: s.band } : {}) });
       }
+    }
+  }
+  // Patrols: every room must exist and be next to the one before it, and
+  // the monster must spawn in the first room, and only there.
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const m of p.monsters) {
+      if (!m.patrol) continue;
+      const file = areaFiles.get(p.area.id);
+      const full = m.patrol.rooms.map((r) => (r.includes('/') ? r : `${p.area.id}/${r}`));
+      const missing = m.patrol.rooms.filter((r, i) => !rooms[full[i]]);
+      if (missing.length) { errors.push({ file, line: m.patrol.line, msg: `Monster "${m.id}" patrols "${missing[0]}", which doesn't exist.` }); continue; }
+      const gap = full.findIndex((r, i) => i > 0 && !Object.values(rooms[full[i - 1]].exits).includes(r));
+      if (gap > 0) { errors.push({ file, line: m.patrol.line, msg: `Monster "${m.id}" patrols from "${m.patrol.rooms[gap - 1]}" to "${m.patrol.rooms[gap]}", but no exit joins them.` }); continue; }
+      const mine = spawns.filter((s) => s.monster === `${p.area.id}/${m.id}`);
+      if (mine.length !== 1 || mine[0].room !== full[0]) { errors.push({ file, line: m.patrol.line, msg: `Monster "${m.id}" patrols from "${m.patrol.rooms[0]}", so it needs one spawn line there ("spawn: ${m.patrol.rooms[0]}"), and no other.` }); continue; }
+      if (mine[0].mixed) { errors.push({ file, line: m.patrol.line, msg: `A patrol can't be a mixed pair ("${m.id}").` }); continue; }
+      monsters[`${p.area.id}/${m.id}`].patrol = { rooms: full, every: m.patrol.every };
+    }
+  }
+  // Wandering monsters ("wanders:"): every one must be a monster.
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const r of p.rooms) {
+      if (!r.wanders) continue;
+      const full = r.wanders.monsters.map((x) => (x.includes('/') ? x : `${p.area.id}/${x}`));
+      const missing = r.wanders.monsters.filter((x, i) => !monsters[full[i]]);
+      if (missing.length) errors.push({ file: areaFiles.get(p.area.id), line: r.wanders.line, msg: `"${missing[0]}" wanders in "${r.id}", but isn't a monster.` });
+      else rooms[`${p.area.id}/${r.id}`].wanders = { monsters: full, min: r.wanders.min, max: r.wanders.max };
     }
   }
   if (startRoom && !rooms[startRoom]) errors.push({ file: '(world)', line: 0, msg: `The starting room "${startRoom}" doesn't exist.` });

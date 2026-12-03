@@ -536,6 +536,44 @@ the end of section 3).
   mark (`#` in "map", a small bar in the map box). Tests
   `test/fallen-coast.test.js`; four older tests updated for the two new
   directions (`diagonal-exits`, `map`, `step2`).
+- **The Fallen Coast's monsters: shore wanderers and cliff-top patrols**
+  (3 December 2026; decisions in the notes, 6.5,
+  `design/scaled-ones-draft.md` and `design/cliff-patrols-draft.md`).
+  Built together, as the user asked ("Yes, fresh chat").
+  - **Wanderers:** a room's `wanders:` line (`server/areas.js`) and
+    `server/wander.js`. The four shore rooms roll 25% when a player walks
+    in and every 2 minutes while one stays (never with nobody there or
+    with scaled ones already in); groups of 1, 2 or 3 (60/30/10%), at most
+    one clawed kind (crawler or lurker, attack on sight) and the rest armed
+    (spear-bearer, raider, wait); level = highest player there, minus 1 per
+    extra monster, 1 up or down, within 10-18 (`combat.spawn` now takes a
+    level). Each leaves after 15 minutes ("slips back into the sea"),
+    after any fight it is in; stays when players leave. Invisible GMs roll
+    nothing; hidden players roll but aren't seen. Trophies: a scaled hide
+    or a bone fetish (30%, 2 silver moons). The wanderers roll their own
+    dice (`createServer`'s `wanders`; tests that pass `rng` get none).
+  - **Patrols:** a monster's `patrol:` line and `server/patrol.js`.
+    Three scaled scouts (level 8 each, a war band counted as level 14:
+    Claude's pick of the band level, from the measurement "scouts at 8 fight
+    like one level 14 monster") start at the Gully Edge going west; a
+    tough level-15 sea roc (hunter, animal) starts on the Lighthouse
+    Headland going east. One room every 15 minutes, back and forth,
+    always walking; a fight is finished first; they ignore each other;
+    killed, they come back at the 10-minute refill at their starting
+    rooms (the band once all three are dead), and after a restart. The
+    roc follows a fleeing player off the cliff top and goes back at its
+    next step; it never follows anyone indoors (`combat.flee`). Hidden
+    players aren't seen. Trophies: a bone fetish (scouts, 30%) and a sea
+    roc feather (roc, 50%, 4 silver moons).
+  - **Also:** monsters' `arrives:` and `leaves:` lines (what a room sees,
+    for one and for a group, in the area file); the GM screen's new
+    Patrols box (where each patrol is, its next way, when it moves); one
+    line for the Fallen Coast in "help travel"; `npm run monsters` lists
+    where each wanders or patrols. Tests `test/scaled-ones.test.js`,
+    `test/cliff-patrols.test.js` (the game's clock, a second at a time);
+    `test/fallen-coast.test.js` now expects the two patrols at the start
+    and takes them away for its walks; `test/step9-wastes.test.js` counts
+    only the beast wastes' war bands.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

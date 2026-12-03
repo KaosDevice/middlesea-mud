@@ -38,16 +38,15 @@ packages.
   Each report goes in `design/playtest-list.md`; nothing on it is
   waiting except two ideas the user has said to hold (American spelling
   for old text, wandering monsters). No build is agreed as next: ask.
-- **Latest work (3 December):** the Fallen Coast's rooms
-  (`design/fallen-coast-draft.md`): 13 rooms southwest of the Serpent
-  Stones for levels about 10 to 18, with a broken lighthouse, and new
-  "enter"/"exit" exits. No monsters yet: **next is wandering scaled
-  ones on the shore** (`design/scaled-ones-draft.md`: **approved, build next**; measured
-  with `node sim/scaled-ones.js`; a group has at most one clawed kind,
-  see the draft's status line), **built together with the cliff-top
-  patrols** (`design/cliff-patrols-draft.md`: approved 3 December 2026,
-  "Yes, fresh chat"; the scouts at level 8 each and the roc tough at 15,
-  per its status line; measured with `node sim/cliff-patrols.js`). Before that (30 November): the class balance, then
+- **Latest work (3 December):** the Fallen Coast (`design/fallen-coast-draft.md`):
+  13 rooms southwest of the Serpent Stones for levels about 10 to 18,
+  with a broken lighthouse and new "enter"/"exit" exits; then its
+  monsters, **built, not committed yet** (waiting for the user's
+  "Commit"): wandering scaled ones on the shore
+  (`design/scaled-ones-draft.md`, `server/wander.js`) and two patrols on
+  the cliff top, three scaled scouts and a sea roc
+  (`design/cliff-patrols-draft.md`, `server/patrol.js`). Not yet played
+  by a person; nothing is agreed as next: ask. Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's
@@ -112,6 +111,7 @@ there too.
 - The class balance, 30 November: Dex gear cap, level gap, class fixes, Blink as an escape (`test/class-balance.test.js`, `test/mage-fix.test.js`)
 - Dockside and the ice crabs, Brakka's story and Petr's daily (`test/ice-crabs.test.js`)
 - The Fallen Coast's rooms and the lighthouse, "enter" and "exit" (`test/fallen-coast.test.js`)
+- The Fallen Coast's monsters: shore wanderers and cliff-top patrols (`test/scaled-ones.test.js`, `test/cliff-patrols.test.js`)
 
 ## Known gaps and open items
 
@@ -359,7 +359,9 @@ there too.
   `shop-talk.js` (what shopkeepers say); `npcs.js` (finding, describing
   and coloring NPCs); `gm.js` (the GM screen) and `room-editor.js`;
   `map.js`; the conditions: `poison.js`, `burning.js`, `conditions.js`
-  (paralysis and slow) and `use-poison.js` (players' venom); the status
+  (paralysis and slow) and `use-poison.js` (players' venom);
+  `wander.js` (wandering monsters, a room's "wanders:") and `patrol.js`
+  (patrols, a monster's "patrol:"); the status
   bar data is in `game.js` (`statusData`);
   `areas.js` (area-file reader, format at the top); `accounts.js`,
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
@@ -381,12 +383,13 @@ there too.
   list is written by `npm run make-gear`),
   `beast-wastes.txt` (26 rooms: the beast wastes, levels 30 to 40),
   `fallen-coast.txt` (13 rooms southwest of the Serpent Stones, levels
-  about 10 to 18, with the broken lighthouse; no monsters yet),
+  about 10 to 18, with the broken lighthouse; scaled ones wandering the
+  shore and two patrols on the cliff top),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 533
-  tests in 65 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 560
+  tests in 67 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -435,6 +438,8 @@ there too.
     the fights go, venom and hiding, tactics, small rule lifts, the new
     play base plus lifts, early-only Hits, per-level Hits rules (`--part=1` to `7`);
     `node sim/ice-crabs.js` the ice crabs and the big hungry ice crab;
+    `node sim/scaled-ones.js` and `node sim/cliff-patrols.js` the Fallen
+    Coast's wanderers and patrols;
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

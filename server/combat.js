@@ -138,25 +138,41 @@ class Combat {
 
   // opts.aggressive: this one attacks on sight, whatever its template says.
   // opts.band: it belongs to a war band.
+  // opts.level: its level, instead of the template's (wandering monsters,
+  // design/scaled-ones-draft.md: their level is set when they turn up).
+  // opts.tag(m): called before it can attack, to mark it (a wanderer).
   spawn(templateId, roomId, slot = null, opts = {}) {
     const t = this.templates[templateId];
-    const stats = R.monsterStats(t.level, t.kind);
+    const level = opts.level || t.level;
+    const stats = R.monsterStats(level, t.kind);
     const m = {
       template: templateId, name: t.name, keywords: t.keywords, description: t.description,
-      level: t.level, kind: t.kind, flags: opts.aggressive && !t.flags.includes('aggressive') ? [...t.flags, 'aggressive'] : t.flags,
+      level, kind: t.kind, flags: opts.aggressive && !t.flags.includes('aggressive') ? [...t.flags, 'aggressive'] : t.flags,
       hits: stats.hits, maxHits: stats.maxHits, min: stats.min, max: stats.max,
       attack: stats.attack, defence: stats.defence, armourRed: stats.armourRed,
       speed: t.flags.includes('fast') ? 2 : 1,
-      room: roomId, target: null, slot, band: opts.band || null,
+      room: roomId, target: null, slot, band: opts.band || null, patrol: Boolean(t.patrol),
     };
+    if (opts.tag) opts.tag(m);
     this.monsters.add(m);
     // An aggressive monster appearing next to someone attacks them (not
     // anyone hidden: they don't see them).
-    if (m.flags.includes('aggressive')) {
-      const victim = this.game.inRoom(roomId).find((p) => isReady(p.character) && !this.game.unseen(p));
-      if (victim) this.ambush(victim, m);
-    }
+    this.attackOnArrival(m);
     return m;
+  }
+
+  // An aggressive monster that has just come into a room (spawned, or a
+  // patrol stepping in) attacks someone there who isn't hidden.
+  attackOnArrival(m) {
+    if (!m.flags.includes('aggressive') || m.target || !this.monsters.has(m)) return;
+    const victim = this.game.inRoom(m.room).find((p) => isReady(p.character) && !this.game.unseen(p));
+    if (victim) this.ambush(victim, m);
+  }
+
+  // Is anyone fighting this monster (or it them)?
+  busy(m) {
+    if (m.target) return true;
+    return [...this.game.players.values()].some((p) => p.fight && p.fight.foes.has(m));
   }
 
   monstersIn(roomId) {
@@ -231,6 +247,9 @@ class Combat {
   // A player arrives in a room: aggressive monsters there attack, unless
   // the player is hidden (the user's choice: they don't see you).
   onEnter(player) {
+    // Wandering monsters may turn up (server/wander.js); hidden players
+    // still roll, though the ones that attack on sight don't see them.
+    if (this.game.wander) this.game.wander.onEnter(player);
     if (!isReady(player.character) || this.game.unseen(player)) return;
     for (const m of this.monstersIn(player.character.room)) {
       if (m.flags.includes('aggressive') && !m.target) this.ambush(player, m);
@@ -324,8 +343,12 @@ class Combat {
     }
     const dir = exits[this.rng.range(0, exits.length - 1)];
     // Hunters fighting you may follow (half the time each), still hurt.
+    // A patrolling monster doesn't follow anyone indoors (design/cliff-patrols-draft.md:
+    // the sea roc stays out of the lighthouse).
+    const indoors = (this.game.rooms[this.game.rooms[here].exits[dir]] || {}).terrain === 'indoors';
     const followers = [...f.foes.keys()]
       .filter((m) => m.target === player && m.flags.includes('hunter'))
+      .filter((m) => !(m.patrol && indoors))
       .filter(() => this.rng.pct(50))
       .map((m) => ({ m, hits: m.hits }));
     const way = wayWord(dir); // "outside", not "out"

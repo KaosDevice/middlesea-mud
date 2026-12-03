@@ -78,8 +78,16 @@ class Gm {
         idle: Math.max(0, Math.round((now - (p.lastCommand || now)) / 1000)),
       };
     }).sort((a, b) => a.name.localeCompare(b.name));
+    // Where each patrol is (design/cliff-patrols-draft.md, addition 5).
+    const patrols = this.game.patrol ? this.game.patrol.where().map((p) => ({
+      name: p.name,
+      where: p.room ? this.roomName(p.room) : '',
+      heading: p.heading || '',
+      nextStep: p.nextStep,
+    })) : [];
     return {
       players,
+      patrols,
       uptime: Math.round((now - this.started) / 1000),
       appeals: this.appeals.open,
       log: this.log.slice(-8).reverse(),

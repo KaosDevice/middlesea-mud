@@ -115,6 +115,16 @@
     }
     $('gm-nobody').hidden = s.players.length > 0;
 
+    // Where each patrol is (the cliff top's scouts and sea roc).
+    const pbody = $('gm-patrols').tBodies[0];
+    pbody.textContent = '';
+    for (const p of s.patrols || []) {
+      const tr = make('tr');
+      tr.append(make('td', p.name), make('td', p.where), make('td', p.heading), make('td', p.nextStep === null ? '' : time(p.nextStep)));
+      pbody.appendChild(tr);
+    }
+    $('gm-no-patrols').hidden = (s.patrols || []).length > 0;
+
     // The player pickers follow who's online (kept as they are if no change).
     const names = s.players.map((p) => p.name).join(',');
     if (names !== lastPlayers) {

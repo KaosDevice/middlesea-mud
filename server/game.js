@@ -24,6 +24,8 @@ const { Stealth } = require('./stealth');
 const { Npcs, plain: plainText, readable } = require('./npcs');
 const { SKILLS } = require('./class-data');
 const { GameMap } = require('./map');
+const { Wander } = require('./wander');
+const { Patrol } = require('./patrol');
 const { Gm } = require('./gm');
 const { YARD } = require('./zone-script');
 
@@ -166,6 +168,7 @@ class Game {
   constructor({
     accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT,
     rng = makeRng(Date.now() >>> 0), fumbles = makeRng((Date.now() + 1) >>> 0), clock = () => new Date(),
+    wanders = makeRng((Date.now() + 2) >>> 0),
   }) {
     this.accounts = accounts;
     this.rooms = rooms;
@@ -180,6 +183,10 @@ class Game {
     this.shops = new Shops(this, accounts.store, clock);
     this.combat = new Combat(this, rng, fumbles);
     this.combat.setWorld(monsters, spawns);
+    // Wandering monsters and patrols (design/scaled-ones-draft.md,
+    // design/cliff-patrols-draft.md). The wanderers roll their own dice.
+    this.wander = new Wander(this, wanders);
+    this.patrol = new Patrol(this);
     this.death = new Death(this);
     this.healing = new Healing(this);
     this.poison = new Poison(this);
@@ -313,6 +320,8 @@ class Game {
   // seconds). Handles regeneration.
   tick(seconds) {
     this.combat.tick(seconds);
+    this.wander.tick();
+    this.patrol.tick();
     this.ropeTick();
     this.inventory.tick();
     // Items lying in rooms ("floor:") come back when areas refill.

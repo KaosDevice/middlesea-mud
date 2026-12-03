@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-81 monsters in 8 areas.
+87 monsters in 9 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -35,6 +35,17 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Ghorrak Torvah-Bane | `beast-wastes/ghorrak` | 38 | named | 504 | 30-48 | 46 / 45 | waits to be attacked, weak to fire, fights with a weapon | The Chief's Tent | Ghorrak's bone-toothed axe 50% | 1 gold tower, 9 silver moons to 5 gold towers, 7 silver moons | 1900 | The Red Jaw |
 | a beastman shaman | `beast-wastes/shaman` | 38 | ordinary | 168 | 20-32 | 46 / 45 | attacks on sight, weak to fire, fights with a weapon | The Serpent Steps | none | 3 silver moons, 8 copper bits to 1 gold tower, 1 silver moon, 4 copper bits | 380 | - |
 | a hound of the Hunger | `beast-wastes/hound` | 39 | ordinary | 172 | 20-33 | 47 / 46 | attacks on sight, fast, chases you when you flee, resists fire | The Altar of the Hunger | none | 3 silver moons, 9 copper bits to 1 gold tower, 1 silver moon, 7 copper bits | 390 | The Red Jaw |
+
+## The Fallen Coast (`areas/fallen-coast.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a scaled scout | `fallen-coast/scaled-scout` | 8 | ordinary | 48 | 5-10 | 16 / 15 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Gully Edge x3 war band (room level 14), patrols The Gully Edge to The Lighthouse Headland and back (4 rooms), a room every 15 minutes | a bone fetish 30% | 8 copper bits to 2 silver moons, 4 copper bits | 80 | - |
+| a scaled crawler | `fallen-coast/scaled-crawler` | 14 | ordinary | 72 | 8-14 | 22 / 21 | attacks on sight, chases you when you flee | wanders in The Foot of the Cliff, The Boulder Strand, The Scree Run, The Wreck Rocks (its level set by the players there, 10-18; the level shown is for GMs' spawns) | a scaled hide 30% | 1 silver moon, 4 copper bits to 4 silver moons, 2 copper bits | 140 | - |
+| a scaled lurker | `fallen-coast/scaled-lurker` | 14 | ordinary | 72 | 8-14 | 22 / 21 | attacks on sight | wanders in The Foot of the Cliff, The Boulder Strand, The Scree Run, The Wreck Rocks (its level set by the players there, 10-18; the level shown is for GMs' spawns) | a scaled hide 30% | 1 silver moon, 4 copper bits to 4 silver moons, 2 copper bits | 140 | - |
+| a scaled raider | `fallen-coast/scaled-raider` | 14 | ordinary | 72 | 8-14 | 22 / 21 | waits to be attacked, fights with a weapon | wanders in The Foot of the Cliff, The Boulder Strand, The Scree Run, The Wreck Rocks (its level set by the players there, 10-18; the level shown is for GMs' spawns) | a bone fetish 30% | 1 silver moon, 4 copper bits to 4 silver moons, 2 copper bits | 140 | - |
+| a scaled spear-bearer | `fallen-coast/scaled-spear-bearer` | 14 | ordinary | 72 | 8-14 | 22 / 21 | waits to be attacked, fights with a weapon | wanders in The Foot of the Cliff, The Boulder Strand, The Scree Run, The Wreck Rocks (its level set by the players there, 10-18; the level shown is for GMs' spawns) | a bone fetish 30% | 1 silver moon, 4 copper bits to 4 silver moons, 2 copper bits | 140 | - |
+| a sea roc | `fallen-coast/sea-roc` | 15 | tough | 152 | 10-18 | 23 / 22 | attacks on sight, chases you when you flee, animal (no coins) | The Lighthouse Headland, patrols The Lighthouse Headland to The Gully Edge and back (4 rooms), a room every 15 minutes | a sea roc feather 50% | none | 300 | - |
 
 ## The grey zone (`areas/grey-zone.txt`)
 
@@ -154,6 +165,12 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **Ghorrak Torvah-Bane** (`beast-wastes/ghorrak`): A wolf-headed beastman a head taller than any other, his gray fur braided with Iron Torvah coins. He wears a city guard's breastplate, dented and painted red, and sits on a pile of hides by the map.
 - **a beastman shaman** (`beast-wastes/shaman`): A beastman with a goat's skull worn over its own head, hung with bone charms, its hands painted red to the elbow. It chants in Abyssal.
 - **a hound of the Hunger** (`beast-wastes/hound`): A hound of black, wet-looking flesh with too many teeth and no eyes. Steam rises off it in the cold. It is no beast of this world.
+- **a scaled scout** (`fallen-coast/scaled-scout`): A lean, scaled figure crouched low against the wind, a bone-tipped spear in its webbed hand. Its round eyes sweep the heath without blinking, and now and then it lifts its head and tastes the air.
+- **a scaled crawler** (`fallen-coast/scaled-crawler`): A hunched, man-sized thing with gray-green scales, a wide fish mouth full of needle teeth and webbed hands tipped with black claws. It moves over the rocks on all fours, fast and low, and its round eyes never blink.
+- **a scaled lurker** (`fallen-coast/scaled-lurker`): A pale, heavy creature with a ridge of fins down its back and scales crusted with barnacles. It crouches among the boulders like one of them until it moves. Its gills flutter in the cold air.
+- **a scaled raider** (`fallen-coast/scaled-raider`): A broad, scaled figure in a jerkin of stitched sealskin, carrying a club made from a whale's jawbone and a round leather shield. Strings of shells and small bones rattle at its belt.
+- **a scaled spear-bearer** (`fallen-coast/scaled-spear-bearer`): A tall, scaled figure that walks upright, in a harness of cracked black leather. It carries a spear tipped with a long, sharpened bone and watches you with its head tilted, the way a bird watches a worm.
+- **a sea roc** (`fallen-coast/sea-roc`): A gray-brown sea bird the size of a fishing boat, with a hooked black beak as long as a man's arm and wings that blot out the sky when they open. It rides the wind above the cliffs, watching for anything small enough to carry off.
 - **a straw practice dummy** (`grey/dummy`): A sack of straw tied to a post, with a painted face that has been punched flat many times.
 - **Gorm** (`grey/gorm`): A big, cheerful yard hand with arms like hams, standing square in front of the gate. He would very much like someone to have a bout with.
 - **a grain rat** (`grey/grain-rat`): A sleek brown rat, fat with stolen grain.

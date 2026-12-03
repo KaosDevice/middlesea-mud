@@ -138,7 +138,7 @@ test('the monsters: levels, kinds and habits as approved', () => {
 test('six war bands, pairs 6 below the room and threes 10 below', () => {
   const w = world();
   const bands = {};
-  for (const s of w.combat.slots) if (s.group && s.group.band) bands[s.room] = { level: s.group.band, size: s.group.slots.length, member: w.combat.templates[s.template].level };
+  for (const s of w.combat.slots) if (s.group && s.group.band && s.room.startsWith('beast-wastes/')) bands[s.room] = { level: s.group.band, size: s.group.slots.length, member: w.combat.templates[s.template].level };
   assert.deepEqual(Object.keys(bands).sort(), ['broken-keel', 'hanging-trees', 'outer-wreck', 'red-jaw-gate', 'war-camp', 'wolf-run'].map(BW).sort());
   for (const [room, b] of Object.entries(bands)) assert.equal(b.level - b.member, b.size === 2 ? 6 : 10, room);
   assert.deepEqual([bands[BW('outer-wreck')].size, bands[BW('war-camp')].size], [3, 3]);

@@ -54,6 +54,20 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     if (s.mixed) mixed.add(s.monster);
     if (s.band) band.add(s.monster);
   }
+  // Patrols (design/cliff-patrols-draft.md) and wanderers (design/scaled-ones-draft.md).
+  for (const [id, m] of Object.entries(world.monsters)) {
+    if (!m.patrol) continue;
+    const ends = [m.patrol.rooms[0], m.patrol.rooms[m.patrol.rooms.length - 1]].map((r) => world.rooms[r].name);
+    (where[id] = where[id] || []).push(`patrols ${ends[0]} to ${ends[1]} and back (${m.patrol.rooms.length} rooms), a room every ${m.patrol.every / 60} minutes`);
+  }
+  const wanders = {};
+  for (const r of Object.values(world.rooms)) {
+    if (!r.wanders) continue;
+    for (const id of r.wanders.monsters) (wanders[id] = wanders[id] || { rooms: [], min: r.wanders.min, max: r.wanders.max }).rooms.push(r.name);
+  }
+  for (const [id, w] of Object.entries(wanders)) {
+    (where[id] = where[id] || []).push(`wanders in ${w.rooms.join(', ')} (its level set by the players there, ${w.min}-${w.max}; the level shown is for GMs' spawns)`);
+  }
   const ids = Object.keys(world.monsters).sort((a, b) => {
     const A = world.monsters[a]; const B = world.monsters[b];
     return A.area.localeCompare(B.area) || A.level - B.level || a.localeCompare(b);

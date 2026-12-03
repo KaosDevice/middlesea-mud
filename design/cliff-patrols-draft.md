@@ -1,6 +1,6 @@
 # Patrols on the Fallen Coast cliff top (draft)
 
-**Status: draft (3 December 2026).** After measuring (section 5) the
+**Status: built 3 December 2026** (`design/built.md`, "The Fallen Coast's monsters"), with the scouts at 8 and the roc at 15. After measuring (section 5) the
 user picked scouts at level 8 each and the roc tough at level 15, and
 ticked all of Claude's additions in section 4. **Approved: "Yes, fresh
 chat" (build it in a new chat, with the shore wanderers).** (Sections 1 and 2 still say the first levels, 14 and 17; the
