@@ -41,9 +41,11 @@ packages.
 - **Latest work (3 December):** the Fallen Coast's rooms
   (`design/fallen-coast-draft.md`): 13 rooms southwest of the Serpent
   Stones for levels about 10 to 18, with a broken lighthouse, and new
-  "enter"/"exit" exits. No monsters yet: **next is the user's idea of
-  random monster generation for this area** (not designed yet; start
-  with questions). Before that (30 November): the class balance, then
+  "enter"/"exit" exits. No monsters yet: **next is wandering scaled
+  ones on the shore** (`design/scaled-ones-draft.md`: **approved, build next**; measured
+  with `node sim/scaled-ones.js`; a group has at most one clawed kind,
+  see the draft's status line). The
+  cliff top's patrolling monster is held for later. Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's

@@ -1634,6 +1634,52 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
     `design/built.md`.
   - **Next:** the monsters, by random generation (the user's idea; not
     designed yet).
+  - **Wandering monsters on the shore (3 December 2026), open.** The
+    user: "so the wandering monster thing will follow the same monster
+    rules everywhere else, numbers, aggression, etc. except there will
+    be a percentage chance for one or more monsters to enter a room when
+    the players are there, they would stay a maximum of 15 minutes and
+    then leave, leaving the room empty. (they would effectively vanish)
+    rooms will stay empty unless a PC passes through, which will
+    generate a chance for a creature, or if they just stay there it will
+    generate a chance for a creature. The wandering monster table will
+    only apply to the lower, rocky part of the fallen coast. The
+    creatures will be scaled ones (basically H.P. Lovecraft's deep ones)
+    who fight with either bite and claw or bone and leather weapons.
+    They will range in level from 10-18 and drop treasure and exp. The
+    upper part of the coast will have a patrolling mob and we'll get to
+    that later."
+    - This starts the "wandering monsters" idea on the playtest list
+      (27 November 2026).
+    - The user's picks (3 December 2026): "25% on entry, then every 2
+      min (Recommended)"; "Usually 1, sometimes 2, rarely 3
+      (Recommended)" (60/30/10%); "Near the players', kept within 10-18
+      (Recommended)"; aggression "A mix, by kind (Recommended)" (clawed
+      kinds attack on sight, armed kinds wait).
+    - Facts Claude found: every monster already drops coins by its level
+      (none for animals), may drop a mastercrafted item of its tier, and
+      gives experience; a monster's level is fixed in its area file now.
+    - Then picked (3 December 2026): "4: two clawed, two armed
+      (Recommended)"; at 15 minutes in a fight "It fights on, leaves
+      after (Recommended)"; when the room empties "They stay out their
+      15 minutes (Recommended)"; treasure "Usual coins and gear, plus a
+      trophy (Recommended)".
+    - Claude's draft: `design/scaled-ones-draft.md`. Of Claude's
+      additions the user ticked all four (3 December 2026): "Groups a
+      level lower each", "No rolls while they're there", "Invisible GMs
+      roll nothing", "Mixed groups, names, lines, trophies". Then "Yes,
+      measure first (Recommended)".
+    - The user: "Measure here". Measured 3 December 2026 (draft section
+      5, `sim/scaled-ones.js`): singles about even; two or three
+      attacking at once far too hard (nobody over 35% against three).
+      The user picked "At most one clawed per group (Recommended)": a
+      group has at most one that attacks on sight, the rest are armed
+      ones that wait; the -1 level per extra monster stays. Re-measured
+      (draft section 5, back to back with no rest): pairs a level below
+      median 74-93%, threes two below 36-84%; mages 0-17% on pairs.
+      Then "Yes, build it as drafted (Recommended)" (3 December 2026).
+      Approved, to be built.
+    - Held for later (the user): the patrolling monster on the cliff top.
 
 ## 7. Running it
 
