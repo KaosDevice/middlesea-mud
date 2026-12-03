@@ -38,9 +38,14 @@ packages.
   Each report goes in `design/playtest-list.md`; nothing on it is
   waiting except two ideas the user has said to hold (American spelling
   for old text, wandering monsters). No build is agreed as next: ask.
-- **Latest work (30 November):** the class balance, then Dockside and
-  the ice crabs (`design/ice-crabs-draft.md`): five rooms by the harbor,
-  Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
+- **Latest work (3 December):** the Fallen Coast's rooms
+  (`design/fallen-coast-draft.md`): 13 rooms southwest of the Serpent
+  Stones for levels about 10 to 18, with a broken lighthouse, and new
+  "enter"/"exit" exits. No monsters yet: **next is the user's idea of
+  random monster generation for this area** (not designed yet; start
+  with questions). Before that (30 November): the class balance, then
+  Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
+  by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's
   grate, with ways up and down into the city and maybe a secret one
   under the walls outside the city to the west; more from the Ice
@@ -102,6 +107,7 @@ there too.
 - Karl's daily, Rats in the Cellar (`test/cellar-rats.test.js`)
 - The class balance, 30 November: Dex gear cap, level gap, class fixes, Blink as an escape (`test/class-balance.test.js`, `test/mage-fix.test.js`)
 - Dockside and the ice crabs, Brakka's story and Petr's daily (`test/ice-crabs.test.js`)
+- The Fallen Coast's rooms and the lighthouse, "enter" and "exit" (`test/fallen-coast.test.js`)
 
 ## Known gaps and open items
 
@@ -370,11 +376,13 @@ there too.
   `tribe-lands.txt` (20 rooms: the tribe lands, levels 20 to 30; Brannoc's
   list is written by `npm run make-gear`),
   `beast-wastes.txt` (26 rooms: the beast wastes, levels 30 to 40),
+  `fallen-coast.txt` (13 rooms southwest of the Serpent Stones, levels
+  about 10 to 18, with the broken lighthouse; no monsters yet),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 525
-  tests in 64 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 533
+  tests in 65 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

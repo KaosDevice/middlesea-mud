@@ -94,13 +94,24 @@ const ITEMS = require('./items');
 const { STATS, LANGUAGES } = require('./ancestries');
 const path = require('path');
 
-// In compass order, then up and down. The diagonals: the user's pick, 29
-// November 2026 (design/diagonal-exits-draft.md).
-const DIRECTIONS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down'];
+// In compass order, then up and down, then in and out. The diagonals: the
+// user's pick, 29 November 2026 (design/diagonal-exits-draft.md). In and
+// out (typed "enter" and "exit"): the user's pick, 3 December 2026, for
+// going into a building (design/fallen-coast-draft.md).
+const DIRECTIONS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down', 'in', 'out'];
 const OPPOSITE_DIRECTION = {
   north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up',
   northeast: 'southwest', southwest: 'northeast', northwest: 'southeast', southeast: 'northwest',
+  in: 'out', out: 'in',
 };
+// How a way reads in a sentence ("You flee outside") and in an exit list
+// ("Exits: east, enter").
+const WAY_WORD = { in: 'inside', out: 'outside' };
+const wayWord = (dir) => WAY_WORD[dir] || dir;
+const EXIT_WORD = { in: 'enter', out: 'exit' };
+const exitWord = (dir) => EXIT_WORD[dir] || dir;
+// What the room you leave sees: "Ana leaves north", "Ana goes inside".
+const leavesWord = (dir) => (WAY_WORD[dir] ? `goes ${WAY_WORD[dir]}` : `leaves ${dir}`);
 const LIGHT = ['sunlit', 'normal', 'dim', 'dark'];
 const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
 const REST = ['inn', 'campsite'];
@@ -735,5 +746,5 @@ const formatError = (e) => (e.line ? `${e.file}, line ${e.line}: ${e.msg}` : `${
 
 module.exports = {
   parseArea, buildWorld, loadWorld, readAreaFiles, formatError,
-  DIRECTIONS, OPPOSITE_DIRECTION, LIGHT, TERRAIN, REST, MONSTER_KINDS, MONSTER_FLAGS, AREA_EXT, APPROACHES,
+  DIRECTIONS, OPPOSITE_DIRECTION, wayWord, exitWord, leavesWord, LIGHT, TERRAIN, REST, MONSTER_KINDS, MONSTER_FLAGS, AREA_EXT, APPROACHES,
 };

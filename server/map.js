@@ -15,7 +15,10 @@ const FLAT = {
   north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0],
   northeast: [1, -1], northwest: [-1, -1], southeast: [1, 1], southwest: [-1, 1],
 };
-const ORDER = ['north', 'east', 'south', 'west', 'northeast', 'southeast', 'southwest', 'northwest', 'up', 'down'];
+const ORDER = ['north', 'east', 'south', 'west', 'northeast', 'southeast', 'southwest', 'northwest', 'up', 'down', 'in', 'out'];
+// Inside a building (through "in", 3 December 2026) is a map of its own:
+// its floors are counted from INSIDE, each building its own hundred.
+const INSIDE = 100;
 const LEVEL = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
 
 // All the ways out of a room, the rope included (it's an up or down way).
@@ -38,6 +41,7 @@ function layoutArea(rooms, ids) {
     // A separate piece of the same area goes to the right of the others.
     pos[start] = [nextX, 0, 0];
     taken.set(key(pos[start]), start);
+    let buildings = 0;
     const queue = [start];
     while (queue.length) {
       const id = queue.shift();
@@ -60,6 +64,10 @@ function layoutArea(rooms, ids) {
             }
             rebuild();
           }
+        } else if (dir === 'in' || dir === 'out') {
+          // Each building gets a floor number of its own; out is back to 0.
+          want = dir === 'in' ? [x, y, INSIDE * (buildings += 1)] : [x, y, 0];
+          while (taken.has(key(want))) want[0] += 1;
         } else {
           want = [x, y, z + (dir === 'up' ? 1 : -1)];
           while (taken.has(key(want))) want[0] += 1; // rare: step aside
@@ -84,6 +92,9 @@ function layoutWorld(rooms) {
 }
 
 function floorName(z) {
+  // Inside a building: "inside", "inside, upstairs", "inside, one level down".
+  const building = Math.round(z / INSIDE);
+  if (building) { const rest = floorName(z - building * INSIDE); return rest ? `inside, ${rest}` : 'inside'; }
   if (z === 0) return '';
   if (z === 1) return 'upstairs';
   if (z > 1) return `${z} levels up`;
@@ -91,12 +102,14 @@ function floorName(z) {
   return `${-z} levels down`;
 }
 
-// The text map's one mark per room: you, then up/down, then shop, then person.
+// The text map's one mark per room: you, then up/down, then a door (in or
+// out), then shop, then person.
 function textMark(cell) {
   if (cell.you) return '@';
   if (cell.up && cell.down) return '%';
   if (cell.up) return '^';
   if (cell.down) return 'v';
+  if (cell.door) return '#';
   if (cell.shop) return '$';
   if (cell.person) return '*';
   return ' ';
@@ -161,7 +174,7 @@ class GameMap {
       cells.push({
         id, x: p[0], y: p[1], name: room.name,
         you: id === ch.room,
-        up: Boolean(exits.up), down: Boolean(exits.down),
+        up: Boolean(exits.up), down: Boolean(exits.down), door: Boolean(exits.in || exits.out),
         shop: Boolean(room.shop), person: this.isPerson(id),
         links,
       });
@@ -233,7 +246,7 @@ class GameMap {
     const left = Math.min(...rows.filter((r) => r.trim()).map((r) => r.match(/^ */)[0].length));
     const title = f.floor ? `${f.area}, ${f.floor}` : f.area;
     const lines = [`Map: ${title}`, ...rows.map((r) => r.slice(left))];
-    lines.push('@ you  ^ up  v down  % both  $ shop  * person');
+    lines.push('@ you  ^ up  v down  % both  # door  $ shop  * person');
     const off = [];
     for (const c of cells) for (const l of c.links) if (l.off) off.push(`${l.dir[0].toUpperCase()}${l.dir.slice(1)}, from ${c.name}: to ${l.off}.`);
     if (off.length) lines.push('Ways off this map:', ...off);

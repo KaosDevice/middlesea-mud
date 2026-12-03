@@ -47,7 +47,7 @@ test('every area lays out with no two rooms on one spot, every room placed', () 
     // except loops that don't close (drawn bent).
     for (const id of ids) {
       for (const [dir, to] of Object.entries(exitsOf(rooms[id]))) {
-        if (rooms[to].area !== area || dir === 'up' || dir === 'down') continue;
+        if (rooms[to].area !== area || ['up', 'down', 'in', 'out'].includes(dir)) continue;
         const [ax, ay, az] = pos[id]; const [bx, by, bz] = pos[to];
         // Diagonals (29 November 2026) run corner to corner.
         const diag = (sx, sy) => (bx - ax) * sx > 0 && (by - ay) * sy > 0 && Math.abs(bx - ax) === Math.abs(by - ay);
@@ -125,7 +125,7 @@ test('"map" prints the floor with marks, the key and the ways off the map', () =
   assert.match(text, /\[\$\]/, 'a shop');
   assert.match(text, /\[\*\]/, 'a person');
   assert.match(text, /\[ \]-\[/, 'paths');
-  assert.match(text, /@ you {2}\^ up {2}v down {2}% both {2}\$ shop {2}\* person/);
+  assert.match(text, /@ you {2}\^ up {2}v down {2}% both {2}# door {2}\$ shop {2}\* person/);
   assert.match(text, /\nWays off this map:\n/);
   assert.match(text, /\nWest, from The Menhir Outside the Gate: to The western road\./);
   assert.match(text, /\nNorth, from Gate Lane: to The old mines\./);

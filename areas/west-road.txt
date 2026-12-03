@@ -109,11 +109,12 @@ room: serpent-stones
 name: The Serpent Stones
 light: sunlit
 terrain: wild
-exits: east=watchtower, down=serpent-vault
+exits: east=watchtower, down=serpent-vault, southwest=fallen-coast/broken-cliff
 description:
   A ring of tall leaning pillars, older than the city, carved all over
   with coiling shapes that are hard to look at for long. In the middle,
-  a stairway goes down into the dark under a carved arch.
+  a stairway goes down into the dark under a carved arch. A faint path
+  leads away southwest, toward the sea.
 
 room: serpent-vault
 name: Under the Serpent Stones

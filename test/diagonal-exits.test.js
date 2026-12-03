@@ -119,7 +119,7 @@ test('the area checker accepts diagonals and names them when a direction is wron
   assert.equal(ok.errors.length, 0, JSON.stringify(ok.errors));
   assert.equal(ok.rooms['diag/hub'].exits.southwest, 'diag/sw-room');
   const bad = buildWorld({ 'x.txt': 'area: x\nroom: r\nname: R\nexits: nnw=r\ndescription:\n  R.' }, null);
-  assert.match(bad.errors[0].msg, /"nnw" isn't a direction\. Use: north, northeast, east, southeast, south, southwest, west, northwest, up, down\./);
+  assert.match(bad.errors[0].msg, /"nnw" isn't a direction\. Use: north, northeast, east, southeast, south, southwest, west, northwest, up, down, in, out\./);
 });
 
 test('the map: diagonals sit one step across and one up or down, and a clash widens both ways', () => {
@@ -175,7 +175,7 @@ test('the map box and the "map" command draw a diagonal', () => {
 test('the room editor: diagonal exits, with the way back', () => {
   const w = world();
   const r = w.editor.room('diag/hub');
-  assert.deepEqual(Object.keys(r.exits), ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down']);
+  assert.deepEqual(Object.keys(r.exits), ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down', 'in', 'out']);
   const made = w.editor.newRoom('Warden', { area: 'diag', name: 'The East Room', from: 'diag/top', dir: 'southeast', bothWays: true });
   const text = fs.readFileSync(path.join(w.areasDir, 'diag.txt'), 'utf8');
   assert.match(text, new RegExp(`room: top[\\s\\S]*exits: south=hub, southeast=${made.id.split('/')[1]}`));

@@ -203,7 +203,7 @@
   }
 
   // ---------- Rooms and areas (design/rooms-areas-draft.md) ----------
-  const DIRS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down'];
+  const DIRS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down', 'in', 'out'];
   let roomLists = null;
   let editing = null; // the room in the form
   let lastSnapshot = null;

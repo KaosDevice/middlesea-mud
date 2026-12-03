@@ -5,6 +5,7 @@ const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
 const { pools, isReady } = require('./characters');
 const { SKILLS } = require('./class-data');
+const { wayWord } = require('./areas');
 
 const AREA_RESET_SECONDS = 600; // areas refill every 10 minutes
 const NAMED_RESET_SECONDS = 3600; // named monsters take an hour
@@ -327,9 +328,10 @@ class Combat {
       .filter((m) => m.target === player && m.flags.includes('hunter'))
       .filter(() => this.rng.pct(50))
       .map((m) => ({ m, hits: m.hits }));
-    player.send(blink ? `You blink out of the fight and away ${dir}!` : `You flee ${dir}!`);
+    const way = wayWord(dir); // "outside", not "out"
+    player.send(blink ? `You blink out of the fight and away ${way}!` : `You flee ${way}!`);
     this.disengage(player);
-    this.game.moveTo(player, dir, blink ? `${player.character.name} vanishes in a blink, away ${dir}!` : `${player.character.name} flees ${dir}!`);
+    this.game.moveTo(player, dir, blink ? `${player.character.name} vanishes in a blink, away ${way}!` : `${player.character.name} flees ${way}!`);
     for (const { m, hits } of followers) {
       if (!this.monsters.has(m) || m.target) continue;
       this.game.toRoom(m.room, `${cap(the(m.name))} runs after ${player.character.name}!`);

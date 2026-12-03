@@ -104,7 +104,7 @@ test('the real area files pass every check', () => {
   // Every exit in the real files leads back the way it came, except the
   // way out through the fog, which is one way by design (step 7).
   const oneWay = new Set(['grey/fog east']);
-  const back = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up', northeast: 'southwest', southwest: 'northeast', northwest: 'southeast', southeast: 'northwest' };
+  const back = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up', northeast: 'southwest', southwest: 'northeast', northwest: 'southeast', southeast: 'northwest', in: 'out', out: 'in' };
   for (const room of Object.values(rooms)) {
     for (const [dir, to] of Object.entries(room.exits)) {
       if (oneWay.has(`${room.id} ${dir}`)) continue;

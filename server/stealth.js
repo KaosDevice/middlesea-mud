@@ -11,6 +11,7 @@
 // Hiding lasts until something gives you away; it isn't saved (player.hidden).
 const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
+const { wayWord, leavesWord } = require('./areas');
 
 // The ancestry +15% (the user's ancestry traits).
 function ancestryBonus(ch, room) {
@@ -69,12 +70,12 @@ class Stealth {
     if (blocked) return player.send(blocked);
     game.zone.beforeMove(player, from, game.rooms[from].exits[dir]);
     if (game.combat.rng.pct(this.chance(player))) {
-      player.send(`You sneak ${dir}.`);
+      player.send(`You sneak ${wayWord(dir)}.`);
       return game.moveTo(player, dir, null, null, null, { quiet: true });
     }
     player.hidden = false;
-    player.send(`You stumble on the way ${dir} and are seen.`);
-    return game.moveTo(player, dir, `${ch.name} leaves ${dir}.`);
+    player.send(`You stumble on the way ${wayWord(dir)} and are seen.`);
+    return game.moveTo(player, dir, `${ch.name} ${leavesWord(dir)}.`);
   }
 }
 

@@ -1594,6 +1594,46 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   built (Claude's choices: "cast hold <foe>" uses Hold Monster on a
   non-person if you know it; a refused hold, too far or the wrong kind,
   costs nothing).
+- **The Fallen Coast (3 December 2026), open.** The user: "Okay, we're
+  going to do another region. It's going to be to the west of the
+  opening region outside of the city gates. It'll be connected to the
+  furthest open area, non-enclosed, in that region with a path that
+  goes to the southwest. There'll be an area there that'll be a cliff
+  face with a path down. This area is going to be called the Fallen
+  Coast. It's going to be a series of an above area and a lower area of
+  4 rooms each, so 8 rooms total for this specific region. They're
+  going to run east to west, parallel to each other. The lower region
+  is going to be rocks, boulders, scree, the ocean. It's going to be
+  very bleak. Then about on room 2 or 3, there's going to be a path
+  that'll lead up to the upper area, which is going to be the top of
+  the cliffs, and it'll be windswept, scrub, a few bushes, very open to
+  the sky, and it'll parallel the lower again, 4 rooms. It'll end in
+  the last room, or we'll have on the upper level a door leading to a
+  broken lighthouse. That lighthouse will have 3 above ground levels
+  and a lower level. From that topmost room, it'll be enter, exit, and
+  then inside the lighthouse, it'll be up, up, up, down, down, down, and
+  then to the lower area, up, down through a trap door. I want to do
+  something different, though, with populating the mobs in the area.
+  But first, I want to build the zone itself. It's going to be for
+  levels roughly 10 through 18-ish, but we're going to handle it
+  differently. I want to try maybe setting up a random monster
+  generation thing for this area to start working on that piece of our
+  puzzle. So let's just generate the area first, and we'll go from
+  there."
+  - Claude's draft: `design/fallen-coast-draft.md` (rooms only).
+  - Facts Claude found: "enter" and "exit" aren't exit words yet (the
+    game knows the eight compass directions, up and down).
+  - The user's picks (3 December 2026): the path leaves from "Serpent
+    Stones (Recommended)"; the lighthouse "3: ground, middle, lamp
+    (Recommended)" (plus the cellar); "New 'in' and 'out' exits
+    (Recommended)" ("enter"/"in" and "exit"/"out"/"leave"); the cliff
+    face "A ninth room (Recommended)".
+  - Go-ahead to the draft and Claude's additions (the climb at the
+    Boulder Strand, the two dead ends, the room wording, a line on the
+    Serpent Stones): "Yes, build it" (3 December 2026). Built; see
+    `design/built.md`.
+  - **Next:** the monsters, by random generation (the user's idea; not
+    designed yet).
 
 ## 7. Running it
 

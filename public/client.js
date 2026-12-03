@@ -231,7 +231,7 @@
   // Filled from the server's "status" events. The buttons only type
   // commands; everything still works by typing.
   // Diagonals as NE, NW, SE, SW (the user's pick, 29 November 2026).
-  const DIR_LABEL = { north: 'North', east: 'East', south: 'South', west: 'West', up: 'Up', down: 'Down', northeast: 'NE', northwest: 'NW', southeast: 'SE', southwest: 'SW' };
+  const DIR_LABEL = { north: 'North', east: 'East', south: 'South', west: 'West', up: 'Up', down: 'Down', in: 'Enter', out: 'Exit', northeast: 'NE', northwest: 'NW', southeast: 'SE', southwest: 'SW' };
 
   function pool(cls, label, now, max) {
     const box = make('span', undefined, `pool ${cls}`);
@@ -364,6 +364,8 @@
       // Ways up and down: small triangles at the room's right-hand corners.
       if (c.up) g.appendChild(svg('polygon', { points: `${x + 6},${y - 7} ${x + 14},${y - 7} ${x + 10},${y - 14}`, class: 'updown' }));
       if (c.down) g.appendChild(svg('polygon', { points: `${x + 6},${y + 7} ${x + 14},${y + 7} ${x + 10},${y + 14}`, class: 'updown' }));
+      // A door in or out of a building: a small upright bar at the left.
+      if (c.door) g.appendChild(svg('rect', { x: x - 14, y: y - 6, width: 4, height: 12, class: 'updown' }));
       rooms.appendChild(g);
     }
     if (!m.cells.some((c) => c.you)) {

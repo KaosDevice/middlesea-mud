@@ -519,6 +519,23 @@ the end of section 3).
   not offered until that quest is done. A "travel" help line. Tests
   `test/ice-crabs.test.js`; `test/npcs.test.js` counts the two new
   people.
+- **The Fallen Coast, rooms** (3 December 2026; decisions in the notes,
+  6.5, and `design/fallen-coast-draft.md`): 13 rooms in
+  `areas/fallen-coast.txt` for levels about 10 to 18, southwest from the
+  Serpent Stones: the Broken Cliff, down to a shore of four rooms, up
+  from the Boulder Strand to a cliff top of four rooms, and a broken
+  lighthouse (ground floor, middle floor, lamp room, and a cellar through
+  a trap door). No monsters yet (random generation comes next), no
+  menhir or campsite. New exits "in" and "out", typed "enter"/"in" and
+  "exit"/"out"/"leave" (`server/areas.js` `DIRECTIONS`, `wayWord`,
+  `exitWord`, `leavesWord`): rooms list them as "enter" and "exit", the
+  status bar's buttons say Enter and Exit, others see "goes inside" and
+  "arrives from outside", sneaking and fleeing work through them, the
+  GM screen's room editor offers them, and the map puts a building's
+  inside on a map of its own ("The Fallen Coast, inside"), with a door
+  mark (`#` in "map", a small bar in the map box). Tests
+  `test/fallen-coast.test.js`; four older tests updated for the two new
+  directions (`diagonal-exits`, `map`, `step2`).
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

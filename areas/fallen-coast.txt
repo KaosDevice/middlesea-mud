@@ -1,0 +1,158 @@
+# The Fallen Coast, southwest of the Serpent Stones on the western road:
+# levels about 10 to 18. The user's request and picks, 3 December 2026
+# (notes 6.5; design/fallen-coast-draft.md). A cliff face with a path
+# down, a bleak shore of four rooms and a windswept cliff top of four
+# rooms running east to west, and a broken lighthouse. Rooms only for
+# now: the monsters come next, by random generation. No menhir and no
+# campsite out here.
+
+area: fallen-coast
+name: The Fallen Coast
+
+room: broken-cliff
+name: The Broken Cliff
+light: sunlit
+terrain: wild
+exits: northeast=west-road/serpent-stones, down=cliff-foot
+description:
+  The path from the road ends where the land does. Here a whole slice of
+  the cliff has fallen away into the sea, leaving a raw face of black
+  rock and a wide slope of rubble at its foot. A narrow path, cut in
+  zigzags across the face, goes down to the shore. To the west, past a
+  deep gully, the cliff top runs on toward a lonely tower.
+
+# ---------- The lower row: the shore, east to west ----------
+
+room: cliff-foot
+name: The Foot of the Cliff
+light: sunlit
+terrain: wild
+exits: up=broken-cliff, west=boulder-strand
+description:
+  The zigzag path comes down here onto a beach of black boulders, each
+  one wet and slick with weed. The cliff rises straight up behind you.
+  In front of you there is nothing but rock and gray sea, and the cold
+  spray drifts over everything. The shore runs west under the cliff.
+
+room: boulder-strand
+name: The Boulder Strand
+light: sunlit
+terrain: wild
+exits: east=cliff-foot, west=scree-run, up=wind-top
+description:
+  Boulders the size of carts lie where they fell from the cliff, and the
+  sea hisses and booms between them. Nothing grows here. A goat track,
+  steep and crumbling, climbs the cliff face toward the top. The shore
+  goes on east and west.
+
+room: scree-run
+name: The Scree Run
+light: sunlit
+terrain: wild
+exits: east=boulder-strand, west=wreck-rocks
+description:
+  A long slope of loose scree spills from the cliff down into the water,
+  and every step sends stones rattling into the waves. Old bones and
+  driftwood are wedged among the rocks, bleached gray. The shore goes on
+  east and west.
+
+room: wreck-rocks
+name: The Wreck Rocks
+light: sunlit
+terrain: wild
+exits: east=scree-run
+description:
+  The shore ends at a jumble of black rocks that run out into the sea
+  like broken teeth. The ribs of an old ship are jammed among them,
+  green with weed. High above, on the cliff top, the lighthouse leans
+  out over the water. There is no way on but back east.
+
+# ---------- The upper row: the cliff top, east to west ----------
+
+room: gully-edge
+name: The Gully Edge
+light: sunlit
+terrain: wild
+exits: west=wind-top
+description:
+  The cliff top ends at a deep gully cut by a stream. Across it you can
+  see the fallen face of the Broken Cliff and its zigzag path, but there
+  is no way over. The wind never stops here. The cliff top runs west.
+
+room: wind-top
+name: The Wind Top
+light: sunlit
+terrain: wild
+exits: east=gully-edge, west=scrub-heath, down=boulder-strand
+description:
+  The top of the goat track, on an open stretch of cliff top where the
+  wind leans on you like a hand. The grass is cropped short and
+  flattened, and the sky is huge and empty above you. The goat track
+  goes down to the shore; the cliff top runs east and west.
+
+room: scrub-heath
+name: The Scrub Heath
+light: sunlit
+terrain: wild
+exits: east=wind-top, west=lighthouse-headland
+description:
+  Low, wind-bent bushes and gorse cling to the thin soil, all growing
+  sideways, away from the sea. A few gulls hang in the wind at the cliff
+  edge. Ahead, to the west, the broken lighthouse stands against the
+  sky.
+
+room: lighthouse-headland
+name: The Lighthouse Headland
+light: sunlit
+terrain: wild
+exits: east=scrub-heath, in=lighthouse-ground
+description:
+  The cliff top narrows to a bare headland with the sea on three sides.
+  The lighthouse stands here, a tall tower of gray stone, cracked from
+  top to bottom, its lamp room open to the sky. Its iron-bound door
+  hangs open.
+
+# ---------- The broken lighthouse ----------
+
+room: lighthouse-ground
+name: The Lighthouse, Ground Floor
+light: dim
+terrain: indoors
+exits: out=lighthouse-headland, up=lighthouse-middle, down=lighthouse-cellar
+description:
+  A round stone room with a cold hearth, a broken table and the keeper's
+  empty bunk. A stone stair winds up the wall. In the floor, a wooden
+  trap door is set into the flagstones. Daylight shows through the
+  crack in the wall.
+
+room: lighthouse-middle
+name: The Lighthouse, Middle Floor
+light: dim
+terrain: indoors
+exits: up=lamp-room, down=lighthouse-ground
+description:
+  A round room once used for stores: split barrels, rotted rope and a
+  rack of empty oil jars. The crack in the wall is wide enough here to
+  put your arm through, and the wind moans in it. The stair goes on up
+  and back down.
+
+room: lamp-room
+name: The Lamp Room
+light: sunlit
+terrain: indoors
+exits: down=lighthouse-middle
+description:
+  The top of the tower. The great lamp is smashed, its brass frame
+  twisted, and half of the roof is gone, so the wind blows straight
+  through. From here you can see a long way along the coast, and
+  straight down to the rocks below. The stair goes down.
+
+room: lighthouse-cellar
+name: The Lighthouse Cellar
+light: dark
+terrain: indoors
+exits: up=lighthouse-ground
+description:
+  A cold cellar cut into the rock under the tower, reached by a ladder
+  from the trap door. Water drips from the ceiling, and the floor is
+  wet. Old casks line one wall. It is completely dark.

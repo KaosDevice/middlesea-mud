@@ -34,10 +34,12 @@ const { makeRng } = require('./rng');
 const R = require('./combat-rules');
 
 // The directions, in compass order (diagonals since 29 November 2026).
-const { DIRECTIONS, OPPOSITE_DIRECTION } = require('./areas');
-// Where you arrive from: "from the southwest", but "from below".
-const OPPOSITE = { ...OPPOSITE_DIRECTION, up: 'below', down: 'above' };
-const DIR_ALIASES = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 'down', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest' };
+const { DIRECTIONS, OPPOSITE_DIRECTION, wayWord, exitWord, leavesWord } = require('./areas');
+// Where you arrive from: "from the southwest", but "from below", "from outside".
+const OPPOSITE = { ...OPPOSITE_DIRECTION, up: 'below', down: 'above', in: 'outside', out: 'inside' };
+const NO_THE = ['below', 'above', 'outside', 'inside'];
+// "enter" and "exit" (or "leave") go in and out of a building (3 December 2026).
+const DIR_ALIASES = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 'down', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest', enter: 'in', exit: 'out', leave: 'out' };
 // "nor" and "nort" still mean north, "sou" and "sout" south (the user's
 // pick, "Still north"): the diagonals aren't matched by short forms; type
 // ne, nw, se, sw or the full word.
@@ -98,6 +100,7 @@ const HELP = [
   'look (l): look around the room you are in.',
   'north, east, south, west, up, down (n, e, s, w, u, d): walk that way.',
   'northeast, northwest, southeast, southwest (ne, nw, se, sw): walk that way, where there is one.',
+  'enter (or in), exit (or out, leave): go into a building, or back out, where there is a door.',
   'say <words>, or \'<words>: speak to everyone in the room.',
   'language: list your languages. language <name>: speak that one.',
   'score: your character, stats and pools.',
@@ -576,7 +579,7 @@ class Game {
         // tasks, for everyone.
         const d = DIR_ALIASES[rest.toLowerCase()] || (DIRECTIONS.includes(rest.toLowerCase()) ? rest.toLowerCase() : null);
         if (d) return this.stealth.sneak(player, d);
-        if (rest) return player.send(`"${rest}" isn't a direction. Sneak in a direction: north, northeast, east, southeast, south, southwest, west, northwest, up or down.`);
+        if (rest) return player.send(`"${rest}" isn't a direction. Sneak in a direction: north, northeast, east, southeast, south, southwest, west, northwest, up, down, in or out.`);
         return this.quests.task(player, 'sneak') || this.zone.sneak(player);
       }
       case 'pray': return this.quests.task(player, 'pray') || this.zone.pray(player);
@@ -784,7 +787,7 @@ class Game {
 
   look(player) {
     const room = this.rooms[player.character.room];
-    const exits = DIRECTIONS.filter((d) => room.exits[d]);
+    const exits = DIRECTIONS.filter((d) => room.exits[d]).map(exitWord);
     if (!this.canSee(player)) {
       const dark = [`It is pitch dark. You can feel your way: exits ${exits.length ? exits.join(', ') : 'none'}.`];
       if (this.combat.monstersIn(player.character.room).length) dark.push('Something moves in the dark.');
@@ -858,7 +861,7 @@ class Game {
     // Walking normally gives you away (use "sneak <direction>").
     this.stealth.reveal(player, 'You step out of hiding.');
     this.zone.beforeMove(player, from, this.rooms[from].exits[dir]);
-    return this.moveTo(player, dir, `${player.character.name} leaves ${dir}.`);
+    return this.moveTo(player, dir, `${player.character.name} ${leavesWord(dir)}.`);
   }
 
   // Move a player out of the room by an exit (or straight to a room), with
@@ -879,7 +882,7 @@ class Game {
     }
     let arrival = arriveMessage || `${player.character.name} arrives.`;
     if (dir && !arriveMessage) {
-      arrival = OPPOSITE[dir] === 'below' || OPPOSITE[dir] === 'above'
+      arrival = NO_THE.includes(OPPOSITE[dir])
         ? `${player.character.name} arrives from ${OPPOSITE[dir]}.`
         : `${player.character.name} arrives from the ${OPPOSITE[dir]}.`;
     }
