@@ -41,8 +41,8 @@ packages.
 - **Latest work (3 December):** the Fallen Coast (`design/fallen-coast-draft.md`):
   13 rooms southwest of the Serpent Stones for levels about 10 to 18,
   with a broken lighthouse and new "enter"/"exit" exits; then its
-  monsters, **built, not committed yet** (waiting for the user's
-  "Commit"): wandering scaled ones on the shore
+  monsters, **built and committed** (3 December 2026,
+  the user's "Commit"): wandering scaled ones on the shore
   (`design/scaled-ones-draft.md`, `server/wander.js`) and two patrols on
   the cliff top, three scaled scouts and a sea roc
   (`design/cliff-patrols-draft.md`, `server/patrol.js`). Not yet played

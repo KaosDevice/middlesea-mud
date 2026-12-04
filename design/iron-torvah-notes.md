@@ -1679,7 +1679,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       median 74-93%, threes two below 36-84%; mages 0-17% on pairs.
       Then "Yes, build it as drafted (Recommended)" (3 December 2026).
       Approved, to be built. **Built 3 December 2026** (`design/built.md`,
-      "The Fallen Coast's monsters"; not committed yet).
+      "The Fallen Coast's monsters"; committed 3 December 2026).
     - Held for later (the user): the patrolling monster on the cliff top.
       (Later: designed below, "Patrols on the cliff top".)
   - **Patrols on the cliff top (3 December 2026), open.** The user: "ok
@@ -1714,7 +1714,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       to build in a fresh chat together with the shore wanderers; the
       user: "Yes, fresh chat" (3 December 2026). Approved, to be built.
     - **Built 3 December 2026** with the shore wanderers (`design/built.md`,
-      "The Fallen Coast's monsters"; not committed yet). Claude's choices
+      "The Fallen Coast's monsters"; committed 3 December 2026). Claude's choices
       in the build, for the user to change: the scouts' war band counts
       as level 14 (danger color, coins, experience); the GM's "room list"
       is a Patrols box on the GM screen; the roc stays out of any indoor
