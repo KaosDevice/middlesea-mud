@@ -1719,6 +1719,101 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       as level 14 (danger color, coins, experience); the GM's "room list"
       is a Patrols box on the GM screen; the roc stays out of any indoor
       room when chasing; off its path, it "heads back the way it came".
+  - **The lighthouse adventures (4 December 2026), open.** The user:
+    "The door to the lighthouse can only be passed through by a PC that
+    is level 16 or higher, other's get a message "The door is barricaded
+    from the inside". There is a chance for one of four different
+    adventures in the tower, each will be locked for 15 minutes at which
+    time the whole lighthouse will reset to base. 1. The lighthouse is
+    over run, the insides have been ransancked. It is full of scaled
+    one, the top floor has a higher level scaled one expedition boss the
+    basement will have a scaled one ritualist and his guard. Boss and
+    ritualist will drop better loot. 2. The lighthouse is full of tribal
+    blood cultists. The top floor has the hetman (higher level) the
+    basement is a sacrificial room with a a person to be rescued from a
+    twisted priest (higher level) the rescuded victim could become an
+    escort mission back to town. 3. The door to the light house is
+    barricaded but can be broken down with force. Inside the lighthouse
+    is full of undead. Zombie lighthouse keeper up top, some sort of
+    scary scene in the basement. 4. is filled with evils oceanic slimes.
+    Oozing and gross, this might need some discussion"
+    - Facts Claude found: the lighthouse is 4 rooms (ground, middle, lamp
+      room, cellar); the Headland's text says the door "hangs open";
+      areas refill every 10 minutes; nothing in the game is undead or an
+      ooze yet; nothing follows a player (no escorts) yet.
+    - The user's picks (4 December 2026): the lock "Claimed by a group"
+      (the first player's group owns it for 15 minutes; others are told
+      it's barricaded); at the 15 minutes "Fights finish first" (then
+      everyone is pushed out); "Base = empty (Recommended)" (every entry
+      rolls one of the four, 25% each); "No top limit (Recommended)".
+    - Facts Claude found after: players can't form groups yet ("follow"
+      is only for choosing a mentor in the grey zone).
+    - Then picked (4 December 2026): the group for now "Whoever is in the
+      room (Recommended)" (everyone 16+ on the Headland when the door
+      opens gets in); adventure 3 "Second door check (Recommended)" (16+
+      players are told the wood is rotten and "bash door" with a
+      Strength roll, which wakes the undead); "Keep 4 rooms
+      (Recommended)"; the door "Shut, with clues (Recommended)" (looking
+      at the door hints at what's inside).
+    - Then picked (4 December 2026): levels "Bosses named" (named-monster
+      strength; the 1-hour named wait dropped here, since the tower
+      resets; floor levels not picked); boss loot "Both" (a sure
+      mastercrafted item, plus a chance at a unique item); the rescue
+      "Escort to town (Recommended)" (follows you to the West Gate, can
+      be attacked, the quest fails if they die); the victim "Rolled each
+      time (Recommended)" (3-4 people, Claude to draft).
+    - Then picked (4 December 2026): farming "Rare uniques only" (no
+      cooldown; a low chance, about 5%); the escort fails on "Victim
+      killed (Recommended)", "You die (Recommended)", "You log out
+      (Recommended)" (they wait 10 minutes, then give up), no time
+      limit; undead "Hold doesn't work (Recommended)", "Holy hurts more"
+      (to be measured), "Fear" (the keeper's wail can make a player flee
+      a round); the slimes, in the user's words: "acid eats gear AND
+      split" (hits can mark worn gear "slime-pitted", only the look,
+      cleaned by a smith for a fee, with fire weakness; and big slimes
+      split in two when badly hurt).
+    - Then picked (4 December 2026): floor monsters "18-20" (guards'
+      level not picked); the cultists "A cast-out cult (Recommended)"
+      (exiles from the tundra tribes, hated by the barter camps); the
+      undead cellar "Drowned crew (Recommended)" (the wreck's crew led by
+      the drowned captain as the named boss; the keeper lit false lights);
+      building order "Lock + 1 first (Recommended)" (piece 1: the door,
+      claim, reset and adventure 1; then 3, 2 and 4, each with its own
+      draft, measuring and yes).
+    - Still open: the guards' level; the unique items (to draft); the
+      victims (to draft); the slimes' details; fear and holy numbers (to
+      measure).
+    - The user: "Yes, draft it" (4 December 2026), for piece 1. Claude's
+      draft: `design/lighthouse-draft.md` (the door, claim, reset and
+      adventure 1; additions in its section 7, measuring plan in
+      section 8). Not approved yet.
+    - The user: "Yes, measure" (4 December 2026). Measured (draft
+      section 8): far too hard (nothing winnable at 16; the cellar under
+      5% at 22; a full clear 16-24 minutes even at 25). The user then
+      picked: "Lower the monsters (Recommended)" (door stays 16; floors
+      16-18, 2 a floor, leader named 17, to re-measure); the cellar
+      "Guard first (Recommended)" (the ritualist joins once the guard is
+      down; slow kept); time "30 minutes (Recommended)" (replaces the
+      15 minutes for the claim and reset).
+    - Re-measured (draft section 8, `--v2`): floors fit the door (16 a
+      real risk, 18 mostly won); leader named 17 about 4 in 10 at 20;
+      the cellar still hard (ritualist 16 is 19-26% for melee at 20);
+      30 minutes is enough.
+    - The user's picks (4 December 2026): the leader "Named 17
+      (Recommended)"; the cellar "Guard 16, ritualist 17 (Recommended)";
+      "Approve, re-measure first (Recommended)" (the draft and Claude's
+      additions in section 7 approved, with 30 minutes and the warning
+      at 28; re-measure the cellar, show the numbers, then build piece 1
+      in a fresh chat).
+    - Re-measured (draft section 8, `--v3`): only a few points better
+      than guard 18; at 20 melee 15-23%, priests 30-39%; the ritualist
+      straight after the guard is the hard part. Shown to the user; the
+      user picked "Ritualist named 16 (Recommended)" (guard 16 stays; to
+      measure, then build).
+    - Measured (`--v4`): at 20 the cellar is priests 42-50%, the others
+      24-34%, scouts 7%, mages 0; at 22 the others 44-50%. Approved and
+      measured; **to be built in a fresh chat** from
+      `design/lighthouse-draft.md`.
 
 ## 7. Running it
 

@@ -46,7 +46,12 @@ packages.
   (`design/scaled-ones-draft.md`, `server/wander.js`) and two patrols on
   the cliff top, three scaled scouts and a sea roc
   (`design/cliff-patrols-draft.md`, `server/patrol.js`). Not yet played
-  by a person; nothing is agreed as next: ask. Before that (30 November): the class balance, then
+  by a person. **Next, agreed 4 December 2026:** build the lighthouse,
+  piece 1 (the door at 16, the 30-minute claim and reset, adventure 1:
+  the scaled ones' expedition), approved and measured in
+  `design/lighthouse-draft.md` (`sim/lighthouse.js --v4` is the setting
+  to build); adventures 2-4 follow, each with its own draft (notes 6.5,
+  "The lighthouse adventures"). Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's
