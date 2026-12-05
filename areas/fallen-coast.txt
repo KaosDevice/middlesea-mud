@@ -346,6 +346,148 @@ description:
   hung with strings of teeth and tiny bones. It sways over the flat
   stone, croaking a slow chant in a language of bubbles and clicks.
 
+# ---------- The lighthouse, adventure 3: the drowned ship ----------
+# The keeper lit a false light and wrecked the Grey Heron; its crew came
+# back for him (approved 4 December 2026, design/lighthouse-undead-draft.md,
+# measured with sim/lighthouse-undead.js). The door is rotten and has to be
+# broken first ("bash door"), which wakes the ground floor. Two undead a
+# floor, levels 16-18, at most one that attacks on sight; the dead keeper
+# (named 16) waits in the lamp room; in the cellar a drowned crewman (16)
+# attacks, and the drowned captain (named 16) only joins once it is down.
+# Undead: Hold and venom don't work, Smite and Kindle do x1.5.
+
+adventure: drowned
+door: lighthouse-headland
+rotten:
+  The door is shut fast, but the oak has gone soft and black with rot,
+  and a cold smell like the bottom of the sea seeps through the gaps.
+unbroken: Its iron-bound door is shut. | Its iron-bound door is shut, its planks black with rot.
+outside: Its iron-bound door is shut. | Its door lies smashed in the doorway.
+look:
+  The door lies in splinters across the threshold. Beyond it, the dark
+  smells of salt and old death.
+text: lighthouse-ground
+  The round room is cold as a cellar. Seawater has pooled on the
+  flagstones, though the tide is far below, and the keeper's bunk is
+  soaked and black with weed. Wet, bare footprints lead in every direction
+  and end nowhere. A stone stair winds up the wall, and the trap door in
+  the floor stands open on a smell of drowned things.
+text: lighthouse-middle
+  Driftwood is stacked against the walls, and among it are a ship's
+  things: a cracked figurehead of a grey heron, sea chests with their
+  locks smashed, a coil of good rope gone green. The keeper's pickings.
+  The wind moans through the crack in the wall, and under it, very
+  faintly, something like singing.
+text: lamp-room
+  The smashed lamp stands cold. Beside it, a small shuttered lantern is
+  fixed to the outer wall, facing down the cliff, its glass black with
+  soot: a light set low, where no light should be. A logbook lies open on
+  the floor, its pages swollen with damp. The wind blows straight
+  through.
+detail: lamp-room | logbook, book, log, pages
+  Most of the pages are blotted, but the last lines are clear, in a hand
+  that shakes: "Storm from the northwest. Lit the low light. A
+  two-master, the Grey Heron, coming in fast. Good pickings tomorrow."
+  Below that, smeared: "They are on the stair."
+text: lighthouse-cellar
+  Black seawater stands knee-deep in the cellar. In it, in rows, stand
+  the drowned crew of a ship: a dozen sailors, silent and swaying, all
+  facing the ladder. Weed hangs from their arms. None of them breathes.
+  It is completely dark.
+monsters: lighthouse-ground | 2 of drowned-sailor, bloated-corpse, drowned-deckhand, skeletal-marine | levels 16-18
+monsters: lighthouse-middle | 2 of drowned-sailor, bloated-corpse, drowned-deckhand, skeletal-marine | levels 16-18
+monsters: lamp-room | dead-keeper
+monsters: lighthouse-cellar | drowned-crewman, then drowned-captain
+
+monster: drowned-sailor
+name: a drowned sailor
+level: 16
+flags: aggressive, undead
+keywords: sailor, drowned
+loot: drowned-trinket 30%
+description:
+  A sailor who drowned weeks ago, swollen and grey, with weed in its hair.
+  Its jaw hangs loose, and its fingers end in bare bone where the crabs
+  have been at them.
+
+monster: bloated-corpse
+name: a bloated corpse
+level: 16
+flags: aggressive, undead
+keywords: corpse, bloated
+loot: drowned-trinket 30%
+description:
+  Something that was once a big man, swollen with seawater until its
+  shirt has split. It lurches toward you with its arms out, water running
+  from its mouth.
+
+monster: drowned-deckhand
+name: a drowned deckhand
+level: 16
+flags: undead
+attacks: weapon
+keywords: deckhand, drowned
+loot: drowned-trinket 30%
+description:
+  A thin, grey corpse in a sodden canvas smock, a rusted boathook held in
+  both hands. It stands very still, head tilted, as if listening for the
+  bosun's call.
+
+monster: skeletal-marine
+name: a skeletal marine
+level: 16
+flags: undead
+attacks: weapon
+keywords: marine, skeletal, skeleton
+loot: drowned-trinket 30%
+description:
+  Bones held together by rotten leather and barnacles, in the rags of a
+  marine's red coat. It carries a cutlass gone red with rust, and its
+  empty eye sockets follow you.
+
+monster: dead-keeper
+name: the dead keeper
+level: 16
+kind: named
+flags: undead
+keywords: keeper, dead
+mastercrafted: sure
+loot: keeper-lantern 100%, brass-lens 5%
+greets: The keeper turns from the lamp, and his mouth opens wider than a mouth should.
+wails: every 3 rounds
+description:
+  A tall, gaunt man in a keeper's oilskin coat, gone grey and stiff, the
+  skin drawn tight over his skull. His eyes are white. He stands by the
+  smashed lamp holding a lantern with no flame, staring out to sea.
+
+monster: drowned-crewman
+name: a drowned crewman
+level: 16
+flags: aggressive, undead
+attacks: weapon
+keywords: crewman, drowned
+loot: drowned-trinket 50%
+description:
+  A broad drowned sailor with an iron belaying pin, wading toward you
+  through the black water ahead of the silent rows.
+
+monster: drowned-captain
+name: the drowned captain
+level: 16
+kind: named
+flags: undead
+attacks: weapon
+keywords: captain, drowned
+mastercrafted: sure
+loot: captain-spyglass 100%, storm-blade 5%
+joins: The captain lifts his sword and wades toward you. Behind him, the silent crew turn their heads to watch.
+dies: The captain sinks into the black water. One by one, the drowned crew fold and slide down after him, until only the water is left.
+description:
+  The Grey Heron's captain, still in his blue coat with its tarnished
+  buttons, water streaming from his beard. Barnacles crust one side of his
+  face. He holds a heavy sword, and his eyes are fixed on the trap door
+  above.
+
 # ---------- Trophies ----------
 
 item: scaled-hide
@@ -404,3 +546,59 @@ keywords: necklace, tooth, teeth
 description:
   Dozens of small, sharp teeth on a cord of braided gut. They click
   together softly when nobody is moving.
+
+# ---------- Adventure 3's trophies and rare items ----------
+
+item: drowned-trinket
+name: a drowned man's trinket
+kind: thing
+value: 2 moons
+keywords: trinket, drowned
+description:
+  A tarnished brass button, a cheap ring or a pewter charm, taken from the
+  drowned. A collector in the city pays for these, and doesn't ask.
+
+item: keeper-lantern
+name: a dead keeper's lantern
+kind: thing
+value: 4 moons
+keywords: lantern, keeper
+description:
+  A small iron lantern with a sooty glass. It has never been lit since you
+  took it, and you'd rather not try.
+
+item: captain-spyglass
+name: a captain's spyglass
+kind: thing
+value: 4 moons
+keywords: spyglass, glass, captain
+description:
+  A brass spyglass, dented and full of seawater. The name Grey Heron is
+  cut into the barrel.
+
+item: brass-lens
+name: the keeper's brass lens
+kind: armour
+slot: trinket
+armour: 0
+level: 20
+quality: rare
+bonus: hea +2
+value: 12 towers
+keywords: lens, brass
+description:
+  A palm-sized lens of thick glass from the great lamp, set in brass. Held
+  up, it catches light even in the dark.
+
+item: storm-blade
+name: the captain's storm-blade
+kind: weapon
+weapon: sword
+level: 20
+quality: rare
+effect: lightning
+value: 25 towers
+keywords: blade, storm, sword
+description:
+  A heavy cavalry sword with a basket hilt green with verdigris. Before a
+  storm, the blade hums.

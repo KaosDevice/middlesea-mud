@@ -83,6 +83,15 @@ class UsePoison {
     const combat = this.game.combat;
     const t = combat.templates[m.template] || {};
     if (t.attacks === 'spirit') return; // nothing to poison
+    // The undead (adventure 3, the user's pick): venom does nothing. The
+    // coat isn't used up on them (Claude's addition, approved): it goes back
+    // on the blade for your next fight.
+    if (m.flags.includes('undead')) {
+      player.character.weaponPoison = f.venomCoat;
+      f.venomCoat = null;
+      player.send(green('Your venom does nothing to dead flesh. It stays on the blade for your next fight.'));
+      return;
+    }
     if (!combat.fumbles.pct(R.PLAYER_VENOM.chance)) return;
     const ch = player.character;
     const name = combat.name(m);

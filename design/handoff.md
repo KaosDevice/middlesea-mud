@@ -53,10 +53,12 @@ packages.
   person. Adventures 2-4 follow, each with its own draft, measuring and
   yes, in the agreed order 3 (undead), 2 (cultists, with the escort),
   4 (slimes) (notes 6.5, "The lighthouse adventures"; their open points
-  are listed there). **Adventure 3 (the undead) is approved, not built**
-  (4 December 2026, `design/lighthouse-undead-draft.md`, measured with
-  `node sim/lighthouse-undead.js`; keeper named 16, wail every 3rd
-  round, holy x1.5): next, build it in two halves in a fresh chat. Before that (30 November): the class balance, then
+  are listed there). **Adventure 3 (the undead) is built** (4 December
+  2026, `design/lighthouse-undead-draft.md`, `test/lighthouse-undead.test.js`;
+  each claim now rolls adventure 1 or 3): the rotten door, the undead
+  rules, the keeper's wail, the drowned crew. Checked in the browser by
+  Claude; not yet played by the user. Next: adventure 2 (the cultists,
+  with the escort), then 4 (slimes), each with its own draft. Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's
@@ -123,6 +125,7 @@ there too.
 - The Fallen Coast's rooms and the lighthouse, "enter" and "exit" (`test/fallen-coast.test.js`)
 - The Fallen Coast's monsters: shore wanderers and cliff-top patrols (`test/scaled-ones.test.js`, `test/cliff-patrols.test.js`)
 - The lighthouse, piece 1: the door, the claim, the reset and adventure 1 (`test/lighthouse.test.js`)
+- The lighthouse, adventure 3: the undead (`test/lighthouse-undead.test.js`)
 
 ## Known gaps and open items
 
@@ -398,12 +401,12 @@ there too.
   `fallen-coast.txt` (13 rooms southwest of the Serpent Stones, levels
   about 10 to 18, with the broken lighthouse; scaled ones wandering the
   shore and two patrols on the cliff top; the lighthouse's door at level
-  16 and adventure 1 behind it),
+  16, with adventure 1 and adventure 3 behind it),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 579
-  tests in 68 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 597
+  tests in 69 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

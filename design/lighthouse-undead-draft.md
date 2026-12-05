@@ -1,7 +1,10 @@
 # The lighthouse, adventure 3: the undead (draft)
 
 **Status: approved 4 December 2026 ("Approve, build in a fresh chat
-(Recommended)"), with Claude's additions (section 7). Not built yet.**
+(Recommended)"), with Claude's additions (section 7). Built 4 December
+2026** (`design/built.md`; in the build the door room's words before
+the break are written `unbroken:`, since area fields can't hold a
+hyphen).
 The user's picks after measuring: the keeper "Named 16 (Recommended)",
 the wail "Every 3rd round (Recommended)", holy "x1.5, as picked
 (Recommended)". Where the text below says "to pick", read those. The user's request and picks are in the notes (6.5, "The

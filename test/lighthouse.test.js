@@ -54,15 +54,14 @@ function world({ tower } = {}) {
   return w;
 }
 
-test('the area: a shut door on the Headland at level 16, one adventure behind it with four rooms\' texts', () => {
+test('the area: a shut door on the Headland at level 16, the adventures behind it with four rooms\' texts', () => {
   const w = world();
   const head = w.game.rooms[HEAD];
   assert.match(head.description, /Its iron-bound door is shut\.$/);
   assert.equal(head.door.dir, 'in');
   assert.equal(head.door.level, 16);
-  assert.deepEqual(head.door.adventures.map((a) => a.id), ['overrun']);
-  const [a] = head.door.adventures;
-  assert.deepEqual(Object.keys(a.texts).sort(), [...INSIDE].sort());
+  assert.deepEqual(head.door.adventures.map((a) => a.id), ['overrun', 'drowned']);
+  for (const a of head.door.adventures) assert.deepEqual(Object.keys(a.texts).sort(), [...INSIDE].sort());
   assert.deepEqual([...w.game.lighthouse.behind(HEAD)].sort(), [...INSIDE].sort());
   const t = (id) => w.game.combat.templates[F(id)];
   assert.deepEqual([t('expedition-leader').name, t('expedition-leader').level, t('expedition-leader').kind], ['the scaled expedition leader', 17, 'named']);
@@ -121,8 +120,10 @@ test('a late arrival 16+ gets the same barricade line; the claimers go out and b
 });
 
 test('adventure 1: the ransacked rooms, two scaled ones a floor at 16-18, the leader above, the guard and the ritualist below', () => {
-  // Dice that pick the last of everything: two scaled raiders a floor, level 18.
-  const w = world({ tower: { pct: () => true, range: (lo, hi) => hi } });
+  // Dice that pick adventure 1, then the last of everything: two scaled
+  // raiders a floor, level 18.
+  let roll = true;
+  const w = world({ tower: { pct: () => true, range: (lo, hi) => { if (roll) { roll = false; return lo; } return hi; } } });
   const ana = w.join('Ana', 'Ana');
   ana.say('enter');
   assert.match(ana.heard(), /A round stone room, torn apart\./);

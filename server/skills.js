@@ -423,6 +423,8 @@ class Skills {
         if (!t) return false;
         if (band > 0) { player.send(`${cap(the(t.name))} is too far away to hold. (It has to be next to you.)`); return false; }
         if (f.holdUsed) { player.send('You have already used a hold in this fight.'); return false; }
+        // The undead can't be held (adventure 3, the user's pick); no Power spent.
+        if (t.flags.includes('undead')) { player.send(`${cap(the(t.name))} is dead already. There's nothing to hold.`); return false; }
         const person = (combat.templates[t.template] || {}).attacks === 'weapon';
         // "cast hold" picks the hold that works: Hold Monster on a beast if you know it.
         let id = q.id;
@@ -534,7 +536,7 @@ class Skills {
     player.send(`Your ${name} flies!`);
     if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT, 'fire');
     if (c.id === 'frost-dart') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT, 'frost');
-    if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi', name);
+    if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi', name, c.target.flags.includes('undead') ? R.UNDEAD_HOLY : 1);
   }
 
   // A hit while casting may spoil the spell (Will lowers the chance; a

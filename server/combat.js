@@ -510,8 +510,11 @@ class Combat {
     // slow, you act once a round, as normal (they cancel out).
     const hasted = Boolean(player.effects && player.effects.haste > 0);
     const evened = hasted && Boolean(ch.slow);
+    const cowers = this.wail(player);
     if (this.game.conditions && this.game.conditions.turnLost(player, { ignoreSlow: evened })) {
       // frozen, or slowed this round
+    } else if (cowers) {
+      // cowering from a wail: this round's turn is lost
     } else if (f.stunned) {
       f.stunned = false;
       player.send('You struggle back to your feet.');
@@ -608,6 +611,28 @@ class Combat {
       player.send('The fight is over.');
     }
     if (prompt) this.game.prompt(player);
+  }
+
+  // A foe that wails (the lighthouse's dead keeper, adventure 3; the user's
+  // pick "Cower, lose a round"): every few rounds of your fight with it, a
+  // Will roll (elves +10%, as their ancestry promises), or you cower and
+  // lose this round's turn. The wail doesn't use its attack. Returns true
+  // if you cower. Its own dice (fumbles), so the fight's dice aren't shifted.
+  wail(player) {
+    const f = player.fight;
+    const m = [...f.foes.keys()].find((x) => this.monsters.has(x) && x.hits > 0 && (this.templates[x.template] || {}).wails);
+    if (!m || f.rounds % this.templates[m.template].wails !== 0) return false;
+    const ch = player.character;
+    const name = cap(the(m.name));
+    player.send(`${name} wails, a long, hollow sound like wind through a broken wall.`);
+    const elf = /-elf$/.test(ch.ancestry || '') ? 10 : 0;
+    if (this.fumbles.pct(R.willChance(effectiveStats(ch).wil, elf))) {
+      player.send('You set your teeth and stand firm.');
+      return false;
+    }
+    player.send(colour('red', 'Terror grips you, and you cower!'));
+    this.game.toRoom(ch.room, `${ch.name} cowers from ${the(m.name)}.`, player);
+    return true;
   }
 
   // Damage words by how much of the target's Hits a blow took.
@@ -758,7 +783,8 @@ class Combat {
     // Kindle: +1-3 fire, doubled against a monster weak to fire and none
     // against one that resists it (design/burning-draft.md, the user's
     // picks, 29 November 2026). Mark prey: +2 on your marked target.
-    if (e.kindle > 0) dmg += this.rng.range(1, 3) * this.elementMult(m, 'fire');
+    // Against the undead, x1.5 (adventure 3, the user's pick).
+    if (e.kindle > 0) dmg += Math.floor(this.rng.range(1, 3) * this.elementMult(m, 'fire') * (m.flags.includes('undead') ? R.UNDEAD_HOLY : 1));
     if (m.effects && m.effects.mark && m.effects.mark.by === player) dmg += 2;
     dmg = Math.max(1, dmg - m.armourRed);
     m.hits -= dmg;
@@ -1027,6 +1053,8 @@ class Combat {
       this.corpses.set(room, list);
       killer.send(`${cap(the(m.name))} dies.`);
       this.game.toRoom(room, `${cap(the(m.name))} dies.`, killer);
+      // What the room sees after ("dies:", the drowned captain's crew).
+      if (t.dies) { killer.send(t.dies); this.game.toRoom(room, t.dies, killer); }
     }
     // Everyone who was fighting it earns the experience (and, in the grey
     // zone, may solve a task by fighting).

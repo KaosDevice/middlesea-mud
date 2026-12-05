@@ -1889,6 +1889,31 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       (Recommended)" (the draft and Claude's 11 additions in its section
       7 approved; build in two halves in a new chat). **Approved, to be
       built.**
+    - The user: "let's just start building here, there's still room" (4
+      December 2026). Half A built, not committed: the area (rooms,
+      monsters, items; the door's "rotten:" and "unbroken:" lines), the
+      rotten door ("bash door" / "break door"), the undead rules (no
+      Hold, no venom, Smite and Kindle x1.5); `test/lighthouse-undead.test.js`.
+      Claude's small calls in half A, to confirm: GMs also have to break
+      the door; "bas door" (the short form) is still Shield bash, only
+      "bash door" and "break door" in full break it; a rotten door nobody
+      breaks still holds the claim for its 30 minutes; the one who tries
+      first is seen by the room ("Ana puts a shoulder to the door, but it
+      won't give."); a venom coat goes back on the blade at the first blow
+      on an undead foe, so it is off for the rest of that fight.
+    - The user: "Yes, build half B" (4 December 2026). Half B built, not
+      committed: the keeper's wail (`wails: every 3 rounds`), the crew
+      folding (`dies:`), "look logbook" (`detail:`), the help line (also
+      "help undead", "help wail", "help fear"). Claude's small calls in
+      half B, to confirm: the wail is counted in each player's own fight
+      rounds (two players fighting him each hear it on their own 3rd
+      rounds); the cellar's text still shows the silent crew after the
+      captain falls. Checked in the browser by Claude (the door, the
+      break, the logbook, the wail, the crewman and captain).
+    - Found in the browser check (piece 1, not changed): a player's
+      corpse left inside the tower stays there after a server restart
+      (a restart ends the claim, but only the reset moves corpses out),
+      so it can only be reached by claiming the tower again. Open.
 
 ## 7. Running it
 

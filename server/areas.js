@@ -51,7 +51,10 @@
 //   name: <name, e.g. "a mine rat">
 //   level: <number>
 //   kind: weak | ordinary | tough | named         (optional, default ordinary)
-//   flags: aggressive, fast, hunter, gun-shy, animal, harmless, yields  (optional)
+//   flags: aggressive, fast, hunter, gun-shy, animal, harmless, yields, undead  (optional;
+//                                                  undead: Hold and venom don't work on it,
+//                                                  priests' Smite and Kindle hurt it more,
+//                                                  design/lighthouse-undead-draft.md)
 //   keywords: rat, vermin                         (optional; default: words of the name)
 //   spawn: <room> x2, <room>, <room> x2 mixed     (optional; rooms it appears in;
 //                                                 "mixed": see the spawn field below;
@@ -82,6 +85,11 @@
 //   joins: <words>                                (optional; what the room sees when it joins
 //                                                  the fight after the ones before it in an
 //                                                  adventure's "then" are down)
+//   wails: every 3 rounds                         (optional; every that many rounds of a fight,
+//                                                  each player it fights makes a Will roll or
+//                                                  cowers and loses that turn; elves +10%;
+//                                                  design/lighthouse-undead-draft.md)
+//   dies: <words>                                 (optional; what the room sees after it dies)
 //   mastercrafted: sure                           (optional; it always drops a mastercrafted item
 //                                                  of its tier, the lighthouse's bosses)
 //   description:
@@ -120,8 +128,13 @@
 //   look:                    (what "look door" shows while it runs)
 //     Indented lines.
 //   outside: <old> | <new>   (the door's room reads the new words for the old while it runs)
+//   rotten:                  (optional: the door has to be broken first, "bash door";
+//     Indented lines.         what "look door" shows until it is)
+//   unbroken: <old> | <new>   (optional: the door's room until it is broken)
 //   text: <room>             (a room behind the door reads this way while it runs)
 //     Indented lines.
+//   detail: <room> | <word>, <word>   (something to look at in that room while it runs,
+//     Indented lines.                 "look <word>"; not an item, it can't be taken)
 //   monsters: <room> | 2 of <monster>, <monster> | levels 16-18
 //                            (that many, each picked at random, at most one that
 //                             attacks on sight, each its own level in that range)
@@ -162,7 +175,7 @@ const CLASS_IDS = Object.keys(require('./class-data').CLASSES);
 // hunter: may follow you when you flee. gun-shy: may run from firearms.
 // animal: carries no coins. harmless: never hits back (practice dummies).
 // yields: at 0 Hits it gives up instead of dying, leaving no corpse.
-const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy', 'animal', 'harmless', 'yields'];
+const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy', 'animal', 'harmless', 'yields', 'undead'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const AREA_EXT = '.txt';
 
@@ -325,7 +338,7 @@ function parseArea(text, file) {
     if (field === 'adventure') {
       // One of the things that may be behind a door (server/lighthouse.js).
       if (!ID_RE.test(value)) return err(n, `Adventure id "${value}" must be lower-case letters, numbers and hyphens.`);
-      adventure = { id: value, line: n, door: null, doorLine: n, look: [], texts: [], monsters: [], outside: null };
+      adventure = { id: value, line: n, door: null, doorLine: n, look: [], texts: [], details: [], monsters: [], outside: null, rotten: null, rottenOutside: null };
       adventures.push(adventure);
       room = null;
       monster = null;
@@ -336,7 +349,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, dies: null, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -424,6 +437,13 @@ function parseArea(text, file) {
         }
         case 'greets': monster.greets = value; break;
         case 'joins': monster.joins = value; break;
+        case 'dies': monster.dies = value; break;
+        case 'wails': {
+          const wl = /^every\s+(\d+)\s+rounds?$/.exec(value);
+          if (!wl || Number(wl[1]) < 1) err(n, 'Write "wails: every 3 rounds".');
+          else monster.wails = Number(wl[1]);
+          break;
+        }
         case 'mastercrafted':
           if (value !== 'sure') err(n, 'Write "mastercrafted: sure" (it always drops a mastercrafted item of its tier).');
           else monster.sureMastercrafted = true;
@@ -468,11 +488,34 @@ function parseArea(text, file) {
           else adventure.outside = { from: o[0], to: o[1], line: n };
           break;
         }
+        case 'unbroken': {
+          const o = value.split('|').map((x) => x.trim());
+          if (o.length !== 2 || !o[0] || !o[1]) err(n, 'Write "unbroken: <the door room\'s old words> | <the new ones>".');
+          else adventure.rottenOutside = { from: o[0], to: o[1], line: n };
+          break;
+        }
+        case 'rotten':
+          // The door has to be broken down first (adventure 3, the undead).
+          if (value) err(n, 'Write what "look door" shows before it is broken on the indented lines under "rotten:".');
+          adventure.rotten = [];
+          textTo = adventure.rotten;
+          inDescription = true;
+          break;
         case 'look':
           if (value) err(n, 'Write what "look door" shows on the indented lines under "look:".');
           textTo = adventure.look;
           inDescription = true;
           break;
+        case 'detail': {
+          const parts = value.split('|').map((x) => x.trim());
+          const words = (parts[1] || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+          if (parts.length !== 2 || !parts[0] || !words.length) { err(n, 'Write "detail: lamp-room | logbook, book", then indented lines.'); break; }
+          const d = { room: parts[0], words, lines: [], line: n };
+          adventure.details.push(d);
+          textTo = d.lines;
+          inDescription = true;
+          break;
+        }
         case 'text': {
           if (!value) { err(n, 'A text needs the room it is for: "text: lighthouse-ground", then indented lines.'); break; }
           const t = { room: value, lines: [], line: n };
@@ -865,7 +908,7 @@ function buildWorld(files, startRoom) {
       monsters[id] = {
         id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         patrol: null, // resolved below: { rooms, every }
-        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, sureMastercrafted: m.sureMastercrafted,
+        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -937,7 +980,21 @@ function buildWorld(files, startRoom) {
         errors.push({ file, line, msg: `Adventure "${a.id}": ${what} "${x}" isn't a room behind the door of "${a.door}".` });
         return true;
       };
-      const out = { id: a.id, look: a.look.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '), texts: {}, monsters: [], outside: null };
+      const out = { id: a.id, look: a.look.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '), texts: {}, details: [], monsters: [], outside: null, rotten: null };
+      for (const d of a.details) {
+        if (bad(d.room, d.line, 'the detail in')) continue;
+        if (!d.lines.length) { errors.push({ file, line: d.line, msg: `Adventure "${a.id}": the detail in "${d.room}" has no indented lines.` }); continue; }
+        out.details.push({ room: full(d.room), words: d.words, text: d.lines.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 ') });
+      }
+      if (a.rotten) {
+        if (!a.rotten.length) errors.push({ file, line: a.line, msg: `Adventure "${a.id}": "rotten:" needs indented lines (what "look door" shows before it is broken).` });
+        else out.rotten = { look: a.rotten.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '), outside: null };
+      }
+      if (a.rottenOutside) {
+        if (!out.rotten) errors.push({ file, line: a.rottenOutside.line, msg: `Adventure "${a.id}": "unbroken:" needs a "rotten:" too.` });
+        else if (!doorRoom.description.includes(a.rottenOutside.from)) errors.push({ file, line: a.rottenOutside.line, msg: `Adventure "${a.id}": the words "${a.rottenOutside.from}" aren't in the description of "${a.door}".` });
+        else out.rotten.outside = { from: a.rottenOutside.from, to: a.rottenOutside.to };
+      }
       if (a.outside) {
         if (!doorRoom.description.includes(a.outside.from)) errors.push({ file, line: a.outside.line, msg: `Adventure "${a.id}": the words "${a.outside.from}" aren't in the description of "${a.door}".` });
         else out.outside = { from: a.outside.from, to: a.outside.to };

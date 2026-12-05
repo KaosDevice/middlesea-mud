@@ -616,6 +616,42 @@ the end of section 3).
     for their walks; `test/conditions.test.js` counts the ritualist's
     slow; `npm run monsters` lists where each tower monster appears and
     "always a mastercrafted item".
+- **The lighthouse, adventure 3: the undead (4 December 2026)**, the
+  drowned ship. Decisions: `design/lighthouse-undead-draft.md` (approved
+  with Claude's additions; keeper named 16, wail every 3rd round, holy
+  x1.5) and notes 6.5, "Adventure 3, the undead". Measured with
+  `node sim/lighthouse-undead.js` (the fight options `holy` and `fear` in
+  `sim/fight-skills.js`). Each claim now rolls adventure 1 or 3, 50/50.
+  - **The rotten door:** an adventure's `rotten:` (what "look door"
+    shows before it breaks) and `unbroken:` (the Headland's words until
+    then). "enter" rolls it but nobody goes in; "bash door" or "break
+    door" (only with "door" and a door here; "bash" alone is still Shield
+    bash) is a Strength roll, 40% + 5% a point of bonus, 20-90%, one try
+    every 3 seconds (`lighthouse.bash`, `bashChance`). When it breaks,
+    everyone 16+ on the Headland goes in and is the claim list; the
+    monsters spawn then, and one on the ground floor attacks at once even
+    if armed (`breakDoor`). A rotten door nobody breaks still holds the
+    claim for 30 minutes. GMs have to break it too.
+  - **The undead:** a monster flag `undead`. Hold refuses ("is dead
+    already", no Power, `skills.js`); venom does nothing and the coat
+    goes back on the blade (`use-poison.js`); Smite and Kindle x1.5
+    (`R.UNDEAD_HOLY`, `skills.js`, `combat.js`).
+  - **The rooms and monsters:** the four drowned texts; a drowned sailor
+    and a bloated corpse (attack on sight), a drowned deckhand and a
+    skeletal marine (armed, wait), 2 a floor at 16-18; the dead keeper
+    (named 16) in the lamp room, with `wails: every 3 rounds`
+    (`combat.wail`: a Will roll, elves +10%, on the fumble dice, or you
+    cower and lose that round's turn; the wail doesn't use his attack);
+    a drowned crewman (16), then the drowned captain (named 16) in the
+    cellar, with `dies:` (the crew fold into the water). An adventure's
+    `detail:` gives "look logbook" in the lamp room
+    (`lighthouse.lookDetail`). Trophies: a drowned man's trinket (30%,
+    crewman 50%), the keeper's lantern and the captain's spyglass
+    (always); 5% the keeper's brass lens (trinket, 20, Health +2) and the
+    captain's storm-blade (sword, 20, lightning). One line in "help
+    conditions" (also "help undead", "help wail").
+  - **Tests** `test/lighthouse-undead.test.js`; `test/lighthouse.test.js`
+    now expects two adventures and picks adventure 1 with its dice.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

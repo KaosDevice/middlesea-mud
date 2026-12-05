@@ -529,6 +529,13 @@ class Game {
     // Paralyzed: only talking, looking and checking things (conditions half A).
     if (this.conditions.frozen(player.character) && !this.frozenMayUse(verb)) return player.send('You can\'t move! You\'re paralyzed.');
     if (dir) return this.move(player, dir);
+    // "bash door" or "break door": breaking a rotten door (the lighthouse,
+    // adventure 3). "bash" with anything else is still Shield bash.
+    if ((verb === 'bash' || verb === 'break') && this.lighthouse.isDoorWord(player, rest)) {
+      if (!this.canSee(player)) return player.send('It\'s too dark to see the door. You need a light.');
+      return this.lighthouse.bash(player);
+    }
+    if (verb === 'break') return player.send(rest ? `You can't break "${rest}".` : 'Break what?');
     if (MOVE_VERBS.includes(verb)) return this.skills.use(player, verb, rest);
 
     switch (verb) {
@@ -540,6 +547,8 @@ class Game {
         if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
         const door = this.lighthouse.lookDoor(player, thing);
         if (door) return player.send(door);
+        const detail = this.lighthouse.lookDetail(player, thing);
+        if (detail) return player.send(detail);
         return this.inventory.examine(player, thing);
       }
       case 'say': return this.say(player, rest);
@@ -618,6 +627,7 @@ class Game {
       case 'examine':
         if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
         if (this.lighthouse.lookDoor(player, rest)) return player.send(this.lighthouse.lookDoor(player, rest));
+        if (this.lighthouse.lookDetail(player, rest)) return player.send(this.lighthouse.lookDetail(player, rest));
         return this.inventory.examine(player, rest);
       case 'list':
       case 'trade': return this.shops.list(player, rest);

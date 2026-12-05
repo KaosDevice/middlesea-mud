@@ -69,6 +69,10 @@ const HASTE = { rounds: 3 };
 // move or attack for 4 rounds, unless it saves (monsterSave). 3 Power,
 // once a fight, on a monster next to you.
 const HOLD = { rounds: 4 };
+// The undead (the lighthouse, adventure 3; design/lighthouse-undead-draft.md):
+// priests' and holy warriors' Smite and Kindle do this much more to them
+// (the user's pick after measuring, "x1.5, as picked").
+const UNDEAD_HOLY = 1.5;
 // A monster's chance to shrug off your venom (and, later, Slow and the
 // holds): 25% at your level, 5% more per level above you and 5% less per
 // level below, 5% to 95%; named monsters 25% more.
@@ -248,7 +252,7 @@ module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
   CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave, HASTE, HOLD,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
-  GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
+  UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
