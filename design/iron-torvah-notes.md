@@ -1864,6 +1864,16 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   email (on Apple's mail domain, maybe a real person's) became the
   GitHub account's private noreply address, also set for this
   repository's future commits; the name stays "MiddleSea MUD".
+- **The README (4 December 2026):** the user: "can you make a README
+  talking about in general terms what the mission and goals of this
+  project are and post it there? Feel free to ask me questions." Open:
+  who it's for; whether it says the game is built with Claude; the
+  world's rights (all rights reserved or a license); whether it says
+  how to run the game.
+  - The user's picks (4 December 2026): "Curious visitors
+    (Recommended)"; "Yes, briefly (Recommended)" (one short paragraph
+    on building it with Claude); "All rights reserved (Recommended)"
+    (no license file); "A short section (Recommended)" on running it.
 - **Other PCs at home (26 November 2026):** the user asked "can I connect
   to the MUD from another PC on this LAN?" Claude explained it listened
   on this PC only and offered a start option for the home network
