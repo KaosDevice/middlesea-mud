@@ -253,6 +253,7 @@ class Combat {
     if (!isReady(player.character) || this.game.unseen(player)) return;
     for (const m of this.monstersIn(player.character.room)) {
       if (m.flags.includes('aggressive') && !m.target) this.ambush(player, m);
+      else if (!m.target && (this.templates[m.template] || {}).greets) player.send(this.templates[m.template].greets);
     }
   }
 
@@ -275,6 +276,10 @@ class Combat {
     if (!word) return player.send('Kill what?');
     const m = this.find(player.character.room, word, player);
     if (!m) return player.send(`You don't see "${word}" here.`);
+    // One that waits behind others (an adventure's "then", the lighthouse's
+    // ritualist): not while they stand (the user's pick, 4 December 2026).
+    const shield = this.shieldOf(m);
+    if (shield) return player.send(`${cap(the(shield.name))} stands between you and ${the(m.name)}.`);
     const wasFighting = this.inFight(player);
     // Opening strike from hiding ("hide", rogues and scouts): the first
     // blow gets +20% to hit and double damage. The fight starts in melee
@@ -299,6 +304,26 @@ class Combat {
     this.round(player, { prompt: false });
     if (player.fight) player.fight.roundIn = this.roundLength(player);
     return undefined;
+  }
+
+  // The first still standing of the ones a monster waits behind, if any.
+  shieldOf(m) {
+    return (m.waitsFor || []).find((o) => this.monsters.has(o)) || null;
+  }
+
+  // Once the ones it waits behind are all down, it joins: it attacks on
+  // sight from now on, starting with whoever downed the last of them.
+  joinWhenFree(dead, killer) {
+    for (const o of [...this.monsters]) {
+      if (!o.waitsFor || !o.waitsFor.includes(dead) || this.shieldOf(o)) continue;
+      o.waitsFor = null;
+      if (!o.flags.includes('aggressive')) o.flags = [...o.flags, 'aggressive'];
+      const t = this.templates[o.template] || {};
+      if (t.joins) this.game.toRoom(o.room, t.joins);
+      if (o.target) continue;
+      const here = killer && killer.character && killer.character.room === o.room && isReady(killer.character) && !this.game.unseen(killer);
+      if (here) this.ambush(killer, o); else this.attackOnArrival(o);
+    }
   }
 
   // Look, examine and consider all show the same for a creature (the
@@ -334,6 +359,7 @@ class Combat {
     const zone = this.game.zone;
     const exits = Object.entries(this.game.rooms[here].exits)
       .filter(([dir, to]) => !zone || (!zone.blocked(player, dir) && !(zone.inZone(here) && !zone.inZone(to))))
+      .filter(([dir]) => !this.game.lighthouse || !this.game.lighthouse.blocked(player, dir))
       .map(([dir]) => dir);
     if (!exits.length) return player.send(blink ? 'You blink, but there is nowhere to go!' : 'There is nowhere to run!');
     if (!this.rng.pct(chance)) {
@@ -349,6 +375,8 @@ class Combat {
     const followers = [...f.foes.keys()]
       .filter((m) => m.target === player && m.flags.includes('hunter'))
       .filter((m) => !(m.patrol && indoors))
+      // Nothing from inside the lighthouse follows anyone out of its door.
+      .filter((m) => !(this.game.lighthouse && this.game.lighthouse.staysIn(m, here, this.game.rooms[here].exits[dir])))
       .filter(() => this.rng.pct(50))
       .map((m) => ({ m, hits: m.hits }));
     const way = wayWord(dir); // "outside", not "out"
@@ -946,7 +974,9 @@ class Combat {
   mastercraftedDrop(m, killer) {
     const tier = Math.min(40, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
-    if (!this.rng.pct(this.dropChance(tier, m.kind))) return null;
+    // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
+    const sure = (this.templates[m.template] || {}).sureMastercrafted;
+    if (!sure && !this.rng.pct(this.dropChance(tier, m.kind))) return null;
     const ids = Object.keys(this.game.inventory.templates).filter((id) => id.startsWith(`gear/t${tier}-`));
     const kind = this.rng.pct(WEAPON_DROP_PCT) ? 'weapon' : 'armour';
     const pool = ids.filter((id) => this.game.inventory.templates[id].kind === kind);
@@ -1009,6 +1039,7 @@ class Combat {
         if (this.game.quests) this.game.quests.onKill(p, m, room);
       }
     }
+    this.joinWhenFree(m, killer);
   }
 
   // ---------- GM kill and revive (the user's picks, 29 November 2026) ----------

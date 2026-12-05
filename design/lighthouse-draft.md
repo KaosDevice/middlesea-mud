@@ -1,7 +1,8 @@
 # The lighthouse, piece 1: the door, the claim, the reset and adventure 1 (draft)
 
 **Status: approved 4 December 2026 ("Approve, re-measure first
-(Recommended)"), measured, not built.** To be built in a fresh chat.
+(Recommended)"), measured, built 4 December 2026** (`design/built.md`;
+half B's picks are in the notes, 6.5).
 **The measurements changed the first draft** (section 8): 2 a floor at
 16-18, the leader named 17, the cellar guard first (guard 16, then the
 ritualist, named 16, the user's pick "Ritualist named 16"), and 30

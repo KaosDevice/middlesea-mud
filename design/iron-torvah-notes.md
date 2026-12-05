@@ -1814,6 +1814,30 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       24-34%, scouts 7%, mages 0; at 22 the others 44-50%. Approved and
       measured; **to be built in a fresh chat** from
       `design/lighthouse-draft.md`.
+    - The user (4 December 2026): "Let's build the lighthouse, piece 1
+      ... Build it in two halves and show me between them." Half A built
+      (the door, the claim, the clock, warning and reset, adventure 1's
+      rooms and monsters; `server/lighthouse.js`,
+      `test/lighthouse.test.js`), not committed. Claude's small calls in
+      half A, to confirm: sneaking can't force the door (it says to type
+      "enter"); fleeing can't go in through it unless you're on the
+      claim; someone who logs in inside with no claim of theirs wakes on
+      the Headland.
+    - Open for half B (asked 4 December 2026): can the ritualist be
+      attacked while the guard stands (the guard "between you and the
+      ritualist")? The bosses' "trophy" (always one, which?) and the
+      guard's (a 50% bone fetish, or that on top of the floor 30%)? The
+      Headland's own text says the door "is shut" even while it "hangs
+      crooked on one hinge" (look door): change it while an adventure
+      runs?
+    - The user: "Yes, build half B" (4 December 2026), to the question
+      "build half B with these recommendations and keep the three small
+      calls from half A?": the ritualist can't be attacked while the
+      guard stands ("The guard stands between you and the ritualist.");
+      the leader always drops a scaled hide, the ritualist always a bone
+      fetish, the guard a 50% bone fetish as its only trophy; the
+      Headland's text says the door "hangs crooked on one hinge" while an
+      adventure runs; the three small calls kept.
 
 ## 7. Running it
 

@@ -16,7 +16,7 @@ const { buildWorld, readAreaFiles, formatError, DIRECTIONS, OPPOSITE_DIRECTION: 
 
 const KEEP_BACKUPS = 20;
 const WRAP = 70;
-const HEADER = /^(room|monster|item):\s*(\S+)\s*$/;
+const HEADER = /^(room|monster|item|adventure):\s*(\S+)\s*$/;
 const NEW_ROOM_TEXT = 'A new room. Describe it here.';
 
 // Wrap a description into indented lines, about 70 characters each, with a

@@ -46,12 +46,14 @@ packages.
   (`design/scaled-ones-draft.md`, `server/wander.js`) and two patrols on
   the cliff top, three scaled scouts and a sea roc
   (`design/cliff-patrols-draft.md`, `server/patrol.js`). Not yet played
-  by a person. **Next, agreed 4 December 2026:** build the lighthouse,
-  piece 1 (the door at 16, the 30-minute claim and reset, adventure 1:
-  the scaled ones' expedition), approved and measured in
-  `design/lighthouse-draft.md` (`sim/lighthouse.js --v4` is the setting
-  to build); adventures 2-4 follow, each with its own draft (notes 6.5,
-  "The lighthouse adventures"). Before that (30 November): the class balance, then
+  by a person. **The lighthouse, piece 1, is built and committed (4 December 2026,
+  the user's "Commit")** (`design/lighthouse-draft.md`, `server/lighthouse.js`,
+  `test/lighthouse.test.js`): the door at 16, the 30-minute claim and
+  reset, adventure 1 (the scaled ones' expedition). Not yet played by a
+  person. Adventures 2-4 follow, each with its own draft, measuring and
+  yes, in the agreed order 3 (undead), 2 (cultists, with the escort),
+  4 (slimes) (notes 6.5, "The lighthouse adventures"; their open points
+  are listed there). Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's
@@ -117,6 +119,7 @@ there too.
 - Dockside and the ice crabs, Brakka's story and Petr's daily (`test/ice-crabs.test.js`)
 - The Fallen Coast's rooms and the lighthouse, "enter" and "exit" (`test/fallen-coast.test.js`)
 - The Fallen Coast's monsters: shore wanderers and cliff-top patrols (`test/scaled-ones.test.js`, `test/cliff-patrols.test.js`)
+- The lighthouse, piece 1: the door, the claim, the reset and adventure 1 (`test/lighthouse.test.js`)
 
 ## Known gaps and open items
 
@@ -366,7 +369,9 @@ there too.
   `map.js`; the conditions: `poison.js`, `burning.js`, `conditions.js`
   (paralysis and slow) and `use-poison.js` (players' venom);
   `wander.js` (wandering monsters, a room's "wanders:") and `patrol.js`
-  (patrols, a monster's "patrol:"); the status
+  (patrols, a monster's "patrol:"); `lighthouse.js` (a room's "door:",
+  the claim, the clock and the reset, and the "adventure:" blocks behind
+  the door); the status
   bar data is in `game.js` (`statusData`);
   `areas.js` (area-file reader, format at the top); `accounts.js`,
   `characters.js`, `ancestries.js`, `languages.js`, `store.js`, `rng.js`,
@@ -389,12 +394,13 @@ there too.
   `beast-wastes.txt` (26 rooms: the beast wastes, levels 30 to 40),
   `fallen-coast.txt` (13 rooms southwest of the Serpent Stones, levels
   about 10 to 18, with the broken lighthouse; scaled ones wandering the
-  shore and two patrols on the cliff top),
+  shore and two patrols on the cliff top; the lighthouse's door at level
+  16 and adventure 1 behind it),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 560
-  tests in 67 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 579
+  tests in 68 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -444,7 +450,8 @@ there too.
     play base plus lifts, early-only Hits, per-level Hits rules (`--part=1` to `7`);
     `node sim/ice-crabs.js` the ice crabs and the big hungry ice crab;
     `node sim/scaled-ones.js` and `node sim/cliff-patrols.js` the Fallen
-    Coast's wanderers and patrols;
+    Coast's wanderers and patrols; `node sim/lighthouse.js` the
+    lighthouse (`--v4` is the setting built);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.

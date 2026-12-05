@@ -65,7 +65,8 @@ class Stealth {
     if (game.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
     const from = ch.room;
     const blocked = game.invisible(player) ? null // invisible GMs pass every way block
-      : game.zone.blocked(player, dir) || (game.quests && game.quests.blocked(player, dir));
+      : game.zone.blocked(player, dir) || (game.quests && game.quests.blocked(player, dir))
+        || (game.lighthouse && game.lighthouse.blocked(player, dir));
     if (!game.rooms[from].exits[dir]) return player.send(blocked || 'You can\'t go that way.');
     if (blocked) return player.send(blocked);
     game.zone.beforeMove(player, from, game.rooms[from].exits[dir]);

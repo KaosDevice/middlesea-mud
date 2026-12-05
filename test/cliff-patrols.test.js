@@ -181,6 +181,7 @@ test('the roc chases a fleeing player down to the shore, then flies back to the 
 
 test('the roc doesn\'t follow anyone into the lighthouse', () => {
   const w = world({ room: F('lighthouse-headland'), hidden: true, fight: ALWAYS });
+  w.game.lighthouse.start(F('lighthouse-headland'), ['Ana'], false); // the door open for Ana, nothing inside (test/lighthouse.test.js)
   const [roc] = w.game.combat.monstersIn(F('lighthouse-headland'));
   w.say('kill roc');
   w.say('flee'); // the last way from the headland is in

@@ -35,12 +35,15 @@ function join(made, login, name, room) {
 
 // The rooms' own tests: the cliff top's patrols (test/cliff-patrols.test.js)
 // are taken away so they don't stop the walk. The shore's wanderers never
-// turn up here (a test that passes rng gets no wanderer dice).
+// turn up here (a test that passes rng gets no wanderer dice). The
+// lighthouse's door (test/lighthouse.test.js) is opened for Ana and Bora
+// with nothing inside, so these test only the rooms.
 function world(room = 'west-road/serpent-stones', { patrols = false } = {}) {
   const made = createServer({ dataDir: tempDir(), log: () => {}, rng: { pct: () => true, range: (lo, hi) => hi } });
   if (!patrols) {
     for (const m of [...made.game.combat.monsters]) if (m.room.startsWith('fallen-coast/')) made.game.combat.monsters.delete(m);
   }
+  made.game.lighthouse.start(F('lighthouse-headland'), ['Ana', 'Bora'], false);
   return { ...made, ...join(made, 'Tester', 'Ana', room) };
 }
 
@@ -115,7 +118,7 @@ test('others see you go inside and arrive from outside', () => {
   assert.match(bo.seen.join('\n'), /Ana arrives from inside\./);
 });
 
-test('sneaking works through the door', () => {
+test('sneaking works through the door, for those on the claim', () => {
   const w = world(F('lighthouse-headland'));
   w.ch.skills = ['hide'];
   w.player.hidden = true;

@@ -78,7 +78,8 @@ test('the numbers are as approved, and the two test monsters are GM spawns only'
   for (const id of [GHOUL, LURKER]) assert.ok(!w.combat.slots.some((s) => s.template === id), 'GM spawn only');
   const ts = Object.values(w.combat.templates);
   assert.deepEqual(ts.filter((t) => t.paralyses).map((t) => t.id), [GHOUL]);
-  assert.deepEqual(ts.filter((t) => t.slows).map((t) => t.id), [LURKER]);
+  // The lighthouse's ritualist slows too (design/lighthouse-draft.md).
+  assert.deepEqual(ts.filter((t) => t.slows).map((t) => t.id), ['fallen-coast/scaled-ritualist', LURKER]);
 });
 
 test('a ghoul blow freezes you on the fumble dice unless Will resists; no new freeze while frozen or safe', () => {

@@ -261,7 +261,7 @@ module.exports = [
         '**The western road** (levels 5 to 10): west from the menhir outside the West Gate. The militia\'s Captain Vorta, at the gate, has work.',
         '**The docks** (levels 5 to 10): from West Square go east along Harbour Road to Net-Menders\' Street, then north to Dockside. Brakka Ironfin, the barkeep of the Ice Devil\'s Horn, has work; ice crabs are under the docks.',
         '**The near tundra** (levels 10 to 15): "travel tundra" from the Old Watchtower, out along the western road.',
-        '**The Fallen Coast** (levels about 10 to 18): southwest from the Serpent Stones, out along the western road. Creatures come and go from the sea along its shore, and the cliff top is patrolled, so watch the sky and the heath.',
+        '**The Fallen Coast** (levels about 10 to 18): southwest from the Serpent Stones, out along the western road. Creatures come and go from the sea along its shore, and the cliff top is patrolled, so watch the sky and the heath. The lighthouse on its headland is barred to anyone under level 16, and what\'s inside changes every time.',
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
         '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west.',
         '**The beast wastes** (levels 30 to 40): east of the city, over the wall. From West Square go east along Harbour Road and Net-Menders\' Street to the Foot of the East Wall, climb up, and the guards lower you on a rope ("say rope" at the bottom to come back). Or walk through the old mines\' Beast Tunnel. Beastmen there fight in war bands of two or three.',

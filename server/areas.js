@@ -25,6 +25,10 @@
 //   search: <level>                               (optional: wreckage to "search", worth a monster of that level)
 //   wanders: <monster>, <monster> | levels 10-18  (optional: wandering monsters come and go here,
 //                                                  server/wander.js, design/scaled-ones-draft.md)
+//   door: in | level 16 | <what "look door" shows>  (optional: a door on that exit that only
+//                                                  players of that level or more can force, and
+//                                                  then claim what's behind it for a while;
+//                                                  server/lighthouse.js, design/lighthouse-draft.md)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
 //   trainer: warrior | rogue | scout | mage | priest | holy warrior   (optional: that class's trainer is here)
 //   shop: <shop name>                             (optional: this room is a shop)
@@ -73,6 +77,13 @@
 //                                                  crawler", {the}, {Count} "Two", {count},
 //                                                  {list} "a scaled raider and a scaled
 //                                                  lurker", {from} and {to} a direction)
+//   greets: <words>                               (optional; what you see when you walk in and
+//                                                  it is waiting for you, e.g. a boss looking up)
+//   joins: <words>                                (optional; what the room sees when it joins
+//                                                  the fight after the ones before it in an
+//                                                  adventure's "then" are down)
+//   mastercrafted: sure                           (optional; it always drops a mastercrafted item
+//                                                  of its tier, the lighthouse's bosses)
 //   description:
 //     Indented lines.
 //
@@ -102,6 +113,21 @@
 //   keywords: sword, blade  (optional)
 //   description:
 //     Indented lines.
+//
+//   adventure: <id>          (one of the things that may be behind a "door:"; each claim
+//                             rolls one, server/lighthouse.js)
+//   door: <room>             (the room with the door)
+//   look:                    (what "look door" shows while it runs)
+//     Indented lines.
+//   outside: <old> | <new>   (the door's room reads the new words for the old while it runs)
+//   text: <room>             (a room behind the door reads this way while it runs)
+//     Indented lines.
+//   monsters: <room> | 2 of <monster>, <monster> | levels 16-18
+//                            (that many, each picked at random, at most one that
+//                             attacks on sight, each its own level in that range)
+//   monsters: <room> | <monster>, then <monster>
+//                            (these, at their own levels; one after "then" waits
+//                             until the ones before it are dead)
 const fs = require('fs');
 const ITEMS = require('./items');
 const { STATS, LANGUAGES } = require('./ancestries');
@@ -154,15 +180,19 @@ function parseArea(text, file) {
   let item = null;
   let current = null; // the room, monster, item or journey being read
   let journey = null;
+  let adventure = null;
+  const adventures = [];
   let inDescription = false;
+  let textTo = null; // an adventure's "look:" or "text:" lines, instead of a description
 
   const lines = text.split(/\r?\n/);
   lines.forEach((raw, i) => {
     const n = i + 1;
     if (inDescription) {
-      if (/^\s+\S/.test(raw)) { current.description.push(raw.trim()); return; }
-      if (raw.trim() === '') { current.description.push(''); return; }
+      if (/^\s+\S/.test(raw)) { (textTo || current.description).push(raw.trim()); return; }
+      if (raw.trim() === '') { (textTo || current.description).push(''); return; }
       inDescription = false;
+      textTo = null;
     }
     const line = raw.trim();
     if (line === '' || line.startsWith('#')) return;
@@ -181,12 +211,13 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, writing: null, questDone: [], trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null,
+        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null, door: null,
       };
       rooms.push(room);
       monster = null;
       item = null;
       journey = null;
+      adventure = null;
       current = room;
       return undefined;
     }
@@ -200,6 +231,7 @@ function parseArea(text, file) {
       room = null;
       monster = null;
       journey = null;
+      adventure = null;
       current = item;
       return undefined;
     }
@@ -290,12 +322,25 @@ function parseArea(text, file) {
       }
       return undefined;
     }
+    if (field === 'adventure') {
+      // One of the things that may be behind a door (server/lighthouse.js).
+      if (!ID_RE.test(value)) return err(n, `Adventure id "${value}" must be lower-case letters, numbers and hyphens.`);
+      adventure = { id: value, line: n, door: null, doorLine: n, look: [], texts: [], monsters: [], outside: null };
+      adventures.push(adventure);
+      room = null;
+      monster = null;
+      item = null;
+      journey = null;
+      current = adventure;
+      return undefined;
+    }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
+      adventure = null;
       current = monster;
       return undefined;
     }
@@ -377,6 +422,12 @@ function parseArea(text, file) {
           else monster[field] = { one: parts[0], more: parts[1] || null };
           break;
         }
+        case 'greets': monster.greets = value; break;
+        case 'joins': monster.joins = value; break;
+        case 'mastercrafted':
+          if (value !== 'sure') err(n, 'Write "mastercrafted: sure" (it always drops a mastercrafted item of its tier).');
+          else monster.sureMastercrafted = true;
+          break;
         case 'weak':
         case 'resists':
           for (const e of value.split(',').map((s) => s.trim()).filter(Boolean)) {
@@ -405,6 +456,49 @@ function parseArea(text, file) {
           break;
         case 'description': inDescription = true; break;
         default: err(n, `Unknown field "${field}:" for a monster.`);
+      }
+      return undefined;
+    }
+    if (adventure) {
+      switch (field) {
+        case 'door': adventure.door = value; adventure.doorLine = n; break;
+        case 'outside': {
+          const o = value.split('|').map((x) => x.trim());
+          if (o.length !== 2 || !o[0] || !o[1]) err(n, 'Write "outside: <the door room\'s old words> | <the new ones>".');
+          else adventure.outside = { from: o[0], to: o[1], line: n };
+          break;
+        }
+        case 'look':
+          if (value) err(n, 'Write what "look door" shows on the indented lines under "look:".');
+          textTo = adventure.look;
+          inDescription = true;
+          break;
+        case 'text': {
+          if (!value) { err(n, 'A text needs the room it is for: "text: lighthouse-ground", then indented lines.'); break; }
+          const t = { room: value, lines: [], line: n };
+          adventure.texts.push(t);
+          textTo = t.lines;
+          inDescription = true;
+          break;
+        }
+        case 'monsters': {
+          const parts = value.split('|').map((x) => x.trim());
+          const random = parts[1] && /^(\d+)\s+of\s+(.+)$/.exec(parts[1]);
+          if (random) {
+            const lv = parts[2] && /^levels\s+(\d+)\s*-\s*(\d+)$/.exec(parts[2]);
+            const pool = random[2].split(',').map((x) => x.trim()).filter(Boolean);
+            if (parts.length !== 3 || !lv || !pool.length || Number(random[1]) < 1) err(n, 'Write random monsters like "monsters: lighthouse-ground | 2 of scaled-crawler, scaled-raider | levels 16-18".');
+            else if (Number(lv[1]) < 1 || Number(lv[2]) > 40 || Number(lv[1]) > Number(lv[2])) err(n, 'Monsters\' levels must run low to high, from 1 to 40, like "levels 16-18".');
+            else adventure.monsters.push({ room: parts[0], count: Number(random[1]), pool, min: Number(lv[1]), max: Number(lv[2]), line: n });
+          } else {
+            const list = (parts[1] || '').split(',').map((x) => x.trim()).filter(Boolean)
+              .map((x) => { const t = /^then\s+(\S+)$/.exec(x); return t ? { id: t[1], then: true } : { id: x, then: false }; });
+            if (parts.length !== 2 || !parts[0] || !list.length || list.some((x) => /\s/.test(x.id)) || list[0].then) err(n, 'Write set monsters like "monsters: lighthouse-cellar | scaled-guard, then scaled-ritualist".');
+            else adventure.monsters.push({ room: parts[0], fixed: list, line: n });
+          }
+          break;
+        }
+        default: err(n, `Unknown field "${field}:" for an adventure.`);
       }
       return undefined;
     }
@@ -488,6 +582,14 @@ function parseArea(text, file) {
         if (!wd || !kinds.length) err(n, 'Wanders must be monsters, then their levels: "wanders: scaled-crawler, scaled-raider | levels 10-18".');
         else if (Number(wd[2]) < 1 || Number(wd[3]) > 40 || Number(wd[2]) > Number(wd[3])) err(n, 'Wanders\' levels must run low to high, from 1 to 40, like "levels 10-18".');
         else room.wanders = { monsters: kinds, min: Number(wd[2]), max: Number(wd[3]), line: n };
+        break;
+      }
+      case 'door': {
+        // "door: in | level 16 | A heavy door...": only players of that level
+        // or more can force it (design/lighthouse-draft.md).
+        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*(.+)$/.exec(value);
+        if (!d || !DIRECTIONS.includes(d[1])) err(n, 'Write a door like "door: in | level 16 | A heavy door of oak."');
+        else room.door = { dir: d[1], level: Number(d[2]), look: d[3], line: n };
         break;
       }
       case 'trainer':
@@ -588,7 +690,13 @@ function parseArea(text, file) {
     while (t.description.length && t.description[t.description.length - 1] === '') t.description.pop();
     if (!t.description.length) err(t.line, `Item "${t.id}" has no description.`);
   }
-  return { area, rooms, monsters, items, errors };
+  for (const a of adventures) {
+    while (a.look.length && a.look[a.look.length - 1] === '') a.look.pop();
+    for (const t of a.texts) while (t.lines.length && t.lines[t.lines.length - 1] === '') t.lines.pop();
+    if (!a.door) err(a.line, `Adventure "${a.id}" needs a "door:" (the room with the door).`);
+    if (!a.look.length) err(a.line, `Adventure "${a.id}" needs a "look:" (what "look door" shows while it runs).`);
+  }
+  return { area, rooms, monsters, items, adventures, errors };
 }
 
 // Words a player can use to target a monster: its keywords, or else the
@@ -636,6 +744,7 @@ function buildWorld(files, startRoom) {
         rope: null, // resolved below: { dir, to }
         search: r.search,
         wanders: null, // resolved below, once monsters are known: { monsters, min, max }
+        door: null, // resolved below: { dir, level, look, adventures }
         trainer: r.trainer,
         floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
@@ -756,7 +865,7 @@ function buildWorld(files, startRoom) {
       monsters[id] = {
         id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         patrol: null, // resolved below: { rooms, every }
-        arrives: m.arrives, leaves: m.leaves,
+        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, sureMastercrafted: m.sureMastercrafted,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -801,8 +910,74 @@ function buildWorld(files, startRoom) {
       else rooms[`${p.area.id}/${r.id}`].wanders = { monsters: full, min: r.wanders.min, max: r.wanders.max };
     }
   }
+  // Doors ("door:") and what may be behind them ("adventure:"), for
+  // server/lighthouse.js (design/lighthouse-draft.md).
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    const file = areaFiles.get(p.area.id);
+    for (const r of p.rooms) {
+      if (!r.door) continue;
+      const room = rooms[`${p.area.id}/${r.id}`];
+      if (!room.exits[r.door.dir]) errors.push({ file, line: r.door.line, msg: `The door in "${r.id}" is on the way ${r.door.dir}, but there is no exit that way.` });
+      else if (r.door.level < 1 || r.door.level > 40) errors.push({ file, line: r.door.line, msg: 'A door\'s level must be from 1 to 40.' });
+      else room.door = { dir: r.door.dir, level: r.door.level, look: r.door.look, adventures: [] };
+    }
+  }
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    const file = areaFiles.get(p.area.id);
+    const full = (x) => (x.includes('/') ? x : `${p.area.id}/${x}`);
+    for (const a of p.adventures || []) {
+      if (!a.door) continue;
+      const doorRoom = rooms[full(a.door)];
+      if (!doorRoom || !doorRoom.door) { errors.push({ file, line: a.doorLine, msg: `Adventure "${a.id}": "${a.door}" isn't a room with a "door:" line.` }); continue; }
+      const behind = roomsBehind(rooms, doorRoom.id);
+      const bad = (x, line, what) => {
+        if (behind.has(full(x))) return false;
+        errors.push({ file, line, msg: `Adventure "${a.id}": ${what} "${x}" isn't a room behind the door of "${a.door}".` });
+        return true;
+      };
+      const out = { id: a.id, look: a.look.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '), texts: {}, monsters: [], outside: null };
+      if (a.outside) {
+        if (!doorRoom.description.includes(a.outside.from)) errors.push({ file, line: a.outside.line, msg: `Adventure "${a.id}": the words "${a.outside.from}" aren't in the description of "${a.door}".` });
+        else out.outside = { from: a.outside.from, to: a.outside.to };
+      }
+      for (const t of a.texts) {
+        if (bad(t.room, t.line, 'the text for')) continue;
+        if (!t.lines.length) { errors.push({ file, line: t.line, msg: `Adventure "${a.id}": the text for "${t.room}" has no indented lines.` }); continue; }
+        out.texts[full(t.room)] = t.lines.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 ');
+      }
+      for (const g of a.monsters) {
+        if (bad(g.room, g.line, 'monsters in')) continue;
+        const ids = (g.pool || g.fixed.map((x) => x.id)).map(full);
+        const missing = ids.find((id) => !monsters[id]);
+        if (missing) { errors.push({ file, line: g.line, msg: `Adventure "${a.id}": "${missing}" isn't a monster.` }); continue; }
+        out.monsters.push(g.pool
+          ? { room: full(g.room), count: g.count, pool: ids, min: g.min, max: g.max }
+          : { room: full(g.room), fixed: g.fixed.map((x, i) => ({ id: ids[i], then: x.then })) });
+      }
+      if (doorRoom.door.adventures.some((x) => x.id === a.id)) errors.push({ file, line: a.line, msg: `Two adventures called "${a.id}" behind the same door.` });
+      else doorRoom.door.adventures.push(out);
+    }
+  }
   if (startRoom && !rooms[startRoom]) errors.push({ file: '(world)', line: 0, msg: `The starting room "${startRoom}" doesn't exist.` });
   return { rooms, monsters, spawns, items, errors };
+}
+
+// The rooms behind a door: every room reached through it without coming
+// back through the room the door is in.
+function roomsBehind(rooms, doorRoomId) {
+  const room = rooms[doorRoomId];
+  const seen = new Set();
+  if (!room || !room.door || !room.exits[room.door.dir]) return seen;
+  const todo = [room.exits[room.door.dir]];
+  while (todo.length) {
+    const id = todo.pop();
+    if (seen.has(id) || id === doorRoomId || !rooms[id]) continue;
+    seen.add(id);
+    todo.push(...Object.values(rooms[id].exits));
+  }
+  return seen;
 }
 
 function readAreaFiles(dir) {
@@ -820,6 +995,6 @@ function loadWorld(dir, startRoom) {
 const formatError = (e) => (e.line ? `${e.file}, line ${e.line}: ${e.msg}` : `${e.file}: ${e.msg}`);
 
 module.exports = {
-  parseArea, buildWorld, loadWorld, readAreaFiles, formatError,
+  parseArea, buildWorld, loadWorld, readAreaFiles, formatError, roomsBehind,
   DIRECTIONS, OPPOSITE_DIRECTION, wayWord, exitWord, leavesWord, LIGHT, TERRAIN, REST, MONSTER_KINDS, MONSTER_FLAGS, AREA_EXT, APPROACHES,
 };

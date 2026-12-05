@@ -68,6 +68,29 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
   for (const [id, w] of Object.entries(wanders)) {
     (where[id] = where[id] || []).push(`wanders in ${w.rooms.join(', ')} (its level set by the players there, ${w.min}-${w.max}; the level shown is for GMs' spawns)`);
   }
+  // Behind a door (design/lighthouse-draft.md): put in at each claim that rolls the adventure.
+  for (const door of Object.values(world.rooms)) {
+    if (!door.door) continue;
+    for (const a of door.door.adventures) {
+      const floors = new Map(); // the same random group in several rooms: one line
+      for (const g of a.monsters) {
+        const room = world.rooms[g.room].name;
+        if (g.pool) {
+          for (const id of g.pool) {
+            const key = `${id}|${g.count}|${g.min}|${g.max}`;
+            if (!floors.has(key)) {
+              const entry = { rooms: [], g };
+              floors.set(key, entry);
+              (where[id] = where[id] || []).push(() => `behind the door of ${door.name}, adventure "${a.id}": ${entry.g.count} picked at random in each of ${entry.rooms.join(' and ')}, levels ${entry.g.min}-${entry.g.max}`);
+            }
+            floors.get(key).rooms.push(room);
+          }
+        } else {
+          g.fixed.forEach(({ id, then }, i) => (where[id] = where[id] || []).push(`behind the door of ${door.name}, adventure "${a.id}": in ${room}${then ? ` (joins once ${g.fixed.slice(0, i).map((x) => world.monsters[x.id].name).join(' and ')} is down)` : ''}`));
+        }
+      }
+    }
+  }
   const ids = Object.keys(world.monsters).sort((a, b) => {
     const A = world.monsters[a]; const B = world.monsters[b];
     return A.area.localeCompare(B.area) || A.level - B.level || a.localeCompare(b);
@@ -120,9 +143,10 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       ...(m.slows ? ['slows (10% of hits: every other round for 5 rounds)'] : []),
     ];
     const habits = [...(mixed.has(id) ? ['sometimes attacks on sight (mixed pairs)'] : []), ...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : (mixed.has(id) ? [] : ['waits to be attacked'])), ...(band.has(id) ? ['fights in a war band (the band shares the coins and experience of one room-level monster)'] : []), ...elements].join(', ');
-    const loot = m.loot.length ? m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`).join(', ') : 'none';
+    const loot = [...(m.sureMastercrafted ? ['always a mastercrafted item of its tier'] : []),
+      ...m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`)].join(', ') || 'none';
     const quests = questsFor(id);
-    lines.push(`| ${cell(m.name)} | \`${id}\` | ${m.level} | ${m.kind} | ${s.hits} | ${s.min}-${s.max} | ${s.attack} / ${s.defence} | ${cell(habits)} | ${cell((where[id] || ['nowhere (spawned by GMs)']).join(', '))} | ${cell(loot)} | ${coins} | ${xp} | ${cell(quests.join(', ') || '-')} |`);
+    lines.push(`| ${cell(m.name)} | \`${id}\` | ${m.level} | ${m.kind} | ${s.hits} | ${s.min}-${s.max} | ${s.attack} / ${s.defence} | ${cell(habits)} | ${cell((where[id] || ['nowhere (spawned by GMs)']).map((x) => (typeof x === 'function' ? x() : x)).join(', '))} | ${cell(loot)} | ${coins} | ${xp} | ${cell(quests.join(', ') || '-')} |`);
   }
   // Descriptions, after the tables.
   lines.push('', '## Descriptions', '');

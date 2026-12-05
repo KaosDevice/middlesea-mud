@@ -110,16 +110,21 @@ description:
   edge. Ahead, to the west, the broken lighthouse stands against the
   sky.
 
+# The door: only players of level 16 or more can force it, and the first
+# to do so claims the tower for 30 minutes for everyone 16+ standing here
+# (the user's picks, 4 December 2026; design/lighthouse-draft.md,
+# server/lighthouse.js). What's inside is one of the adventures below.
 room: lighthouse-headland
 name: The Lighthouse Headland
 light: sunlit
 terrain: wild
 exits: east=scrub-heath, in=lighthouse-ground
+door: in | level 16 | A heavy door of oak bound with rusted iron. It looks solid, and someone has wedged it shut from the other side.
 description:
   The cliff top narrows to a bare headland with the sea on three sides.
   The lighthouse stands here, a tall tower of gray stone, cracked from
-  top to bottom, its lamp room open to the sky. Its iron-bound door
-  hangs open.
+  top to bottom, its lamp room open to the sky. Its iron-bound door is
+  shut.
 
 # ---------- The broken lighthouse ----------
 
@@ -259,6 +264,88 @@ description:
   open. It rides the wind above the cliffs, watching for anything small
   enough to carry off.
 
+# ---------- The lighthouse, adventure 1: the scaled ones' expedition ----------
+# The tower is overrun and ransacked (approved 4 December 2026,
+# design/lighthouse-draft.md, measured with sim/lighthouse.js --v4): two
+# scaled ones a floor, levels 16-18, at most one that attacks on sight;
+# the expedition leader (named 17) waits in the lamp room; in the cellar
+# the guard (16) attacks, and the ritualist (named 16) only joins once the
+# guard is down. The two bosses always drop a mastercrafted item of their
+# tier and a trophy, and now and then (5%) a rare item of their own (the
+# user's picks, "Both" and "Rare uniques only").
+
+adventure: overrun
+door: lighthouse-headland
+outside: Its iron-bound door is shut. | Its iron-bound door hangs crooked on one hinge.
+look:
+  The door hangs crooked on one hinge. Its planks are gouged with long
+  claw marks, and a trail of wet, glittering scales leads inside.
+text: lighthouse-ground
+  A round stone room, torn apart. The table is smashed to kindling, the
+  keeper's bunk is slashed open, and wet footprints, webbed and clawed,
+  cross the flagstones in every direction. A stone stair winds up the
+  wall. The trap door in the floor has been ripped off its hinges.
+  Everything stinks of fish and old salt.
+text: lighthouse-middle
+  The stores are scattered across the floor: barrels burst, rope chewed,
+  oil jars broken so that the stone is slick underfoot. Someone has piled
+  the keeper's things in the middle of the room and picked through them.
+  The wind moans through the crack in the wall.
+text: lamp-room
+  The smashed lamp has been dragged aside, and a crude standard of
+  driftwood and bone is planted where it stood. Charts of the coast,
+  stolen from somewhere, are weighted down with stones. The wind blows
+  straight through.
+text: lighthouse-cellar
+  Black water has risen ankle-deep over the cellar floor. Shapes are
+  painted on the wet walls in something dark, and a ring of fish heads
+  circles a flat stone in the middle. It is completely dark.
+monsters: lighthouse-ground | 2 of scaled-crawler, scaled-lurker, scaled-spear-bearer, scaled-raider | levels 16-18
+monsters: lighthouse-middle | 2 of scaled-crawler, scaled-lurker, scaled-spear-bearer, scaled-raider | levels 16-18
+monsters: lamp-room | expedition-leader
+monsters: lighthouse-cellar | scaled-guard, then scaled-ritualist
+
+monster: expedition-leader
+name: the scaled expedition leader
+level: 17
+kind: named
+attacks: weapon
+keywords: leader, expedition, scaled
+mastercrafted: sure
+loot: scaled-hide 100%, coral-trident 5%
+greets: The expedition leader turns from its charts and lifts its trident.
+description:
+  Taller than any of the others, the leader wears a cloak of dried kelp
+  over a coat of overlapping turtle shell. It carries a long trident of
+  black coral and studies the stolen charts with one cold eye on the
+  stair.
+
+monster: scaled-guard
+name: a scaled guard
+level: 16
+flags: aggressive
+attacks: weapon
+keywords: guard, scaled
+loot: bone-fetish 50%
+description:
+  A huge scaled raider with a jawbone club in each hand, standing
+  knee-deep in the black water between you and the ritualist.
+
+monster: scaled-ritualist
+name: the scaled ritualist
+level: 16
+kind: named
+attacks: spirit
+slows: yes
+keywords: ritualist, scaled
+mastercrafted: sure
+loot: bone-fetish 100%, tooth-necklace 5%
+joins: The ritualist's chant breaks off. It turns from the stone, dripping, and comes for you.
+description:
+  A hunched, ancient scaled one, its hide gone white as a drowned man's,
+  hung with strings of teeth and tiny bones. It sways over the flat
+  stone, croaking a slow chant in a language of bubbles and clicks.
+
 # ---------- Trophies ----------
 
 item: scaled-hide
@@ -288,3 +375,32 @@ keywords: feather, roc
 description:
   A gray-brown flight feather as long as your leg, its quill as thick as
   a thumb. Fletchers and hat-makers pay well for these.
+
+# ---------- The lighthouse bosses' rare items (5% each) ----------
+
+item: coral-trident
+name: the black coral trident
+kind: weapon
+weapon: spear
+level: 20
+quality: rare
+effect: frost
+value: 25 towers
+keywords: trident, coral, spear
+description:
+  A long trident carved from a single branch of black coral, cold to the
+  touch even by a fire.
+
+item: tooth-necklace
+name: the ritualist's tooth necklace
+kind: armour
+slot: neck
+armour: 0
+level: 20
+quality: rare
+bonus: wil +2
+value: 12 towers
+keywords: necklace, tooth, teeth
+description:
+  Dozens of small, sharp teeth on a cord of braided gut. They click
+  together softly when nobody is moving.

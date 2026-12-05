@@ -574,6 +574,48 @@ the end of section 3).
     `test/fallen-coast.test.js` now expects the two patrols at the start
     and takes them away for its walks; `test/step9-wastes.test.js` counts
     only the beast wastes' war bands.
+- **The lighthouse, piece 1: the door, the claim, the reset and adventure
+  1** (4 December 2026; decisions in the notes, 6.5, "The lighthouse
+  adventures", and `design/lighthouse-draft.md`, measured with
+  `sim/lighthouse.js --v4`). Built in two halves, shown between them.
+  - **The door and the claim:** a room's `door: in | level 16 | <look
+    text>` line and `server/lighthouse.js`. Under 16: "The door is
+    barricaded from the inside." The first player 16+ to "enter" claims
+    the tower and rolls one of the door's adventures (only adventure 1
+    exists yet); everyone 16+ on the Headland goes in with them (the
+    claim list), the rest see the door slam. Only the claim list goes in
+    and out; later arrivals get the same barricade line. GMs always get
+    in; invisible GMs claim nothing. Claude's calls, kept by the user:
+    sneaking can't force the door, nobody flees in without the claim,
+    and logging in inside with no claim of yours wakes you on the
+    Headland.
+  - **The clock:** a warning at 28 minutes to those inside; the reset at
+    30, once no fight is running inside: everyone, dropped items, and
+    monster and player corpses are put out on the Headland, the
+    monsters go, the rooms read as built. A restart ends every claim.
+    Monsters from inside never follow anyone out (`combat.flee`).
+  - **Adventure 1, the scaled ones' expedition:** an `adventure:` block
+    in `areas/fallen-coast.txt` (`door:`, `look:`, `text:` per room,
+    `outside:` for the Headland's "hangs crooked", `monsters:` lines:
+    "2 of ... | levels 16-18" with at most one clawed, or "guard, then
+    ritualist"). The ransacked texts; two scaled ones a floor at 16-18;
+    the expedition leader (named 17, `greets:` "turns from its charts")
+    in the lamp room; the guard (16, attacks on sight) and the ritualist
+    (named 16, spirit, slows) in the cellar. The guard stands between
+    you and the ritualist, which joins once it is down (`joins:`,
+    `combat.shieldOf`, `joinWhenFree`). The bosses always drop a
+    mastercrafted item of their tier (`mastercrafted: sure`) and a
+    trophy (leader a scaled hide, ritualist a bone fetish), and 5% a
+    rare item: the black coral trident (spear, 20, frost, 25 towers)
+    and the ritualist's tooth necklace (neck, 20, Will +2, 12 towers;
+    the values are Claude's). The guard: a 50% bone fetish. One line in
+    "help travel". The tower's dice are their own (`createServer`'s
+    `tower`; tests that pass `rng` get the lowest of each).
+  - **Tests** `test/lighthouse.test.js`; `test/fallen-coast.test.js`
+    and `test/cliff-patrols.test.js` open the door with nothing inside
+    for their walks; `test/conditions.test.js` counts the ritualist's
+    slow; `npm run monsters` lists where each tower monster appears and
+    "always a mastercrafted item".
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

@@ -26,6 +26,7 @@ const { SKILLS } = require('./class-data');
 const { GameMap } = require('./map');
 const { Wander } = require('./wander');
 const { Patrol } = require('./patrol');
+const { Lighthouse } = require('./lighthouse');
 const { Gm } = require('./gm');
 const { YARD } = require('./zone-script');
 
@@ -168,7 +169,7 @@ class Game {
   constructor({
     accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT,
     rng = makeRng(Date.now() >>> 0), fumbles = makeRng((Date.now() + 1) >>> 0), clock = () => new Date(),
-    wanders = makeRng((Date.now() + 2) >>> 0),
+    wanders = makeRng((Date.now() + 2) >>> 0), tower = makeRng((Date.now() + 3) >>> 0),
   }) {
     this.accounts = accounts;
     this.rooms = rooms;
@@ -187,6 +188,8 @@ class Game {
     // design/cliff-patrols-draft.md). The wanderers roll their own dice.
     this.wander = new Wander(this, wanders);
     this.patrol = new Patrol(this);
+    // The lighthouse's door and claims (design/lighthouse-draft.md), with its own dice.
+    this.lighthouse = new Lighthouse(this, tower);
     this.death = new Death(this);
     this.healing = new Healing(this);
     this.poison = new Poison(this);
@@ -262,6 +265,8 @@ class Game {
     }
 
     if (!this.rooms[character.room]) character.room = this.homeRoom(character);
+    // Behind the lighthouse's door with no claim of yours: you wake outside it.
+    character.room = this.lighthouse.arrival(character);
     // Everyone set up gets the starting kit once, including older characters.
     this.inventory.giveKit(character, this.kit);
     // The grey zone: waking on a cot, or older characters sent through it.
@@ -322,6 +327,7 @@ class Game {
     this.combat.tick(seconds);
     this.wander.tick();
     this.patrol.tick();
+    this.lighthouse.tick();
     this.ropeTick();
     this.inventory.tick();
     // Items lying in rooms ("floor:") come back when areas refill.
@@ -532,6 +538,8 @@ class Game {
         const thing = rest.replace(/^at\s+/i, '').trim();
         if (!thing) return this.look(player);
         if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
+        const door = this.lighthouse.lookDoor(player, thing);
+        if (door) return player.send(door);
         return this.inventory.examine(player, thing);
       }
       case 'say': return this.say(player, rest);
@@ -609,6 +617,7 @@ class Game {
       case 'exa':
       case 'examine':
         if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
+        if (this.lighthouse.lookDoor(player, rest)) return player.send(this.lighthouse.lookDoor(player, rest));
         return this.inventory.examine(player, rest);
       case 'list':
       case 'trade': return this.shops.list(player, rest);
@@ -808,7 +817,8 @@ class Game {
     // Hidden players and invisible GMs aren't seen by others.
     const others = this.inRoom(player.character.room, player).filter((p) => !this.unseen(p)).map((p) => p.character.name);
     // A room with a sign: the signpost in its description is something you can read.
-    let description = room.description;
+    // Behind a claimed door, the adventure's words (design/lighthouse-draft.md).
+    let description = this.lighthouse.text(room.id) || room.description;
     // Words that change once you've finished a quest ("questdone:").
     const done = (player.character.quests && player.character.quests.done) || {};
     for (const q of room.questDone || []) if (done[q.quest]) description = description.replace(q.from, q.to);
@@ -866,6 +876,8 @@ class Game {
       if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away.');
       const blocked = this.zone.blocked(player, dir) || this.quests.blocked(player, dir);
       if (blocked) return player.send(blocked);
+      // The lighthouse's door: barred, or forced and claimed.
+      if (this.lighthouse.enter(player, dir)) return undefined;
     }
     // Walking normally gives you away (use "sneak <direction>").
     this.stealth.reveal(player, 'You step out of hiding.');
