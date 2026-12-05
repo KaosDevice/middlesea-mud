@@ -1854,6 +1854,16 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   against the clock, so resets and penalties work even if the server was off.
 - **Backups:** to a folder on Google Drive, "Iron Torvah MUD backups"
   (it exists now; the backup routine is in the handoff).
+- **GitHub (4 December 2026):** the user: "go ahead and set it up and
+  triple check that there is nothing personal or private in any of it".
+  A scan of all 102 commits found only the PC's name and two Google
+  Drive folder ids (in the handoff, now and in older versions). The
+  user's picks: "Rewrite history (Recommended)", the name
+  "middlesea-mud", "Public". The folder id stays in Claude's memory
+  only. Claude's addition while rewriting: the commits' old author
+  email (on Apple's mail domain, maybe a real person's) became the
+  GitHub account's private noreply address, also set for this
+  repository's future commits; the name stays "MiddleSea MUD".
 - **Other PCs at home (26 November 2026):** the user asked "can I connect
   to the MUD from another PC on this LAN?" Claude explained it listened
   on this PC only and offered a start option for the home network
