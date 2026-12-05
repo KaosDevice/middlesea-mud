@@ -142,6 +142,13 @@ function fight(player, monsters, rng, opts = {}) {
   // Fire weakness for Kindle and Firebolt (draft): opts.fire = 'weak'
   // (double) or 'resist' (none), or a number to multiply by; off unless given.
   const FIRE = typeof opts.fire === 'number' ? opts.fire : opts.fire === 'weak' ? 2 : opts.fire === 'resist' ? 0 : 1;
+  // The undead (draft, design/lighthouse-undead-draft.md; sim/lighthouse-undead.js),
+  // both off unless given:
+  // opts.holy = N: priests' and holy warriors' Smite and Kindle damage times N.
+  // opts.fear = { every, mod }: every "every" rounds (while a foe stands) a
+  //   Will roll (mod added); failing it, you cower and lose that round's turn.
+  const HOLYM = HOLY && opts.holy ? opts.holy : 1;
+  const FEAR = opts.fear || null;
   // Paralysis, slow and speed (draft, design/conditions-draft.md;
   // sim/conditions.js), all off unless given:
   // opts.paralyse = { chance, rounds, will, immune }: a landed blow freezes
@@ -216,7 +223,7 @@ function fight(player, monsters, rng, opts = {}) {
     dmg = Math.floor(dmg * mult);
     const critExtra = ((weapon.crit && p.cls === 'rogue') ? (T.rogueCrit ?? weapon.crit) : 0) + (extra.critExtra || 0);
     if (rng.pct(R.critChance(p.s.dex, critExtra))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
-    if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
+    if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE * HOLYM);
     if (target.fx.mark > 0) dmg += 2;
     target.hits -= Math.max(1, dmg - target.armourRed);
     dealt.weapon += Math.max(1, dmg - target.armourRed);
@@ -264,7 +271,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (rng.pct(ch)) {
       let dmg = rng.range(off.min, off.max) + Math.floor(R.statBonus(p.s.str) * T.offStr) + p.skillDmg;
       if (rng.pct(R.critChance(p.s.dex, p.cls === 'rogue' ? (T.rogueCrit ?? 5) : 5))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
-      if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE);
+      if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE * HOLYM);
       if (t.fx.mark > 0) dmg += 2;
       t.hits -= Math.max(1, dmg - t.armourRed);
       dealt.off = (dealt.off || 0) + Math.max(1, dmg - t.armourRed);
@@ -379,8 +386,12 @@ function fight(player, monsters, rng, opts = {}) {
     casts = [];
     let reloadSpoiled = false;
     reloadingNow = false;
+    const cower = Boolean(FEAR && log.rounds % FEAR.every === 0 && present().length && !rng.pct(R.willChance(p.s.wil, FEAR.mod || 0)));
+    if (cower) log.cowered = (log.cowered || 0) + 1;
 
-    if (stunned) {
+    if (cower) {
+      lostTurns++; // cowering from a wail
+    } else if (stunned) {
       stunned = false;
     } else if (lose > 0) {
       lose--; // a critical miss (or picking your weapon back up)
@@ -456,7 +467,7 @@ function fight(player, monsters, rng, opts = {}) {
         if (FIRE === 1) spell(casting.target, 3, 8, 'int');
         else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
       }
-      if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi', T.smiteMult);
+      if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi', T.smiteMult * HOLYM);
       if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
       if (casting && casting.kind === 'mend') {
         const heal = R.spellAtLevel(4, 8, p.level);
@@ -507,6 +518,7 @@ function fight(player, monsters, rng, opts = {}) {
     // many times you were frozen.
     lostTurns,
     frozenTimes: log.frozen || 0,
+    cowered: log.cowered || 0,
     poisonDeath,
     // sim/priest-whatif.js: what your turns went on, and damage by source.
     acts,

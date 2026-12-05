@@ -1838,6 +1838,57 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       fetish, the guard a 50% bone fetish as its only trophy; the
       Headland's text says the door "hangs crooked on one hinge" while an
       adventure runs; the three small calls kept.
+  - **Adventure 3, the undead (4 December 2026), open.** The user: "Let's
+    start the lighthouse adventure 3 (the undead)... work through the open
+    points with me first (multiple choice is fine), then write the draft
+    with simulator measurements and show it to me before building
+    anything."
+    - Already decided (above): a second door check ("bash door", a
+      Strength roll, which wakes the undead); the zombie keeper up top;
+      the drowned crew and the drowned captain (named) in the cellar, the
+      keeper lit false lights; Hold doesn't work; holy hurts more (to
+      measure); fear (the keeper's wail can make a player flee a round);
+      bosses named, sure mastercrafted, 5% unique.
+    - Facts Claude found: "bash" is already Shield bash's word (warriors
+      at 5, holy warriors at 15); there is no fear in the game yet (only
+      the elves' "+10% on Will rolls against fear" and Will's help line);
+      nothing is undead yet; "holy" isn't a damage kind (priests' Smite
+      and gifts, and their +2 weapon damage, are plain damage); fleeing
+      moves you out of the room at random, and a failed try loses your
+      next round.
+    - Round 1, the user's picks (4 December 2026): the door "bash/break
+      door, retry (Recommended)" (both words work, "bash" means the door
+      only with "door" and a door here; a failed try "The planks groan but
+      hold.", try again after a few seconds, no harm; about 40% + Strength
+      bonus x5%); waking "Ground floor waits at the door (Recommended)"
+      (when the door falls the ground floor's undead are up and facing
+      you, one attacks at once as on the shore; the rest as placed); fear
+      "Cower, lose a round (Recommended)" (every few rounds the keeper
+      wails; a failed Will roll loses your next attack); holy "Priest/holy
+      warrior spells (Recommended)" (Smite and the gods' damage, Kindle's
+      fire, count; weapon blows don't; the size measured after).
+    - Round 2, the user's picks (4 December 2026): floors "Same as piece 1
+      (Recommended)" (2 a floor, 16-18, at most one attacks on sight; a
+      drowned sailor and a bloated corpse attack on sight, a drowned
+      deckhand with a boathook and a skeletal marine with a rusted
+      cutlass wait); the cellar "Crewman 16, then captain 16
+      (Recommended)" (the captain named, joins once the crewman is down,
+      can't be attacked past it); the keeper "Named 16 and 17
+      (Recommended)" (measure both, then pick); venom "Doesn't work,
+      measured (Recommended)".
+    - Claude's draft: `design/lighthouse-undead-draft.md` (additions in
+      its section 7), measured (section 8, `sim/lighthouse-undead.js`;
+      `sim/fight-skills.js` got the options `holy` and `fear`, off
+      unless asked for, fingerprints unchanged). Found: the wail costs
+      about 15 points on the keeper; keeper named 16 wailing is about the
+      leader at 17; holy as picked only reaches Krakatal (Kindle) below
+      25, and Smite from 25. Not approved.
+    - The user's picks (4 December 2026): the keeper "Named 16
+      (Recommended)"; the wail "Every 3rd round (Recommended)"; holy
+      "x1.5, as picked (Recommended)"; "Approve, build in a fresh chat
+      (Recommended)" (the draft and Claude's 11 additions in its section
+      7 approved; build in two halves in a new chat). **Approved, to be
+      built.**
 
 ## 7. Running it
 

@@ -53,7 +53,10 @@ packages.
   person. Adventures 2-4 follow, each with its own draft, measuring and
   yes, in the agreed order 3 (undead), 2 (cultists, with the escort),
   4 (slimes) (notes 6.5, "The lighthouse adventures"; their open points
-  are listed there). Before that (30 November): the class balance, then
+  are listed there). **Adventure 3 (the undead) is approved, not built**
+  (4 December 2026, `design/lighthouse-undead-draft.md`, measured with
+  `node sim/lighthouse-undead.js`; keeper named 16, wail every 3rd
+  round, holy x1.5): next, build it in two halves in a fresh chat. Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
   for the docks, held for later: a sewer dungeon behind the outlet's
@@ -451,7 +454,10 @@ there too.
     `node sim/ice-crabs.js` the ice crabs and the big hungry ice crab;
     `node sim/scaled-ones.js` and `node sim/cliff-patrols.js` the Fallen
     Coast's wanderers and patrols; `node sim/lighthouse.js` the
-    lighthouse (`--v4` is the setting built);
+    lighthouse (`--v4` is the setting built); `node
+    sim/lighthouse-undead.js` adventure 3 (`--holy=N`, `--every=N`,
+    `--keeper=N`; the fight options `holy` and `fear`, off unless asked
+    for);
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.
