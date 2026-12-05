@@ -1874,6 +1874,11 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
     (Recommended)"; "Yes, briefly (Recommended)" (one short paragraph
     on building it with Claude); "All rights reserved (Recommended)"
     (no license file); "A short section (Recommended)" on running it.
+  - The user asked "can people download and play the game?"; Claude
+    pointed out the rights line didn't fit the "Running it yourself"
+    section. The user picked "Allow personal play": downloading and
+    running it for personal, non-commercial play is allowed; everything
+    else stays all rights reserved.
 - **Other PCs at home (26 November 2026):** the user asked "can I connect
   to the MUD from another PC on this LAN?" Claude explained it listened
   on this PC only and offered a start option for the home network

@@ -76,4 +76,6 @@ numbers.
 
 Copyright © 2026 the project's creator. All rights reserved. The Middle Sea
 world, its story and characters, the game's text and the code are shared
-here to read; no license is granted to copy, change or reuse them.
+here to read, and you may download and run the game for your own personal,
+non-commercial play. No other license is granted: you may not copy,
+change, share or reuse any of it for anything else.
