@@ -59,7 +59,7 @@ const SHORT_COMMANDS = [
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
-  'roll', 'apply',
+  'roll', 'apply', 'rest', 'sleep',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -120,9 +120,9 @@ const HELP = [
   'drink <potion>: drink a healing draught, remedy, antidote or swiftness draught. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit, and cured of poison for a silver moon.',
   'roll: drop and roll to put out flames when you\'re burning. In a fight it costs your attack that round.',
-  'stand: get up.',
+  'stand: get up. rest (or sit, sleep): says how resting works; there is nothing to do but wait.',
   'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
-  'accept [number]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
+  'accept [number or a word from its title]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
   'sneak, pray, read <something>: other ways to solve a problem (in the grey zone, and in some quests).',
   'apply <poison>: (rogues and scouts with Use Poison) coat your weapon with venom. In a fight it costs your attack that round.',
   'hide: (rogues and scouts) hide; your next "kill" is a strike from hiding. sneak <direction>: move while hidden.',
@@ -618,6 +618,9 @@ class Game {
       case 'start':
         if (/^over\b/i.test(rest)) return this.zone.startOver(player, rest.replace(/^over\s*/i, ''));
         break;
+      case 'rest':
+      case 'sit':
+      case 'sleep': return this.restHint(player);
       case 'heal': return this.healing.heal(player);
       case 'roll': return this.burning.roll(player); // put out burning
       case 'apply': return this.usePoison.apply(player, rest); // coat your weapon with venom
@@ -1029,6 +1032,16 @@ class Game {
       ...(player.effects && player.effects.haste > 0 ? [`Hasted: two turns a round, ${player.effects.haste} round${player.effects.haste === 1 ? '' : 's'} left.`] : []),
     ];
     return player.send(lines.join('\n'));
+  }
+
+  // "rest", "sit" and "sleep": there is nothing to do, you recover on your
+  // own. Said so plainly (and where is quicker), instead of "Unknown command".
+  restHint(player) {
+    const room = this.rooms[player.character.room];
+    const here = room && room.rest
+      ? 'This is a place for resting: you recover three times as fast here.'
+      : 'An inn or a campsite (each region has one) is three times as fast.';
+    return player.send(`There is nothing to type: just wait, and your Hits, Stamina and Power come back by themselves (a Hit about every ${REGEN.hitsEvery} seconds). ${here}`);
   }
 
   setPrompt(player, value) {

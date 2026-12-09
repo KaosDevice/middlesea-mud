@@ -214,9 +214,14 @@ class Quests {
     if (!o || o.room !== ch.room) return player.send('Nobody has offered you anything. "talk" to someone first.');
     let id = o.ids[0];
     if (o.ids.length > 1) {
-      const n = Number(String(rest || '').trim());
-      if (!(n >= 1 && n <= o.ids.length)) return player.send(`Accept which? Type "accept 1" to "accept ${o.ids.length}".`);
-      id = o.ids[n - 1];
+      // By number (the numbers can shift once a daily patrol is done), or by
+      // a word from the title: "accept burrowers".
+      const word = String(rest || '').trim().toLowerCase();
+      const n = Number(word);
+      const named = word && Number.isNaN(n) ? o.ids.filter((qid) => this.quest(qid).title.toLowerCase().includes(word)) : [];
+      if (named.length === 1) id = named[0];
+      else if (n >= 1 && n <= o.ids.length) id = o.ids[n - 1];
+      else return player.send(`Accept which? Type "accept 1" to "accept ${o.ids.length}". You can also use a word from its title.`);
     }
     const q = this.quest(id);
     if (!this.available(ch, o.person).includes(id)) return player.send('That offer has gone.');

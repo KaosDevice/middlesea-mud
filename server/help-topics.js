@@ -205,7 +205,7 @@ module.exports = [
     title: 'Healing and resting',
     words: ['healing', 'heal', 'rest', 'potions'],
     text: [
-      'Hits, Stamina and Power come back by themselves over time, three times as fast at an inn (the Pig and Shield, on West Square) or a campsite (each region has one).',
+      'There is nothing to type to rest: just wait. Hits, Stamina and Power come back by themselves over time (a Hit about every 8 seconds), three times as fast at an inn (the Pig and Shield, on West Square) or a campsite (each region has one). Hurt badly, go to one before your next fight.',
       'At the Temple of Ilomadar, "heal" restores your Hits for a copper bit a Hit. Healing draughts (Milena Kos\'s apothecary) and the tribes\' healing remedies heal 10 Hits: "drink <potion>". In a fight, drinking costs you your attack that round. Priests can also heal ("cast mend").',
       'Some places allow you to rest and heal more quickly, but you\'ll have to find out where on your own.',
     ],

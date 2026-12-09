@@ -241,3 +241,42 @@ test('the grey zone still works: mentors answer "talk" in the Yard', () => {
   w.ch.room = 'grey/yard';
   assert.match(w.say('talk bora'), /Fists up\. Higher\./);
 });
+
+// ---------- Changes after a new-player playthrough (9 December 2026) ----------
+
+test('accept also takes a word from the quest title, so it does not depend on the number', () => {
+  const w = world();
+  w.say('talk pell');
+  assert.match(w.say('accept nonsense'), /Accept which\? Type "accept 1" to "accept 2"\. You can also use a word from its title\./);
+  assert.match(w.say('accept errand'), /\(Added to your journal: The Errand/);
+});
+
+test('rest, sit and sleep say how resting works instead of "Unknown command"', () => {
+  const w = world();
+  for (const word of ['rest', 'sit', 'sleep']) {
+    const out = w.say(word);
+    assert.doesNotMatch(out, /Unknown command/);
+    assert.match(out, /nothing to type: just wait[\s\S]*a Hit about every 8 seconds/);
+  }
+});
+
+test('the hollow and the cliff path warn of what waits beyond them', () => {
+  const w = world();
+  w.ch.room = 'west-road/wolf-hollow';
+  assert.match(w.say('look'), /growl that comes down it is deeper than anything in the hollow/);
+  w.ch.room = 'west-road/cliff-path';
+  assert.match(w.say('look'), /something much bigger than a burrower, digging/);
+  w.ch.room = 'west-road/shanties';
+  assert.match(w.say('look'), /bigger hut stands hidden behind the others/);
+});
+
+test('consider warns when you are badly hurt, but not when you are rested', () => {
+  const { pools } = require('../server/characters');
+  const w = world();
+  w.ch.level = 1;
+  w.say('north');
+  w.ch.hits = pools(w.ch).hits;
+  assert.doesNotMatch(w.say('consider rat'), /You are hurt/);
+  w.ch.hits = 1;
+  assert.match(w.say('consider rat'), /You are hurt: rest before you fight it\./);
+});

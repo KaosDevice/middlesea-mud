@@ -27,6 +27,8 @@ description:
   Huts and lean-tos of driftwood and old sailcloth crowd against the
   outside of the wall, where people who can't pay city rent make do.
   Smoke leaks from every gap. Somebody is always watching from a doorway.
+  A bigger hut stands hidden behind the others to the north; the
+  footpads here step aside for whoever lives in it.
 
 room: frost-fields
 name: Frost Fields
@@ -56,7 +58,9 @@ exits: north=wolf-den, south=waystation, west=bandit-gully
 description:
   A sheltered dip in the land, out of the wind, where the grass is
   flattened into beds and the ground is scattered with gnawed bones.
-  Some of them are goat bones. Not all of them.
+  Some of them are goat bones. Not all of them. A worn track climbs north
+  to the den, and the growl that comes down it is deeper than anything in
+  the hollow.
 
 room: cliff-path
 name: The Cliff Path
@@ -65,7 +69,9 @@ terrain: wild
 exits: north=waystation, east=frost-fields, southwest=signal-fire, west=spider-scree
 description:
   A path along the cliff top, high above the grey sea. Gulls hang in the
-  wind below you, and the turf at the edge is riddled with burrows.
+  wind below you, and the turf at the edge is riddled with burrows. A
+  path runs southwest to a ruined shack, and from it comes the sound of
+  something much bigger than a burrower, digging.
 
 room: watchtower
 name: The Old Watchtower

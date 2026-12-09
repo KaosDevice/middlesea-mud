@@ -332,7 +332,11 @@ class Combat {
   describe(player, m) {
     const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
     const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
-    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${R.CONSIDER[c]}.${band}`;
+    // "Fair" is judged for a rested fighter. Said while you are badly hurt
+    // (under 60% of your Hits), a fair-or-harder fight gets a plain warning.
+    const ch = player.character;
+    const hurt = c !== 'grey' && c !== 'green' && ch.hits < 0.6 * pools(ch).hits ? ' You are hurt: rest before you fight it.' : '';
+    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${R.CONSIDER[c]}.${band}${hurt}`;
   }
 
   consider(player, word) {
