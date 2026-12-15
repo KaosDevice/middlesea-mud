@@ -353,6 +353,7 @@ class Skills {
         this.pay(ch, skill);
         const dmg = Math.max(1, this.rng.range(1, 3) - t.armourRed);
         t.hits -= dmg;
+        combat.sharing.hurt(t, player, dmg);
         const stun = this.rng.pct(30);
         player.send(`You slam your shield into ${combat.name(t)}${stun && t.hits > 0 ? ' and leave it reeling!' : '.'}${ch.numbers ? ` (${dmg})` : ''}`);
         if (t.hits <= 0) combat.monsterDies(t, player);
@@ -502,6 +503,7 @@ class Skills {
     }
     const dmg = Math.max(1, Math.floor(roll * mult * elMult) - m.armourRed);
     m.hits -= dmg;
+    this.combat.sharing.hurt(m, player, dmg);
     player.send(`Your ${name} strikes ${this.combat.name(m)}.${elMult > 1 ? ` It is weak to ${el}!` : ''}${ch.numbers ? ` (${dmg})` : ''}`);
     if (m.hits <= 0) this.combat.monsterDies(m, player);
   }

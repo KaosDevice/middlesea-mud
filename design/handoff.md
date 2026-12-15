@@ -35,8 +35,7 @@ packages.
   that module, when the user asks: new areas, monsters and items, and
   shops, trainers and the rest of a room's fields.
 - **Latest (15 December 2026, notes 7.9):** `design/sharing-draft.md` is
-  approved. Unique items and giving are built; **next: shared kills**
-  (section 4), shown to the user when done. Classes from 40 to 100
+  approved and all built: unique items, giving, shared kills. Classes from 40 to 100
   (`design/classes-to-100-draft.md`) are drafted and wait for the user.
   The area map is `design/world-map.html`.
 - **The user is walking around the game and reporting what they find.**
@@ -133,6 +132,7 @@ there too.
 - The lighthouse, adventure 3: the undead (`test/lighthouse-undead.test.js`)
 - Unique items: one each, never passed on, "discard" (`test/unique-items.test.js`)
 - Giving items and money to another player (`test/giving.test.js`)
+- Shared kills: experience, coins and items split between those who hurt it (`test/shared-kills.test.js`)
 
 ## Known gaps and open items
 
@@ -412,8 +412,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 633
-  tests in 71 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 652
+  tests in 72 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

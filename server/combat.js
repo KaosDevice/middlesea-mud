@@ -6,6 +6,7 @@ const R = require('./combat-rules');
 const { pools, isReady } = require('./characters');
 const { SKILLS } = require('./class-data');
 const { wayWord } = require('./areas');
+const { Sharing } = require('./sharing');
 
 const AREA_RESET_SECONDS = 600; // areas refill every 10 minutes
 const NAMED_RESET_SECONDS = 3600; // named monsters take an hour
@@ -54,6 +55,7 @@ class Combat {
     // dice gets NEVER here, which always rolls today's waiting pair.
     this.fumbles = fumbles;
     this.now = 0; // seconds since the server started
+    this.sharing = new Sharing(game, this); // who shares a kill
     this.monsters = new Set(); // monster instances in the world
     this.templates = {};
     this.slots = []; // spawn places: { template, room, area, named, instance, diedAt }
@@ -382,16 +384,17 @@ class Combat {
       // Nothing from inside the lighthouse follows anyone out of its door.
       .filter((m) => !(this.game.lighthouse && this.game.lighthouse.staysIn(m, here, this.game.rooms[here].exits[dir])))
       .filter(() => this.rng.pct(50))
-      .map((m) => ({ m, hits: m.hits }));
+      .map((m) => ({ m, hits: m.hits, hurtBy: m.hurtBy }));
     const way = wayWord(dir); // "outside", not "out"
     player.send(blink ? `You blink out of the fight and away ${way}!` : `You flee ${way}!`);
     this.disengage(player);
     this.game.moveTo(player, dir, blink ? `${player.character.name} vanishes in a blink, away ${way}!` : `${player.character.name} flees ${way}!`);
-    for (const { m, hits } of followers) {
+    for (const { m, hits, hurtBy } of followers) {
       if (!this.monsters.has(m) || m.target) continue;
       this.game.toRoom(m.room, `${cap(the(m.name))} runs after ${player.character.name}!`);
       m.room = player.character.room;
       m.hits = hits;
+      m.hurtBy = hurtBy; // still the same fight
       const wasFighting = this.inFight(player);
       this.engage(player, m, 1);
       m.target = player;
@@ -464,6 +467,7 @@ class Combat {
       } else {
         m.target = null;
         m.hits = m.maxHits;
+        m.hurtBy = null; // a new fight: who shares the kill starts again
         if (m.effects) { m.effects.slowed = null; m.effects.held = 0; } // Slow and holds last the fight, no longer
       }
     }
@@ -792,6 +796,7 @@ class Combat {
     if (m.effects && m.effects.mark && m.effects.mark.by === player) dmg += 2;
     dmg = Math.max(1, dmg - m.armourRed);
     m.hits -= dmg;
+    this.sharing.hurt(m, player, dmg);
     const [verb, , extra] = this.hitWords(dmg, m.maxHits);
     const num = ch.numbers ? ` (${dmg})` : '';
     const how = w.firearm ? `${shot} ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${withWhat}`;
@@ -883,6 +888,7 @@ class Combat {
     } else {
       const dmg = this.elementRoll(w) * mult;
       m.hits -= dmg;
+      this.sharing.hurt(m, player, dmg);
       const num = ch.numbers ? ` (${dmg})` : '';
       player.send(`${ELEMENT_WORDS[el].hit.replace('{m}', name)}${mult > 1 ? ' It is weak to it!' : ''}${num}`);
     }
@@ -904,6 +910,7 @@ class Combat {
       if (e.burn && e.burn.by === player) {
         const dmg = this.elementRoll(e.burn.w) * this.elementMult(m, 'fire');
         m.hits -= dmg;
+        this.sharing.hurt(m, player, dmg);
         player.send(`${fightName(m, true)} burns.${player.character.numbers ? ` (${dmg})` : ''}`);
         if (--e.burn.rounds <= 0) e.burn = null;
         if (m.hits <= 0) { this.monsterDies(m, player); continue; }
@@ -1005,7 +1012,8 @@ class Combat {
     return Math.min(100, (100 * DROPS_PER_TIER * (kind === 'tough' || kind === 'named' ? 3 : 1)) / kills);
   }
 
-  mastercraftedDrop(m, killer) {
+  // ownerOf: who the item is for, when a kill is shared (sharing.js).
+  mastercraftedDrop(m, killer, ownerOf = () => killer) {
     const tier = Math.min(40, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
@@ -1017,9 +1025,10 @@ class Combat {
     if (!pool.length) return null;
     const id = pool[this.rng.range(0, pool.length - 1)];
     const item = { t: id, q: 'mastercrafted' };
+    const owner = ownerOf(item);
     const bonus = tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
     if (bonus && this.game.inventory.templates[id].kind === 'armour') {
-      const main = CLASS_MAIN[killer && killer.character && killer.character.className];
+      const main = CLASS_MAIN[owner && owner.character && owner.character.className];
       const stats = main && this.rng.pct(75) ? main : STATS;
       item.b = { [stats[this.rng.range(0, stats.length - 1)]]: bonus };
     }
@@ -1034,12 +1043,19 @@ class Combat {
     // "experience: up to level N" in the area file: none above that level.
     const t = this.templates[m.template];
     if (t && t.xpUpTo && level > t.xpUpTo) return 0;
+    return this.experienceAt(level, m);
+  }
+
+  // What it pays a character of this level.
+  experienceAt(level, m) {
     if (!m.band) return R.experienceFor(level, m);
     return Math.round(R.experienceFor(level, { level: m.band.level, kind: m.kind }) / m.band.size);
   }
 
   monsterDies(m, killer) {
     const room = m.room;
+    const helpers = this.sharing.helpers(m, killer);
+    const shared = helpers.length > 1;
     this.monsters.delete(m);
     if (m.slot) { m.slot.instance = null; m.slot.diedAt = this.now; }
     if (m.flags.includes('yields')) {
@@ -1054,26 +1070,41 @@ class Combat {
         : m.band ? Math.floor(R.coinsFor(m.band.level, m.kind, (a, b) => this.rng.range(a, b)) / m.band.size)
           : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
       const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
-      const found = this.mastercraftedDrop(m, killer);
+      // A shared kill: each item is for one helper (sharing.js).
+      const owners = new Map();
+      const next = shared ? this.sharing.turns(m, helpers) : () => killer;
+      const ownerOf = (item) => { const p = next(item); owners.set(item, p); return p; };
+      // Unique items first, since not everyone may have them.
+      const unique = (i) => (this.game.inventory.isUnique(i) ? 0 : 1);
+      [...items].sort((a, b) => unique(a) - unique(b)).forEach(ownerOf);
+      const found = this.mastercraftedDrop(m, killer, ownerOf);
       if (found) items.push(found);
       const list = this.corpses.get(room) || [];
-      list.push({ name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items });
+      const corpse = { name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items };
+      if (shared) this.sharing.setAside(corpse, helpers, killer, owners);
+      list.push(corpse);
       this.corpses.set(room, list);
       killer.send(`${cap(the(m.name))} dies.`);
       this.game.toRoom(room, `${cap(the(m.name))} dies.`, killer);
       // What the room sees after ("dies:", the drowned captain's crew).
       if (t.dies) { killer.send(t.dies); this.game.toRoom(room, t.dies, killer); }
+      if (shared) this.sharing.tell(corpse, helpers);
     }
-    // Everyone who was fighting it earns the experience (and, in the grey
-    // zone, may solve a task by fighting).
+    // Everyone who hurt it earns their share of the experience, and the
+    // whole kill for quests (and, in the grey zone, may solve a task by
+    // fighting). For everyone else fighting it, the fight is just over.
+    // Worked out before anyone is paid: a share can raise a level, and that
+    // mustn't change the next player's.
+    const pay = new Map(helpers.map((p) => [p, this.sharing.experience(p, m, helpers)]));
     for (const p of this.game.players.values()) {
       if (p.fight && p.fight.foes.has(m)) {
         p.fight.foes.delete(m);
         if (p.fight.target === m) p.fight.target = null;
-        this.game.gainExperience(p, this.experienceFor(p, m));
-        if (this.game.zone) this.game.zone.onKill(p, m, room);
-        if (this.game.quests) this.game.quests.onKill(p, m, room);
       }
+      if (!helpers.includes(p)) continue;
+      this.game.gainExperience(p, pay.get(p));
+      if (this.game.zone) this.game.zone.onKill(p, m, room);
+      if (this.game.quests) this.game.quests.onKill(p, m, room);
     }
     this.joinWhenFree(m, killer);
   }
@@ -1082,10 +1113,11 @@ class Combat {
 
   // "gm kill": it dies at once and counts as a real kill ("Counts as a
   // real kill"): corpse, coins, loot, and experience and quest credit for
-  // the GM (and anyone else fighting it), as if the GM had fought it.
+  // the GM (shared with anyone else who hurt it), as if the GM had fought it.
   gmKill(player, m) {
     if (!player.fight) player.fight = this.newFight();
     if (!player.fight.foes.has(m)) player.fight.foes.set(m, 0);
+    this.sharing.hurt(m, player, m.hits);
     m.hits = 0;
     this.monsterDies(m, player);
     if (player.fight && !player.fight.foes.size) player.fight = null;

@@ -2467,5 +2467,9 @@ The user played the start zone and reported, in their words:
   owner's pack at the next login (the ground isn't saved).
 - The user: "Yes, start giving". Giving built the same day. Claude's
   addition: "bring" quests check at hand-in that you still have the goods.
+- The user: "Yes, commit and start shared kills". Built the same day.
+  Where the draft didn't say: "experience: up to level N" is checked for
+  each helper by their own level, so one helper above it doesn't cost the
+  others their share.
 - Open: the questions at the end of the class draft (the growth rule,
   experience past 40, the skill lists, Mend and Blessing on friends).

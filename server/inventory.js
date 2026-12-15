@@ -463,7 +463,11 @@ class Inventory {
     const death = this.game.death;
     const own = death.ownCorpsesHere(player)[0] || null;
     const corpses = this.game.combat.corpses.get(ch.room) || [];
-    const corpse = own || corpses.find((c) => c.coins || (c.items && c.items.length));
+    // The first with something for this player (a shared kill's corpse may
+    // hold only other players' shares), or else the first with anything.
+    const { sharing } = this.game.combat;
+    const full = corpses.filter((c) => c.coins || (c.items && c.items.length));
+    const corpse = own || full.find((c) => { const p = sharing.partFor(player, c); return p.coins || p.items.length; }) || full[0];
     if (!corpse) {
       const other = death.othersCorpseHere(player);
       if (other) return player.send(`That is ${other.corpse.name}. Only ${other.owner.name} can loot it.`);
@@ -479,15 +483,18 @@ class Inventory {
     const ch = player.character;
     let took = false;
     let refused = false;
-    if (what === 'all' && corpse.coins) {
-      ch.coins += corpse.coins;
-      player.send(`You take ${I.formatMoney(corpse.coins)} from ${from}.`);
-      corpse.coins = 0;
+    // Only your part of a shared kill, while the rest is set aside.
+    const { sharing } = this.game.combat;
+    const part = sharing.partFor(player, corpse);
+    if (what === 'all' && part.coins) {
+      ch.coins += part.coins;
+      player.send(`You take ${I.formatMoney(part.coins)} from ${from}.`);
+      sharing.coinsTaken(player, corpse, part.coins);
       took = true;
     }
     // Bags first, so the room they give is there for everything else.
     const isBag = (i) => { const t = this.t(i); return t && t.kind === 'bag' ? 0 : 1; };
-    const picks = what === 'all' ? [...corpse.items].sort((a, b) => isBag(a) - isBag(b)) : [this.findIn(corpse.items, what)].filter(Boolean);
+    const picks = what === 'all' ? [...part.items].sort((a, b) => isBag(a) - isBag(b)) : [this.findIn(part.items, what)].filter(Boolean);
     for (const item of picks) {
       const second = own ? null : this.secondUnique(ch, item);
       if (second) { player.send(second); refused = true; continue; }
@@ -497,7 +504,10 @@ class Inventory {
       player.send(`You take ${itemText(this.name(item))} from ${from}.`);
       took = true;
     }
-    if (!took && !refused && what !== 'all') player.send(`${cap(from)} has no "${what}".`);
+    // Whose the rest is: after "loot", or when you asked for their item.
+    const rest = what === 'all' || (!picks.length && this.findIn(part.others, what)) ? sharing.restLine(player, corpse) : null;
+    if (rest) player.send(rest);
+    else if (!took && !refused && what !== 'all') player.send(`${cap(from)} has no "${what}".`);
     if (took) this.game.toRoom(ch.room, `${ch.name} loots ${corpse.name}.`, player);
     return this.game.save(player);
   }

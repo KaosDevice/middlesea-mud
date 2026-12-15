@@ -113,6 +113,7 @@ class UsePoison {
     const combat = this.game.combat;
     const dmg = combat.rng.range(1, R.burnMax(v.level));
     m.hits -= dmg;
+    combat.sharing.hurt(m, player, dmg);
     player.send(green(`${combat.name(m, true)} shudders as your venom burns.${player.character.numbers ? ` (${dmg})` : ''}`));
     if (--v.rounds <= 0) m.effects.venom = null;
     if (m.hits <= 0) { combat.monsterDies(m, player); return true; }

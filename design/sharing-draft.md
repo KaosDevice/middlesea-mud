@@ -1,7 +1,7 @@
 # Unique items, giving, and shared kills: draft for approval
 
 **Status: approved 15 December 2026 ("Yes, approve it"), with all 16 named
-items unique. Unique items and giving are built; shared kills come next.** The user's request, 15 December 2026:
+items unique. All three pieces are built.** The user's request, 15 December 2026:
 
 - "Do we have rules for unique items, that is items that a character can
   only carry one of and that can not be sold, or traded."
@@ -117,6 +117,8 @@ through high-level kills.
 | Levels 5 and 15 | 160 and 5 | 4 and 4 |
 
 "Experience: up to level N" on a monster (the cellar rats) still applies.
+(As built: to each player by their own level. A helper above N gets
+nothing, and the others still get their share.)
 
 **Coins:** split evenly. The odd bits go to whoever struck the last blow.
 

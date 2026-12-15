@@ -673,6 +673,19 @@ the end of section 3).
   that you still have the goods. Code: `server/giving.js`, the hand-in
   check in `quests.js`. Tests: `test/giving.test.js`.
 
+- **Shared kills** (15 December 2026; `design/sharing-draft.md`, section 4;
+  notes 7.9): everyone who damaged a monster (`m.hurtBy`) and is alive in
+  the room when it dies shares it. Experience 100/75/60/50% each for
+  1/2/3/4+ helpers, at the highest-level helper's rate if that's lower,
+  all worked out before anyone is paid (a share can raise a level). Coins
+  split, odd bits to the last blow. Items set aside in turns for 2 minutes
+  (`corpse.shares`), none for a helper to whom it's gray, no unique item
+  for someone who has it. Fighting it without hurting it now earns
+  nothing. Alone, nothing changes. New code that takes Hits off a monster
+  for a player must call `combat.sharing.hurt`. Code: `server/sharing.js`,
+  `monsterDies` in `combat.js`, `takeFrom` in `inventory.js`. Tests:
+  `test/shared-kills.test.js`.
+
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
 Built in three parts, each described, approved and built in two halves.
