@@ -35,9 +35,10 @@ const rooms = (() => {
     .filter(({ s }) => s.type === 'task' && slots.some((x) => x.room === s.room && templates[x.template].flags.includes('aggressive')));
 })();
 
-test('ten quest rooms have attackers on sight', () => {
+test('thirteen quest rooms have attackers on sight', () => {
   assert.deepEqual(rooms.map(({ s }) => s.room).sort(), [
     'beast-wastes/altar-of-hunger', 'beast-wastes/outer-wreck', 'beast-wastes/tunnel-mouth',
+    'below/dig', 'below/hall-of-hands', 'below/teaching-room',
     'deep-ice/choir-room', 'deep-ice/engine-hall', 'deep-ice/hall-of-collars',
     'northern-sea/black-chapel', 'northern-sea/empty-camp', 'northern-sea/slave-diggings', 'old-mines/claw-gallery']);
 });

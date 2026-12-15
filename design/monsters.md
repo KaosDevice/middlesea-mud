@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-133 monsters in 11 areas.
+151 monsters in 12 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -35,6 +35,29 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Ghorrak Torvah-Bane | `beast-wastes/ghorrak` | 38 | named | 504 | 30-48 | 46 / 45 | waits to be attacked, weak to fire, fights with a weapon | The Chief's Tent | Ghorrak's bone-toothed axe 50% | 1 gold tower, 9 silver moons to 5 gold towers, 7 silver moons | 1900 | The Red Jaw |
 | a beastman shaman | `beast-wastes/shaman` | 38 | ordinary | 168 | 20-32 | 46 / 45 | attacks on sight, weak to fire, fights with a weapon | The Serpent Steps | none | 3 silver moons, 8 copper bits to 1 gold tower, 1 silver moon, 4 copper bits | 380 | - |
 | a hound of the Hunger | `beast-wastes/hound` | 39 | ordinary | 172 | 20-33 | 47 / 46 | attacks on sight, fast, chases you when you flee, resists fire | The Altar of the Hunger | none | 3 silver moons, 9 copper bits to 1 gold tower, 1 silver moon, 7 copper bits | 390 | The Red Jaw |
+
+## Below the engine (`areas/below.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a stair-guard | `below/stair-guard` | 51 | ordinary | 220 | 26-42 | 59 / 58 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Counting Stair x3 war band (room level 65) | none | 5 silver moons, 1 copper bit to 1 gold tower, 5 silver moons, 3 copper bits | 510 | - |
+| a feaster | `below/feaster` | 54 | ordinary | 232 | 28-44 | 62 / 61 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster) | The Long Table x3 war band (room level 68) | none | 5 silver moons, 4 copper bits to 1 gold tower, 6 silver moons, 2 copper bits | 540 | - |
+| a woken sleeper | `below/woken-sleeper` | 54 | ordinary | 232 | 28-44 | 62 / 61 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to frost | The Sleepers' Hall x2 war band (room level 63) | none | 5 silver moons, 4 copper bits to 1 gold tower, 6 silver moons, 2 copper bits | 540 | Back to Bed |
+| a hand-taker | `below/hand-taker` | 57 | ordinary | 244 | 29-46 | 65 / 64 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster) | The Hall of Hands x2 war band (room level 66) | none | 5 silver moons, 7 copper bits to 1 gold tower, 7 silver moons, 1 copper bit | 570 | The Shut Door |
+| a larder toad | `below/larder-toad` | 58 | tough | 496 | 37-58 | 66 / 65 | animal (no coins), weak to frost | The Cold Kitchens | none | none | 1160 | - |
+| a digger | `below/digger` | 60 | ordinary | 256 | 31-49 | 68 / 67 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Dig x2 war band (room level 69) | none | 6 silver moons to 1 gold tower, 8 silver moons | 600 | What They Dig |
+| a pool mother | `below/pool-mother` | 61 | tough | 520 | 38-61 | 69 / 68 | waits to be attacked, weak to lightning | The Silted Pool | none | 1 gold tower, 2 silver moons, 2 copper bits to 3 gold towers, 6 silver moons, 6 copper bits | 1220 | - |
+| a turned guardian | `below/turned-guardian` | 61 | ordinary | 260 | 31-49 | 69 / 68 | waits to be attacked, resists fire | The Scratched Door | none | 6 silver moons, 1 copper bit to 1 gold tower, 8 silver moons, 3 copper bits | 610 | The Shut Door |
+| an empty skin | `below/empty-skin` | 62 | ordinary | 264 | 32-50 | 70 / 69 | waits to be attacked, weak to fire | The Shed Gallery | none | 6 silver moons, 2 copper bits to 1 gold tower, 8 silver moons, 6 copper bits | 620 | - |
+| a drain crawler | `below/drain-crawler` | 63 | ordinary | 268 | 32-51 | 71 / 70 | attacks on sight, animal (no coins), weak to fire | The Drain | none | none | 630 | - |
+| the Speaker | `below/speaker` | 63 | named | 804 | 48-76 | 71 / 70 | waits to be attacked, weak to frost | The Robing Room | the Speaker's fang 50% | 3 gold towers, 1 silver moon, 5 copper bits to 9 gold towers, 4 silver moons, 5 copper bits | 3150 | What They Dig |
+| a blind white crab | `below/white-crab` | 64 | ordinary | 272 | 33-52 | 72 / 71 | animal (no coins) | The Drain's Foot | none | none | 640 | - |
+| a mask-maker | `below/mask-maker` | 65 | ordinary | 276 | 33-52 | 73 / 72 | waits to be attacked, fights with a weapon | The Mask-Makers' Row | none | 6 silver moons, 5 copper bits to 1 gold tower, 9 silver moons, 5 copper bits | 650 | - |
+| a cult teacher | `below/cult-teacher` | 66 | ordinary | 280 | 34-53 | 74 / 73 | attacks on sight | The Teaching Room | none | 6 silver moons, 6 copper bits to 1 gold tower, 9 silver moons, 8 copper bits | 660 | What They Dig |
+| a garden walker | `below/garden-walker` | 67 | ordinary | 284 | 34-54 | 75 / 74 | waits to be attacked, weak to fire | The Lightless Garden | none | 6 silver moons, 7 copper bits to 2 gold towers, 1 copper bit | 670 | - |
+| a brass door-warden | `below/door-warden` | 68 | ordinary | 288 | 35-55 | 76 / 75 | waits to be attacked, weak to lightning, resists fire | The Last Door | none | 6 silver moons, 8 copper bits to 2 gold towers, 4 copper bits | 680 | - |
+| a hollow sailor | `below/hollow-sailor` | 69 | ordinary | 292 | 35-55 | 77 / 76 | attacks on sight, undead | The Listening Cell | none | 6 silver moons, 9 copper bits to 2 gold towers, 7 copper bits | 690 | Rest, Bosun |
+| the Coiled Saint | `below/coiled-saint` | 70 | named | 1776 | 54-84 | 78 / 77 | huge (a group fight: twice the Hits and the pay), weak to frost | The High Nest | the Saint's rib 50% | 7 gold towers to 21 gold towers | 7000 | - |
 
 ## The deep ice (`areas/deep-ice.txt`)
 
@@ -221,6 +244,24 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **Ghorrak Torvah-Bane** (`beast-wastes/ghorrak`): A wolf-headed beastman a head taller than any other, his gray fur braided with Iron Torvah coins. He wears a city guard's breastplate, dented and painted red, and sits on a pile of hides by the map.
 - **a beastman shaman** (`beast-wastes/shaman`): A beastman with a goat's skull worn over its own head, hung with bone charms, its hands painted red to the elbow. It chants in Abyssal.
 - **a hound of the Hunger** (`beast-wastes/hound`): A hound of black, wet-looking flesh with too many teeth and no eyes. Steam rises off it in the cold. It is no beast of this world.
+- **a stair-guard** (`below/stair-guard`): A Serpent in green brass mail, its spear tied to it with wire. It counts under its breath when you step on the ramp.
+- **a feaster** (`below/feaster`): A Serpent with a napkin tied round its neck and its jaw already unhinged.
+- **a woken sleeper** (`below/woken-sleeper`): A thin Serpent in the rags of a red robe, gray with dust on one side. Its eyes are open, but it isn't looking with them.
+- **a hand-taker** (`below/hand-taker`): A Serpent with two brass arms strapped to it, and somebody else's gloves on the ends of them.
+- **a larder toad** (`below/larder-toad`): A gray toad the size of a wagon, sitting in the biggest oven. It has eaten everything that was ever left here, and the shelves.
+- **a digger** (`below/digger`): A Serpent with a pick wired to each shoulder. Its scales are worn off down one side from going through the gap.
+- **a pool mother** (`below/pool-mother`): Something broad and pale just under the water. The rings on the surface start where it breathes.
+- **a turned guardian** (`below/turned-guardian`): A basalt serpent with a stone sword, like the ones above. It stands with its back to you. It was put here to watch the other way.
+- **an empty skin** (`below/empty-skin`): A shed skin with nobody in it, standing up. It folds where it shouldn't when it turns.
+- **a drain crawler** (`below/drain-crawler`): Something long and flat with a great many legs. It fits the pipe exactly.
+- **the Speaker** (`below/speaker`): A tall Serpent with a gold mask tied over its face. The voice comes from lower down than the mouth.
+- **a blind white crab** (`below/white-crab`): A white crab as wide as a table. It picks things up, feels them all over, and puts them on the right heap.
+- **a mask-maker** (`below/mask-maker`): A very old Serpent with a chisel held in its coils. It tilts its head at you, and starts on a new piece of wood.
+- **a cult teacher** (`below/cult-teacher`): A Serpent in a clean red robe. It speaks slowly and kindly, the way people talk to a dog.
+- **a garden walker** (`below/garden-walker`): A tall white fungus that has got up. It isn't angry. It leans over you as if you were the sun.
+- **a brass door-warden** (`below/door-warden`): A brass figure with a lizard's head, the lizard folk's own work. It stands in front of the Last Door and lets nobody near it, friend or not.
+- **a hollow sailor** (`below/hollow-sailor`): A drowned-looking man in a Black Keep coat, with his head on one side, listening. Nothing behind his eyes moves.
+- **the Coiled Saint** (`below/coiled-saint`): The oldest of them, and the first that was changed: a hundred feet of white coils with a small, wise, human face.
 - **a Black Keep soldier** (`deep-ice/soldier`): A soldier in black mail with a spear and a wool-lined helmet. The wool is there to keep out the song.
 - **a Black Guard of the Wrack** (`deep-ice/black-guard`): A tall soldier in black plate with a wreck painted on the shield. They don't talk, even to each other.
 - **a Black Keep sledger** (`deep-ice/sledger`): A big sailor in a harness, with wool in his ears and an ice axe in each hand.

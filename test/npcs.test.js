@@ -39,18 +39,19 @@ function game({ inZone = false } = {}) {
 function whereAll() {
   const out = [];
   for (const m of Object.values(S.mentors)) out.push({ name: m.name, room: S.YARD, word: m.keywords[0], zone: true });
-  for (const p of Object.values(people)) out.push({ name: p.name, room: p.room, word: p.keywords[0], onlyFor: p.onlyFor });
+  for (const p of Object.values(people)) out.push({ name: p.name, room: p.room, word: p.keywords[0], onlyFor: p.onlyFor, onlyAfter: p.onlyAfter });
   for (const [room, k] of Object.entries(SHOP_TALK)) out.push({ name: k.name, room, word: k.keywords[0], zone: room.startsWith('grey/') });
   return out;
 }
 
 test('every NPC has a description, and "look" and "examine" show it where they stand', () => {
   const npcs = allNpcs();
-  assert.equal(npcs.length, 39, '5 mentors, 21 quest people (Runa and Grusha for the deep ice; Halka, Sanna and Dov for the northern sea; Dorn and Rusk in the beast wastes; Karl at the inn; Brakka and Petr at the docks), 8 shopkeepers (Vesna the poisoner), 6 trainers; Urza once');
+  assert.equal(npcs.length, 42, '5 mentors, 24 quest people (Tessik, Issa and Ilse below the engine; Runa and Grusha for the deep ice; Halka, Sanna and Dov for the northern sea; Dorn and Rusk in the beast wastes; Karl at the inn; Brakka and Petr at the docks), 8 shopkeepers (Vesna the poisoner), 6 trainers; Urza once');
   for (const n of npcs) assert.ok(n.description && n.description.length > 40, `${n.name} has a description`);
   for (const spot of whereAll()) {
     const g = game({ inZone: spot.zone });
     if (spot.onlyFor) g.game.quests.state(g.ch).active[spot.onlyFor] = { step: 0 };
+    if (spot.onlyAfter) g.game.quests.state(g.ch).done[spot.onlyAfter] = 1;
     g.at(spot.room);
     const desc = npcs.find((n) => n.name === spot.name).description;
     const looked = plain(g.say(`look ${spot.word}`));

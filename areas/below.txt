@@ -1,0 +1,529 @@
+# Below the engine, levels 60 to 70: the shut halls under the Throat, and
+# the Serpent cult's halls under those. Claude's draft, approved by the user
+# on 15 December 2026 (design/below-draft.md). Reached on foot down from the
+# deep ice's Throat, or by basket: "travel below" from the Tally House, and
+# "travel tally" back from the Wardens' Post. The Wardens' Post is the
+# campsite; the Root is the menhir, four rooms away, and nothing lives there.
+# Nothing that attacks on sight is in, or next to, the Wardens' Post or the
+# Open Door. Pairs are 9 levels below the room, threes 14 below. There are
+# two ways down: the Counting Stair, past a band, or the Drain, past one
+# crawler; by the Drain the Last Door and the Edge can be reached without
+# meeting a band. What is behind the Last Door is never named and never seen.
+
+area: below
+name: Below the engine
+
+# ---------- The shut halls (levels 61-65) ----------
+
+room: open-door
+name: The Open Door
+light: dim
+terrain: indoors
+exits: up=deep-ice/throat, west=wardens-post, north=scratched-door
+questdone: the-shut-door | It swings a little, with no wind. | Somebody has wedged it open with a stone, so that you can get out.
+description:
+  A door as thick as a house stands open on the ramp. The bar that held it
+  lies on the floor, on the inside, where somebody put it down carefully.
+  It swings a little, with no wind.
+
+room: wardens-post
+name: The Wardens' Post
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=open-door
+questdone: the-shut-door | One of the two chairs has been empty for some time. | Both of the chairs are in use.
+description:
+  A guardroom with a hearth, a kettle and a low lintel. It was made for
+  somebody with legs. Pegs for keys run right round the walls. One of the
+  two chairs has been empty for some time. A basket hangs in a shaft in the
+  corner, on a great deal of rope.
+journey: tally
+to: deep-ice/tally-house
+description:
+  You sit in the basket and pull the rope twice. Nothing happens for long
+  enough to think about the knots. Then you go up in jerks, in the dark,
+  and somebody is counting above you. Grusha puts the shelf back.
+
+room: scratched-door
+name: The Scratched Door
+light: dim
+terrain: indoors
+exits: south=open-door, east=cold-kitchens, north=shed-gallery
+description:
+  This is the inside of a second door, scratched from floor to ceiling. The
+  scratches are old at the top and newer lower down. It stands open too.
+
+room: cold-kitchens
+name: The Cold Kitchens
+light: dim
+terrain: indoors
+exits: west=scratched-door, north=lost-camp
+description:
+  The ovens are big enough to walk into. Gray fat lies a hand deep on the
+  floor, with a wide, smooth track worn through it. The hooks over the
+  tables are all empty.
+
+room: shed-gallery
+name: The Shed Gallery
+light: dim
+terrain: indoors
+exits: south=scratched-door, west=root, east=lost-camp, north=sleepers-hall
+description:
+  Shed skins hang in a row down a long hall, each with a name cut over it,
+  oldest first. The first ones are only snakes' skins, very large. The
+  later ones have too many ribs.
+
+room: root
+name: The Root
+light: dim
+terrain: indoors
+menhir: yes
+exits: east=shed-gallery, north=drain
+description:
+  A standing stone comes down through the ceiling and goes on through the
+  floor. There's no telling how long it is. The Serpents built this room
+  round it, and then kept out of it. Your lamp burns steadily here.
+
+room: lost-camp
+name: The Lost Camp
+light: dim
+terrain: indoors
+exits: west=shed-gallery, south=cold-kitchens, north=counting-stair
+description:
+  Black Keep tents are pitched in neat rows on a stone floor, pegged with
+  nails where the pegs wouldn't go in. There are eleven beds, and only one
+  has been slept in lately. Boots stand beside the other ten.
+
+room: sleepers-hall
+name: The Sleepers' Hall
+light: dim
+terrain: indoors
+exits: south=shed-gallery, west=drain, east=counting-stair
+description:
+  Stone shelves go up into the dark on both sides, with something coiled on
+  most of them, gray with dust. Here and there a shelf is empty, and the
+  dust on it is marked.
+
+room: counting-stair
+name: The Counting Stair
+light: dim
+terrain: indoors
+exits: west=sleepers-hall, south=lost-camp, down=stairs-foot
+description:
+  It's a ramp, whatever they called it. A mark is cut in the wall for every
+  slave who went down, in fives, from here to the bottom. Nobody cut any
+  for coming up.
+
+room: drain
+name: The Drain
+light: dim
+terrain: indoors
+exits: south=root, east=sleepers-hall, down=drains-foot
+description:
+  A round stone pipe, dry, and high enough to stand up in. The draft in it
+  blows down, not up. It stops now and then, and starts again.
+
+# ---------- The cult's halls (levels 64-70) ----------
+
+room: drains-foot
+name: The Drain's Foot
+light: dim
+terrain: indoors
+exits: up=drain, east=mask-makers-row, north=hall-of-hands
+description:
+  Everything the city ever dropped has ended up here, and something has
+  sorted it: spoons with spoons, bones with bones, in heaps that go from
+  small to large.
+
+room: stairs-foot
+name: The Stair's Foot
+light: dim
+terrain: indoors
+exits: up=counting-stair, west=mask-makers-row, north=teaching-room
+description:
+  A wide landing at the bottom of the ramp. Rings are worn in the stone
+  where people stood in circles and waited. The last mark on the wall is
+  fresh.
+
+room: mask-makers-row
+name: The Mask-Makers' Row
+light: dim
+terrain: indoors
+exits: west=drains-foot, east=stairs-foot, north=quiet-street
+description:
+  Small workshops stand open on both sides. One whole wall is hung with
+  masks of human faces. They're very good. A few of them are of people who
+  look tired.
+
+room: hall-of-hands
+name: The Hall of Hands
+light: dim
+terrain: indoors
+exits: south=drains-foot, east=quiet-street, north=silted-pool
+questdone: the-shut-door | Every hook is full. | One hook at the far end is empty, and the chain on it hangs open.
+description:
+  Gloves, gauntlets and carved wooden hands hang here by the thousand, in
+  pairs. The things that live down here have none of their own. Every hook
+  is full.
+
+room: quiet-street
+name: The Quiet Street
+light: dim
+terrain: indoors
+exits: south=mask-makers-row, west=hall-of-hands, east=teaching-room, north=lightless-garden
+description:
+  A street of round doors, all closed. Your own steps come back to you a
+  moment late, and there seem to be a few too many of them.
+
+room: teaching-room
+name: The Teaching Room
+light: dim
+terrain: indoors
+exits: south=stairs-foot, west=quiet-street, north=long-table
+description:
+  Low benches stand in rows in front of a slate. They're the right height
+  for people. A brass pointer lies beside it, worn thin at the tip.
+
+room: silted-pool
+name: The Silted Pool
+light: dim
+terrain: indoors
+exits: south=hall-of-hands, east=lightless-garden
+description:
+  A wide pool of warm gray water. Rings spread across it from the middle,
+  one after another, over and over, and nothing is falling in.
+
+room: lightless-garden
+name: The Lightless Garden
+light: dim
+terrain: indoors
+exits: south=quiet-street, west=silted-pool, east=long-table, north=last-door
+description:
+  Pale things as tall as you grow here in raised beds, row after row. They
+  lean toward your lamp. When you move, they lean after you.
+
+room: long-table
+name: The Long Table
+light: dim
+terrain: indoors
+exits: south=teaching-room, west=lightless-garden
+description:
+  A table laid for two hundred runs the length of the hall. The food went
+  to stone a long time ago, plates and all. Only the places at one end have
+  been used since.
+
+room: last-door
+name: The Last Door
+light: dim
+terrain: indoors
+exits: south=lightless-garden, west=dig, east=robing-room, north=edge
+description:
+  This is the thickest door of all, with a lock for every key on the
+  wardens' pegs. It's shut. It's also warm, and the dust in front of it
+  lies in rings.
+
+room: robing-room
+name: The Robing Room
+light: dim
+terrain: indoors
+exits: west=last-door, north=listening-cell
+description:
+  Red robes hang on pegs, in all sizes, down to some that would fit a
+  child. One peg has a name over it. The name has been changed a good many
+  times.
+
+room: dig
+name: The Dig
+light: dim
+terrain: indoors
+exits: east=last-door, north=high-nest
+questdone: what-they-dig | A tunnel goes into the rock beside it, low and crooked, propped with bed frames. | Where the tunnel was there's a heap of broken stone, with the end of a bed frame sticking out.
+description:
+  Somebody was too impatient for keys. The wall here is the side of the
+  Last Door's frame. A tunnel goes into the rock beside it, low and
+  crooked, propped with bed frames. A wide round passage leads off to the
+  north.
+
+room: listening-cell
+name: The Listening Cell
+light: dim
+terrain: indoors
+exits: south=robing-room
+description:
+  A bare cell with one hole in the wall, cut in the shape of an ear. The
+  stone round it is polished where heads have rested against it.
+
+room: high-nest
+name: The High Nest
+light: dim
+terrain: indoors
+exits: south=dig
+description:
+  A dome hung with shed skins, one inside another, so old that the lowest
+  ones are dust. One great white coil fills the floor from wall to wall,
+  and something at the top of it is looking down at you.
+
+room: edge
+name: The Edge
+light: dim
+terrain: indoors
+exits: south=last-door
+questdone: what-they-dig | The dust lies in rings, and while you watch, they move out by a finger's width. | The dust lies in rings. They've stopped moving.
+description:
+  The floor stops. There's no rail, and no far side that a lamp can find.
+  The dust lies in rings, and while you watch, they move out by a finger's
+  width.
+
+# ---------- Monsters ----------
+
+monster: turned-guardian
+name: a turned guardian
+level: 61
+resists: fire
+keywords: guardian, turned, basalt, serpent, statue
+spawn: scratched-door
+description:
+  A basalt serpent with a stone sword, like the ones above. It stands with
+  its back to you. It was put here to watch the other way.
+
+monster: empty-skin
+name: an empty skin
+level: 62
+weak: fire
+keywords: skin, empty
+spawn: shed-gallery
+description:
+  A shed skin with nobody in it, standing up. It folds where it shouldn't
+  when it turns.
+
+monster: larder-toad
+name: a larder toad
+level: 58
+kind: tough
+flags: animal
+weak: frost
+keywords: toad, larder
+spawn: cold-kitchens
+description:
+  A gray toad the size of a wagon, sitting in the biggest oven. It has
+  eaten everything that was ever left here, and the shelves.
+
+monster: drain-crawler
+name: a drain crawler
+level: 63
+flags: aggressive, animal
+weak: fire
+keywords: crawler, drain
+spawn: drain
+description:
+  Something long and flat with a great many legs. It fits the pipe exactly.
+
+monster: woken-sleeper
+name: a woken sleeper
+level: 54
+flags: aggressive
+weak: frost
+keywords: sleeper, woken, serpent
+spawn: sleepers-hall x2 band 63
+description:
+  A thin Serpent in the rags of a red robe, gray with dust on one side. Its
+  eyes are open, but it isn't looking with them.
+
+monster: stair-guard
+name: a stair-guard
+level: 51
+attacks: weapon
+flags: aggressive
+keywords: guard, stair-guard, stair, serpent
+spawn: counting-stair x3 band 65
+description:
+  A Serpent in green brass mail, its spear tied to it with wire. It counts
+  under its breath when you step on the ramp.
+
+monster: white-crab
+name: a blind white crab
+level: 64
+flags: animal
+keywords: crab, blind, white
+spawn: drains-foot
+description:
+  A white crab as wide as a table. It picks things up, feels them all over,
+  and puts them on the right heap.
+
+monster: mask-maker
+name: a mask-maker
+level: 65
+attacks: weapon
+keywords: maker, mask-maker, serpent
+spawn: mask-makers-row
+description:
+  A very old Serpent with a chisel held in its coils. It tilts its head at
+  you, and starts on a new piece of wood.
+
+monster: hand-taker
+name: a hand-taker
+level: 57
+flags: aggressive
+keywords: taker, hand-taker, serpent
+spawn: hall-of-hands x2 band 66
+description:
+  A Serpent with two brass arms strapped to it, and somebody else's gloves
+  on the ends of them.
+
+monster: cult-teacher
+name: a cult teacher
+level: 66
+flags: aggressive
+keywords: teacher, cult, serpent
+spawn: teaching-room
+description:
+  A Serpent in a clean red robe. It speaks slowly and kindly, the way
+  people talk to a dog.
+
+monster: pool-mother
+name: a pool mother
+level: 61
+kind: tough
+weak: lightning
+keywords: mother, pool
+spawn: silted-pool
+description:
+  Something broad and pale just under the water. The rings on the surface
+  start where it breathes.
+
+monster: garden-walker
+name: a garden walker
+level: 67
+weak: fire
+keywords: walker, garden, fungus
+spawn: lightless-garden
+description:
+  A tall white fungus that has got up. It isn't angry. It leans over you as
+  if you were the sun.
+
+monster: feaster
+name: a feaster
+level: 54
+flags: aggressive
+keywords: feaster, serpent
+spawn: long-table x3 band 68
+description:
+  A Serpent with a napkin tied round its neck and its jaw already unhinged.
+
+monster: door-warden
+name: a brass door-warden
+level: 68
+weak: lightning
+resists: fire
+keywords: warden, door-warden, brass
+spawn: last-door
+description:
+  A brass figure with a lizard's head, the lizard folk's own work. It
+  stands in front of the Last Door and lets nobody near it, friend or not.
+
+monster: digger
+name: a digger
+level: 60
+attacks: weapon
+flags: aggressive
+keywords: digger, serpent
+spawn: dig x2 band 69
+description:
+  A Serpent with a pick wired to each shoulder. Its scales are worn off
+  down one side from going through the gap.
+
+monster: hollow-sailor
+name: a hollow sailor
+level: 69
+flags: aggressive, undead
+keywords: sailor, hollow, joss, bosun
+spawn: listening-cell
+description:
+  A drowned-looking man in a Black Keep coat, with his head on one side,
+  listening. Nothing behind his eyes moves.
+
+monster: speaker
+name: the Speaker
+level: 63
+kind: named
+weak: frost
+keywords: speaker, serpent
+loot: speakers-fang 50%
+spawn: robing-room
+description:
+  A tall Serpent with a gold mask tied over its face. The voice comes from
+  lower down than the mouth.
+
+monster: coiled-saint
+name: the Coiled Saint
+level: 70
+kind: named
+flags: huge
+weak: frost
+keywords: saint, coiled, serpent
+loot: saints-rib 50%
+spawn: high-nest
+description:
+  The oldest of them, and the first that was changed: a hundred feet of
+  white coils with a small, wise, human face.
+
+# ---------- Items ----------
+
+item: speakers-fang
+name: the Speaker's fang
+kind: weapon
+weapon: dagger
+level: 70
+quality: rare
+unique: yes
+effect: lightning
+value: 70 towers
+keywords: fang, dagger
+description:
+  A curved yellow fang as long as your forearm, set in a gold grip. It
+  buzzes faintly when you talk, and stops a moment after you do.
+
+item: saints-rib
+name: the Saint's rib
+kind: weapon
+weapon: bow
+level: 70
+quality: rare
+unique: yes
+effect: frost
+value: 70 towers
+keywords: rib, bow
+description:
+  One long white rib, strung end to end. It was never alive in any way you
+  would recognize. Frost grows along the string when you draw it.
+
+item: wardens-ring
+name: the warden's ring
+kind: armour
+slot: finger
+armour: 0
+level: 65
+quality: rare
+unique: yes
+bonus: spi +6
+value: 33 towers
+keywords: ring, warden
+description:
+  A plain green ring, made wide for a lizard's finger and worn thin on one
+  side by a very long watch.
+
+item: downward-compass
+name: a compass that points down
+kind: armour
+slot: trinket
+armour: 0
+level: 70
+quality: rare
+unique: yes
+bonus: hea +6
+value: 35 towers
+keywords: compass
+description:
+  A brass ship's compass with the wreck of the Black Keep on the lid. Hold
+  it any way you like, and the needle points at the floor.

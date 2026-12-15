@@ -7,7 +7,8 @@
 // people: who can be talked to ("talk <name>"). Each stands in one room.
 //   name, keywords, room, here (shown with "look"), greet (said before an
 //   offer), nothing (said when there's no work). onlyFor: a quest id; the
-//   person is only there for characters on that quest. hereDone: { quest,
+//   person is only there for characters on that quest. onlyAfter: a quest id;
+//   only there for characters who have finished it (Issa). hereDone: { quest,
 //   text }: shown instead of "here" once you've finished that quest;
 //   doneGreet and doneDescription work the same way.
 //
@@ -29,7 +30,8 @@
 //       giver takes them when you hand the quest in.
 //   { type: 'go', room: 'area/id' }  get there.
 //   { type: 'talk', person: id }  "talk" to that person.
-//   { type: 'task', room, hint, and any of: fight: { monster },
+//   { type: 'task', room, hint, and any of: fight: { monster, and optionally
+//       count (how many to kill; 1 if left out) and text (said when it's done) },
 //       sneak: text, talk: text, pray: text, study: { read: [words], text } }
 //       solved the grey zone's ways: kill, sneak, say, pray or read.
 //       blocks: { dir, text } (optional) stops you going that way while
@@ -254,6 +256,38 @@ module.exports = {
       description: 'A young dwarf acolyte of Krakatal in a scorched apron, one ankle bound in a torn sleeve. A clay coal-pot sits beside Dusa, gone cold.',
       greet: 'Dusa looks up.',
       nothing: '"The altar," Dusa says. "It has to be lit."',
+    },
+
+    // ---------- Below the engine (levels 60 to 70; approved 15 December 2026, design/below-draft.md) ----------
+    tessik: {
+      name: 'Tessik',
+      keywords: ['tessik', 'warden', 'lizard'],
+      room: 'below/wardens-post',
+      here: 'Tessik is here, sitting where he can see the door.',
+      description: 'An old lizard man in a cloak of faded green, with a ring of keys too big for any lock you\'ve seen. One of the hooks on his belt is empty.',
+      greet: '"Sit," says Tessik. "There is tea. My people were never slaves here. We were asked to hold the keys. My family has sat in this chair since the doors were shut, and it is I who was asleep in it."',
+      doneGreet: { quest: 'the-shut-door', text: '"Sit," says Tessik. "There is tea, and there are two of us to make it. I have not slept since. Issa says that is not the lesson."' },
+      nothing: '"Nothing today," says Tessik. "Beyond the digging there is a nest. She was their holy one. My mothers\' mothers could not kill her, and there were forty of them. Take friends, or leave her her skins."',
+    },
+    issa: {
+      name: 'Issa',
+      keywords: ['issa', 'sister'],
+      room: 'below/wardens-post',
+      onlyAfter: 'the-shut-door',
+      here: 'Issa is here, in the other chair, with her hand round a cup.',
+      description: 'A lizard woman, younger than her brother and a good deal thinner. There\'s a raw ring round one wrist. She watches the door, and now and then she watches him watch it.',
+      greet: 'Issa lifts her cup to you.',
+      nothing: 'Issa lifts her cup to you. "I lifted the bar," she says. "They held my wrist, but it was my hand. I will tell you about it some day. Not today."',
+    },
+    ilse: {
+      name: 'Ilse Varga',
+      keywords: ['ilse', 'varga', 'surgeon'],
+      room: 'below/lost-camp',
+      here: 'Ilse Varga is here, with her back against the last tent.',
+      description: 'A thin woman with cropped gray hair and a Black Keep coat worn inside out. She has wool in her ears and candle wax over the wool.',
+      greet: 'Ilse Varga watches your mouth. "Say it slowly," she says. "I was their surgeon. I sewed collars on people, and I told myself somebody worse would do it if I didn\'t. Ten of us walked into that wall of robes, one after another, smiling. I\'d put wax in."',
+      doneGreet: { quest: 'what-they-dig', text: 'Ilse Varga watches your mouth. "It hasn\'t knocked again," she says. "I put my hand on the floor, most nights, to make sure."' },
+      nothing: '"Nothing today," says Ilse. "Eat something. Sleep up at the warden\'s fire, not here. The beds are free, but I wouldn\'t."',
     },
   },
 
@@ -939,6 +973,111 @@ module.exports = {
       ],
       handIn: 'Grusha takes the wool out of one ear, and then the other. "It isn\'t dead," she says. "Listen. It\'s breathing. But it\'s asleep, and they\'ll be years finding that pin." She unbuckles her lucky goggles. "Saved my eyes twice. Not the eyebrows."',
       reward: { coins: 2600, xp: 15000, items: ['deep-ice/grushas-goggles'] },
+    },
+
+    // ---------- Below the engine (levels 60 to 70; approved 15 December 2026) ----------
+    'back-to-bed': {
+      giver: 'tessik',
+      title: 'Back to Bed',
+      daily: true,
+      level: 63,
+      offer: '"The sleepers are waking two at a time. Put two of them back. Not gently."',
+      accept: '"Do not let them talk to you. They have had a long time to think about what to say."',
+      steps: [
+        { type: 'kill', monster: 'below/woken-sleeper', count: 2, journal: 'Kill the 2 woken sleepers in the Sleepers\' Hall (north of the Shed Gallery).' },
+      ],
+      handIn: '"Good. Two more will wake tomorrow. There are a great many shelves."',
+      reward: { coins: 60, xp: 300 },
+    },
+    'the-shut-door': {
+      giver: 'tessik',
+      title: 'The Shut Door',
+      level: 66,
+      offer: '"That door was barred on this side, and only a warden\'s hand can lift the bar. Mine did not. My sister Issa had the watch before mine, and she is not here. Find out whose hand it was."',
+      accept: '"Look at the second door. They tried that one first."',
+      steps: [
+        {
+          type: 'task',
+          room: 'below/scratched-door',
+          journal: 'Look at the second door: the Scratched Door, north of the Open Door.',
+          hint: 'A stone guardian stands with its back to you, facing a door covered in scratches. You could fight it, sneak past, pray, or read the scratches.',
+          fight: { monster: 'below/turned-guardian' },
+          sneak: 'You go round it on the side it isn\'t watching. On the floor by the door there\'s a lizard\'s claw mark in the dust, and beside it a long smooth track, close, like somebody holding an arm.',
+          pray: 'You pray. The dust lifts off the floor and settles again, and for a moment there are tracks in it: two clawed feet, walking, and something long on each side of them.',
+          study: { read: ['scratches', 'scratch', 'door'], shows: 'scratches', text: 'Thousands of them, low down, made by teeth. They had no hands to work the bar with. Then, at the height of a shoulder, there\'s one clean print of a palm with four claws.' },
+          done: '(The cult had no hands, so they took a warden. Issa was led away, deeper in.)',
+        },
+        {
+          type: 'task',
+          room: 'below/hall-of-hands',
+          journal: 'Find Issa, deeper in: the Hall of Hands, north of the Drain\'s Foot. The Counting Stair goes down from north of the Lost Camp. The Drain, north of the Root, is a quieter way down.',
+          hint: 'Two hand-takers move along the wall of gloves. At the far end a lizard woman is chained to a hook by one wrist. A price list is nailed up beside her. You could fight them, sneak in, pray, or read the price list.',
+          fight: { monster: 'below/hand-taker', count: 2, text: 'The key is on the second one\'s belt. Issa takes it from you and does the lock herself.' },
+          sneak: 'You hang your gloves on a hook and walk along the wall as if you\'d always worked there. Issa doesn\'t even look surprised. She holds out her wrist.',
+          pray: 'You pray, and every glove on the wall makes a fist. The hand-takers bolt. Issa laughs until she has to sit down.',
+          study: { read: ['price list', 'list', 'price', 'prices'], shows: 'price list', text: 'It says what each hand is good for, and who may borrow it. You read out, loudly, that this one is wanted at the door. They unchain her and give her to you.' },
+          done: '(Issa is free. She knows the way home.)',
+        },
+      ],
+      handIn: 'Issa is in the other chair. She has her hand round a cup and is not saying anything, and neither is he. After a while Tessik takes the ring off his own finger. "I was asleep in the chair," he says. "You were not. Take this, and wake me if you see me nodding."',
+      reward: { coins: 2900, xp: 16800, items: ['below/wardens-ring'] },
+    },
+    'rest-bosun': {
+      giver: 'ilse',
+      title: 'Rest, Bosun',
+      daily: true,
+      level: 69,
+      offer: '"Joss was our bosun. He\'s in a cell past the robes, and he\'s still standing up. He gets up again every time. Put him down for me."',
+      accept: '"He used to whistle. If he\'s whistling, don\'t listen to the tune."',
+      steps: [
+        { type: 'kill', monster: 'below/hollow-sailor', count: 1, journal: 'Kill the hollow sailor in the Listening Cell (north of the Robing Room, which is east of the Last Door).' },
+      ],
+      handIn: '"Thank you. He\'ll be up tomorrow. I\'d like him to have the night."',
+      reward: { coins: 140, xp: 700 },
+    },
+    'what-they-dig': {
+      giver: 'ilse',
+      title: 'What They Dig',
+      level: 69,
+      offer: '"They wake people up and walk them down here, and then you hear picks. I want to know what they\'re digging for, and I want it stopped. I know how that sounds, from me."',
+      accept: '"Start at the school. They teach everybody the same lesson."',
+      steps: [
+        {
+          type: 'task',
+          room: 'below/teaching-room',
+          journal: 'Find out what they\'re digging for: the Teaching Room, north of the Stair\'s Foot.',
+          hint: 'A teacher in a red robe points at a slate, and at empty benches. You could fight it, sneak in, pray, or read the slate.',
+          fight: { monster: 'below/cult-teacher' },
+          sneak: 'You sit down on the back bench. The teacher nods, pleased, and goes through the whole lesson again for you.',
+          pray: 'You pray. The teacher stops, and looks at the slate as if it had never read it before. Then it wipes it clean, very carefully, and goes on wiping. You\'d already seen enough.',
+          study: { read: ['slate', 'pictures', 'picture', 'lesson'], shows: 'slate', text: 'There are five pictures. A door. A wall beside the door. A pick. A hole. The last one isn\'t a picture. Somebody has rubbed it out with a thumb, again and again, every day.' },
+          done: '(They\'re being taught to dig round the Last Door.)',
+        },
+        {
+          type: 'task',
+          room: 'below/robing-room',
+          journal: 'Find out how far they\'ve got: the Robing Room, east of the Last Door. The Last Door is north of the Lightless Garden.',
+          hint: 'The Speaker is dressing for something. A roll of days hangs by the door with most of them crossed off. You could fight it, sneak in, pray, or read the roll.',
+          fight: { monster: 'below/speaker' },
+          sneak: 'You put on a red robe and stand in the row with the others. The Speaker counts you, twice, and gets a different number.',
+          pray: 'You pray. The Speaker answers you, in your own voice, half a word ahead. You stop. It can\'t. It\'s still praying when you leave.',
+          study: { read: ['roll', 'roll of days', 'days', 'day'], shows: 'roll of days', text: 'Every day is crossed off but two. Beside the last one, in a small neat hand, it says: "Open. Bring lamps. It has never seen us."' },
+          done: '(They\'ll be through in two days.)',
+        },
+        {
+          type: 'task',
+          room: 'below/dig',
+          journal: 'Bring the tunnel down: the Dig, west of the Last Door. Then go back to Ilse.',
+          hint: 'Two diggers swing their picks at the end of a low tunnel. Black Keep powder kegs, taken from the camp, are stacked by a prop. A label is tied to the top one. You could fight them, sneak in, pray, or read the label.',
+          fight: { monster: 'below/digger', count: 2, text: 'You light what Ilse gave you and walk, not run. The tunnel comes down behind you.' },
+          sneak: 'You crawl in behind the kegs and set the fuse in the dark by feel. The picks never miss a stroke.',
+          pray: 'You pray. The diggers put their picks down and go home, in step. The prop you were leaning on begins to creak.',
+          study: { read: ['label', 'kegs', 'keg'], shows: 'label', text: 'In Ilse\'s writing: "Wet. Do not use." The diggers can\'t read it. You look underneath, where the dry ones are.' },
+          done: '(The tunnel is down. On the far side of it, something stops. Then it knocks, once.)',
+        },
+      ],
+      handIn: 'Ilse watches your mouth the whole way through. At the knock she shuts her eyes. "It\'s polite," she says. "I hadn\'t expected it to be polite." She gives you a compass. "Ours. It stopped pointing north the day we came in. You\'ll want to know which way that is."',
+      reward: { coins: 3100, xp: 17600, items: ['below/downward-compass'] },
     },
   },
 };

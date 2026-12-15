@@ -795,3 +795,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `server/combat.js`, `server/combat-rules.js`, `server/class-data.js`.
   Claude's choices while building, and the group measurements, are in
   notes 7.12. Tests in `test/level-65.test.js`.
+- **Levels 60 to 70, half B: below the engine** (15 December 2026,
+  `areas/below.txt`, the user: "commit, then build half B"): 25 rooms, 10
+  in the shut halls and 15 in the cult's halls under them, 18 monsters
+  (five bands, the Speaker, the Coiled Saint), four rare items, the way
+  down from the Throat and Grusha's basket ("travel below" from the Tally
+  House, "travel tally" back), and Tessik's and Ilse Varga's four quests
+  (`quest-script.js`). Two new things quests can do: a task's `fight` can
+  have a `count`, so both of a pair must fall before the step is done (the
+  Hall of Hands, the Dig), and a person can be `onlyAfter` a quest, there
+  only for those who have finished it (Issa). Claude's additions while
+  building are listed in notes 7.12. Tests in `test/below.test.js`.

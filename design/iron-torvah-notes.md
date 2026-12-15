@@ -2690,3 +2690,26 @@ The user played the start zone and reported, in their words:
     against one 3 above, about the same against bands, and a little worse
     against the Saint (28 -> 23% with a rogue), where the Power is better
     kept for Mend. Bear the wound: no measurable change.
+- **Half B built** (15 December 2026; the user: "commit, then build half
+  B"). Claude's additions while building, for the user to see or change:
+  - The full room texts, grown from the draft's one-line descriptions, and
+    the descriptions of the four rare items.
+  - The basket ride back up ("travel tally").
+  - Issa can be looked at and talked to once The Shut Door is finished. She
+    says: "I lifted the bar. They held my wrist, but it was my hand. I will
+    tell you about it some day. Not today." The draft only had her sitting
+    there.
+  - What Tessik says after The Shut Door and Ilse after What They Dig, and
+    Ilse's "nothing today" line.
+  - "says Tessik" and "watches your mouth" around their approved words.
+  - The journal lines, which say where each step is.
+  - Values of the rare items: the two weapons 70 gold towers each, the ring
+    33, the compass 35, carrying on from the deep ice's.
+  - In the two steps the draft wrote as "kill the two", both must fall. The
+    Hall of Collars in the deep ice still needs only one, as built.
+- **Walked in the browser** (15 December 2026, desktop size, a throwaway
+  character with far more Hits than a real one): the basket down; The Shut
+  Door from start to finish, reading at each step; What They Dig up to the
+  knock (the hand-in is checked by the tests); a fight in the Drain; a look
+  at the Coiled Saint; the diggers attacking once the step was done. So it
+  says nothing about how hard the region is: that's from the measurements.

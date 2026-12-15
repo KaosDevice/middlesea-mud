@@ -29,6 +29,7 @@ function validate(script, world) {
     if (!p.name || !Array.isArray(p.keywords) || !p.keywords.length) errors.push(`Person "${id}" needs a name and keywords.`);
     if (!rooms[p.room]) errors.push(`Person "${id}" stands in "${p.room}", which isn't a room.`);
     if (p.onlyFor && !(script.quests || {})[p.onlyFor]) errors.push(`Person "${id}" is only there for quest "${p.onlyFor}", which doesn't exist.`);
+    if (p.onlyAfter && !(script.quests || {})[p.onlyAfter]) errors.push(`Person "${id}" is only there after quest "${p.onlyAfter}", which doesn't exist.`);
     for (const f of ['hereDone', 'doneGreet', 'doneDescription']) {
       if (p[f] && (!p[f].text || !(script.quests || {})[p[f].quest])) errors.push(`Person "${id}": "${f}" needs text and a quest that exists.`);
     }
@@ -93,11 +94,13 @@ class Quests {
   // ---------- Looking ----------
 
   // People in a room. Someone with "onlyFor" is only there for characters
-  // on that quest (Dusa, waiting below the Serpent Stones).
+  // on that quest (Dusa, waiting below the Serpent Stones); with
+  // "onlyAfter", once they've finished it (Issa, back at her post).
   peopleIn(roomId, ch = null) {
     return Object.entries(this.script.people)
       .filter(([, p]) => p.room === roomId)
-      .filter(([, p]) => !p.onlyFor || (ch && this.state(ch).active[p.onlyFor]));
+      .filter(([, p]) => !p.onlyFor || (ch && this.state(ch).active[p.onlyFor]))
+      .filter(([, p]) => !p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]));
   }
 
   // The step you're on in a quest, or null once it's time to go back.
@@ -287,6 +290,10 @@ class Quests {
         if (a.n >= s.count) this.advance(player, id);
         else { player.send(`(${this.quest(id).title}: ${a.n} of ${s.count}.)`); this.game.save(player); }
       } else if (s.type === 'task' && s.fight && s.fight.monster === monster.template && s.room === ch.room) {
+        // "count": all of a band, not only the first (the Hall of Hands).
+        const a = this.state(ch).active[id];
+        a.n = (a.n || 0) + 1;
+        if (a.n < (s.fight.count || 1)) { player.send(`(${this.quest(id).title}: ${a.n} of ${s.fight.count}.)`); this.game.save(player); continue; }
         if (s.fight.text) player.send(s.fight.text);
         this.advance(player, id);
       }

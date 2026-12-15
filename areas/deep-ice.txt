@@ -9,7 +9,9 @@
 # Pairs are 8 levels below the room, threes 13 below. There are two ways
 # down: the Melted Dome, through the Black Keep, or the Fallen Roof, past
 # the menhir, which reaches the Hall of Collars without meeting a band.
-# Who or what started the engine, and what is below it, is never said.
+# Who or what started the engine is never said here. One door down the
+# Throat leads on to below.txt, and so does the basket in the Tally House
+# ("travel below").
 
 area: deep-ice
 name: The deep ice
@@ -186,6 +188,13 @@ description:
   Stone shelves hold brass plates by the thousand, each one cut with a
   name, a weight and a price. Somebody has pushed a few of the shelves
   together to make a corner that can't be seen from the door.
+journey: below
+to: below/wardens-post
+description:
+  Grusha moves a shelf. There's a shaft behind it, and a basket, and a
+  great deal of rope. "Plates went down, food came up," she says. "I've
+  greased it. Don't look at the knots." It's a long way, and dark, and you
+  can hear her counting.
 
 room: cistern
 name: The Cistern
@@ -274,13 +283,13 @@ room: throat
 name: The Throat
 light: dim
 terrain: indoors
-exits: south=engine-hall
+exits: south=engine-hall, down=below/open-door
 questdone: the-long-song | The song comes out of it, so low that you feel it more than hear it. | Only a hum comes out of it now, like breathing.
 description:
   A round shaft goes down with no bottom to it. The song comes out of it,
   so low that you feel it more than hear it. A ramp winds down the wall,
-  past doors. All of them are shut, and none of them has a handle on this
-  side.
+  past doors. All of them are shut but one, and that one was opened from
+  the inside.
 
 # ---------- Monsters ----------
 
