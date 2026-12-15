@@ -2597,3 +2597,23 @@ The user played the start zone and reported, in their words:
   characters): all eight skills learned; seven used in fights, Steady hand
   only looked up. Verdict was cast, but the boss missed every blow, so its
   damage back is only checked by the tests.
+- **Half B built** (15 December 2026; the user: "commit, then build half
+  B"). Claude's additions while building, for the user to see or change:
+  - The full room texts, grown from the draft's one-line descriptions, and
+    the descriptions of the four rare items.
+  - A third dog team at the Sled Landing, and the ride back ("travel sea").
+  - Grusha's whisper and Runa's pulled-out wool around their approved
+    words; Runa's "nothing today" line, which points at the black stone.
+  - After The Walkers: Runa sews a very small hat and has nothing tied to
+    her spike; the newest footprints have filled with snow; ten collars lie
+    open in the Hall. After The Long Song: the wheels stand still, the
+    Throat only hums, and Grusha says she's staying until she's sure.
+  - The journal lines, which say where each step is.
+- **Walked in the browser** (15 December 2026, desktop size, a throwaway
+  character): the sled out (the ride back is checked by the tests); The
+  Walkers from start to finish; The
+  Long Song up to the engine (the hand-in is checked by the tests); a fight
+  at the Fallen Roof; a death in the Long March, waking at the Black Tooth.
+- **Seen on the way, not changed:** "look" at a monster judges it by level
+  only, so the First Overseer "would be a fair fight" at 60, and so do
+  other named ones, though nobody beats it alone.

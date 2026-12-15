@@ -67,7 +67,7 @@ test('the area: a shut door on the Headland at level 16, the adventures behind i
   assert.deepEqual([t('expedition-leader').name, t('expedition-leader').level, t('expedition-leader').kind], ['the scaled expedition leader', 17, 'named']);
   assert.deepEqual([t('scaled-guard').level, t('scaled-guard').kind, t('scaled-guard').flags], [16, 'ordinary', ['aggressive']]);
   assert.deepEqual([t('scaled-ritualist').level, t('scaled-ritualist').kind, t('scaled-ritualist').attacks, t('scaled-ritualist').slows], [16, 'named', 'spirit', true]);
-  assert.ok(!w.game.combat.slots.some((s) => s.template.includes('expedition') || s.template.includes('ritualist') || s.template.includes('guard')), 'none of them spawns on its own');
+  assert.ok(!w.game.combat.slots.some((s) => s.template.startsWith('fallen-coast/') && /expedition|ritualist|guard/.test(s.template)), 'none of them spawns on its own');
 });
 
 test('under 16: barricaded, any time; "look door" shows it wedged shut', () => {

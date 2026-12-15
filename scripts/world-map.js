@@ -6,7 +6,7 @@ const path=require('path');const P=path.join(__dirname,'..')+path.sep;const fs=r
 const {loadWorld}=require(P+'server/areas');const {layoutWorld,exitsOf,floorName}=require(P+'server/map');
 const w=loadWorld(P+'areas',require(P+'server/config').START_ROOM);if(w.errors.length)throw Error('area errors');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const BANDS=[['1-4',1,'#bfe3b4','#14260f'],['5-9',5,'#f3e27c','#2b2503'],['10-14',10,'#f8bd62','#2e1b00'],['15-19',15,'#ee8552','#2b0d00'],['20-29',20,'#c9406f','#fff'],['30-39',30,'#6f3a9c','#fff'],['40-50',40,'#1d3f8f','#fff']];
+const BANDS=[['1-4',1,'#bfe3b4','#14260f'],['5-9',5,'#f3e27c','#2b2503'],['10-14',10,'#f8bd62','#2e1b00'],['15-19',15,'#ee8552','#2b0d00'],['20-29',20,'#c9406f','#fff'],['30-39',30,'#6f3a9c','#fff'],['40-49',40,'#1d3f8f','#fff'],['50-60',50,'#0c6b5e','#fff']];
 const SAFE=['safe',0,'#eceae4','#26251f'];
 const band=l=>l?[...BANDS].reverse().find(b=>l>=b[1]):SAFE;
 // What's in each room: {lo,hi,named,notes}
@@ -18,8 +18,8 @@ for(const s of w.spawns){const m=w.monsters[s.monster];const l=s.band||m.level;
 for(const r of Object.values(w.rooms)){if(r.wanders){add(r.id,r.wanders.min,'','wanderers');add(r.id,r.wanders.max);}
   if(r.door)for(const a of r.door.adventures)for(const x of a.monsters){if(x.pool){add(x.room,x.min);add(x.room,x.max);}for(const f of x.fixed||[]){const m=w.monsters[f.id];add(x.room,m.level,m.kind);}}}
 const rng=ls=>{if(!ls.length)return '';const a=Math.min(...ls),b=Math.max(...ls);return a===b?`${a}`:`${a}-${b}`;};
-const ORDER=['grey','west-square','west-road','near-tundra','fallen-coast','old-mines','tribe-lands','beast-wastes','northern-sea'];
-const SUG={grey:'1-5','west-square':'city',  'west-road':'5-10','near-tundra':'10-15','fallen-coast':'10-18','old-mines':'15-25','tribe-lands':'20-30','beast-wastes':'30-40','northern-sea':'40-50'};
+const ORDER=['grey','west-square','west-road','near-tundra','fallen-coast','old-mines','tribe-lands','beast-wastes','northern-sea','deep-ice'];
+const SUG={grey:'1-5','west-square':'city',  'west-road':'5-10','near-tundra':'10-15','fallen-coast':'10-18','old-mines':'15-25','tribe-lands':'20-30','beast-wastes':'30-40','northern-sea':'40-50','deep-ice':'50-60'};
 const lay=layoutWorld(w.rooms);const areaName=a=>Object.values(w.rooms).find(r=>r.area===a).areaName;
 const BW=152,BH=88,GX=182,GY=116;
 const wrap=(t,n)=>{const o=[''];for(const x of t.split(' ')){if((o.at(-1)+' '+x).trim().length>n&&o.at(-1))o.push(x);else o[o.length-1]=(o.at(-1)+' '+x).trim();}return o;};
@@ -50,22 +50,22 @@ const sections=ORDER.map(a=>{const zs=[...new Set(Object.values(lay[a]).map(p=>p
   const all=Object.keys(lay[a]).flatMap(i=>info[i].ls);
   return `<section id="${a}"><h2>${esc(areaName(a))}</h2><p>${a==='west-square'?'Safe streets, with level '+rng(all)+' monsters in the cellars and under the docks.':`Made for levels ${SUG[a]}. Monsters are level ${rng(all)}.`} ${Object.keys(lay[a]).length} rooms.</p>${zs.map(z=>floorSvg(a,z)).join('')}</section>`;}).join('');
 // Overview: hand placed, west to the left.
-const N={grey:[900,50],'west-square':[900,215],'west-road':[620,215],'near-tundra':[340,215],'tribe-lands':[340,50],'fallen-coast':[620,390],lighthouse:[340,390],'old-mines':[1190,50],'beast-wastes':[1190,390],'northern-sea':[60,50]};
-const nb={grey:1,'west-square':0,'west-road':5,'near-tundra':10,'fallen-coast':10,lighthouse:15,'old-mines':15,'tribe-lands':20,'beast-wastes':30,'northern-sea':40};
+const N={grey:[900,50],'west-square':[900,215],'west-road':[620,215],'near-tundra':[340,215],'tribe-lands':[340,50],'fallen-coast':[620,390],lighthouse:[340,390],'old-mines':[1190,50],'beast-wastes':[1190,390],'northern-sea':[60,50],'deep-ice':[60,-110]};
+const nb={grey:1,'west-square':0,'west-road':5,'near-tundra':10,'fallen-coast':10,lighthouse:15,'old-mines':15,'tribe-lands':20,'beast-wastes':30,'northern-sea':40,'deep-ice':50};
 const label={'west-square':['Iron Torvah','the city: safe streets','cellar rats 7, docks 7-10'],lighthouse:['The lighthouse','door opens at level 16','monsters 16-18']};
-const E=[['grey','west-square','through the fog, one way',1],['west-square','west-road','West Gate'],['west-road','near-tundra','travel tundra'],['near-tundra','tribe-lands','travel tribes'],['west-road','fallen-coast','southwest from the Serpent Stones'],['fallen-coast','lighthouse','enter'],['west-square','old-mines','Gate Lane, north'],['west-square','beast-wastes','guards\' rope, east wall'],['old-mines','beast-wastes','the Beast Tunnel'],['tribe-lands','northern-sea','travel sea']];
+const E=[['grey','west-square','through the fog, one way',1],['west-square','west-road','West Gate'],['west-road','near-tundra','travel tundra'],['near-tundra','tribe-lands','travel tribes'],['west-road','fallen-coast','southwest from the Serpent Stones'],['fallen-coast','lighthouse','enter'],['west-square','old-mines','Gate Lane, north'],['west-square','beast-wastes','guards\' rope, east wall'],['old-mines','beast-wastes','the Beast Tunnel'],['tribe-lands','northern-sea','travel sea'],['northern-sea','deep-ice','travel ice, or north']];
 const OW=196,OH=76;
 const edge=([a,b,t,one])=>{let [x1,y1]=N[a],[x2,y2]=N[b];const dx=x2-x1,dy=y2-y1;const cut=(x,y,s)=>{const k=Math.min(dx?(OW/2+5)/Math.abs(dx):9,dy?(OH/2+5)/Math.abs(dy):9);return[x+s*dx*k,y+s*dy*k]};
   const [p,q]=cut(x1,y1,1),[r,s]=cut(x2,y2,-1);const mx=(p+r)/2,my=(q+s)/2;const vert=Math.abs(dx)<5;
   const words=wrap(t,vert?40:dy?20:11);
   const bg=words.map((o,i)=>`<text x="${one?mx-8:vert?mx+8:dy?mx-8:mx}" y="${vert?my+4+i*14:(dy>0?my+18:my-6-(words.length-1)*14)+i*14}" class="el"${vert&&!one?' style="text-anchor:start"':one||(dy&&!vert)?' style="text-anchor:end"':''}>${esc(o)}</text>`).join('');
   return `<path d="M${p} ${q}L${r} ${s}" marker-end="url(#a)"${one?'':' marker-start="url(#a)"'}/>${bg}`;};
-const over=`<svg viewBox="-50 0 1350 450" role="img" aria-label="How the areas connect, coloured by level"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="o">${E.map(edge).join('')}</g>${Object.entries(N).map(([k,[x,y]])=>{const b=band(nb[k]);const l=label[k]||[areaName(k),`levels ${SUG[k]}`,`${Object.keys(lay[k]).length} rooms`];
+const over=`<svg viewBox="-50 -160 1350 610" role="img" aria-label="How the areas connect, coloured by level"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="o">${E.map(edge).join('')}</g>${Object.entries(N).map(([k,[x,y]])=>{const b=band(nb[k]);const l=label[k]||[areaName(k),`levels ${SUG[k]}`,`${Object.keys(lay[k]).length} rooms`];
  return `<a href="#${k==='lighthouse'?'fallen-coast':k}"><g fill="${b[3]}"><rect x="${x-OW/2}" y="${y-OH/2}" width="${OW}" height="${OH}" rx="8" fill="${b[2]}"/><text x="${x}" y="${y-13}" class="on">${esc(l[0])}</text><text x="${x}" y="${y+7}" class="ot">${esc(l[1])}</text><text x="${x}" y="${y+25}" class="ot">${esc(l[2])}</text></g></a>`}).join('')}</svg>`;
 const css=`:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#191816);--ink:light-dark(#22211d,#ecebe6);--line:light-dark(#77756d,#98958a)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:24px 20px 60px}h1{font-size:34px;line-height:1.1;margin:0 0 6px}h2{font-size:24px;margin:44px 0 4px}p{margin:0 0 10px;max-width:75ch}.key{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.key span{padding:4px 12px;border-radius:5px;font-size:14px;font-weight:600}.scroll{overflow-x:auto;padding-bottom:6px}figure{margin:10px 0 20px}figcaption{font-weight:600;font-size:14px;margin-bottom:6px}svg{display:block}section svg{max-width:100%;min-width:min(100%,var(--m,0px));height:auto}.ov svg{width:100%;min-width:980px;height:auto}text{text-anchor:middle;font-family:inherit}.n{font-size:12.5px;font-weight:650}.t{font-size:11px;font-weight:600}.w{font-size:10.5px;font-style:italic}.e line{stroke:var(--line);stroke-width:2}.o path{stroke:var(--line);stroke-width:2;fill:none}.o .el{font-size:13px;fill:var(--ink)}marker path{fill:var(--line)!important;stroke:none!important}.on{font-size:17px;font-weight:700}.ot{font-size:13px}@media print{section{break-inside:avoid}}`;
 fs.writeFileSync(P+'design/world-map.html',`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Iron Torvah area map</title><style>${css}</style></head><body><main>
-<h1>Iron Torvah area map</h1><p>Every area players can reach, colored by monster level. Click an area to jump to its rooms. Nothing is built above level 50 yet. The hidden GM test area is left out.</p>
+<h1>Iron Torvah area map</h1><p>Every area players can reach, colored by monster level. Click an area to jump to its rooms. Nothing is built above level 60 yet. The hidden GM test area is left out.</p>
 <div class="key">${[SAFE,...BANDS].map(b=>`<span style="background:${b[2]};color:${b[3]}">${b[0]==='safe'?'No monsters':'Level '+b[0]}</span>`).join('')}</div>
 <div class="scroll ov">${over}</div>
 <p>In the room maps below, a room takes the color of its toughest monster. ★ marks a named monster. Italic words are ways to another floor or area.</p>

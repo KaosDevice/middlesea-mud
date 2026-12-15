@@ -19,6 +19,7 @@ const BLADE = 'fallen-coast/storm-blade';
 const LENS = 'fallen-coast/brass-lens';
 const UNIQUE = [
   'beast-wastes/captains-ring', 'beast-wastes/ghorrak-axe', 'beast-wastes/wall-cloak',
+  'deep-ice/grushas-goggles', 'deep-ice/overseers-rod', 'deep-ice/runas-rope-belt', 'deep-ice/tholes-black-staff',
   'fallen-coast/brass-lens', 'fallen-coast/coral-trident', 'fallen-coast/storm-blade', 'fallen-coast/tooth-necklace',
   'near-tundra/ivory-charm', 'near-tundra/spirit-post-charm',
   'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',
@@ -50,7 +51,7 @@ function world(dataDir = tempDir()) {
   return { ...made, inv, fumbles, join, dataDir };
 }
 
-test('the 20 named items are unique, and nothing else is', () => {
+test('the 24 named items are unique, and nothing else is', () => {
   const t = world().inv.templates;
   assert.deepEqual(Object.keys(t).filter((id) => t[id].unique).sort(), UNIQUE);
 });

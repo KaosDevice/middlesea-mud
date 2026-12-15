@@ -41,8 +41,9 @@ packages.
   friends are built. Levels 40 to 50 (`design/northern-sea-draft.md`,
   notes 7.10) are approved, and both halves are built. **Levels 50 to 60
   (`design/deep-ice-draft.md`, notes 7.11) are approved, with all five
-  recommendations. Half A (the rules) is built, tested and tried in
-  the browser; half B (the region) is next.**
+  recommendations, and both halves are built.** Nothing further is
+  agreed for above 60: what started the engine and what lies below it is
+  for the user to decide.
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -146,6 +147,7 @@ there too.
 - Levels 40 to 50, half A: cap 50, gear tiers 45 and 50, the level 45 skills (`test/level-45.test.js`)
 - Levels 40 to 50, half B: the northern sea (`test/northern-sea.test.js`)
 - Levels 50 to 60, half A: cap 60, gear tiers 55 and 60, the level 55 skills (`test/level-55.test.js`)
+- Levels 50 to 60, half B: the deep ice (`test/deep-ice.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items
@@ -426,7 +428,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 713
+- `test/`: one file per step or piece (named in its index line above), 747
   tests in 73 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`

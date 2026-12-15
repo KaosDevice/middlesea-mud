@@ -516,13 +516,16 @@ class Inventory {
     const ch = player.character;
     this.setUp(ch);
     if (!word) return player.send('Examine what?');
-    const item = this.findIn(ch.inventory, word)
+    const npc = this.game.npcs && this.game.npcs.find(player, word);
+    const m = this.game.combat.find(ch.room, word);
+    let item = this.findIn(ch.inventory, word)
       || this.findIn(this.equipped(ch).map(([, i]) => i), word)
       || this.findIn(this.floor.get(ch.room) || [], word);
+    // "look runa" means Runa, if she's here, and not Runa's rope belt.
+    const owner = `${word.trim().toLowerCase()}'s`;
+    if (item && (npc || m) && this.t(item) && this.t(item).name.toLowerCase().split(/\s+/).includes(owner)) item = null;
     if (!item) {
-      const npc = this.game.npcs && this.game.npcs.find(player, word);
       if (npc) return player.send(this.game.npcs.describe(npc, player));
-      const m = this.game.combat.find(ch.room, word);
       if (m) return player.send(this.game.combat.describe(player, m));
       return player.send(`You don't see "${word}" here.`);
     }

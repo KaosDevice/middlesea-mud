@@ -7,8 +7,9 @@
 # nothing lives there. Nothing that attacks on sight is in, or next to, the
 # campsite or the landing. The bands are gentler than the beast wastes':
 # pairs 7 levels below the room, threes 12 below. What lies in the deep
-# ice is never said: only that it's real, that the Black Keep wants it, and
-# that it is due north of the last cairn.
+# ice is never said here: only that it's real, that the Black Keep wants it,
+# and that it is due north of the last cairn. (It's in deep-ice.txt.) The
+# same landing has a sled to it: "travel ice".
 
 area: northern-sea
 name: The northern sea
@@ -23,13 +24,20 @@ exits: west=hunters-camp
 description:
   Flat ice below the last beach of the tundra. A red flag snaps on a pole
   frozen into the ice, and a second team of dogs waits beside it, ready to
-  run back to the Sledge Camp. Smoke goes up from a camp to the west.
+  run back to the Sledge Camp. Smoke goes up from a camp to the west. A
+  third team stands apart, and its driver keeps his back to the north.
 journey: tundra
 to: tribe-lands/sledge-camp
 description:
   The dogs know the way home. You run two days back over the ice and the
   white tundra, until the sledges and the low fire of the old herders' camp
   come up out of the snow.
+journey: ice
+to: deep-ice/white-plain
+description:
+  The driver shakes his head, but he goes. You run east of the black ship
+  and round it, then two days over ice with nothing on it at all. He won't
+  stop the dogs. You step off while they're still moving.
 
 room: hunters-camp
 name: The Hunters' Camp
@@ -280,7 +288,7 @@ room: last-cairn
 name: The Last Cairn
 light: sunlit
 terrain: wild
-exits: south=far-shore
+exits: south=far-shore, north=deep-ice/white-plain
 description:
   A hunters' cairn stands here, at the end of everything they know. North
   of it there is only the deep ice. Far off in it something glints, and the

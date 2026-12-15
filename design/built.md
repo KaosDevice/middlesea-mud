@@ -773,3 +773,15 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   strike (`cast oath`), and for priests Bear the wound (`cast bear <name>`),
   Forgefire or Verdict. Code: `server/skills.js`, `server/combat.js`,
   `server/combat-rules.js`, `server/class-data.js`.
+- **Levels 50 to 60, half B: the deep ice** (15 December 2026,
+  `areas/deep-ice.txt`, the user: "commit, then build half B"): 25 rooms,
+  10 on the ice and 15 in the Serpent city under it, 18 monsters (five
+  bands, the First Overseer), four rare items, the sled ("travel ice" from
+  the Sled Landing, "travel sea" back) and the way north from the Last
+  Cairn, and Runa Seal-Caller's and Grusha Icebreak's four quests
+  (`quest-script.js`). A quest's `fight` can now have its own `text`,
+  shown when the fight finishes the step (Grusha's charge). "look <name>"
+  now finds the person before their own belongings ("Runa's rope belt")
+  when they're in the room (`server/inventory.js`). Claude's additions
+  while building are listed in notes 7.11. Tests in
+  `test/deep-ice.test.js`.

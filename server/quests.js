@@ -287,6 +287,7 @@ class Quests {
         if (a.n >= s.count) this.advance(player, id);
         else { player.send(`(${this.quest(id).title}: ${a.n} of ${s.count}.)`); this.game.save(player); }
       } else if (s.type === 'task' && s.fight && s.fight.monster === monster.template && s.room === ch.room) {
+        if (s.fight.text) player.send(s.fight.text);
         this.advance(player, id);
       }
     }

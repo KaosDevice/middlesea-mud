@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-115 monsters in 10 areas.
+133 monsters in 11 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -35,6 +35,29 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Ghorrak Torvah-Bane | `beast-wastes/ghorrak` | 38 | named | 504 | 30-48 | 46 / 45 | waits to be attacked, weak to fire, fights with a weapon | The Chief's Tent | Ghorrak's bone-toothed axe 50% | 1 gold tower, 9 silver moons to 5 gold towers, 7 silver moons | 1900 | The Red Jaw |
 | a beastman shaman | `beast-wastes/shaman` | 38 | ordinary | 168 | 20-32 | 46 / 45 | attacks on sight, weak to fire, fights with a weapon | The Serpent Steps | none | 3 silver moons, 8 copper bits to 1 gold tower, 1 silver moon, 4 copper bits | 380 | - |
 | a hound of the Hunger | `beast-wastes/hound` | 39 | ordinary | 172 | 20-33 | 47 / 46 | attacks on sight, fast, chases you when you flee, resists fire | The Altar of the Hunger | none | 3 silver moons, 9 copper bits to 1 gold tower, 1 silver moon, 7 copper bits | 390 | The Red Jaw |
+
+## The deep ice (`areas/deep-ice.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a Black Keep soldier | `deep-ice/soldier` | 42 | ordinary | 184 | 22-35 | 50 / 49 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Melted Dome x3 war band (room level 55) | none | 4 silver moons, 2 copper bits to 1 gold tower, 2 silver moons, 6 copper bits | 420 | - |
+| a Black Guard of the Wrack | `deep-ice/black-guard` | 45 | ordinary | 196 | 23-37 | 53 / 52 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Long March x3 war band (room level 58) | none | 4 silver moons, 5 copper bits to 1 gold tower, 3 silver moons, 5 copper bits | 450 | - |
+| a Black Keep sledger | `deep-ice/sledger` | 45 | ordinary | 196 | 23-37 | 53 / 52 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Sledge Park x2 war band (room level 53) | none | 4 silver moons, 5 copper bits to 1 gold tower, 3 silver moons, 5 copper bits | 450 | Cut the Traces |
+| a Black Keep collar-wright | `deep-ice/collar-wright` | 48 | ordinary | 208 | 25-40 | 56 / 55 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Hall of Collars x2 war band (room level 56) | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | The Walkers |
+| a white wyrm | `deep-ice/white-wyrm` | 48 | tough | 416 | 31-50 | 56 / 55 | animal (no coins), weak to fire, resists frost | The Worm's Hole | none | none | 960 | - |
+| a Black Keep driver | `deep-ice/driver` | 51 | ordinary | 220 | 26-42 | 59 / 58 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Work Pens x2 war band (room level 59) | none | 5 silver moons, 1 copper bit to 1 gold tower, 5 silver moons, 3 copper bits | 510 | - |
+| a snow lion | `deep-ice/snow-lion` | 51 | ordinary | 220 | 26-42 | 59 / 58 | animal (no coins), resists frost | The Frozen Herd | none | none | 510 | - |
+| a cistern serpent | `deep-ice/cistern-serpent` | 52 | tough | 448 | 33-53 | 60 / 59 | waits to be attacked, weak to lightning | The Cistern | none | 1 gold tower, 4 copper bits to 3 gold towers, 1 silver moon, 2 copper bits | 1040 | - |
+| a rime troll | `deep-ice/rime-troll` | 52 | ordinary | 224 | 27-43 | 60 / 59 | waits to be attacked, weak to fire, resists frost | The Blue Crevasse | none | 5 silver moons, 2 copper bits to 1 gold tower, 5 silver moons, 6 copper bits | 520 | - |
+| a brass scuttler | `deep-ice/brass-scuttler` | 54 | ordinary | 232 | 28-44 | 62 / 61 | attacks on sight, weak to lightning, resists fire | The Fallen Roof | none | 5 silver moons, 4 copper bits to 1 gold tower, 6 silver moons, 2 copper bits | 540 | - |
+| Varn Thole | `deep-ice/varn-thole` | 54 | named | 696 | 42-66 | 62 / 61 | waits to be attacked, fights with a weapon | The Map Room | Thole's black staff 50% | 2 gold towers, 7 silver moons to 8 gold towers, 1 silver moon | 2700 | The Long Song |
+| a pale eel | `deep-ice/pale-eel` | 55 | ordinary | 236 | 28-45 | 63 / 62 | animal (no coins) | The Dry Canal | none | none | 550 | - |
+| a basalt guardian | `deep-ice/basalt-guardian` | 56 | ordinary | 240 | 29-46 | 64 / 63 | waits to be attacked, resists fire | The Statue Walk | none | 5 silver moons, 6 copper bits to 1 gold tower, 6 silver moons, 8 copper bits | 560 | - |
+| a glass serpent | `deep-ice/glass-serpent` | 56 | ordinary | 240 | 29-46 | 64 / 63 | waits to be attacked, resists fire and frost | The House of Scales | none | 5 silver moons, 6 copper bits to 1 gold tower, 6 silver moons, 8 copper bits | 560 | - |
+| a song-hexer | `deep-ice/song-hexer` | 57 | ordinary | 244 | 29-46 | 65 / 64 | attacks on sight, fights with a weapon | The Choir Room | none | 5 silver moons, 7 copper bits to 1 gold tower, 7 silver moons, 1 copper bit | 570 | The Choir, The Long Song |
+| a brass gatekeeper | `deep-ice/brass-gatekeeper` | 58 | ordinary | 248 | 30-47 | 66 / 65 | waits to be attacked, weak to lightning, resists fire | The Engine Gate | none | 5 silver moons, 8 copper bits to 1 gold tower, 7 silver moons, 4 copper bits | 580 | - |
+| an engine tender | `deep-ice/engine-tender` | 59 | ordinary | 252 | 30-48 | 67 / 66 | attacks on sight, weak to lightning, resists fire | The Engine Hall | none | 5 silver moons, 9 copper bits to 1 gold tower, 7 silver moons, 7 copper bits | 590 | The Long Song |
+| the First Overseer | `deep-ice/first-overseer` | 60 | named | 1536 | 46-73 | 68 / 67 | huge (a group fight: twice the Hits and the pay), resists fire | The First Court | the Overseer's rod 50% | 6 gold towers to 18 gold towers | 6000 | - |
 
 ## The Fallen Coast (`areas/fallen-coast.txt`)
 
@@ -198,6 +221,24 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **Ghorrak Torvah-Bane** (`beast-wastes/ghorrak`): A wolf-headed beastman a head taller than any other, his gray fur braided with Iron Torvah coins. He wears a city guard's breastplate, dented and painted red, and sits on a pile of hides by the map.
 - **a beastman shaman** (`beast-wastes/shaman`): A beastman with a goat's skull worn over its own head, hung with bone charms, its hands painted red to the elbow. It chants in Abyssal.
 - **a hound of the Hunger** (`beast-wastes/hound`): A hound of black, wet-looking flesh with too many teeth and no eyes. Steam rises off it in the cold. It is no beast of this world.
+- **a Black Keep soldier** (`deep-ice/soldier`): A soldier in black mail with a spear and a wool-lined helmet. The wool is there to keep out the song.
+- **a Black Guard of the Wrack** (`deep-ice/black-guard`): A tall soldier in black plate with a wreck painted on the shield. They don't talk, even to each other.
+- **a Black Keep sledger** (`deep-ice/sledger`): A big sailor in a harness, with wool in his ears and an ice axe in each hand.
+- **a Black Keep collar-wright** (`deep-ice/collar-wright`): A smith in a leather apron with a brass collar over one arm. He looks at your neck first.
+- **a white wyrm** (`deep-ice/white-wyrm`): A blind white worm as long as a street. It hums, in tune with the song, and doesn't seem to know that it's doing it.
+- **a Black Keep driver** (`deep-ice/driver`): A heavy sailor with a whip he doesn't need. The people on the chain never look round.
+- **a snow lion** (`deep-ice/snow-lion`): A white lion with ice in its mane, walking up and down in front of the frozen herd as if it owned them.
+- **a cistern serpent** (`deep-ice/cistern-serpent`): Only the head is out of the water: a snake's head the size of a cart, green brass and real scales together.
+- **a rime troll** (`deep-ice/rime-troll`): A troll with a hide of blue ice, twice your height. It cracks when it moves, and the cracks close again.
+- **a brass scuttler** (`deep-ice/brass-scuttler`): A crab of green brass, as big as a dog, with a saw for one claw. It keeps the roof clear of ice, and of you.
+- **Varn Thole** (`deep-ice/varn-thole`): A thin, tidy old man in a captain's coat, taking notes. His eyes are kind. Nothing else about him is.
+- **a pale eel** (`deep-ice/pale-eel`): An eel as thick as a man, white as candle wax, sliding over dry stone where the water used to be.
+- **a basalt guardian** (`deep-ice/basalt-guardian`): A stone serpent with arms, holding a stone sword. There's no dust on it, and there are fresh chips on the blade.
+- **a glass serpent** (`deep-ice/glass-serpent`): A snake made of hundreds of glass rings. The light of the lamps goes round and round inside it.
+- **a song-hexer** (`deep-ice/song-hexer`): A pale woman with her mouth stitched at the corners. She hums two notes at once.
+- **a brass gatekeeper** (`deep-ice/brass-gatekeeper`): A brass serpent as tall as the door, with a key in its chest. The key is turning.
+- **an engine tender** (`deep-ice/engine-tender`): A brass thing with eight arms and no head, oiling the wheels. It picks up anything that doesn't belong here.
+- **the First Overseer** (`deep-ice/first-overseer`): A brass serpent coiled round a throne, sixty feet long, with a silver face. It lifts its head and waits for you to kneel.
 - **a scaled scout** (`fallen-coast/scaled-scout`): A lean, scaled figure crouched low against the wind, a bone-tipped spear in its webbed hand. Its round eyes sweep the heath without blinking, and now and then it lifts its head and tastes the air.
 - **a scaled crawler** (`fallen-coast/scaled-crawler`): A hunched, man-sized thing with gray-green scales, a wide fish mouth full of needle teeth and webbed hands tipped with black claws. It moves over the rocks on all fours, fast and low, and its round eyes never blink.
 - **a scaled lurker** (`fallen-coast/scaled-lurker`): A pale, heavy creature with a ridge of fins down its back and scales crusted with barnacles. It crouches among the boulders like one of them until it moves. Its gills flutter in the cold air.

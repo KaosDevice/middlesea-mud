@@ -87,7 +87,7 @@ test('one campsite and one menhir, four rooms apart; no attackers in or next to 
     for (const to of Object.values(rooms[r].exits)) if (!(to in dist)) { dist[to] = dist[r] + 1; queue.push(to); }
   }
   assert.equal(dist[NS('black-skerry')], 4);
-  assert.equal(Object.keys(dist).length, 25, 'every room can be walked to');
+  assert.equal(Object.keys(dist).filter((id) => id.startsWith('northern-sea/')).length, 25, 'every room can be walked to');
   for (const room of [NS('hunters-camp'), NS('sled-landing')]) {
     for (const r of [room, ...Object.values(rooms[room].exits)]) assert.ok(!w.combat.monstersIn(r).some((m) => m.flags.includes('aggressive')), r);
   }

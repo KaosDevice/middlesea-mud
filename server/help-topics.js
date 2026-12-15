@@ -271,6 +271,7 @@ module.exports = [
         '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west.',
         '**The beast wastes** (levels 30 to 40): east of the city, over the wall. From West Square go east along Harbour Road and Net-Menders\' Street to the Foot of the East Wall, climb up, and the guards lower you on a rope ("say rope" at the bottom to come back). Or walk through the old mines\' Beast Tunnel. Beastmen there fight in war bands of two or three.',
         '**The northern sea** (levels 40 to 50): "travel sea" from the Sledge Camp, at the north end of the tribe lands. Halka Long-Track\'s dog sled takes you out onto the sea ice. Black Keep slavers there fight in bands, and the bay on the far shore is no place to go alone.',
+        '**The deep ice** (levels 50 to 60): "travel ice" from the northern sea\'s Sled Landing, or walk north from the Last Cairn. Follow the singing. There\'s more than one way down, and one of them is quieter. Leave the court west of the great gate alone unless you have friends with you.',
       ],
       'Each region has a campsite to rest at and a menhir, never in the same place.',
       'New regions and hidden paths open all the time, so keep your eyes peeled and revisit old areas now and then.',

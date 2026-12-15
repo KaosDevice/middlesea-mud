@@ -1,0 +1,548 @@
+# The deep ice, levels 50 to 60: the white plain north of the Last Cairn,
+# and the Serpent city frozen under it, whose great engine is waking up.
+# Claude's draft, approved by the user on 15 December 2026
+# (design/deep-ice-draft.md). Reached on foot north from the northern sea's
+# Last Cairn, or by sled: "travel ice" from the Sled Landing, and "travel
+# sea" back from the White Plain. The Windbreak is the campsite; the Black
+# Tooth is the menhir, four rooms away, and nothing lives there. Nothing
+# that attacks on sight is in, or next to, the campsite or the arrival.
+# Pairs are 8 levels below the room, threes 13 below. There are two ways
+# down: the Melted Dome, through the Black Keep, or the Fallen Roof, past
+# the menhir, which reaches the Hall of Collars without meeting a band.
+# Who or what started the engine, and what is below it, is never said.
+
+area: deep-ice
+name: The deep ice
+
+# ---------- The ice (levels 51-55) ----------
+
+room: white-plain
+name: The White Plain
+light: sunlit
+terrain: wild
+exits: south=northern-sea/last-cairn, west=windbreak, north=frozen-herd
+description:
+  Flat white ice runs to every horizon, with nothing on it to tell you how
+  far you've come. The song comes up through your boots: one low note that
+  bends, and waits, and starts again. A wall of ice blocks stands to the
+  west, with a thread of smoke behind it.
+journey: sea
+to: northern-sea/sled-landing
+description:
+  You walk south with your back to the song until you meet dog tracks, and
+  then the dogs. The driver doesn't ask what you saw. You run two days over
+  the ice, wide of the black ship, to the red flag at the landing.
+
+room: windbreak
+name: The Windbreak
+light: normal
+terrain: wild
+rest: campsite
+exits: east=white-plain
+description:
+  A half circle of ice blocks stands round a seal-oil lamp. Wool and old
+  sealskins are hung up on every side, to keep out the sound more than the
+  wind. It's the one place out here where you can hear yourself think.
+
+room: frozen-herd
+name: The Frozen Herd
+light: sunlit
+terrain: wild
+exits: south=white-plain, west=walking-line, east=blue-crevasse, north=sledge-park
+description:
+  Two hundred reindeer stand on the ice, frozen in mid-step. Snow lies
+  along their backs. They are all facing north.
+
+room: walking-line
+name: The Walking Line
+light: sunlit
+terrain: wild
+exits: east=frozen-herd, north=black-tooth
+questdone: the-walkers | and the newest have hardly any snow in them. | and the newest have filled with snow.
+description:
+  One line of footprints goes north over the snow. There are boots, bare
+  feet and paws in it, all in step, each one set down in the print before
+  it. It's an old track, and the newest have hardly any snow in them.
+
+room: blue-crevasse
+name: The Blue Crevasse
+light: normal
+terrain: wild
+exits: west=frozen-herd, north=worms-hole
+description:
+  A crack in the ice, deep enough to have its own weather. Fog moves about
+  at the bottom of it. A ledge runs along one wall, wide enough for
+  something much bigger than you, and goes round a corner to the north.
+
+room: worms-hole
+name: The Worm's Hole
+light: dim
+terrain: indoors
+exits: south=blue-crevasse
+description:
+  A smooth round tunnel goes into the ice, warm and wet. Meltwater runs
+  down the walls in rings. The song is louder in here, and some of it isn't
+  coming from below.
+
+room: black-tooth
+name: The Black Tooth
+light: normal
+terrain: wild
+menhir: yes
+exits: south=walking-line, east=sledge-park, north=fallen-roof
+description:
+  A standing stone, black and bare, sticks up out of the ice like a tooth.
+  Beside it you can't hear the song at all. The line of footprints breaks
+  up here, and turns about, and then goes on.
+
+room: sledge-park
+name: The Sledge Park
+light: sunlit
+terrain: wild
+exits: south=frozen-herd, west=black-tooth, north=melted-dome
+description:
+  Thirty Black Keep sledges are drawn up in rows, as neat as a street. A
+  coil of rope the size of a house stands beside them. The dogs are tied
+  apart, with wool stuffed in their ears.
+
+room: melted-dome
+name: The Melted Dome
+light: normal
+terrain: wild
+exits: south=sledge-park, down=basalt-street
+description:
+  The ice has melted here in a wide bowl, all the way down to a green
+  roof, and the roof has been broken in with hammers. Ladders go down
+  through the hole, lashed end to end. Warm air comes up.
+
+room: fallen-roof
+name: The Fallen Roof
+light: normal
+terrain: wild
+exits: south=black-tooth, down=dry-canal
+description:
+  Another hole in another green roof, an old one, with its edges rounded by
+  ice. Something has worn a path to it. Broken blocks make a rough stair
+  down into the dark.
+
+# ---------- The city (levels 55-58) ----------
+
+room: basalt-street
+name: The Basalt Street
+light: dim
+terrain: indoors
+exits: up=melted-dome, west=dry-canal, east=house-of-scales, north=hall-of-collars
+description:
+  A wide street of green basalt runs under a ceiling of ice. The doors
+  along it are round, and wider than they are tall. The lamps on the walls
+  are lit. Nobody has lit them.
+
+room: dry-canal
+name: The Dry Canal
+light: dim
+terrain: indoors
+exits: up=fallen-roof, east=basalt-street, north=statue-walk
+description:
+  A canal cut straight through green stone, with no water in it. Stone
+  boats lie on the bottom, still tied up. It isn't quite empty: something
+  long has polished a track down the middle.
+
+room: house-of-scales
+name: The House of Scales
+light: dim
+terrain: indoors
+exits: west=basalt-street, north=tally-house
+description:
+  Baths, mirrors and warm stone. The rails along the walls are at the wrong
+  height, and the beds are long and round. Everything here was made for
+  something without legs.
+
+room: statue-walk
+name: The Statue Walk
+light: dim
+terrain: indoors
+exits: south=dry-canal, east=hall-of-collars, north=cistern
+description:
+  Forty basalt serpents stand in two rows, twice as tall as you, each with
+  a stone sword held upright. Dust lies thick on all of them but one.
+
+room: hall-of-collars
+name: The Hall of Collars
+light: dim
+terrain: indoors
+exits: south=basalt-street, west=statue-walk, east=tally-house, north=long-march
+questdone: the-walkers | Some of the hooks are bare, and the marks on them are new. | Ten collars lie open on the floor, where they fell.
+description:
+  Green brass collars hang on hooks from floor to ceiling, thousands of
+  them, in every size down to a child's. Some of the hooks are bare, and
+  the marks on them are new.
+
+room: tally-house
+name: The Tally House
+light: dim
+terrain: indoors
+exits: south=house-of-scales, west=hall-of-collars, north=choir-room
+description:
+  Stone shelves hold brass plates by the thousand, each one cut with a
+  name, a weight and a price. Somebody has pushed a few of the shelves
+  together to make a corner that can't be seen from the door.
+
+room: cistern
+name: The Cistern
+light: dim
+terrain: indoors
+exits: south=statue-walk, east=long-march
+description:
+  A hall of pillars stands in black water, perfectly still. A stair goes
+  down into it and keeps going. A narrow walk runs along the wall, and the
+  stone of it is wet.
+
+room: long-march
+name: The Long March
+light: dim
+terrain: indoors
+exits: south=hall-of-collars, west=cistern, east=choir-room, north=engine-gate
+description:
+  This was the slaves' road to the engine. So many feet have gone along it
+  that there's a groove in the stone, as deep as your knee. The floor
+  shakes a little, in time with the song.
+
+room: choir-room
+name: The Choir Room
+light: dim
+terrain: indoors
+exits: south=tally-house, west=long-march
+description:
+  A round room with a domed roof, where a whisper comes back as a shout.
+  Sheets of music are pinned all round the wall, in fresh ink. There's
+  something wrong with them, if you can read music.
+
+# ---------- The engine (levels 58-60) ----------
+
+room: engine-gate
+name: The Engine Gate
+light: dim
+terrain: indoors
+exits: south=long-march, west=first-court, east=map-room, north=engine-hall
+description:
+  Two brass doors, each as tall as a ship's mast. One of them stands open,
+  just wide enough for a column of people. The ice has been melted back
+  from it in a ring.
+
+room: map-room
+name: The Map Room
+light: dim
+terrain: indoors
+exits: west=engine-gate
+description:
+  The whole world is laid out on the floor in colored stone: land, sea and
+  ice, with the coasts not quite where they are now. There are small lights
+  set into it. Some of them are lit.
+
+room: first-court
+name: The First Court
+light: dim
+terrain: indoors
+exits: east=engine-gate
+description:
+  A court with room for ten thousand to kneel, and hollows in the stone
+  where they did. The floor slopes to a drain in the middle. A throne with
+  no seat stands at the far end, with something coiled round it.
+
+room: engine-hall
+name: The Engine Hall
+light: dim
+terrain: indoors
+exits: south=engine-gate, east=work-pens, north=throat
+questdone: the-long-song | Wheels within wheels, turning. | Wheels within wheels, standing still.
+description:
+  Wheels within wheels, turning. The smallest is as big as a house. Nothing
+  here is rusty, and nothing is dusty either. One great wheel drives all
+  the rest, with brass plates set round its rim.
+
+room: work-pens
+name: The Work Pens
+light: dim
+terrain: indoors
+exits: west=engine-hall
+description:
+  People in furs and rags haul on a chain as thick as a tree, all in time,
+  with their eyes open. They don't look round. There are more pens behind
+  this one, and they're empty, so far.
+
+room: throat
+name: The Throat
+light: dim
+terrain: indoors
+exits: south=engine-hall
+questdone: the-long-song | The song comes out of it, so low that you feel it more than hear it. | Only a hum comes out of it now, like breathing.
+description:
+  A round shaft goes down with no bottom to it. The song comes out of it,
+  so low that you feel it more than hear it. A ramp winds down the wall,
+  past doors. All of them are shut, and none of them has a handle on this
+  side.
+
+# ---------- Monsters ----------
+
+monster: snow-lion
+name: a snow lion
+level: 51
+flags: animal
+resists: frost
+keywords: lion, snow
+spawn: frozen-herd
+description:
+  A white lion with ice in its mane, walking up and down in front of the
+  frozen herd as if it owned them.
+
+monster: rime-troll
+name: a rime troll
+level: 52
+weak: fire
+resists: frost
+keywords: troll, rime
+spawn: blue-crevasse
+description:
+  A troll with a hide of blue ice, twice your height. It cracks when it
+  moves, and the cracks close again.
+
+monster: white-wyrm
+name: a white wyrm
+level: 48
+kind: tough
+flags: animal
+weak: fire
+resists: frost
+keywords: wyrm, worm, white
+spawn: worms-hole
+description:
+  A blind white worm as long as a street. It hums, in tune with the song,
+  and doesn't seem to know that it's doing it.
+
+monster: sledger
+name: a Black Keep sledger
+level: 45
+attacks: weapon
+flags: aggressive
+keywords: sledger, black, keep, sailor
+spawn: sledge-park x2 band 53
+description:
+  A big sailor in a harness, with wool in his ears and an ice axe in each
+  hand.
+
+monster: soldier
+name: a Black Keep soldier
+level: 42
+attacks: weapon
+flags: aggressive
+keywords: soldier, black, keep
+spawn: melted-dome x3 band 55
+description:
+  A soldier in black mail with a spear and a wool-lined helmet. The wool is
+  there to keep out the song.
+
+monster: brass-scuttler
+name: a brass scuttler
+level: 54
+flags: aggressive
+weak: lightning
+resists: fire
+keywords: scuttler, brass, crab
+spawn: fallen-roof
+description:
+  A crab of green brass, as big as a dog, with a saw for one claw. It keeps
+  the roof clear of ice, and of you.
+
+monster: pale-eel
+name: a pale eel
+level: 55
+flags: animal
+keywords: eel, pale
+spawn: dry-canal
+description:
+  An eel as thick as a man, white as candle wax, sliding over dry stone
+  where the water used to be.
+
+monster: glass-serpent
+name: a glass serpent
+level: 56
+resists: fire, frost
+keywords: serpent, glass, snake
+spawn: house-of-scales
+description:
+  A snake made of hundreds of glass rings. The light of the lamps goes
+  round and round inside it.
+
+monster: basalt-guardian
+name: a basalt guardian
+level: 56
+resists: fire
+keywords: guardian, basalt, serpent, statue
+spawn: statue-walk
+description:
+  A stone serpent with arms, holding a stone sword. There's no dust on it,
+  and there are fresh chips on the blade.
+
+monster: collar-wright
+name: a Black Keep collar-wright
+level: 48
+attacks: weapon
+flags: aggressive
+keywords: collar-wright, wright, smith, black, keep
+spawn: hall-of-collars x2 band 56
+description:
+  A smith in a leather apron with a brass collar over one arm. He looks at
+  your neck first.
+
+monster: cistern-serpent
+name: a cistern serpent
+level: 52
+kind: tough
+weak: lightning
+keywords: serpent, cistern, snake
+spawn: cistern
+description:
+  Only the head is out of the water: a snake's head the size of a cart,
+  green brass and real scales together.
+
+monster: song-hexer
+name: a song-hexer
+level: 57
+attacks: weapon
+flags: aggressive
+keywords: hexer, song-hexer, song
+spawn: choir-room
+description:
+  A pale woman with her mouth stitched at the corners. She hums two notes
+  at once.
+
+monster: black-guard
+name: a Black Guard of the Wrack
+level: 45
+attacks: weapon
+flags: aggressive
+keywords: guard, black, wrack, soldier
+spawn: long-march x3 band 58
+description:
+  A tall soldier in black plate with a wreck painted on the shield. They
+  don't talk, even to each other.
+
+monster: brass-gatekeeper
+name: a brass gatekeeper
+level: 58
+weak: lightning
+resists: fire
+keywords: gatekeeper, brass, serpent
+spawn: engine-gate
+description:
+  A brass serpent as tall as the door, with a key in its chest. The key is
+  turning.
+
+monster: varn-thole
+name: Varn Thole
+level: 54
+kind: named
+attacks: weapon
+keywords: thole, varn, captain, master
+loot: tholes-black-staff 50%
+spawn: map-room
+description:
+  A thin, tidy old man in a captain's coat, taking notes. His eyes are
+  kind. Nothing else about him is.
+
+monster: engine-tender
+name: an engine tender
+level: 59
+flags: aggressive
+weak: lightning
+resists: fire
+keywords: tender, engine, brass
+spawn: engine-hall
+description:
+  A brass thing with eight arms and no head, oiling the wheels. It picks up
+  anything that doesn't belong here.
+
+monster: driver
+name: a Black Keep driver
+level: 51
+attacks: weapon
+flags: aggressive
+keywords: driver, black, keep, sailor
+spawn: work-pens x2 band 59
+description:
+  A heavy sailor with a whip he doesn't need. The people on the chain never
+  look round.
+
+monster: first-overseer
+name: the First Overseer
+level: 60
+kind: named
+flags: huge
+resists: fire
+keywords: overseer, first, serpent, brass
+loot: overseers-rod 50%
+spawn: first-court
+description:
+  A brass serpent coiled round a throne, sixty feet long, with a silver
+  face. It lifts its head and waits for you to kneel.
+
+# ---------- Items ----------
+
+item: tholes-black-staff
+name: Thole's black staff
+kind: weapon
+weapon: staff
+level: 60
+quality: rare
+unique: yes
+effect: frost
+value: 62 towers
+keywords: staff, black
+description:
+  A straight black staff with a silver cap, worn smooth where a careful
+  hand has held it. Your breath smokes when you pick it up.
+
+item: overseers-rod
+name: the Overseer's rod
+kind: weapon
+weapon: mace
+level: 60
+quality: rare
+unique: yes
+effect: lightning
+value: 62 towers
+keywords: rod, mace
+description:
+  A rod of green brass as long as your arm, with a serpent's head at the
+  end. It hums when you hold it, and the hair stands up on your wrist.
+
+item: runas-rope-belt
+name: Runa's rope belt
+kind: armour
+slot: waist
+weight: cloth
+armour: 0
+level: 55
+quality: rare
+unique: yes
+bonus: str +5
+value: 28 towers
+keywords: belt, rope
+description:
+  A length of sealskin rope, spliced into a belt. It has been pulled very
+  hard, many times, and it has never given way.
+
+item: grushas-goggles
+name: Grusha's goggles
+kind: armour
+slot: trinket
+armour: 0
+level: 60
+quality: rare
+unique: yes
+bonus: int +5
+value: 30 towers
+keywords: goggles
+description:
+  Brass goggles with thick smoked glass, scorched on the outside and
+  polished on the inside. They've saved somebody's eyes twice.
