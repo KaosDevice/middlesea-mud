@@ -2617,3 +2617,42 @@ The user played the start zone and reported, in their words:
 - **Seen on the way, not changed:** "look" at a monster judges it by level
   only, so the First Overseer "would be a fair fight" at 60, and so do
   other named ones, though nobody beats it alone.
+
+### 7.12 Levels 60 to 70 (15 December 2026)
+
+- The user: "draft levels 60 to 70". Already settled: the growth rules and
+  the level 65 skills (`design/classes-to-100-draft.md`: Shield wall,
+  Hamstring, Snare, Ward, Healing circle, and the gods' second gifts for
+  holy warriors); two gear tiers, 65 and 70; the cap rises to 70.
+- What the deep ice left open: who or what started the engine, what is
+  behind the shut doors down the Throat, and that the Black Keep still
+  knows the place. "For 60 and up, for the user to decide" (7.11).
+- What the World Bible says that fits: a Serpent cult sought power from an
+  outside god (it names Nyarlathotep), which brought madness, civil war and
+  the cataclysm; the Serpents enslaved everyone but the lizard folk. Also
+  open: which demon lord drives the beastmen, and the Black Keep's other
+  ship, the *Ruin*.
+- **The user's picks (15 December 2026)**, each the one Claude recommended:
+  - **Region:** "Below the engine": down the Throat and through the shut
+    doors, the old Serpent city's lowest levels. (Not picked: east of the
+    beast wastes; the *Ruin* and its fleet.)
+  - **The secret:** "What the cult called": something of the outside god
+    the old cult called on is still down there and wants workers again.
+    Players see its effects; it's never named or fully seen.
+  - **Enemy:** "Serpent cult and guards": Serpent cultists changed by what
+    they worship, and older, stranger guards. The Black Keep only as a lost
+    party that went too deep.
+  - **Size:** "25 rooms, one boss": alone except one optional boss for two
+    or three players.
+- **Drafted (15 December 2026), waiting for the user:**
+  `design/below-draft.md`, measured with `node sim/below.js`. Open
+  questions, with Claude's recommendation: 1. Hamstring slows for 4 rounds
+  with one try on each foe, not the rest of the fight (yes; as approved
+  rogues win 94-96% against monsters 3 levels above); 2. Snare also works
+  when attacked on sight, on every foe once, for 3 rounds (yes; as approved
+  it doesn't help scouts against bands); 3. mastercrafted pieces at 65 and 70
+  give +6 (yes); 4. the lizard folk were given the keys and still watch the
+  doors (yes); 5. it ends with a knock, unseen and unnamed (yes); 6. "look"
+  at a huge monster says it's a fight for a whole party (yes).
+- **Approved (15 December 2026):** asked whether they approve the draft with
+  all six recommendations, the user said "Yes, approve it".

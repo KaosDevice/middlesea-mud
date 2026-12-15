@@ -105,7 +105,7 @@ Raise Dexterity and Strength to 25, then Health, then Will.
 |---|---|---|---|
 | 45 | Deep cut | passive | A strike from hiding does three times the damage, not double |
 | 55 | Vanish | 10 St | Once a fight: slip into hiding mid-fight; your next blow is a strike from hiding |
-| 65 | Hamstring | 5 St | Next hit also slows the target (the mages' Slow); save |
+| 65 | Hamstring | 5 St | Next hit also slows the target (the mages' Slow); save. *Changed 15 December 2026: 4 rounds, one try on each foe (`below-draft.md`)* |
 | 75 | Riposte | passive | 20% chance to strike back when a blow in melee misses you |
 | 85 | Black venom | passive | Your venom lasts 8 rounds, not 5, and monsters save 10% less often |
 | 95 | Finishing blow | 10 St | Next attack does double damage to a foe under a quarter of its Hits |
@@ -118,7 +118,7 @@ Raise Dexterity and Health to 25, then Strength, then Will.
 |---|---|---|---|
 | 45 | Pinning shot | 5 St | Next ranged hit also stops the target moving closer for 2 rounds |
 | 55 | Steady hand | passive | Ranged attacks do +3 damage, and +1 more every 10 levels after 55 |
-| 65 | Snare | 6 St | Set before a fight: the first foe to reach you is held for 2 rounds; save |
+| 65 | Snare | 6 St | Set before a fight: the first foe to reach you is held for 2 rounds; save. *Changed 15 December 2026: also when attacked on sight, every foe once, 3 rounds (`below-draft.md`)* |
 | 75 | Rapid fire | passive | 35% chance each round of a second bow shot |
 | 85 | Volley | 10 St | One arrow at every foe fighting you |
 | 95 | Heartseeker | 12 St | Once a fight: your next shot can't miss and is always critical |

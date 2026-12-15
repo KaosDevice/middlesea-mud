@@ -130,6 +130,17 @@ function fight(player, monsters, rng, opts = {}) {
     // giftFree - those three don't take the round.
     // oath - 6 Power: the next hit adds this many times the Spirit bonus.
     secondWind: 0, windAt: 0.5, vanish: false, vanishFree: false, steady: 0, chain: false, chainSolo: true, chainMany: false, chainCost: 9, chainShare: 0.5,
+    // Level 65 skills (sim/below.js, design/below-draft.md), all off:
+    // wall - Shield wall (8 Stamina, free): this much less from every blow, wallRounds rounds.
+    // ham - Hamstring (5 Stamina): a hit slows the target for this many rounds
+    //   (it acts every other round) unless it saves (hamSave %); hamTries a fight.
+    // snare - set before a fight that waits for you: the first foe to reach
+    //   you is held this many rounds unless it saves (snareSave %).
+    //   snareAlways: also when they attack on sight; snareAll: every foe, once each.
+    // ward - Ward (wardCost Power): soaks this much damage; cast below wardAt
+    //   of your Hits with a foe in melee. wardFree: it doesn't take the round.
+    //   wardSolo: false = only against two or more foes (a tactic).
+    wall: 0, wallRounds: 4, ham: 0, hamSave: 35, hamTries: Infinity, snare: 0, snareSave: 35, snareAlways: false, snareAll: false, ward: 0, wardCost: 10, wardAt: 1, wardFree: false, wardMax: Infinity, wardSolo: true,
     giftFree: false, bear: 0, forgefire: false, verdict: 0, oath: 0, oathKeep: 4,
     ...(opts.tune || {}),
   };
@@ -337,6 +348,11 @@ function fight(player, monsters, rng, opts = {}) {
       p.stam -= 10; fx.vanished = true; opening = true; tally('vanish');
       if (!T.vanishFree) { fx.unseen = true; return; }
     }
+    if (T.wall && p.shield && t.dist === 0 && !(fx.wall > 0) && stam(8)) { p.stam -= 8; fx.wall = T.wallRounds; }
+    if (T.ward && (T.wardSolo || present().length >= 2) && t.dist === 0 && !(fx.ward > 0) && p.hits <= p.maxHits * T.wardAt && power(T.wardCost) && (fx.wards || 0) < T.wardMax) {
+      p.power -= T.wardCost; fx.ward = T.ward; fx.wards = (fx.wards || 0) + 1; tally('ward');
+      if (!T.wardFree) return;
+    }
     if (T.giftFree && power(8)) {
       if (T.forgefire && !(fx.forge > 0) && t.dist === 0) { p.power -= 8; fx.forge = 5; }
       else if (T.verdict && !(t.fx.verdict > 0) && t.dist === 0) { p.power -= 8; t.fx.verdict = 5; }
@@ -424,6 +440,10 @@ function fight(player, monsters, rng, opts = {}) {
       if (oath) extra.add = Math.max(0, R.statBonus(p.s.spi)) * T.oath;
       const hit = playerHits(t, w, mod, mult, extra);
       if (oath && hit) p.power -= 6; // it waits for a hit
+      if (T.ham && hit && t.hits > 0 && !(t.fx.slow > 0) && stam(5) && (t.hams || 0) < T.hamTries) {
+        p.stam -= 5; t.hams = (t.hams || 0) + 1;
+        if (!rng.pct(T.hamSave)) { t.fx.slow = T.ham; t.fx.slowActs = false; }
+      }
       if (cleave && hit) { const o = inMelee.find((m) => m !== t && m.hits > 0); if (o) playerHits(o, w, 0, 1); }
       if (fx.inspire > 0 && t.hits > 0) playerHits(t, w, 0, 1);
       offhand(t);
@@ -481,6 +501,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (m.dist > 0) {
         if (m.fx.frost > 0) continue;
         m.dist = Math.max(0, m.dist - m.speed);
+        if (T.snare && (opts.precast || T.snareAlways) && m.dist === 0 && !(T.snareAll ? m.fx.snared : fx.snared)) { m.fx.snared = true; fx.snared = true; if (!rng.pct(T.snareSave)) m.fx.held = T.snare + 1; }
         continue;
       }
       if (attackers >= 3) continue;
@@ -499,10 +520,11 @@ function fight(player, monsters, rng, opts = {}) {
         }
         continue;
       }
-      const reduce = p.armourRed + (fx.armour > 0 ? 3 + Math.floor(p.level / 5) + T.armourExtra : 0) + (fx.stance > 0 ? 2 : 0) + (m.fx.rebuke > 0 ? 2 : 0);
+      const reduce = p.armourRed + (fx.armour > 0 ? 3 + Math.floor(p.level / 5) + T.armourExtra : 0) + (fx.stance > 0 ? 2 : 0) + (fx.wall > 0 ? T.wall : 0) + (m.fx.rebuke > 0 ? 2 : 0);
       let raw = rng.range(m.min, m.max);
       if (T.monsterCritPct && rng.pct(T.monsterCritPct)) raw = Math.floor(raw * 1.5);
-      const dmg = Math.max(1, raw - reduce);
+      let dmg = Math.max(1, raw - reduce);
+      if (fx.ward > 0) { const soaked = Math.min(fx.ward, dmg); fx.ward -= soaked; dmg -= soaked; if (dmg <= 0) continue; }
       if (casts.length && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casts.pop(); log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
       if (atZero) { dead = true; break; }
@@ -561,7 +583,7 @@ function fight(player, monsters, rng, opts = {}) {
     }
     if (fx.renew > 0) { fx.renew--; p.hits = Math.min(p.maxHits, p.hits + 4 + Math.floor(R.statBonus(p.s.spi) / 2)); if (p.hits > 0) atZero = false; }
     if (reloadingNow && !reloadSpoiled) reloading = false;
-    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'forge']) if (fx[k] > 0) fx[k]--;
+    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'forge', 'wall']) if (fx[k] > 0) fx[k]--;
     if (T.forgefire) for (const m of ms) if (m.fx.forge > 0 && m.hits > 0) m.hits -= rng.range(1, 2 + Math.floor(L / 10));
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
     if (PP) for (const m of ms) if (m.fx.venom > 0 && m.hits > 0) { const v = rng.range(PP.min, PP.max); m.hits -= v; dealt.venom = (dealt.venom || 0) + v; }
