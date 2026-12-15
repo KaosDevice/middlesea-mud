@@ -28,6 +28,7 @@ const { Wander } = require('./wander');
 const { Patrol } = require('./patrol');
 const { Lighthouse } = require('./lighthouse');
 const { Gm } = require('./gm');
+const { Giving } = require('./giving');
 const { YARD } = require('./zone-script');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
@@ -52,7 +53,7 @@ const DIAGONALS = ['northeast', 'northwest', 'southeast', 'southwest'];
 // that way ("kil", "att", "inv"): the user's pick, 27 November 2026, "Any
 // command, 3+ letters". Moves you know are matched first ("hea" is Heavy
 // blow). Commands that can't be undone (quit, start over, abandon, join,
-// raise, sell, discard) are left out and need the full word.
+// raise, sell, discard, give) are left out and need the full word.
 const SHORT_COMMANDS = [
   ...DIRECTIONS.filter((d) => d.length > 2 && !DIAGONALS.includes(d)), 'look', 'say', 'who', 'score', 'language', 'languages', 'prompt',
   'kill', 'attack', 'consider', 'flee', 'numbers', 'inventory', 'equipment', 'wear', 'wield', 'hold',
@@ -78,7 +79,7 @@ const ROPE_DOWN = 'The guards loop the rope under your arms, mutter about their 
 // Salvage in the wrecks.
 const SEARCH_EVERY_MS = 60 * 60 * 1000;
 const SEARCH_GEAR_PCT = 20;
-const FULL_WORD_ONLY = ['quit', 'start', 'abandon', 'join', 'raise', 'sell', 'discard', 'fast', 'gm'];
+const FULL_WORD_ONLY = ['quit', 'start', 'abandon', 'join', 'raise', 'sell', 'discard', 'give', 'fast', 'gm'];
 
 // The commands a word of 3 or more letters could be short for (none if it
 // could also start a full-word-only command, e.g. "sel" or "qui").
@@ -99,7 +100,7 @@ const SAVE_EVERY_SECONDS = 10; // how often regeneration is written to disk
 // topics (server/help.js). One command per line.
 const HELP = [
   'Commands:',
-  '(Most also work by their first three letters or more: kil, att, inv. quit, start over, abandon, join, raise, sell and discard need the whole word.)',
+  '(Most also work by their first three letters or more: kil, att, inv. quit, start over, abandon, join, raise, sell, discard and give need the whole word.)',
   'look (l): look around the room you are in.',
   'north, east, south, west, up, down (n, e, s, w, u, d): walk that way.',
   'northeast, northwest, southeast, southwest (ne, nw, se, sw): walk that way, where there is one.',
@@ -115,6 +116,7 @@ const HELP = [
   'equipment (eq): what you wear and hold.',
   'wear / wield / hold <item>: put it on or take it in hand. remove <item>: take it off.',
   'get <item>, get all: pick things up. drop <item>: put it down.',
+  'give <item> to <player>: hand something over. give 3 moons to <player>: give coins. Both of you must be here, and not in a fight.',
   'discard <item>: destroy a unique item you carry (it asks first). They can\'t be dropped, sold or given away.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
   'recover: once an hour, move your own corpse to West Square.',
@@ -203,6 +205,7 @@ class Game {
     this.skills = new Skills(this);
     this.raises = new Raises(this);
     this.stealth = new Stealth(this);
+    this.giving = new Giving(this);
     this.npcs = new Npcs(this);
     // The map (step 10): a person is a quest giver, trainer, healer or the grey zone's mentors.
     this.map = new GameMap(this, (id) => {
@@ -583,6 +586,7 @@ class Game {
       case 'get':
       case 'take': return this.inventory.get(player, rest);
       case 'drop': return this.inventory.drop(player, rest);
+      case 'give': return this.giving.give(player, rest);
       case 'discard': return this.inventory.discard(player, rest);
       case 'loot': return this.inventory.loot(player, rest);
       case 'recover': return this.death.recover(player);

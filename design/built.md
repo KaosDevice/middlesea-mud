@@ -664,6 +664,15 @@ the end of section 3).
   `shops.js`, `quests.js`, `gm.js`, `combat.js` and `classes.js`. Tests:
   `test/unique-items.test.js`.
 
+- **Giving** (15 December 2026; `design/sharing-draft.md`, section 3; notes
+  7.9): "give <item> to <player>", "give 10 shot to <player>", "give 3
+  moons to <player>". Same room, neither in a fight, from the pack, if it
+  fits; at once, no "accept". Not unique items, kit items, in the dark or
+  in the grey zone. Onlookers see "some coins". The receiver is saved
+  first, then the giver. A finished "bring" quest now checks at hand-in
+  that you still have the goods. Code: `server/giving.js`, the hand-in
+  check in `quests.js`. Tests: `test/giving.test.js`.
+
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
 Built in three parts, each described, approved and built in two halves.

@@ -172,7 +172,14 @@ class Quests {
     this.checkBring(player);
     // Handing in: a quest of theirs with every step done.
     const ready = Object.keys(st.active).find((id) => this.quest(id).giver === pid && !this.current(ch, id));
-    if (ready) { this.handIn(player, ready); return true; }
+    if (ready) {
+      // You must still have what you were asked to bring (things can be
+      // given away; design/sharing-draft.md, section 3).
+      const short = this.quest(ready).steps.find((s) => s.type === 'bring' && this.holding(ch, s.item) < s.count);
+      if (short) player.send(`${person.name} looks over what you have. "That isn't all of it." (${this.quest(ready).title}: ${short.journal} You have ${this.holding(ch, short.item)} of ${short.count}.)`);
+      else this.handIn(player, ready);
+      return true;
+    }
     // "Talk to this person" steps (one talk finishes all of them).
     const talkSteps = Object.keys(st.active).filter((id) => {
       const s = this.current(ch, id);

@@ -1,8 +1,7 @@
 # Unique items, giving, and shared kills: draft for approval
 
 **Status: approved 15 December 2026 ("Yes, approve it"), with all 16 named
-items unique. Unique items are built; giving and shared kills come next,
-in that order.** The user's request, 15 December 2026:
+items unique. Unique items and giving are built; shared kills come next.** The user's request, 15 December 2026:
 
 - "Do we have rules for unique items, that is items that a character can
   only carry one of and that can not be sold, or traded."
@@ -75,10 +74,16 @@ Rules:
 - Not unique items, and not class kit items (shops already refuse those).
 - It happens at once, with no "accept" step. Both see it, and so does the
   room. Onlookers see "some coins", not how many.
-- Both characters are saved together, so a crash can't copy or lose it.
+- Both characters are saved together, the receiver first. (As built: two
+  accounts are two files, written one right after the other. A crash
+  exactly between them could leave a copy, but never lose the thing.)
 - "give" needs the whole word, like "sell", because it can't be undone.
 - Giving brings you out of hiding. You can't give to someone you can't see.
 - Not in the grey zone, where "start over" resets a character's things.
+- **Added in the build:** a finished "bring me" quest pays only if you
+  still have the goods (they could be given away after the step was done,
+  so one set could have paid several players). And a bag can't be given
+  if your things wouldn't fit without it.
 
 Gear above your level still can't be used, so a gift can't outfit a new
 character beyond their level. Coins have no limit.

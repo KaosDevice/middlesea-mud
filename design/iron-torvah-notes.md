@@ -2465,5 +2465,7 @@ The user played the start zone and reported, in their words:
   can start on unique items?" Unique items built the same day. Claude's
   addition in the build: a unique item left on the ground is back in its
   owner's pack at the next login (the ground isn't saved).
+- The user: "Yes, start giving". Giving built the same day. Claude's
+  addition: "bring" quests check at hand-in that you still have the goods.
 - Open: the questions at the end of the class draft (the growth rule,
   experience past 40, the skill lists, Mend and Blessing on friends).

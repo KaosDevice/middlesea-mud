@@ -224,7 +224,7 @@ module.exports = [
     title: 'Gear',
     words: ['gear', 'items', 'unique', 'discard', 'armour', 'weapons', 'wear'],
     text: [
-      '"inventory" (or "i") shows what you carry; "equipment" (or "eq") shows what you wear and hold. "wear", "wield" or "hold" an item to use it; "remove" to take it off. "get", "drop" and "loot" pick things up and put them down. Something you drop is gone after 20 minutes if nobody picks it up. You can carry 10 things loose; bags carry more. Guns take extra room.',
+      '"inventory" (or "i") shows what you carry; "equipment" (or "eq") shows what you wear and hold. "wear", "wield" or "hold" an item to use it; "remove" to take it off. "get", "drop" and "loot" pick things up and put them down. "give <item> to <player>" hands something to another player. Something you drop is gone after 20 minutes if nobody picks it up. You can carry 10 things loose; bags carry more. Guns take extra room.',
       'On the web page, the Gear box under the map lists what you\'re wearing, head to feet, then rings and trinkets, then weapons. Hold the mouse over an item for its full name, armor or damage; click it to examine it.',
       'Every item has a level, and you can\'t use gear above your level. Better gear comes every 5 levels. Quality runs from shoddy, through good and mastercrafted, to rare and unique. Shops sell good gear; better comes from monsters and quests. Mastercrafted and better armour and jewellery can add to your stats, and rare weapons can carry fire, frost or lightning, which some monsters fear and others shrug off.',
       'A few named items are **unique**: you can only have one of each, and it is yours alone. It can\'t be sold, dropped or given away. "examine" tells you which they are. To be rid of one, "discard <item>" destroys it for good (it asks first).',
@@ -234,9 +234,10 @@ module.exports = [
   {
     id: 'money',
     title: 'Money and shops',
-    words: ['money', 'coins', 'shops', 'buy', 'sell'],
+    words: ['money', 'coins', 'give', 'giving', 'shops', 'buy', 'sell'],
     text: [
       'Iron Torvah mints its own coins: 10 copper bits make a silver moon, and 10 silver moons make a gold tower.',
+      'To give coins to another player in the same place: "give 3 moons to <player>", or "give 2 towers 5 moons to <player>". It happens at once, and only the two of you see how much. You can\'t give in the middle of a fight, in the dark, or before you reach the city, and unique items and your trainer\'s kit can\'t be given at all.',
       'In a shop, "list" (or "trade") shows what\'s for sale at about your level ("list all" for everything you can use), "buy <item>" buys it, "value <item>" asks what the shop would pay, and "sell <item>" sells it. Shops pay about a quarter of an item\'s worth; some pay more for what they like, less for what they don\'t, and some won\'t buy at all. Better gear is limited: a shop may only have one or two a day.',
       'Shopkeepers will talk, too. "talk <name>", or just "talk" in a shop, gets a greeting and a few things to ask about: "ask <number>" picks one, and the last choice is always Trade. It\'s a good way to hear the news.',
       'The shops in the lower city, round West Square and Harbour Road: Ivas\' Goods (supplies, lights, daggers, staves, bows), Ondra Broznez\'s smithy (weapons, heavy and medium armour), Zora Pell\'s tailoring (light armour and cloth), Taras Icebreak\'s powder shop (guns, shot and powder) and Milena Kos\'s apothecary (healing draughts).',
