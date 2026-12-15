@@ -29,7 +29,9 @@ function validate(script, world) {
     if (!p.name || !Array.isArray(p.keywords) || !p.keywords.length) errors.push(`Person "${id}" needs a name and keywords.`);
     if (!rooms[p.room]) errors.push(`Person "${id}" stands in "${p.room}", which isn't a room.`);
     if (p.onlyFor && !(script.quests || {})[p.onlyFor]) errors.push(`Person "${id}" is only there for quest "${p.onlyFor}", which doesn't exist.`);
-    if (p.hereDone && (!p.hereDone.text || !(script.quests || {})[p.hereDone.quest])) errors.push(`Person "${id}": "hereDone" needs text and a quest that exists.`);
+    for (const f of ['hereDone', 'doneGreet', 'doneDescription']) {
+      if (p[f] && (!p[f].text || !(script.quests || {})[p[f].quest])) errors.push(`Person "${id}": "${f}" needs text and a quest that exists.`);
+    }
   }
   for (const [id, q] of Object.entries(script.quests || {})) {
     const where = `Quest "${id}"`;
@@ -189,7 +191,8 @@ class Quests {
     const offers = this.available(ch, pid);
     if (offers.length) {
       player.offer = { person: pid, room: ch.room, ids: offers };
-      const lines = [person.greet];
+      const dg = person.doneGreet;
+      const lines = [dg && st.done[dg.quest] ? dg.text : person.greet];
       if (offers.length === 1) {
         const q = this.quest(offers[0]);
         lines.push(q.offer, `(${q.title}: ${this.label(q)}. Type "accept" to take it.)`);

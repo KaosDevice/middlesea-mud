@@ -2510,5 +2510,18 @@ The user played the start zone and reported, in their words:
   start on the first half": Pinning shot once a fight, Arcane focus +15%
   as approved before, and a new ship, the *Sorrow*.
 - **Half A, the rules, is built** (15 December 2026). Challenge and Guard
-  are measured (section 8 of the draft) and kept as approved. Half B, the
-  region, is next.
+  are measured (section 8 of the draft) and kept as approved.
+- **Half B, the region, is built** (15 December 2026; the user: "build
+  half B of the northern sea").
+- **Quest rooms whose monsters attack on sight.** Found in the
+  browser walk. The task says "fight, sneak, pray, or read", but a
+  monster that attacks on sight starts the fight as you walk in, and the
+  other three don't work in a fight. Only a hidden rogue or scout can use
+  them. Three rooms here (the Empty Camp, the Slave Diggings, the Black
+  Chapel) and four older ones (the mines' Claw Gallery; the beast wastes'
+  Outer Wreck, Tunnel Mouth and Altar of the Hunger). Claude's
+  recommendation: monsters in a quest's room hold off while you're on
+  that step, until you attack or the step is done. **The user: "Yes, hold
+  off"** (15 December 2026). Built: anyone else who walks in is attacked
+  as usual, and so are you the next time you come in after the step is
+  done (`heldOff` in `combat.js`, `test/quest-hold-off.test.js`).

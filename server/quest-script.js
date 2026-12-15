@@ -8,7 +8,8 @@
 //   name, keywords, room, here (shown with "look"), greet (said before an
 //   offer), nothing (said when there's no work). onlyFor: a quest id; the
 //   person is only there for characters on that quest. hereDone: { quest,
-//   text }: shown instead of "here" once you've finished that quest.
+//   text }: shown instead of "here" once you've finished that quest;
+//   doneGreet and doneDescription work the same way.
 //
 // quests: { id: quest }. A quest:
 //   giver: a person's id. title. daily: true for patrols (again 24 real
@@ -34,6 +35,9 @@
 //       blocks: { dir, text } (optional) stops you going that way while
 //       the task is the step you're on.
 // After the last step, you return to the giver and "talk" to hand in.
+
+// Halka Long-Track runs the sled to the sea ice.
+const HALKA = 'Halka doesn\'t look up from the harness. "I run to the sea ice and back. Say \'travel sea\' when you\'re ready. The hunters out there are my mother\'s people, and some of them are missing. And mind yourself. Out there the bears are the easy part."';
 
 module.exports = {
   people: {
@@ -177,6 +181,37 @@ module.exports = {
       description: 'A thin, sunburned sailor in a salt-stained coat, one arm in a sling made of sailcloth. He keeps a boat hook across his knees and watches the beach through a crack in the hull.',
       greet: 'Rusk looks round. "The tide threw us up here three weeks ago. I\'m the last. The rest went into the hills, or into the beastmen. The current runs in a circle round the whole Middle Sea, you know. Everything that\'s lost out there ends up on this shore sooner or later. Us too."',
       nothing: '"Nothing today," says Rusk. "Sit by the fire a while, if you like."',
+    },
+    // ---------- The northern sea (levels 40 to 50; approved 15 December 2026, design/northern-sea-draft.md) ----------
+    // Halka gives no quests: she says the same thing every time.
+    halka: {
+      name: 'Halka Long-Track',
+      keywords: ['halka', 'long-track', 'guide'],
+      room: 'tribe-lands/sledge-camp',
+      here: 'Halka Long-Track is here, checking her dogs\' harness.',
+      description: 'A lean, wind-burned woman in sealskin, with frost scars across both cheeks. She checks each dog\'s paws before she looks at you.',
+      greet: HALKA,
+      nothing: HALKA,
+    },
+    sanna: {
+      name: 'Sanna Seal-Caller',
+      keywords: ['sanna', 'seal-caller', 'hunter'],
+      room: 'northern-sea/hunters-camp',
+      here: 'Sanna Seal-Caller is here, tending the seal-oil fire.',
+      description: 'An old woman in a sealskin coat sewn with small bone fish. Her hands are burned by cold and rope. She keeps looking at the two dark snow houses.',
+      doneDescription: { quest: 'the-taken', text: 'An old woman in a sealskin coat sewn with small bone fish. Her hands are burned by cold and rope. All five snow houses are lit now, and she still counts them.' },
+      greet: 'Sanna moves over to make room by the fire. "Warm yourself. Sleep here if you need to. Nine of ours are gone, and it wasn\'t the sea that took them."',
+      doneGreet: { quest: 'the-taken', text: 'Sanna moves over to make room by the fire. "Warm yourself. Sleep here if you need to. There\'s always a place for you."' },
+      nothing: '"Nothing today," says Sanna. "If you go as far as the bay on the far shore, look at the ice before you stand on it. Grandmother Maw lives under it. She\'s older than our songs. Don\'t go to the bay alone."',
+    },
+    dov: {
+      name: 'Dov Marrek',
+      keywords: ['dov', 'marrek', 'carpenter'],
+      room: 'northern-sea/echo-gallery',
+      here: 'Dov Marrek is here, sitting with his back to the ice and his hands over his ears.',
+      description: 'A thin man in a ship\'s carpenter\'s apron, with wool stuffed in his ears. There\'s a pale ring on his wrist where a shackle used to be.',
+      greet: 'Dov puts a finger to his lips. "Keep your voice down. I was the Sorrow\'s carpenter. I never chose to be. I ran when I saw what they were digging at."',
+      nothing: '"Nothing today," Dov whispers. "Go softly. Sound carries in here."',
     },
     herder: {
       name: 'a chained herder',
@@ -673,6 +708,111 @@ module.exports = {
       ],
       handIn: 'Dorn listens without a word, then rubs out a name on the parapet and chalks in "Vorrhak". "So now we know who. I\'ll tell the captain of the wall. They\'ll come again, but not at midwinter." Dorn gives you a heavy wool cloak with the city\'s tower on it. "Wall guard\'s cloak. You\'ve earned it."',
       reward: { coins: 1900, xp: 9700, items: ['beast-wastes/wall-cloak'] },
+    },
+
+    // ---------- The northern sea (levels 40 to 50; approved 15 December 2026) ----------
+    'break-the-raid': {
+      giver: 'sanna',
+      title: 'Break the Raid',
+      daily: true,
+      level: 43,
+      offer: '"Two raiders wait in the empty camp for anyone who goes back for their things. Kill them both."',
+      accept: '"North over the shore ice. They have nets. Watch your feet."',
+      steps: [
+        { type: 'kill', monster: 'northern-sea/raider', count: 2, journal: 'Kill the 2 Black Keep raiders at the Empty Camp (north of the Shore Ice).' },
+      ],
+      handIn: '"Then tonight we can hunt."',
+      reward: { coins: 30, xp: 135 },
+    },
+    'the-taken': {
+      giver: 'sanna',
+      title: 'The Taken',
+      level: 46,
+      offer: '"The black ship took nine of us. The drag marks go north. Find our people and bring them home."',
+      accept: '"Start at the empty camp. The snow will tell you."',
+      steps: [
+        {
+          type: 'task',
+          room: 'northern-sea/empty-camp',
+          journal: 'Find out where the hunters were taken: start at the Empty Camp (north of the Shore Ice).',
+          hint: 'Two Black Keep raiders sit by a cold fire. Drag marks lead away across the snow. You could fight them, sneak past, pray, or read the drag marks.',
+          fight: { monster: 'northern-sea/raider' },
+          sneak: 'You crawl behind the broken snow houses and listen. "The diggings," one says. "They don\'t last long in the diggings."',
+          pray: 'You pray. Snow blows up in a sheet, and the raiders turn their backs to it. You look the camp over without being seen.',
+          study: { read: ['marks', 'mark', 'drag marks', 'drag', 'snow', 'tracks'], shows: 'drag marks', text: 'Nine people, roped together. They went north to the ice road, then west into the blue caves.' },
+          done: '(The hunters were taken to the diggings, in the ice caves to the north.)',
+        },
+        {
+          type: 'task',
+          room: 'northern-sea/slave-diggings',
+          journal: 'Free the hunters from the Slave Diggings: west of the Slaver Picket, or east of the Echo Gallery if you come through the Blue Mouth.',
+          hint: 'Two overseers watch the hunters dig. A work tally hangs on a post by the pit. You could fight them, sneak in, pray, or read the work tally.',
+          fight: { monster: 'northern-sea/overseer' },
+          sneak: 'You slide down the dark side of the pit and cut the rope. The hunters climb out behind you, one by one, without a sound.',
+          pray: 'You pray. Every lamp in the pit goes out at once. The hunters know the dark better than any sailor.',
+          study: { read: ['tally', 'work tally', 'work', 'post'], shows: 'work tally', text: 'The tally says the next shift is due. You shout "Shift\'s up!" in your best Black Keep voice, and walk the hunters out past the overseers.' },
+          done: '(The hunters are free and on their way home.)',
+        },
+      ],
+      handIn: 'Sanna counts them in under her breath. She gets to nine, and sits down. Then she takes a carved seal from round her neck and puts it round yours. "It was my daughter\'s. She says you should have it."',
+      reward: { coins: 2100, xp: 11700, items: ['northern-sea/seal-callers-charm'] },
+    },
+    'the-overseers': {
+      giver: 'dov',
+      title: 'The Overseers',
+      daily: true,
+      level: 47,
+      offer: '"Two overseers, just east of here. While they stand there, I can\'t get food. Kill them both."',
+      accept: '"They watch the diggers. They don\'t watch the dark."',
+      steps: [
+        { type: 'kill', monster: 'northern-sea/overseer', count: 2, journal: 'Kill the 2 Black Keep overseers at the Slave Diggings (east of the Echo Gallery).' },
+      ],
+      handIn: '"I got a whole loaf. Here, take something for it."',
+      reward: { coins: 15, xp: 75 },
+    },
+    'the-singing': {
+      giver: 'dov',
+      title: 'The Singing',
+      level: 49,
+      offer: '"You hear it too? The captain does. She\'s followed it since summer. Find out what she\'s after and where she thinks it is. Somebody has to know besides her."',
+      accept: '"Start with the stair they\'re digging out. It\'s just north of here."',
+      steps: [
+        {
+          type: 'task',
+          room: 'northern-sea/green-stair',
+          journal: 'Find out what the captain is digging for: look at the Green Stair (north of the Echo Gallery).',
+          hint: 'A brass sentinel stands before a sealed door. Serpents are carved on every step. You could fight it, sneak past, pray, or read the carvings.',
+          fight: { monster: 'northern-sea/brass-sentinel' },
+          sneak: 'You step only when it ticks. It never turns its head. The door has no handle, no lock and no hinge.',
+          pray: 'You pray. The ticking slows, and stops. For as long as you hold your breath, the sentinel is only a statue.',
+          study: { read: ['carvings', 'carving', 'serpents', 'serpent', 'steps', 'step'], shows: 'carvings', text: 'You can\'t read Serpent, but every carved head faces the same way. North. It\'s a signpost.' },
+          done: '(The stair is a marker. It points north, past the ship.)',
+        },
+        {
+          type: 'task',
+          room: 'northern-sea/black-chapel',
+          journal: 'Find out who sent the captain: the Black Chapel, off the Deck of the Sorrow (the ship is north of the Slaver Picket).',
+          hint: 'A hexer mutters before a black altar. Orders from the Black Keep are nailed to it. You could fight him, sneak in, pray, or read the orders.',
+          fight: { monster: 'northern-sea/hexer' },
+          sneak: 'You wait until his eyes roll back, then lift the orders off their nail.',
+          pray: 'You pray out loud, over him. He stops in the middle of a word and can\'t find it again. He runs out holding his throat.',
+          study: { read: ['orders', 'order', 'altar'], shows: 'Orders', text: 'Half is Abyssal. The rest says: "Follow the song. Mark the place. Touch nothing, and tell no one, until we come."' },
+          done: '(The Black Keep knows about the singing. They\'ve told the captain to find the place and wait.)',
+        },
+        {
+          type: 'task',
+          room: 'northern-sea/captains-cabin',
+          journal: 'Get the captain\'s sea chart: the Captain\'s Cabin, north of the Deck of the Sorrow. Then bring it back to Dov.',
+          hint: 'Captain Sethra Vane stands over a sea chart. You could fight her, sneak in, pray, or read the sea chart.',
+          fight: { monster: 'northern-sea/vane' },
+          sneak: 'You come in through the stern window while she shouts at the watch, and leave the same way with the chart under your coat.',
+          pray: 'You pray. The ship groans from end to end. Vane runs on deck to see if the hull is going, and leaves the chart.',
+          study: { read: ['chart', 'sea chart', 'sea', 'charts'], shows: 'sea chart', text: 'One line, ruled due north from the last cairn into the deep ice. There\'s no name at the end of it, only a small empty circle.' },
+          done: '(You have the chart. Whatever it is lies due north of the last cairn, in the deep ice.)',
+        },
+      ],
+      handIn: 'Dov looks at the empty circle for a long time. "She doesn\'t know either," he says. "That\'s worse, isn\'t it?" He unpicks the hem of his apron and takes out a ring. "It was payment. I don\'t want it."',
+      reward: { coins: 2300, xp: 12500, items: ['northern-sea/carpenters-ring'] },
     },
   },
 };

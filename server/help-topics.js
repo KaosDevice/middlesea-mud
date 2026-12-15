@@ -72,7 +72,7 @@ module.exports = [
       'Some people have work for you. "talk <name>" to hear what they offer, then "accept" (or "accept 2" when there\'s a list). Your journal keeps track: "journal", "j" or "quests" shows what you\'ve taken on, what to do next and where, and how far along you are. When a job is done, go back and "talk" to the person who gave it to collect your reward.',
       'Daily patrols can be done again 24 hours after you hand them in. Story quests are done once. "abandon <quest>" drops one.',
       'There will also be chain or story quests, with one part of the tale leading to the next as you look for answers.',
-      'Some quests can be solved in more than one way: fighting, sneaking past, saying the right thing, praying, or reading what\'s written there. Look around: the quest usually hints at what might work.',
+      'Some quests can be solved in more than one way: fighting, sneaking past, saying the right thing, praying, or reading what\'s written there. Look around: the quest usually hints at what might work. While you have something like that to do in a room, monsters there that attack on sight leave you be until you start a fight.',
     ],
   },
   {
@@ -270,6 +270,7 @@ module.exports = [
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
         '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west.',
         '**The beast wastes** (levels 30 to 40): east of the city, over the wall. From West Square go east along Harbour Road and Net-Menders\' Street to the Foot of the East Wall, climb up, and the guards lower you on a rope ("say rope" at the bottom to come back). Or walk through the old mines\' Beast Tunnel. Beastmen there fight in war bands of two or three.',
+        '**The northern sea** (levels 40 to 50): "travel sea" from the Sledge Camp, at the north end of the tribe lands. Halka Long-Track\'s dog sled takes you out onto the sea ice. Black Keep slavers there fight in bands, and the bay on the far shore is no place to go alone.',
       ],
       'Each region has a campsite to rest at and a menhir, never in the same place.',
       'New regions and hidden paths open all the time, so keep your eyes peeled and revisit old areas now and then.',

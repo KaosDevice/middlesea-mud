@@ -125,7 +125,14 @@ description:
   the dogs inside it. The old herders sit wrapped in furs and talk, in
   the tribal tongue and then in Common for your sake, about the ice far
   to the north: how the reindeer won't go near it now, and how on still
-  nights it sounds as if something out there is singing.
+  nights it sounds as if something out there is singing. On the north side
+  of the circle a long dog sled is being loaded for the sea.
+journey: sea
+to: northern-sea/sled-landing
+description:
+  Halka whistles, and the dogs lean into their harness. You run two days
+  over the last of the tundra, until the land stops and the white goes on
+  without it. The ice booms under the runners all the way out.
 
 room: frozen-falls
 name: The Frozen Falls

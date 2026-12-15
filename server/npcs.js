@@ -25,7 +25,7 @@ const TITLES = ['Captain', 'Fire Master', 'Corporal', 'Engineer', 'Elder', 'Hunt
 function allNpcs() {
   const list = [
     ...Object.values(S.mentors).map((m) => ({ name: m.name, words: m.keywords || [], description: m.description })),
-    ...Object.values(QUEST_PEOPLE).map((p) => ({ name: p.name, words: p.keywords || [], description: p.description })),
+    ...Object.values(QUEST_PEOPLE).map((p) => ({ name: p.name, words: p.keywords || [], description: p.description, doneDescription: p.doneDescription })),
     ...Object.values(SHOP_TALK).filter((k) => k && k.name).map((k) => ({ name: k.name, words: k.keywords || [], description: k.description })),
     ...Object.values(CLASSES).map((c) => ({ name: c.trainer, words: ['trainer'], description: c.trainerDescription })),
   ];
@@ -96,8 +96,11 @@ class Npcs {
       || null;
   }
 
-  describe(n) {
-    return `{npc}${n.name[0].toUpperCase()}${n.name.slice(1)}{/}: ${n.description}`;
+  // "doneDescription" is for someone whose quest you've finished (Sanna).
+  describe(n, player) {
+    const d = n.doneDescription;
+    const done = d && player && this.game.quests && this.game.quests.state(player.character).done[d.quest];
+    return `{npc}${n.name[0].toUpperCase()}${n.name.slice(1)}{/}: ${done ? d.text : n.description}`;
   }
 
   // NPC names in sky blue, outside other colors and room descriptions.

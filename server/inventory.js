@@ -521,7 +521,7 @@ class Inventory {
       || this.findIn(this.floor.get(ch.room) || [], word);
     if (!item) {
       const npc = this.game.npcs && this.game.npcs.find(player, word);
-      if (npc) return player.send(this.game.npcs.describe(npc));
+      if (npc) return player.send(this.game.npcs.describe(npc, player));
       const m = this.game.combat.find(ch.room, word);
       if (m) return player.send(this.game.combat.describe(player, m));
       return player.send(`You don't see "${word}" here.`);

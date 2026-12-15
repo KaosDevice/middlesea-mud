@@ -15,8 +15,8 @@ risk.
 
 You start as a nobody, waking in a gray, fog-bound hall. You make your way
 into the city, and from there fight, explore and trade your way out across
-the lower city, the old mines, the western road, the tundra, a wrecked coast
-and the beast wastes.
+the lower city, the old mines, the western road, the tundra, a wrecked coast,
+the beast wastes and the frozen northern sea.
 
 ## The mission
 
@@ -49,10 +49,9 @@ rules of its own, rather than a generic fantasy backdrop.
 
 ## Where it stands
 
-Playable from level 1 to 50 (the region for the last ten levels is still to
-come), with six classes (warrior, rogue, scout, mage,
+Playable from level 1 to 50, with six classes (warrior, rogue, scout, mage,
 priest and holy warrior), seven ancestries, a starting zone, the lower
-city, and regions out to the beast wastes, plus quests, shops, trainers, a
+city, and regions out to the beast wastes and the northern sea, plus quests, shops, trainers, a
 map and the game master's screen. New areas and adventures are added one
 piece at a time, each designed, measured and play-tested before it's built.
 

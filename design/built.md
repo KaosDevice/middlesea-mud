@@ -710,6 +710,23 @@ the end of section 3).
   `combat.js`, `skills.js`, `class-data.js`, `scripts/make-gear.js`.
   Measured with `sim/northern-sea.js` and `sim/group-skills.js` (group
   fights on the game's own code). Tests in `test/level-45.test.js`.
+- **Levels 40 to 50, half B: the northern sea** (15 December 2026,
+  `areas/northern-sea.txt`, the user: "build half B of the northern
+  sea"): 25 rooms, 18 monsters (five bands, Grandmother Maw), four rare
+  items, salvage in two rooms (gear of tier 40 and 45), Halka Long-Track's
+  sled from the Sledge Camp, and Sanna Seal-Caller's and Dov Marrek's four
+  quests (`quest-script.js`). Claude's additions while building: the room
+  texts; the whale-rib signpost; the "nothing today" lines, with Sanna's
+  warning about the bay in hers; and once "The Taken" is done, the camp,
+  the diggings and Sanna's words change (`questdone:`, and the new
+  `doneGreet` and `doneDescription` for people). The area map is now
+  drawn by `node scripts/world-map.js`. Tests in
+  `test/northern-sea.test.js`.
+- **Attackers on sight hold off in your quest rooms** (15 December 2026,
+  the user: "Yes, hold off"; notes 7.10): in all seven rooms where a
+  quest task meets monsters that attack on sight, they leave you be while
+  you're on that step, until you start a fight or finish it. Code:
+  `heldOff` in `combat.js`. Tests in `test/quest-hold-off.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

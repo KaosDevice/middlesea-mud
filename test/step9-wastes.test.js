@@ -157,7 +157,7 @@ test('nothing that attacks on sight is in, or next to, the campsite or the foot 
 test('three wrecks to search', () => {
   const w = world();
   const R = w.game.rooms;
-  const wrecks = Object.keys(R).filter((id) => R[id].search).sort();
+  const wrecks = Object.keys(R).filter((id) => id.startsWith('beast-wastes/') && R[id].search).sort();
   assert.deepEqual(wrecks, ['broken-keel', 'gray-strand', 'outer-wreck'].map(BW).sort());
   w.ch.room = BW('gray-strand');
   assert.match(w.say('search'), /You search the wreckage and find /);

@@ -167,8 +167,17 @@ class Combat {
   // patrol stepping in) attacks someone there who isn't hidden.
   attackOnArrival(m) {
     if (!m.flags.includes('aggressive') || m.target || !this.monsters.has(m)) return;
-    const victim = this.game.inRoom(m.room).find((p) => isReady(p.character) && !this.game.unseen(p));
+    const victim = this.game.inRoom(m.room).find((p) => isReady(p.character) && !this.game.unseen(p) && !this.heldOff(p));
     if (victim) this.ambush(victim, m);
+  }
+
+  // Attackers on sight hold off from someone with a quest task to do in
+  // this room, so sneaking, praying or reading gets its chance; until they
+  // start a fight here or finish the task (the user: "Yes, hold off", 15
+  // December 2026, notes 7.10). Everyone else is attacked as usual.
+  heldOff(player) {
+    const q = this.game.quests;
+    return Boolean(q) && !this.inFight(player) && q.tasksHere(player.character, player.character.room).length > 0;
   }
 
   // Is anyone fighting this monster (or it them)?
@@ -253,8 +262,9 @@ class Combat {
     // still roll, though the ones that attack on sight don't see them.
     if (this.game.wander) this.game.wander.onEnter(player);
     if (!isReady(player.character) || this.game.unseen(player)) return;
+    const held = this.heldOff(player);
     for (const m of this.monstersIn(player.character.room)) {
-      if (m.flags.includes('aggressive') && !m.target) this.ambush(player, m);
+      if (m.flags.includes('aggressive') && !m.target) { if (!held) this.ambush(player, m); }
       else if (!m.target && (this.templates[m.template] || {}).greets) player.send(this.templates[m.template].greets);
     }
   }

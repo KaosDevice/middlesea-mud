@@ -141,9 +141,9 @@ const HELP = [
   'Barter: some traders out in the regions (Brannoc, in the tribe lands) take trade goods, not coins. Hides, pelts and tusks from the animals there are trade goods (examine shows it); each counts as one. list shows prices in goods, and buy takes them from your pack.',
   'prompt on / prompt off: show or hide the status line.',
   'travel <place>: some rooms start a journey to another region (look tells you where you can go). The journey is instant and free. travel on its own lists the places from here.',
-  'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands. The beast wastes are walked into: down the east wall on the guards\' rope, or through the old mines\' Beast Tunnel.',
+  'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands; the tribe lands\' Sledge Camp to the northern sea. The beast wastes are walked into: down the east wall on the guards\' rope, or through the old mines\' Beast Tunnel.',
   'say rope: at the east wall, have the guards lower you down, or haul you back up.',
-  'search: search wreckage (on the beast wastes\' shore) for coins and gear, once an hour in each place.',
+  'search: search wreckage (on the beast wastes\' shore, and on the northern sea) for coins and gear, once an hour in each place.',
   'map: a map of the rooms you have seen on this floor of the area you are in (@ is you). The web page also shows it in a box beside the text.',
   'appeal <what\'s wrong>: ask the GMs for help when you\'re stuck (a stuck corpse, a bug). appeal on its own shows yours and any answers.',
   'who: see who is in the world.',
@@ -745,8 +745,9 @@ class Game {
   // ---------- Salvage ("search", the beast wastes' wrecks) ----------
   // Once an hour per character in each place; only with no monster there.
   // Finds coins worth about one monster of the room's level, and one time
-  // in five a gear-list piece at item level 30 or 35 (approved 28 November
-  // 2026).
+  // in five a gear-list piece of the room's tier: item level 30 or 35 in the
+  // beast wastes (approved 28 November 2026), 40 or 45 on the northern sea
+  // (approved 15 December 2026).
   search(player) {
     const ch = player.character;
     const room = this.rooms[ch.room];
@@ -767,7 +768,7 @@ class Game {
     player.send(`You search the wreckage and find ${I.formatMoney(coins)}.`);
     this.toRoom(ch.room, `${ch.name} searches the wreckage.`, player);
     if (this.combat.fumbles.pct(SEARCH_GEAR_PCT)) {
-      const tier = room.search >= 35 ? 35 : 30;
+      const tier = Math.max(30, Math.min(45, Math.floor(room.search / 5) * 5)); // a gear tier every 5 levels
       const ids = Object.keys(this.inventory.templates).filter((id) => id.startsWith(`gear/t${tier}-`));
       if (ids.length) {
         const item = { t: ids[this.combat.fumbles.range(0, ids.length - 1)] };

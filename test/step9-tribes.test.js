@@ -216,7 +216,7 @@ test('players are told about travel and barter (the user\'s pick: "All of them")
   assert.match(look, /From here you can travel: city, tribes\. \(Type "travel city" or "travel tribes"\.\)/);
   const help = w.say('help commands');
   assert.match(help, /The journey is instant and free\. travel on its own lists the places from here\./);
-  assert.match(help, /Journeys so far: the Old Watchtower .* to the near tundra; the near tundra's Tundra's Edge on to the tribe lands\./);
+  assert.match(help, /Journeys so far: the Old Watchtower .* to the near tundra; the near tundra's Tundra's Edge on to the tribe lands;/);
   assert.match(help, /Barter: some traders out in the regions \(Brannoc, in the tribe lands\) take trade goods, not coins\./);
   w.ch.room = 'near-tundra/winter-camp';
   w.ch.quests = { active: {}, done: { 'stolen-post': Date.now() } };

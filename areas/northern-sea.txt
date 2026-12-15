@@ -1,0 +1,555 @@
+# The northern sea, levels 40 to 50: the sea ice, the ice caves, the
+# stranded slave ship Sorrow and the far shore. Claude's draft, approved by
+# the user on 15 December 2026 (design/northern-sea-draft.md). Reached by
+# Halka Long-Track's dog sled: "travel sea" from the tribe lands' Sledge
+# Camp, and "travel tundra" back from the Sled Landing. The Hunters' Camp
+# is the campsite; the Black Skerry is the menhir, four rooms away, and
+# nothing lives there. Nothing that attacks on sight is in, or next to, the
+# campsite or the landing. The bands are gentler than the beast wastes':
+# pairs 7 levels below the room, threes 12 below. What lies in the deep
+# ice is never said: only that it's real, that the Black Keep wants it, and
+# that it is due north of the last cairn.
+
+area: northern-sea
+name: The northern sea
+
+# ---------- The edge of the ice (levels 40-43) ----------
+
+room: sled-landing
+name: The Sled Landing
+light: sunlit
+terrain: wild
+exits: west=hunters-camp
+description:
+  Flat ice below the last beach of the tundra. A red flag snaps on a pole
+  frozen into the ice, and a second team of dogs waits beside it, ready to
+  run back to the Sledge Camp. Smoke goes up from a camp to the west.
+journey: tundra
+to: tribe-lands/sledge-camp
+description:
+  The dogs know the way home. You run two days back over the ice and the
+  white tundra, until the sledges and the low fire of the old herders' camp
+  come up out of the snow.
+
+room: hunters-camp
+name: The Hunters' Camp
+light: normal
+terrain: wild
+rest: campsite
+exits: east=sled-landing, north=shore-ice
+questdone: the-taken | Two of them are dark. | All of them are lit.
+description:
+  Five snow houses stand in a ring round a seal-oil fire. Two of them are
+  dark. Sealskins hang stiff on a frame, and a line of small bone fish
+  turns in the wind over the biggest door.
+
+room: shore-ice
+name: The Shore Ice
+light: sunlit
+terrain: wild
+exits: south=hunters-camp, west=breathing-holes, north=empty-camp, east=pressure-ridge
+sign: SOUTH: FIRE. WEST: SEAL HOLES. EAST: BEARS. NORTH: GO BACK.
+description:
+  Ridged gray ice runs out to sea, loud with cracks. A signpost made from a
+  whale's rib stands where the tracks part, with words cut into it by
+  somebody who had plenty of time.
+
+room: breathing-holes
+name: The Breathing Holes
+light: sunlit
+terrain: wild
+exits: east=shore-ice, north=whale-road
+description:
+  Round holes, kept open by the seals, are scattered across the ice like
+  wells. Most of them are rimmed with blood. The water in them rises and
+  falls, as if the sea were asleep.
+
+room: pressure-ridge
+name: The Pressure Ridge
+light: normal
+terrain: wild
+exits: west=shore-ice
+description:
+  Two sheets of ice have met here and neither gave way. Slabs as big as
+  houses stand on end, blue at the edges, with caves and corners between
+  them. There are claw marks on the ice, higher than you can reach.
+
+room: whale-road
+name: The Whale Road
+light: sunlit
+terrain: wild
+exits: south=breathing-holes, north=black-skerry
+description:
+  A long crack of open black water runs north and south, with ice on both
+  sides. The path along its edge is wet, and some of the floes beside it
+  rock although nothing has touched them. A black rock shows to the north.
+
+room: empty-camp
+name: The Empty Camp
+light: normal
+terrain: wild
+exits: south=shore-ice, north=ice-road
+description:
+  Another ring of snow houses, but these have been kicked in. The fire is
+  cold. A child's mitten is frozen to the ground, and drag marks lead away
+  across the snow to the north.
+
+# ---------- The stranded ships (levels 44-45) ----------
+
+room: ice-road
+name: The Ice Road
+light: normal
+terrain: wild
+exits: south=empty-camp, north=slaver-picket, east=frozen-cog, west=black-skerry
+description:
+  A track is worn into the ice here, by sled runners and by feet that took
+  short, even steps, because they were chained. It goes north. An old ship
+  lies frozen in to the east, and a bare black rock stands to the west.
+
+room: black-skerry
+name: The Black Skerry
+light: normal
+terrain: wild
+menhir: yes
+exits: south=whale-road, east=ice-road, west=blue-mouth
+description:
+  A bare black rock rises out of the ice, with one tall stone standing on
+  it. Snow blows past on every side, but none of it settles here. The wind
+  drops when you stand by the stone.
+
+room: frozen-cog
+name: The Frozen Cog
+light: normal
+terrain: wild
+search: 44
+exits: west=ice-road, down=cogs-hold
+description:
+  An old trading ship is held fast in the ice, her rigging white and thick
+  as rope bridges. She has been here for years. Wet bootprints go round and
+  round her deck, and a hatch stands open over the hold.
+
+room: cogs-hold
+name: The Cog's Hold
+light: dim
+terrain: indoors
+search: 45
+exits: up=frozen-cog
+description:
+  Seawater came in and froze knee deep round the cargo, black as glass.
+  Barrels and bales stick up out of it. Somebody is calling out names in
+  the dark end of the hold, and nobody answers.
+
+room: slaver-picket
+name: The Slaver Picket
+light: normal
+terrain: wild
+exits: south=ice-road, west=slave-diggings, north=ships-shadow
+description:
+  A wall of ice blocks has been built across the track, with a brazier
+  behind it and a rack of spare shackles, all sizes. A path leads west to a
+  hole full of lamplight. To the north, masts stand up against the sky.
+
+# ---------- The ice caves (levels 45-48) ----------
+
+room: blue-mouth
+name: The Blue Mouth
+light: dim
+terrain: indoors
+exits: east=black-skerry, north=echo-gallery
+description:
+  A cave mouth in a hill of old blue ice. The light goes a long way in and
+  turns the color of deep water. Threads as thick as fishing line run from
+  wall to wall, and there are bones in some of them.
+
+room: echo-gallery
+name: The Echo Gallery
+light: dim
+terrain: indoors
+exits: south=blue-mouth, north=green-stair, east=slave-diggings
+description:
+  A long hall of clear ice. The singing is loud enough here to feel in your
+  teeth: one low note that bends, and waits, and starts again. It comes
+  through the ice from the north. Picks ring somewhere to the east.
+
+room: slave-diggings
+name: The Slave Diggings
+light: dim
+terrain: indoors
+exits: west=echo-gallery, east=slaver-picket
+questdone: the-taken | People in rags are digging, roped together at the waist. | A few ragged sailors are digging now, in the hunters' place.
+description:
+  A pit has been cut down through the ice by lamplight. People in rags are
+  digging, roped together at the waist. At the bottom of the pit something
+  green shows through the ice, with straight edges.
+
+room: green-stair
+name: The Green Stair
+light: dim
+terrain: indoors
+exits: south=echo-gallery, west=cold-pit
+description:
+  Steps of green basalt, frozen in the ice, lead down to a sealed door.
+  Serpents are carved on every step, worn smooth, and all of them face the
+  same way: north. Nothing here is as cold as it should be.
+
+room: cold-pit
+name: The Cold Pit
+light: dim
+terrain: indoors
+exits: east=green-stair
+description:
+  A round shaft has been melted through the ice by something's body. The
+  walls are smooth and ribbed like a throat, and warm water runs down them
+  and freezes at the bottom.
+
+# ---------- The Sorrow (levels 48-50) ----------
+
+room: ships-shadow
+name: The Ship's Shadow
+light: dim
+terrain: wild
+exits: south=slaver-picket, east=sorrow-deck, north=far-shore
+description:
+  A black hull leans over you, tarred and strapped with iron, the ice piled
+  against her as high as the gunports. Her name is cut into the stern and
+  painted white: the Sorrow. A plank goes up to her deck on the east side.
+
+room: sorrow-deck
+name: The Deck of the Sorrow
+light: normal
+terrain: wild
+exits: west=ships-shadow, north=captains-cabin, east=black-chapel, down=slave-hold
+description:
+  There is ice on every rope. The wheel is chained in place, though the
+  ship isn't going anywhere. Doors lead north and east under the stern
+  deck, and an iron grating covers the steps down to the hold.
+
+room: slave-hold
+name: The Slave Hold
+light: dim
+terrain: indoors
+exits: up=sorrow-deck
+description:
+  Rows of empty shackles run the length of the ship, and there are a few
+  that aren't empty. Numbers are chalked on the beams. The newest chalk
+  is still white.
+
+room: black-chapel
+name: The Black Chapel
+light: dim
+terrain: indoors
+exits: west=sorrow-deck
+description:
+  A cabin painted black, floor and ceiling too, with Abyssal written on
+  every wall in a small, neat hand. Candles of gray fat burn on a black
+  altar at the far end.
+
+room: captains-cabin
+name: The Captain's Cabin
+light: normal
+terrain: indoors
+exits: south=sorrow-deck
+description:
+  Charts are pinned over charts on every wall. There's a small stove, a
+  narrow bed made up as tight as a drum, and a locked desk. Wide windows
+  look out over the stern, to the north.
+
+# ---------- The far shore (levels 49-50) ----------
+
+room: far-shore
+name: The Far Shore
+light: sunlit
+terrain: wild
+exits: south=ships-shadow, west=breaking-place, north=last-cairn
+description:
+  Land again: gravel, snow, and wind with nothing to stop it. Dry grass
+  shows where something heavy has swept the snow aside. The ship's masts
+  stand small and black to the south.
+
+room: breaking-place
+name: The Breaking Place
+light: sunlit
+terrain: wild
+exits: east=far-shore
+description:
+  A wide bay where the ice has been smashed from below, over and over. It
+  has frozen again each time, in rings. Broken sled runners stick up out of
+  the middle of it, a long way from each other.
+
+room: last-cairn
+name: The Last Cairn
+light: sunlit
+terrain: wild
+exits: south=far-shore
+description:
+  A hunters' cairn stands here, at the end of everything they know. North
+  of it there is only the deep ice. Far off in it something glints, and the
+  singing comes from there.
+
+# ---------- Monsters ----------
+
+monster: long-toothed-seal
+name: a long-toothed seal
+level: 41
+flags: animal
+resists: frost
+keywords: seal, long-toothed
+spawn: breathing-holes
+description:
+  A seal as long as a rowboat, with teeth like tent pegs. It doesn't move
+  away from its hole.
+
+monster: ice-bear
+name: a white ice bear
+level: 42
+flags: animal
+resists: frost
+keywords: bear, white, ice
+spawn: pressure-ridge
+description:
+  A white bear, taller on its hind legs than a door. Old scars show pink
+  through its fur.
+
+monster: orca
+name: a hunting orca
+level: 43
+flags: animal
+resists: frost
+keywords: orca, whale, hunting
+spawn: whale-road
+description:
+  A black and white whale sliding along the edge of the ice. It tips the
+  floes to see what falls off.
+
+monster: raider
+name: a Black Keep raider
+level: 36
+attacks: weapon
+flags: aggressive
+keywords: raider, black, keep, sailor
+spawn: empty-camp x2 band 43
+description:
+  A hard-faced sailor in a black fur coat, with a net over one shoulder and
+  a short sword.
+
+monster: drowned-sailor
+name: a drowned sailor
+level: 44
+flags: aggressive, undead
+weak: fire
+resists: frost
+keywords: sailor, drowned, dead
+spawn: frozen-cog
+description:
+  A dead man with frost in his beard, walking the deck of his ship.
+  Seawater runs out of his boots and never stops.
+
+monster: drowned-boatswain
+name: a drowned boatswain
+level: 39
+kind: tough
+flags: undead
+weak: fire
+resists: frost
+keywords: boatswain, bosun, drowned, dead
+spawn: cogs-hold
+description:
+  A huge dead man with a rope's end wound round his fist. He's still
+  calling a crew that isn't there.
+
+monster: slaver
+name: a Black Keep slaver
+level: 33
+attacks: weapon
+flags: aggressive
+keywords: slaver, black, keep, sailor
+spawn: slaver-picket x3 band 45
+description:
+  A thin sailor with a ring of keys and a long hooked pole.
+
+monster: ice-spider
+name: an ice-cave spider
+level: 45
+flags: animal
+weak: fire
+keywords: spider, ice-cave, ice
+spawn: blue-mouth
+description:
+  A spider the size of a pony, clear as glass, so that you can see its last
+  meal.
+
+monster: overseer
+name: a Black Keep overseer
+level: 40
+attacks: weapon
+flags: aggressive
+keywords: overseer, black, keep, sailor
+spawn: slave-diggings x2 band 47
+description:
+  A thick-armed sailor with a whip and a lamp, watching the diggers and not
+  the dark behind.
+
+monster: brass-sentinel
+name: a brass sentinel
+level: 47
+weak: lightning
+resists: fire
+keywords: sentinel, brass, serpent, statue
+spawn: green-stair
+description:
+  A tall figure of green brass with a serpent's head. Something inside it
+  ticks. It stands in front of the sealed door.
+
+monster: ice-worm
+name: a tusked ice worm
+level: 43
+kind: tough
+flags: animal
+weak: fire
+resists: frost
+keywords: worm, tusked, ice
+spawn: cold-pit
+description:
+  A pale worm as thick as a barrel, with two tusks for scraping ice.
+  Meltwater steams off its sides.
+
+monster: sentry
+name: a Black Keep sentry
+level: 41
+attacks: weapon
+flags: aggressive
+keywords: sentry, black, keep, sailor
+spawn: ships-shadow x2 band 48
+description:
+  A sailor in a black iron breastplate, stamping against the cold, a horn
+  at the belt.
+
+monster: black-keep-sailor
+name: a Black Keep sailor
+level: 37
+attacks: weapon
+flags: aggressive
+keywords: sailor, black, keep
+spawn: sorrow-deck x3 band 49
+description:
+  A ragged sailor with frostbitten fingers and an axe meant for cutting
+  ice.
+
+monster: hold-warden
+name: a hold warden
+level: 48
+attacks: weapon
+flags: aggressive
+keywords: warden, hold
+spawn: slave-hold
+description:
+  A broad woman in a leather apron, with a club in one hand and a tally
+  stick in the other.
+
+monster: hexer
+name: a Black Keep hexer
+level: 49
+attacks: weapon
+flags: aggressive
+keywords: hexer, black, keep
+spawn: black-chapel
+description:
+  A shaved, pale man with Abyssal words tattooed across his scalp. His lips
+  never stop moving.
+
+monster: vane
+name: Captain Sethra Vane
+level: 45
+kind: named
+attacks: weapon
+keywords: vane, sethra, captain
+loot: vanes-cutlass 50%
+spawn: captains-cabin
+description:
+  A tall woman in a black sea coat with silver buttons, her hair cropped
+  short. She looks at you as if working out what you'd sell for.
+
+monster: woolly-rhinoceros
+name: a woolly rhinoceros
+level: 49
+flags: animal
+resists: frost
+keywords: rhinoceros, rhino, woolly
+spawn: far-shore
+description:
+  A shaggy rhinoceros with a horn as long as a spear, sweeping snow off the
+  grass with it.
+
+monster: grandmother-maw
+name: Grandmother Maw
+level: 50
+kind: named
+flags: huge
+resists: frost
+keywords: maw, grandmother, whale
+loot: maws-tooth 50%
+spawn: breaking-place
+description:
+  A whale older than the hunters' songs, white with scars, with a mouth
+  that could take a sled and its dogs whole. She breaks the ice from below
+  and waits to see what falls in.
+
+# ---------- Items ----------
+
+item: vanes-cutlass
+name: Vane's black cutlass
+kind: weapon
+weapon: sword
+level: 50
+quality: rare
+unique: yes
+effect: lightning
+value: 55 towers
+keywords: cutlass, black, sword, vane
+description:
+  A heavy cutlass of black iron with a silver guard. Small blue sparks run
+  along the edge when it's drawn, and the air round it smells of rain.
+
+item: maws-tooth
+name: a tooth of the Maw
+kind: weapon
+weapon: spear
+level: 50
+quality: rare
+unique: yes
+effect: frost
+value: 55 towers
+keywords: tooth, maw, spear
+description:
+  A tooth as long as a spear, yellow and curved at the tip, bound to a
+  shaft of whale rib. Frost grows on it, even by a fire.
+
+item: seal-callers-charm
+name: the seal-caller's charm
+kind: armour
+slot: trinket
+armour: 0
+level: 45
+quality: rare
+unique: yes
+bonus: wil +4
+value: 23 towers
+keywords: charm, seal, seal-caller
+description:
+  A small seal carved from bone, its back worn smooth by three generations
+  of thumbs.
+
+item: carpenters-ring
+name: the carpenter's ring
+kind: armour
+slot: finger
+armour: 0
+level: 50
+quality: rare
+unique: yes
+bonus: hea +4
+value: 25 towers
+keywords: ring, carpenter
+description:
+  A plain ring of dark gold, too heavy for its size. Serpents are cut round
+  the inside, where the one who wears it can't see them.

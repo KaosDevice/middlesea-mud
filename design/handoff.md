@@ -39,9 +39,10 @@ packages.
   sharing in kills. Classes from 40 to 100
   (`design/classes-to-100-draft.md`) are approved; Mend and Blessing on
   friends are built. Levels 40 to 50 (`design/northern-sea-draft.md`,
-  notes 7.10) are approved. **Half A, the rules, is built. Next: half B,
-  the region** (section 11 of the draft).
-  The area map is `design/world-map.html`.
+  notes 7.10) are approved, and both halves are built. Monsters that
+  attack on sight hold off from someone with a quest task in that room.
+  The area map is `design/world-map.html`; `node scripts/world-map.js`
+  redraws it after an area changes.
 - **The user is walking around the game and reporting what they find.**
   Each report goes in `design/playtest-list.md`; nothing on it is
   waiting except two ideas the user has said to hold (American spelling
@@ -139,6 +140,8 @@ there too.
 - Shared kills: experience, coins and items split between those who hurt it (`test/shared-kills.test.js`)
 - Mend and Blessing on other players (`test/heal-friends.test.js`)
 - Levels 40 to 50, half A: cap 50, gear tiers 45 and 50, the level 45 skills (`test/level-45.test.js`)
+- Levels 40 to 50, half B: the northern sea (`test/northern-sea.test.js`)
+- Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items
 
@@ -418,7 +421,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 686
+- `test/`: one file per step or piece (named in its index line above), 713
   tests in 73 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`

@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-97 monsters in 9 areas.
+115 monsters in 10 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -86,6 +86,29 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a blood-cultist | `near-tundra/blood-cultist` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked, fights with a weapon | The Abandoned Camp x2 | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
 | a cult priest | `near-tundra/cult-priest` | 13 | ordinary | 68 | 7-13 | 21 / 20 | waits to be attacked, fights with a weapon | The Sunken Hall | none | 1 silver moon, 3 copper bits to 3 silver moons, 9 copper bits | 130 | The Stolen Post |
 | a frost-web spider | `near-tundra/frost-web-spider` | 14 | ordinary | 72 | 8-14 | 22 / 21 | animal (no coins), weak to fire, resists frost, numbing bite (10% of hits: -20% to hit for 3 rounds) | Web Hollow x2 | none | none | 140 | - |
+
+## The northern sea (`areas/northern-sea.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a Black Keep slaver | `northern-sea/slaver` | 33 | ordinary | 148 | 17-28 | 41 / 40 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Slaver Picket x3 war band (room level 45) | none | 3 silver moons, 3 copper bits to 9 silver moons, 9 copper bits | 330 | - |
+| a Black Keep raider | `northern-sea/raider` | 36 | ordinary | 160 | 19-31 | 44 / 43 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Empty Camp x2 war band (room level 43) | none | 3 silver moons, 6 copper bits to 1 gold tower, 8 copper bits | 360 | Break the Raid, The Taken |
+| a Black Keep sailor | `northern-sea/black-keep-sailor` | 37 | ordinary | 164 | 19-31 | 45 / 44 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Deck of the Sorrow x3 war band (room level 49) | none | 3 silver moons, 7 copper bits to 1 gold tower, 1 silver moon, 1 copper bit | 370 | - |
+| a drowned boatswain | `northern-sea/drowned-boatswain` | 39 | tough | 344 | 25-41 | 47 / 46 | undead, weak to fire, resists frost | The Cog's Hold | none | 7 silver moons, 8 copper bits to 2 gold towers, 3 silver moons, 4 copper bits | 780 | - |
+| a Black Keep overseer | `northern-sea/overseer` | 40 | ordinary | 176 | 21-34 | 48 / 47 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Slave Diggings x2 war band (room level 47) | none | 4 silver moons to 1 gold tower, 2 silver moons | 400 | The Taken, The Overseers |
+| a long-toothed seal | `northern-sea/long-toothed-seal` | 41 | ordinary | 180 | 21-34 | 49 / 48 | animal (no coins), resists frost | The Breathing Holes | none | none | 410 | - |
+| a Black Keep sentry | `northern-sea/sentry` | 41 | ordinary | 180 | 21-34 | 49 / 48 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Ship's Shadow x2 war band (room level 48) | none | 4 silver moons, 1 copper bit to 1 gold tower, 2 silver moons, 3 copper bits | 410 | - |
+| a white ice bear | `northern-sea/ice-bear` | 42 | ordinary | 184 | 22-35 | 50 / 49 | animal (no coins), resists frost | The Pressure Ridge | none | none | 420 | - |
+| a tusked ice worm | `northern-sea/ice-worm` | 43 | tough | 376 | 27-45 | 51 / 50 | animal (no coins), weak to fire, resists frost | The Cold Pit | none | none | 860 | - |
+| a hunting orca | `northern-sea/orca` | 43 | ordinary | 188 | 22-36 | 51 / 50 | animal (no coins), resists frost | The Whale Road | none | none | 430 | - |
+| a drowned sailor | `northern-sea/drowned-sailor` | 44 | ordinary | 192 | 23-37 | 52 / 51 | attacks on sight, undead, weak to fire, resists frost | The Frozen Cog | none | 4 silver moons, 4 copper bits to 1 gold tower, 3 silver moons, 2 copper bits | 440 | - |
+| an ice-cave spider | `northern-sea/ice-spider` | 45 | ordinary | 196 | 23-37 | 53 / 52 | animal (no coins), weak to fire | The Blue Mouth | none | none | 450 | - |
+| Captain Sethra Vane | `northern-sea/vane` | 45 | named | 588 | 34-55 | 53 / 52 | waits to be attacked, fights with a weapon | The Captain's Cabin | Vane's black cutlass 50% | 2 gold towers, 2 silver moons, 5 copper bits to 6 gold towers, 7 silver moons, 5 copper bits | 2250 | The Singing |
+| a brass sentinel | `northern-sea/brass-sentinel` | 47 | ordinary | 204 | 24-39 | 55 / 54 | waits to be attacked, weak to lightning, resists fire | The Green Stair | none | 4 silver moons, 7 copper bits to 1 gold tower, 4 silver moons, 1 copper bit | 470 | The Singing |
+| a hold warden | `northern-sea/hold-warden` | 48 | ordinary | 208 | 25-40 | 56 / 55 | attacks on sight, fights with a weapon | The Slave Hold | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | - |
+| a Black Keep hexer | `northern-sea/hexer` | 49 | ordinary | 212 | 25-40 | 57 / 56 | attacks on sight, fights with a weapon | The Black Chapel | none | 4 silver moons, 9 copper bits to 1 gold tower, 4 silver moons, 7 copper bits | 490 | The Singing |
+| a woolly rhinoceros | `northern-sea/woolly-rhinoceros` | 49 | ordinary | 212 | 25-40 | 57 / 56 | animal (no coins), resists frost | The Far Shore | none | none | 490 | - |
+| Grandmother Maw | `northern-sea/grandmother-maw` | 50 | named | 1296 | 39-61 | 58 / 57 | huge (a group fight: twice the Hits and the pay), resists frost | The Breaking Place | a tooth of the Maw 50% | 5 gold towers to 15 gold towers | 5000 | - |
 
 ## The old mines (`areas/old-mines.txt`)
 
@@ -211,6 +234,24 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a blood-cultist** (`near-tundra/blood-cultist`): A gaunt figure in furs stiff with old blood, red marks daubed on brow and cheeks, muttering to the fire.
 - **a cult priest** (`near-tundra/cult-priest`): A tall figure in a robe of stitched hides, its face painted red to the chin, with a bowl of something dark in one hand.
 - **a frost-web spider** (`near-tundra/frost-web-spider`): A spider as wide as a cart wheel, its body furred white and glittering with rime, hanging motionless in its web.
+- **a Black Keep slaver** (`northern-sea/slaver`): A thin sailor with a ring of keys and a long hooked pole.
+- **a Black Keep raider** (`northern-sea/raider`): A hard-faced sailor in a black fur coat, with a net over one shoulder and a short sword.
+- **a Black Keep sailor** (`northern-sea/black-keep-sailor`): A ragged sailor with frostbitten fingers and an axe meant for cutting ice.
+- **a drowned boatswain** (`northern-sea/drowned-boatswain`): A huge dead man with a rope's end wound round his fist. He's still calling a crew that isn't there.
+- **a Black Keep overseer** (`northern-sea/overseer`): A thick-armed sailor with a whip and a lamp, watching the diggers and not the dark behind.
+- **a long-toothed seal** (`northern-sea/long-toothed-seal`): A seal as long as a rowboat, with teeth like tent pegs. It doesn't move away from its hole.
+- **a Black Keep sentry** (`northern-sea/sentry`): A sailor in a black iron breastplate, stamping against the cold, a horn at the belt.
+- **a white ice bear** (`northern-sea/ice-bear`): A white bear, taller on its hind legs than a door. Old scars show pink through its fur.
+- **a tusked ice worm** (`northern-sea/ice-worm`): A pale worm as thick as a barrel, with two tusks for scraping ice. Meltwater steams off its sides.
+- **a hunting orca** (`northern-sea/orca`): A black and white whale sliding along the edge of the ice. It tips the floes to see what falls off.
+- **a drowned sailor** (`northern-sea/drowned-sailor`): A dead man with frost in his beard, walking the deck of his ship. Seawater runs out of his boots and never stops.
+- **an ice-cave spider** (`northern-sea/ice-spider`): A spider the size of a pony, clear as glass, so that you can see its last meal.
+- **Captain Sethra Vane** (`northern-sea/vane`): A tall woman in a black sea coat with silver buttons, her hair cropped short. She looks at you as if working out what you'd sell for.
+- **a brass sentinel** (`northern-sea/brass-sentinel`): A tall figure of green brass with a serpent's head. Something inside it ticks. It stands in front of the sealed door.
+- **a hold warden** (`northern-sea/hold-warden`): A broad woman in a leather apron, with a club in one hand and a tally stick in the other.
+- **a Black Keep hexer** (`northern-sea/hexer`): A shaved, pale man with Abyssal words tattooed across his scalp. His lips never stop moving.
+- **a woolly rhinoceros** (`northern-sea/woolly-rhinoceros`): A shaggy rhinoceros with a horn as long as a spear, sweeping snow off the grass with it.
+- **Grandmother Maw** (`northern-sea/grandmother-maw`): A whale older than the hunters' songs, white with scars, with a mouth that could take a sled and its dogs whole. She breaks the ice from below and waits to see what falls in.
 - **a giant tunnel rat** (`old-mines/tunnel-rat`): A rat the size of a dog, scarred and bald in patches, with long yellow teeth.
 - **a rock grub** (`old-mines/rock-grub`): A fat, segmented grub as long as a man, grinding through the rock with a ring of stony teeth.
 - **a cave crawler** (`old-mines/cave-crawler`): A many-legged thing the length of a cart, pale and flat, clinging to the timbers overhead.
