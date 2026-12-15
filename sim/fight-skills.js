@@ -141,6 +141,18 @@ function fight(player, monsters, rng, opts = {}) {
     //   of your Hits with a foe in melee. wardFree: it doesn't take the round.
     //   wardSolo: false = only against two or more foes (a tactic).
     wall: 0, wallRounds: 4, ham: 0, hamSave: 35, hamTries: Infinity, snare: 0, snareSave: 35, snareAlways: false, snareAll: false, ward: 0, wardCost: 10, wardAt: 1, wardFree: false, wardMax: Infinity, wardSolo: true,
+    // Level 75 skills (sim/rampart.js, design/rampart-draft.md), all off:
+    // sunder - Sunder (6 Stamina, free): a hit cuts the target's armor by this share
+    //   for sunderRounds rounds.
+    // riposte - % chance to strike back with the main hand when a blow in melee misses you.
+    // rapid - % chance each round of a second shot (no aim, no extra cost).
+    //   rapidMult: its damage; rapidOther: only at another foe, if there is one.
+    // deep - Deep frost (12 Power, long): 4-10 to every foe, and none can move
+    //   closer for 2 rounds. deepNear: also cast once they're all in melee (a tactic).
+    // banish - Banish (10 Power, long): 8-18 + Spirit bonus, times this;
+    //   cast only with banishKeep more Power left (a tactic); banishOpen: only at a distance.
+    // hwInspire - holy warriors get Divine Inspiration (5 Power, free).
+    sunder: 0, sunderRounds: 5, riposte: 0, rapid: 0, rapidMult: 1, rapidOther: false, deep: false, deepMult: 1, deepNear: false, banish: 0, banishKeep: 8, banishOpen: false, hwInspire: false,
     giftFree: false, bear: 0, forgefire: false, verdict: 0, oath: 0, oathKeep: 4,
     ...(opts.tune || {}),
   };
@@ -246,6 +258,7 @@ function fight(player, monsters, rng, opts = {}) {
   const present = () => ms.filter((m) => m.hits > 0 && m.away === 0);
   const remaining = () => ms.filter((m) => m.hits > 0);
   const has = (lvl) => L >= lvl;
+  const AR = (t) => (t.fx.sunder > 0 ? Math.floor(t.armourRed * (1 - T.sunder)) : t.armourRed);
   const stam = (n) => p.maxStam && p.stam >= n;
   const power = (n) => p.power >= n;
 
@@ -263,8 +276,8 @@ function fight(player, monsters, rng, opts = {}) {
     if (extra.add) dmg += extra.add;
     if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE * HOLYM);
     if (target.fx.mark > 0) dmg += 2;
-    target.hits -= Math.max(1, dmg - target.armourRed);
-    dealt.weapon += Math.max(1, dmg - target.armourRed);
+    target.hits -= Math.max(1, dmg - AR(target));
+    dealt.weapon += Math.max(1, dmg - AR(target));
     if (E && weapon === p.weapon) element(target);
     if (PP) poisonOn(target);
     return true;
@@ -298,8 +311,8 @@ function fight(player, monsters, rng, opts = {}) {
     }
     if (p.cls === 'mage' && T.spellMult * mult !== 1) dmg = Math.floor(dmg * T.spellMult * mult);
     if (p.cls !== 'mage' && mult !== 1) dmg = Math.floor(dmg * mult);
-    target.hits -= Math.max(1, dmg - target.armourRed);
-    dealt.spell += Math.max(1, dmg - target.armourRed);
+    target.hits -= Math.max(1, dmg - AR(target));
+    dealt.spell += Math.max(1, dmg - AR(target));
   }
 
   function offhand(t) {
@@ -369,6 +382,7 @@ function fight(player, monsters, rng, opts = {}) {
       }
       else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits * T.blinkAt && power(6)) {
         p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1); tally('Blink');
+      } else if (T.deep && present().length >= 2 && (T.deepNear || present().some((m) => m.dist > 0 && !(m.fx.frost > 0))) && power(12)) { p.power -= 12; casting = { kind: 'deep' }; tally('Deep frost');
       } else if (T.chain && (present().length >= 2 ? T.chainMany : T.chainSolo && (t.dist === 0 || t.frosted)) && power(T.chainCost)) { p.power -= T.chainCost; casting = { kind: 'chain', target: t }; tally('Chain lightning');
       } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; tally('Thunderclap'); }
       else if (has(15) && t.dist > 0 && !t.frosted && power(5)) {
@@ -385,6 +399,8 @@ function fight(player, monsters, rng, opts = {}) {
       p.power -= 6; fx.renew = 5; tally('renewal');
     } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits * T.mendAt && power(4)) {
       p.power -= 4; casting = { kind: 'mend' }; tally('mend');
+    } else if (T.banish && p.cls === 'priest' && t.dist <= 1 && (!T.banishOpen || t.dist > 0) && power(10 + T.banishKeep)) {
+      p.power -= 10; casting = { kind: 'banish', target: t }; tally('banish');
     } else if (!T.blessFree && (p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) {
       p.power -= 3; fx.bless = 6; tally('bless');
     } else if ((p.cls === 'priest' || p.cls === 'holy warrior') && gift(t)) {
@@ -417,6 +433,10 @@ function fight(player, monsters, rng, opts = {}) {
       if (opening) { mod += 20; mult = T.openMult; opening = false; }
       const pin = T.pin && (p.pins || 0) < T.pinMax && t.dist > 0 && !(t.fx.frost > 0) && stam(5);
       if (playerHits(t, w, mod, mult) && pin) { p.stam -= 5; t.fx.frost = 2; p.pins = (p.pins || 0) + 1; }
+      if (T.rapid && rng.pct(T.rapid)) {
+        const o = T.rapidOther ? present().find((m) => m !== t) : t.hits > 0 && t;
+        if (o) { playerHits(o, w, o.dist === 2 ? 10 : 0, T.rapidMult); tally('rapid'); }
+      }
       if (quick && t.hits > 0 && stam(T.quickCost)) { p.stam -= T.quickCost; quickUsed = true; playerHits(t, w, (t.dist === 2 ? 10 : 0) + T.quickMod, 1); }
     } else if (t.dist > 0) {
       t.dist--; tally('close');
@@ -428,7 +448,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (t.hits > 0 && rng.pct(30)) t.fx.stunned = true;
     } else {
       tally(HOLY && p.maxPower && p.power < 4 ? 'blow (no Power)' : 'blow');
-      if (p.cls === 'priest' && fx.inspire === 0 && power(9)) { p.power -= 5; fx.inspire = 5; }
+      if ((p.cls === 'priest' || (T.hwInspire && p.cls === 'holy warrior')) && fx.inspire === 0 && power(9)) { p.power -= 5; fx.inspire = 5; }
       let mod = 0, mult = 1;
       const extra = {};
       let cleave = false;
@@ -440,6 +460,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (oath) extra.add = Math.max(0, R.statBonus(p.s.spi)) * T.oath;
       const hit = playerHits(t, w, mod, mult, extra);
       if (oath && hit) p.power -= 6; // it waits for a hit
+      if (T.sunder && hit && t.hits > 0 && !(t.fx.sunder > 0) && stam(6)) { p.stam -= 6; t.fx.sunder = T.sunderRounds + 1; }
       if (T.ham && hit && t.hits > 0 && !(t.fx.slow > 0) && stam(5) && (t.hams || 0) < T.hamTries) {
         p.stam -= 5; t.hams = (t.hams || 0) + 1;
         if (!rng.pct(T.hamSave)) { t.fx.slow = T.ham; t.fx.slowActs = false; }
@@ -511,6 +532,7 @@ function fight(player, monsters, rng, opts = {}) {
       const mod = (fx.evade > 0 ? -T.evadePct : 0) + (m.fx.trick > 0 ? -T.trickPct : 0) + (m.fx.rebuke > 0 ? -10 : 0) + (m.fx.chill > 0 ? -20 : 0) + (m.fx.pnumb > 0 ? -PP.toHit : 0)
         + (fx.armour > 0 ? -T.armourDef : 0) + GAP(m);
       if (!rng.pct(R.hitChance(m.attack, p.defence, mod))) {
+        if (T.riposte && m.hits > 0 && rng.pct(T.riposte)) { playerHits(m, p.weapon, 0, 1); tally('riposte'); }
         if (T.monsterCritMiss && rng.pct(5)) {
           m.fx.skip = 1;
           if (rng.pct(10)) {
@@ -560,6 +582,8 @@ function fight(player, monsters, rng, opts = {}) {
         if (casting.target.hits > 0) spell(casting.target, 5, 12, 'int', opts.shock || 1);
         for (const m of hit) spell(m, 5, 12, 'int', T.chainShare * (opts.shock || 1));
       }
+      if (casting && casting.kind === 'deep') for (const m of present()) { spell(m, 4, 10, null, T.deepMult); m.fx.frost = 3; }
+      if (casting && casting.kind === 'banish' && casting.target.hits > 0) spell(casting.target, 8, 18, 'spi', T.banish * HOLYM);
       if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi', T.smiteMult * HOLYM);
       if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
       if (casting && casting.kind === 'mend') {
@@ -587,7 +611,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (T.forgefire) for (const m of ms) if (m.fx.forge > 0 && m.hits > 0) m.hits -= rng.range(1, 2 + Math.floor(L / 10));
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
     if (PP) for (const m of ms) if (m.fx.venom > 0 && m.hits > 0) { const v = rng.range(PP.min, PP.max); m.hits -= v; dealt.venom = (dealt.venom || 0) + v; }
-    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill', 'venom', 'pnumb', 'slow', 'held', 'forge', 'verdict']) if (m.fx[k] > 0) m.fx[k]--;
+    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill', 'venom', 'pnumb', 'slow', 'held', 'forge', 'verdict', 'sunder']) if (m.fx[k] > 0) m.fx[k]--;
     if (p.maxStam && log.rounds % 2 === 0) p.stam = Math.min(p.maxStam, p.stam + 1);
     for (const m of ms) {
       if (m.away > 0 && --m.away === 0 && !rng.pct(50)) m.hits = 0;

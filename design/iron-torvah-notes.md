@@ -2713,3 +2713,66 @@ The user played the start zone and reported, in their words:
   knock (the hand-in is checked by the tests); a fight in the Drain; a look
   at the Coiled Saint; the diggers attacking once the step was done. So it
   says nothing about how hard the region is: that's from the measurements.
+
+### 7.13 Levels 70 to 80 (15 December 2026)
+
+- The user: "draft levels 70 to 80". Already settled: the growth rules and
+  the level 75 skills (`design/classes-to-100-draft.md`: Sunder, Riposte,
+  Rapid fire, Deep frost, Banish, and Divine Inspiration for holy
+  warriors); two gear tiers, 75 and 80; the cap rises to 80.
+- Open threads: what's behind the Last Door, which knocked (7.12, "for 70
+  and up, for the user to decide"); the Black Keep's other ship, the *Ruin*;
+  the beastmen's war with the Empire, seen only as watchfires from the
+  Eastward Lookout (`beast-wastes-draft.md`); other tribes and demon lords
+  than the Red Jaw's Vorrhak; the Giant's Rampart, far to the west and south.
+- What the World Bible says that fits: the wastes spread north and east
+  towards the August Empire; the beastmen's numbers only dwindle when they
+  go to war with it; the Empire has a young emperor, animal-kin instead of
+  halflings, hoards its powder, and speaks High and Low Tennic.
+- **Questions for the user, asked 15 December 2026** (Claude's recommendation
+  first): 1. where (the Empire's border, east of the wastes; behind the Last
+  Door; the *Ruin* and its fleet; the Giant's Rampart); 2. if it isn't behind
+  the Last Door, what happens to that thread (signs of it only, and keep the
+  Door for 90 to 100; leave it out entirely; open it at 80 to 90); 3. size
+  (25 rooms and one optional group boss; 25 and two; 35 and one).
+- **The user's picks (15 December 2026):**
+  - **Region:** "The Giant's Rampart": the great mountains far to the west
+    and south. (Claude had recommended the Empire's border.)
+  - **The Last Door:** "Signs only": one or two hints that the knock was
+    heard elsewhere too; the Door is kept for 90 to 100, as the ending.
+  - **Size:** "25 rooms, one boss".
+  The notes and World Bible only say where the Rampart lies, not what it
+  is; "great mountains" in the question was Claude's guess.
+- **Second set of questions, asked 15 December 2026** (Claude's
+  recommendation first): 1. what it is (a wall built by giants across the
+  mountains; a mountain range that only looks like a wall; the body of one
+  enormous giant, lying down); 2. the main enemy (giants gone wrong, with
+  some friendly; the blood-cult tribes; the Black Keep); 3. the story (the
+  wall's gate is being opened from this side; the giants are waking after a
+  long sleep; the giants are at war with each other); 4. the way there (a
+  long trek from the tribe lands; by ship along the coast; by airship).
+- **The user's answers (15 December 2026), in their words:**
+  - **What it is:** "A mix of mountains that has been re-enforced with
+    massive wall sections."
+  - **Enemy:** "Former giant slaves of the serpent empire who have been
+    slowly building their forces to become a new group of conquerors, a few
+    small tribes of unaligned or formerly enslaved giants opposed to them or
+    in hiding from them."
+  - **Story:** "none of the giants want to be enslaved, but some want to
+    rule and will not allow themselves to be dominated by returning
+    tyrants."
+  - **The way there:** "By ship from the docks".
+- **Drafted (15 December 2026), waiting for the user:**
+  `design/rampart-draft.md`, measured with `node sim/rampart.js`. Open
+  questions, with Claude's recommendation: 1. Rapid fire gives a 50% chance
+  of a second shot at another foe, not 35% at anyone (yes; as approved scouts
+  win 98% against monsters 3 levels above); 2. Deep frost's dice are doubled
+  like Thunderclap's (yes; as approved it's worse than Thunderclap); 3.
+  mastercrafted pieces at 75 and 80 give +7 (yes); 4. the "returning
+  tyrants" are the Serpents, whose engine the giants heard (yes; this is
+  Claude's reading of the user's words); 5. the Unbowed are secretly making
+  collars for lowlanders (yes); 6. they aren't beaten at the end (yes); 7.
+  what the wall was for is never said (yes). Claude's additions are in
+  section 12 of the draft.
+- **Approved (15 December 2026):** asked whether they approve the draft with
+  all seven recommendations, the user said "Yes, approve it".

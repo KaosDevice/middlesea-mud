@@ -119,7 +119,7 @@ Raise Dexterity and Health to 25, then Strength, then Will.
 | 45 | Pinning shot | 5 St | Next ranged hit also stops the target moving closer for 2 rounds |
 | 55 | Steady hand | passive | Ranged attacks do +3 damage, and +1 more every 10 levels after 55 |
 | 65 | Snare | 6 St | Set before a fight: the first foe to reach you is held for 2 rounds; save. *Changed 15 December 2026: also when attacked on sight, every foe once, 3 rounds (`below-draft.md`)* |
-| 75 | Rapid fire | passive | 35% chance each round of a second bow shot |
+| 75 | Rapid fire | passive | 35% chance each round of a second bow shot. *Changed 15 December 2026: 50%, at another foe fighting you (`rampart-draft.md`)* |
 | 85 | Volley | 10 St | One arrow at every foe fighting you |
 | 95 | Heartseeker | 12 St | Once a fight: your next shot can't miss and is always critical |
 
@@ -135,7 +135,7 @@ Raise Intellect and Health to 25, then Will, then Dexterity.
 | 45 | Arcane focus | passive | Your spells do 15% more damage, and 5% more every 10 levels after 45 |
 | 55 | Chain lightning | 9 P | 5-12 + Intellect bonus to the target, half to up to two others; long; lightning weakness counts |
 | 65 | Ward | 10 P | Soaks the next (your level / 2) damage done to you or a friend; instant |
-| 75 | Deep frost | 12 P | 4-10 frost to every foe, and none can move closer for 2 rounds; long |
+| 75 | Deep frost | 12 P | 4-10 frost to every foe, and none can move closer for 2 rounds; long. *Changed 15 December 2026: the dice are doubled, as Thunderclap's are (`rampart-draft.md`)* |
 | 85 | Quicken | 8 P | Once a fight: your next long spell is instant and can't be spoiled |
 | 95 | Skyfall | 20 P | Once a fight: 12-30 fire + Intellect bonus to the target, half to the rest; long |
 

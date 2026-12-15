@@ -44,7 +44,10 @@ packages.
   recommendations, and both halves are built and pushed.** **Levels 60
   to 70 (`design/below-draft.md`, notes 7.12) are approved, with all six
   recommendations, and both halves are built.** Nothing further is agreed
-  for above 70: what is behind the Last Door is for the user to decide.
+  for what is behind the Last Door; the user has picked "Signs only" until 90
+  to 100. **Levels 70 to 80 (`design/rampart-draft.md`, notes 7.13) are
+  approved, with all seven recommendations; nothing is built. Next: half A,
+  the rules (section 11 of the draft).**
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -451,7 +454,7 @@ there too.
   - `node sim/mage-fixes.js` measures the mage fix against the numbers
     before it; `node sim/beast-wastes.js` measures the beast wastes
     (`--before-mage-fix` for the old mage); `node sim/northern-sea.js`
-    levels 40 to 50, `node sim/deep-ice.js` levels 50 to 60, `node sim/below.js` levels
+    levels 40 to 50, `node sim/deep-ice.js` levels 50 to 60, `node sim/rampart.js` levels 70 to 80, `node sim/below.js` levels
     60 to 70 (all use
     `sim/past-40.js`); `node sim/group-skills.js` plays group fights on the
     game's own code (Challenge, Guard, Grandmother Maw).
