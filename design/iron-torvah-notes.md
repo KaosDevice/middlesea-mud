@@ -2439,3 +2439,31 @@ The user played the start zone and reported, in their words:
   can't be read back. The user: "add a reset", then "build it": `npm run
   set-password -- <login name>` (typed twice, hidden; it stops and
   restarts the running game). The user types the password.
+
+### 7.9 Map, levels to 100, unique items, giving and shared kills (15 December 2026), open
+
+- The user asked for five things: "A flowchart style map of the MUD with
+  areas color coded by level."; "Plans for every character up to level
+  100."; "Do we have rules for unique items, that is items that a
+  character can only carry one of and that can not be sold, or traded.";
+  "The ability for PCs to give each other items and money."; "abilities
+  for characters to each get a share of experience and loot from a
+  creature they helped kill if more than PC damages a monster during a
+  fight, still limited by level."
+- Facts Claude found: there are no unique-item rules ("unique" is only a
+  quality word, and no item uses it); there is no way to hand over items
+  or coins; everyone in a fight when the monster dies gets the full
+  experience, hit or no hit, and the first to loot takes everything;
+  Mend and Blessing only work on yourself; under today's growth rules
+  every class wins 0-6% of even fights at level 100.
+- Made: the map (`design/world-map.html`, drawn from the area files on
+  this date; it doesn't update itself). Drafted:
+  `design/classes-to-100-draft.md` (not approved) and
+  `design/sharing-draft.md`.
+- The user: "Yes, approve it", to the question "Do you approve the
+  sharing draft as written, with all 16 named items becoming unique, so I
+  can start on unique items?" Unique items built the same day. Claude's
+  addition in the build: a unique item left on the ground is back in its
+  owner's pack at the next login (the ground isn't saved).
+- Open: the questions at the end of the class draft (the growth rule,
+  experience past 40, the skill lists, Mend and Blessing on friends).

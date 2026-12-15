@@ -454,6 +454,7 @@ slot: trinket
 armour: 0
 level: 9
 quality: rare
+unique: yes
 bonus: hea +1
 value: 3 towers
 keywords: charm, crab, shell

@@ -841,7 +841,11 @@ class Combat {
       delete ch.equipment[slot];
       item.fumbled = slot; // picking it up puts it back in your hand
       item.fumbledBy = ch.name;
-      this.game.inventory.dropToFloor(ch.room, item);
+      // A unique weapon stays its owner's (design/sharing-draft.md).
+      if (this.game.inventory.isUnique(item)) {
+        this.game.inventory.leaveFor(ch, item, ch.room);
+        this.game.save(player);
+      } else this.game.inventory.dropToFloor(ch.room, item);
       const name = this.game.inventory.name(item);
       const t = this.game.inventory.t(item) || {};
       const word = (t.keywords && t.keywords[0]) || (t.weapon) || name.replace(/\s*\(.*\)$/, '').split(/\s+/).pop();

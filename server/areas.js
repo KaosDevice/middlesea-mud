@@ -117,6 +117,8 @@
 //   level: <number>         (item level, default 1)
 //   trade: yes              (a trade good: barter shops take it instead of coins)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
+//   unique: yes             (one to a character; can't be sold, given or dropped, only
+//                            discarded; not the same as the quality; design/sharing-draft.md)
 //   value: 2 moons 5 bits   (what it's worth)
 //   keywords: sword, blade  (optional)
 //   description:
@@ -238,7 +240,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Item id "${value}" must be lower-case letters, numbers and hyphens.`);
       item = {
         id: value, line: n, name: null, kind: null, weapon: null, slot: null, armour: 0, shield: null,
-        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, cures: null, hastes: false, coats: null, nudges: null, bonus: {}, effect: null, weight: null, light: null, trade: false, keywords: [], description: [],
+        level: 1, quality: 'good', value: 0, capacity: 0, heals: 0, cures: null, hastes: false, coats: null, nudges: null, bonus: {}, effect: null, weight: null, light: null, trade: false, unique: false, keywords: [], description: [],
       };
       items.push(item);
       room = null;
@@ -325,6 +327,10 @@ function parseArea(text, file) {
         case 'trade':
           if (value !== 'yes' && value !== 'no') err(n, 'Trade must be "yes" or "no".');
           else item.trade = value === 'yes';
+          break;
+        case 'unique':
+          if (value !== 'yes' && value !== 'no') err(n, 'Unique must be "yes" or "no".');
+          else item.unique = value === 'yes';
           break;
         case 'effect':
           if (!ITEMS.ELEMENTS.includes(value)) err(n, `Effect must be one of: ${ITEMS.ELEMENTS.join(', ')}.`);
@@ -719,6 +725,7 @@ function parseArea(text, file) {
     if (t.kind === 'potion' && !t.heals && !t.cures && !t.hastes) err(t.line, `Potion "${t.id}" needs a "heals:" number, "cures: poison" or "hastes: yes".`);
     if (t.hastes && t.kind !== 'potion') err(t.line, `Only potions can give haste ("${t.id}").`);
     if (t.cures && t.kind !== 'potion') err(t.line, `Only potions can cure ("${t.id}").`);
+    if (t.unique && (t.kind === 'ammo' || t.kind === 'bag' || t.trade)) err(t.line, `Ammunition, bags and trade goods can't be unique ("${t.id}").`);
     if (t.coats && t.kind !== 'thing') err(t.line, `Only things can coat a weapon ("${t.id}").`);
     // The user's rules for better gear (25 November 2026): bonuses from
     // mastercrafted up; effects on rare and unique weapons, level 15 up.
@@ -848,7 +855,7 @@ function buildWorld(files, startRoom) {
       items[id] = {
         id, name: t.name, kind: t.kind, weapon: t.weapon, slot: t.slot, armour: t.armour, shield: t.shield,
         level: t.level, quality: t.quality, value: t.value, capacity: t.capacity, heals: t.heals, cures: t.cures, hastes: t.hastes, coats: t.coats, nudges: t.nudges,
-        bonus: t.bonus, effect: t.effect, weight: t.weight, light: t.light, trade: t.trade,
+        bonus: t.bonus, effect: t.effect, weight: t.weight, light: t.light, trade: t.trade, unique: t.unique,
         keywords: keywordsFor(t),
         description: t.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

@@ -343,8 +343,11 @@ class Quests {
     for (const it of r.items || []) {
       const item = { t: it };
       game.inventory.setUp(ch);
+      const second = game.inventory.secondUnique(ch, item);
+      if (second) { player.send(second); continue; }
       if (game.inventory.fits(ch, [item])) { ch.inventory.push(item); player.send(`You receive ${game.inventory.name(item)}.`); } else {
-        game.inventory.putOnFloor(ch.room, item);
+        if (game.inventory.isUnique(item)) game.inventory.leaveFor(ch, item, ch.room);
+        else game.inventory.putOnFloor(ch.room, item);
         player.send(`You have no room for ${game.inventory.name(item)}, so it is set on the ground.`);
       }
     }

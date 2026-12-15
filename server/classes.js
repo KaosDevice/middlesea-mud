@@ -177,6 +177,7 @@ class Classes {
       if (t && !this.mayWield(ch, t)) {
         delete ch.equipment[slot];
         if (game.inventory.fits(ch, [item])) ch.inventory.push(item);
+        else if (t.unique) game.inventory.leaveFor(ch, item, ch.room);
         else game.inventory.putOnFloor(ch.room, item);
         lines.push(`${GODS[god].name}'s faithful don't fight with ${game.inventory.name(item)}, so you put it away.`);
       }

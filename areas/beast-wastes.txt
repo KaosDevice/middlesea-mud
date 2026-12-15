@@ -502,6 +502,7 @@ kind: weapon
 weapon: axe
 level: 40
 quality: rare
+unique: yes
 effect: fire
 value: 45 towers
 keywords: axe, bone-toothed, ghorrak
@@ -517,6 +518,7 @@ slot: finger
 armour: 0
 level: 35
 quality: rare
+unique: yes
 bonus: dex +3
 value: 18 towers
 keywords: ring, captain, silver
@@ -532,6 +534,7 @@ weight: cloth
 armour: 1
 level: 40
 quality: rare
+unique: yes
 bonus: str +3
 value: 20 towers
 keywords: cloak, wall, guard

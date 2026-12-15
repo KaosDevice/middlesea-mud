@@ -526,6 +526,7 @@ kind: weapon
 weapon: spear
 level: 20
 quality: rare
+unique: yes
 effect: frost
 value: 25 towers
 keywords: trident, coral, spear
@@ -540,6 +541,7 @@ slot: neck
 armour: 0
 level: 20
 quality: rare
+unique: yes
 bonus: wil +2
 value: 12 towers
 keywords: necklace, tooth, teeth
@@ -583,6 +585,7 @@ slot: trinket
 armour: 0
 level: 20
 quality: rare
+unique: yes
 bonus: hea +2
 value: 12 towers
 keywords: lens, brass
@@ -596,6 +599,7 @@ kind: weapon
 weapon: sword
 level: 20
 quality: rare
+unique: yes
 effect: lightning
 value: 25 towers
 keywords: blade, storm, sword

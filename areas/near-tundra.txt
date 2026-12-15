@@ -301,6 +301,7 @@ slot: trinket
 armour: 0
 level: 13
 quality: rare
+unique: yes
 bonus: hea +2
 value: 6 towers
 keywords: charm, spirit, post
@@ -315,6 +316,7 @@ slot: trinket
 armour: 0
 level: 12
 quality: rare
+unique: yes
 bonus: str +2
 value: 6 towers
 keywords: charm, ivory, mastodon

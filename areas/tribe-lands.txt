@@ -439,6 +439,7 @@ kind: weapon
 weapon: maul
 level: 30
 quality: rare
+unique: yes
 effect: frost
 value: 35 towers
 keywords: maul, bone, warlord
@@ -454,6 +455,7 @@ slot: neck
 armour: 0
 level: 23
 quality: rare
+unique: yes
 bonus: wil +3
 value: 12 towers
 keywords: amulet, bone, mirka
@@ -469,6 +471,7 @@ weight: cloth
 armour: 1
 level: 28
 quality: rare
+unique: yes
 bonus: hea +3
 value: 14 towers
 keywords: cloak, fur, toruk

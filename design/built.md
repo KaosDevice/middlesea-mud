@@ -653,6 +653,17 @@ the end of section 3).
   - **Tests** `test/lighthouse-undead.test.js`; `test/lighthouse.test.js`
     now expects two adventures and picks adventure 1 with its dice.
 
+- **Unique items** (15 December 2026; `design/sharing-draft.md`, section 2;
+  notes 7.9): `unique: yes` on an item in an area file, on all 16 named
+  items. One to a character, wherever it is (pack, worn, corpse, trainer,
+  ground); can't be sold, dropped, bartered or given; "discard" destroys
+  it, asking first. One knocked from your hand, or a reward you had no room
+  for, can only be picked up by its owner, doesn't vanish, and is saved
+  with the character (`ch.loose`), so it's back in the pack at the next
+  login. Code: `server/inventory.js` ("Unique items"), with checks in
+  `shops.js`, `quests.js`, `gm.js`, `combat.js` and `classes.js`. Tests:
+  `test/unique-items.test.js`.
+
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
 Built in three parts, each described, approved and built in two halves.

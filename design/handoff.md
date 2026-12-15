@@ -34,6 +34,11 @@ packages.
   and settings, and make new rooms, from the GM screen. Still to come in
   that module, when the user asks: new areas, monsters and items, and
   shops, trainers and the rest of a room's fields.
+- **Latest (15 December 2026, notes 7.9):** `design/sharing-draft.md` is
+  approved. Its first piece, unique items, is built; **next: giving, then
+  shared kills**, each shown to the user. Classes from 40 to 100
+  (`design/classes-to-100-draft.md`) are drafted and wait for the user.
+  The area map is `design/world-map.html`.
 - **The user is walking around the game and reporting what they find.**
   Each report goes in `design/playtest-list.md`; nothing on it is
   waiting except two ideas the user has said to hold (American spelling
@@ -126,6 +131,7 @@ there too.
 - The Fallen Coast's monsters: shore wanderers and cliff-top patrols (`test/scaled-ones.test.js`, `test/cliff-patrols.test.js`)
 - The lighthouse, piece 1: the door, the claim, the reset and adventure 1 (`test/lighthouse.test.js`)
 - The lighthouse, adventure 3: the undead (`test/lighthouse-undead.test.js`)
+- Unique items: one each, never passed on, "discard" (`test/unique-items.test.js`)
 
 ## Known gaps and open items
 
@@ -405,8 +411,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 597
-  tests in 69 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 618
+  tests in 70 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

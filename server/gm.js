@@ -166,6 +166,7 @@ class Gm {
     const item = { t: itemId };
     if (t.kind === 'ammo') item.n = Number(count) > 0 ? Math.floor(Number(count)) : 10;
     this.game.inventory.setUp(p.character);
+    if (this.game.inventory.secondUnique(p.character, item)) throw new GameError(`${p.character.name} already has ${this.game.inventory.name(item)}, and it's unique.`);
     p.character.inventory.push(item);
     this.game.save(p);
     const named = this.game.inventory.name(item);

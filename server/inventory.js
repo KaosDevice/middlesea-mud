@@ -9,8 +9,9 @@ const { isReady } = require('./characters');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // Things you can use show bold bright white (the user's pick, 27 November 2026).
 const itemText = (text) => `{item}${text}{/}`;
-// "a dagger" -> "the dagger"; "worn clothes" -> "the worn clothes".
-const the = (name) => (/^(a|an|some)\s+/i.test(name) ? name.replace(/^(a|an|some)\s+/i, 'the ') : /^the\s/i.test(name) ? name : `the ${name}`);
+// "a dagger" -> "the dagger"; "worn clothes" -> "the worn clothes"; but
+// "Mirka's bone amulet" stays as it is.
+const the = (name) => (/^(a|an|some)\s+/i.test(name) ? name.replace(/^(a|an|some)\s+/i, 'the ') : /^the\s/i.test(name) || /^[A-Z]/.test(name) ? name : `the ${name}`);
 // Dropped items vanish this long after they're dropped (the user,
 // 27 November 2026: "dropped items should vanish after 20 minutes").
 const DROPPED_ITEM_SECONDS = 20 * 60;
@@ -108,6 +109,95 @@ class Inventory {
   // the start of them ("sword", "fine helm", "ring of strength").
   findIn(list, word) {
     return I.findBest(list, (i) => this.t(i), word);
+  }
+
+  // ---------- Unique items (design/sharing-draft.md, section 2) ----------
+  // "unique: yes" in an area file: one to a character, and theirs alone.
+
+  isUnique(item) {
+    const t = this.t(item);
+    return Boolean(t && t.unique);
+  }
+
+  // Everything that is this character's, wherever it is: carried, worn, on
+  // their corpses, kept by their trainer, or lying where it fell (loose).
+  owns(ch, id) {
+    const all = [
+      ...(ch.inventory || []), ...Object.values(ch.equipment || {}),
+      ...(ch.corpses || []).flatMap((c) => c.items || []),
+      ...(ch.trainerHeld || []), ...(ch.loose || []),
+    ];
+    return all.some((i) => i && i.t === id);
+  }
+
+  // Why this character can't take this item (a second unique one), or null.
+  secondUnique(ch, item) {
+    if (!this.isUnique(item) || !this.owns(ch, item.t)) return null;
+    return `You already have ${the(this.name(item))}. There is only one for you.`;
+  }
+
+  // What the player is told when they try to pass a unique item on.
+  yoursAlone(item) {
+    return `${cap(the(this.name(item)))} is yours alone: it can't be sold, given away or dropped. ("discard" destroys it for good.)`;
+  }
+
+  // A unique item that has to lie on the ground (knocked from your hand, or
+  // a reward you had no room for): only its owner can pick it up, it doesn't
+  // vanish, and it is saved with them, since the ground isn't.
+  leaveFor(ch, item, room) {
+    item.only = ch.name;
+    ch.loose = [...(ch.loose || []), item];
+    this.putOnFloor(room, item);
+  }
+
+  // It's in its owner's hands again.
+  noLongerLoose(ch, item) {
+    delete item.only;
+    ch.loose = (ch.loose || []).filter((i) => i !== item);
+    if (!ch.loose.length) delete ch.loose;
+  }
+
+  // Logging in: whatever was left lying is back in your pack.
+  returnLoose(ch) {
+    const back = ch.loose || [];
+    if (!back.length) return [];
+    this.setUp(ch);
+    for (const [room, list] of this.floor) {
+      const left = list.filter((i) => i.only !== ch.name);
+      if (left.length) this.floor.set(room, left); else this.floor.delete(room);
+    }
+    delete ch.loose;
+    for (const item of back) {
+      delete item.only;
+      delete item.fumbled;
+      delete item.fumbledBy;
+      ch.inventory.push(item);
+    }
+    return back.map((i) => `${cap(the(this.name(i)))} is back in your pack.`);
+  }
+
+  // discard <item>, then discard <item> yes: destroy a unique item you carry.
+  discard(player, rest) {
+    const ch = player.character;
+    this.setUp(ch);
+    const m = /^(.*?)(\s+yes)?$/i.exec(String(rest || '').trim());
+    const word = m[1];
+    if (!word) return player.send('Discard what?');
+    const uniques = ch.inventory.filter((i) => this.isUnique(i));
+    const item = this.findIn(uniques, word);
+    if (!item) {
+      const other = this.findIn(ch.inventory, word);
+      if (other) return player.send(`You can just "drop" ${the(this.name(other))}. "discard" is for unique items.`);
+      return player.send(`You aren't carrying "${word}". (Remove things you're wearing first.)`);
+    }
+    if (!m[2] || player.discarding !== item) {
+      player.discarding = item;
+      return player.send(`This destroys ${the(this.name(item))} for good, and it can't be undone. Type "discard ${word} yes" if you are sure.`);
+    }
+    player.discarding = null;
+    ch.inventory.splice(ch.inventory.indexOf(item), 1);
+    this.game.save(player);
+    return player.send(`You discard ${the(this.name(item))}. It is gone for good.`);
   }
 
   equipped(ch) {
@@ -289,6 +379,10 @@ class Inventory {
     const fighting = this.game.combat.inFight(player);
     let picked = false;
     for (const item of picks) {
+      const mine = item.only === ch.name;
+      if (item.only && !mine) { player.send(`Only ${item.only} can pick up ${the(this.name(item))}.`); continue; }
+      const second = mine ? null : this.secondUnique(ch, item);
+      if (second) { player.send(second); continue; }
       // A weapon knocked from your hand by a critical miss goes back in
       // your hand, if it's free.
       const back = item.fumbled && item.fumbledBy === ch.name && !ch.equipment[item.fumbled] ? item.fumbled : null;
@@ -296,6 +390,7 @@ class Inventory {
       delete item.fumbledBy;
       if (!back && !this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
       here.splice(here.indexOf(item), 1);
+      if (mine) this.noLongerLoose(ch, item);
       picked = true;
       if (back) {
         ch.equipment[back] = item;
@@ -322,6 +417,7 @@ class Inventory {
     const item = this.findIn(ch.inventory, word);
     if (!item) return player.send(`You aren't carrying "${word}".`);
     const t = this.t(item);
+    if (this.isUnique(item)) return player.send(this.yoursAlone(item));
     if (t && t.kind === 'bag' && !this.fits(ch, [], [item])) return player.send('You can\'t drop that bag: everything in it wouldn\'t fit without it.');
     ch.inventory.splice(ch.inventory.indexOf(item), 1);
     this.dropToFloor(ch.room, item);
@@ -374,14 +470,15 @@ class Inventory {
       if (!corpses.length) return player.send('There is no corpse here.');
       return player.send(`${cap(corpses[0].name)} has nothing left on it.`);
     }
-    const result = this.takeFrom(player, corpse, what, own ? 'your corpse' : corpse.name);
+    const result = this.takeFrom(player, corpse, what, own ? 'your corpse' : corpse.name, Boolean(own));
     if (own) death.tidy(player);
     return result;
   }
 
-  takeFrom(player, corpse, what, from) {
+  takeFrom(player, corpse, what, from, own = false) {
     const ch = player.character;
     let took = false;
+    let refused = false;
     if (what === 'all' && corpse.coins) {
       ch.coins += corpse.coins;
       player.send(`You take ${I.formatMoney(corpse.coins)} from ${from}.`);
@@ -392,13 +489,15 @@ class Inventory {
     const isBag = (i) => { const t = this.t(i); return t && t.kind === 'bag' ? 0 : 1; };
     const picks = what === 'all' ? [...corpse.items].sort((a, b) => isBag(a) - isBag(b)) : [this.findIn(corpse.items, what)].filter(Boolean);
     for (const item of picks) {
-      if (!this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); continue; }
+      const second = own ? null : this.secondUnique(ch, item);
+      if (second) { player.send(second); refused = true; continue; }
+      if (!this.fits(ch, [item])) { player.send(`You have no room for ${the(this.name(item))}.`); refused = true; continue; }
       corpse.items.splice(corpse.items.indexOf(item), 1);
       ch.inventory.push(item);
       player.send(`You take ${itemText(this.name(item))} from ${from}.`);
       took = true;
     }
-    if (!took && what !== 'all') player.send(`${cap(from)} has no "${what}".`);
+    if (!took && !refused && what !== 'all') player.send(`${cap(from)} has no "${what}".`);
     if (took) this.game.toRoom(ch.room, `${ch.name} loots ${corpse.name}.`, player);
     return this.game.save(player);
   }
@@ -436,6 +535,7 @@ class Inventory {
     }
     if (t.effect) lines.push(I.EFFECT_TEXT[t.effect]);
     if (t.trade) lines.push('A trade good: the tribes take it in barter.');
+    if (t.unique) lines.push('Unique: one to a character. It can\'t be sold, given away or dropped.');
     if (item.kit) lines.push('Trainer\'s issue, from your class kit: shops won\'t buy it.');
     lines.push(`Item level ${t.level}, ${t.quality}. Worth about ${I.formatMoney(t.value * (t.kind === 'ammo' ? item.n || 1 : 1))}.`);
     if ((t.level || 1) > (player.character.level || 1)) lines.push(`(You need to be level ${t.level} to use it.)`);

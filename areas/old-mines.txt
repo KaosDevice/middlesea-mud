@@ -349,6 +349,7 @@ kind: weapon
 weapon: axe
 level: 25
 quality: rare
+unique: yes
 effect: fire
 value: 30 towers
 keywords: cleaver, axe
@@ -363,6 +364,7 @@ slot: finger
 armour: 0
 level: 24
 quality: rare
+unique: yes
 bonus: str +3
 value: 15 towers
 keywords: ring, foreman, bogdan
@@ -378,6 +380,7 @@ weight: cloth
 armour: 1
 level: 20
 quality: rare
+unique: yes
 bonus: dex +3
 value: 10 towers
 keywords: gloves, engineer

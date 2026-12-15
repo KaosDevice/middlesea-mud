@@ -52,7 +52,7 @@ const DIAGONALS = ['northeast', 'northwest', 'southeast', 'southwest'];
 // that way ("kil", "att", "inv"): the user's pick, 27 November 2026, "Any
 // command, 3+ letters". Moves you know are matched first ("hea" is Heavy
 // blow). Commands that can't be undone (quit, start over, abandon, join,
-// raise, sell) are left out and need the full word.
+// raise, sell, discard) are left out and need the full word.
 const SHORT_COMMANDS = [
   ...DIRECTIONS.filter((d) => d.length > 2 && !DIAGONALS.includes(d)), 'look', 'say', 'who', 'score', 'language', 'languages', 'prompt',
   'kill', 'attack', 'consider', 'flee', 'numbers', 'inventory', 'equipment', 'wear', 'wield', 'hold',
@@ -78,7 +78,7 @@ const ROPE_DOWN = 'The guards loop the rope under your arms, mutter about their 
 // Salvage in the wrecks.
 const SEARCH_EVERY_MS = 60 * 60 * 1000;
 const SEARCH_GEAR_PCT = 20;
-const FULL_WORD_ONLY = ['quit', 'start', 'abandon', 'join', 'raise', 'sell', 'fast', 'gm'];
+const FULL_WORD_ONLY = ['quit', 'start', 'abandon', 'join', 'raise', 'sell', 'discard', 'fast', 'gm'];
 
 // The commands a word of 3 or more letters could be short for (none if it
 // could also start a full-word-only command, e.g. "sel" or "qui").
@@ -99,7 +99,7 @@ const SAVE_EVERY_SECONDS = 10; // how often regeneration is written to disk
 // topics (server/help.js). One command per line.
 const HELP = [
   'Commands:',
-  '(Most also work by their first three letters or more: kil, att, inv. quit, start over, abandon, join, raise and sell need the whole word.)',
+  '(Most also work by their first three letters or more: kil, att, inv. quit, start over, abandon, join, raise, sell and discard need the whole word.)',
   'look (l): look around the room you are in.',
   'north, east, south, west, up, down (n, e, s, w, u, d): walk that way.',
   'northeast, northwest, southeast, southwest (ne, nw, se, sw): walk that way, where there is one.',
@@ -115,6 +115,7 @@ const HELP = [
   'equipment (eq): what you wear and hold.',
   'wear / wield / hold <item>: put it on or take it in hand. remove <item>: take it off.',
   'get <item>, get all: pick things up. drop <item>: put it down.',
+  'discard <item>: destroy a unique item you carry (it asks first). They can\'t be dropped, sold or given away.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
   'recover: once an hour, move your own corpse to West Square.',
   'drink <potion>: drink a healing draught, remedy, antidote or swiftness draught. In a fight it costs your attack that round.',
@@ -269,6 +270,8 @@ class Game {
     character.room = this.lighthouse.arrival(character);
     // Everyone set up gets the starting kit once, including older characters.
     this.inventory.giveKit(character, this.kit);
+    // A unique item left lying when they last played comes back to them.
+    const looseLines = this.inventory.returnLoose(character);
     // The grey zone: waking on a cot, or older characters sent through it.
     const zoneLines = this.zone.onEnter({ character, account });
     const player = { account, character, send, close, status, regen: { hits: 0, stamina: 0, power: 0 }, sinceSave: 0, lastCommand: this.clock().getTime() };
@@ -277,6 +280,7 @@ class Game {
     if (!old) this.toRoom(character.room, `${character.name} appears.`, player);
     send(`Welcome to Iron Torvah, ${character.name}. Type "help" for commands.`);
     if (zoneLines.length) send(zoneLines.join('\n'));
+    for (const line of looseLines) send(line);
     // Stat raises waiting to be spent, including older characters' back pay.
     for (const line of this.raises.scoreLines(character)) send(line);
     this.look(player);
@@ -579,6 +583,7 @@ class Game {
       case 'get':
       case 'take': return this.inventory.get(player, rest);
       case 'drop': return this.inventory.drop(player, rest);
+      case 'discard': return this.inventory.discard(player, rest);
       case 'loot': return this.inventory.loot(player, rest);
       case 'recover': return this.death.recover(player);
       case 'cast':
@@ -1098,6 +1103,8 @@ class Game {
       const item = { t: id };
       if (this.inventory.templates[id].kind === 'ammo') item.n = Number(b) > 0 ? Number(b) : 10;
       this.inventory.setUp(ch);
+      const second = this.inventory.secondUnique(ch, item);
+      if (second) return player.send(`GM: ${second}`);
       ch.inventory.push(item);
       this.save(player);
       return player.send(`GM: you now have ${this.inventory.name(item)}.`);

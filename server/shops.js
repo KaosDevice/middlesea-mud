@@ -83,7 +83,7 @@ class Shops {
   // The trade goods you carry.
   tradeGoods(ch) {
     const inv = this.game.inventory;
-    return ch.inventory.filter((i) => { const t = inv.t(i); return t && t.trade; });
+    return ch.inventory.filter((i) => { const t = inv.t(i); return t && t.trade && !t.unique; });
   }
 
   noCoins(shop) {
@@ -207,6 +207,8 @@ class Shops {
     const t = inv.templates[entry.item];
     // Poisons are sold only to those who know Use Poison (design/player-conditions-draft.md).
     if (t.coats && this.game.usePoison && !this.game.usePoison.knows(ch)) return player.send(`${cap(shop.name)} won't sell poison to someone who doesn't know how to use it. (Rogues learn Use Poison at 15, scouts at 25.)`);
+    const second = inv.secondUnique(ch, { t: entry.item });
+    if (second) return player.send(second);
     const count = t.kind === 'ammo' ? Number(m[2] || DEFAULT_AMMO_BUY) : 1;
     if (count < 1) return player.send('Buy how many?');
     const left = this.left(roomId, shop, entry);
@@ -283,6 +285,7 @@ class Shops {
     const item = inv.findIn(ch.inventory, word);
     if (!item) return player.send(`You aren't carrying "${word}". (Remove things you're wearing first.)`);
     if (item.kit) return player.send(this.notKit(player));
+    if (inv.isUnique(item)) return player.send(inv.yoursAlone(item));
     const pay = this.offer(here.shop, item);
     if (pay === null) return player.send(`${cap(here.shop.name)} won't buy ${inv.name(item)}.`);
     if (pay <= 0) return player.send(`${cap(inv.name(item))} isn't worth anything here.`);
@@ -306,6 +309,7 @@ class Shops {
     const item = inv.findIn(ch.inventory, word);
     if (!item) return player.send(`You aren't carrying "${word}". (Remove things you're wearing first.)`);
     if (item.kit) return player.send(this.notKit(player));
+    if (inv.isUnique(item)) return player.send(inv.yoursAlone(item));
     const pay = this.offer(here.shop, item);
     if (pay === null) return player.send(`${cap(here.shop.name)} wouldn't buy ${inv.name(item)}.`);
     if (pay <= 0) return player.send(`${cap(inv.name(item))} isn't worth anything here.`);
