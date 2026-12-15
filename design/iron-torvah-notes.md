@@ -2806,3 +2806,43 @@ The user played the start zone and reported, in their words:
   can't spoil it, and it does double damage to the undead, not half as much
   again. Now 95-96% against one undead 3 levels above. Against the living
   nothing that can be measured changes.
+- **Half B built** (15 December 2026; the user: "Yes, build half B").
+  Claude's additions while building, for the user to see or change:
+  - The full room texts, grown from the draft's one-line descriptions, and
+    the descriptions of the four rare items.
+  - The landing is in a narrow inlet. The approved map goes north from it and
+    the wall runs south, so the Wall's Crown says the mountains go off "to the
+    south, beyond the inlet".
+  - A line on Dockside: "A squat ship with iron on its bows is tied up at the
+    end of the quay."
+  - Oskel's sack. The draft had him give one without saying when; the journal
+    now says he gave it to you, and that the smith's collars are in it.
+  - What Gritha and Oskel say and how Oskel looks once their stories are
+    finished, and Gritha's "nothing today" line.
+  - "says Gritha" and the like around their approved words, and the journal
+    lines, which say where each step is.
+  - Values of the rare items: the two weapons 80 gold towers each, the
+    bracelet 38, the cloak 40, carrying on from below the engine's. Any class
+    can wear the bracelet and the cloak.
+  - All three fold-guards must fall if you fight for the Fold.
+- **Walked in the browser** (15 December 2026, desktop size, a throwaway
+  warrior with over three times a real one's Hits): the ship; both stories
+  from start to finish, with reading, sneaking and praying; fights with the
+  rime bat, the brass foreman and the war hound; both rewards worn. Fighting
+  for a quest step, the bands, Skarn and Ymra weren't fought in the browser.
+- **The region's own monsters, measured on the game's code** (300 fights a
+  line, one player alone in plain shop gear, with a scratch copy of
+  `sim/group-skills.js`):
+  - One ordinary monster: 89-100% for every class, at 75 (monsters 71-76) and
+    at 80 (74-78).
+  - Bands at 75: two haulers 97-100%, mage 64%; three fold-guards 89-99%,
+    scout 73%, **mage 5%**. At 80: gate-spears 99-100%, mage 85%; champions
+    95-100%, mage 59%; drum-runners 95-100%, mage 44%.
+  - Quarry snail at 75: 93-100%, scout 77%. Pit cook at 80: 95-99%, scout
+    81%, mage 33%. Skarn at 80: warrior 57%, holy warrior 64%, rogue 62%,
+    priest 99%, scout 14%, mage 0%.
+  - Mages do worse against bands than the draft said (it had scouts lowest).
+    How the test mage plays may be part of it. Nothing was changed. The Fold's
+    quest step can also be done by sneaking, praying or reading.
+  - A warrior who only swings and never uses a skill wins 39% against the
+    brass foreman at 75 and 90% at 80.

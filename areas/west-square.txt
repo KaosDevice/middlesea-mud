@@ -374,7 +374,15 @@ description:
   of hides. Below the quay the fishing boats knock together on the cold
   water of the harbor. Tarred ladders lead down between the pilings. To
   the west, a lantern hangs over the door of a tavern; Net-Menders'
-  Street runs south.
+  Street runs south. A squat ship with iron on its bows is tied up at the
+  end of the quay.
+journey: rampart
+to: rampart/stone-landing
+description:
+  The Stubborn Goose shoulders out through the harbor ice with iron on her
+  bows. Six days west and south, the coast gets up on its hind legs. First
+  there are mountains. Then there are walls between the mountains. Ruta
+  won't tie up. You jump.
 
 room: ice-devils-horn
 name: The Ice Devil's Horn

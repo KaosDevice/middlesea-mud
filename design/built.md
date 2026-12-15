@@ -814,3 +814,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   goes to the nearest other foe), Deep frost, Banish, and Divine
   Inspiration for holy warriors. `sim/group-skills.js --80` measures them on
   the game's own code. Tests in `test/level-75.test.js`.
+- **Levels 70 to 80, half B: the Giant's Rampart** (15 December 2026,
+  `areas/rampart.txt`, the user: "Yes, build half B"): 25 rooms, 8 at the
+  foot, 9 inside the wall and 8 on the heights; 18 monsters (five bands,
+  Marshal Skarn, Ymra Never-Knelt); four rare items; Captain Ruta Maslen
+  and her ship ("travel rampart" from Dockside, "travel docks" back); and
+  Gritha's and Oskel's four quests (`quest-script.js`). Nothing new in the
+  engine was needed. Claude's additions while building are listed in notes
+  7.13. Tests in `test/rampart.test.js`.

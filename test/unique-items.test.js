@@ -25,6 +25,7 @@ const UNIQUE = [
   'near-tundra/ivory-charm', 'near-tundra/spirit-post-charm',
   'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',
   'old-mines/engineers-gloves', 'old-mines/foremans-ring', 'old-mines/war-cleaver',
+  'rampart/breakers-maul', 'rampart/grandmothers-ring', 'rampart/oskels-rag', 'rampart/skarns-knife',
   'tribe-lands/bone-amulet', 'tribe-lands/bone-maul', 'tribe-lands/fur-cloak',
   'west-square/crab-shell-charm',
 ];
@@ -52,7 +53,7 @@ function world(dataDir = tempDir()) {
   return { ...made, inv, fumbles, join, dataDir };
 }
 
-test('the 28 named items are unique, and nothing else is', () => {
+test('the 32 named items are unique, and nothing else is', () => {
   const t = world().inv.templates;
   assert.deepEqual(Object.keys(t).filter((id) => t[id].unique).sort(), UNIQUE);
 });

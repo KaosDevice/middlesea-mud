@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-151 monsters in 12 areas.
+169 monsters in 13 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -185,6 +185,29 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a grave ghoul | `proving-ground/grave-ghoul` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, paralyses (10% of hits, Will resists: frozen 2 rounds) | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
 | a mud-lurker | `proving-ground/mud-lurker` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, slows (10% of hits: every other round for 5 rounds) | nowhere (spawned by GMs) | none | 1 silver moon to 3 silver moons | 100 | - |
 
+## The Giant's Rampart (`areas/rampart.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| an Unbowed fold-guard | `rampart/fold-guard` | 62 | ordinary | 264 | 32-50 | 70 / 69 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Fold x3 war band (room level 76) | none | 6 silver moons, 2 copper bits to 1 gold tower, 8 silver moons, 6 copper bits | 620 | The Shepherd's Count |
+| a drum-runner | `rampart/drum-runner` | 64 | ordinary | 272 | 33-52 | 72 / 71 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Drum Yard x3 war band (room level 78) | none | 6 silver moons, 4 copper bits to 1 gold tower, 9 silver moons, 2 copper bits | 640 | - |
+| an Unbowed hauler | `rampart/hauler` | 65 | ordinary | 276 | 33-52 | 73 / 72 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster) | The Block Road x2 war band (room level 74) | none | 6 silver moons, 5 copper bits to 1 gold tower, 9 silver moons, 5 copper bits | 650 | Fewer Backs |
+| an Unbowed gate-spear | `rampart/gate-spear` | 68 | ordinary | 288 | 35-55 | 76 / 75 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Inner Gate x2 war band (room level 77) | none | 6 silver moons, 8 copper bits to 2 gold towers, 4 copper bits | 680 | - |
+| a quarry snail | `rampart/quarry-snail` | 68 | tough | 576 | 43-68 | 76 / 75 | animal (no coins), weak to lightning | The Drowned Quarry | none | none | 1360 | - |
+| an Unbowed champion | `rampart/champion` | 70 | ordinary | 296 | 36-56 | 78 / 77 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Muster Ground x2 war band (room level 79) | none | 7 silver moons to 2 gold towers, 1 silver moon | 700 | - |
+| a terrace ram | `rampart/terrace-ram` | 71 | ordinary | 300 | 36-57 | 79 / 78 | animal (no coins) | The Goat Terraces | none | none | 710 | - |
+| a mortar worm | `rampart/mortar-worm` | 72 | ordinary | 304 | 37-58 | 80 / 79 | animal (no coins), weak to frost | The Fallen Section | none | none | 720 | - |
+| the pit cook | `rampart/pit-cook` | 72 | tough | 608 | 46-72 | 80 / 79 | waits to be attacked, resists fire, fights with a weapon | The Cook Pits | none | 1 gold tower, 4 silver moons, 4 copper bits to 4 gold towers, 3 silver moons, 2 copper bits | 1440 | - |
+| Marshal Skarn | `rampart/marshal-skarn` | 73 | named | 924 | 55-87 | 81 / 80 | waits to be attacked, fights with a weapon | The Stone Table | Skarn's paring knife 50% | 3 gold towers, 6 silver moons, 5 copper bits to 10 gold towers, 9 silver moons, 5 copper bits | 3650 | Small Collars |
+| a yoked shade | `rampart/yoked-shade` | 73 | ordinary | 308 | 37-58 | 81 / 80 | attacks on sight, undead | The Yoke Field | none | 7 silver moons, 3 copper bits to 2 gold towers, 1 silver moon, 9 copper bits | 730 | - |
+| a rime bat | `rampart/rime-bat` | 74 | ordinary | 312 | 38-59 | 82 / 81 | attacks on sight, animal (no coins), weak to fire, resists frost | The Wind Gallery | none | none | 740 | - |
+| a wall-mender | `rampart/wall-mender` | 75 | ordinary | 316 | 38-60 | 83 / 82 | waits to be attacked, resists fire | The Hand Wall | none | 7 silver moons, 5 copper bits to 2 gold towers, 2 silver moons, 5 copper bits | 750 | The Shepherd's Count |
+| a brass foreman | `rampart/brass-foreman` | 76 | ordinary | 320 | 39-61 | 84 / 83 | attacks on sight, weak to lightning, resists fire | The Foreman's Tower | none | 7 silver moons, 6 copper bits to 2 gold towers, 2 silver moons, 8 copper bits | 760 | The Brass Voice |
+| a deaf sentry | `rampart/deaf-sentry` | 76 | ordinary | 320 | 39-61 | 84 / 83 | waits to be attacked | The Listening Stone | none | 7 silver moons, 6 copper bits to 2 gold towers, 2 silver moons, 8 copper bits | 760 | Small Collars |
+| a war hound | `rampart/war-hound` | 77 | ordinary | 324 | 39-61 | 85 / 84 | attacks on sight, animal (no coins) | The Long Stair | none | none | 770 | - |
+| an Unbowed smith | `rampart/unbowed-smith` | 78 | ordinary | 328 | 40-62 | 86 / 85 | waits to be attacked, weak to frost, resists fire, fights with a weapon | The New Forge | none | 7 silver moons, 8 copper bits to 2 gold towers, 3 silver moons, 4 copper bits | 780 | Small Collars |
+| Ymra Never-Knelt | `rampart/ymra` | 80 | named | 2016 | 61-96 | 88 / 87 | huge (a group fight: twice the Hits and the pay), fights with a weapon | The High Seat | the breaker's maul 50% | 8 gold towers to 24 gold towers | 8000 | - |
+
 ## The tribe lands (`areas/tribe-lands.txt`)
 
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
@@ -353,6 +376,24 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a frost wisp** (`proving-ground/frost-wisp`): A drifting knot of freezing mist with a cold blue light at its heart.
 - **a grave ghoul** (`proving-ground/grave-ghoul`): A hunched, grey-skinned thing with long yellow nails and a smell of old earth. Its touch leaves a cold that creeps into the muscles.
 - **a mud-lurker** (`proving-ground/mud-lurker`): A squat, toad-like creature coated in thick grey mud. Every swipe of its arms leaves a sticky, clinging slime behind.
+- **an Unbowed fold-guard** (`rampart/fold-guard`): A young giant with a shepherd's crook and a red rag round the neck. They won't look at what's under the nets.
+- **a drum-runner** (`rampart/drum-runner`): A giant child's older brother or sister, only nine feet tall, with a drumstick in each fist and a great wish to be noticed.
+- **an Unbowed hauler** (`rampart/hauler`): A giant with a rope burn round each shoulder and a red rag tied where a collar would go. They're dragging a block. They put it down when they see you.
+- **an Unbowed gate-spear** (`rampart/gate-spear`): A giant with a spear made from a ship's mast. There are marks on it for height. You come up to the first one.
+- **a quarry snail** (`rampart/quarry-snail`): A snail the size of a barn. Its shell is made of cut stone, very well fitted.
+- **an Unbowed champion** (`rampart/champion`): A giant in armor beaten out of brass collars, hundreds of them, riveted edge to edge. All of them are open.
+- **a terrace ram** (`rampart/terrace-ram`): A ram as tall as a cottage door, with grass seed in its wool. It looks at you the way you'd look at a hen.
+- **a mortar worm** (`rampart/mortar-worm`): A gray worm as thick as a barrel. It eats the mortar out of old walls, and leaves the stones where they are, for now.
+- **the pit cook** (`rampart/pit-cook`): A giant as broad as he is tall, with a ladle you could bathe in. He has nothing against you. He has a pot.
+- **Marshal Skarn** (`rampart/marshal-skarn`): A lean old giant with spectacles made from two ship's portholes, moving pebbles about a table. He says "excuse me" before he picks up the knife.
+- **a yoked shade** (`rampart/yoked-shade`): The shape of a giant, bent over, with a yoke across its back that isn't there either. It's still pulling. It thinks you're the one with the whip.
+- **a rime bat** (`rampart/rime-bat`): A white bat with wings as wide as a sail, hanging in the slits where the wind comes through. Frost falls off it when it lets go.
+- **a wall-mender** (`rampart/wall-mender`): A figure built out of chips of the wall, with a trowel for a hand. Nobody told it to stop.
+- **a brass foreman** (`rampart/brass-foreman`): A brass serpent bolted to the floor by its tail. The giants knocked its eyes out long ago. It's still giving orders.
+- **a deaf sentry** (`rampart/deaf-sentry`): An old giant with no ears, put here because the stone can't bother him. He feels you coming through his feet.
+- **a war hound** (`rampart/war-hound`): A gray hound as big as a plow horse. It doesn't bark. It leans down to see whether you're worth getting up for, and gets up.
+- **an Unbowed smith** (`rampart/unbowed-smith`): A giant in a scorched apron, with tongs as long as you. She has a box by her foot, and she moves in front of it.
+- **Ymra Never-Knelt** (`rampart/ymra`): The tallest of them, white-haired, with a ring of old scar round her neck from a collar she wore for one day, as a child. She has never sat in the chair. She says it makes your knees bend.
 - **a tusked walrus** (`tribe-lands/walrus`): A huge brown walrus, wrinkled and scarred, propped on its flippers on the shingle. Its long tusks are yellow and chipped.
 - **a great elk** (`tribe-lands/great-elk`): An elk taller than a horse, with antlers spread wide as a sledge, pawing the snow for grazing.
 - **a frost wolf** (`tribe-lands/frost-wolf`): A long, pale wolf with rime frozen in its fur and eyes like chips of ice. It has your scent.

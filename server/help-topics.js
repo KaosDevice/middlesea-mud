@@ -274,6 +274,7 @@ module.exports = [
         '**The northern sea** (levels 40 to 50): "travel sea" from the Sledge Camp, at the north end of the tribe lands. Halka Long-Track\'s dog sled takes you out onto the sea ice. Black Keep slavers there fight in bands, and the bay on the far shore is no place to go alone.',
         '**The deep ice** (levels 50 to 60): "travel ice" from the northern sea\'s Sled Landing, or walk north from the Last Cairn. Follow the singing. There\'s more than one way down, and one of them is quieter. Leave the court west of the great gate alone unless you have friends with you.',
         '**Below the engine** (levels 60 to 70): "travel below" from the deep ice\'s Tally House, or walk down the Throat to the one door that\'s open. There are two ways further down, and the Drain is the quieter one. Leave the nest past the digging alone unless you have friends with you.',
+        '**The Giant\'s Rampart** (levels 70 to 80): "travel rampart" from Dockside, aboard Captain Ruta Maslen\'s ship, and "travel docks" from the Stone Landing to come home. The way up by the Bend, the Wind Gallery and the Long Stair is the quieter one. Leave the one who stands beside the High Seat alone unless you have friends with you.',
       ],
       'Each region has a campsite to rest at and a menhir, never in the same place.',
       'New regions and hidden paths open all the time, so keep your eyes peeled and revisit old areas now and then.',

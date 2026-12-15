@@ -1,0 +1,557 @@
+# The Giant's Rampart, levels 70 to 80: mountains with gigantic walls built
+# between them, held by the Unbowed. Claude's draft, approved by the user on
+# 15 December 2026 (design/rampart-draft.md). Reached by ship: "travel
+# rampart" from Dockside, and "travel docks" back from the Stone Landing.
+# The Low Door is the campsite; the Bend is the menhir, four rooms away, and
+# nothing lives there. Nothing that attacks on sight is in, or next to, the
+# Low Door or the Stone Landing. Pairs are 9 levels below the room, threes 14
+# below. By the Bend, the Wind Gallery and the Long Stair, 19 of the 25 rooms
+# can be reached without meeting a band. What the wall was for is never said.
+# Two signs of the Last Door, and no more: the knock in the Listening Stone,
+# and the dust on the great drum.
+
+area: rampart
+name: The Giant's Rampart
+
+# ---------- The foot (levels 71-74) ----------
+
+room: stone-landing
+name: The Stone Landing
+light: sunlit
+terrain: wild
+exits: north=long-scree, west=low-door
+description:
+  A quay stands in a narrow inlet under the first of the mountains. Its
+  steps are as high as your waist, and it has mooring rings a ship could
+  sail through. Nothing has tied up here for a very long time. There's a
+  black patch on the stone where people have lit fires to be fetched home
+  by.
+journey: docks
+to: west-square/dockside
+description:
+  You light a fire on the landing and wait. The Goose comes in close on
+  the second morning, and Ruta throws you a rope without slowing down.
+
+room: low-door
+name: The Low Door
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=stone-landing
+questdone: the-shepherds-count | Eleven sheepskins are laid out to sleep on. Eight of them are still folded. | Eleven sheepskins are laid out to sleep on, and there's hardly room to step between them.
+description:
+  This is a guardroom inside the wall itself, with a fire in it. The
+  doorway is twenty feet high. Giants have to duck. Eleven sheepskins are
+  laid out to sleep on. Eight of them are still folded.
+
+room: long-scree
+name: The Long Scree
+light: sunlit
+terrain: wild
+exits: north=fallen-section, east=yoke-field, south=stone-landing, west=goat-terraces
+description:
+  A slope of stone chips comes down to the landing, the leavings of six
+  hundred years of cutting. It shifts when you breathe on it. The only
+  flat path across is a footprint wide. It's a giant's foot.
+
+room: goat-terraces
+name: The Goat Terraces
+light: sunlit
+terrain: wild
+exits: north=bend, east=long-scree
+description:
+  Steps of thin grass go up the mountainside, each held in by a neat
+  little wall. Somebody has weeded them. They were made for goats, and
+  going by the droppings, the goats are not little.
+
+room: yoke-field
+name: The Yoke Field
+light: sunlit
+terrain: wild
+exits: north=drowned-quarry, west=long-scree
+description:
+  Stone yokes lie here in heaps, thrown down the day the Serpents fell.
+  Grass has grown through the holes. Nobody has ever moved one, and you
+  find you're walking round them too.
+
+room: fallen-section
+name: The Fallen Section
+light: sunlit
+terrain: wild
+exits: east=drowned-quarry, south=long-scree, west=bend
+description:
+  A piece of the wall came down whole. It lies along the valley like a
+  hill with corners, with trees on it. You can see from the side how it
+  was made: blocks as big as houses, and between them almost no mortar
+  that hasn't been eaten.
+
+room: drowned-quarry
+name: The Drowned Quarry
+light: sunlit
+terrain: wild
+exits: south=yoke-field, west=fallen-section, up=block-road
+description:
+  A square lake with straight sides fills the hole that the wall came out
+  of. The water is very clear. There are still blocks on the bottom, cut
+  and waiting. A ramp goes up from the shore to the Block Road.
+
+room: bend
+name: The Bend
+light: sunlit
+terrain: wild
+menhir: yes
+exits: east=fallen-section, south=goat-terraces, up=wind-gallery
+description:
+  The wall runs dead straight for forty miles, except here, where it goes
+  round one small standing stone. The blocks on the bend were cut
+  specially, hundreds of them. The stone comes up to your chin. A stair in
+  the wall leads up.
+
+# ---------- Inside the wall (levels 74-77) ----------
+
+room: wind-gallery
+name: The Wind Gallery
+light: dim
+terrain: indoors
+exits: north=eagle-shelf, east=culvert, down=bend
+description:
+  A passage goes through the thickness of the wall, with slits down one
+  side for archers. The wind comes in through them and doesn't stop. They
+  face inland.
+
+room: culvert
+name: The Culvert
+light: dim
+terrain: indoors
+exits: north=hand-wall, west=wind-gallery
+questdone: small-collars | Branches have been dragged in across the far end of it. | A heap of branches lies to one side, swept up.
+description:
+  A drain runs through the foot of the wall, dry now, and as high as a
+  church. Branches have been dragged in across the far end of it.
+
+room: block-road
+name: The Block Road
+light: sunlit
+terrain: wild
+exits: north=foremans-tower, down=drowned-quarry
+description:
+  Two grooves run side by side up the rock, as deep as you are tall, worn
+  by dragging stone. They're old. The scrape marks in the bottom of them
+  are new, and so is the block sitting halfway up.
+
+room: eagle-shelf
+name: The Eagle Shelf
+light: sunlit
+terrain: wild
+exits: north=listening-stone, east=hand-wall, south=wind-gallery
+description:
+  A ledge sticks out over a very long drop. There's a nest on it made of
+  whole trees, empty this year. You can see the sea from here, and the
+  inlet, and how small the landing is.
+
+room: hand-wall
+name: The Hand Wall
+light: dim
+terrain: indoors
+exits: north=inner-gate, east=foremans-tower, south=culvert, west=eagle-shelf
+questdone: the-shepherds-count | Low down, some of the cracks have been filled with wet clay. | Low down there are eight hands in dry clay, and somebody has drawn a goat beside the smallest.
+description:
+  This stretch of the wall is older than the rest. Every block has a
+  handprint cut in it by whoever laid it. Some are the size of a table,
+  and some are small. Low down, some of the cracks have been filled with
+  wet clay.
+
+room: foremans-tower
+name: The Foreman's Tower
+light: dim
+terrain: indoors
+exits: north=fold, south=block-road, west=hand-wall
+description:
+  A green basalt tower is stuck to the wall like a wasps' nest. Nothing
+  else here is green. Its windows all look down on the road. The giants
+  have left it exactly as it was, and they come in here to be reminded.
+
+room: listening-stone
+name: The Listening Stone
+light: dim
+terrain: indoors
+exits: east=inner-gate, south=eagle-shelf, up=long-stair
+description:
+  One long block here isn't part of the wall. It runs clean through the
+  mountain and out to the coast. Put your hand on it and you can feel the
+  sea. A patch at the height of a giant's ear is worn smooth.
+
+room: inner-gate
+name: The Inner Gate
+light: sunlit
+terrain: wild
+exits: east=fold, south=hand-wall, west=listening-stone, up=drum-yard
+description:
+  There's a gap in the wall here that you could sail a ship through. It's
+  shut with three tree trunks, dropped one on another across the road. You
+  can walk under the lowest one.
+
+room: fold
+name: The Fold
+light: sunlit
+terrain: wild
+exits: south=foremans-tower, west=inner-gate
+questdone: the-shepherds-count | It's roofed with nets, weighted down with stones. It isn't sheep. | The nets that roofed it lie in a heap by the gate, and the gate is off.
+description:
+  Somebody has built a sheepfold here out of wall blocks. It's roofed with
+  nets, weighted down with stones. It isn't sheep.
+
+# ---------- The heights (levels 77-80) ----------
+
+room: long-stair
+name: The Long Stair
+light: sunlit
+terrain: wild
+exits: north=walls-crown, east=new-forge, down=listening-stone
+description:
+  Four hundred steps go up the side of the mountain, each one a climb.
+  Somebody has cut smaller ones beside them, for prisoners. Those aren't
+  worn yet.
+
+room: walls-crown
+name: The Wall's Crown
+light: sunlit
+terrain: wild
+exits: east=stone-table, south=long-stair
+description:
+  The top of the wall is as wide as a market square. The mountains go off
+  to the south, beyond the inlet, with walls between them as far as you
+  can see. There's no sign from up here which side was meant to be the
+  inside.
+
+room: new-forge
+name: The New Forge
+light: dim
+terrain: indoors
+exits: north=stone-table, east=drum-yard, west=long-stair
+questdone: small-collars | A lidded box stands apart from the rest. | There's a clean square on the floor where a box used to stand.
+description:
+  The heat meets you at the door. Old brass collars go in at one end of
+  the furnace, hundreds of them, and come out at the other as spearheads.
+  A lidded box stands apart from the rest.
+
+room: stone-table
+name: The Stone Table
+light: sunlit
+terrain: wild
+exits: north=cook-pits, east=muster-ground, south=new-forge, west=walls-crown
+questdone: small-collars | Pebbles are laid on it in rows, all pointing one way, toward a crust of bread that stands for a city. | Pebbles lie scattered across it. There was a crust of bread at one end, and somebody has eaten it.
+description:
+  A table made of one slab stands in the open, as long as a barge. Pebbles
+  are laid on it in rows, all pointing one way, toward a crust of bread
+  that stands for a city.
+
+room: cook-pits
+name: The Cook Pits
+light: sunlit
+terrain: wild
+exits: south=stone-table
+description:
+  Six pits glow in the ground, with a whole ox in each, and there's a
+  smell you can't help liking. One pit is empty, and has been swept out,
+  and the fire in it is lit.
+
+room: drum-yard
+name: The Drum Yard
+light: sunlit
+terrain: wild
+exits: north=muster-ground, west=new-forge, down=inner-gate
+description:
+  A drum as wide as a house stands in the middle of the yard, made from
+  one hide. You don't like to think what wore it. Nobody has dusted it.
+  The dust lies on it in rings.
+
+room: muster-ground
+name: The Muster Ground
+light: sunlit
+terrain: wild
+exits: north=high-seat, south=drum-yard, west=stone-table
+description:
+  This is a parade ground, swept clean. Boot marks are painted on the
+  stone in rows, so that everybody knows where to stand, and each one is
+  as long as you are. There are a great many rows.
+
+room: high-seat
+name: The High Seat
+light: sunlit
+terrain: wild
+exits: south=muster-ground
+description:
+  A chair has been cut out of the top of the mountain, with the whole of
+  the wall spread out below it. Nobody is sitting in it. There's no dust
+  on it and no wear. Beside it the rock is worn into two hollows, by feet.
+
+# ---------- Monsters ----------
+
+monster: terrace-ram
+name: a terrace ram
+level: 71
+flags: animal
+keywords: ram, terrace, goat
+spawn: goat-terraces
+description:
+  A ram as tall as a cottage door, with grass seed in its wool. It looks
+  at you the way you'd look at a hen.
+
+monster: mortar-worm
+name: a mortar worm
+level: 72
+flags: animal
+weak: frost
+keywords: worm, mortar
+spawn: fallen-section
+description:
+  A gray worm as thick as a barrel. It eats the mortar out of old walls,
+  and leaves the stones where they are, for now.
+
+monster: yoked-shade
+name: a yoked shade
+level: 73
+flags: aggressive, undead
+keywords: shade, yoked, giant
+spawn: yoke-field
+description:
+  The shape of a giant, bent over, with a yoke across its back that isn't
+  there either. It's still pulling. It thinks you're the one with the
+  whip.
+
+monster: quarry-snail
+name: a quarry snail
+level: 68
+kind: tough
+flags: animal
+weak: lightning
+keywords: snail, quarry
+spawn: drowned-quarry
+description:
+  A snail the size of a barn. Its shell is made of cut stone, very well
+  fitted.
+
+monster: hauler
+name: an Unbowed hauler
+level: 65
+flags: aggressive
+keywords: hauler, unbowed, giant
+spawn: block-road x2 band 74
+description:
+  A giant with a rope burn round each shoulder and a red rag tied where a
+  collar would go. They're dragging a block. They put it down when they
+  see you.
+
+monster: rime-bat
+name: a rime bat
+level: 74
+flags: aggressive, animal
+weak: fire
+resists: frost
+keywords: bat, rime
+spawn: wind-gallery
+description:
+  A white bat with wings as wide as a sail, hanging in the slits where the
+  wind comes through. Frost falls off it when it lets go.
+
+monster: wall-mender
+name: a wall-mender
+level: 75
+resists: fire
+keywords: mender, wall-mender
+spawn: hand-wall
+description:
+  A figure built out of chips of the wall, with a trowel for a hand.
+  Nobody told it to stop.
+
+monster: brass-foreman
+name: a brass foreman
+level: 76
+flags: aggressive
+weak: lightning
+resists: fire
+keywords: foreman, brass, serpent
+spawn: foremans-tower
+description:
+  A brass serpent bolted to the floor by its tail. The giants knocked its
+  eyes out long ago. It's still giving orders.
+
+monster: deaf-sentry
+name: a deaf sentry
+level: 76
+keywords: sentry, deaf, giant
+spawn: listening-stone
+description:
+  An old giant with no ears, put here because the stone can't bother him.
+  He feels you coming through his feet.
+
+monster: fold-guard
+name: an Unbowed fold-guard
+level: 62
+attacks: weapon
+flags: aggressive
+keywords: guard, fold-guard, unbowed, giant
+spawn: fold x3 band 76
+description:
+  A young giant with a shepherd's crook and a red rag round the neck. They
+  won't look at what's under the nets.
+
+monster: gate-spear
+name: an Unbowed gate-spear
+level: 68
+attacks: weapon
+flags: aggressive
+keywords: spear, gate-spear, unbowed, giant
+spawn: inner-gate x2 band 77
+description:
+  A giant with a spear made from a ship's mast. There are marks on it for
+  height. You come up to the first one.
+
+monster: war-hound
+name: a war hound
+level: 77
+flags: aggressive, animal
+keywords: hound, dog
+spawn: long-stair
+description:
+  A gray hound as big as a plow horse. It doesn't bark. It leans down to
+  see whether you're worth getting up for, and gets up.
+
+monster: drum-runner
+name: a drum-runner
+level: 64
+attacks: weapon
+flags: aggressive
+keywords: runner, drum-runner, giant
+spawn: drum-yard x3 band 78
+description:
+  A giant child's older brother or sister, only nine feet tall, with a
+  drumstick in each fist and a great wish to be noticed.
+
+monster: unbowed-smith
+name: an Unbowed smith
+level: 78
+attacks: weapon
+weak: frost
+resists: fire
+keywords: smith, unbowed, giant, giantess
+spawn: new-forge
+description:
+  A giant in a scorched apron, with tongs as long as you. She has a box by
+  her foot, and she moves in front of it.
+
+monster: pit-cook
+name: the pit cook
+level: 72
+kind: tough
+attacks: weapon
+resists: fire
+keywords: cook, pit, giant
+spawn: cook-pits
+description:
+  A giant as broad as he is tall, with a ladle you could bathe in. He has
+  nothing against you. He has a pot.
+
+monster: champion
+name: an Unbowed champion
+level: 70
+attacks: weapon
+flags: aggressive
+keywords: champion, unbowed, giant
+spawn: muster-ground x2 band 79
+description:
+  A giant in armor beaten out of brass collars, hundreds of them, riveted
+  edge to edge. All of them are open.
+
+monster: marshal-skarn
+name: Marshal Skarn
+level: 73
+kind: named
+attacks: weapon
+keywords: skarn, marshal, giant
+loot: skarns-knife 50%
+spawn: stone-table
+description:
+  A lean old giant with spectacles made from two ship's portholes, moving
+  pebbles about a table. He says "excuse me" before he picks up the knife.
+
+monster: ymra
+name: Ymra Never-Knelt
+level: 80
+kind: named
+attacks: weapon
+flags: huge
+keywords: ymra, never-knelt, giant, giantess
+loot: breakers-maul 50%
+spawn: high-seat
+description:
+  The tallest of them, white-haired, with a ring of old scar round her
+  neck from a collar she wore for one day, as a child. She has never sat
+  in the chair. She says it makes your knees bend.
+
+# ---------- Items ----------
+
+item: skarns-knife
+name: Skarn's paring knife
+kind: weapon
+weapon: axe
+level: 80
+quality: rare
+unique: yes
+effect: fire
+value: 80 towers
+keywords: knife, paring, axe
+description:
+  It's a paring knife to him. To you it's an axe, with a bone handle and a
+  short, hooked, very clean blade. The edge glows a dull red when it has
+  been used.
+
+item: breakers-maul
+name: the breaker's maul
+kind: weapon
+weapon: maul
+level: 80
+quality: rare
+unique: yes
+effect: lightning
+value: 80 towers
+keywords: maul, hammer, breaker
+description:
+  This is the hammer that broke the first collar. There's a notch in its
+  face the width of a brass ring. It was a small hammer, for a giant. It
+  still cracks like thunder.
+
+item: grandmothers-ring
+name: Gritha's grandmother's ring
+kind: armour
+slot: wrists
+weight: cloth
+armour: 0
+level: 75
+quality: rare
+unique: yes
+bonus: wil +7
+value: 38 towers
+keywords: ring, bracelet, grandmother
+description:
+  A plain iron thumb ring, made for a giantess, so it goes round your
+  wrist. It's worn smooth on one side, from being turned while somebody
+  was thinking.
+
+item: oskels-rag
+name: Oskel's red rag
+kind: armour
+slot: back
+weight: cloth
+armour: 0
+level: 80
+quality: rare
+unique: yes
+bonus: str +7
+value: 40 towers
+keywords: rag, cloak, red
+description:
+  The red rag an Unbowed giant ties where a collar would go. It's good
+  thick cloth, and big enough to make you a cloak down to the knees. It
+  has been folded very small, and the creases won't come out.
