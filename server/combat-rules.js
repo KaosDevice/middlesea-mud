@@ -227,6 +227,9 @@ const CONSIDER = {
   yellow: 'would be a hard fight',
   red: 'would be madness to fight',
 };
+// A "huge" monster: most classes can't beat one alone until they are more
+// than 12 levels above it (sim/past-40.js).
+const CONSIDER_HUGE = { words: 'would be a fight for a whole party', within: 12 };
 
 function experienceFor(playerLevel, monster) {
   const base = 10 * monster.level * (monster.kind === 'tough' ? 2 : monster.kind === 'named' ? 5 : 1);
@@ -243,8 +246,8 @@ function experienceToNext(level) {
   const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : Math.min(85, 5 + 2 * level);
   return 10 * level * kills;
 }
-// 60 since the deep ice (design/deep-ice-draft.md, half A).
-const LEVEL_CAP = 60;
+// 70 since the halls below the engine (design/below-draft.md, half A).
+const LEVEL_CAP = 70;
 
 // Weapon skill grows by itself: half your level, up to 20 at level 40; past
 // that +1 every 3 levels (the user's pick, 15 December 2026).
@@ -283,6 +286,15 @@ const FORGEFIRE = { rounds: 5, burns: 3 };
 const VERDICT = { rounds: 5, share: 0.25 };
 // Oath strike: your Spirit bonus twice over, half as much again to the undead.
 const oathStrike = (spi, undead) => Math.floor(2 * Math.max(0, statBonus(spi)) * (undead ? 1.5 : 1));
+// The level 65 skills (design/below-draft.md, section 8).
+// Shield wall: this much less from every blow, for you and each friend.
+const SHIELD_WALL = { less: 3, rounds: 4 };
+// Hamstring: the target acts every other round, one try on each foe.
+const HAMSTRING = { rounds: 4 };
+// Snare: each foe that reaches you is held this long, once.
+const SNARE = { rounds: 3 };
+// Ward: the damage it soaks.
+const wardSoaks = (level) => Math.floor((level || 1) / 2);
 // A "huge" monster (the group fights): twice the Hits, and twice the pay.
 const HUGE = 2;
 
@@ -302,7 +314,8 @@ module.exports = {
   UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
-  fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
+  fleeChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
+  SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,
 };

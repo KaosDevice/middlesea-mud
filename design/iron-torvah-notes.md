@@ -2656,3 +2656,37 @@ The user played the start zone and reported, in their words:
   at a huge monster says it's a fight for a whole party (yes).
 - **Approved (15 December 2026):** asked whether they approve the draft with
   all six recommendations, the user said "Yes, approve it".
+- **Half A built (15 December 2026; "commit, then build half A").**
+- **Claude's choices in half A, for the user to see:**
+  - Ward and Healing circle only work in a fight. A ward ends with the
+    fight, soaks blows only (not poison or burning), and a blow it soaks
+    whole can't spoil a spell. Like a healer, whoever warded a friend
+    shares the kill.
+  - Hamstring needs a melee blow, and a miss costs nothing.
+  - A snare stays set until a foe springs it, even through logging out, and
+    catches foes that close on you, not ones you walk up to.
+  - Shield wall covers the friends who are in the fight when it's called.
+    Two walls don't add up.
+  - Haste doesn't cast Healing circle or Ward a second time.
+  - "look" says "a fight for a whole party" until you're more than 12
+    levels above a huge monster (at 70 against a huge 58, only
+    priests win more than half the time alone). Far above you
+    it still says madness.
+- **Measured on the game's own code** (`node sim/group-skills.js 400 --70`,
+  level 70, plain shop gear):
+  - The Coiled Saint's numbers: alone 0-1%; warrior and priest 65%, rogue
+    and priest about 70%; pairs without a priest 0-25%; threes without a
+    priest 76-96%, with one 95-100%. Close to the draft.
+  - Alone, without -> with: Shield wall 72 -> 83% against one 3 levels
+    above; Hamstring 84 -> 92%; Snare 68 -> 89% against two 9 below and
+    62 -> 80% against three 14 below; Ward 25 -> 64% against two 9 below
+    (the test mage there never uses Thunderclap, so both are low).
+  - For friends: warrior and mage against three of their level 63 -> 73%
+    with Shield wall, 61 -> 74% with Ward; scout and mage 38 -> 84% with
+    Snare.
+  - **Healing circle made no difference that can be measured**, in teams of
+    two to five: Mend on whoever is worst off did as well every time.
+  - **The holy warriors' second gifts are small:** Verdict 51 -> 57% alone
+    against one 3 above, about the same against bands, and a little worse
+    against the Saint (28 -> 23% with a rogue), where the Power is better
+    kept for Mend. Bear the wound: no measurable change.

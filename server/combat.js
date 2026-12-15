@@ -344,11 +344,12 @@ class Combat {
   describe(player, m) {
     const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
     const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
+    const party = m.flags.includes('huge') && c !== 'red' && (player.character.level || 1) - m.level <= R.CONSIDER_HUGE.within;
     // "Fair" is judged for a rested fighter. Said while you are badly hurt
     // (under 60% of your Hits), a fair-or-harder fight gets a plain warning.
     const ch = player.character;
     const hurt = c !== 'grey' && c !== 'green' && ch.hits < 0.6 * pools(ch).hits ? ' You are hurt: rest before you fight it.' : '';
-    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${R.CONSIDER[c]}.${band}${hurt}`;
+    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${party ? R.CONSIDER_HUGE.words : R.CONSIDER[c]}.${band}${hurt}`;
   }
 
   consider(player, word) {
@@ -563,11 +564,11 @@ class Combat {
     for (const [m, band] of [...f.foes.entries()]) {
       if (!player.fight) break; // the player fell
       if (m.target !== player || !this.monsters.has(m)) continue;
-      if (m.effects && m.effects.held > 0) { // a priest's hold: it can't move or attack
-        player.send(`${fightName(m, true)} strains against the hold.`);
+      if (m.effects && m.effects.held > 0) { // a priest's hold or a scout's snare: it can't move or attack
+        player.send(`${fightName(m, true)} strains against the ${m.effects.heldBy || 'hold'}.`);
         continue;
       }
-      if (m.effects && m.effects.slowed) { // a mage's Slow: every other round, the first lost
+      if (m.effects && m.effects.slowed) { // a mage's Slow or a Hamstring: every other round, the first lost
         if (!m.effects.slowed.acts) {
           m.effects.slowed.acts = true;
           player.send(`${fightName(m, true)} moves sluggishly.`);
@@ -587,6 +588,7 @@ class Combat {
         const next = Math.max(0, band - m.speed);
         f.foes.set(m, next);
         player.send(next === 0 ? `${fightName(m, true)} closes to melee with you.` : `${fightName(m, true)} closes in.`);
+        if (next === 0 && this.game.skills) this.game.skills.springSnare(player, m);
         continue;
       }
       if (f.unseen) { player.send(`${fightName(m, true)} looks around for you.`); continue; } // Vanish
@@ -756,6 +758,8 @@ class Combat {
         player.send(`Your shot pins ${the(t.name)} where it stands. (It can't move closer for ${R.PINNED.rounds} rounds.)`);
       }
     }
+    // Hamstring: paid when a melee blow lands on a foe not yet tried.
+    if (next.hamstring && hit && melee && band === 0 && this.monsters.has(t) && t.hits > 0) skills.hamstring(player, t);
     // Cleave: a hit also strikes a second foe in melee.
     if (cleave && hit) {
       const other = [...f.foes.entries()].find(([m, b]) => m !== t && b === 0 && this.monsters.has(m));
@@ -978,12 +982,12 @@ class Combat {
       player.send(`${name} misses you.`);
       return this.monsterCriticalMiss(m, player);
     }
-    if (f.reloadingNow) f.reloadSpoiled = true; // any hit spoils a reload
     // Armour takes a quarter of its total off every blow; Mage Armour,
     // Iron stance and Rebuke take off more. At least 1 gets through.
     let reduce = Math.floor(inv.armourTotal(ch) / 4);
     if (e.armour > 0 && this.game.skills) reduce += this.game.skills.mageArmour(ch);
     if (e.stance > 0) reduce += 2;
+    if (e.wall > 0) reduce += R.SHIELD_WALL.less;
     if (me.rebuke > 0) reduce += 2;
     let raw = this.rng.range(m.min, m.max);
     // Monster critical hits: 3%, half as much damage again (the user's pick).
@@ -993,6 +997,9 @@ class Combat {
     }
     let dmg = Math.max(1, raw - reduce);
     if (this.game.skills) dmg = this.game.skills.guarded(player, dmg); // a holy warrior's Guard
+    if (f.ward && this.game.skills) dmg = this.game.skills.soaks(player, dmg, name); // a mage's Ward
+    if (dmg <= 0) return undefined; // all of it soaked
+    if (f.reloadingNow) f.reloadSpoiled = true; // any hit spoils a reload
     const max = pools(ch).hits;
     if (this.game.skills) this.game.skills.maybeSpoil(player); // a hit may spoil a spell
 
@@ -1046,7 +1053,7 @@ class Combat {
   // a mastercrafted item of their tier (level rounded down to 5): the
   // chance gives about 12 drops while levelling through a tier, tripled
   // for tough and named monsters. Mostly armour and jewellery, carrying
-  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50) or +5 (55-60) to one stat, three times
+  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50), +5 (55-60) or +6 (65-70) to one stat, three times
   // in four one of the killer's class's main stats; now and then a weapon
   // (+1 damage, no bonus). Tier 5 items carry no bonus.
   dropChance(tier, kind) {
@@ -1057,7 +1064,7 @@ class Combat {
 
   // ownerOf: who the item is for, when a kill is shared (sharing.js).
   mastercraftedDrop(m, killer, ownerOf = () => killer) {
-    const tier = Math.min(60, Math.floor(m.level / 5) * 5);
+    const tier = Math.min(70, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
     const sure = (this.templates[m.template] || {}).sureMastercrafted;
@@ -1069,7 +1076,7 @@ class Combat {
     const id = pool[this.rng.range(0, pool.length - 1)];
     const item = { t: id, q: 'mastercrafted' };
     const owner = ownerOf(item);
-    const bonus = tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
+    const bonus = tier >= 65 ? 6 : tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
     if (bonus && this.game.inventory.templates[id].kind === 'armour') {
       const main = CLASS_MAIN[owner && owner.character && owner.character.className];
       const stats = main && this.rng.pct(75) ? main : STATS;

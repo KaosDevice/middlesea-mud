@@ -4722,3 +4722,789 @@ value: 5 towers
 keywords: charm, song-forged
 description:
   A small carved charm on a thong. Hammered in time to something the smith couldn't quite hear.
+
+item: t65-dagger
+name: a warden-cut dagger
+kind: weapon
+weapon: dagger
+level: 65
+value: 4 towers 5 moons
+keywords: dagger, knife, warden-cut
+description:
+  A sharp dagger with a wrapped grip. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-sword
+name: a warden-cut sword
+kind: weapon
+weapon: sword
+level: 65
+value: 11 towers 5 moons
+keywords: sword, blade, warden-cut
+description:
+  A straight, double-edged sword. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-axe
+name: a warden-cut hand axe
+kind: weapon
+weapon: axe
+level: 65
+value: 8 towers 5 moons
+keywords: axe, hand axe, warden-cut
+description:
+  A hand axe with a bearded head. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-mace
+name: a warden-cut mace
+kind: weapon
+weapon: mace
+level: 65
+value: 10 towers
+keywords: mace, warden-cut
+description:
+  A flanged mace on an iron-bound haft. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-spear
+name: a warden-cut spear
+kind: weapon
+weapon: spear
+level: 65
+value: 8 towers 5 moons
+keywords: spear, warden-cut
+description:
+  A long ash spear with a leaf-shaped head. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-greataxe
+name: a warden-cut greataxe
+kind: weapon
+weapon: greataxe
+level: 65
+value: 29 towers
+keywords: greataxe, axe, warden-cut
+description:
+  A two-handed axe with a broad, curved blade. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-maul
+name: a warden-cut maul
+kind: weapon
+weapon: maul
+level: 65
+value: 26 towers
+keywords: maul, hammer, warden-cut
+description:
+  A two-handed hammer with a heavy square head. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-staff
+name: a warden-cut staff
+kind: weapon
+weapon: staff
+level: 65
+value: 1 tower 5 moons
+keywords: staff, warden-cut
+description:
+  A tall staff shod with metal at both ends. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-bow
+name: a warden-cut bow
+kind: weapon
+weapon: bow
+level: 65
+value: 14 towers 5 moons
+keywords: bow, warden-cut
+description:
+  A recurved bow of horn and wood, with a waxed string. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-pistol
+name: a warden-cut pistol
+kind: weapon
+weapon: pistol
+level: 65
+value: 72 towers 5 moons
+keywords: pistol, gun, warden-cut
+description:
+  A wheel-lock pistol with a brass-capped butt. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-arquebus
+name: a warden-cut arquebus
+kind: weapon
+weapon: arquebus
+level: 65
+value: 116 towers
+keywords: arquebus, gun, warden-cut
+description:
+  A long matchlock gun with a forked rest. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-blunderbuss
+name: a warden-cut blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 65
+value: 101 towers 5 moons
+keywords: blunderbuss, gun, warden-cut
+description:
+  A short gun with a wide, flared muzzle. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-heavy-chest
+name: a warden-cut breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 28
+level: 65
+value: 11 towers 5 moons
+keywords: breastplate, plate, warden-cut
+description:
+  A breastplate of shaped plate over a padded jack. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-heavy-legs
+name: a warden-cut pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 17
+level: 65
+value: 6 towers
+keywords: greaves, warden-cut
+description:
+  Plate greaves with articulated knees. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-heavy-head
+name: a warden-cut helm
+kind: armour
+slot: head
+weight: heavy
+armour: 10
+level: 65
+value: 3 towers
+keywords: helm, helmet, warden-cut
+description:
+  A plate helm with a hinged visor. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-heavy-hands
+name: a warden-cut pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 7
+level: 65
+value: 3 towers
+keywords: gauntlets, warden-cut
+description:
+  Plate gauntlets over leather gloves. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-heavy-feet
+name: a warden-cut pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 7
+level: 65
+value: 3 towers
+keywords: sabatons, boots, warden-cut
+description:
+  Plated boots, heavy and loud on stone. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-medium-chest
+name: a warden-cut mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 21
+level: 65
+value: 8 towers
+keywords: mail, shirt, warden-cut
+description:
+  A shirt of riveted rings, heavy on the shoulders. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-medium-legs
+name: a warden-cut pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 13
+level: 65
+value: 4 towers
+keywords: leggings, mail, warden-cut
+description:
+  Mail leggings laced over padded trousers. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-medium-head
+name: a warden-cut mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 8
+level: 65
+value: 2 towers
+keywords: coif, mail, warden-cut
+description:
+  A hood of mail that covers neck and shoulders. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-medium-hands
+name: a warden-cut pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 5
+level: 65
+value: 2 towers
+keywords: mittens, mail, warden-cut
+description:
+  Mail mittens with leather palms. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-medium-feet
+name: a warden-cut pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 5
+level: 65
+value: 2 towers
+keywords: boots, mail, warden-cut
+description:
+  Leather boots with mail sewn over the tops. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-light-chest
+name: a warden-cut leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 14
+level: 65
+value: 6 towers
+keywords: jerkin, leather, warden-cut
+description:
+  A jerkin of hardened leather, quiet when you move. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-light-legs
+name: a warden-cut pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 9
+level: 65
+value: 3 towers
+keywords: breeches, leather, warden-cut
+description:
+  Leather breeches, close-fitting and supple. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-light-head
+name: a warden-cut leather cap
+kind: armour
+slot: head
+weight: light
+armour: 5
+level: 65
+value: 1 tower 5 moons
+keywords: cap, leather, warden-cut
+description:
+  A close leather cap with ear flaps. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-light-hands
+name: a warden-cut pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 4
+level: 65
+value: 1 tower 5 moons
+keywords: gloves, leather, warden-cut
+description:
+  Thin leather gloves that keep a feel for things. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-light-feet
+name: a warden-cut pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 4
+level: 65
+value: 1 tower 5 moons
+keywords: boots, leather, warden-cut
+description:
+  Soft-soled leather boots. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-cloth-chest
+name: a warden-cut robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 7
+level: 65
+value: 4 towers
+keywords: robe, warden-cut
+description:
+  A long robe of heavy wool, lined against the cold. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-cloth-legs
+name: a warden-cut pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 4
+level: 65
+value: 2 towers
+keywords: trousers, warden-cut
+description:
+  Quilted trousers stuffed with wool. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-cloth-head
+name: a warden-cut hood
+kind: armour
+slot: head
+weight: cloth
+armour: 2
+level: 65
+value: 1 tower
+keywords: hood, warden-cut
+description:
+  A deep wool hood. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-cloth-hands
+name: a warden-cut pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 65
+value: 1 tower
+keywords: gloves, wool, warden-cut
+description:
+  Fingerless wool gloves. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-cloth-feet
+name: a warden-cut pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 65
+value: 1 tower
+keywords: shoes, felt, warden-cut
+description:
+  Felt shoes with leather soles. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-amulet
+name: a warden-cut amulet
+kind: armour
+slot: neck
+armour: 0
+level: 65
+value: 6 towers
+keywords: amulet, warden-cut
+description:
+  An amulet on a fine chain. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-ring
+name: a warden-cut ring
+kind: armour
+slot: finger
+armour: 0
+level: 65
+value: 6 towers
+keywords: ring, warden-cut
+description:
+  A heavy ring set with a small stone. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t65-charm
+name: a warden-cut charm
+kind: armour
+slot: trinket
+armour: 0
+level: 65
+value: 6 towers
+keywords: charm, warden-cut
+description:
+  A small carved charm on a thong. Made to a pattern the lizard folk have kept since the doors were shut.
+
+item: t70-dagger
+name: a hush-quenched dagger
+kind: weapon
+weapon: dagger
+level: 70
+value: 4 towers 5 moons
+keywords: dagger, knife, hush-quenched
+description:
+  A sharp dagger with a wrapped grip. Quenched in water that has never heard a sound.
+
+item: t70-sword
+name: a hush-quenched sword
+kind: weapon
+weapon: sword
+level: 70
+value: 11 towers 5 moons
+keywords: sword, blade, hush-quenched
+description:
+  A straight, double-edged sword. Quenched in water that has never heard a sound.
+
+item: t70-axe
+name: a hush-quenched hand axe
+kind: weapon
+weapon: axe
+level: 70
+value: 8 towers 5 moons
+keywords: axe, hand axe, hush-quenched
+description:
+  A hand axe with a bearded head. Quenched in water that has never heard a sound.
+
+item: t70-mace
+name: a hush-quenched mace
+kind: weapon
+weapon: mace
+level: 70
+value: 10 towers
+keywords: mace, hush-quenched
+description:
+  A flanged mace on an iron-bound haft. Quenched in water that has never heard a sound.
+
+item: t70-spear
+name: a hush-quenched spear
+kind: weapon
+weapon: spear
+level: 70
+value: 8 towers 5 moons
+keywords: spear, hush-quenched
+description:
+  A long ash spear with a leaf-shaped head. Quenched in water that has never heard a sound.
+
+item: t70-greataxe
+name: a hush-quenched greataxe
+kind: weapon
+weapon: greataxe
+level: 70
+value: 29 towers
+keywords: greataxe, axe, hush-quenched
+description:
+  A two-handed axe with a broad, curved blade. Quenched in water that has never heard a sound.
+
+item: t70-maul
+name: a hush-quenched maul
+kind: weapon
+weapon: maul
+level: 70
+value: 26 towers
+keywords: maul, hammer, hush-quenched
+description:
+  A two-handed hammer with a heavy square head. Quenched in water that has never heard a sound.
+
+item: t70-staff
+name: a hush-quenched staff
+kind: weapon
+weapon: staff
+level: 70
+value: 1 tower 5 moons
+keywords: staff, hush-quenched
+description:
+  A tall staff shod with metal at both ends. Quenched in water that has never heard a sound.
+
+item: t70-bow
+name: a hush-quenched bow
+kind: weapon
+weapon: bow
+level: 70
+value: 14 towers 5 moons
+keywords: bow, hush-quenched
+description:
+  A recurved bow of horn and wood, with a waxed string. Quenched in water that has never heard a sound.
+
+item: t70-pistol
+name: a hush-quenched pistol
+kind: weapon
+weapon: pistol
+level: 70
+value: 72 towers 5 moons
+keywords: pistol, gun, hush-quenched
+description:
+  A wheel-lock pistol with a brass-capped butt. Quenched in water that has never heard a sound.
+
+item: t70-arquebus
+name: a hush-quenched arquebus
+kind: weapon
+weapon: arquebus
+level: 70
+value: 116 towers
+keywords: arquebus, gun, hush-quenched
+description:
+  A long matchlock gun with a forked rest. Quenched in water that has never heard a sound.
+
+item: t70-blunderbuss
+name: a hush-quenched blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 70
+value: 101 towers 5 moons
+keywords: blunderbuss, gun, hush-quenched
+description:
+  A short gun with a wide, flared muzzle. Quenched in water that has never heard a sound.
+
+item: t70-heavy-chest
+name: a hush-quenched breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 30
+level: 70
+value: 11 towers 5 moons
+keywords: breastplate, plate, hush-quenched
+description:
+  A breastplate of shaped plate over a padded jack. Quenched in water that has never heard a sound.
+
+item: t70-heavy-legs
+name: a hush-quenched pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 19
+level: 70
+value: 6 towers
+keywords: greaves, hush-quenched
+description:
+  Plate greaves with articulated knees. Quenched in water that has never heard a sound.
+
+item: t70-heavy-head
+name: a hush-quenched helm
+kind: armour
+slot: head
+weight: heavy
+armour: 11
+level: 70
+value: 3 towers
+keywords: helm, helmet, hush-quenched
+description:
+  A plate helm with a hinged visor. Quenched in water that has never heard a sound.
+
+item: t70-heavy-hands
+name: a hush-quenched pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 7
+level: 70
+value: 3 towers
+keywords: gauntlets, hush-quenched
+description:
+  Plate gauntlets over leather gloves. Quenched in water that has never heard a sound.
+
+item: t70-heavy-feet
+name: a hush-quenched pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 7
+level: 70
+value: 3 towers
+keywords: sabatons, boots, hush-quenched
+description:
+  Plated boots, heavy and loud on stone. Quenched in water that has never heard a sound.
+
+item: t70-medium-chest
+name: a hush-quenched mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 22
+level: 70
+value: 8 towers
+keywords: mail, shirt, hush-quenched
+description:
+  A shirt of riveted rings, heavy on the shoulders. Quenched in water that has never heard a sound.
+
+item: t70-medium-legs
+name: a hush-quenched pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 14
+level: 70
+value: 4 towers
+keywords: leggings, mail, hush-quenched
+description:
+  Mail leggings laced over padded trousers. Quenched in water that has never heard a sound.
+
+item: t70-medium-head
+name: a hush-quenched mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 8
+level: 70
+value: 2 towers
+keywords: coif, mail, hush-quenched
+description:
+  A hood of mail that covers neck and shoulders. Quenched in water that has never heard a sound.
+
+item: t70-medium-hands
+name: a hush-quenched pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 6
+level: 70
+value: 2 towers
+keywords: mittens, mail, hush-quenched
+description:
+  Mail mittens with leather palms. Quenched in water that has never heard a sound.
+
+item: t70-medium-feet
+name: a hush-quenched pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 6
+level: 70
+value: 2 towers
+keywords: boots, mail, hush-quenched
+description:
+  Leather boots with mail sewn over the tops. Quenched in water that has never heard a sound.
+
+item: t70-light-chest
+name: a hush-quenched leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 15
+level: 70
+value: 6 towers
+keywords: jerkin, leather, hush-quenched
+description:
+  A jerkin of hardened leather, quiet when you move. Quenched in water that has never heard a sound.
+
+item: t70-light-legs
+name: a hush-quenched pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 10
+level: 70
+value: 3 towers
+keywords: breeches, leather, hush-quenched
+description:
+  Leather breeches, close-fitting and supple. Quenched in water that has never heard a sound.
+
+item: t70-light-head
+name: a hush-quenched leather cap
+kind: armour
+slot: head
+weight: light
+armour: 6
+level: 70
+value: 1 tower 5 moons
+keywords: cap, leather, hush-quenched
+description:
+  A close leather cap with ear flaps. Quenched in water that has never heard a sound.
+
+item: t70-light-hands
+name: a hush-quenched pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 4
+level: 70
+value: 1 tower 5 moons
+keywords: gloves, leather, hush-quenched
+description:
+  Thin leather gloves that keep a feel for things. Quenched in water that has never heard a sound.
+
+item: t70-light-feet
+name: a hush-quenched pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 4
+level: 70
+value: 1 tower 5 moons
+keywords: boots, leather, hush-quenched
+description:
+  Soft-soled leather boots. Quenched in water that has never heard a sound.
+
+item: t70-cloth-chest
+name: a hush-quenched robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 7
+level: 70
+value: 4 towers
+keywords: robe, hush-quenched
+description:
+  A long robe of heavy wool, lined against the cold. Quenched in water that has never heard a sound.
+
+item: t70-cloth-legs
+name: a hush-quenched pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 4
+level: 70
+value: 2 towers
+keywords: trousers, hush-quenched
+description:
+  Quilted trousers stuffed with wool. Quenched in water that has never heard a sound.
+
+item: t70-cloth-head
+name: a hush-quenched hood
+kind: armour
+slot: head
+weight: cloth
+armour: 3
+level: 70
+value: 1 tower
+keywords: hood, hush-quenched
+description:
+  A deep wool hood. Quenched in water that has never heard a sound.
+
+item: t70-cloth-hands
+name: a hush-quenched pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 70
+value: 1 tower
+keywords: gloves, wool, hush-quenched
+description:
+  Fingerless wool gloves. Quenched in water that has never heard a sound.
+
+item: t70-cloth-feet
+name: a hush-quenched pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 70
+value: 1 tower
+keywords: shoes, felt, hush-quenched
+description:
+  Felt shoes with leather soles. Quenched in water that has never heard a sound.
+
+item: t70-amulet
+name: a hush-quenched amulet
+kind: armour
+slot: neck
+armour: 0
+level: 70
+value: 6 towers
+keywords: amulet, hush-quenched
+description:
+  An amulet on a fine chain. Quenched in water that has never heard a sound.
+
+item: t70-ring
+name: a hush-quenched ring
+kind: armour
+slot: finger
+armour: 0
+level: 70
+value: 6 towers
+keywords: ring, hush-quenched
+description:
+  A heavy ring set with a small stone. Quenched in water that has never heard a sound.
+
+item: t70-charm
+name: a hush-quenched charm
+kind: armour
+slot: trinket
+armour: 0
+level: 70
+value: 6 towers
+keywords: charm, hush-quenched
+description:
+  A small carved charm on a thong. Quenched in water that has never heard a sound.

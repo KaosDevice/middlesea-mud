@@ -43,11 +43,11 @@ function world(...who) {
   return { ...made, combat, rng, fumbles, people, say, foe, fight };
 }
 
-test('a character goes on to 60, and no further', () => {
-  assert.equal(R.LEVEL_CAP, 60);
+test('a level 50 character goes on past 60 to the cap', () => {
+  assert.equal(R.LEVEL_CAP, 70);
   const w = world(['Ana', 'warrior', [], { level: 50, xp: 0 }]);
   w.game.gainExperience(w.people[0].player, 9000000);
-  assert.equal(w.people[0].ch.level, 60);
+  assert.equal(w.people[0].ch.level, R.LEVEL_CAP);
 });
 
 test('each class learns its level 55 skill for 25 gold towers; priests by their god', () => {
@@ -65,7 +65,6 @@ test('each class learns its level 55 skill for 25 gold towers; priests by their 
     const said = w.say(a, `learn ${SKILLS[id].name}`);
     assert.ok(a.ch.skills.includes(id), `${cls}: ${said}`);
     assert.equal(a.ch.coins, 0);
-    assert.ok(!CLASSES[cls].skills.some(([lv]) => lv > 55));
   }
 });
 
@@ -295,7 +294,7 @@ test('Verdict: a quarter of each blow comes back, for 5 rounds; it can kill', ()
 test('tiers 55 and 60: drops carry +5 to a stat, and the shops sell the gear', () => {
   const w = world(['Ana', 'warrior', []]);
   const [a] = w.people;
-  for (const [level, tier, bonus] of [[54, 50, 4], [55, 55, 5], [60, 60, 5], [70, 60, 5]]) {
+  for (const [level, tier, bonus] of [[54, 50, 4], [55, 55, 5], [60, 60, 5], [64, 60, 5]]) {
     const m = w.foe({ level });
     w.rng.pct = (n) => n > 2 && n !== 15;
     const d = w.combat.mastercraftedDrop(m, a.player);

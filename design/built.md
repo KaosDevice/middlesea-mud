@@ -785,3 +785,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   when they're in the room (`server/inventory.js`). Claude's additions
   while building are listed in notes 7.11. Tests in
   `test/deep-ice.test.js`.
+- **Levels 60 to 70, half A** (15 December 2026, `design/below-draft.md`,
+  the user: "commit, then build half A"): the cap is 70; gear tiers 65
+  (warden-cut) and 70 (hush-quenched), with +6 on mastercrafted drops; the
+  level 65 skills for 33 gold towers: Shield wall (`wall`), Hamstring,
+  Snare, Ward (`cast ward <name>`), Healing circle (`cast circle`), and
+  for holy warriors their god's second gift. "look" at a "huge" monster
+  says it would be a fight for a whole party. Code: `server/skills.js`,
+  `server/combat.js`, `server/combat-rules.js`, `server/class-data.js`.
+  Claude's choices while building, and the group measurements, are in
+  notes 7.12. Tests in `test/level-65.test.js`.

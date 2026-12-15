@@ -7,6 +7,9 @@
 //   --check: each class alone, to compare with sim/northern-sea.js
 //   --60: level 60 against the First Overseer (design/deep-ice-draft.md),
 //     with and without Bear the wound, Vanish and Chain lightning;
+//   --70: level 70 against the Coiled Saint and against bands (design/
+//     below-draft.md), with and without each level 65 skill
+//     (--70 --play: Healing circle in bigger fights, and Verdict)
 //     --60 --play: different ways of playing Bear and Chain lightning
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -28,7 +31,9 @@ const ARGS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const N = Number(ARGS[0] || 300);
 const SEED = Number(ARGS[1] || 4550);
 const SIXTY = process.argv.includes('--60');
-const L = SIXTY ? 60 : 50;
+const SEVENTY = process.argv.includes('--70');
+const L = SEVENTY ? 70 : SIXTY ? 60 : 50;
+let HOLY_GOD = 'praxas';
 const simPlayer = (cls) => builtPlayer(cls, L); // (before the growth past 40)
 const YARD = 'proving-ground/yard';
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-sim-'));
@@ -40,7 +45,7 @@ combat.fumbles = makeRng(SEED + 1);
 game.save = () => {};
 for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
 combat.slots = [];
-for (const [id, t] of Object.entries({ maw: { level: L, kind: 'named', flags: ['huge'] }, foe: { level: L, kind: 'ordinary', flags: [] } })) {
+for (const [id, t] of Object.entries({ maw: { level: L, kind: 'named', flags: ['huge'] }, foe: { level: L, kind: 'ordinary', flags: [] }, duo: { level: L - 9, kind: 'ordinary', flags: [] }, trio: { level: L - 14, kind: 'ordinary', flags: [] }, hard: { level: L + 3, kind: 'ordinary', flags: [] } })) {
   combat.templates[`sim/${id}`] = { ...combat.templates['proving-ground/rat'], id: `sim/${id}`, name: `a ${id}`, keywords: [id], loot: [], weak: [], resists: [], ...t };
 }
 
@@ -49,7 +54,7 @@ const WEAPON = { warrior: ['sword'], 'holy warrior': ['sword'], priest: ['mace']
 // How the skills are played (trials, --60 --play): bear when the friend is
 // under bearAt and the priest over bearMe, instead of a Mend that round if
 // bearOnly; cast Chain lightning while Power is above chainKeep.
-const PLAY = { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9 };
+const PLAY = { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9, wardAt: 0.6, circleAt: 0.7, verdictKeep: 14 };
 const spent = { rounds: 0, fights: 0, dry: 0, mageRounds: 0 };
 const people = {};
 function person(cls) {
@@ -64,7 +69,7 @@ function person(cls) {
 }
 function ready(p, without) {
   const c = CLASSES[p.cls];
-  const god = c.god ? (SIXTY && p.cls === 'priest' ? 'ilomadar' : 'praxas') : null;
+  const god = c.god ? ((SIXTY || SEVENTY) && p.cls === 'priest' ? 'ilomadar' : HOLY_GOD) : null;
   const eq = {};
   for (const s of ['chest', 'legs', 'head', 'hands', 'feet']) eq[s] = { t: `gear/t${L}-${WEIGHT[p.cls]}-${s}` };
   const w = WEAPON[p.cls];
@@ -79,6 +84,7 @@ function ready(p, without) {
   const max = pools(p.ch);
   Object.assign(p.ch, max);
   p.player.effects = {};
+  p.ch.snareSet = p.ch.skills.includes('snare');
   p.player.fight = null;
   if (p.cls === 'mage') p.player.effects.armour = 50;
   if (p.cls === 'priest') p.player.effects.bless = 6;
@@ -97,24 +103,30 @@ function play(p, team) {
   if (p.cls === 'warrior') {
     const hurt = hit.filter((o) => o !== p && share(o) < 0.7 && share(o) < share(p));
     if (knows('challenge') && hurt.length) say('challenge');
+    if (knows('shield-wall') && !(e.wall > 0) && p.ch.stamina >= 8 && hit.some((o) => [...o.player.fight.foes.values()].includes(0))) say('wall');
     if (!(e.stance > 0) && hit.includes(p)) say('stance');
     if (knows('second-wind') && !f.windUsed && share(p) < 0.5) say('wind'); else say('heavy');
   } else if (p.cls === 'holy warrior') {
     const o = hit.find((x) => x !== p && !(x.player.effects && x.player.effects.guard));
+    if (knows('bear-the-wound') && worst !== p && share(worst) < PLAY.bearAt && share(p) > PLAY.bearMe) say(`cast bear ${worst.name}`);
+    if (knows('verdict') && f.target && f.target.target === p.player && !(f.target.effects && f.target.effects.verdict) && p.ch.power >= PLAY.verdictKeep) say('cast verdict');
     if (knows('guard') && o && share(p) > 0.4) say(`guard ${o.name}`);
     if (share(p) < 0.4 && p.ch.power >= 4) say('cast mend'); else { say('heavy'); if (knows('oath-strike')) say('cast oath'); }
   } else if (p.cls === 'priest') {
     if (!(e.inspire > 0) && p.ch.power > 30) say('cast inspiration');
     if (knows('bear-the-wound') && worst !== p && share(worst) < PLAY.bearAt && share(p) > PLAY.bearMe) { say(`cast bear ${worst.name}`); if (PLAY.bearOnly) return; }
+    if (knows('healing-circle') && p.ch.power >= 14 && up.filter((o) => share(o) < PLAY.circleAt).length >= 2) { say('cast circle'); return; }
     if (share(worst) < 0.6) say(worst === p ? 'cast mend' : `cast mend ${worst.name}`);
     else if (hit[0] && !(hit[0].player.effects || {}).renew && share(hit[0]) < 0.9) say(`cast renewal ${hit[0].name}`);
   } else if (p.cls === 'mage') {
     spent.mageRounds++; if (p.ch.power < 4) spent.dry++;
+    const pane = knows('ward') && p.ch.power >= 10 && hit.find((o) => share(o) < PLAY.wardAt && !o.player.fight.ward);
+    if (pane) { say(pane === p ? 'cast ward' : `cast ward ${pane.name}`); return; }
     const lone = knows('chain-lightning') && f.foes.size === 1;
     const far = f.target && f.foes.get(f.target) > 0;
     say(far && !(f.target.effects && f.target.effects.frost > 0) && !f.simFrost ? ((f.simFrost = true), 'cast frost') : lone && p.ch.power >= PLAY.chainKeep ? 'cast chain' : 'cast firebolt');
   }
-  else if (p.cls === 'scout') { if (!(f.target && f.target.effects && f.target.effects.mark)) say('mark'); say('aim'); if (!f.pinUsed) say('pin'); if (!f.quickUsed) say('quickshot'); } else { say('precise'); if (knows('vanish') && !f.vanishUsed && hit.includes(p) && f.foes.get(f.target) === 0) say('vanish'); }
+  else if (p.cls === 'scout') { if (!(f.target && f.target.effects && f.target.effects.mark)) say('mark'); say('aim'); if (!f.pinUsed) say('pin'); if (!f.quickUsed) say('quickshot'); } else { say('precise'); if (knows('hamstring') && f.target && !(f.hamTried && f.hamTried.has(f.target))) say('hamstring'); if (knows('vanish') && !f.vanishUsed && hit.includes(p) && f.foes.get(f.target) === 0) say('vanish'); }
 }
 function fightOnce(team, foes, without) {
   for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
@@ -123,7 +135,7 @@ function fightOnce(team, foes, without) {
   for (const p of team) ready(p, without);
   const ms = foes.map((id) => combat.spawn(`sim/${id}`, YARD));
   // The foes start on different players where there's more than one.
-  team.forEach((p, i) => { for (let k = 0; k < ms.length; k++) combat.engage(p.player, ms[(i + k) % ms.length], 2); });
+  team.forEach((p, i) => { for (let k = 0; k < ms.length; k++) combat.engage(p.player, ms[(i + k) % ms.length], /duo|trio/.test(foes[0]) ? 1 : 2); });
   for (const p of team) p.player.fight.roundIn = 4;
   let rounds = 0;
   while (rounds++ < 200 && ms.some((m) => combat.monsters.has(m)) && team.some((p) => p.player.fight)) {
@@ -177,6 +189,41 @@ if (SIXTY) {
   }
   console.log('\nThe rest:');
   for (const t of [['warrior', 'scout'], ...Object.keys(WEAPON).map((c) => [c])]) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, ['maw'], null)}`);
+  fs.rmSync(dataDir, { recursive: true, force: true });
+  process.exit(0);
+}
+if (SEVENTY) {
+  const boss = [['warrior', 'priest'], ['warrior', 'mage'], ['holy warrior', 'rogue'], ['scout', 'mage'], ['warrior', 'scout'], ['rogue', 'priest'],
+    ['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'rogue', 'scout'], ['warrior', 'mage', 'scout'], ['holy warrior', 'mage', 'priest']];
+  const SKILL = { 'shield-wall': 'warrior', hamstring: 'rogue', snare: 'scout', ward: 'mage', 'healing-circle': 'priest', verdict: 'holy warrior', 'bear-the-wound': 'holy warrior' };
+  const only = ARGS[2];
+  if (process.argv.includes('--play')) { // Healing circle in bigger fights, and Verdict kept for later
+    const tryOut = (t, foes, skill, play) => { Object.assign(PLAY, { circleAt: 0.7, verdictKeep: 14 }, play); return line(t, foes, skill); };
+    for (const [t, foes] of [[['warrior', 'rogue', 'scout', 'priest'], ['maw', 'foe', 'foe', 'foe']], [['warrior', 'rogue', 'mage', 'priest'], ['hard', 'hard', 'hard', 'hard', 'hard', 'hard']], [['warrior', 'holy warrior', 'rogue', 'scout', 'priest'], ['maw', 'maw']], [['rogue', 'scout', 'priest'], ['foe', 'foe', 'foe', 'foe', 'foe']]]) {
+      console.log(`\n${t.join(' + ')} against ${foes.join(', ')}:`);
+      console.log(`  no circle ${tryOut(t, foes, 'healing-circle', {})}`);
+      for (const c of [0.8, 0.7, 0.5]) console.log(`  circle when two are under ${100 * c}%: ${tryOut(t, foes, null, { circleAt: c })}`);
+    }
+    for (const [t, foes] of [[['holy warrior'], ['hard']], [['holy warrior'], ['foe']], [['holy warrior', 'rogue'], ['maw']]]) {
+      console.log(`\n${t.join(' + ')} against ${foes.join(', ')}:`);
+      console.log(`  no Verdict ${tryOut(t, foes, 'verdict', {})}`);
+      for (const k of [8, 14, 24]) console.log(`  Verdict while over ${k} Power: ${tryOut(t, foes, null, { verdictKeep: k })}`);
+    }
+    fs.rmSync(dataDir, { recursive: true, force: true });
+    process.exit(0);
+  }
+  for (const [skill, who] of Object.entries(SKILL)) {
+    if (only && only !== skill) continue;
+    HOLY_GOD = skill === 'bear-the-wound' ? 'ilomadar' : 'praxas';
+    for (const [what, foes] of [['the Coiled Saint', ['maw']], ['three of your level', ['foe', 'foe', 'foe']], ['two, 9 below, on sight', ['duo', 'duo']], ['three, 14 below, on sight', ['trio', 'trio', 'trio']], ['one, 3 above', ['hard']]]) {
+      console.log(`\n${skill}, ${what}:`);
+      const teams = /below|above/.test(what) ? [[who]] : boss.filter((t) => t.includes(who) && !(skill === 'bear-the-wound' && t.includes('priest')));
+      for (const t of teams) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, foes, skill)} -> ${line(t, foes, null)}`);
+    }
+  }
+  HOLY_GOD = 'praxas';
+  console.log('\nAlone, the Coiled Saint:');
+  for (const c of Object.keys(WEAPON)) console.log(`  ${c.padEnd(34)} ${line([c], ['maw'], null)}`);
   fs.rmSync(dataDir, { recursive: true, force: true });
   process.exit(0);
 }

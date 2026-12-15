@@ -62,11 +62,17 @@ const SKILLS = {
   'steady-hand': { name: 'Steady hand', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'Your ranged attacks do 3 more damage, and 1 more every 10 levels after 55.' },
   'chain-lightning': { name: 'Chain lightning', pool: 'power', amount: 9, verb: 'chain', timing: 'long', effect: '5-12 lightning damage plus your Intellect bonus, and half as much to up to two other foes fighting you. Double against monsters weak to lightning; nothing against those that resist it. Costly: best against one strong foe in a short fight, as Firebolt goes further on the same Power and Thunderclap does more to a group. Reaches far; takes the round to cast.' },
   'oath-strike': { name: 'Oath strike', pool: 'power', amount: 6, verb: 'oath', timing: 'next', effect: 'Your next blow that lands also does your Spirit bonus twice over, and half as much again to the undead. A miss doesn\'t use it up.' },
+  // The level 65 skills (design/below-draft.md, section 8; approved 15 December 2026).
+  'shield-wall': { name: 'Shield wall', pool: 'stamina', amount: 8, verb: 'wall', timing: 'free', effect: 'For 4 rounds, you and each friend fighting beside you take 3 less from every blow. Needs a shield. Doesn\'t use your round.' },
+  hamstring: { name: 'Hamstring', pool: 'stamina', amount: 5, verb: 'hamstring', timing: 'next', effect: 'Your next melee hit also slows the target: it acts only every other round for 4 rounds, unless it shrugs it off. One try on each foe.' },
+  snare: { name: 'Snare', pool: 'stamina', amount: 6, verb: 'snare', timing: 'command', effect: 'Set it before a fight, and it stays ready until a fight springs it. In that fight each foe that closes to melee with you is held for 3 rounds, once, unless it shrugs it off. It works when you are attacked on sight too.' },
+  ward: { name: 'Ward', pool: 'power', amount: 10, verb: 'ward', timing: 'action', effect: 'Soaks the next damage from blows, up to half your level, on you or a player here who is fighting: "cast ward" or "cast ward <name>". Takes your round; it ends with the fight. Best against a crowd or for a friend: against one strong foe, a damage spell does more.' },
+  'healing-circle': { name: 'Healing circle', pool: 'power', amount: 14, verb: 'circle', timing: 'long', effect: 'A Mend for you and everyone fighting beside you. Takes the round to cast.' },
   // The gods' gifts.
   endure: { name: 'Endure', pool: 'power', amount: 4, verb: 'endure', timing: 'action', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
   kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit (double against monsters weak to fire, none against those that resist it). Doesn\'t use your round.' },
   rebuke: { name: 'Rebuke', pool: 'power', amount: 4, verb: 'rebuke', timing: 'action', effect: 'Your target is -10% to hit and does 2 less damage for 5 rounds. Instant.' },
-  // The gods' second gifts (priests, level 55; they don't use the round, the user's pick, 15 December 2026).
+  // The gods' second gifts (priests at 55, holy warriors at 65; they don't use the round, the user's pick, 15 December 2026).
   'bear-the-wound': { name: 'Bear the wound', pool: 'power', amount: 8, verb: 'bear', timing: 'command', effect: 'Take up to 30 Hits of harm from a player here onto yourself, and lose only half of it: "cast bear <name>". It never takes you below 1 Hit. Doesn\'t use your round; once a round.' },
   forgefire: { name: 'Forgefire', pool: 'power', amount: 8, verb: 'forgefire', timing: 'free', effect: 'For 5 rounds, whatever strikes you is set alight and burns for 3 rounds (double against monsters weak to fire, none against those that resist it). Doesn\'t use your round.' },
   verdict: { name: 'Verdict', pool: 'power', amount: 8, verb: 'verdict', timing: 'free', effect: 'For 5 rounds, your target suffers a quarter of the damage it does to you. Doesn\'t use your round.' },
@@ -78,41 +84,41 @@ for (const s of Object.values(SKILLS)) s.cost = s.pool ? `${s.amount} ${s.pool =
 // Intellect, divine = Power from Spirit, holy = Stamina plus a small
 // Spirit Power pool), whether it serves a god, and its skills by level.
 // "gift" stands for the god's signature spell, "second-gift" for the one
-// priests learn at 55.
+// priests learn at 55 and holy warriors at 65.
 const CLASSES = {
   warrior: {
     name: 'warrior', trainer: 'Dobran Hammerfall', caster: null, god: false,
-    skills: [[5, 'heavy-blow'], [5, 'shield-bash'], [15, 'two-weapons'], [25, 'cleave'], [35, 'iron-stance'], [45, 'challenge'], [55, 'second-wind']],
+    skills: [[5, 'heavy-blow'], [5, 'shield-bash'], [15, 'two-weapons'], [25, 'cleave'], [35, 'iron-stance'], [45, 'challenge'], [55, 'second-wind'], [65, 'shield-wall']],
     welcome: 'Dobran Hammerfall claps you on the shoulder hard enough to hurt. "Good! Another one for the wall. Heavy blows and a shield in their teeth: that\'s the start of it."',
     trainerDescription: 'A retired dwarf gate guard with a bad knee, a loud voice and a shield dented in a dozen places. Dobran leans on a blunted sword like a walking stick, and watches your feet more than your blade.',
   },
   rogue: {
     name: 'rogue', trainer: 'Lida Sokol', caster: null, god: false,
-    skills: [[5, 'two-weapons'], [5, 'hide'], [15, 'dirty-trick'], [15, 'use-poison'], [25, 'evade'], [35, 'precise-strike'], [45, 'deep-cut'], [55, 'vanish']],
+    skills: [[5, 'two-weapons'], [5, 'hide'], [15, 'dirty-trick'], [15, 'use-poison'], [25, 'evade'], [35, 'precise-strike'], [45, 'deep-cut'], [55, 'vanish'], [65, 'hamstring']],
     welcome: 'Lida Sokol looks you over like a lock worth picking. "You\'ll do. Two blades, and learn to be where nobody\'s looking."',
     trainerDescription: 'A quiet human locksmith with a jeweler\'s loupe on a cord and a ring of picks at her belt. Lida never seems surprised to see anyone, even when the door was locked.',
   },
   scout: {
     name: 'scout', trainer: 'Urza Two-Rivers', caster: null, god: false,
-    skills: [[5, 'aimed-shot'], [5, 'hide'], [15, 'two-weapons'], [25, 'quick-shot'], [25, 'use-poison'], [35, 'mark-prey'], [45, 'pinning-shot'], [55, 'steady-hand']],
+    skills: [[5, 'aimed-shot'], [5, 'hide'], [15, 'two-weapons'], [25, 'quick-shot'], [25, 'use-poison'], [35, 'mark-prey'], [45, 'pinning-shot'], [55, 'steady-hand'], [65, 'snare']],
     welcome: 'Urza Two-Rivers nods once. "The tundra will try to kill you. Shoot first, and aim. I\'ll teach you the rest when you\'ve earned it."',
     trainerDescription: 'A rangy half-orc with a weathered face and two blue lines tattooed down one cheek, one for each river of a western tribe\'s home. Urza wears tundra furs even in the city, and has a bowstring always half-restrung.',
   },
   mage: {
     name: 'mage', trainer: 'Velimir Orlov', caster: 'arcane', god: false,
-    skills: [[5, 'firebolt'], [5, 'frost-dart'], [5, 'mage-armour'], [15, 'frost-grip'], [15, 'slow'], [25, 'thunderclap'], [30, 'haste'], [35, 'blink'], [45, 'arcane-focus'], [55, 'chain-lightning']],
+    skills: [[5, 'firebolt'], [5, 'frost-dart'], [5, 'mage-armour'], [15, 'frost-grip'], [15, 'slow'], [25, 'thunderclap'], [30, 'haste'], [35, 'blink'], [45, 'arcane-focus'], [55, 'chain-lightning'], [65, 'ward']],
     welcome: 'Velimir Orlov shoos two apprentices aside to shake your hand. "Fire first, then armour. The rest is practice, and paying me."',
     trainerDescription: 'A thin, harried human in a robe singed at the cuffs, with two tired apprentices and a lot to say about the price of candles. Velimir talks about magic like any other trade: with chalk, figures and a scowl.',
   },
   priest: {
     name: 'priest', trainer: 'Sister Hester', caster: 'divine', god: true,
-    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [15, 'cleanse'], [15, 'hold-person'], [25, 'smite'], [35, 'hold-monster'], [45, 'renewal'], [55, 'second-gift']],
+    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [15, 'cleanse'], [15, 'hold-person'], [25, 'smite'], [35, 'hold-monster'], [45, 'renewal'], [55, 'second-gift'], [65, 'healing-circle']],
     welcome: 'Sister Hester takes both your hands. "Then you\'ll heal, and bless, and suffer with the rest of us. Go gently."',
     trainerDescription: 'A gentle human woman in plain gray robes, with tired eyes and steady hands. Sister Hester moves between the pallets without hurrying, and always knows which patient needs her next.',
   },
   'holy warrior': {
     name: 'holy warrior', trainer: 'Mirko Dalan', caster: 'holy', god: true,
-    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [25, 'cleanse'], [25, 'hold-person'], [35, 'blessing'], [45, 'guard'], [55, 'oath-strike']],
+    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [25, 'cleanse'], [25, 'hold-person'], [35, 'blessing'], [45, 'guard'], [55, 'oath-strike'], [65, 'second-gift']],
     welcome: 'Mirko Dalan rests a hand on a sword hilt. "Then swear, and mean it. A blade in one hand and your god in the other."',
     trainerDescription: 'A tall human in plain mail with the scale of Praxas worked on his breastplate and a sword worn plain and sharp. Mirko speaks as if every word were an oath, and keeps every one.',
   },
@@ -131,8 +137,8 @@ const GODS = {
 // Level 5 skills come free on joining. (1 gold tower = 100 bits.)
 // Level 30 (Haste, the only skill there): 900 bits, the user's pick, 29
 // November 2026. Level 45: 1,800 (design/northern-sea-draft.md).
-// Level 55: 2,500 (design/deep-ice-draft.md).
-const PRICES = { 5: 0, 15: 200, 25: 600, 30: 900, 35: 1200, 45: 1800, 55: 2500 };
+// Level 55: 2,500 (design/deep-ice-draft.md). Level 65: 3,300 (design/below-draft.md).
+const PRICES = { 5: 0, 15: 200, 25: 600, 30: 900, 35: 1200, 45: 1800, 55: 2500, 65: 3300 };
 
 const JOIN_LEVEL = 5;
 

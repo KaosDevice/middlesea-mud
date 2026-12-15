@@ -29,18 +29,20 @@ const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
 // 50 rounds, 5 minutes out of a fight (the mage fix, 28 November 2026).
 const ROUNDS = {
   bless: 5, armour: 50, inspire: 5, stance: 5, evade: 3, kindle: 5, endure: 5,
-  trick: 3, rebuke: 5, frost: 2, mark: 5, pinned: R.PINNED.rounds, forge: R.FORGEFIRE.rounds,
+  trick: 3, rebuke: 5, frost: 2, mark: 5, pinned: R.PINNED.rounds, forge: R.FORGEFIRE.rounds, wall: R.SHIELD_WALL.rounds,
 };
 // Sim: Blessing and Mage Armour are cast on your turn and the round they
 // are cast in doesn't count, so they are set one higher.
 const SET_ON_TURN = { bless: 1, armour: 1 };
 // Words for "on me", and the moves and spells that work on you.
 const SELF_WORDS = ['self', 'me', 'myself'];
-const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal', 'second-wind', 'vanish', 'forgefire'];
+const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal', 'second-wind', 'vanish', 'forgefire', 'shield-wall', 'ward', 'healing-circle'];
 // Spells that can be cast on another player here too (the user's pick, 15
 // December 2026, "Yes, from level 5").
-const ON_FRIENDS = ['mend', 'blessing', 'renewal'];
+const ON_FRIENDS = ['mend', 'blessing', 'renewal', 'ward'];
 // Moves for once a fight, and where the fight remembers them.
+// Others that only make sense in the middle of a fight.
+const IN_FIGHT = ['second-wind', 'vanish', 'ward', 'healing-circle'];
 const ONCE = { 'second-wind': 'windUsed', vanish: 'vanishUsed' };
 // Spells a hasted player casts again on their second turn (the second
 // piece): the damage spells and Mend.
@@ -107,7 +109,8 @@ class Skills {
     if (id === 'guard') return this.guard(player, targetWord);
     if (id === 'challenge') return this.challenge(player);
     if (id === 'bear-the-wound') return this.bear(player, targetWord);
-    if (ONCE[id] && !combat.inFight(player)) return player.send(`${skill.name} is for the middle of a fight.`);
+    if (id === 'snare') return this.snare(player);
+    if (IN_FIGHT.includes(id) && !combat.inFight(player)) return player.send(`${skill.name} is for the middle of a fight.`);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
     if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters
@@ -147,6 +150,7 @@ class Skills {
   // says enough.
   // friend: the player a Mend or Blessing is for, if not yourself.
   ready(player, f, id, target, quiet, friend = null) {
+    const { combat } = this;
     const skill = SKILLS[id];
     const say = (text) => { if (!quiet) player.send(text); };
     if (skill.timing === 'free') return this.free(player, f, id);
@@ -155,6 +159,8 @@ class Skills {
     if (ONCE[id] && f[ONCE[id]]) return player.send(`You have already used ${skill.name} in this fight.`);
     if (id === 'second-wind' && this.unhurt(player)) return player.send('You aren\'t hurt.');
     if (id === 'vanish' && f.opening) return player.send('You are already out of sight. Strike!');
+    if (id === 'hamstring' && f.target && this.hamTried(player, f.target)) return player.send(`You have already tried to hamstring ${the(f.target.name)}.`);
+    if (id === 'ward' && friend && !combat.inFight(friend)) return player.send(`${friend.character.name} isn't fighting anyone.`);
     if (skill.timing === 'next') {
       f.next = f.next || {};
       f.next[id] = true;
@@ -405,6 +411,104 @@ class Skills {
     }
   }
 
+  // ---------- The level 65 skills (design/below-draft.md, section 8) ----------
+
+  // "wall": you and every friend fighting beside you now.
+  shieldWall(player) {
+    const { name } = player.character;
+    const friends = this.friendsOf(player);
+    const words = `(Shield wall: ${R.SHIELD_WALL.less} less from every blow, ${R.SHIELD_WALL.rounds} rounds.)`;
+    for (const p of [player, ...friends]) this.effects(p).wall = ROUNDS.wall;
+    player.send(`You set your shield${friends.length ? ' and call the others in behind it' : ''}. ${words}`);
+    for (const p of friends) p.send(`${name} calls you in behind a shield. ${words}`);
+  }
+
+  hamTried(player, m) {
+    return Boolean(player.fight && player.fight.hamTried && player.fight.hamTried.has(m));
+  }
+
+  // A melee blow landed with Hamstring readied. It stays readied for another
+  // foe if this one has been tried, or is slowed already.
+  hamstring(player, m) {
+    const ch = player.character;
+    const f = player.fight;
+    const skill = SKILLS.hamstring;
+    if (this.hamTried(player, m) || (m.effects && m.effects.slowed)) return;
+    delete f.next.hamstring;
+    if (!this.canPay(ch, skill)) { player.send(this.short(ch, skill)); return; }
+    this.pay(ch, skill);
+    (f.hamTried = f.hamTried || new Set()).add(m);
+    if (this.combat.fumbles.pct(R.monsterSave(m.level, ch.level, m.kind === 'named'))) {
+      player.send(`You cut low, but ${this.combat.name(m)} keeps its feet.`);
+      return;
+    }
+    this.monsterEffects(m).slowed = { acts: false, rounds: R.HAMSTRING.rounds };
+    player.send(`You cut low, and ${this.combat.name(m)} staggers. (Hamstring: it acts only every other round, ${R.HAMSTRING.rounds} rounds.)`);
+  }
+
+  // "snare": set before a fight; kept on the character until one springs it.
+  snare(player) {
+    const ch = player.character;
+    const skill = SKILLS.snare;
+    if (this.combat.inFight(player)) return player.send('There\'s no time to set a snare now. (Set it before a fight.)');
+    if (ch.snareSet) return player.send('You already have a snare ready.');
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    this.pay(ch, skill);
+    ch.snareSet = true;
+    player.send('You knot a snare and keep it ready to throw down. (Snare: in your next fight, each foe that reaches you may be caught.)');
+    this.game.sendStatus(player);
+    return this.game.save(player);
+  }
+
+  // A foe has just closed to melee with this player.
+  springSnare(player, m) {
+    const ch = player.character;
+    const f = player.fight;
+    if (ch.snareSet) { f.snared = new Set(); delete ch.snareSet; }
+    if (!f.snared || f.snared.has(m)) return;
+    f.snared.add(m);
+    if (this.combat.fumbles.pct(R.monsterSave(m.level, ch.level, m.kind === 'named'))) {
+      player.send(`${this.combat.name(m, true)} tears through your snare.`);
+      return;
+    }
+    const e = this.monsterEffects(m);
+    e.held = R.SNARE.rounds + 1; // this round doesn't count
+    e.heldBy = 'snare';
+    player.send(`Your snare catches ${this.combat.name(m)}! (It can't attack for ${R.SNARE.rounds} rounds.)`);
+  }
+
+  // Ward: a blow of dmg lands on a warded player; what's left for them.
+  soaks(player, dmg, name) {
+    const { ward } = player.fight;
+    const soaked = Math.min(ward.left, dmg);
+    ward.left -= soaked;
+    this.combat.sharing.healed(ward.by, player, soaked); // as a healer, they share the kill
+    const num = player.character.numbers ? ` (${soaked})` : '';
+    player.send(soaked < dmg ? `Your ward takes part of ${name.replace(/^The /, 'the ')}'s blow.${num}` : `${name}'s blow breaks on your ward.${num}`);
+    if (ward.left <= 0) {
+      player.fight.ward = null;
+      player.send('(Your ward is gone.)');
+    }
+    return dmg - soaked;
+  }
+
+  // Healing circle: a Mend for each of those who were beside you.
+  circleLands(player, circle) {
+    const ch = player.character;
+    player.send('Your Healing circle opens around you.');
+    for (const p of circle) {
+      if (p !== player && (!this.isHere(player, p) || p.character.hits < 0)) continue;
+      const healed = this.heal(p, ch);
+      const hits = `${healed} Hit${healed === 1 ? '' : 's'}`;
+      if (p === player) { player.send(`It heals you for ${hits}.`); continue; }
+      this.combat.sharing.healed(player, p, healed); // a healer shares the kill
+      player.send(`It heals ${p.character.name} for ${hits}.`);
+      p.send(`${ch.name}'s Healing circle heals you for ${hits}.`);
+      this.game.save(p);
+      this.game.sendStatus(p);
+    }
+  }
+
   // Renewal: this round's healing.
   renew(player) {
     const r = player.effects.renew;
@@ -551,11 +655,13 @@ class Skills {
     const e = this.effects(player);
     const t = f.target && f.foes.has(f.target) ? f.target : null;
     if ((id === 'mark-prey' || id === 'verdict') && !t) return player.send('You need a target.');
+    if (id === 'shield-wall' && !this.game.inventory.shieldBonus(ch)) return player.send('You need a shield for a shield wall.');
     this.pay(ch, skill);
     if (this.misfired(player, skill)) return undefined;
     if (id === 'iron-stance') { e.stance = ROUNDS.stance; return player.send('You plant your feet and set your guard. (Iron stance, 5 rounds.)'); }
     if (id === 'divine-inspiration') { e.inspire = ROUNDS.inspire; return player.send('Divine strength fills your arms. (Divine Inspiration, 5 rounds.)'); }
     if (id === 'kindle') return this.applySelf(player, 'kindle');
+    if (id === 'shield-wall') return this.shieldWall(player);
     if (id === 'forgefire') { e.forge = ROUNDS.forge; return player.send(`The fire of Krakatal's forge wraps itself round you. (Forgefire: whatever strikes you burns, ${ROUNDS.forge} rounds.)`); }
     if (id === 'verdict') {
       this.monsterEffects(t).verdict = { by: player, rounds: R.VERDICT.rounds };
@@ -588,6 +694,11 @@ class Skills {
       const heal = R.renewalHeals(effectiveStats(by.character).spi);
       e.renew = { by, heal, rounds: R.RENEWAL.rounds };
       return player.send(`Warmth spreads through you. (Renewal: ${heal} Hits a round, ${R.RENEWAL.rounds} rounds.)`);
+    }
+    if (id === 'ward') {
+      const soak = R.wardSoaks(by.character.level);
+      player.fight.ward = { by, left: Math.max(soak, player.fight.ward ? player.fight.ward.left : 0) };
+      return player.send(`A pane of hard light turns slowly around you. (Ward: soaks the next ${player.fight.ward.left} damage from blows.)`);
     }
     if (id === 'endure') {
       e.endure = ROUNDS.endure;
@@ -697,7 +808,7 @@ class Skills {
       case 'slow': {
         if (!t) return false;
         const me = this.monsterEffects(t);
-        if (me.slowed) { player.send(`${cap(the(t.name))} is already slowed.`); return false; }
+        if (me.slowed && !me.slowed.rounds) { player.send(`${cap(the(t.name))} is already slowed.`); return false; }
         this.pay(ch, skill);
         if (this.misfired(player, skill)) return true;
         if (combat.fumbles.pct(R.monsterSave(t.level, ch.level, t.kind === 'named'))) {
@@ -738,6 +849,7 @@ class Skills {
           return true;
         }
         this.monsterEffects(t).held = R.HOLD.rounds;
+        t.effects.heldBy = 'hold';
         const god = GODS[ch.god] ? `You call on ${GODS[ch.god].name}, and ` : '';
         player.send(`${god}${god ? combat.name(t) : combat.name(t, true)} freezes in place! (${spell.name}: it can't move or attack for ${R.HOLD.rounds} rounds.)`);
         return true;
@@ -750,6 +862,9 @@ class Skills {
         if (!this.misfired(player, skill)) this.cleanseLands(player, tp);
         return true;
       }
+      case 'ward':
+        if (q.player && !combat.inFight(q.player)) { player.send(`${q.player.character.name} isn't fighting any more.`); return false; }
+      // falls through
       case 'mage-armour':
       case 'blessing':
       case 'renewal':
@@ -771,6 +886,12 @@ class Skills {
         if (q.id === 'smite' && band > 1) { player.send(`${cap(the(t.name))} is too far away to smite.`); return false; }
         this.pay(ch, skill);
         this.startCasting(f, { id: q.id, target: t });
+        player.send(`You begin to cast ${skill.name}...`);
+        return true;
+      case 'healing-circle':
+        this.pay(ch, skill);
+        // Who is beside you now: the foe may be dead when it lands.
+        this.startCasting(f, { id: q.id, target: null, circle: [player, ...this.friendsOf(player)] });
         player.send(`You begin to cast ${skill.name}...`);
         return true;
       case 'thunderclap':
@@ -830,6 +951,7 @@ class Skills {
   landCast(player, f, c) {
     const name = SKILLS[c.id].name;
     if (this.misfired(player, SKILLS[c.id])) return; // the Power was spent when casting began
+    if (c.id === 'healing-circle') return this.circleLands(player, c.circle);
     if (c.id === 'mend' && c.player) {
       if (!this.isHere(player, c.player)) return player.send(`${c.player.character.name} isn't here any more. Your ${name} comes to nothing.`);
       return this.friendLands(player, c.player, 'mend');
@@ -881,7 +1003,7 @@ class Skills {
   // monsters fighting them.
   tickRound(player) {
     const e = this.effects(player);
-    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'haste', 'forge']) {
+    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'haste', 'forge', 'wall']) {
       if (!(e[k] > 0)) continue;
       e[k]--;
       // Mage Armour warns 3 rounds before it ends, and both lines are
@@ -904,7 +1026,11 @@ class Skills {
         if (m.challenge && m.challenge.by === player && --m.challenge.rounds <= 0) this.challengeEnds(player, m);
         if (!m.effects) continue;
         for (const k of ['trick', 'rebuke', 'frost', 'pinned']) if (m.effects[k] > 0) m.effects[k]--;
-        if (m.effects.held > 0 && --m.effects.held === 0 && this.combat.monsters.has(m)) player.send(`${this.combat.name(m, true)} breaks free of the hold.`);
+        if (m.effects.held > 0 && --m.effects.held === 0 && this.combat.monsters.has(m)) player.send(`${this.combat.name(m, true)} breaks free of the ${m.effects.heldBy || 'hold'}.`);
+        if (m.effects.slowed && m.effects.slowed.rounds && --m.effects.slowed.rounds <= 0) { // a Hamstring
+          m.effects.slowed = null;
+          if (this.combat.monsters.has(m)) player.send(`${this.combat.name(m, true)} finds its feet again.`);
+        }
         if (m.effects.mark && m.effects.mark.by === player && --m.effects.mark.rounds <= 0) m.effects.mark = null;
       }
     }
@@ -921,6 +1047,7 @@ const WEARS_OFF = {
   kindle: 'The flames on your weapon die down.',
   endure: 'Ilomadar\'s patience leaves you.',
   haste: 'You come back up to speed.',
+  wall: 'The shield wall breaks up.',
   forge: 'The forge fire around you dies down.',
 };
 
