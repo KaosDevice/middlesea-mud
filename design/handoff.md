@@ -38,8 +38,9 @@ packages.
   approved and built: unique items, giving, shared kills, and healers
   sharing in kills. Classes from 40 to 100
   (`design/classes-to-100-draft.md`) are approved; Mend and Blessing on
-  friends are built. **Next: the draft for levels 40 to 50** (region,
-  monsters, gear tiers 45 and 50, the level 45 skills, simulator runs).
+  friends are built. Levels 40 to 50 (`design/northern-sea-draft.md`,
+  notes 7.10) are approved. **Half A, the rules, is built. Next: half B,
+  the region** (section 11 of the draft).
   The area map is `design/world-map.html`.
 - **The user is walking around the game and reporting what they find.**
   Each report goes in `design/playtest-list.md`; nothing on it is
@@ -137,6 +138,7 @@ there too.
 - Giving items and money to another player (`test/giving.test.js`)
 - Shared kills: experience, coins and items split between those who hurt it (`test/shared-kills.test.js`)
 - Mend and Blessing on other players (`test/heal-friends.test.js`)
+- Levels 40 to 50, half A: cap 50, gear tiers 45 and 50, the level 45 skills (`test/level-45.test.js`)
 
 ## Known gaps and open items
 
@@ -416,7 +418,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 670
+- `test/`: one file per step or piece (named in its index line above), 686
   tests in 73 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
@@ -435,7 +437,9 @@ there too.
     simulator (its own defaults are the numbers before the balance).
   - `node sim/mage-fixes.js` measures the mage fix against the numbers
     before it; `node sim/beast-wastes.js` measures the beast wastes
-    (`--before-mage-fix` for the old mage).
+    (`--before-mage-fix` for the old mage); `node sim/northern-sea.js`
+    levels 40 to 50; `node sim/group-skills.js` plays group fights on the
+    game's own code (Challenge, Guard, Grandmother Maw).
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
     measures hiding; `node sim/effects.js` measures weapon effects;
     `node sim/gear.js` and `gear-tables.js` the gear list; `near-tundra.js`

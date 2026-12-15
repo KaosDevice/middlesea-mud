@@ -46,7 +46,7 @@ function world({ level = 20, at = 'west-square/broznez-smithy', className = null
 
 test('the gear file and shop lists are up to date (if not: npm run make-gear)', () => {
   assert.equal(gear.upToDate(), true, 'Run: npm run make-gear');
-  assert.equal(gear.items().length, 8 * (12 + 20 + 3));
+  assert.equal(gear.items().length, 10 * (12 + 20 + 3));
 });
 
 test('the approved numbers: armour totals by weight, weapon damage, prices', () => {
@@ -139,7 +139,8 @@ test('drops: the chance per tier, nothing below level 5, and what a drop is', ()
   assert.equal(c.dropChance(10, 'ordinary').toFixed(1), '8.3');
   assert.equal(c.dropChance(20, 'ordinary').toFixed(1), '4.9');
   assert.equal(c.dropChance(30, 'ordinary').toFixed(1), '3.5');
-  assert.equal(c.dropChance(40, 'ordinary').toFixed(1), '2.7');
+  assert.equal(c.dropChance(40, 'ordinary').toFixed(1), '2.8', '85 kills a level from 40');
+  assert.equal(c.dropChance(50, 'ordinary').toFixed(1), '2.8');
   assert.equal(c.dropChance(20, 'tough').toFixed(1), (3 * c.dropChance(20, 'ordinary')).toFixed(1));
   const rat = c.spawn('proving-ground/rat', 'proving-ground/yard');
   w.dice.chances.length = 0;

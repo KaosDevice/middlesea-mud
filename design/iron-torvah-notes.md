@@ -2478,3 +2478,37 @@ The user played the start zone and reported, in their words:
   round on someone who is fighting.
 - How healers share in kills (`design/sharing-draft.md`, section 7): the
   user: "Yes, build it". Built the same day.
+
+### 7.10 Levels 40 to 50 (15 December 2026)
+
+- The user: "draft levels 40 to 50". Already settled: the growth rules and
+  the level 45 skills (`design/classes-to-100-draft.md`); the cap rises to
+  50 with this step.
+- What the notes and the World Bible say lies further out: the deep ice,
+  "on land beyond the tundra, and beyond a northern sea", with "something
+  strange" in it that the tribes talk about (3.1, 2.5); the beast wastes
+  spreading north and east towards the Empire, with Vorrhak and the Empire
+  war left for later (3.5); a sewer dungeon under the city (the user's
+  idea, held); the hidden city, left out of the first version.
+- The user's picks (15 December 2026):
+  - **Region:** "The northern sea": past the tundra to the frozen sea
+    before the deep ice (sea ice, stranded ships, ice caves, a far
+    shore), ending in sight of the deep ice.
+  - **Size:** "About 25 rooms".
+  - **Players:** "Solo, with one group fight": all of it can be done alone
+    except one optional boss, measured for two or three players.
+  - **Enemy:** "A Black Keep ship": one of its slave-taking ships, frozen
+    in and searching for whatever lies in the deep ice; its crew raid the
+    ice hunters for slaves to dig.
+  - **Way in:** "By sled from the tribe lands", with a tribal guide.
+  - **The secret:** "Signs, no answer": it's real, someone is looking for
+    it, and which way it lies. What it is stays for 50 and up, for the
+    user to decide.
+- The draft: `design/northern-sea-draft.md`, measured with
+  `sim/northern-sea.js`. **Approved** (the user: "Yes, approve it",
+  15 December 2026), asked as "with my three recommendations, so I can
+  start on the first half": Pinning shot once a fight, Arcane focus +15%
+  as approved before, and a new ship, the *Sorrow*.
+- **Half A, the rules, is built** (15 December 2026). Challenge and Guard
+  are measured (section 8 of the draft) and kept as approved. Half B, the
+  region, is next.

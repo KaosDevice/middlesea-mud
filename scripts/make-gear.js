@@ -15,8 +15,8 @@ const GEAR_FILE = path.join(AREAS, 'gear.txt');
 const SHOP_FILE = path.join(AREAS, 'west-square.txt');
 const TRIBE_FILE = path.join(AREAS, 'tribe-lands.txt');
 
-const TIERS = [5, 10, 15, 20, 25, 30, 35, 40];
-const WORD = { 5: 'sturdy', 10: 'fine', 15: 'dwarf-made', 20: 'guild-marked', 25: 'Hammerfall', 30: 'deep-forged', 35: 'star-touched', 40: 'Heart-forged' };
+const TIERS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+const WORD = { 5: 'sturdy', 10: 'fine', 15: 'dwarf-made', 20: 'guild-marked', 25: 'Hammerfall', 30: 'deep-forged', 35: 'star-touched', 40: 'Heart-forged', 45: 'ice-tempered', 50: 'storm-forged' };
 const TIER_TEXT = {
   5: 'Plain, solid work from the lower city\'s forges.',
   10: 'Good work, carefully finished.',
@@ -26,11 +26,15 @@ const TIER_TEXT = {
   30: 'Forged deep under the mountain, dark and heavy.',
   35: 'The metal has a faint glitter, like frost under starlight.',
   40: 'Forged in the heat of the Heart of Fire itself.',
+  45: 'Cooled in meltwater from the northern sea.',
+  50: 'Forged on the far shore during a winter gale.',
 };
 // Coins an hour of hunting at each tier (copper bits), from sim/pace.js:
 // even kills back to back, 2 x level bits a kill. Measured 26 November
 // 2026 with: node -e "...perKill..." (see design/gear-draft.md, section 4).
-const HOUR = { 5: 264, 10: 404, 15: 439, 20: 539, 25: 582, 30: 674, 35: 713, 40: 824 };
+// Tiers 45 and 50: sim/northern-sea.js, 15 December 2026.
+const HOUR = { 5: 264, 10: 404, 15: 439, 20: 539, 25: 582, 30: 674, 35: 713, 40: 824, 45: 870, 50: 910 };
+const a = (w) => (/^[aeiou]/i.test(w) ? `an ${w}` : `a ${w}`);
 const nice = (bits) => (bits < 100 ? Math.max(10, Math.round(bits / 10) * 10) : Math.round(bits / 50) * 50);
 
 // Weapons: [kind, name, keywords, share of an hour (today's level 1 proportions), description]
@@ -109,16 +113,16 @@ function items() {
   for (const T of TIERS) {
     const w = WORD[T];
     for (const [kind, name, kw, share, desc] of WEAPONS) {
-      out.push({ id: `t${T}-${kind}`, T, kind: 'weapon', name: `a ${w} ${name}`, lines: [`kind: weapon`, `weapon: ${kind}`], value: nice(HOUR[T] * share), keywords: `${kw}, ${w.toLowerCase()}`, desc: `${desc} ${TIER_TEXT[T]}`, weapon: kind });
+      out.push({ id: `t${T}-${kind}`, T, kind: 'weapon', name: `${a(w)} ${name}`, lines: [`kind: weapon`, `weapon: ${kind}`], value: nice(HOUR[T] * share), keywords: `${kw}, ${w.toLowerCase()}`, desc: `${desc} ${TIER_TEXT[T]}`, weapon: kind });
     }
     for (const weight of ['heavy', 'medium', 'light', 'cloth']) {
       const ar = split(TOTAL[weight](T));
       for (const [piece, slot, name, kw, desc] of PIECES[weight]) {
-        out.push({ id: `t${T}-${weight}-${piece}`, T, kind: 'armour', weight, name: `a ${w} ${name}`, lines: ['kind: armour', `slot: ${slot}`, `weight: ${weight}`, `armour: ${ar[piece]}`], value: nice(HOUR[T] * WEIGHT_SHARE[weight] * PIECE_SHARE[piece]), keywords: `${kw}, ${w.toLowerCase()}`, desc: `${desc} ${TIER_TEXT[T]}` });
+        out.push({ id: `t${T}-${weight}-${piece}`, T, kind: 'armour', weight, name: `${a(w)} ${name}`, lines: ['kind: armour', `slot: ${slot}`, `weight: ${weight}`, `armour: ${ar[piece]}`], value: nice(HOUR[T] * WEIGHT_SHARE[weight] * PIECE_SHARE[piece]), keywords: `${kw}, ${w.toLowerCase()}`, desc: `${desc} ${TIER_TEXT[T]}` });
       }
     }
     for (const [id, slot, name, kw, desc] of JEWELLERY) {
-      out.push({ id: `t${T}-${id}`, T, kind: 'armour', jewellery: true, name: `a ${w} ${name}`, lines: ['kind: armour', `slot: ${slot}`, 'armour: 0'], value: nice(HOUR[T] * 0.5), keywords: `${kw}, ${w.toLowerCase()}`, desc: `${desc} ${TIER_TEXT[T]}` });
+      out.push({ id: `t${T}-${id}`, T, kind: 'armour', jewellery: true, name: `${a(w)} ${name}`, lines: ['kind: armour', `slot: ${slot}`, 'armour: 0'], value: nice(HOUR[T] * 0.5), keywords: `${kw}, ${w.toLowerCase()}`, desc: `${desc} ${TIER_TEXT[T]}` });
     }
   }
   return out;
@@ -142,7 +146,7 @@ function buildGearFile() {
 }
 
 // Which shop sells what, and stock: tiers 5 and 10 never run out; 15 to
-// 25, 2 of each a day; 30 to 40, 1 a day (the user's "shops run short").
+// 25, 2 of each a day; 30 to 50, 1 a day (the user's "shops run short").
 const stock = (T) => (T <= 10 ? '' : T <= 25 ? ' x2' : ' x1');
 const SHOPS = {
   'broznez-smithy': (it) => (it.kind === 'weapon' && ['dagger', 'sword', 'axe', 'mace', 'spear', 'greataxe', 'maul'].includes(it.weapon))

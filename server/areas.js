@@ -145,6 +145,7 @@
 //                             until the ones before it are dead)
 const fs = require('fs');
 const ITEMS = require('./items');
+const { LEVEL_CAP } = require('./combat-rules');
 const { STATS, LANGUAGES } = require('./ancestries');
 const path = require('path');
 
@@ -177,7 +178,7 @@ const CLASS_IDS = Object.keys(require('./class-data').CLASSES);
 // hunter: may follow you when you flee. gun-shy: may run from firearms.
 // animal: carries no coins. harmless: never hits back (practice dummies).
 // yields: at 0 Hits it gives up instead of dying, leaving no corpse.
-const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy', 'animal', 'harmless', 'yields', 'undead'];
+const MONSTER_FLAGS = ['aggressive', 'fast', 'hunter', 'gun-shy', 'animal', 'harmless', 'yields', 'undead', 'huge'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const AREA_EXT = '.txt';
 
@@ -537,7 +538,7 @@ function parseArea(text, file) {
             const lv = parts[2] && /^levels\s+(\d+)\s*-\s*(\d+)$/.exec(parts[2]);
             const pool = random[2].split(',').map((x) => x.trim()).filter(Boolean);
             if (parts.length !== 3 || !lv || !pool.length || Number(random[1]) < 1) err(n, 'Write random monsters like "monsters: lighthouse-ground | 2 of scaled-crawler, scaled-raider | levels 16-18".');
-            else if (Number(lv[1]) < 1 || Number(lv[2]) > 40 || Number(lv[1]) > Number(lv[2])) err(n, 'Monsters\' levels must run low to high, from 1 to 40, like "levels 16-18".');
+            else if (Number(lv[1]) < 1 || Number(lv[2]) > LEVEL_CAP || Number(lv[1]) > Number(lv[2])) err(n, `Monsters' levels must run low to high, from 1 to ${LEVEL_CAP}, like "levels 16-18".`);
             else adventure.monsters.push({ room: parts[0], count: Number(random[1]), pool, min: Number(lv[1]), max: Number(lv[2]), line: n });
           } else {
             const list = (parts[1] || '').split(',').map((x) => x.trim()).filter(Boolean)
@@ -618,7 +619,7 @@ function parseArea(text, file) {
         // "search: 34": wreckage here can be searched, worth about one
         // level-34 monster's coins (the beast wastes' salvage).
         const lv = Number(value);
-        if (!Number.isInteger(lv) || lv < 1 || lv > 40) err(n, 'Search must be a level from 1 to 40, like "search: 34".');
+        if (!Number.isInteger(lv) || lv < 1 || lv > LEVEL_CAP) err(n, `Search must be a level from 1 to ${LEVEL_CAP}, like "search: 34".`);
         else room.search = lv;
         break;
       }
@@ -629,7 +630,7 @@ function parseArea(text, file) {
         const wd = /^([^|]+)\|\s*levels\s+(\d+)\s*-\s*(\d+)$/.exec(value);
         const kinds = wd ? wd[1].split(',').map((x) => x.trim()).filter(Boolean) : [];
         if (!wd || !kinds.length) err(n, 'Wanders must be monsters, then their levels: "wanders: scaled-crawler, scaled-raider | levels 10-18".');
-        else if (Number(wd[2]) < 1 || Number(wd[3]) > 40 || Number(wd[2]) > Number(wd[3])) err(n, 'Wanders\' levels must run low to high, from 1 to 40, like "levels 10-18".');
+        else if (Number(wd[2]) < 1 || Number(wd[3]) > LEVEL_CAP || Number(wd[2]) > Number(wd[3])) err(n, `Wanders' levels must run low to high, from 1 to ${LEVEL_CAP}, like "levels 10-18".`);
         else room.wanders = { monsters: kinds, min: Number(wd[2]), max: Number(wd[3]), line: n };
         break;
       }
@@ -969,7 +970,7 @@ function buildWorld(files, startRoom) {
       if (!r.door) continue;
       const room = rooms[`${p.area.id}/${r.id}`];
       if (!room.exits[r.door.dir]) errors.push({ file, line: r.door.line, msg: `The door in "${r.id}" is on the way ${r.door.dir}, but there is no exit that way.` });
-      else if (r.door.level < 1 || r.door.level > 40) errors.push({ file, line: r.door.line, msg: 'A door\'s level must be from 1 to 40.' });
+      else if (r.door.level < 1 || r.door.level > LEVEL_CAP) errors.push({ file, line: r.door.line, msg: `A door's level must be from 1 to ${LEVEL_CAP}.` });
       else room.door = { dir: r.door.dir, level: r.door.level, look: r.door.look, adventures: [] };
     }
   }

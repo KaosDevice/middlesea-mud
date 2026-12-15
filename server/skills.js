@@ -29,17 +29,17 @@ const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
 // 50 rounds, 5 minutes out of a fight (the mage fix, 28 November 2026).
 const ROUNDS = {
   bless: 5, armour: 50, inspire: 5, stance: 5, evade: 3, kindle: 5, endure: 5,
-  trick: 3, rebuke: 5, frost: 2, mark: 5,
+  trick: 3, rebuke: 5, frost: 2, mark: 5, pinned: R.PINNED.rounds,
 };
 // Sim: Blessing and Mage Armour are cast on your turn and the round they
 // are cast in doesn't count, so they are set one higher.
 const SET_ON_TURN = { bless: 1, armour: 1 };
 // Words for "on me", and the moves and spells that work on you.
 const SELF_WORDS = ['self', 'me', 'myself'];
-const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste'];
+const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal'];
 // Spells that can be cast on another player here too (the user's pick, 15
 // December 2026, "Yes, from level 5").
-const ON_FRIENDS = ['mend', 'blessing'];
+const ON_FRIENDS = ['mend', 'blessing', 'renewal'];
 // Spells a hasted player casts again on their second turn (the second
 // piece): the damage spells and Mend.
 const REPEATS = ['firebolt', 'frost-dart', 'smite', 'thunderclap', 'mend'];
@@ -102,6 +102,8 @@ class Skills {
     const skill = SKILLS[id];
     if (id === 'hide') return this.game.stealth.hide(player);
     if (id === 'use-poison') return this.game.usePoison.apply(player, targetWord);
+    if (id === 'guard') return this.guard(player, targetWord);
+    if (id === 'challenge') return this.challenge(player);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
     if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters
@@ -145,6 +147,7 @@ class Skills {
     const say = (text) => { if (!quiet) player.send(text); };
     if (skill.timing === 'free') return this.free(player, f, id);
     if (id === 'quick-shot' && f.quickUsed) return player.send('You have already used Quick shot in this fight.');
+    if (id === 'pinning-shot' && f.pinUsed) return player.send('You have already used Pinning shot in this fight.');
     if (skill.timing === 'next') {
       f.next = f.next || {};
       f.next[id] = true;
@@ -216,6 +219,115 @@ class Skills {
     return this.game.save(player);
   }
 
+  // ---------- Challenge and Guard (the level 45 skills, 15 December 2026) ----------
+  // A "friend" is anyone fighting the same monster as you.
+
+  friendsOf(player) {
+    if (!this.combat.inFight(player)) return [];
+    return this.game.inRoom(player.character.room, player)
+      .filter((p) => p.character.hits >= 0 && this.combat.inFight(p) && [...p.fight.foes.keys()].some((m) => player.fight.foes.has(m)));
+  }
+
+  // "challenge": everything here that's after a friend comes for you.
+  challenge(player) {
+    const ch = player.character;
+    const combat = this.combat;
+    const skill = SKILLS.challenge;
+    if (!combat.inFight(player)) return player.send('You aren\'t fighting anyone.');
+    const f = player.fight;
+    const friends = this.friendsOf(player);
+    const foes = combat.monstersIn(ch.room).filter((m) => friends.includes(m.target));
+    if (!foes.length) return player.send('Nothing here is attacking a friend of yours.');
+    if (f.stunned) return player.send('You have no time for that this round. Wait for the next one.');
+    if (f.challengedRound === f.rounds) return player.send('You have already shouted your challenge this round.');
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    f.challengedRound = f.rounds;
+    this.pay(ch, skill);
+    player.send('You bellow a challenge!');
+    this.game.toRoom(ch.room, `${ch.name} bellows a challenge!`, player);
+    for (const m of foes) {
+      if (combat.fumbles.pct(R.monsterSave(m.level, ch.level, m.kind === 'named'))) {
+        player.send(`${combat.name(m, true)} ignores you.`);
+        continue;
+      }
+      const back = m.target;
+      combat.engage(player, m, 1);
+      m.target = player;
+      m.challenge = { by: player, back, rounds: R.CHALLENGE.rounds };
+      player.send(`${combat.name(m, true)} turns on you!`);
+      back.send(`${combat.name(m, true)} turns away from you, towards ${ch.name}.`);
+    }
+    return undefined;
+  }
+
+  // A challenge wears off: it goes back to whoever it was after, if they're
+  // still fighting it.
+  challengeEnds(player, m) {
+    const { back } = m.challenge;
+    m.challenge = null;
+    if (!this.isHere(player, back) || !back.fight || !back.fight.foes.has(m) || back.character.hits < 0) return;
+    m.target = back;
+    player.send(`${this.combat.name(m, true)} turns back to ${back.character.name}.`);
+    back.send(`${this.combat.name(m, true)} turns back to you!`);
+  }
+
+  // "guard <name>": half of every blow that lands on them lands on you.
+  guard(player, word) {
+    const ch = player.character;
+    const skill = SKILLS.guard;
+    if (!word) return player.send('Guard whom? ("guard <name>")');
+    const friend = this.cleanseTarget(player, word);
+    if (!friend) return player.send(`You don't see "${word}" here.`);
+    if (friend === player) return player.send('You can\'t guard yourself.');
+    if (!this.friendsOf(player).includes(friend)) return player.send(`You and ${friend.character.name} aren't fighting the same foe.`);
+    if (player.fight.stunned) return player.send('You have no time for that this round. Wait for the next one.');
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    this.pay(ch, skill);
+    for (const p of this.game.players.values()) if (p !== friend && p.effects && p.effects.guard && p.effects.guard.by === player) p.effects.guard = null; // one friend at a time
+    this.effects(friend).guard = { by: player, rounds: R.GUARD.rounds };
+    player.send(`You step in front of ${friend.character.name}. (Guard: half of each blow lands on you, ${R.GUARD.rounds} rounds.)`);
+    friend.send(`${ch.name} steps in front of you. (Guard: half of each blow lands on them, ${R.GUARD.rounds} rounds.)`);
+    return undefined;
+  }
+
+  // A blow of dmg lands on a guarded player: what's left for them.
+  guarded(player, dmg) {
+    const g = player.effects && player.effects.guard;
+    const share = Math.floor(dmg / 2);
+    if (!g || share < 1) return dmg;
+    const by = g.by;
+    if (!this.isHere(player, by) || by.character.hits < 1) { player.effects.guard = null; return dmg; }
+    if (by.character.hits - share < 1) {
+      player.effects.guard = null;
+      by.send(`You are too badly hurt to guard ${player.character.name} any longer.`);
+      player.send(`${by.character.name} is too badly hurt to guard you any longer.`);
+      return dmg;
+    }
+    by.character.hits -= share;
+    by.send(`You take part of a blow meant for ${player.character.name}.${by.character.numbers ? ` (${share})` : ''}`);
+    this.game.sendStatus(by);
+    return dmg - share;
+  }
+
+  // Renewal: this round's healing.
+  renew(player) {
+    const r = player.effects.renew;
+    const ch = player.character;
+    const before = ch.hits;
+    ch.hits = Math.min(pools(ch).hits, ch.hits + r.heal);
+    const healed = ch.hits - before;
+    if (player.fight && ch.hits > 0) player.fight.atZero = false;
+    if (healed > 0) {
+      this.combat.sharing.healed(r.by, player, healed); // a healer shares the kill
+      player.send(`Renewal heals ${healed} Hit${healed === 1 ? '' : 's'}.`);
+    }
+    if (--r.rounds <= 0) {
+      player.effects.renew = null;
+      player.send('(The renewal fades.)');
+    }
+    this.game.sendStatus(player);
+  }
+
   unhurt(player) {
     return player.character.hits >= pools(player.character).hits;
   }
@@ -234,9 +346,9 @@ class Skills {
       player.send(`Your Mend heals ${name} for ${hits}.`);
       friend.send(`${player.character.name} casts Mend on you. It heals ${hits}.`);
     } else {
-      player.send(`You cast Blessing on ${name}.`);
-      friend.send(`${player.character.name} casts Blessing on you.`);
-      this.applySelf(friend, id);
+      player.send(`You cast ${SKILLS[id].name} on ${name}.`);
+      friend.send(`${player.character.name} casts ${SKILLS[id].name} on you.`);
+      this.applySelf(friend, id, player);
     }
     this.game.save(friend);
     this.game.sendStatus(friend);
@@ -359,7 +471,8 @@ class Skills {
 
   // ---------- Effects on yourself ----------
 
-  applySelf(player, id) {
+  // by: the caster, when it's a friend's spell.
+  applySelf(player, id, by = player) {
     const e = this.effects(player);
     const ch = player.character;
     if (id === 'mage-armour') {
@@ -369,6 +482,11 @@ class Skills {
     if (id === 'blessing') {
       e.bless = ROUNDS.bless + (this.combat.inFight(player) ? SET_ON_TURN.bless : 0);
       return player.send('You feel blessed. (+10% to hit, 5 rounds.)');
+    }
+    if (id === 'renewal') {
+      const heal = R.renewalHeals(effectiveStats(by.character).spi);
+      e.renew = { by, heal, rounds: R.RENEWAL.rounds };
+      return player.send(`Warmth spreads through you. (Renewal: ${heal} Hits a round, ${R.RENEWAL.rounds} rounds.)`);
     }
     if (id === 'endure') {
       e.endure = ROUNDS.endure;
@@ -518,6 +636,7 @@ class Skills {
       }
       case 'mage-armour':
       case 'blessing':
+      case 'renewal':
       case 'endure':
         if (q.player && !this.isHere(player, q.player)) { player.send(`${q.player.character.name} isn't here any more.`); return false; }
         this.pay(ch, skill);
@@ -570,7 +689,8 @@ class Skills {
       const sm = R.mageSpellSmooth(ch.level);
       roll += sm.whole + (sm.chance > 0 && this.rng.pct(sm.chance) ? 1 : 0);
     }
-    const dmg = Math.max(1, Math.floor(roll * mult * elMult) - m.armourRed);
+    const focus = (ch.skills || []).includes('arcane-focus') ? R.arcaneFocus(ch.level) : 1;
+    const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult) - m.armourRed);
     m.hits -= dmg;
     this.combat.sharing.hurt(m, player, dmg);
     player.send(`Your ${name} strikes ${this.combat.name(m)}.${elMult > 1 ? ` It is weak to ${el}!` : ''}${ch.numbers ? ` (${dmg})` : ''}`);
@@ -647,10 +767,19 @@ class Skills {
       else if (k === 'armour' && e[k] === 0) player.send('{yellow}Your Mage Armour flickers and dies.{/}');
       else if (e[k] === 0) player.send(`(${WEARS_OFF[k]})`);
     }
+    if (e.renew) this.renew(player);
+    if (e.guard && --e.guard.rounds <= 0) {
+      const { by } = e.guard;
+      e.guard = null;
+      player.send(`(${by.character.name} is no longer guarding you.)`);
+      by.send(`(You are no longer guarding ${player.character.name}.)`);
+    }
     if (player.fight) {
-      for (const m of player.fight.foes.keys()) {
-        if (m.target !== player || !m.effects) continue;
-        for (const k of ['trick', 'rebuke', 'frost']) if (m.effects[k] > 0) m.effects[k]--;
+      for (const m of [...player.fight.foes.keys()]) {
+        if (m.target !== player) continue;
+        if (m.challenge && m.challenge.by === player && --m.challenge.rounds <= 0) this.challengeEnds(player, m);
+        if (!m.effects) continue;
+        for (const k of ['trick', 'rebuke', 'frost', 'pinned']) if (m.effects[k] > 0) m.effects[k]--;
         if (m.effects.held > 0 && --m.effects.held === 0 && this.combat.monsters.has(m)) player.send(`${this.combat.name(m, true)} breaks free of the hold.`);
         if (m.effects.mark && m.effects.mark.by === player && --m.effects.mark.rounds <= 0) m.effects.mark = null;
       }

@@ -106,6 +106,13 @@ function fight(player, monsters, rng, opts = {}) {
     // rogueCrit - critical chance a rogue's dagger adds (as built: the
     //   weapon's own, 5); a number replaces it on main and off hand.
     trickUse: 'once', evadeAt: 0.7, precise: true, offStr: 0.5, offMod: -20, rogueCrit: null,
+    // Level 45 skills (sim/northern-sea.js, design/northern-sea-draft.md), all off:
+    // openMult - an opening strike's damage (2 as built; Deep cut 3).
+    // pin - Pinning shot: a ranged hit (5 Stamina) keeps the target off for 2 rounds,
+    //   at most pinMax times a fight.
+    // renewAt - Renewal (6 Power, takes the round) when below this share of
+    //   Hits: 4 + half the Spirit bonus back a round, 5 rounds. 0 = never.
+    openMult: 2, pin: false, pinMax: Infinity, renewAt: 0,
     ...(opts.tune || {}),
   };
   if (p.cls === 'mage' && T.powerPerLevel) { p.maxPower += Math.floor(T.powerPerLevel * p.level); p.power = p.maxPower; }
@@ -325,6 +332,8 @@ function fight(player, monsters, rng, opts = {}) {
     } else if (PH && (p.cls === 'priest' || (PH.hw && p.cls === 'holy warrior')) && t.dist === 0 && !(t.fx.held > 0) && (t.holdTries || 0) < PH.tries && power(PH.cost)) {
       p.power -= PH.cost; t.holdTries = (t.holdTries || 0) + 1;
       if (!rng.pct(PH.save)) t.fx.held = PH.rounds;
+    } else if (T.renewAt && p.cls === 'priest' && !(fx.renew > 0) && p.hits < p.maxHits * T.renewAt && power(6)) {
+      p.power -= 6; fx.renew = 5; tally('renewal');
     } else if ((p.cls === 'priest' || (p.cls === 'holy warrior' && has(25))) && p.hits < p.maxHits * T.mendAt && power(4)) {
       p.power -= 4; casting = { kind: 'mend' }; tally('mend');
     } else if (!T.blessFree && (p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) {
@@ -352,8 +361,9 @@ function fight(player, monsters, rng, opts = {}) {
       if (p.cls === 'scout' && stam(3) && !(quick && T.quickNoAim)) { p.stam -= 3; mod += 15; }
       // An opening strike from hiding works with a bow too (as in the game).
       let mult = 1;
-      if (opening) { mod += 20; mult = 2; opening = false; }
-      playerHits(t, w, mod, mult);
+      if (opening) { mod += 20; mult = T.openMult; opening = false; }
+      const pin = T.pin && (p.pins || 0) < T.pinMax && t.dist > 0 && !(t.fx.frost > 0) && stam(5);
+      if (playerHits(t, w, mod, mult) && pin) { p.stam -= 5; t.fx.frost = 2; p.pins = (p.pins || 0) + 1; }
       if (quick && t.hits > 0 && stam(T.quickCost)) { p.stam -= T.quickCost; quickUsed = true; playerHits(t, w, (t.dist === 2 ? 10 : 0) + T.quickMod, 1); }
     } else if (t.dist > 0) {
       t.dist--; tally('close');
@@ -369,7 +379,7 @@ function fight(player, monsters, rng, opts = {}) {
       let mod = 0, mult = 1;
       const extra = {};
       let cleave = false;
-      if (opening) { mod += 20; mult = 2; opening = false; }
+      if (opening) { mod += 20; mult = T.openMult; opening = false; }
       else if (p.cls === 'warrior' && has(25) && inMelee.length >= 2 && stam(5)) { p.stam -= 5; cleave = true; }
       else if ((p.cls === 'warrior' || p.cls === 'holy warrior') && stam(T.heavyCost)) { p.stam -= T.heavyCost; mod += T.heavyMod; mult = T.heavyMult; }
       if (p.cls === 'rogue' && has(35) && T.precise && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
@@ -381,8 +391,20 @@ function fight(player, monsters, rng, opts = {}) {
     if (casting) casts.push(casting);
   }
 
-  while (!dead && remaining().length > 0 && log.rounds < MAX_ROUNDS) {
+  const AH = opts.allyHeal ? { ...opts.allyHeal, left: opts.allyHeal.casts } : null;
+  while (!dead && remaining().length > 0 && log.rounds < (opts.maxRounds || MAX_ROUNDS)) {
     log.rounds++;
+    // Friends (sim/northern-sea.js), off unless given: opts.allyDmg = their
+    // damage a round to the first foe; opts.allyHeal = { casts, min, max,
+    // at, dmg }: a healer mends you below "at" instead of doing "dmg".
+    if (opts.allyDmg || AH) {
+      const t = remaining()[0];
+      let d = opts.allyDmg || 0;
+      if (AH && AH.left > 0 && p.hits < p.maxHits * AH.at) { AH.left--; p.hits = Math.min(p.maxHits, p.hits + rng.range(AH.min, AH.max)); atZero = false; }
+      else if (AH) d += AH.dmg;
+      t.hits -= Math.round(d * rng.range(50, 150) / 100);
+      if (!remaining().length) break;
+    }
     casts = [];
     let reloadSpoiled = false;
     reloadingNow = false;
@@ -488,6 +510,7 @@ function fight(player, monsters, rng, opts = {}) {
       p.hits -= PO.perRound;
       if (p.hits <= 0) { dead = true; poisonDeath = true; break; }
     }
+    if (fx.renew > 0) { fx.renew--; p.hits = Math.min(p.maxHits, p.hits + 4 + Math.floor(R.statBonus(p.s.spi) / 2)); if (p.hits > 0) atZero = false; }
     if (reloadingNow && !reloadSpoiled) reloading = false;
     for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) if (fx[k] > 0) fx[k]--;
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
@@ -521,6 +544,7 @@ function fight(player, monsters, rng, opts = {}) {
     cowered: log.cowered || 0,
     poisonDeath,
     // sim/priest-whatif.js: what your turns went on, and damage by source.
+    foeHits: remaining().reduce((a, m) => a + m.hits, 0),
     acts,
     dealt,
     powerLeft: p.maxPower ? p.power / p.maxPower : null,

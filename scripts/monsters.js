@@ -16,6 +16,7 @@ const DOC = path.join(__dirname, '..', 'design', 'monsters.md');
 
 const HABITS = {
   aggressive: 'attacks on sight',
+  huge: 'huge (a group fight: twice the Hits and the pay)',
   fast: 'fast',
   hunter: 'chases you when you flee',
   'gun-shy': 'may run from gunfire',
@@ -122,11 +123,12 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       lines.push('| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |');
       lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
     }
-    const s = R.monsterStats(m.level, m.kind);
+    const s = R.monsterStats(m.level, m.kind, m.flags.includes('huge'));
+    const big = m.flags.includes('huge') ? R.HUGE : 1;
     const noCoins = m.flags.includes('animal') || m.flags.includes('yields');
-    const mult = KIND_COINS[m.kind] || 1;
+    const mult = (KIND_COINS[m.kind] || 1) * big;
     const coins = noCoins ? 'none' : `${formatMoney(Math.floor(m.level * mult))} to ${formatMoney(Math.floor(3 * m.level * mult))}`;
-    const xp = 10 * m.level * (KIND_XP[m.kind] || 1);
+    const xp = 10 * m.level * (KIND_XP[m.kind] || 1) * big;
     const elements = [
       ...((m.weak || []).length ? [`weak to ${m.weak.join(' and ')}`] : []),
       ...((m.resists || []).length ? [`resists ${m.resists.join(' and ')}`] : []),

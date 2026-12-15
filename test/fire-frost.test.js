@@ -40,7 +40,7 @@ function world(className = 'mage') {
   const player = made.game.enter(acc, 'Ana', (t) => seen.push(plain(t)), () => {});
   const ch = player.character;
   Object.assign(ch, { className, caster: className === 'mage' ? 'arcane' : 'divine', level: 10, power: 99 });
-  ch.skills = CLASSES[className].skills.map(([, id]) => id).filter((id) => SKILLS[id]);
+  ch.skills = CLASSES[className].skills.filter(([lv]) => lv <= 35).map(([, id]) => id).filter((id) => SKILLS[id]); // no Arcane focus: the plain numbers
   seen.length = 0;
   return { ...made, player, ch, combat: made.game.combat, skills: made.game.skills, text: () => seen.join('\n'), clear: () => { seen.length = 0; } };
 }

@@ -197,7 +197,11 @@ function fleeChance(dex, inMelee) {
 }
 
 // Section 11: named and tough monsters.
-function monsterStats(level, kind) {
+function monsterStats(level, kind, huge = false) {
+  if (huge) {
+    const m = monsterStats(level, kind);
+    return { ...m, hits: m.hits * HUGE, maxHits: m.hits * HUGE };
+  }
   if (kind === 'named') {
     const m = monsterAtLevel(level, 'ordinary');
     const hits = m.hits * 3;
@@ -233,11 +237,39 @@ function experienceFor(playerLevel, monster) {
 // on 24 November 2026 (sim/xp-curve.js, second draft): 2, 3, 4 and 5 even
 // kills for levels 1-4 (about 30 minutes to level 5), then 5 + 2 x level
 // even kills per level.
+// Past 40 it stays at level 40's 85 kills a level (the user's pick, 15
+// December 2026, design/classes-to-100-draft.md).
 function experienceToNext(level) {
-  const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : 5 + 2 * level;
+  const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : Math.min(85, 5 + 2 * level);
   return 10 * level * kills;
 }
-const LEVEL_CAP = 40;
+// 50 since the northern sea (design/northern-sea-draft.md, half A).
+const LEVEL_CAP = 50;
+
+// Weapon skill grows by itself: half your level, up to 20 at level 40; past
+// that +1 every 3 levels (the user's pick, 15 December 2026).
+function weaponSkill(level) {
+  const L = level || 1;
+  return Math.min(20, Math.floor(L / 2)) + Math.max(0, Math.floor((L - 40) / 3));
+}
+
+// The level 45 skills (design/northern-sea-draft.md, section 8).
+// Challenge: foes turn on you for this many rounds, unless they save.
+const CHALLENGE = { rounds: 2 };
+// Guard: you take half of every blow aimed at one friend.
+const GUARD = { rounds: 5 };
+// Pinning shot (once a fight): the target can't move closer.
+const PINNED = { rounds: 2 };
+// Renewal: 4 + half the caster's Spirit bonus, a round.
+const RENEWAL = { rounds: 5 };
+const renewalHeals = (spi) => 4 + Math.floor(statBonus(spi) / 2);
+// Deep cut: a strike from hiding does three times the damage, not double.
+const OPENING_MULT = 2;
+const DEEP_CUT_MULT = 3;
+// Arcane focus: spells do 15% more, and 5% more every 10 levels after 45.
+const arcaneFocus = (level) => 1 + (15 + 5 * Math.max(0, Math.floor(((level || 1) - 45) / 10))) / 100;
+// A "huge" monster (the group fights): twice the Hits, and twice the pay.
+const HUGE = 2;
 
 // Coins a monster carries, in copper bits. Approved by the user on
 // 24 November 2026 (sim/loot-money.js): level to 3 x level bits, x0.5
@@ -256,4 +288,5 @@ module.exports = {
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
+  weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
 };

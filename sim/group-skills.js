@@ -1,0 +1,149 @@
+// Challenge and Guard, measured on the real game code (design/
+// northern-sea-draft.md, section 8): teams of two and three level 50
+// characters against Grandmother Maw, a band, and a pair of ordinary
+// monsters, with and without the skill. The other simulators can't move a
+// monster between players, so this one plays the game itself.
+// Usage: node sim/group-skills.js [fightsPerLine] [seed] [--check]
+//   --check: each class alone, to compare with sim/northern-sea.js
+//
+// The test characters have the tuning's stats (sim/rules.js, with
+// the growth past 40) and plain tier 50 gear. How they play is a SIM-ONLY
+// choice: everyone attacks the same foe and uses their usual skills; a
+// priest mends whoever is worst off under 60% Hits; a warrior challenges
+// when a friend under 70% is being hit and the warrior is better off; a
+// holy warrior guards the one being hit while above 40% Hits.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { createServer } = require('../server/index');
+const { pools } = require('../server/characters');
+const { makeRng } = require('../server/rng');
+const { CLASSES } = require('../server/class-data');
+const { builtPlayer } = require('./built');
+const simPlayer = (cls) => builtPlayer(cls, 50); // (before the growth past 40: skill +3)
+
+const ARGS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const N = Number(ARGS[0] || 300);
+const SEED = Number(ARGS[1] || 4550);
+const L = 50;
+const YARD = 'proving-ground/yard';
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-sim-'));
+const rng = makeRng(SEED);
+const made = createServer({ dataDir, log: () => {}, rng });
+const { game } = made;
+const { combat } = game;
+combat.fumbles = makeRng(SEED + 1);
+game.save = () => {};
+for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
+combat.slots = [];
+for (const [id, t] of Object.entries({ maw: { level: 50, kind: 'named', flags: ['huge'] }, foe: { level: 50, kind: 'ordinary', flags: [] } })) {
+  combat.templates[`sim/${id}`] = { ...combat.templates['proving-ground/rat'], id: `sim/${id}`, name: `a ${id}`, keywords: [id], loot: [], weak: [], resists: [], ...t };
+}
+
+const WEIGHT = { warrior: 'heavy', 'holy warrior': 'heavy', priest: 'medium', rogue: 'light', scout: 'light', mage: 'cloth' };
+const WEAPON = { warrior: ['sword'], 'holy warrior': ['sword'], priest: ['mace'], rogue: ['dagger', 'dagger'], scout: ['bow'], mage: ['staff'] };
+const people = {};
+function person(cls) {
+  if (people[cls]) return people[cls];
+  const name = cls.replace(/\W/g, '').replace(/^./, (c) => c.toUpperCase()).slice(0, 10);
+  const acc = made.accounts.register(`${name}login`, 'secret1');
+  made.accounts.createCharacter(acc, name);
+  made.accounts.finishCharacter(acc, name, { ancestry: 'dwarf', spend: { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 } });
+  Object.assign(acc.characters[0], { room: YARD, level: L, zone: { started: true, done: true } });
+  const player = game.enter(acc, name, () => {}, () => {});
+  return (people[cls] = { cls, name, player, ch: player.character });
+}
+function ready(p, without) {
+  const c = CLASSES[p.cls];
+  const god = c.god ? 'praxas' : null;
+  const eq = {};
+  for (const s of ['chest', 'legs', 'head', 'hands', 'feet']) eq[s] = { t: `gear/t50-${WEIGHT[p.cls]}-${s}` };
+  const w = WEAPON[p.cls];
+  eq[w[0] === 'bow' ? 'ranged' : 'main'] = { t: `gear/t50-${w[0]}` };
+  if (w[1]) eq.off = { t: `gear/t50-${w[1]}` };
+  if (WEIGHT[p.cls] === 'heavy') eq.off = { t: 'common/kite-shield' };
+  if (p.cls === 'priest') eq.off = { t: 'common/buckler' };
+  Object.assign(p.ch, {
+    room: YARD, level: L, className: p.cls, caster: c.caster, god, equipment: eq, inventory: [], stats: { ...builtPlayer(p.cls, L).s },
+    skills: c.skills.map(([, id]) => (id === 'gift' ? 'rebuke' : id)).filter((id) => id !== without), poison: null, slow: null, paralysis: null,
+  });
+  const max = pools(p.ch);
+  Object.assign(p.ch, max);
+  p.player.effects = {};
+  p.player.fight = null;
+  if (p.cls === 'mage') p.player.effects.armour = 50;
+  if (p.cls === 'priest') p.player.effects.bless = 6;
+  if (p.cls === 'rogue') p.ch.weaponPoison = { kind: 'venom' };
+}
+const share = (p) => p.ch.hits / pools(p.ch).hits;
+function play(p, team) {
+  const f = p.player.fight;
+  if (!f || p.ch.room !== YARD) return;
+  const say = (cmd) => game.command(p.player, cmd);
+  const up = team.filter((o) => o.player.fight && o.ch.room === YARD);
+  const hit = up.filter((o) => [...o.player.fight.foes.keys()].some((m) => m.target === o.player));
+  const worst = [...up].sort((a, b) => share(a) - share(b))[0];
+  const knows = (id) => p.ch.skills.includes(id);
+  const e = p.player.effects || {};
+  if (p.cls === 'warrior') {
+    const hurt = hit.filter((o) => o !== p && share(o) < 0.7 && share(o) < share(p));
+    if (knows('challenge') && hurt.length) say('challenge');
+    if (!(e.stance > 0) && hit.includes(p)) say('stance');
+    say('heavy');
+  } else if (p.cls === 'holy warrior') {
+    const o = hit.find((x) => x !== p && !(x.player.effects && x.player.effects.guard));
+    if (knows('guard') && o && share(p) > 0.4) say(`guard ${o.name}`);
+    if (share(p) < 0.4 && p.ch.power >= 4) say('cast mend'); else say('heavy');
+  } else if (p.cls === 'priest') {
+    if (!(e.inspire > 0) && p.ch.power > 30) say('cast inspiration');
+    if (share(worst) < 0.6) say(worst === p ? 'cast mend' : `cast mend ${worst.name}`);
+    else if (hit[0] && !(hit[0].player.effects || {}).renew && share(hit[0]) < 0.9) say(`cast renewal ${hit[0].name}`);
+  } else if (p.cls === 'mage') {
+    const far = f.target && f.foes.get(f.target) > 0;
+    say(far && !(f.target.effects && f.target.effects.frost > 0) && !f.simFrost ? ((f.simFrost = true), 'cast frost') : 'cast firebolt');
+  }
+  else if (p.cls === 'scout') { if (!(f.target && f.target.effects && f.target.effects.mark)) say('mark'); say('aim'); if (!f.pinUsed) say('pin'); if (!f.quickUsed) say('quickshot'); } else say('precise');
+}
+function fightOnce(team, foes, without) {
+  for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
+  combat.corpses.clear();
+  for (const p of Object.values(people)) if (!team.includes(p)) { p.ch.room = 'proving-ground/rat-pit'; p.player.fight = null; }
+  for (const p of team) ready(p, without);
+  const ms = foes.map((id) => combat.spawn(`sim/${id}`, YARD));
+  // The foes start on different players where there's more than one.
+  team.forEach((p, i) => { for (let k = 0; k < ms.length; k++) combat.engage(p.player, ms[(i + k) % ms.length], 2); });
+  for (const p of team) p.player.fight.roundIn = 4;
+  let rounds = 0;
+  while (rounds++ < 200 && ms.some((m) => combat.monsters.has(m)) && team.some((p) => p.player.fight)) {
+    for (const p of team) play(p, team);
+    combat.tick(4);
+  }
+  return { win: !ms.some((m) => combat.monsters.has(m)), fallen: team.filter((p) => p.ch.room !== YARD).length };
+}
+const line = (classes, foes, without) => {
+  const team = classes.map(person);
+  let w = 0, down = 0;
+  for (let i = 0; i < N; i++) { const r = fightOnce(team, foes, without); if (r.win) w++; down += r.fallen; }
+  return `${((100 * w) / N).toFixed(0).padStart(3)}% (${(down / N).toFixed(1)} fall)`;
+};
+console.log(`Group fights on the game's own code: ${N} a line, seed ${SEED}. Win % without -> with the skill.`);
+if (process.argv.includes('--check')) { // each class alone against one even foe, to compare with sim/northern-sea.js
+  for (const cls of Object.keys(WEAPON)) {
+    const p = person(cls);
+    ready(p, null);
+    const { attack, defence, maxHits, armourRed, weapon } = simPlayer(cls);
+    console.log(cls.padEnd(14), line([cls], ['foe'], null), ' game: attack', combat.attackValue(p.ch), 'defence', combat.defenceValue(p.ch), 'Hits', pools(p.ch).hits, 'armor', Math.floor(game.inventory.armourTotal(p.ch) / 4), '| sim:', attack, defence, maxHits, armourRed, JSON.stringify(weapon && [weapon.min, weapon.max]));
+  }
+  process.exit(0);
+}
+for (const [skill, teams] of [
+  ['challenge', [['mage', 'warrior'], ['rogue', 'warrior'], ['priest', 'warrior'], ['mage', 'warrior', 'priest'], ['mage', 'scout', 'warrior'], ['rogue', 'scout', 'warrior']]],
+  ['guard', [['mage', 'holy warrior'], ['rogue', 'holy warrior'], ['priest', 'holy warrior'], ['mage', 'priest', 'holy warrior'], ['mage', 'scout', 'holy warrior'], ['rogue', 'scout', 'holy warrior']]],
+]) {
+  for (const [what, foes, size] of [['Grandmother Maw', ['maw'], 0], ['two ordinary', ['foe', 'foe'], 2], ['three ordinary', ['foe', 'foe', 'foe'], 0]]) {
+    console.log(`\n${skill}, ${what}:`);
+    for (const t of teams) if (!size || t.length === size) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, foes, skill)} -> ${line(t, foes, null)}`);
+  }
+}
+fs.rmSync(dataDir, { recursive: true, force: true });
+process.exit(0);

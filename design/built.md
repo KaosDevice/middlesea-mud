@@ -697,6 +697,19 @@ the end of section 3).
   section 7). Code: `onFriend` and `friendLands` in `skills.js`,
   `sharing.js`. Tests:
   `test/heal-friends.test.js`.
+- **Levels 40 to 50, half A: the rules** (15 December 2026, the user:
+  "Yes, approve it"): the level cap is 50; weapon skill +1 every 3 levels
+  past 40; 85 kills a level; gear tiers 45 (ice-tempered) and 50
+  (storm-forged), with +4 on mastercrafted pieces; the six level 45 skills
+  for 18 gold towers (Challenge, Deep cut, Pinning shot once a fight,
+  Arcane focus, Renewal, Guard); "huge" monsters (twice the Hits and the
+  pay), not used in the world yet. Claude's choices: Challenge and Guard
+  don't use your round; one Challenge a round; one guarded friend at a
+  time; Guard breaks rather than taking you below 1 Hit. Decisions in
+  `design/northern-sea-draft.md` and notes 7.10. Code: `combat-rules.js`,
+  `combat.js`, `skills.js`, `class-data.js`, `scripts/make-gear.js`.
+  Measured with `sim/northern-sea.js` and `sim/group-skills.js` (group
+  fights on the game's own code). Tests in `test/level-45.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 

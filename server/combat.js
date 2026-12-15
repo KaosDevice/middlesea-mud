@@ -146,7 +146,7 @@ class Combat {
   spawn(templateId, roomId, slot = null, opts = {}) {
     const t = this.templates[templateId];
     const level = opts.level || t.level;
-    const stats = R.monsterStats(level, t.kind);
+    const stats = R.monsterStats(level, t.kind, t.flags.includes('huge'));
     const m = {
       template: templateId, name: t.name, keywords: t.keywords, description: t.description,
       level, kind: t.kind, flags: opts.aggressive && !t.flags.includes('aggressive') ? [...t.flags, 'aggressive'] : t.flags,
@@ -431,6 +431,7 @@ class Combat {
       if (!p.fight.foes.size) { p.fight = null; p.send('The fight is over.'); }
     }
     m.target = null;
+    m.challenge = null;
     m.away = { room, until: this.now + 3 * R.ROUND_SOLO, target };
     m.room = null;
   }
@@ -462,6 +463,7 @@ class Combat {
     if (!player.fight) return;
     for (const m of player.fight.foes.keys()) {
       if (m.target !== player) continue;
+      m.challenge = null;
       const other = [...this.game.players.values()].find((p) => p !== player && p.fight && p.fight.foes.has(m));
       if (other) {
         m.target = other;
@@ -568,6 +570,10 @@ class Combat {
           player.send(`${fightName(m, true)} struggles against the frost.`);
           continue;
         }
+        if (m.effects && m.effects.pinned > 0) { // Pinning shot
+          player.send(`${fightName(m, true)} is pinned where it stands.`);
+          continue;
+        }
         const next = Math.max(0, band - m.speed);
         f.foes.set(m, next);
         player.send(next === 0 ? `${fightName(m, true)} closes to melee with you.` : `${fightName(m, true)} closes in.`);
@@ -668,11 +674,10 @@ class Combat {
     return main || ranged || R.UNARMED;
   }
 
-  // Weapon skill grows by itself: half your level, up to 20 (the user's
-  // choice; as the combat simulator assumes). It adds to attack and
-  // defence, and a point of damage for every 5.
+  // Weapon skill grows by itself (the user's choices; R.weaponSkill). It
+  // adds to attack and defence, and a point of damage for every 5.
   weaponSkill(ch) {
-    return Math.min(20, Math.floor((ch.level || 1) / 2));
+    return R.weaponSkill(ch.level);
   }
 
   attackValue(ch) {
@@ -720,6 +725,19 @@ class Combat {
 
     const hit = this.playerAttacks(player, t, w, band, opts);
     if (!player.fight) return;
+    // Pinning shot: paid when an arrow or a shot lands on something still at
+    // a distance; until then it stays readied.
+    if (next['pinning-shot'] && hit && !melee && band > 0 && this.monsters.has(t) && t.hits > 0 && !f.pinUsed) {
+      const skill = SKILLS['pinning-shot'];
+      delete next['pinning-shot'];
+      if (!skills.canPay(ch, skill)) player.send(skills.short(ch, skill));
+      else {
+        skills.pay(ch, skill);
+        f.pinUsed = true; // once a fight
+        skills.monsterEffects(t).pinned = R.PINNED.rounds;
+        player.send(`Your shot pins ${the(t.name)} where it stands. (It can't move closer for ${R.PINNED.rounds} rounds.)`);
+      }
+    }
     // Cleave: a hit also strikes a second foe in melee.
     if (cleave && hit) {
       const other = [...f.foes.entries()].find(([m, b]) => m !== t && b === 0 && this.monsters.has(m));
@@ -781,7 +799,7 @@ class Combat {
     const skillDmg = Math.floor(this.weaponSkill(ch) / 5);
     // Priests and holy warriors: extra damage on every weapon blow (the class balance).
     const holy = R.holyWeaponDamage(ch.className, ch.level);
-    let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg + holy) * (opening ? 2 : 1);
+    let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg + holy) * (!opening ? 1 : (ch.skills || []).includes('deep-cut') ? R.DEEP_CUT_MULT : R.OPENING_MULT);
     dmg = Math.floor(dmg * (opts.mult || 1));
     // Critical blows: rogues get a dagger's extra chance (as in the
     // simulator); the off hand +5%; Precise strike +20%.
@@ -952,7 +970,8 @@ class Combat {
       raw = Math.floor(raw * 1.5);
       player.send(`${name} lands a vicious blow!`);
     }
-    const dmg = Math.max(1, raw - reduce);
+    let dmg = Math.max(1, raw - reduce);
+    if (this.game.skills) dmg = this.game.skills.guarded(player, dmg); // a holy warrior's Guard
     const max = pools(ch).hits;
     if (this.game.skills) this.game.skills.maybeSpoil(player); // a hit may spoil a spell
 
@@ -1005,7 +1024,7 @@ class Combat {
   // a mastercrafted item of their tier (level rounded down to 5): the
   // chance gives about 12 drops while levelling through a tier, tripled
   // for tough and named monsters. Mostly armour and jewellery, carrying
-  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40) to one stat, three times
+  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40) or +4 (45-50) to one stat, three times
   // in four one of the killer's class's main stats; now and then a weapon
   // (+1 damage, no bonus). Tier 5 items carry no bonus.
   dropChance(tier, kind) {
@@ -1016,7 +1035,7 @@ class Combat {
 
   // ownerOf: who the item is for, when a kill is shared (sharing.js).
   mastercraftedDrop(m, killer, ownerOf = () => killer) {
-    const tier = Math.min(40, Math.floor(m.level / 5) * 5);
+    const tier = Math.min(50, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
     const sure = (this.templates[m.template] || {}).sureMastercrafted;
@@ -1028,7 +1047,7 @@ class Combat {
     const id = pool[this.rng.range(0, pool.length - 1)];
     const item = { t: id, q: 'mastercrafted' };
     const owner = ownerOf(item);
-    const bonus = tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
+    const bonus = tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
     if (bonus && this.game.inventory.templates[id].kind === 'armour') {
       const main = CLASS_MAIN[owner && owner.character && owner.character.className];
       const stats = main && this.rng.pct(75) ? main : STATS;
@@ -1050,7 +1069,7 @@ class Combat {
 
   // What it pays a character of this level.
   experienceAt(level, m) {
-    if (!m.band) return R.experienceFor(level, m);
+    if (!m.band) return R.experienceFor(level, m) * (m.flags && m.flags.includes('huge') ? R.HUGE : 1);
     return Math.round(R.experienceFor(level, { level: m.band.level, kind: m.kind }) / m.band.size);
   }
 
@@ -1070,7 +1089,7 @@ class Combat {
       // A war band member carries its share of one band-level monster's coins.
       const coins = m.flags.includes('animal') ? 0
         : m.band ? Math.floor(R.coinsFor(m.band.level, m.kind, (a, b) => this.rng.range(a, b)) / m.band.size)
-          : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b));
+          : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b)) * (m.flags.includes('huge') ? R.HUGE : 1);
       const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
       // A shared kill: each item is for one helper (sharing.js).
       const owners = new Map();
