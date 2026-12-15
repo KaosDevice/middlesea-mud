@@ -1,7 +1,8 @@
 # Unique items, giving, and shared kills: draft for approval
 
 **Status: approved 15 December 2026 ("Yes, approve it"), with all 16 named
-items unique. All three pieces are built.** The user's request, 15 December 2026:
+items unique. All three pieces are built. Section 7
+(healers) is a proposal, not approved.** The user's request, 15 December 2026:
 
 - "Do we have rules for unique items, that is items that a character can
   only carry one of and that can not be sold, or traded."
@@ -167,3 +168,19 @@ questions as they were asked:
 3. Items: taking turns, or one shared pile as today?
 4. Build order. Recommended: unique items, then giving, then shared kills,
    because giving has to respect unique items.
+
+## 7. Healers and shared kills: proposal, not approved, not built
+
+Mend now works on friends (15 December 2026), but someone who only heals
+still earns nothing from a kill. Proposed:
+
+- A Mend that gives back at least 1 Hit to a player who is fighting makes
+  the healer a helper in every monster that player is fighting just then.
+- From there the rules are section 4's: alive in the room when it dies,
+  the same shares (a fighter and a healer get 75% each), the same level
+  limits, coins and items. The list still starts again if the monster gets
+  its Hits back.
+- Only healing counts. Blessing, Cleanse and Haste don't: one cheap spell
+  shouldn't earn a full share.
+- The cost: a stranger can heal you once and take a share, as they already
+  can by hitting your monster once.

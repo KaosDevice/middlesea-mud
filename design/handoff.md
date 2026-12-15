@@ -35,8 +35,11 @@ packages.
   that module, when the user asks: new areas, monsters and items, and
   shops, trainers and the rest of a room's fields.
 - **Latest (15 December 2026, notes 7.9):** `design/sharing-draft.md` is
-  approved and all built: unique items, giving, shared kills. Classes from 40 to 100
-  (`design/classes-to-100-draft.md`) are drafted and wait for the user.
+  approved and built: unique items, giving, shared kills. Its section 7
+  (how healers share kills) waits for the user. Classes from 40 to 100
+  (`design/classes-to-100-draft.md`) are approved; Mend and Blessing on
+  friends are built. **Next: the draft for levels 40 to 50** (region,
+  monsters, gear tiers 45 and 50, the level 45 skills, simulator runs).
   The area map is `design/world-map.html`.
 - **The user is walking around the game and reporting what they find.**
   Each report goes in `design/playtest-list.md`; nothing on it is
@@ -133,6 +136,7 @@ there too.
 - Unique items: one each, never passed on, "discard" (`test/unique-items.test.js`)
 - Giving items and money to another player (`test/giving.test.js`)
 - Shared kills: experience, coins and items split between those who hurt it (`test/shared-kills.test.js`)
+- Mend and Blessing on other players (`test/heal-friends.test.js`)
 
 ## Known gaps and open items
 
@@ -412,8 +416,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 652
-  tests in 72 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 662
+  tests in 73 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

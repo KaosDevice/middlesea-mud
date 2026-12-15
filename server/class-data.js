@@ -35,8 +35,8 @@ const SKILLS = {
   'frost-grip': { name: 'Frost grip', pool: 'power', amount: 5, verb: 'frost', timing: 'action', effect: '2-6 frost damage (double against monsters weak to frost, none against those that resist it), and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
   thunderclap: { name: 'Thunderclap', pool: 'power', amount: 8, verb: 'thunderclap', timing: 'long', effect: '4-13 damage to every foe fighting you. Takes the round to cast.' },
   blink: { name: 'Blink', pool: 'power', amount: 6, verb: 'blink', timing: 'action', effect: 'Blink out of the fight: flee at once and escape the peril.' },
-  mend: { name: 'Mend', pool: 'power', amount: 4, verb: 'mend', timing: 'long', precast: true, effect: 'Heal 4-8 Hits plus your Spirit bonus. Touch; takes the round to cast.' },
-  blessing: { name: 'Blessing', pool: 'power', amount: 3, verb: 'blessing', timing: 'action', precast: true, effect: '+10% to hit for 5 rounds. Instant; can be cast before a fight.' },
+  mend: { name: 'Mend', pool: 'power', amount: 4, verb: 'mend', timing: 'long', precast: true, effect: 'Heal 4-8 Hits plus your Spirit bonus. On you or a player here: "cast mend" or "cast mend <name>". Takes the round to cast.' },
+  blessing: { name: 'Blessing', pool: 'power', amount: 3, verb: 'blessing', timing: 'action', precast: true, effect: '+10% to hit for 5 rounds, on you or a player here: "cast blessing" or "cast blessing <name>". Instant; can be cast before a fight.' },
   'divine-inspiration': { name: 'Divine Inspiration', pool: 'power', amount: 5, verb: 'inspiration', timing: 'free', effect: 'One extra melee attack each round for 5 rounds. Doesn\'t use your round.' },
   smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast. Costly: against a foe already at hand, a blow with Divine Inspiration usually does more. Best for a foe that\'s close but not yet at hand, or to finish one off.' },
   // Poison half B (the user's picks, 29 November 2026; design/poison-draft.md).

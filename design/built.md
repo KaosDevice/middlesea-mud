@@ -686,6 +686,15 @@ the end of section 3).
   `monsterDies` in `combat.js`, `takeFrom` in `inventory.js`. Tests:
   `test/shared-kills.test.js`.
 
+- **Mend and Blessing on friends** (15 December 2026;
+  `design/classes-to-100-draft.md`, section 8; notes 7.9): "cast mend
+  <name>", "cast blessing <name>", a player in the same room. The
+  caster's level and Spirit count. In the caster's own fight it takes
+  their round, as on themselves; from outside, one Mend a round on someone
+  who is fighting (Claude's addition, so standing by isn't a free burst of
+  healing). Code: `onFriend` and `friendLands` in `skills.js`. Tests:
+  `test/heal-friends.test.js`.
+
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
 
 Built in three parts, each described, approved and built in two halves.

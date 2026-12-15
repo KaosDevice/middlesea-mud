@@ -1,6 +1,7 @@
-# Classes from level 40 to 100: draft for approval
+# Classes from level 40 to 100: the approved plan
 
-**Status: draft, not approved, nothing built.** The user, 15 December 2026:
+**Status: approved 15 December 2026 (section 8). Nothing above level 40 is
+built; each step still gets its own draft (section 7).** The user, 15 December 2026:
 "Plans for every character up to level 100." Read here as every player
 class. Builds on `classes-draft.md` (levels 5 to 35) and the notes
 ("Level cap: 40 in the first version, eventually 100"; "After level 40:
@@ -145,9 +146,8 @@ tune first: mages are furthest behind in every run above.
 
 Raise Spirit and Dexterity to 25, then Health, then Will.
 
-Found while writing this: **Mend and Blessing only work on yourself
-today.** Cleanse is the only priest spell you can cast on a friend. That
-may be worth fixing at level 5 rather than waiting for 45.
+Mend and Blessing used to work only on yourself. They now work on friends
+from level 5 (built 15 December 2026, section 8).
 
 | Level | Spell | Cost | Effect |
 |---|---|---|---|
@@ -216,9 +216,11 @@ Skills that need friends in the fight (Challenge, Shield wall, Guard,
 Healing circle, Unshaken) use the same idea of "friend" as shared kills:
 anyone fighting the same monster. See `sharing-draft.md`.
 
-## 8. Open, for the user to decide
+## 8. Decided (the user's picks, 15 December 2026)
 
-1. The growth rule: weapon skill +1 every 3 levels past 40?
-2. Experience past 40: hold at 85 kills a level, or another row above?
-3. The skill lists and the gods' second gifts: approve, or change which?
-4. Mend and Blessing on friends: from level 5, or leave until later?
+1. The growth rule: "+1 every 3 levels" of weapon skill past 40.
+2. Experience past 40: "85 kills a level".
+3. The skill lists and the gods' second gifts: "Approve as written". Each
+   is still measured in the simulator before it's kept.
+4. Mend and Blessing on friends: "Yes, from level 5", built now as its own
+   piece, with a proposal for how healers share in kills.

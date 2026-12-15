@@ -2471,5 +2471,9 @@ The user played the start zone and reported, in their words:
   Where the draft didn't say: "experience: up to level N" is checked for
   each helper by their own level, so one helper above it doesn't cost the
   others their share.
-- Open: the questions at the end of the class draft (the growth rule,
-  experience past 40, the skill lists, Mend and Blessing on friends).
+- Classes to 100, the user's picks the same day: weapon skill "+1 every 3
+  levels" past 40; "85 kills a level"; the skill lists and second gifts
+  "Approve as written"; Mend and Blessing on friends "Yes, from level 5",
+  built the same day. Claude's addition: from outside a fight, one Mend a
+  round on someone who is fighting.
+- Open: how healers share in kills (`design/sharing-draft.md`, section 7).

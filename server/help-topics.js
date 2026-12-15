@@ -128,7 +128,7 @@ module.exports = [
         '**Fire and frost:** Firebolt and Kindle are fire; Frost Dart and Frost grip are frost. A creature weak to one takes double from it, and one that resists it takes none (Frost grip still holds it back). "examine" doesn\'t say which; experience does.',
         '**Always on** (Two weapons): nothing to type.',
       ],
-      'Out of a fight you can cast Mage Armour, Blessing and Mend on yourself. Blessing lasts only a few rounds, so cast it just before a fight. Mage Armour lasts 5 minutes, so keep it up while you explore.',
+      'Out of a fight you can cast Mage Armour, Blessing and Mend on yourself. Blessing and Mend also work on another player in the same room, in a fight or out of one: "cast mend <name>". Blessing lasts only a few rounds, so cast it just before a fight. Mage Armour lasts 5 minutes, so keep it up while you explore.',
       'In a fight only Stamina comes back, slowly. Both refill after the fight, faster at inns and campsites.',
       'New skills come at levels 15, 25 and 35. Go back to your own trainer and type "learn <skill>": they cost 2, 6 and 12 gold towers. Your first skills are free when you join.',
     ],
@@ -207,7 +207,7 @@ module.exports = [
     words: ['healing', 'heal', 'rest', 'potions'],
     text: [
       'There is nothing to type to rest: just wait. Hits, Stamina and Power come back by themselves over time (a Hit about every 8 seconds), three times as fast at an inn (the Pig and Shield, on West Square) or a campsite (each region has one). Hurt badly, go to one before your next fight.',
-      'At the Temple of Ilomadar, "heal" restores your Hits for a copper bit a Hit. Healing draughts (Milena Kos\'s apothecary) and the tribes\' healing remedies heal 10 Hits: "drink <potion>". In a fight, drinking costs you your attack that round. Priests can also heal ("cast mend").',
+      'At the Temple of Ilomadar, "heal" restores your Hits for a copper bit a Hit. Healing draughts (Milena Kos\'s apothecary) and the tribes\' healing remedies heal 10 Hits: "drink <potion>". In a fight, drinking costs you your attack that round. Priests (and holy warriors from level 25) can also heal: "cast mend" for yourself, "cast mend <name>" for another player here.',
       'Some places allow you to rest and heal more quickly, but you\'ll have to find out where on your own.',
     ],
   },

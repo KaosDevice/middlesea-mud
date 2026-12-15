@@ -20,7 +20,7 @@
 const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
 const { SKILLS, GODS } = require('./class-data');
-const { pools } = require('./characters');
+const { pools, isReady } = require('./characters');
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
@@ -37,6 +37,9 @@ const SET_ON_TURN = { bless: 1, armour: 1 };
 // Words for "on me", and the moves and spells that work on you.
 const SELF_WORDS = ['self', 'me', 'myself'];
 const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste'];
+// Spells that can be cast on another player here too (the user's pick, 15
+// December 2026, "Yes, from level 5").
+const ON_FRIENDS = ['mend', 'blessing'];
 // Spells a hasted player casts again on their second turn (the second
 // piece): the damage spells and Mend.
 const REPEATS = ['firebolt', 'frost-dart', 'smite', 'thunderclap', 'mend'];
@@ -103,6 +106,12 @@ class Skills {
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
     if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters
     if (id === 'haste') return this.haste(player, targetWord); // on you or another player
+    if (ON_FRIENDS.includes(id) && targetWord) { // Mend and Blessing, on you or another player
+      const friend = this.cleanseTarget(player, targetWord);
+      if (!friend) return player.send(`You don't see "${targetWord}" here.`);
+      if (friend !== player) return this.onFriend(player, friend, id);
+      targetWord = '';
+    }
     // "self", "me" or "myself" means "on me" (the user's yes, 27 November
     // 2026): fine for what works on you, refused for what is aimed.
     if (SELF_WORDS.includes(String(targetWord || '').trim().toLowerCase())) {
@@ -130,7 +139,8 @@ class Skills {
 
   // Ready a move or spell in a fight. quiet: the fight's opening message
   // says enough.
-  ready(player, f, id, target, quiet) {
+  // friend: the player a Mend or Blessing is for, if not yourself.
+  ready(player, f, id, target, quiet, friend = null) {
     const skill = SKILLS[id];
     const say = (text) => { if (!quiet) player.send(text); };
     if (skill.timing === 'free') return this.free(player, f, id);
@@ -143,7 +153,8 @@ class Skills {
     // action or long: on your turn.
     if (f.stunned || f.skipNext || f.lose > 0) return player.send('You have no time for that this round. Wait for the next one.');
     if (f.queued && f.queued.id !== id) say(`You change your mind about ${SKILLS[f.queued.id].name}.`);
-    f.queued = { id, target: target || null };
+    f.queued = { id, target: target || null, ...(friend ? { player: friend } : {}) };
+    if (friend) return say(`You prepare to cast ${skill.name} on ${friend.character.name}.`);
     // "cast hold" picks Hold Person or Hold Monster on your turn, so say neither yet.
     if (id === 'hold-person' || id === 'hold-monster') return say('You prepare to cast a hold.');
     return say(skill.pool === 'power' ? `You prepare to cast ${skill.name}.` : `You get ready to ${skill.name.toLowerCase()}.`);
@@ -178,6 +189,56 @@ class Skills {
     if (f.queued && f.queued.id !== 'cleanse') player.send(`You change your mind about ${SKILLS[f.queued.id].name}.`);
     f.queued = { id: 'cleanse', target: null, player: target };
     return player.send('You prepare to cast Cleanse.');
+  }
+
+  // ---------- Mend and Blessing on a friend (15 December 2026) ----------
+  // "cast mend <name>", "cast blessing <name>": a player in the same room.
+  // In a fight of your own they wait for your turn, as on yourself. Out of
+  // one they're cast at once, but mending someone who is fighting still
+  // takes a round's time, so standing by is no faster than joining in.
+
+  onFriend(player, friend, id) {
+    const ch = player.character;
+    const skill = SKILLS[id];
+    const combat = this.combat;
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    if (!isReady(friend.character)) return player.send(`You can't cast ${skill.name} on ${friend.character.name} yet.`);
+    if (combat.inFight(player)) return this.ready(player, player.fight, id, null, false, friend);
+    if (id === 'mend') {
+      if (this.unhurt(friend)) return player.send(`${friend.character.name} isn't hurt.`);
+      if (combat.inFight(friend)) {
+        if (combat.now < (player.mendAgain || 0)) return player.send('You are still gathering yourself after the last Mend. (One a round, on someone who is fighting.)');
+        player.mendAgain = combat.now + combat.roundLength(friend);
+      }
+    }
+    this.pay(ch, skill);
+    if (!this.misfired(player, skill)) this.friendLands(player, friend, id);
+    return this.game.save(player);
+  }
+
+  unhurt(player) {
+    return player.character.hits >= pools(player.character).hits;
+  }
+
+  // Still in the world, and in the same room?
+  isHere(player, friend) {
+    return this.game.players.get(friend.character.name.toLowerCase()) === friend && friend.character.room === player.character.room;
+  }
+
+  friendLands(player, friend, id) {
+    const name = friend.character.name;
+    if (id === 'mend') {
+      const healed = this.heal(friend, player.character);
+      const hits = `${healed} Hit${healed === 1 ? '' : 's'}`;
+      player.send(`Your Mend heals ${name} for ${hits}.`);
+      friend.send(`${player.character.name} casts Mend on you. It heals ${hits}.`);
+    } else {
+      player.send(`You cast Blessing on ${name}.`);
+      friend.send(`${player.character.name} casts Blessing on you.`);
+      this.applySelf(friend, id);
+    }
+    this.game.save(friend);
+    this.game.sendStatus(friend);
   }
 
   // ---------- Haste (the second piece; the user's picks, 29 November 2026) ----------
@@ -324,12 +385,13 @@ class Skills {
     return 3 + Math.floor((ch.level || 1) / 5);
   }
 
-  heal(player) {
+  // by: the caster, whose level and Spirit count.
+  heal(player, by = player.character) {
     const ch = player.character;
-    const s = R.spellAtLevel(4, 8, ch.level || 1);
+    const s = R.spellAtLevel(4, 8, by.level || 1);
     const max = pools(ch).hits;
     const before = ch.hits;
-    ch.hits = Math.min(max, ch.hits + this.rng.range(s.min, s.max) + R.statBonus(effectiveStats(ch).spi));
+    ch.hits = Math.min(max, ch.hits + this.rng.range(s.min, s.max) + R.statBonus(effectiveStats(by).spi));
     if (player.fight && ch.hits > 0) player.fight.atZero = false;
     return ch.hits - before;
   }
@@ -456,7 +518,12 @@ class Skills {
       case 'mage-armour':
       case 'blessing':
       case 'endure':
+        if (q.player && !this.isHere(player, q.player)) { player.send(`${q.player.character.name} isn't here any more.`); return false; }
         this.pay(ch, skill);
+        if (q.player) {
+          if (!this.misfired(player, skill)) this.friendLands(player, q.player, q.id);
+          return true;
+        }
         if (!this.misfired(player, skill)) this.applySelf(player, q.id);
         return true;
       // Long spells: start casting now, land at the end of the round.
@@ -471,9 +538,10 @@ class Skills {
         return true;
       case 'thunderclap':
       case 'mend':
+        if (q.player && !this.isHere(player, q.player)) { player.send(`${q.player.character.name} isn't here any more.`); return false; }
         this.pay(ch, skill);
-        this.startCasting(f, { id: q.id, target: null });
-        player.send(`You begin to cast ${skill.name}...`);
+        this.startCasting(f, { id: q.id, target: null, ...(q.player ? { player: q.player } : {}) });
+        player.send(`You begin to cast ${skill.name}${q.player ? ` on ${q.player.character.name}` : ''}...`);
         return true;
       default:
         return false;
@@ -524,6 +592,10 @@ class Skills {
   landCast(player, f, c) {
     const name = SKILLS[c.id].name;
     if (this.misfired(player, SKILLS[c.id])) return; // the Power was spent when casting began
+    if (c.id === 'mend' && c.player) {
+      if (!this.isHere(player, c.player)) return player.send(`${c.player.character.name} isn't here any more. Your ${name} comes to nothing.`);
+      return this.friendLands(player, c.player, 'mend');
+    }
     if (c.id === 'mend') {
       const healed = this.heal(player);
       player.send(`Your ${name} heals ${healed} Hit${healed === 1 ? '' : 's'}.`);
