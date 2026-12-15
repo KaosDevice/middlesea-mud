@@ -246,8 +246,8 @@ function experienceToNext(level) {
   const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : Math.min(85, 5 + 2 * level);
   return 10 * level * kills;
 }
-// 70 since the halls below the engine (design/below-draft.md, half A).
-const LEVEL_CAP = 70;
+// 80 since the Giant's Rampart (design/rampart-draft.md, half A).
+const LEVEL_CAP = 80;
 
 // Weapon skill grows by itself: half your level, up to 20 at level 40; past
 // that +1 every 3 levels (the user's pick, 15 December 2026).
@@ -295,6 +295,19 @@ const HAMSTRING = { rounds: 4 };
 const SNARE = { rounds: 3 };
 // Ward: the damage it soaks.
 const wardSoaks = (level) => Math.floor((level || 1) / 2);
+// The level 75 skills (design/rampart-draft.md, section 8).
+// Sunder: the share of the target's armor that's gone, for everyone.
+const SUNDER = { share: 0.5, rounds: 5 };
+// Riposte: the chance to strike back when a blow in melee misses you.
+const RIPOSTE_PCT = 20;
+// Rapid fire: the chance of a second arrow, at another foe.
+const RAPID_FIRE_PCT = 50;
+// Deep frost: its dice are doubled, as Thunderclap's are, and nothing it
+// touches can move closer for this many rounds.
+const DEEP_FROST = { mult: 2, rounds: 2 };
+// Banish: double against the undead (the user: "Yes, both changes", 15
+// December 2026), and a hit can't spoil it (skills.js).
+const BANISH_UNDEAD = 2;
 // A "huge" monster (the group fights): twice the Hits, and twice the pay.
 const HUGE = 2;
 
@@ -318,4 +331,5 @@ module.exports = {
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,
+  SUNDER, RIPOSTE_PCT, RAPID_FIRE_PCT, DEEP_FROST, BANISH_UNDEAD,
 };

@@ -2776,3 +2776,33 @@ The user played the start zone and reported, in their words:
   section 12 of the draft.
 - **Approved (15 December 2026):** asked whether they approve the draft with
   all seven recommendations, the user said "Yes, approve it".
+- **Half A built (15 December 2026; "Yes, build half A").**
+- **Claude's choices in half A, for the user to see:**
+  - Sunder works with any weapon. A miss costs nothing, two don't add up, and
+    a second one waits until the first wears off.
+  - Riposte uses the main weapon or fists, never a bow. It can miss and
+    fumble like any blow, doesn't happen while you're knocked down or
+    paralyzed, and doesn't use up a strike from hiding.
+  - Rapid fire picks the nearest other foe. Bows only, not guns.
+  - Deep frost holds back even foes that resist frost, as Frost grip does.
+  - Banish reaches as far as Smite does (close).
+  - Haste casts Deep frost and Banish a second time.
+- **Measured on the game's own code** (`node sim/group-skills.js 400 --80`,
+  level 80, plain shop gear):
+  - Ymra Never-Knelt's numbers: alone 0-6%; warrior and priest 67-70%, rogue
+    and priest about 80%; pairs without a priest 0-29%; threes without a
+    priest 78-96%, with one 98-100%. Close to the draft, except warrior and
+    priest (97% there), as expected.
+  - Without -> with: Sunder 71 -> 78% alone against one 3 levels above, and
+    48 -> 67% for warrior and priest against Ymra; Rapid fire 83 -> 94%
+    against two 9 below, 60 -> 88% against three 14 below; Divine Inspiration
+    51 -> 69% alone against one 3 above. Riposte: no clear change.
+    Deep frost: 91 -> 94% against three 14 below, within chance.
+  - **Banish as first approved made no difference, even against the undead**
+    (90% without it, 85-90% with it, however the priest plays it). The draft
+    said it pays against the undead; that was wrong. It took a whole round, a
+    hit could spoil it, and two blows with Divine Inspiration did about as much.
+- **Banish changed (15 December 2026; the user: "Yes, both changes"):** a hit
+  can't spoil it, and it does double damage to the undead, not half as much
+  again. Now 95-96% against one undead 3 levels above. Against the living
+  nothing that can be measured changes.

@@ -806,3 +806,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   Hall of Hands, the Dig), and a person can be `onlyAfter` a quest, there
   only for those who have finished it (Issa). Claude's additions while
   building are listed in notes 7.12. Tests in `test/below.test.js`.
+- **Levels 70 to 80, half A** (15 December 2026, `design/rampart-draft.md`,
+  notes 7.13): the level cap is 80; gear tiers 75 (wall-hammered) and 80
+  (giant-wrought) in the shops and as drops with +7; the level 75 skills at
+  the trainers for 42 gold towers: Sunder (`combat.armourOf` is the one
+  place a monster's armor is read), Riposte, Rapid fire (the second arrow
+  goes to the nearest other foe), Deep frost, Banish, and Divine
+  Inspiration for holy warriors. `sim/group-skills.js --80` measures them on
+  the game's own code. Tests in `test/level-75.test.js`.

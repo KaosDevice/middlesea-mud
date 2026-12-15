@@ -46,8 +46,9 @@ packages.
   recommendations, and both halves are built.** Nothing further is agreed
   for what is behind the Last Door; the user has picked "Signs only" until 90
   to 100. **Levels 70 to 80 (`design/rampart-draft.md`, notes 7.13) are
-  approved, with all seven recommendations; nothing is built. Next: half A,
-  the rules (section 11 of the draft).**
+  approved, with all seven recommendations. Half A, the rules, is built (the
+  cap is 80, notes 7.13). Next: half B, the region
+  (section 11 of the draft).**
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -154,6 +155,7 @@ there too.
 - Levels 50 to 60, half B: the deep ice (`test/deep-ice.test.js`)
 - Levels 60 to 70, half A: cap 70, gear tiers 65 and 70, the level 65 skills (`test/level-65.test.js`)
 - Levels 60 to 70, half B: below the engine (`test/below.test.js`)
+- Levels 70 to 80, half A: cap 80, gear tiers 75 and 80, the level 75 skills (`test/level-75.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items
@@ -434,7 +436,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 780
+- `test/`: one file per step or piece (named in its index line above), 793
   tests in 73 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`

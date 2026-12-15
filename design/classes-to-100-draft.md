@@ -154,7 +154,7 @@ from level 5 (built 15 December 2026, section 8).
 | 45 | Renewal | 6 P | You or a friend heals 4 + half your Spirit bonus a round, 5 rounds; instant |
 | 55 | Your god's second gift | 8 P | See section 4 |
 | 65 | Healing circle | 14 P | Mend for everyone fighting beside you; long |
-| 75 | Banish | 10 P | 8-18 + Spirit bonus, half as much again to the undead; long |
+| 75 | Banish | 10 P | 8-18 + Spirit bonus, half as much again to the undead; long. *Changed 15 December 2026: double to the undead, and a hit can't spoil it (notes 7.13)* |
 | 85 | Sanctuary | 12 P | Once a fight: nothing attacks you or a friend for 2 rounds, or until they attack |
 | 95 | Call back | 30 P | Once an hour: a player who died in the last 10 minutes returns to their corpse, if they agree, with half their Hits and no experience penalty |
 

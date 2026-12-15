@@ -760,6 +760,9 @@ class Combat {
     }
     // Hamstring: paid when a melee blow lands on a foe not yet tried.
     if (next.hamstring && hit && melee && band === 0 && this.monsters.has(t) && t.hits > 0) skills.hamstring(player, t);
+    // Sunder: paid when a blow lands; it stays readied while the target's
+    // armor is still split from the last one.
+    if (next.sunder && hit && this.monsters.has(t) && t.hits > 0) skills.sunder(player, t);
     // Cleave: a hit also strikes a second foe in melee.
     if (cleave && hit) {
       const other = [...f.foes.entries()].find(([m, b]) => m !== t && b === 0 && this.monsters.has(m));
@@ -767,6 +770,14 @@ class Combat {
     }
     // Quick shot: a second arrow.
     if (quick && this.monsters.has(t) && t.hits > 0) this.playerAttacks(player, t, w, f.foes.get(t));
+    // Rapid fire: a second arrow, at the nearest other foe.
+    if (!melee && !w.firearm && (ch.skills || []).includes('rapid-fire') && player.fight) {
+      const other = [...f.foes.entries()].filter(([m]) => m !== t && this.monsters.has(m) && m.hits > 0).sort((a, b) => a[1] - b[1])[0];
+      if (other && this.rng.pct(R.RAPID_FIRE_PCT)) {
+        player.send('You loose a second arrow!');
+        this.playerAttacks(player, other[0], w, other[1]);
+      }
+    }
     // Divine Inspiration: an extra melee blow each round.
     if (melee && band === 0 && e.inspire > 0 && this.monsters.has(t) && t.hits > 0) this.playerAttacks(player, t, w, 0);
     // Two weapons: an off-hand blow in melee.
@@ -786,8 +797,8 @@ class Combat {
     const f = player.fight;
     const skills = this.game.skills;
     const e = (skills && player.effects) || {};
-    const opening = Boolean(f && f.opening) && !opts.offhand;
-    if (f && !opts.offhand) f.opening = false;
+    const opening = Boolean(f && f.opening) && !opts.offhand && !opts.riposte;
+    if (f && !opts.offhand && !opts.riposte) f.opening = false;
     if (f) f.unseen = false; // striking gives you away (a hasted Vanish)
     if (w.firearm) {
       this.game.inventory.useShot(ch);
@@ -839,7 +850,7 @@ class Combat {
     // Against the undead, x1.5 (adventure 3, the user's pick).
     if (e.kindle > 0) dmg += Math.floor(this.rng.range(1, 3) * this.elementMult(m, 'fire') * (m.flags.includes('undead') ? R.UNDEAD_HOLY : 1));
     if (m.effects && m.effects.mark && m.effects.mark.by === player) dmg += 2;
-    dmg = Math.max(1, dmg - m.armourRed);
+    dmg = Math.max(1, dmg - this.armourOf(m));
     m.hits -= dmg;
     this.sharing.hurt(m, player, dmg);
     const [verb, , extra] = this.hitWords(dmg, m.maxHits);
@@ -851,6 +862,22 @@ class Combat {
     if (m.hits <= 0) { this.monsterDies(m, player); return true; }
     if (w.firearm) this.moraleCheck(m, dmg); // gun-shy monsters may run
     return true;
+  }
+
+  // What a monster's armor takes off each blow or spell (less when Sundered).
+  armourOf(m) {
+    return m.effects && m.effects.sunder > 0 ? Math.floor(m.armourRed * (1 - R.SUNDER.share)) : m.armourRed;
+  }
+
+  // Riposte: a blow in melee missed; strike back with the main weapon, or
+  // fists (never a bow or a gun).
+  riposte(player, m) {
+    const ch = player.character;
+    const f = player.fight;
+    if (!f || !(ch.skills || []).includes('riposte') || !this.monsters.has(m) || m.hits <= 0) return;
+    if (f.stunned || ch.paralysis || !this.rng.pct(R.RIPOSTE_PCT)) return;
+    player.send('You strike back!');
+    this.playerAttacks(player, m, this.game.inventory.weapon(ch, 'main') || R.UNARMED, 0, { riposte: true });
   }
 
   // A monster's missed blow may be a critical miss too (5%): it loses its
@@ -980,7 +1007,8 @@ class Combat {
       + R.levelGap(m.level, ch.level); // level gap (the class balance): +3% a level it is above you
     if (!this.rng.pct(R.hitChance(m.attack, defence, mod))) {
       player.send(`${name} misses you.`);
-      return this.monsterCriticalMiss(m, player);
+      this.monsterCriticalMiss(m, player);
+      return this.riposte(player, m);
     }
     // Armour takes a quarter of its total off every blow; Mage Armour,
     // Iron stance and Rebuke take off more. At least 1 gets through.
@@ -1053,7 +1081,7 @@ class Combat {
   // a mastercrafted item of their tier (level rounded down to 5): the
   // chance gives about 12 drops while levelling through a tier, tripled
   // for tough and named monsters. Mostly armour and jewellery, carrying
-  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50), +5 (55-60) or +6 (65-70) to one stat, three times
+  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50), +5 (55-60), +6 (65-70) or +7 (75-80) to one stat, three times
   // in four one of the killer's class's main stats; now and then a weapon
   // (+1 damage, no bonus). Tier 5 items carry no bonus.
   dropChance(tier, kind) {
@@ -1064,7 +1092,7 @@ class Combat {
 
   // ownerOf: who the item is for, when a kill is shared (sharing.js).
   mastercraftedDrop(m, killer, ownerOf = () => killer) {
-    const tier = Math.min(70, Math.floor(m.level / 5) * 5);
+    const tier = Math.min(80, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
     const sure = (this.templates[m.template] || {}).sureMastercrafted;
@@ -1076,7 +1104,7 @@ class Combat {
     const id = pool[this.rng.range(0, pool.length - 1)];
     const item = { t: id, q: 'mastercrafted' };
     const owner = ownerOf(item);
-    const bonus = tier >= 65 ? 6 : tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
+    const bonus = tier >= 75 ? 7 : tier >= 65 ? 6 : tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
     if (bonus && this.game.inventory.templates[id].kind === 'armour') {
       const main = CLASS_MAIN[owner && owner.character && owner.character.className];
       const stats = main && this.rng.pct(75) ? main : STATS;

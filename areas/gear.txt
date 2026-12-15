@@ -5508,3 +5508,789 @@ value: 6 towers
 keywords: charm, hush-quenched
 description:
   A small carved charm on a thong. Quenched in water that has never heard a sound.
+
+item: t75-dagger
+name: a wall-hammered dagger
+kind: weapon
+weapon: dagger
+level: 75
+value: 5 towers
+keywords: dagger, knife, wall-hammered
+description:
+  A sharp dagger with a wrapped grip. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-sword
+name: a wall-hammered sword
+kind: weapon
+weapon: sword
+level: 75
+value: 13 towers
+keywords: sword, blade, wall-hammered
+description:
+  A straight, double-edged sword. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-axe
+name: a wall-hammered hand axe
+kind: weapon
+weapon: axe
+level: 75
+value: 9 towers 5 moons
+keywords: axe, hand axe, wall-hammered
+description:
+  A hand axe with a bearded head. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-mace
+name: a wall-hammered mace
+kind: weapon
+weapon: mace
+level: 75
+value: 11 towers 5 moons
+keywords: mace, wall-hammered
+description:
+  A flanged mace on an iron-bound haft. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-spear
+name: a wall-hammered spear
+kind: weapon
+weapon: spear
+level: 75
+value: 9 towers 5 moons
+keywords: spear, wall-hammered
+description:
+  A long ash spear with a leaf-shaped head. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-greataxe
+name: a wall-hammered greataxe
+kind: weapon
+weapon: greataxe
+level: 75
+value: 32 towers 5 moons
+keywords: greataxe, axe, wall-hammered
+description:
+  A two-handed axe with a broad, curved blade. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-maul
+name: a wall-hammered maul
+kind: weapon
+weapon: maul
+level: 75
+value: 29 towers
+keywords: maul, hammer, wall-hammered
+description:
+  A two-handed hammer with a heavy square head. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-staff
+name: a wall-hammered staff
+kind: weapon
+weapon: staff
+level: 75
+value: 1 tower 5 moons
+keywords: staff, wall-hammered
+description:
+  A tall staff shod with metal at both ends. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-bow
+name: a wall-hammered bow
+kind: weapon
+weapon: bow
+level: 75
+value: 16 towers
+keywords: bow, wall-hammered
+description:
+  A recurved bow of horn and wood, with a waxed string. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-pistol
+name: a wall-hammered pistol
+kind: weapon
+weapon: pistol
+level: 75
+value: 80 towers 5 moons
+keywords: pistol, gun, wall-hammered
+description:
+  A wheel-lock pistol with a brass-capped butt. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-arquebus
+name: a wall-hammered arquebus
+kind: weapon
+weapon: arquebus
+level: 75
+value: 129 towers
+keywords: arquebus, gun, wall-hammered
+description:
+  A long matchlock gun with a forked rest. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-blunderbuss
+name: a wall-hammered blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 75
+value: 113 towers
+keywords: blunderbuss, gun, wall-hammered
+description:
+  A short gun with a wide, flared muzzle. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-heavy-chest
+name: a wall-hammered breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 31
+level: 75
+value: 13 towers
+keywords: breastplate, plate, wall-hammered
+description:
+  A breastplate of shaped plate over a padded jack. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-heavy-legs
+name: a wall-hammered pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 20
+level: 75
+value: 6 towers 5 moons
+keywords: greaves, wall-hammered
+description:
+  Plate greaves with articulated knees. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-heavy-head
+name: a wall-hammered helm
+kind: armour
+slot: head
+weight: heavy
+armour: 12
+level: 75
+value: 3 towers
+keywords: helm, helmet, wall-hammered
+description:
+  A plate helm with a hinged visor. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-heavy-hands
+name: a wall-hammered pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 8
+level: 75
+value: 3 towers
+keywords: gauntlets, wall-hammered
+description:
+  Plate gauntlets over leather gloves. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-heavy-feet
+name: a wall-hammered pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 8
+level: 75
+value: 3 towers
+keywords: sabatons, boots, wall-hammered
+description:
+  Plated boots, heavy and loud on stone. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-medium-chest
+name: a wall-hammered mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 24
+level: 75
+value: 9 towers
+keywords: mail, shirt, wall-hammered
+description:
+  A shirt of riveted rings, heavy on the shoulders. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-medium-legs
+name: a wall-hammered pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 15
+level: 75
+value: 4 towers 5 moons
+keywords: leggings, mail, wall-hammered
+description:
+  Mail leggings laced over padded trousers. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-medium-head
+name: a wall-hammered mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 9
+level: 75
+value: 2 towers 5 moons
+keywords: coif, mail, wall-hammered
+description:
+  A hood of mail that covers neck and shoulders. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-medium-hands
+name: a wall-hammered pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 6
+level: 75
+value: 2 towers 5 moons
+keywords: mittens, mail, wall-hammered
+description:
+  Mail mittens with leather palms. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-medium-feet
+name: a wall-hammered pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 6
+level: 75
+value: 2 towers 5 moons
+keywords: boots, mail, wall-hammered
+description:
+  Leather boots with mail sewn over the tops. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-light-chest
+name: a wall-hammered leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 17
+level: 75
+value: 6 towers 5 moons
+keywords: jerkin, leather, wall-hammered
+description:
+  A jerkin of hardened leather, quiet when you move. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-light-legs
+name: a wall-hammered pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 10
+level: 75
+value: 3 towers
+keywords: breeches, leather, wall-hammered
+description:
+  Leather breeches, close-fitting and supple. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-light-head
+name: a wall-hammered leather cap
+kind: armour
+slot: head
+weight: light
+armour: 6
+level: 75
+value: 1 tower 5 moons
+keywords: cap, leather, wall-hammered
+description:
+  A close leather cap with ear flaps. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-light-hands
+name: a wall-hammered pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 4
+level: 75
+value: 1 tower 5 moons
+keywords: gloves, leather, wall-hammered
+description:
+  Thin leather gloves that keep a feel for things. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-light-feet
+name: a wall-hammered pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 4
+level: 75
+value: 1 tower 5 moons
+keywords: boots, leather, wall-hammered
+description:
+  Soft-soled leather boots. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-cloth-chest
+name: a wall-hammered robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 7
+level: 75
+value: 4 towers 5 moons
+keywords: robe, wall-hammered
+description:
+  A long robe of heavy wool, lined against the cold. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-cloth-legs
+name: a wall-hammered pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 5
+level: 75
+value: 2 towers 5 moons
+keywords: trousers, wall-hammered
+description:
+  Quilted trousers stuffed with wool. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-cloth-head
+name: a wall-hammered hood
+kind: armour
+slot: head
+weight: cloth
+armour: 3
+level: 75
+value: 1 tower
+keywords: hood, wall-hammered
+description:
+  A deep wool hood. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-cloth-hands
+name: a wall-hammered pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 75
+value: 1 tower
+keywords: gloves, wool, wall-hammered
+description:
+  Fingerless wool gloves. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-cloth-feet
+name: a wall-hammered pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 75
+value: 1 tower
+keywords: shoes, felt, wall-hammered
+description:
+  Felt shoes with leather soles. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-amulet
+name: a wall-hammered amulet
+kind: armour
+slot: neck
+armour: 0
+level: 75
+value: 6 towers 5 moons
+keywords: amulet, wall-hammered
+description:
+  An amulet on a fine chain. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-ring
+name: a wall-hammered ring
+kind: armour
+slot: finger
+armour: 0
+level: 75
+value: 6 towers 5 moons
+keywords: ring, wall-hammered
+description:
+  A heavy ring set with a small stone. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t75-charm
+name: a wall-hammered charm
+kind: armour
+slot: trinket
+armour: 0
+level: 75
+value: 6 towers 5 moons
+keywords: charm, wall-hammered
+description:
+  A small carved charm on a thong. Beaten flat between two blocks that were meant for the Rampart.
+
+item: t80-dagger
+name: a giant-wrought dagger
+kind: weapon
+weapon: dagger
+level: 80
+value: 5 towers
+keywords: dagger, knife, giant-wrought
+description:
+  A sharp dagger with a wrapped grip. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-sword
+name: a giant-wrought sword
+kind: weapon
+weapon: sword
+level: 80
+value: 13 towers
+keywords: sword, blade, giant-wrought
+description:
+  A straight, double-edged sword. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-axe
+name: a giant-wrought hand axe
+kind: weapon
+weapon: axe
+level: 80
+value: 9 towers 5 moons
+keywords: axe, hand axe, giant-wrought
+description:
+  A hand axe with a bearded head. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-mace
+name: a giant-wrought mace
+kind: weapon
+weapon: mace
+level: 80
+value: 11 towers 5 moons
+keywords: mace, giant-wrought
+description:
+  A flanged mace on an iron-bound haft. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-spear
+name: a giant-wrought spear
+kind: weapon
+weapon: spear
+level: 80
+value: 9 towers 5 moons
+keywords: spear, giant-wrought
+description:
+  A long ash spear with a leaf-shaped head. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-greataxe
+name: a giant-wrought greataxe
+kind: weapon
+weapon: greataxe
+level: 80
+value: 32 towers 5 moons
+keywords: greataxe, axe, giant-wrought
+description:
+  A two-handed axe with a broad, curved blade. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-maul
+name: a giant-wrought maul
+kind: weapon
+weapon: maul
+level: 80
+value: 29 towers
+keywords: maul, hammer, giant-wrought
+description:
+  A two-handed hammer with a heavy square head. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-staff
+name: a giant-wrought staff
+kind: weapon
+weapon: staff
+level: 80
+value: 1 tower 5 moons
+keywords: staff, giant-wrought
+description:
+  A tall staff shod with metal at both ends. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-bow
+name: a giant-wrought bow
+kind: weapon
+weapon: bow
+level: 80
+value: 16 towers
+keywords: bow, giant-wrought
+description:
+  A recurved bow of horn and wood, with a waxed string. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-pistol
+name: a giant-wrought pistol
+kind: weapon
+weapon: pistol
+level: 80
+value: 80 towers 5 moons
+keywords: pistol, gun, giant-wrought
+description:
+  A wheel-lock pistol with a brass-capped butt. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-arquebus
+name: a giant-wrought arquebus
+kind: weapon
+weapon: arquebus
+level: 80
+value: 129 towers
+keywords: arquebus, gun, giant-wrought
+description:
+  A long matchlock gun with a forked rest. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-blunderbuss
+name: a giant-wrought blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 80
+value: 113 towers
+keywords: blunderbuss, gun, giant-wrought
+description:
+  A short gun with a wide, flared muzzle. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-heavy-chest
+name: a giant-wrought breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 34
+level: 80
+value: 13 towers
+keywords: breastplate, plate, giant-wrought
+description:
+  A breastplate of shaped plate over a padded jack. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-heavy-legs
+name: a giant-wrought pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 21
+level: 80
+value: 6 towers 5 moons
+keywords: greaves, giant-wrought
+description:
+  Plate greaves with articulated knees. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-heavy-head
+name: a giant-wrought helm
+kind: armour
+slot: head
+weight: heavy
+armour: 13
+level: 80
+value: 3 towers
+keywords: helm, helmet, giant-wrought
+description:
+  A plate helm with a hinged visor. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-heavy-hands
+name: a giant-wrought pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 8
+level: 80
+value: 3 towers
+keywords: gauntlets, giant-wrought
+description:
+  Plate gauntlets over leather gloves. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-heavy-feet
+name: a giant-wrought pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 8
+level: 80
+value: 3 towers
+keywords: sabatons, boots, giant-wrought
+description:
+  Plated boots, heavy and loud on stone. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-medium-chest
+name: a giant-wrought mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 26
+level: 80
+value: 9 towers
+keywords: mail, shirt, giant-wrought
+description:
+  A shirt of riveted rings, heavy on the shoulders. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-medium-legs
+name: a giant-wrought pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 16
+level: 80
+value: 4 towers 5 moons
+keywords: leggings, mail, giant-wrought
+description:
+  Mail leggings laced over padded trousers. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-medium-head
+name: a giant-wrought mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 10
+level: 80
+value: 2 towers 5 moons
+keywords: coif, mail, giant-wrought
+description:
+  A hood of mail that covers neck and shoulders. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-medium-hands
+name: a giant-wrought pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 6
+level: 80
+value: 2 towers 5 moons
+keywords: mittens, mail, giant-wrought
+description:
+  Mail mittens with leather palms. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-medium-feet
+name: a giant-wrought pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 6
+level: 80
+value: 2 towers 5 moons
+keywords: boots, mail, giant-wrought
+description:
+  Leather boots with mail sewn over the tops. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-light-chest
+name: a giant-wrought leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 18
+level: 80
+value: 6 towers 5 moons
+keywords: jerkin, leather, giant-wrought
+description:
+  A jerkin of hardened leather, quiet when you move. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-light-legs
+name: a giant-wrought pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 11
+level: 80
+value: 3 towers
+keywords: breeches, leather, giant-wrought
+description:
+  Leather breeches, close-fitting and supple. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-light-head
+name: a giant-wrought leather cap
+kind: armour
+slot: head
+weight: light
+armour: 7
+level: 80
+value: 1 tower 5 moons
+keywords: cap, leather, giant-wrought
+description:
+  A close leather cap with ear flaps. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-light-hands
+name: a giant-wrought pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 4
+level: 80
+value: 1 tower 5 moons
+keywords: gloves, leather, giant-wrought
+description:
+  Thin leather gloves that keep a feel for things. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-light-feet
+name: a giant-wrought pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 4
+level: 80
+value: 1 tower 5 moons
+keywords: boots, leather, giant-wrought
+description:
+  Soft-soled leather boots. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-cloth-chest
+name: a giant-wrought robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 9
+level: 80
+value: 4 towers 5 moons
+keywords: robe, giant-wrought
+description:
+  A long robe of heavy wool, lined against the cold. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-cloth-legs
+name: a giant-wrought pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 5
+level: 80
+value: 2 towers 5 moons
+keywords: trousers, giant-wrought
+description:
+  Quilted trousers stuffed with wool. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-cloth-head
+name: a giant-wrought hood
+kind: armour
+slot: head
+weight: cloth
+armour: 3
+level: 80
+value: 1 tower
+keywords: hood, giant-wrought
+description:
+  A deep wool hood. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-cloth-hands
+name: a giant-wrought pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 80
+value: 1 tower
+keywords: gloves, wool, giant-wrought
+description:
+  Fingerless wool gloves. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-cloth-feet
+name: a giant-wrought pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 80
+value: 1 tower
+keywords: shoes, felt, giant-wrought
+description:
+  Felt shoes with leather soles. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-amulet
+name: a giant-wrought amulet
+kind: armour
+slot: neck
+armour: 0
+level: 80
+value: 6 towers 5 moons
+keywords: amulet, giant-wrought
+description:
+  An amulet on a fine chain. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-ring
+name: a giant-wrought ring
+kind: armour
+slot: finger
+armour: 0
+level: 80
+value: 6 towers 5 moons
+keywords: ring, giant-wrought
+description:
+  A heavy ring set with a small stone. Made by somebody with very large hands and a great deal of patience.
+
+item: t80-charm
+name: a giant-wrought charm
+kind: armour
+slot: trinket
+armour: 0
+level: 80
+value: 6 towers 5 moons
+keywords: charm, giant-wrought
+description:
+  A small carved charm on a thong. Made by somebody with very large hands and a great deal of patience.

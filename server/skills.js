@@ -29,7 +29,7 @@ const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
 // 50 rounds, 5 minutes out of a fight (the mage fix, 28 November 2026).
 const ROUNDS = {
   bless: 5, armour: 50, inspire: 5, stance: 5, evade: 3, kindle: 5, endure: 5,
-  trick: 3, rebuke: 5, frost: 2, mark: 5, pinned: R.PINNED.rounds, forge: R.FORGEFIRE.rounds, wall: R.SHIELD_WALL.rounds,
+  trick: 3, rebuke: 5, frost: 2, mark: 5, pinned: R.PINNED.rounds, forge: R.FORGEFIRE.rounds, wall: R.SHIELD_WALL.rounds, sunder: R.SUNDER.rounds,
 };
 // Sim: Blessing and Mage Armour are cast on your turn and the round they
 // are cast in doesn't count, so they are set one higher.
@@ -46,7 +46,7 @@ const IN_FIGHT = ['second-wind', 'vanish', 'ward', 'healing-circle'];
 const ONCE = { 'second-wind': 'windUsed', vanish: 'vanishUsed' };
 // Spells a hasted player casts again on their second turn (the second
 // piece): the damage spells and Mend.
-const REPEATS = ['firebolt', 'frost-dart', 'chain-lightning', 'smite', 'thunderclap', 'mend'];
+const REPEATS = ['firebolt', 'frost-dart', 'chain-lightning', 'smite', 'thunderclap', 'mend', 'deep-frost', 'banish'];
 
 class Skills {
   constructor(game) {
@@ -446,6 +446,20 @@ class Skills {
     player.send(`You cut low, and ${this.combat.name(m)} staggers. (Hamstring: it acts only every other round, ${R.HAMSTRING.rounds} rounds.)`);
   }
 
+  // The level 75 skills (design/rampart-draft.md, section 8). A blow landed
+  // with Sunder readied. It stays readied if this foe's armor is split already.
+  sunder(player, m) {
+    const ch = player.character;
+    const skill = SKILLS.sunder;
+    const me = this.monsterEffects(m);
+    if (me.sunder > 0) return;
+    delete player.fight.next.sunder;
+    if (!this.canPay(ch, skill)) { player.send(this.short(ch, skill)); return; }
+    this.pay(ch, skill);
+    me.sunder = ROUNDS.sunder + 1; // this round doesn't count
+    player.send(`You split ${this.combat.name(m)}'s armor open. (Sunder: half its armor is gone, ${ROUNDS.sunder} rounds.)`);
+  }
+
   // "snare": set before a fight; kept on the character until one springs it.
   snare(player) {
     const ch = player.character;
@@ -744,7 +758,7 @@ class Skills {
         if (!this.game.inventory.shieldBonus(ch)) { player.send('You need a shield to bash with.'); return false; }
         if (!t || band > 0) { player.send('You need to be in melee to bash.'); return false; }
         this.pay(ch, skill);
-        const dmg = Math.max(1, this.rng.range(1, 3) - t.armourRed);
+        const dmg = Math.max(1, this.rng.range(1, 3) - combat.armourOf(t));
         t.hits -= dmg;
         combat.sharing.hurt(t, player, dmg);
         const stun = this.rng.pct(30);
@@ -882,8 +896,9 @@ class Skills {
       case 'frost-dart':
       case 'chain-lightning':
       case 'smite':
+      case 'banish':
         if (!t) return false;
-        if (q.id === 'smite' && band > 1) { player.send(`${cap(the(t.name))} is too far away to smite.`); return false; }
+        if ((q.id === 'smite' || q.id === 'banish') && band > 1) { player.send(`${cap(the(t.name))} is too far away to ${q.id}.`); return false; }
         this.pay(ch, skill);
         this.startCasting(f, { id: q.id, target: t });
         player.send(`You begin to cast ${skill.name}...`);
@@ -895,6 +910,7 @@ class Skills {
         player.send(`You begin to cast ${skill.name}...`);
         return true;
       case 'thunderclap':
+      case 'deep-frost':
       case 'mend':
         if (q.player && !this.isHere(player, q.player)) { player.send(`${q.player.character.name} isn't here any more.`); return false; }
         this.pay(ch, skill);
@@ -909,7 +925,7 @@ class Skills {
   // Spell damage: no hit roll (as in the simulator); grows with level.
   // mult: the mage fix (28 November 2026) multiplies the roll, after the
   // stat bonus and before the target's armor.
-  // el: 'fire', 'frost' or 'lightning' (Firebolt, Frost Dart, Chain lightning): double
+  // el: 'fire', 'frost' or 'lightning' (Firebolt, Frost Dart, Chain lightning, Deep frost): double
   // against a monster weak to it, nothing against one that resists it,
   // as fire weapons (design/burning-draft.md, the user's picks, 29
   // November 2026).
@@ -928,7 +944,7 @@ class Skills {
       roll += sm.whole + (sm.chance > 0 && this.rng.pct(sm.chance) ? 1 : 0);
     }
     const focus = (ch.skills || []).includes('arcane-focus') ? R.arcaneFocus(ch.level) : 1;
-    const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult) - m.armourRed);
+    const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult) - this.combat.armourOf(m));
     m.hits -= dmg;
     this.combat.sharing.hurt(m, player, dmg);
     player.send(`Your ${name} strikes ${this.combat.name(m)}.${elMult > 1 ? ` It is weak to ${el}!` : ''}${ch.numbers ? ` (${dmg})` : ''}`);
@@ -966,6 +982,16 @@ class Skills {
       for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 2, 6, null, name, R.MAGE_SPELL_MULT * R.THUNDERCLAP_MULT);
       return;
     }
+    if (c.id === 'deep-frost') {
+      player.send('The cold of the deep ice rolls out from you!');
+      for (const m of [...f.foes.keys()]) {
+        if (!this.combat.monsters.has(m) || m.hits <= 0) continue;
+        const me = this.monsterEffects(m);
+        me.frost = Math.max(me.frost || 0, R.DEEP_FROST.rounds + 1); // this round doesn't count
+        this.spellDamage(player, m, 4, 10, null, name, R.MAGE_SPELL_MULT * R.DEEP_FROST.mult, 'frost');
+      }
+      return;
+    }
     if (!c.target || !this.combat.monsters.has(c.target) || c.target.hits <= 0) return;
     player.send(`Your ${name} flies!`);
     if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT, 'fire');
@@ -976,6 +1002,7 @@ class Skills {
       this.spellDamage(player, c.target, 5, 12, 'int', name, R.MAGE_SPELL_MULT, 'lightning');
       for (const m of others) if (this.combat.monsters.has(m)) this.spellDamage(player, m, 5, 12, 'int', name, R.MAGE_SPELL_MULT * R.CHAIN.share, 'lightning');
     }
+    if (c.id === 'banish') this.spellDamage(player, c.target, 8, 18, 'spi', name, c.target.flags.includes('undead') ? R.BANISH_UNDEAD : 1);
     if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi', name, c.target.flags.includes('undead') ? R.UNDEAD_HOLY : 1);
   }
 
@@ -983,7 +1010,7 @@ class Skills {
   // shield raises it). The Power is spent either way.
   maybeSpoil(player) {
     const f = player.fight;
-    if (!f || !f.casting) return;
+    if (!f || !f.casting || f.casting.id === 'banish') return; // nothing spoils a Banish
     const ch = player.character;
     if (this.rng.pct(R.spoilChance(effectiveStats(ch).wil, Boolean(this.game.inventory.shieldBonus(ch))))) {
       const which = f.casting2 ? 'casting2' : 'casting'; // the latest spell first
@@ -1025,7 +1052,7 @@ class Skills {
         if (m.target !== player) continue;
         if (m.challenge && m.challenge.by === player && --m.challenge.rounds <= 0) this.challengeEnds(player, m);
         if (!m.effects) continue;
-        for (const k of ['trick', 'rebuke', 'frost', 'pinned']) if (m.effects[k] > 0) m.effects[k]--;
+        for (const k of ['trick', 'rebuke', 'frost', 'pinned', 'sunder']) if (m.effects[k] > 0) m.effects[k]--;
         if (m.effects.held > 0 && --m.effects.held === 0 && this.combat.monsters.has(m)) player.send(`${this.combat.name(m, true)} breaks free of the ${m.effects.heldBy || 'hold'}.`);
         if (m.effects.slowed && m.effects.slowed.rounds && --m.effects.slowed.rounds <= 0) { // a Hamstring
           m.effects.slowed = null;

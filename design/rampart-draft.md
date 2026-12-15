@@ -497,7 +497,8 @@ level 75 skill.
   bands, and better against anything weak to frost. It also holds everyone off
   for 2 rounds, which helps friends, and that can only be measured on the
   game's own code.
-- **Banish stays as approved.** Used to open a fight it makes no difference
+- **Banish** (*this was wrong, and the user changed the spell on 15 December
+  2026: see notes 7.13*) **stays as approved.** Used to open a fight it makes no difference
   alone, and cast over and over it makes a priest worse (80% down to 62% at 75, against one 3 above). It
   pays against the undead: half as much again. Its description will say so.
 - **Riposte is small** (1 to 3 points alone, 2 to 7 against bands).

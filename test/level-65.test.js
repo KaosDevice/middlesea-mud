@@ -50,11 +50,11 @@ const HITS = { attack: 500, min: 40, max: 40 };
 const round = (w, p) => { for (const o of w.people) o.seen.length = 0; w.combat.round(p.player); return p.text(); };
 const landing = (w) => { w.rng.pct = (n) => n >= 60; }; // likely blows land, crits don't
 
-test('a character goes on to 70, and no further', () => {
-  assert.equal(R.LEVEL_CAP, 70);
+test('a level 60 character goes on past 70 to the cap', () => {
+  assert.equal(R.LEVEL_CAP, 80);
   const w = world(['Ana', 'warrior', [], { level: 60, xp: 0 }]);
   w.game.gainExperience(w.people[0].player, 9000000);
-  assert.equal(w.people[0].ch.level, 70);
+  assert.equal(w.people[0].ch.level, R.LEVEL_CAP);
 });
 
 test('each class learns its level 65 skill for 33 gold towers; holy warriors by their god', () => {
@@ -72,7 +72,6 @@ test('each class learns its level 65 skill for 33 gold towers; holy warriors by 
     const said = w.say(a, `learn ${SKILLS[id].name}`);
     assert.ok(a.ch.skills.includes(id), `${cls}: ${said}`);
     assert.equal(a.ch.coins, 0);
-    assert.ok(!CLASSES[cls].skills.some(([lv]) => lv > 65));
   }
 });
 
@@ -260,7 +259,7 @@ test('holy warriors cast their god\'s second gift without losing their round', (
 test('tiers 65 and 70: drops carry +6 to a stat, and the shops sell the gear', () => {
   const w = world(['Ana', 'warrior', []]);
   const [a] = w.people;
-  for (const [level, tier, bonus] of [[64, 60, 5], [65, 65, 6], [70, 70, 6], [80, 70, 6]]) {
+  for (const [level, tier, bonus] of [[64, 60, 5], [65, 65, 6], [70, 70, 6], [74, 70, 6]]) {
     const m = w.foe({ level });
     w.rng.pct = (n) => n > 2 && n !== 15;
     const d = w.combat.mastercraftedDrop(m, a.player);

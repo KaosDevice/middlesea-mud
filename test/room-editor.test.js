@@ -150,7 +150,7 @@ test('a change the area checker rejects is not written, and says why', () => {
   const before = w.read('west-square');
   assert.throws(
     () => w.ed.save('Warden', 'west-square/pig-and-shield', { name: 'The Pig and Shield', search: '99' }),
-    /Not saved\. The area checker found problems:\nwest-square\.txt, line \d+: Search must be a level from 1 to 70/,
+    /Not saved\. The area checker found problems:\nwest-square\.txt, line \d+: Search must be a level from 1 to 80/,
   );
   assert.equal(w.read('west-square'), before);
   assert.equal(w.backups('west-square').length, 0);
