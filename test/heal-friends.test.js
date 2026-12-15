@@ -148,6 +148,107 @@ test('haste casts a friend\'s Mend twice', () => {
   assert.equal((w.pia.text().match(/Your Mend heals Bor/g) || []).length, 2);
 });
 
+const gained = (p) => Number((/You gain (\d+) experience/.exec(p.text()) || [])[1] || 0);
+// Bor alone hurts it and kills it.
+const borKills = (w, m) => {
+  w.combat.sharing.hurt(m, w.bor.player, 5);
+  w.pia.seen.length = 0; w.bor.seen.length = 0;
+  w.combat.monsterDies(m, w.bor.player);
+  return [gained(w.bor), gained(w.pia)];
+};
+const bigFoe = (w) => Object.assign(w.foe(), { level: 10, kind: 'ordinary' });
+
+test('a healer shares the kill, from outside the fight or in it: 75% each, coins and items too', () => {
+  for (const inside of [false, true]) {
+    const w = world();
+    const m = bigFoe(w);
+    m.flags = []; // no animal: it carries coins
+    w.fight(m, w.bor, ...(inside ? [w.pia] : []));
+    w.say(w.pia, 'cast mend bor');
+    if (inside) w.combat.round(w.pia.player);
+    assert.deepEqual(borKills(w, m), [75, 75]);
+    const c = w.combat.corpses.get(YARD).at(-1);
+    assert.deepEqual([...c.shares.coins], [['bor', 5], ['pia', 5]]);
+  }
+});
+
+test('it counts for every monster the friend is fighting then, and not for later ones', () => {
+  const w = world();
+  const [a, b, later] = [bigFoe(w), bigFoe(w), bigFoe(w)];
+  w.fight(a, w.bor); w.fight(b, w.bor);
+  w.say(w.pia, 'cast mend bor');
+  w.fight(later, w.bor);
+  assert.deepEqual([borKills(w, a), borKills(w, b), borKills(w, later)], [[75, 75], [75, 75], [100, 0]]);
+});
+
+test('no share for Blessing, for healing before the fight, or for healing yourself', () => {
+  for (const cmd of ['cast blessing bor', 'cast mend']) {
+    const w = world();
+    const m = bigFoe(w);
+    w.fight(m, w.bor);
+    w.say(w.pia, cmd);
+    assert.deepEqual(borKills(w, m), [100, 0], cmd);
+  }
+  const w = world();
+  w.say(w.pia, 'cast mend bor');
+  const m = bigFoe(w);
+  w.fight(m, w.bor);
+  assert.deepEqual(borKills(w, m), [100, 0]);
+});
+
+test('no share for a Mend that heals nothing', () => {
+  const w = world();
+  const m = bigFoe(w);
+  w.fight(m, w.bor, w.pia);
+  w.bor.ch.hits = pools(w.bor.ch).hits;
+  w.game.skills.friendLands(w.pia.player, w.bor.player, 'mend');
+  assert.deepEqual(borKills(w, m), [100, 0]);
+});
+
+test('a healer who left gets nothing; one who also fought counts once', () => {
+  const w = world();
+  const m = bigFoe(w);
+  w.fight(m, w.bor);
+  w.say(w.pia, 'cast mend bor');
+  w.pia.ch.room = 'proving-ground/rat-pit';
+  assert.deepEqual(borKills(w, m), [100, 0]);
+  const v = world();
+  const n = bigFoe(v);
+  v.fight(n, v.bor);
+  v.say(v.pia, 'cast mend bor');
+  v.combat.sharing.hurt(n, v.pia.player, 5);
+  assert.deepEqual(borKills(v, n), [75, 75]);
+});
+
+test('a monster that finishes itself off: the fighter is paid as well as the healer', () => {
+  const w = world();
+  const m = bigFoe(w);
+  w.fight(m, w.bor);
+  w.say(w.pia, 'cast mend bor');
+  w.bor.seen.length = 0; w.pia.seen.length = 0;
+  w.combat.monsterDies(m, w.bor.player);
+  assert.deepEqual([gained(w.bor), gained(w.pia)], [75, 75]);
+});
+
+test('if the monster gets its Hits back, the healing is forgotten too', () => {
+  const w = world();
+  const m = bigFoe(w);
+  w.fight(m, w.bor);
+  w.say(w.pia, 'cast mend bor');
+  w.combat.disengage(w.bor.player);
+  w.fight(m, w.bor);
+  assert.deepEqual(borKills(w, m), [100, 0]);
+});
+
+test('a high-level healer brings the rate down, as a fighter does', () => {
+  const w = world();
+  w.pia.ch.level = 15;
+  const m = bigFoe(w);
+  w.fight(m, w.bor);
+  w.say(w.pia, 'cast mend bor');
+  assert.deepEqual(borKills(w, m), [4, 4]);
+});
+
 test('both characters are saved', () => {
   const w = world();
   const saved = [];

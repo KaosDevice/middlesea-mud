@@ -4,8 +4,13 @@
 // dies, gets a share of the experience, the coins and the items. With only
 // one such player, nothing is shared and nothing is set aside.
 //
-// m.hurtBy: the (lower-case) names of those who damaged it; cleared when
-// it gets its Hits back. A corpse several players earned carries
+// Healers count too (section 7): a Mend that gives Hits back to a player
+// who is fighting makes the healer a helper in every monster that player is
+// fighting just then. Blessing, Cleanse and Haste don't.
+//
+// m.hurtBy, m.healedBy: the (lower-case) names of those who damaged it, and
+// of those who healed someone fighting it; cleared when it gets its Hits
+// back. A corpse several players earned carries
 //   shares: { until, coins: Map name -> bits, items: Map item -> name }
 // (corpses are in memory only, so nothing here is ever saved).
 const I = require('./items');
@@ -28,12 +33,20 @@ class Sharing {
     if (dmg > 0) (m.hurtBy = m.hurtBy || new Set()).add(keyOf(player));
   }
 
+  // This player gave Hits back to a friend.
+  healed(healer, friend, hits) {
+    if (!(hits > 0) || healer === friend || !friend.fight) return;
+    for (const m of friend.fight.foes.keys()) (m.healedBy = m.healedBy || new Set()).add(keyOf(healer));
+  }
+
   // Who shares the kill. A monster nobody hurt (it finished itself off)
   // counts for the player it was fighting.
   helpers(m, killer) {
-    const here = [...this.game.players.values()].filter((p) => m.hurtBy && m.hurtBy.has(keyOf(p))
-      && p.character.room === m.room && p.character.hits > 0);
-    return here.length ? here : [killer];
+    const here = [...this.game.players.values()].filter((p) => p.character.room === m.room && p.character.hits > 0);
+    const hurt = here.filter((p) => m.hurtBy && m.hurtBy.has(keyOf(p)));
+    const fighters = hurt.length ? hurt : [killer];
+    const healers = here.filter((p) => m.healedBy && m.healedBy.has(keyOf(p)) && !fighters.includes(p));
+    return [...fighters, ...healers];
   }
 
   // One helper's experience: worked out from their own level, or at the

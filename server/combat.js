@@ -384,17 +384,18 @@ class Combat {
       // Nothing from inside the lighthouse follows anyone out of its door.
       .filter((m) => !(this.game.lighthouse && this.game.lighthouse.staysIn(m, here, this.game.rooms[here].exits[dir])))
       .filter(() => this.rng.pct(50))
-      .map((m) => ({ m, hits: m.hits, hurtBy: m.hurtBy }));
+      .map((m) => ({ m, hits: m.hits, hurtBy: m.hurtBy, healedBy: m.healedBy }));
     const way = wayWord(dir); // "outside", not "out"
     player.send(blink ? `You blink out of the fight and away ${way}!` : `You flee ${way}!`);
     this.disengage(player);
     this.game.moveTo(player, dir, blink ? `${player.character.name} vanishes in a blink, away ${way}!` : `${player.character.name} flees ${way}!`);
-    for (const { m, hits, hurtBy } of followers) {
+    for (const { m, hits, hurtBy, healedBy } of followers) {
       if (!this.monsters.has(m) || m.target) continue;
       this.game.toRoom(m.room, `${cap(the(m.name))} runs after ${player.character.name}!`);
       m.room = player.character.room;
       m.hits = hits;
       m.hurtBy = hurtBy; // still the same fight
+      m.healedBy = healedBy;
       const wasFighting = this.inFight(player);
       this.engage(player, m, 1);
       m.target = player;
@@ -467,6 +468,7 @@ class Combat {
       } else {
         m.target = null;
         m.hits = m.maxHits;
+        m.healedBy = null;
         m.hurtBy = null; // a new fight: who shares the kill starts again
         if (m.effects) { m.effects.slowed = null; m.effects.held = 0; } // Slow and holds last the fight, no longer
       }
@@ -1090,7 +1092,7 @@ class Combat {
       if (t.dies) { killer.send(t.dies); this.game.toRoom(room, t.dies, killer); }
       if (shared) this.sharing.tell(corpse, helpers);
     }
-    // Everyone who hurt it earns their share of the experience, and the
+    // Everyone who hurt it, or healed someone fighting it, earns their share of the experience, and the
     // whole kill for quests (and, in the grey zone, may solve a task by
     // fighting). For everyone else fighting it, the fight is just over.
     // Worked out before anyone is paid: a share can raise a level, and that

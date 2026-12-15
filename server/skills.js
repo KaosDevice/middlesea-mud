@@ -229,6 +229,7 @@ class Skills {
     const name = friend.character.name;
     if (id === 'mend') {
       const healed = this.heal(friend, player.character);
+      this.combat.sharing.healed(player, friend, healed); // a healer shares the kill
       const hits = `${healed} Hit${healed === 1 ? '' : 's'}`;
       player.send(`Your Mend heals ${name} for ${hits}.`);
       friend.send(`${player.character.name} casts Mend on you. It heals ${hits}.`);

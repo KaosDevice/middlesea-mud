@@ -2476,4 +2476,5 @@ The user played the start zone and reported, in their words:
   "Approve as written"; Mend and Blessing on friends "Yes, from level 5",
   built the same day. Claude's addition: from outside a fight, one Mend a
   round on someone who is fighting.
-- Open: how healers share in kills (`design/sharing-draft.md`, section 7).
+- How healers share in kills (`design/sharing-draft.md`, section 7): the
+  user: "Yes, build it". Built the same day.

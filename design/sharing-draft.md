@@ -1,8 +1,8 @@
 # Unique items, giving, and shared kills: draft for approval
 
 **Status: approved 15 December 2026 ("Yes, approve it"), with all 16 named
-items unique. All three pieces are built. Section 7
-(healers) is a proposal, not approved.** The user's request, 15 December 2026:
+items unique. All three pieces are built. So is section 7
+(healers), approved and built the same day.** The user's request, 15 December 2026:
 
 - "Do we have rules for unique items, that is items that a character can
   only carry one of and that can not be sold, or traded."
@@ -136,10 +136,7 @@ random, taking turns so nobody gets a second before everyone has one.
 
 **Quests:** every helper gets the kill, as now.
 
-**Healers:** "damages a monster" is your wording, so a player who only
-heals gets nothing. Today Cleanse and Haste are the only spells that can
-help a friend. This should be looked at again if Mend ever works on others
-(`classes-to-100-draft.md`).
+**Healers:** see section 7.
 
 **War bands:** each member of the band pays its own helpers, from the
 smaller amounts they already carry.
@@ -169,10 +166,10 @@ questions as they were asked:
 4. Build order. Recommended: unique items, then giving, then shared kills,
    because giving has to respect unique items.
 
-## 7. Healers and shared kills: proposal, not approved, not built
+## 7. Healers and shared kills: approved ("Yes, build it") and built
 
 Mend now works on friends (15 December 2026), but someone who only heals
-still earns nothing from a kill. Proposed:
+still earned nothing from a kill. The rule:
 
 - A Mend that gives back at least 1 Hit to a player who is fighting makes
   the healer a helper in every monster that player is fighting just then.

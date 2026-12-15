@@ -692,7 +692,10 @@ the end of section 3).
   caster's level and Spirit count. In the caster's own fight it takes
   their round, as on themselves; from outside, one Mend a round on someone
   who is fighting (Claude's addition, so standing by isn't a free burst of
-  healing). Code: `onFriend` and `friendLands` in `skills.js`. Tests:
+  healing). A Mend that gives Hits back to someone fighting makes the
+  healer a helper in those kills (`m.healedBy`; `design/sharing-draft.md`,
+  section 7). Code: `onFriend` and `friendLands` in `skills.js`,
+  `sharing.js`. Tests:
   `test/heal-friends.test.js`.
 
 ## Step 7 in short (the newbie zone, classes, raises, sneaking)
