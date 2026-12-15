@@ -37,8 +37,10 @@ class Classes {
   skillsFor(classId, godId) {
     const c = CLASSES[classId];
     if (!c) return [];
+    const god = GODS[godId];
+    const gifts = { gift: god && god.gift, 'second-gift': god && god.secondGift };
     return c.skills
-      .map(([level, id]) => ({ level, id: id === 'gift' ? (GODS[godId] ? GODS[godId].gift : null) : id }))
+      .map(([level, id]) => ({ level, id: id in gifts ? gifts[id] : id }))
       .filter((s) => s.id && SKILLS[s.id]);
   }
 
@@ -277,7 +279,7 @@ class Classes {
       let how = '';
       if (k.soon) how = ' (Not usable yet.)';
       else if (k.timing === 'passive') how = ' (Always on.)';
-      else if (k.timing === 'command') how = ` Type "${k.verb}".`;
+      else if (k.timing === 'command' && k.pool !== 'power') how = ` Type "${k.verb}".`;
       else how = k.pool === 'power' ? ` Type "cast ${k.verb}".` : ` Type "${k.verb}".`;
       lines.push(`  ${k.name} (${k.cost}): ${k.effect}${how}`);
     }

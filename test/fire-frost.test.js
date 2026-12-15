@@ -128,6 +128,6 @@ test('Kindle: +1-3 fire, doubled against weak to fire, none against resists fire
 test('help skills explains fire and frost', () => {
   const w = world();
   w.game.command(w.player, 'help skills');
-  assert.match(w.text(), /Fire and frost:/);
+  assert.match(w.text(), /Fire, frost and lightning:/);
   assert.match(w.text(), /Frost Dart/);
 });

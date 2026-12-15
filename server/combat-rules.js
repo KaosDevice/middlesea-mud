@@ -243,8 +243,8 @@ function experienceToNext(level) {
   const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : Math.min(85, 5 + 2 * level);
   return 10 * level * kills;
 }
-// 50 since the northern sea (design/northern-sea-draft.md, half A).
-const LEVEL_CAP = 50;
+// 60 since the deep ice (design/deep-ice-draft.md, half A).
+const LEVEL_CAP = 60;
 
 // Weapon skill grows by itself: half your level, up to 20 at level 40; past
 // that +1 every 3 levels (the user's pick, 15 December 2026).
@@ -268,6 +268,21 @@ const OPENING_MULT = 2;
 const DEEP_CUT_MULT = 3;
 // Arcane focus: spells do 15% more, and 5% more every 10 levels after 45.
 const arcaneFocus = (level) => 1 + (15 + 5 * Math.max(0, Math.floor(((level || 1) - 45) / 10))) / 100;
+// The level 55 skills (design/deep-ice-draft.md, section 8).
+// Second wind: once a fight, this share of your Hits back.
+const SECOND_WIND = 0.25;
+// Steady hand: ranged attacks do 3 more, and 1 more every 10 levels after 55.
+const steadyHand = (level) => 3 + Math.max(0, Math.floor(((level || 1) - 55) / 10));
+// Chain lightning: the share of its damage that reaches up to two others.
+const CHAIN = { share: 0.5, others: 2 };
+// The gods' second gifts. Bear the wound: the most it takes off a friend
+// (you lose half). Forgefire: what strikes you burns. Verdict: the share of
+// its blows that comes back on the target.
+const BEAR = { most: 30 };
+const FORGEFIRE = { rounds: 5, burns: 3 };
+const VERDICT = { rounds: 5, share: 0.25 };
+// Oath strike: your Spirit bonus twice over, half as much again to the undead.
+const oathStrike = (spi, undead) => Math.floor(2 * Math.max(0, statBonus(spi)) * (undead ? 1.5 : 1));
 // A "huge" monster (the group fights): twice the Hits, and twice the pay.
 const HUGE = 2;
 
@@ -289,4 +304,5 @@ module.exports = {
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, monsterStats, colourFor, CONSIDER, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
+  SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
 };

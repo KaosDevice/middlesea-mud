@@ -47,23 +47,23 @@ function world(...who) {
 test('growth past 40: weapon skill, kills a level, the cap', () => {
   assert.deepEqual([1, 20, 39, 40, 42, 43, 46, 49, 50, 100].map(R.weaponSkill), [0, 10, 19, 20, 20, 21, 22, 23, 23, 40]);
   assert.deepEqual([39, 40, 41, 49].map((L) => R.experienceToNext(L) / (10 * L)), [83, 85, 85, 85]);
-  assert.equal(R.LEVEL_CAP, 50);
+  assert.equal(R.LEVEL_CAP, 60);
 });
 
-test('a level 40 character goes on to 50, and no further', () => {
+test('a level 40 character goes on past 40 to the cap, and no further', () => {
   const w = world(['Ana', 'warrior', [], { level: 40, xp: 0 }]);
   const [a] = w.people;
   w.game.gainExperience(a.player, 34000);
   assert.equal(a.ch.level, 41);
   w.game.gainExperience(a.player, 5000000);
-  assert.equal(a.ch.level, 50);
+  assert.equal(a.ch.level, R.LEVEL_CAP);
 });
 
 test('each class learns its level 45 skill from its trainer, for 18 gold towers', () => {
   const want = { warrior: 'challenge', rogue: 'deep-cut', scout: 'pinning-shot', mage: 'arcane-focus', priest: 'renewal', 'holy warrior': 'guard' };
   assert.equal(PRICES[45], 1800);
   for (const [cls, id] of Object.entries(want)) {
-    assert.deepEqual(CLASSES[cls].skills.at(-1), [45, id]);
+    assert.deepEqual(CLASSES[cls].skills.find(([lv]) => lv === 45), [45, id]);
     const w = world(['Ana', cls, [], { coins: 1800, god: CLASSES[cls].god ? 'praxas' : null }]);
     const [a] = w.people;
     const room = Object.entries(w.game.rooms).find(([, r]) => r.trainer === cls)[0];
@@ -264,7 +264,7 @@ test('Arcane focus: +15% at 45, +5% every 10 levels after', () => {
 test('tiers 45 and 50: drops carry +4 to a stat, and the smithy sells the gear', () => {
   const w = world(['Ana', 'warrior', []]);
   const [a] = w.people;
-  for (const [level, tier] of [[44, 40], [45, 45], [50, 50], [60, 50]]) {
+  for (const [level, tier] of [[44, 40], [45, 45], [50, 50], [54, 50]]) {
     const m = w.foe(level);
     w.rng.pct = (n) => n > 2 && n !== 15; // it drops; armour, not a weapon; a main stat
     const d = w.combat.mastercraftedDrop(m, a.player);

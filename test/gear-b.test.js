@@ -46,7 +46,7 @@ function world({ level = 20, at = 'west-square/broznez-smithy', className = null
 
 test('the gear file and shop lists are up to date (if not: npm run make-gear)', () => {
   assert.equal(gear.upToDate(), true, 'Run: npm run make-gear');
-  assert.equal(gear.items().length, 10 * (12 + 20 + 3));
+  assert.equal(gear.items().length, 12 * (12 + 20 + 3));
 });
 
 test('the approved numbers: armour totals by weight, weapon damage, prices', () => {

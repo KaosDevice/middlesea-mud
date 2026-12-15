@@ -589,6 +589,7 @@ class Combat {
         player.send(next === 0 ? `${fightName(m, true)} closes to melee with you.` : `${fightName(m, true)} closes in.`);
         continue;
       }
+      if (f.unseen) { player.send(`${fightName(m, true)} looks around for you.`); continue; } // Vanish
       if (attackers >= R.MAX_ATTACKERS) continue;
       if (m.flags.includes('harmless')) continue; // practice dummies never hit back
       if (m.stunned) { // Shield bash, or a lightning weapon
@@ -607,6 +608,7 @@ class Combat {
     }
 
     if (!player.fight) return;
+    f.unseen = false;
     this.elementsTick(player);
     if (!player.fight) return;
     // A long spell that wasn't spoiled lands; effects count down a round.
@@ -733,6 +735,12 @@ class Combat {
     const quick = !f.quickUsed && useMove('quick-shot', !melee && !w.firearm);
     if (quick) f.quickUsed = true; // once per fight
 
+    // Oath strike: waits for a blow that lands, and is paid for then.
+    if (next['oath-strike']) {
+      if (skills.canPay(ch, SKILLS['oath-strike'])) opts.oath = true;
+      else { delete next['oath-strike']; player.send(skills.short(ch, SKILLS['oath-strike'])); }
+    }
+
     const hit = this.playerAttacks(player, t, w, band, opts);
     if (!player.fight) return;
     // Pinning shot: paid when an arrow or a shot lands on something still at
@@ -776,6 +784,7 @@ class Combat {
     const e = (skills && player.effects) || {};
     const opening = Boolean(f && f.opening) && !opts.offhand;
     if (f && !opts.offhand) f.opening = false;
+    if (f) f.unseen = false; // striking gives you away (a hasted Vanish)
     if (w.firearm) {
       this.game.inventory.useShot(ch);
       if (f) f.reloading = true;
@@ -794,10 +803,10 @@ class Combat {
     // and any moves used, e.g. " (Heavy blow)".
     const weaponWord = w.name ? `your ${w.name.replace(/^(a|an|the|some)\s+/i, '')}` : 'your fists';
     const withWhat = ` with ${weaponWord}${opts.offhand ? ' in your off hand' : ''}`;
-    const moves = (opts.moves || []).length ? ` (${opts.moves.join(', ')})` : '';
+    const movesUsed = () => ((opts.moves || []).length ? ` (${opts.moves.join(', ')})` : '');
     const shot = w.firearm ? `Your shot from ${weaponWord}` : null;
     if (!this.rng.pct(R.hitChance(attack, m.defence, mod))) {
-      player.send(shot ? `${shot} misses ${fightName(m)}.${moves}` : `You miss ${fightName(m)}${withWhat}.${moves}`);
+      player.send(shot ? `${shot} misses ${fightName(m)}.${movesUsed()}` : `You miss ${fightName(m)}${withWhat}.${movesUsed()}`);
       if (f) this.criticalMiss(player, w, opts);
       return false;
     }
@@ -809,7 +818,8 @@ class Combat {
     const skillDmg = Math.floor(this.weaponSkill(ch) / 5);
     // Priests and holy warriors: extra damage on every weapon blow (the class balance).
     const holy = R.holyWeaponDamage(ch.className, ch.level);
-    let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg + holy) * (!opening ? 1 : (ch.skills || []).includes('deep-cut') ? R.DEEP_CUT_MULT : R.OPENING_MULT);
+    const steady = w.place === 'ranged' && (ch.skills || []).includes('steady-hand') ? R.steadyHand(ch.level) : 0;
+    let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg + holy + steady) * (!opening ? 1 : (ch.skills || []).includes('deep-cut') ? R.DEEP_CUT_MULT : R.OPENING_MULT);
     dmg = Math.floor(dmg * (opts.mult || 1));
     // Critical blows: rogues get a dagger's extra chance (as in the
     // simulator); the off hand +5%; Precise strike +20%.
@@ -818,6 +828,7 @@ class Combat {
     if (crit) dmg = Math.floor(dmg * 1.5);
     // Half-orc Fierce: +10% damage when below half Hits.
     if (ch.ancestry === 'half-orc' && ch.hits < pools(ch).hits / 2) dmg = Math.round(dmg * 1.1);
+    if (opts.oath) dmg += skills.oathLands(player, m, opts);
     // Kindle: +1-3 fire, doubled against a monster weak to fire and none
     // against one that resists it (design/burning-draft.md, the user's
     // picks, 29 November 2026). Mark prey: +2 on your marked target.
@@ -830,7 +841,7 @@ class Combat {
     const [verb, , extra] = this.hitWords(dmg, m.maxHits);
     const num = ch.numbers ? ` (${dmg})` : '';
     const how = w.firearm ? `${shot} ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${withWhat}`;
-    player.send(`${crit ? 'A critical blow! ' : ''}${how}.${moves}${num}`);
+    player.send(`${crit ? 'A critical blow! ' : ''}${how}.${movesUsed()}${num}`);
     if (w.effect && !opts.offhand && m.hits > 0) this.element(player, m, w);
     if (this.game.usePoison && m.hits > 0) this.game.usePoison.hit(player, m); // a venom-coated weapon
     if (m.hits <= 0) { this.monsterDies(m, player); return true; }
@@ -1026,6 +1037,7 @@ class Combat {
         player.send('The blow knocks you off your feet!');
       }
     }
+    if (this.game.skills) this.game.skills.struck(player, m, dmg); // Forgefire and Verdict
     return undefined;
   }
 
@@ -1034,7 +1046,7 @@ class Combat {
   // a mastercrafted item of their tier (level rounded down to 5): the
   // chance gives about 12 drops while levelling through a tier, tripled
   // for tough and named monsters. Mostly armour and jewellery, carrying
-  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40) or +4 (45-50) to one stat, three times
+  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50) or +5 (55-60) to one stat, three times
   // in four one of the killer's class's main stats; now and then a weapon
   // (+1 damage, no bonus). Tier 5 items carry no bonus.
   dropChance(tier, kind) {
@@ -1045,7 +1057,7 @@ class Combat {
 
   // ownerOf: who the item is for, when a kill is shared (sharing.js).
   mastercraftedDrop(m, killer, ownerOf = () => killer) {
-    const tier = Math.min(50, Math.floor(m.level / 5) * 5);
+    const tier = Math.min(60, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
     const sure = (this.templates[m.template] || {}).sureMastercrafted;
@@ -1057,7 +1069,7 @@ class Combat {
     const id = pool[this.rng.range(0, pool.length - 1)];
     const item = { t: id, q: 'mastercrafted' };
     const owner = ownerOf(item);
-    const bonus = tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
+    const bonus = tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
     if (bonus && this.game.inventory.templates[id].kind === 'armour') {
       const main = CLASS_MAIN[owner && owner.character && owner.character.className];
       const stats = main && this.rng.pct(75) ? main : STATS;

@@ -32,7 +32,9 @@ const { Giving } = require('./giving');
 const { YARD } = require('./zone-script');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
-const MOVE_VERBS = Object.values(SKILLS).filter((s) => s.verb && s.pool === 'stamina').map((s) => s.verb);
+// Second wind costs nothing, but it's a move too.
+const isMove = (s) => Boolean(s.verb && (s.pool === 'stamina' || (!s.pool && s.timing === 'action')));
+const MOVE_VERBS = Object.values(SKILLS).filter(isMove).map((s) => s.verb);
 const config = require('./config');
 const { makeRng } = require('./rng');
 const R = require('./combat-rules');
@@ -245,7 +247,7 @@ class Game {
     const w = String(word || '').toLowerCase();
     if (w.length < 3 || !player.character.className) return null;
     if (['stand', 'start', 'quit'].some((c) => c.startsWith(w))) return null;
-    const known = (player.character.skills || []).map((id) => SKILLS[id]).filter((s) => s && s.verb && s.pool === 'stamina');
+    const known = (player.character.skills || []).map((id) => SKILLS[id]).filter((s) => s && isMove(s));
     const hits = known.filter((s) => s.verb.startsWith(w));
     return hits.length === 1 ? hits[0].verb : null;
   }

@@ -39,7 +39,11 @@ packages.
   sharing in kills. Classes from 40 to 100
   (`design/classes-to-100-draft.md`) are approved; Mend and Blessing on
   friends are built. Levels 40 to 50 (`design/northern-sea-draft.md`,
-  notes 7.10) are approved, and both halves are built. Monsters that
+  notes 7.10) are approved, and both halves are built. **Levels 50 to 60
+  (`design/deep-ice-draft.md`, notes 7.11) are approved, with all five
+  recommendations. Half A (the rules) is built, tested and tried in
+  the browser; half B (the region) is next.**
+  Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
   redraws it after an area changes.
@@ -141,6 +145,7 @@ there too.
 - Mend and Blessing on other players (`test/heal-friends.test.js`)
 - Levels 40 to 50, half A: cap 50, gear tiers 45 and 50, the level 45 skills (`test/level-45.test.js`)
 - Levels 40 to 50, half B: the northern sea (`test/northern-sea.test.js`)
+- Levels 50 to 60, half A: cap 60, gear tiers 55 and 60, the level 55 skills (`test/level-55.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items
@@ -441,7 +446,8 @@ there too.
   - `node sim/mage-fixes.js` measures the mage fix against the numbers
     before it; `node sim/beast-wastes.js` measures the beast wastes
     (`--before-mage-fix` for the old mage); `node sim/northern-sea.js`
-    levels 40 to 50; `node sim/group-skills.js` plays group fights on the
+    levels 40 to 50, `node sim/deep-ice.js` levels 50 to 60 (both use
+    `sim/past-40.js`); `node sim/group-skills.js` plays group fights on the
     game's own code (Challenge, Guard, Grandmother Maw).
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
     measures hiding; `node sim/effects.js` measures weapon effects;

@@ -29,20 +29,22 @@ const the = (name) => name.replace(/^(a|an)\s+/i, 'the ');
 // 50 rounds, 5 minutes out of a fight (the mage fix, 28 November 2026).
 const ROUNDS = {
   bless: 5, armour: 50, inspire: 5, stance: 5, evade: 3, kindle: 5, endure: 5,
-  trick: 3, rebuke: 5, frost: 2, mark: 5, pinned: R.PINNED.rounds,
+  trick: 3, rebuke: 5, frost: 2, mark: 5, pinned: R.PINNED.rounds, forge: R.FORGEFIRE.rounds,
 };
 // Sim: Blessing and Mage Armour are cast on your turn and the round they
 // are cast in doesn't count, so they are set one higher.
 const SET_ON_TURN = { bless: 1, armour: 1 };
 // Words for "on me", and the moves and spells that work on you.
 const SELF_WORDS = ['self', 'me', 'myself'];
-const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal'];
+const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal', 'second-wind', 'vanish', 'forgefire'];
 // Spells that can be cast on another player here too (the user's pick, 15
 // December 2026, "Yes, from level 5").
 const ON_FRIENDS = ['mend', 'blessing', 'renewal'];
+// Moves for once a fight, and where the fight remembers them.
+const ONCE = { 'second-wind': 'windUsed', vanish: 'vanishUsed' };
 // Spells a hasted player casts again on their second turn (the second
 // piece): the damage spells and Mend.
-const REPEATS = ['firebolt', 'frost-dart', 'smite', 'thunderclap', 'mend'];
+const REPEATS = ['firebolt', 'frost-dart', 'chain-lightning', 'smite', 'thunderclap', 'mend'];
 
 class Skills {
   constructor(game) {
@@ -104,6 +106,8 @@ class Skills {
     if (id === 'use-poison') return this.game.usePoison.apply(player, targetWord);
     if (id === 'guard') return this.guard(player, targetWord);
     if (id === 'challenge') return this.challenge(player);
+    if (id === 'bear-the-wound') return this.bear(player, targetWord);
+    if (ONCE[id] && !combat.inFight(player)) return player.send(`${skill.name} is for the middle of a fight.`);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
     if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters
@@ -148,10 +152,13 @@ class Skills {
     if (skill.timing === 'free') return this.free(player, f, id);
     if (id === 'quick-shot' && f.quickUsed) return player.send('You have already used Quick shot in this fight.');
     if (id === 'pinning-shot' && f.pinUsed) return player.send('You have already used Pinning shot in this fight.');
+    if (ONCE[id] && f[ONCE[id]]) return player.send(`You have already used ${skill.name} in this fight.`);
+    if (id === 'second-wind' && this.unhurt(player)) return player.send('You aren\'t hurt.');
+    if (id === 'vanish' && f.opening) return player.send('You are already out of sight. Strike!');
     if (skill.timing === 'next') {
       f.next = f.next || {};
       f.next[id] = true;
-      return say(`You ready a ${skill.name.toLowerCase()}.`);
+      return say(`You ready ${/^[aeiou]/i.test(skill.name) ? 'an' : 'a'} ${skill.name.toLowerCase()}.`);
     }
     // action or long: on your turn.
     if (f.stunned || f.skipNext || f.lose > 0) return player.send('You have no time for that this round. Wait for the next one.');
@@ -160,6 +167,7 @@ class Skills {
     if (friend) return say(`You prepare to cast ${skill.name} on ${friend.character.name}.`);
     // "cast hold" picks Hold Person or Hold Monster on your turn, so say neither yet.
     if (id === 'hold-person' || id === 'hold-monster') return say('You prepare to cast a hold.');
+    if (id === 'second-wind') return say('You get ready to catch your breath.');
     return say(skill.pool === 'power' ? `You prepare to cast ${skill.name}.` : `You get ready to ${skill.name.toLowerCase()}.`);
   }
 
@@ -309,6 +317,94 @@ class Skills {
     return dmg - share;
   }
 
+  // ---------- The level 55 skills (design/deep-ice-draft.md, section 8) ----------
+
+  // "cast bear <name>" (priests of Ilomadar): a friend's harm becomes yours,
+  // and you lose only half of it. A free move, once a round.
+  bear(player, word) {
+    const ch = player.character;
+    const combat = this.combat;
+    const skill = SKILLS['bear-the-wound'];
+    if (!word) return player.send('Whose wound? ("cast bear <name>")');
+    const friend = this.cleanseTarget(player, word);
+    if (!friend) return player.send(`You don't see "${word}" here.`);
+    if (friend === player) return player.send('You already bear your own wounds.');
+    const fch = friend.character;
+    if (!isReady(fch)) return player.send(`You can't cast ${skill.name} on ${fch.name} yet.`);
+    if (this.unhurt(friend)) return player.send(`${fch.name} isn't hurt.`);
+    if (player.fight && player.fight.stunned) return player.send('You have no time for that this round. Wait for the next one.');
+    if (combat.now < (player.bearAgain || 0)) return player.send('You can only bear one wound a round.');
+    if (ch.hits <= 1) return player.send('You are too badly hurt to bear anyone else\'s wounds.');
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    this.pay(ch, skill);
+    player.bearAgain = combat.now + combat.roundLength(player);
+    if (!this.misfired(player, skill)) {
+      const taken = Math.min(R.BEAR.most, pools(fch).hits - fch.hits, 2 * (ch.hits - 1));
+      const lost = Math.ceil(taken / 2);
+      fch.hits += taken;
+      ch.hits -= lost;
+      if (friend.fight) friend.fight.atZero = false;
+      combat.sharing.healed(player, friend, taken); // a healer shares the kill
+      player.send(`You take ${fch.name}'s wounds on yourself. (They get back ${taken} Hit${taken === 1 ? '' : 's'}; you lose ${lost}.)`);
+      friend.send(`${ch.name} takes your wounds on themselves. (You get back ${taken} Hit${taken === 1 ? '' : 's'}.)`);
+      this.game.save(friend);
+      this.game.sendStatus(friend);
+    }
+    this.game.sendStatus(player);
+    return this.game.save(player);
+  }
+
+  // Oath strike, on a blow that landed: pay for it, and the extra damage.
+  oathLands(player, m, opts) {
+    const ch = player.character;
+    const skill = SKILLS['oath-strike'];
+    delete player.fight.next['oath-strike'];
+    this.pay(ch, skill);
+    if (this.misfired(player, skill)) return 0;
+    opts.moves.push(skill.name);
+    return R.oathStrike(effectiveStats(ch).spi, m.flags.includes('undead'));
+  }
+
+  // A monster's blow did dmg to the player: Forgefire sets it alight, and
+  // Verdict gives part of the blow back.
+  struck(player, m, dmg) {
+    const name = this.combat.name(m, true);
+    const { verdict } = m.effects || {};
+    if (verdict && verdict.by === player) {
+      const back = Math.floor(dmg * R.VERDICT.share);
+      if (back > 0) {
+        m.hits -= back;
+        this.combat.sharing.hurt(m, player, back);
+        player.send(`${name} suffers for its own blow.${player.character.numbers ? ` (${back})` : ''}`);
+        if (m.hits <= 0) { this.combat.monsterDies(m, player); return; }
+      }
+    }
+    if (this.effects(player).forge > 0 && this.combat.elementMult(m, 'fire') > 0) {
+      // It burns as if from a fire weapon of your level.
+      this.monsterEffects(m).burn = { rounds: R.FORGEFIRE.burns, w: { itemLevel: player.character.level || 1 }, by: player };
+      player.send(`${name} catches fire!`);
+    }
+  }
+
+  // Vanish: foes after you turn on a friend who is fighting them too.
+  vanish(player) {
+    const f = player.fight;
+    f.opening = true;
+    f.unseen = true; // for this round
+    player.send('You drop out of sight. (Your next blow is a strike from hiding.)');
+    this.game.toRoom(player.character.room, `${player.character.name} drops out of sight!`, player);
+    const friends = this.friendsOf(player);
+    for (const m of f.foes.keys()) {
+      if (m.target !== player) continue;
+      const other = friends.find((p) => p.fight.foes.has(m));
+      if (!other) continue;
+      m.target = other;
+      m.challenge = null;
+      player.send(`${this.combat.name(m, true)} loses you, and turns on ${other.character.name}.`);
+      other.send(`${this.combat.name(m, true)} turns on you!`);
+    }
+  }
+
   // Renewal: this round's healing.
   renew(player) {
     const r = player.effects.renew;
@@ -454,12 +550,17 @@ class Skills {
     const skill = SKILLS[id];
     const e = this.effects(player);
     const t = f.target && f.foes.has(f.target) ? f.target : null;
-    if (id === 'mark-prey' && !t) return player.send('You need a target.');
+    if ((id === 'mark-prey' || id === 'verdict') && !t) return player.send('You need a target.');
     this.pay(ch, skill);
     if (this.misfired(player, skill)) return undefined;
     if (id === 'iron-stance') { e.stance = ROUNDS.stance; return player.send('You plant your feet and set your guard. (Iron stance, 5 rounds.)'); }
     if (id === 'divine-inspiration') { e.inspire = ROUNDS.inspire; return player.send('Divine strength fills your arms. (Divine Inspiration, 5 rounds.)'); }
     if (id === 'kindle') return this.applySelf(player, 'kindle');
+    if (id === 'forgefire') { e.forge = ROUNDS.forge; return player.send(`The fire of Krakatal's forge wraps itself round you. (Forgefire: whatever strikes you burns, ${ROUNDS.forge} rounds.)`); }
+    if (id === 'verdict') {
+      this.monsterEffects(t).verdict = { by: player, rounds: R.VERDICT.rounds };
+      return player.send(`You pass judgment on ${the(t.name)} in the name of Praxas! (Verdict: a quarter of the damage it does to you comes back on it, ${R.VERDICT.rounds} rounds.)`);
+    }
     if (id === 'mark-prey') { this.monsterEffects(t).mark = { by: player, rounds: ROUNDS.mark }; return player.send(`You mark ${the(t.name)} as your prey. (+2 damage for 5 rounds.)`); }
     return undefined;
   }
@@ -565,6 +666,21 @@ class Skills {
         player.send(`You throw grit in ${the(t.name)}'s eyes! (It is -10% to hit for 3 rounds.)`);
         return true;
       }
+      case 'second-wind': {
+        f.windUsed = true;
+        const max = pools(ch).hits;
+        const before = ch.hits;
+        ch.hits = Math.min(max, ch.hits + Math.floor(max * R.SECOND_WIND));
+        f.atZero = false;
+        const got = ch.hits - before;
+        player.send(`You catch your breath and set your teeth. (Second wind: ${got} Hit${got === 1 ? '' : 's'} back.)`);
+        return true;
+      }
+      case 'vanish':
+        this.pay(ch, skill);
+        f.vanishUsed = true;
+        this.vanish(player);
+        return true;
       case 'evade':
         this.pay(ch, skill);
         this.effects(player).evade = ROUNDS.evade + 1; // counted down at the end of this round
@@ -649,6 +765,7 @@ class Skills {
       // Long spells: start casting now, land at the end of the round.
       case 'firebolt':
       case 'frost-dart':
+      case 'chain-lightning':
       case 'smite':
         if (!t) return false;
         if (q.id === 'smite' && band > 1) { player.send(`${cap(the(t.name))} is too far away to smite.`); return false; }
@@ -671,7 +788,7 @@ class Skills {
   // Spell damage: no hit roll (as in the simulator); grows with level.
   // mult: the mage fix (28 November 2026) multiplies the roll, after the
   // stat bonus and before the target's armor.
-  // el: 'fire' or 'frost' (Firebolt, Frost grip, Frost Dart): double
+  // el: 'fire', 'frost' or 'lightning' (Firebolt, Frost Dart, Chain lightning): double
   // against a monster weak to it, nothing against one that resists it,
   // as fire weapons (design/burning-draft.md, the user's picks, 29
   // November 2026).
@@ -731,6 +848,12 @@ class Skills {
     player.send(`Your ${name} flies!`);
     if (c.id === 'firebolt') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT, 'fire');
     if (c.id === 'frost-dart') this.spellDamage(player, c.target, 3, 8, 'int', name, R.MAGE_SPELL_MULT, 'frost');
+    if (c.id === 'chain-lightning') {
+      const others = [...f.foes.entries()].filter(([m]) => m !== c.target && this.combat.monsters.has(m) && m.hits > 0)
+        .sort((a, b) => a[1] - b[1]).slice(0, R.CHAIN.others).map(([m]) => m);
+      this.spellDamage(player, c.target, 5, 12, 'int', name, R.MAGE_SPELL_MULT, 'lightning');
+      for (const m of others) if (this.combat.monsters.has(m)) this.spellDamage(player, m, 5, 12, 'int', name, R.MAGE_SPELL_MULT * R.CHAIN.share, 'lightning');
+    }
     if (c.id === 'smite') this.spellDamage(player, c.target, 4, 10, 'spi', name, c.target.flags.includes('undead') ? R.UNDEAD_HOLY : 1);
   }
 
@@ -758,7 +881,7 @@ class Skills {
   // monsters fighting them.
   tickRound(player) {
     const e = this.effects(player);
-    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'haste']) {
+    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'haste', 'forge']) {
       if (!(e[k] > 0)) continue;
       e[k]--;
       // Mage Armour warns 3 rounds before it ends, and both lines are
@@ -776,6 +899,7 @@ class Skills {
     }
     if (player.fight) {
       for (const m of [...player.fight.foes.keys()]) {
+        if (m.effects && m.effects.verdict && m.effects.verdict.by === player && --m.effects.verdict.rounds <= 0) m.effects.verdict = null;
         if (m.target !== player) continue;
         if (m.challenge && m.challenge.by === player && --m.challenge.rounds <= 0) this.challengeEnds(player, m);
         if (!m.effects) continue;
@@ -797,6 +921,7 @@ const WEARS_OFF = {
   kindle: 'The flames on your weapon die down.',
   endure: 'Ilomadar\'s patience leaves you.',
   haste: 'You come back up to speed.',
+  forge: 'The forge fire around you dies down.',
 };
 
 module.exports = { Skills, ROUNDS };

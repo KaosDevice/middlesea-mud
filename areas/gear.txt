@@ -3936,3 +3936,789 @@ value: 4 towers 5 moons
 keywords: charm, storm-forged
 description:
   A small carved charm on a thong. Forged on the far shore during a winter gale.
+
+item: t55-dagger
+name: a basalt-ground dagger
+kind: weapon
+weapon: dagger
+level: 55
+value: 4 towers
+keywords: dagger, knife, basalt-ground
+description:
+  A sharp dagger with a wrapped grip. Ground to an edge on green basalt from under the ice.
+
+item: t55-sword
+name: a basalt-ground sword
+kind: weapon
+weapon: sword
+level: 55
+value: 10 towers 5 moons
+keywords: sword, blade, basalt-ground
+description:
+  A straight, double-edged sword. Ground to an edge on green basalt from under the ice.
+
+item: t55-axe
+name: a basalt-ground hand axe
+kind: weapon
+weapon: axe
+level: 55
+value: 7 towers 5 moons
+keywords: axe, hand axe, basalt-ground
+description:
+  A hand axe with a bearded head. Ground to an edge on green basalt from under the ice.
+
+item: t55-mace
+name: a basalt-ground mace
+kind: weapon
+weapon: mace
+level: 55
+value: 9 towers
+keywords: mace, basalt-ground
+description:
+  A flanged mace on an iron-bound haft. Ground to an edge on green basalt from under the ice.
+
+item: t55-spear
+name: a basalt-ground spear
+kind: weapon
+weapon: spear
+level: 55
+value: 7 towers 5 moons
+keywords: spear, basalt-ground
+description:
+  A long ash spear with a leaf-shaped head. Ground to an edge on green basalt from under the ice.
+
+item: t55-greataxe
+name: a basalt-ground greataxe
+kind: weapon
+weapon: greataxe
+level: 55
+value: 26 towers
+keywords: greataxe, axe, basalt-ground
+description:
+  A two-handed axe with a broad, curved blade. Ground to an edge on green basalt from under the ice.
+
+item: t55-maul
+name: a basalt-ground maul
+kind: weapon
+weapon: maul
+level: 55
+value: 23 towers
+keywords: maul, hammer, basalt-ground
+description:
+  A two-handed hammer with a heavy square head. Ground to an edge on green basalt from under the ice.
+
+item: t55-staff
+name: a basalt-ground staff
+kind: weapon
+weapon: staff
+level: 55
+value: 1 tower 5 moons
+keywords: staff, basalt-ground
+description:
+  A tall staff shod with metal at both ends. Ground to an edge on green basalt from under the ice.
+
+item: t55-bow
+name: a basalt-ground bow
+kind: weapon
+weapon: bow
+level: 55
+value: 13 towers
+keywords: bow, basalt-ground
+description:
+  A recurved bow of horn and wood, with a waxed string. Ground to an edge on green basalt from under the ice.
+
+item: t55-pistol
+name: a basalt-ground pistol
+kind: weapon
+weapon: pistol
+level: 55
+value: 64 towers 5 moons
+keywords: pistol, gun, basalt-ground
+description:
+  A wheel-lock pistol with a brass-capped butt. Ground to an edge on green basalt from under the ice.
+
+item: t55-arquebus
+name: a basalt-ground arquebus
+kind: weapon
+weapon: arquebus
+level: 55
+value: 103 towers
+keywords: arquebus, gun, basalt-ground
+description:
+  A long matchlock gun with a forked rest. Ground to an edge on green basalt from under the ice.
+
+item: t55-blunderbuss
+name: a basalt-ground blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 55
+value: 90 towers
+keywords: blunderbuss, gun, basalt-ground
+description:
+  A short gun with a wide, flared muzzle. Ground to an edge on green basalt from under the ice.
+
+item: t55-heavy-chest
+name: a basalt-ground breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 23
+level: 55
+value: 10 towers 5 moons
+keywords: breastplate, plate, basalt-ground
+description:
+  A breastplate of shaped plate over a padded jack. Ground to an edge on green basalt from under the ice.
+
+item: t55-heavy-legs
+name: a basalt-ground pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 15
+level: 55
+value: 5 towers
+keywords: greaves, basalt-ground
+description:
+  Plate greaves with articulated knees. Ground to an edge on green basalt from under the ice.
+
+item: t55-heavy-head
+name: a basalt-ground helm
+kind: armour
+slot: head
+weight: heavy
+armour: 9
+level: 55
+value: 2 towers 5 moons
+keywords: helm, helmet, basalt-ground
+description:
+  A plate helm with a hinged visor. Ground to an edge on green basalt from under the ice.
+
+item: t55-heavy-hands
+name: a basalt-ground pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 6
+level: 55
+value: 2 towers 5 moons
+keywords: gauntlets, basalt-ground
+description:
+  Plate gauntlets over leather gloves. Ground to an edge on green basalt from under the ice.
+
+item: t55-heavy-feet
+name: a basalt-ground pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 6
+level: 55
+value: 2 towers 5 moons
+keywords: sabatons, boots, basalt-ground
+description:
+  Plated boots, heavy and loud on stone. Ground to an edge on green basalt from under the ice.
+
+item: t55-medium-chest
+name: a basalt-ground mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 18
+level: 55
+value: 7 towers
+keywords: mail, shirt, basalt-ground
+description:
+  A shirt of riveted rings, heavy on the shoulders. Ground to an edge on green basalt from under the ice.
+
+item: t55-medium-legs
+name: a basalt-ground pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 11
+level: 55
+value: 3 towers 5 moons
+keywords: leggings, mail, basalt-ground
+description:
+  Mail leggings laced over padded trousers. Ground to an edge on green basalt from under the ice.
+
+item: t55-medium-head
+name: a basalt-ground mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 7
+level: 55
+value: 2 towers
+keywords: coif, mail, basalt-ground
+description:
+  A hood of mail that covers neck and shoulders. Ground to an edge on green basalt from under the ice.
+
+item: t55-medium-hands
+name: a basalt-ground pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 5
+level: 55
+value: 2 towers
+keywords: mittens, mail, basalt-ground
+description:
+  Mail mittens with leather palms. Ground to an edge on green basalt from under the ice.
+
+item: t55-medium-feet
+name: a basalt-ground pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 4
+level: 55
+value: 2 towers
+keywords: boots, mail, basalt-ground
+description:
+  Leather boots with mail sewn over the tops. Ground to an edge on green basalt from under the ice.
+
+item: t55-light-chest
+name: a basalt-ground leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 12
+level: 55
+value: 5 towers
+keywords: jerkin, leather, basalt-ground
+description:
+  A jerkin of hardened leather, quiet when you move. Ground to an edge on green basalt from under the ice.
+
+item: t55-light-legs
+name: a basalt-ground pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 8
+level: 55
+value: 2 towers 5 moons
+keywords: breeches, leather, basalt-ground
+description:
+  Leather breeches, close-fitting and supple. Ground to an edge on green basalt from under the ice.
+
+item: t55-light-head
+name: a basalt-ground leather cap
+kind: armour
+slot: head
+weight: light
+armour: 5
+level: 55
+value: 1 tower 5 moons
+keywords: cap, leather, basalt-ground
+description:
+  A close leather cap with ear flaps. Ground to an edge on green basalt from under the ice.
+
+item: t55-light-hands
+name: a basalt-ground pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 3
+level: 55
+value: 1 tower 5 moons
+keywords: gloves, leather, basalt-ground
+description:
+  Thin leather gloves that keep a feel for things. Ground to an edge on green basalt from under the ice.
+
+item: t55-light-feet
+name: a basalt-ground pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 3
+level: 55
+value: 1 tower 5 moons
+keywords: boots, leather, basalt-ground
+description:
+  Soft-soled leather boots. Ground to an edge on green basalt from under the ice.
+
+item: t55-cloth-chest
+name: a basalt-ground robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 6
+level: 55
+value: 3 towers 5 moons
+keywords: robe, basalt-ground
+description:
+  A long robe of heavy wool, lined against the cold. Ground to an edge on green basalt from under the ice.
+
+item: t55-cloth-legs
+name: a basalt-ground pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 4
+level: 55
+value: 2 towers
+keywords: trousers, basalt-ground
+description:
+  Quilted trousers stuffed with wool. Ground to an edge on green basalt from under the ice.
+
+item: t55-cloth-head
+name: a basalt-ground hood
+kind: armour
+slot: head
+weight: cloth
+armour: 2
+level: 55
+value: 9 moons
+keywords: hood, basalt-ground
+description:
+  A deep wool hood. Ground to an edge on green basalt from under the ice.
+
+item: t55-cloth-hands
+name: a basalt-ground pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 1
+level: 55
+value: 9 moons
+keywords: gloves, wool, basalt-ground
+description:
+  Fingerless wool gloves. Ground to an edge on green basalt from under the ice.
+
+item: t55-cloth-feet
+name: a basalt-ground pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 1
+level: 55
+value: 9 moons
+keywords: shoes, felt, basalt-ground
+description:
+  Felt shoes with leather soles. Ground to an edge on green basalt from under the ice.
+
+item: t55-amulet
+name: a basalt-ground amulet
+kind: armour
+slot: neck
+armour: 0
+level: 55
+value: 5 towers
+keywords: amulet, basalt-ground
+description:
+  An amulet on a fine chain. Ground to an edge on green basalt from under the ice.
+
+item: t55-ring
+name: a basalt-ground ring
+kind: armour
+slot: finger
+armour: 0
+level: 55
+value: 5 towers
+keywords: ring, basalt-ground
+description:
+  A heavy ring set with a small stone. Ground to an edge on green basalt from under the ice.
+
+item: t55-charm
+name: a basalt-ground charm
+kind: armour
+slot: trinket
+armour: 0
+level: 55
+value: 5 towers
+keywords: charm, basalt-ground
+description:
+  A small carved charm on a thong. Ground to an edge on green basalt from under the ice.
+
+item: t60-dagger
+name: a song-forged dagger
+kind: weapon
+weapon: dagger
+level: 60
+value: 4 towers
+keywords: dagger, knife, song-forged
+description:
+  A sharp dagger with a wrapped grip. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-sword
+name: a song-forged sword
+kind: weapon
+weapon: sword
+level: 60
+value: 10 towers 5 moons
+keywords: sword, blade, song-forged
+description:
+  A straight, double-edged sword. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-axe
+name: a song-forged hand axe
+kind: weapon
+weapon: axe
+level: 60
+value: 7 towers 5 moons
+keywords: axe, hand axe, song-forged
+description:
+  A hand axe with a bearded head. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-mace
+name: a song-forged mace
+kind: weapon
+weapon: mace
+level: 60
+value: 9 towers
+keywords: mace, song-forged
+description:
+  A flanged mace on an iron-bound haft. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-spear
+name: a song-forged spear
+kind: weapon
+weapon: spear
+level: 60
+value: 7 towers 5 moons
+keywords: spear, song-forged
+description:
+  A long ash spear with a leaf-shaped head. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-greataxe
+name: a song-forged greataxe
+kind: weapon
+weapon: greataxe
+level: 60
+value: 26 towers
+keywords: greataxe, axe, song-forged
+description:
+  A two-handed axe with a broad, curved blade. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-maul
+name: a song-forged maul
+kind: weapon
+weapon: maul
+level: 60
+value: 23 towers
+keywords: maul, hammer, song-forged
+description:
+  A two-handed hammer with a heavy square head. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-staff
+name: a song-forged staff
+kind: weapon
+weapon: staff
+level: 60
+value: 1 tower 5 moons
+keywords: staff, song-forged
+description:
+  A tall staff shod with metal at both ends. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-bow
+name: a song-forged bow
+kind: weapon
+weapon: bow
+level: 60
+value: 13 towers
+keywords: bow, song-forged
+description:
+  A recurved bow of horn and wood, with a waxed string. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-pistol
+name: a song-forged pistol
+kind: weapon
+weapon: pistol
+level: 60
+value: 64 towers 5 moons
+keywords: pistol, gun, song-forged
+description:
+  A wheel-lock pistol with a brass-capped butt. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-arquebus
+name: a song-forged arquebus
+kind: weapon
+weapon: arquebus
+level: 60
+value: 103 towers
+keywords: arquebus, gun, song-forged
+description:
+  A long matchlock gun with a forked rest. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-blunderbuss
+name: a song-forged blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 60
+value: 90 towers
+keywords: blunderbuss, gun, song-forged
+description:
+  A short gun with a wide, flared muzzle. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-heavy-chest
+name: a song-forged breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 26
+level: 60
+value: 10 towers 5 moons
+keywords: breastplate, plate, song-forged
+description:
+  A breastplate of shaped plate over a padded jack. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-heavy-legs
+name: a song-forged pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 16
+level: 60
+value: 5 towers
+keywords: greaves, song-forged
+description:
+  Plate greaves with articulated knees. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-heavy-head
+name: a song-forged helm
+kind: armour
+slot: head
+weight: heavy
+armour: 10
+level: 60
+value: 2 towers 5 moons
+keywords: helm, helmet, song-forged
+description:
+  A plate helm with a hinged visor. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-heavy-hands
+name: a song-forged pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 6
+level: 60
+value: 2 towers 5 moons
+keywords: gauntlets, song-forged
+description:
+  Plate gauntlets over leather gloves. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-heavy-feet
+name: a song-forged pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 6
+level: 60
+value: 2 towers 5 moons
+keywords: sabatons, boots, song-forged
+description:
+  Plated boots, heavy and loud on stone. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-medium-chest
+name: a song-forged mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 20
+level: 60
+value: 7 towers
+keywords: mail, shirt, song-forged
+description:
+  A shirt of riveted rings, heavy on the shoulders. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-medium-legs
+name: a song-forged pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 12
+level: 60
+value: 3 towers 5 moons
+keywords: leggings, mail, song-forged
+description:
+  Mail leggings laced over padded trousers. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-medium-head
+name: a song-forged mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 7
+level: 60
+value: 2 towers
+keywords: coif, mail, song-forged
+description:
+  A hood of mail that covers neck and shoulders. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-medium-hands
+name: a song-forged pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 5
+level: 60
+value: 2 towers
+keywords: mittens, mail, song-forged
+description:
+  Mail mittens with leather palms. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-medium-feet
+name: a song-forged pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 5
+level: 60
+value: 2 towers
+keywords: boots, mail, song-forged
+description:
+  Leather boots with mail sewn over the tops. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-light-chest
+name: a song-forged leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 14
+level: 60
+value: 5 towers
+keywords: jerkin, leather, song-forged
+description:
+  A jerkin of hardened leather, quiet when you move. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-light-legs
+name: a song-forged pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 9
+level: 60
+value: 2 towers 5 moons
+keywords: breeches, leather, song-forged
+description:
+  Leather breeches, close-fitting and supple. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-light-head
+name: a song-forged leather cap
+kind: armour
+slot: head
+weight: light
+armour: 5
+level: 60
+value: 1 tower 5 moons
+keywords: cap, leather, song-forged
+description:
+  A close leather cap with ear flaps. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-light-hands
+name: a song-forged pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 3
+level: 60
+value: 1 tower 5 moons
+keywords: gloves, leather, song-forged
+description:
+  Thin leather gloves that keep a feel for things. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-light-feet
+name: a song-forged pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 3
+level: 60
+value: 1 tower 5 moons
+keywords: boots, leather, song-forged
+description:
+  Soft-soled leather boots. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-cloth-chest
+name: a song-forged robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 6
+level: 60
+value: 3 towers 5 moons
+keywords: robe, song-forged
+description:
+  A long robe of heavy wool, lined against the cold. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-cloth-legs
+name: a song-forged pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 4
+level: 60
+value: 2 towers
+keywords: trousers, song-forged
+description:
+  Quilted trousers stuffed with wool. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-cloth-head
+name: a song-forged hood
+kind: armour
+slot: head
+weight: cloth
+armour: 2
+level: 60
+value: 9 moons
+keywords: hood, song-forged
+description:
+  A deep wool hood. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-cloth-hands
+name: a song-forged pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 60
+value: 9 moons
+keywords: gloves, wool, song-forged
+description:
+  Fingerless wool gloves. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-cloth-feet
+name: a song-forged pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 60
+value: 9 moons
+keywords: shoes, felt, song-forged
+description:
+  Felt shoes with leather soles. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-amulet
+name: a song-forged amulet
+kind: armour
+slot: neck
+armour: 0
+level: 60
+value: 5 towers
+keywords: amulet, song-forged
+description:
+  An amulet on a fine chain. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-ring
+name: a song-forged ring
+kind: armour
+slot: finger
+armour: 0
+level: 60
+value: 5 towers
+keywords: ring, song-forged
+description:
+  A heavy ring set with a small stone. Hammered in time to something the smith couldn't quite hear.
+
+item: t60-charm
+name: a song-forged charm
+kind: armour
+slot: trinket
+armour: 0
+level: 60
+value: 5 towers
+keywords: charm, song-forged
+description:
+  A small carved charm on a thong. Hammered in time to something the smith couldn't quite hear.

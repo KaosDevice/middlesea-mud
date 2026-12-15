@@ -2525,3 +2525,75 @@ The user played the start zone and reported, in their words:
   off"** (15 December 2026). Built: anyone else who walks in is attacked
   as usual, and so are you the next time you come in after the step is
   done (`heldOff` in `combat.js`, `test/quest-hold-off.test.js`).
+
+### 7.11 Levels 50 to 60 (15 December 2026)
+
+- The user: "draft levels 50 to 60". Already settled: the growth rules and
+  the level 55 skills (`design/classes-to-100-draft.md`: Second wind,
+  Vanish, Steady hand, Chain lightning, the gods' second gifts for
+  priests, Oath strike); two gear tiers, 55 and 60; the cap rises to 60.
+- What the northern sea left open: the thing in the deep ice is real, the
+  Black Keep wants it, it lies due north of the last cairn, it sings, and
+  a green Serpent stair points at it. What it is was kept "for 50 and up,
+  for the user to decide" (7.10). Captain Vane's orders say "until we
+  come", so more of the Black Keep may be on the way.
+- What the World Bible says that fits: the Serpent folk built "green
+  basalt cities, arcane engines", enslaved everyone but the lizard folk,
+  and fell when a cult sought power from an outside god (First Age). It
+  says nothing about what's in the deep ice.
+- The user's picks (15 December 2026):
+  - **Region:** "The deep ice": north from the Last Cairn, following the
+    singing.
+  - **The secret:** "A Serpent city, waking": a green basalt city from the
+    First Age, frozen whole; the singing is its great engine starting up
+    again after thousands of years.
+  - **Enemy:** "Black Keep and Serpent guards": the Black Keep's main
+    expedition, as Captain Vane's orders promised, and the old place's own
+    brass and stone guardians.
+  - **Size:** "25 rooms, one group boss": all of it can be done alone
+    except one optional boss for two or three players.
+
+- **Drafted (15 December 2026), waiting for the user:**
+  `design/deep-ice-draft.md`, measured with `node sim/deep-ice.js`. Open
+  questions, with Claude's recommendation: 1. the gods' second gifts don't
+  take your round (yes; as approved they measure as no help); 2.
+  mastercrafted pieces at 55 and 60 give +5 (yes); 3. the song is a summons
+  that makes people walk north and obey (yes); 4. the Black Keep's ship is
+  the *Wrack* (yes); 5. Chain lightning stays as approved, though
+  Thunderclap is better against bands (yes).
+- **Approved (15 December 2026):** asked whether they approve the draft with
+  the five recommendations, so half A can start, the user said "Yes,
+  approve it".
+- **Half A measured on the game's own code** (`node sim/group-skills.js 400
+  --60`, level 60 against the First Overseer, without -> with the skill; 400
+  fights a line, so a few points either way is chance):
+  - Vanish helps: holy warrior + scout + rogue 64 -> 79%, warrior + rogue +
+    scout 68 -> 88%, rogue + priest 49 -> 66%.
+  - Bear the wound is no clear help as the test priest plays it: warrior +
+    priest 71 -> 60%, rogue + priest 62 -> 67%, warrior + mage + priest 91 ->
+    95%, holy warrior + mage + priest 97 -> 91%. The cause is below.
+  - Chain lightning does worse than Firebolt in this long fight: warrior +
+    mage + scout 66 -> 49%, holy warrior + mage + priest 97 -> 89%. The cause
+    is below.
+  - The boss itself: nobody alone; warrior + priest 60%, against 98% in the
+    draft's simpler model.
+- **Claude's choices in half A, for the user to see:** Bear the wound works
+  once a round, in or out of a fight; Forgefire burns like a fire weapon of
+  your level; with Haste, striking on the second turn ends Vanish's cover;
+  Oath strike can misfire like other things paid for with Power.
+- **Why those two did poorly: how the test players used them, not the skills**
+  (`node sim/group-skills.js 1000 --60 --play`; Chain with 1,500 a line):
+  - Bear the wound, used whenever the friend was under 60% Hits, wore the
+    priest down too. Kept for a friend under 35%, warrior + priest win 76%
+    (72% without it, 62% used early) and the other teams are level or a
+    little better.
+  - Chain lightning costs 9 Power to Firebolt's 4. Cast every round, the
+    mage was out of Power for 30-53% of the rounds. Cast only while above
+    50 Power, two of three teams are level with Firebolt alone (65 and 63%,
+    98 and 99%) and one is behind (94 and 98%).
+  - Claude's advice: leave both as approved. Chain lightning's description
+    now says it's costly and best in a short fight.
+- **Tried in the browser** (15 December 2026, desktop size, throwaway
+  characters): all eight skills learned; seven used in fights, Steady hand
+  only looked up. Verdict was cast, but the boss missed every blow, so its
+  damage back is only checked by the tests.

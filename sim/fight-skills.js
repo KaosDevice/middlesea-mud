@@ -113,6 +113,24 @@ function fight(player, monsters, rng, opts = {}) {
     // renewAt - Renewal (6 Power, takes the round) when below this share of
     //   Hits: 4 + half the Spirit bonus back a round, 5 rounds. 0 = never.
     openMult: 2, pin: false, pinMax: Infinity, renewAt: 0,
+    // Level 55 skills (sim/deep-ice.js, design/deep-ice-draft.md), all off:
+    // secondWind - once a fight, below half Hits: this share of them back; takes the round.
+    // vanish - once a fight, in melee: 10 Stamina and the round to hide. Nothing
+    //   hits you that round, and the next blow is a strike from hiding.
+    //   vanishFree: it doesn't take the round.
+    // steady - extra damage on ranged hits.
+    // chain - Chain lightning (chainCost Power): 5-12 + Intellect bonus, half to
+    //   up to two others (chainShare). chainSolo: cast at a single foe;
+    //   chainMany: cast at two or more, in place of Thunderclap (tactics).
+    // forgefire - 8 Power, 5 rounds: a foe that hits you burns for 3 rounds,
+    //   1 to 2 + a tenth of your level each.
+    // verdict - 8 Power, 5 rounds: this share of the damage it does comes back on it.
+    // opts.shock - 2: the foes are weak to lightning.
+    // bear - Bear the wound alone (8 Power, below 60% Hits): this much healed.
+    // giftFree - those three don't take the round.
+    // oath - 6 Power: the next hit adds this many times the Spirit bonus.
+    secondWind: 0, windAt: 0.5, vanish: false, vanishFree: false, steady: 0, chain: false, chainSolo: true, chainMany: false, chainCost: 9, chainShare: 0.5,
+    giftFree: false, bear: 0, forgefire: false, verdict: 0, oath: 0, oathKeep: 4,
     ...(opts.tune || {}),
   };
   if (p.cls === 'mage' && T.powerPerLevel) { p.maxPower += Math.floor(T.powerPerLevel * p.level); p.power = p.maxPower; }
@@ -226,10 +244,12 @@ function fight(player, monsters, rng, opts = {}) {
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? Math.floor(R.statBonus(p.s.dex) * T.bowDex) : R.statBonus(p.s.str);
     dmg += p.skillDmg;
+    if (weapon.ranged || weapon.firearm) dmg += T.steady;
     if (HOLY) dmg += T.holyDmg;
     dmg = Math.floor(dmg * mult);
     const critExtra = ((weapon.crit && p.cls === 'rogue') ? (T.rogueCrit ?? weapon.crit) : 0) + (extra.critExtra || 0);
     if (rng.pct(R.critChance(p.s.dex, critExtra))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
+    if (extra.add) dmg += extra.add;
     if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE * HOLYM);
     if (target.fx.mark > 0) dmg += 2;
     target.hits -= Math.max(1, dmg - target.armourRed);
@@ -313,6 +333,18 @@ function fight(player, monsters, rng, opts = {}) {
     if (p.cls === 'scout' && has(35) && !t.fx.mark && stam(4)) { p.stam -= 4; t.fx.mark = 5; }
     if (T.blessFree && (p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) { p.power -= 3; fx.bless = 6; }
 
+    if (T.vanish && !fx.vanished && t.dist === 0 && !opening && stam(10)) {
+      p.stam -= 10; fx.vanished = true; opening = true; tally('vanish');
+      if (!T.vanishFree) { fx.unseen = true; return; }
+    }
+    if (T.giftFree && power(8)) {
+      if (T.forgefire && !(fx.forge > 0) && t.dist === 0) { p.power -= 8; fx.forge = 5; }
+      else if (T.verdict && !(t.fx.verdict > 0) && t.dist === 0) { p.power -= 8; t.fx.verdict = 5; }
+      else if (T.bear && p.hits < p.maxHits * 0.6) { p.power -= 8; p.hits = Math.min(p.maxHits, p.hits + T.bear); atZero = false; }
+    }
+    if (T.secondWind && !fx.winded && p.hits < p.maxHits * T.windAt) {
+      fx.winded = true; p.hits = Math.min(p.maxHits, p.hits + Math.floor(p.maxHits * T.secondWind)); atZero = false; tally('second wind'); return;
+    }
     if (p.cls === 'mage') {
       if (fx.armour === 0 && power(5)) { p.power -= 5; fx.armour = T.armourRounds; tally('Mage Armour'); }
       else if (PSL && !t.slowTried && power(PSL.cost)) {
@@ -321,6 +353,7 @@ function fight(player, monsters, rng, opts = {}) {
       }
       else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits * T.blinkAt && power(6)) {
         p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1); tally('Blink');
+      } else if (T.chain && (present().length >= 2 ? T.chainMany : T.chainSolo && (t.dist === 0 || t.frosted)) && power(T.chainCost)) { p.power -= T.chainCost; casting = { kind: 'chain', target: t }; tally('Chain lightning');
       } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; tally('Thunderclap'); }
       else if (has(15) && t.dist > 0 && !t.frosted && power(5)) {
         p.power -= 5; t.frosted = true; tally('Frost grip');
@@ -340,6 +373,10 @@ function fight(player, monsters, rng, opts = {}) {
       p.power -= 3; fx.bless = 6; tally('bless');
     } else if ((p.cls === 'priest' || p.cls === 'holy warrior') && gift(t)) {
       tally('gift'); // the god's gift used the turn
+    } else if (T.forgefire && !T.giftFree && !(fx.forge > 0) && t.dist <= 1 && power(8)) {
+      p.power -= 8; fx.forge = 6; tally('forgefire');
+    } else if (T.verdict && !T.giftFree && !(t.fx.verdict > 0) && t.dist <= 1 && power(8)) {
+      p.power -= 8; t.fx.verdict = 6; tally('verdict');
     } else if (T.trickAction && p.cls === 'rogue' && has(15) && t.dist === 0
       && (T.trickUse === 'once' ? !trickUsed : T.trickUse === 'renew' ? !(t.fx.trick > 0) : false) && stam(3)) {
       // Dirty trick taking the round: once per fight, on reaching melee.
@@ -383,7 +420,10 @@ function fight(player, monsters, rng, opts = {}) {
       else if (p.cls === 'warrior' && has(25) && inMelee.length >= 2 && stam(5)) { p.stam -= 5; cleave = true; }
       else if ((p.cls === 'warrior' || p.cls === 'holy warrior') && stam(T.heavyCost)) { p.stam -= T.heavyCost; mod += T.heavyMod; mult = T.heavyMult; }
       if (p.cls === 'rogue' && has(35) && T.precise && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
+      const oath = T.oath && power(6 + T.oathKeep);
+      if (oath) extra.add = Math.max(0, R.statBonus(p.s.spi)) * T.oath;
       const hit = playerHits(t, w, mod, mult, extra);
+      if (oath && hit) p.power -= 6; // it waits for a hit
       if (cleave && hit) { const o = inMelee.find((m) => m !== t && m.hits > 0); if (o) playerHits(o, w, 0, 1); }
       if (fx.inspire > 0 && t.hits > 0) playerHits(t, w, 0, 1);
       offhand(t);
@@ -430,7 +470,9 @@ function fight(player, monsters, rng, opts = {}) {
 
     // --- Monsters act (at most three attack) ---
     let attackers = 0;
+    const unseen = fx.unseen; fx.unseen = false;
     for (const m of present()) {
+      if (unseen && m.dist === 0) continue; // vanished this round
       if (m.fx.held > 0) continue; // held by a priest
       if (m.fx.slow > 0) { // slowed by a mage: every other round
         if (!m.fx.slowActs) { m.fx.slowActs = true; continue; }
@@ -472,6 +514,8 @@ function fight(player, monsters, rng, opts = {}) {
       if (SL && rng.pct(SL.chance)) { if (slow === 0) slowActs = false; slow = SL.rounds; }
       if (p.hits - dmg <= 0 && fx.endure > 0 && !fx.endureUsed) { fx.endureUsed = true; p.hits = 1; continue; }
       p.hits -= dmg;
+      if (fx.forge > 0) m.fx.forge = 3;
+      if (m.fx.verdict > 0) m.hits -= Math.floor(dmg * T.verdict);
       if (p.hits <= 0) {
         if (!zeroUsed && rng.pct(R.willChance(p.s.wil, -10))) {
           zeroUsed = true; atZero = true; p.hits = 0; log.zeroSaves++;
@@ -488,6 +532,11 @@ function fight(player, monsters, rng, opts = {}) {
       if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) {
         if (FIRE === 1) spell(casting.target, 3, 8, 'int');
         else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
+      }
+      if (casting && casting.kind === 'chain') {
+        const hit = present().filter((m) => m !== casting.target).slice(0, 2);
+        if (casting.target.hits > 0) spell(casting.target, 5, 12, 'int', opts.shock || 1);
+        for (const m of hit) spell(m, 5, 12, 'int', T.chainShare * (opts.shock || 1));
       }
       if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi', T.smiteMult * HOLYM);
       if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
@@ -512,10 +561,11 @@ function fight(player, monsters, rng, opts = {}) {
     }
     if (fx.renew > 0) { fx.renew--; p.hits = Math.min(p.maxHits, p.hits + 4 + Math.floor(R.statBonus(p.s.spi) / 2)); if (p.hits > 0) atZero = false; }
     if (reloadingNow && !reloadSpoiled) reloading = false;
-    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure']) if (fx[k] > 0) fx[k]--;
+    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'forge']) if (fx[k] > 0) fx[k]--;
+    if (T.forgefire) for (const m of ms) if (m.fx.forge > 0 && m.hits > 0) m.hits -= rng.range(1, 2 + Math.floor(L / 10));
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
     if (PP) for (const m of ms) if (m.fx.venom > 0 && m.hits > 0) { const v = rng.range(PP.min, PP.max); m.hits -= v; dealt.venom = (dealt.venom || 0) + v; }
-    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill', 'venom', 'pnumb', 'slow', 'held']) if (m.fx[k] > 0) m.fx[k]--;
+    for (const m of ms) for (const k of ['trick', 'rebuke', 'frost', 'mark', 'burn', 'chill', 'venom', 'pnumb', 'slow', 'held', 'forge', 'verdict']) if (m.fx[k] > 0) m.fx[k]--;
     if (p.maxStam && log.rounds % 2 === 0) p.stam = Math.min(p.maxStam, p.stam + 1);
     for (const m of ms) {
       if (m.away > 0 && --m.away === 0 && !rng.pct(50)) m.hits = 0;

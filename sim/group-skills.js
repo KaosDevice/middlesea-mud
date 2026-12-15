@@ -5,6 +5,9 @@
 // monster between players, so this one plays the game itself.
 // Usage: node sim/group-skills.js [fightsPerLine] [seed] [--check]
 //   --check: each class alone, to compare with sim/northern-sea.js
+//   --60: level 60 against the First Overseer (design/deep-ice-draft.md),
+//     with and without Bear the wound, Vanish and Chain lightning;
+//     --60 --play: different ways of playing Bear and Chain lightning
 //
 // The test characters have the tuning's stats (sim/rules.js, with
 // the growth past 40) and plain tier 50 gear. How they play is a SIM-ONLY
@@ -20,12 +23,13 @@ const { pools } = require('../server/characters');
 const { makeRng } = require('../server/rng');
 const { CLASSES } = require('../server/class-data');
 const { builtPlayer } = require('./built');
-const simPlayer = (cls) => builtPlayer(cls, 50); // (before the growth past 40: skill +3)
 
 const ARGS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const N = Number(ARGS[0] || 300);
 const SEED = Number(ARGS[1] || 4550);
-const L = 50;
+const SIXTY = process.argv.includes('--60');
+const L = SIXTY ? 60 : 50;
+const simPlayer = (cls) => builtPlayer(cls, L); // (before the growth past 40)
 const YARD = 'proving-ground/yard';
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-sim-'));
 const rng = makeRng(SEED);
@@ -36,12 +40,17 @@ combat.fumbles = makeRng(SEED + 1);
 game.save = () => {};
 for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
 combat.slots = [];
-for (const [id, t] of Object.entries({ maw: { level: 50, kind: 'named', flags: ['huge'] }, foe: { level: 50, kind: 'ordinary', flags: [] } })) {
+for (const [id, t] of Object.entries({ maw: { level: L, kind: 'named', flags: ['huge'] }, foe: { level: L, kind: 'ordinary', flags: [] } })) {
   combat.templates[`sim/${id}`] = { ...combat.templates['proving-ground/rat'], id: `sim/${id}`, name: `a ${id}`, keywords: [id], loot: [], weak: [], resists: [], ...t };
 }
 
 const WEIGHT = { warrior: 'heavy', 'holy warrior': 'heavy', priest: 'medium', rogue: 'light', scout: 'light', mage: 'cloth' };
 const WEAPON = { warrior: ['sword'], 'holy warrior': ['sword'], priest: ['mace'], rogue: ['dagger', 'dagger'], scout: ['bow'], mage: ['staff'] };
+// How the skills are played (trials, --60 --play): bear when the friend is
+// under bearAt and the priest over bearMe, instead of a Mend that round if
+// bearOnly; cast Chain lightning while Power is above chainKeep.
+const PLAY = { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9 };
+const spent = { rounds: 0, fights: 0, dry: 0, mageRounds: 0 };
 const people = {};
 function person(cls) {
   if (people[cls]) return people[cls];
@@ -55,17 +64,17 @@ function person(cls) {
 }
 function ready(p, without) {
   const c = CLASSES[p.cls];
-  const god = c.god ? 'praxas' : null;
+  const god = c.god ? (SIXTY && p.cls === 'priest' ? 'ilomadar' : 'praxas') : null;
   const eq = {};
-  for (const s of ['chest', 'legs', 'head', 'hands', 'feet']) eq[s] = { t: `gear/t50-${WEIGHT[p.cls]}-${s}` };
+  for (const s of ['chest', 'legs', 'head', 'hands', 'feet']) eq[s] = { t: `gear/t${L}-${WEIGHT[p.cls]}-${s}` };
   const w = WEAPON[p.cls];
-  eq[w[0] === 'bow' ? 'ranged' : 'main'] = { t: `gear/t50-${w[0]}` };
-  if (w[1]) eq.off = { t: `gear/t50-${w[1]}` };
+  eq[w[0] === 'bow' ? 'ranged' : 'main'] = { t: `gear/t${L}-${w[0]}` };
+  if (w[1]) eq.off = { t: `gear/t${L}-${w[1]}` };
   if (WEIGHT[p.cls] === 'heavy') eq.off = { t: 'common/kite-shield' };
   if (p.cls === 'priest') eq.off = { t: 'common/buckler' };
   Object.assign(p.ch, {
     room: YARD, level: L, className: p.cls, caster: c.caster, god, equipment: eq, inventory: [], stats: { ...builtPlayer(p.cls, L).s },
-    skills: c.skills.map(([, id]) => (id === 'gift' ? 'rebuke' : id)).filter((id) => id !== without), poison: null, slow: null, paralysis: null,
+    skills: game.classes.skillsFor(p.cls, god).filter((s) => s.level <= L).map((s) => s.id).filter((id) => id !== without), poison: null, slow: null, paralysis: null,
   });
   const max = pools(p.ch);
   Object.assign(p.ch, max);
@@ -89,20 +98,23 @@ function play(p, team) {
     const hurt = hit.filter((o) => o !== p && share(o) < 0.7 && share(o) < share(p));
     if (knows('challenge') && hurt.length) say('challenge');
     if (!(e.stance > 0) && hit.includes(p)) say('stance');
-    say('heavy');
+    if (knows('second-wind') && !f.windUsed && share(p) < 0.5) say('wind'); else say('heavy');
   } else if (p.cls === 'holy warrior') {
     const o = hit.find((x) => x !== p && !(x.player.effects && x.player.effects.guard));
     if (knows('guard') && o && share(p) > 0.4) say(`guard ${o.name}`);
-    if (share(p) < 0.4 && p.ch.power >= 4) say('cast mend'); else say('heavy');
+    if (share(p) < 0.4 && p.ch.power >= 4) say('cast mend'); else { say('heavy'); if (knows('oath-strike')) say('cast oath'); }
   } else if (p.cls === 'priest') {
     if (!(e.inspire > 0) && p.ch.power > 30) say('cast inspiration');
+    if (knows('bear-the-wound') && worst !== p && share(worst) < PLAY.bearAt && share(p) > PLAY.bearMe) { say(`cast bear ${worst.name}`); if (PLAY.bearOnly) return; }
     if (share(worst) < 0.6) say(worst === p ? 'cast mend' : `cast mend ${worst.name}`);
     else if (hit[0] && !(hit[0].player.effects || {}).renew && share(hit[0]) < 0.9) say(`cast renewal ${hit[0].name}`);
   } else if (p.cls === 'mage') {
+    spent.mageRounds++; if (p.ch.power < 4) spent.dry++;
+    const lone = knows('chain-lightning') && f.foes.size === 1;
     const far = f.target && f.foes.get(f.target) > 0;
-    say(far && !(f.target.effects && f.target.effects.frost > 0) && !f.simFrost ? ((f.simFrost = true), 'cast frost') : 'cast firebolt');
+    say(far && !(f.target.effects && f.target.effects.frost > 0) && !f.simFrost ? ((f.simFrost = true), 'cast frost') : lone && p.ch.power >= PLAY.chainKeep ? 'cast chain' : 'cast firebolt');
   }
-  else if (p.cls === 'scout') { if (!(f.target && f.target.effects && f.target.effects.mark)) say('mark'); say('aim'); if (!f.pinUsed) say('pin'); if (!f.quickUsed) say('quickshot'); } else say('precise');
+  else if (p.cls === 'scout') { if (!(f.target && f.target.effects && f.target.effects.mark)) say('mark'); say('aim'); if (!f.pinUsed) say('pin'); if (!f.quickUsed) say('quickshot'); } else { say('precise'); if (knows('vanish') && !f.vanishUsed && hit.includes(p) && f.foes.get(f.target) === 0) say('vanish'); }
 }
 function fightOnce(team, foes, without) {
   for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
@@ -118,6 +130,7 @@ function fightOnce(team, foes, without) {
     for (const p of team) play(p, team);
     combat.tick(4);
   }
+  spent.rounds += rounds; spent.fights++;
   return { win: !ms.some((m) => combat.monsters.has(m)), fallen: team.filter((p) => p.ch.room !== YARD).length };
 }
 const line = (classes, foes, without) => {
@@ -134,6 +147,37 @@ if (process.argv.includes('--check')) { // each class alone against one even foe
     const { attack, defence, maxHits, armourRed, weapon } = simPlayer(cls);
     console.log(cls.padEnd(14), line([cls], ['foe'], null), ' game: attack', combat.attackValue(p.ch), 'defence', combat.defenceValue(p.ch), 'Hits', pools(p.ch).hits, 'armor', Math.floor(game.inventory.armourTotal(p.ch) / 4), '| sim:', attack, defence, maxHits, armourRed, JSON.stringify(weapon && [weapon.min, weapon.max]));
   }
+  process.exit(0);
+}
+if (SIXTY && process.argv.includes('--play')) {
+  const tryOut = (t, skill, play) => {
+    Object.assign(PLAY, { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9 }, play);
+    Object.assign(spent, { rounds: 0, fights: 0, dry: 0, mageRounds: 0 });
+    return `${line(t, ['maw'], skill)}, ${(spent.rounds / spent.fights).toFixed(0)} rounds${spent.mageRounds ? `, mage out of Power ${((100 * spent.dry) / spent.mageRounds).toFixed(0)}%` : ''}`;
+  };
+  for (const t of [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage', 'priest'], ['holy warrior', 'mage', 'priest']]) {
+    console.log(`\n${t.join(' + ')}`);
+    for (const [n, sk, pl] of [['no Bear', 'bear-the-wound', {}], ['Bear and Mend', null, {}], ['Bear, me over 70%', null, { bearMe: 0.7 }], ['Bear under 35%', null, { bearAt: 0.35 }], ['Bear under 35%, me over 70%', null, { bearAt: 0.35, bearMe: 0.7 }], ['Bear, no Mend that round', null, { bearOnly: true }]]) console.log(`  ${n.padEnd(30)} ${tryOut(t, sk, { chainKeep: 999, ...pl })}`);
+  }
+  for (const t of [['warrior', 'mage', 'scout'], ['holy warrior', 'mage', 'priest'], ['warrior', 'mage', 'priest'], ['mage']]) {
+    console.log(`\n${t.join(' + ')}`);
+    for (const [n, k] of [['Firebolt only', 999], ['Chain always', 9], ['Chain above 30 Power', 30], ['Chain above 50 Power', 50]]) console.log(`  ${n.padEnd(30)} ${tryOut(t, null, { chainKeep: k })}`);
+  }
+  for (const p of ['priest', 'mage'].map(person)) { ready(p, null); console.log(p.cls, pools(p.ch)); }
+  fs.rmSync(dataDir, { recursive: true, force: true });
+  process.exit(0);
+}
+if (SIXTY) {
+  const TEAMS = [['warrior', 'priest'], ['warrior', 'mage'], ['holy warrior', 'rogue'], ['scout', 'mage'], ['warrior', 'scout'], ['rogue', 'priest'],
+    ['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'rogue', 'scout'], ['warrior', 'mage', 'scout'], ['holy warrior', 'mage', 'priest']];
+  for (const skill of ['bear-the-wound', 'vanish', 'chain-lightning']) {
+    const who = { 'bear-the-wound': 'priest', vanish: 'rogue', 'chain-lightning': 'mage' }[skill];
+    console.log(`\n${skill}, the First Overseer:`);
+    for (const t of TEAMS) if (t.includes(who)) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, ['maw'], skill)} -> ${line(t, ['maw'], null)}`);
+  }
+  console.log('\nThe rest:');
+  for (const t of [['warrior', 'scout'], ...Object.keys(WEAPON).map((c) => [c])]) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, ['maw'], null)}`);
+  fs.rmSync(dataDir, { recursive: true, force: true });
   process.exit(0);
 }
 for (const [skill, teams] of [

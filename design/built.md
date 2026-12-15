@@ -766,3 +766,10 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   speaking bring them out of hiding first, so those are seen (the user's
   pick, 30 November 2026; `game.toRoom`). Code: `server/raises.js`,
   `server/stealth.js`.
+- **Levels 50 to 60, half A** (15 December 2026; `design/deep-ice-draft.md`):
+  the cap is 60; gear tiers 55 (basalt-ground) and 60 (song-forged), with
+  +5 on mastercrafted drops; the level 55 skills for 25 gold towers: Second
+  wind (`wind`), Vanish, Steady hand, Chain lightning (`cast chain`), Oath
+  strike (`cast oath`), and for priests Bear the wound (`cast bear <name>`),
+  Forgefire or Verdict. Code: `server/skills.js`, `server/combat.js`,
+  `server/combat-rules.js`, `server/class-data.js`.
