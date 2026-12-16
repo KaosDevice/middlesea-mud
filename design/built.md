@@ -843,3 +843,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   drawn bent is also laid out one floor at a time, and the straighter of the
   two is used; only the border's map changes. Claude's additions while
   building are listed in notes 7.14. Tests in `test/border.test.js`.
+- **Levels 90 to 100, half A** (15 December 2026, `design/last-door-draft.md`,
+  notes 7.15): the level cap is 100; gear tiers 95 (true-cast) and 100
+  (Torvah-made) in the shops and as drops with +9; the level 95 skills at the
+  trainers for 63 gold towers: Last stand (`skills.stands`), Finishing blow,
+  Heartseeker and Judgment (`combat.attackRound`), Skyfall, and Call back
+  (`server/call-back.js`, answered with "return"); the title "Warden of Iron
+  Torvah" at 100 (`characters.titleOf`, `game.madeWarden`); looking at another
+  player (`game.describePlayer`). A monster's "hits:" line sets its own Hits
+  (`combat.fullHits`); no monster uses it until half B.
+  `sim/group-skills.js --100` measures it all on the game's own code. Claude's
+  choices are listed in notes 7.15. Tests in `test/level-95.test.js`.

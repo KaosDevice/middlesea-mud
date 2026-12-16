@@ -246,8 +246,8 @@ function experienceToNext(level) {
   const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : Math.min(85, 5 + 2 * level);
   return 10 * level * kills;
 }
-// 90 since the Empire's border (design/border-draft.md, half A).
-const LEVEL_CAP = 90;
+// 100 since the Last Door (design/last-door-draft.md, half A). It's the last.
+const LEVEL_CAP = 100;
 
 // Weapon skill grows by itself: half your level, up to 20 at level 40; past
 // that +1 every 3 levels (the user's pick, 15 December 2026).
@@ -323,6 +323,14 @@ const UNSHAKEN = 15;
 // Rivals (a monster's "rival:"): while one is dead, the other has this
 // share of its Hits fewer (design/border-draft.md, section 5).
 const RIVAL = { fewer: 0.25 };
+// The level 95 skills (design/last-door-draft.md, section 8).
+// Last stand (once a fight): for this many rounds nothing takes you below 1 Hit.
+const LAST_STAND = { rounds: 3 };
+// Finishing blow: this many times the damage to a foe under this share of its Hits.
+const FINISHING = { mult: 2, under: 0.25 };
+// Judgment (once a fight): the next blow can't miss, does this many times its
+// damage and costs the foe its next attack.
+const JUDGMENT = { mult: 2 };
 // A "huge" monster (the group fights): twice the Hits, and twice the pay.
 const HUGE = 2;
 
@@ -348,4 +356,5 @@ module.exports = {
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,
   SUNDER, RIPOSTE_PCT, RAPID_FIRE_PCT, DEEP_FROST, BANISH_UNDEAD,
   RHYTHM_PCT, BLACK_VENOM, blackVenomSave, SANCTUARY, UNSHAKEN, RIVAL,
+  LAST_STAND, FINISHING, JUDGMENT,
 };

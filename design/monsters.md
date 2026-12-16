@@ -57,7 +57,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a garden walker | `below/garden-walker` | 67 | ordinary | 284 | 34-54 | 75 / 74 | waits to be attacked, weak to fire | The Lightless Garden | none | 6 silver moons, 7 copper bits to 2 gold towers, 1 copper bit | 670 | - |
 | a brass door-warden | `below/door-warden` | 68 | ordinary | 288 | 35-55 | 76 / 75 | waits to be attacked, weak to lightning, resists fire | The Last Door | none | 6 silver moons, 8 copper bits to 2 gold towers, 4 copper bits | 680 | - |
 | a hollow sailor | `below/hollow-sailor` | 69 | ordinary | 292 | 35-55 | 77 / 76 | attacks on sight, undead | The Listening Cell | none | 6 silver moons, 9 copper bits to 2 gold towers, 7 copper bits | 690 | Rest, Bosun |
-| the Coiled Saint | `below/coiled-saint` | 70 | named | 1776 | 54-84 | 78 / 77 | huge (a group fight: twice the Hits and the pay), weak to frost | The High Nest | the Saint's rib 50% | 7 gold towers to 21 gold towers | 7000 | - |
+| the Coiled Saint | `below/coiled-saint` | 70 | named | 1776 | 54-84 | 78 / 77 | huge (a group fight: at least twice the Hits, and twice the pay), weak to frost | The High Nest | the Saint's rib 50% | 7 gold towers to 21 gold towers | 7000 | - |
 
 ## The Empire's Border (`areas/border.txt`)
 
@@ -79,8 +79,8 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a coat on a pole | `border/coat-on-a-pole` | 86 | ordinary | 360 | 44-68 | 94 / 93 | waits to be attacked, weak to fire, resists frost | The Eleventh Fire | none | 8 silver moons, 6 copper bits to 2 gold towers, 5 silver moons, 8 copper bits | 860 | The Night Round, All Is Well |
 | a picket owl | `border/picket-owl` | 87 | ordinary | 364 | 44-69 | 95 / 94 | waits to be attacked, weak to fire, fights with a weapon | The Wrong-Way Picket | none | 8 silver moons, 7 copper bits to 2 gold towers, 6 silver moons, 1 copper bit | 870 | Two Tents |
 | a fire-tender | `border/fire-tender` | 88 | ordinary | 368 | 45-70 | 96 / 95 | attacks on sight, resists fire, fights with a weapon | The Twelfth Fire | none | 8 silver moons, 8 copper bits to 2 gold towers, 6 silver moons, 4 copper bits | 880 | All Is Well |
-| Khorvun Gate-Eater | `border/khorvun` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: twice the Hits and the pay), weak to frost, fights with a weapon, a quarter fewer Hits while Yaghra the Patient is dead | The Hungry Camp | the gate-eater's cleaver 50% | 9 gold towers to 27 gold towers | 9000 | - |
-| Yaghra the Patient | `border/yaghra` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: twice the Hits and the pay), weak to fire, fights with a weapon, a quarter fewer Hits while Khorvun Gate-Eater is dead | The Quiet Camp | the patient bow 50% | 9 gold towers to 27 gold towers | 9000 | - |
+| Khorvun Gate-Eater | `border/khorvun` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: at least twice the Hits, and twice the pay), weak to frost, fights with a weapon, a quarter fewer Hits while Yaghra the Patient is dead | The Hungry Camp | the gate-eater's cleaver 50% | 9 gold towers to 27 gold towers | 9000 | - |
+| Yaghra the Patient | `border/yaghra` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: at least twice the Hits, and twice the pay), weak to fire, fights with a weapon, a quarter fewer Hits while Khorvun Gate-Eater is dead | The Quiet Camp | the patient bow 50% | 9 gold towers to 27 gold towers | 9000 | - |
 
 ## The deep ice (`areas/deep-ice.txt`)
 
@@ -103,7 +103,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a song-hexer | `deep-ice/song-hexer` | 57 | ordinary | 244 | 29-46 | 65 / 64 | attacks on sight, fights with a weapon | The Choir Room | none | 5 silver moons, 7 copper bits to 1 gold tower, 7 silver moons, 1 copper bit | 570 | The Choir, The Long Song |
 | a brass gatekeeper | `deep-ice/brass-gatekeeper` | 58 | ordinary | 248 | 30-47 | 66 / 65 | waits to be attacked, weak to lightning, resists fire | The Engine Gate | none | 5 silver moons, 8 copper bits to 1 gold tower, 7 silver moons, 4 copper bits | 580 | - |
 | an engine tender | `deep-ice/engine-tender` | 59 | ordinary | 252 | 30-48 | 67 / 66 | attacks on sight, weak to lightning, resists fire | The Engine Hall | none | 5 silver moons, 9 copper bits to 1 gold tower, 7 silver moons, 7 copper bits | 590 | The Long Song |
-| the First Overseer | `deep-ice/first-overseer` | 60 | named | 1536 | 46-73 | 68 / 67 | huge (a group fight: twice the Hits and the pay), resists fire | The First Court | the Overseer's rod 50% | 6 gold towers to 18 gold towers | 6000 | - |
+| the First Overseer | `deep-ice/first-overseer` | 60 | named | 1536 | 46-73 | 68 / 67 | huge (a group fight: at least twice the Hits, and twice the pay), resists fire | The First Court | the Overseer's rod 50% | 6 gold towers to 18 gold towers | 6000 | - |
 
 ## The Fallen Coast (`areas/fallen-coast.txt`)
 
@@ -177,7 +177,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a hold warden | `northern-sea/hold-warden` | 48 | ordinary | 208 | 25-40 | 56 / 55 | attacks on sight, fights with a weapon | The Slave Hold | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | - |
 | a Black Keep hexer | `northern-sea/hexer` | 49 | ordinary | 212 | 25-40 | 57 / 56 | attacks on sight, fights with a weapon | The Black Chapel | none | 4 silver moons, 9 copper bits to 1 gold tower, 4 silver moons, 7 copper bits | 490 | The Singing |
 | a woolly rhinoceros | `northern-sea/woolly-rhinoceros` | 49 | ordinary | 212 | 25-40 | 57 / 56 | animal (no coins), resists frost | The Far Shore | none | none | 490 | - |
-| Grandmother Maw | `northern-sea/grandmother-maw` | 50 | named | 1296 | 39-61 | 58 / 57 | huge (a group fight: twice the Hits and the pay), resists frost | The Breaking Place | a tooth of the Maw 50% | 5 gold towers to 15 gold towers | 5000 | - |
+| Grandmother Maw | `northern-sea/grandmother-maw` | 50 | named | 1296 | 39-61 | 58 / 57 | huge (a group fight: at least twice the Hits, and twice the pay), resists frost | The Breaking Place | a tooth of the Maw 50% | 5 gold towers to 15 gold towers | 5000 | - |
 
 ## The old mines (`areas/old-mines.txt`)
 
@@ -229,7 +229,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a deaf sentry | `rampart/deaf-sentry` | 76 | ordinary | 320 | 39-61 | 84 / 83 | waits to be attacked | The Listening Stone | none | 7 silver moons, 6 copper bits to 2 gold towers, 2 silver moons, 8 copper bits | 760 | Small Collars |
 | a war hound | `rampart/war-hound` | 77 | ordinary | 324 | 39-61 | 85 / 84 | attacks on sight, animal (no coins) | The Long Stair | none | none | 770 | - |
 | an Unbowed smith | `rampart/unbowed-smith` | 78 | ordinary | 328 | 40-62 | 86 / 85 | waits to be attacked, weak to frost, resists fire, fights with a weapon | The New Forge | none | 7 silver moons, 8 copper bits to 2 gold towers, 3 silver moons, 4 copper bits | 780 | Small Collars |
-| Ymra Never-Knelt | `rampart/ymra` | 80 | named | 2016 | 61-96 | 88 / 87 | huge (a group fight: twice the Hits and the pay), fights with a weapon | The High Seat | the breaker's maul 50% | 8 gold towers to 24 gold towers | 8000 | - |
+| Ymra Never-Knelt | `rampart/ymra` | 80 | named | 2016 | 61-96 | 88 / 87 | huge (a group fight: at least twice the Hits, and twice the pay), fights with a weapon | The High Seat | the breaker's maul 50% | 8 gold towers to 24 gold towers | 8000 | - |
 
 ## The tribe lands (`areas/tribe-lands.txt`)
 

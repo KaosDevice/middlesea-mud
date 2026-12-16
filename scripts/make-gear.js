@@ -15,8 +15,8 @@ const GEAR_FILE = path.join(AREAS, 'gear.txt');
 const SHOP_FILE = path.join(AREAS, 'west-square.txt');
 const TRIBE_FILE = path.join(AREAS, 'tribe-lands.txt');
 
-const TIERS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90];
-const WORD = { 5: 'sturdy', 10: 'fine', 15: 'dwarf-made', 20: 'guild-marked', 25: 'Hammerfall', 30: 'deep-forged', 35: 'star-touched', 40: 'Heart-forged', 45: 'ice-tempered', 50: 'storm-forged', 55: 'basalt-ground', 60: 'song-forged', 65: 'warden-cut', 70: 'hush-quenched', 75: 'wall-hammered', 80: 'giant-wrought', 85: 'watch-tempered', 90: 'oath-lacquered' };
+const TIERS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+const WORD = { 5: 'sturdy', 10: 'fine', 15: 'dwarf-made', 20: 'guild-marked', 25: 'Hammerfall', 30: 'deep-forged', 35: 'star-touched', 40: 'Heart-forged', 45: 'ice-tempered', 50: 'storm-forged', 55: 'basalt-ground', 60: 'song-forged', 65: 'warden-cut', 70: 'hush-quenched', 75: 'wall-hammered', 80: 'giant-wrought', 85: 'watch-tempered', 90: 'oath-lacquered', 95: 'true-cast', 100: 'Torvah-made' };
 const TIER_TEXT = {
   5: 'Plain, solid work from the lower city\'s forges.',
   10: 'Good work, carefully finished.',
@@ -36,6 +36,8 @@ const TIER_TEXT = {
   80: 'Made by somebody with very large hands and a great deal of patience.',
   85: 'Heated in a border watchfire, and cooled when the watch changed.',
   90: 'Nine coats of black lacquer, and a promise under each.',
+  95: 'Poured, cooled and finished by a smith who could see what he was doing.',
+  100: 'The best work the city can do, and it\'s stamped with the city\'s own mark.',
 };
 // Coins an hour of hunting at each tier (copper bits), from sim/pace.js:
 // even kills back to back, 2 x level bits a kill. Measured 26 November
@@ -45,7 +47,8 @@ const TIER_TEXT = {
 // Tiers 65 and 70: sim/below.js, the same day.
 // Tiers 75 and 80: sim/rampart.js, the same day.
 // Tiers 85 and 90: sim/border.js measures about the same, so they keep it.
-const HOUR = { 5: 264, 10: 404, 15: 439, 20: 539, 25: 582, 30: 674, 35: 713, 40: 824, 45: 870, 50: 910, 55: 1030, 60: 1030, 65: 1160, 70: 1160, 75: 1290, 80: 1290, 85: 1290, 90: 1290 };
+// Tiers 95 and 100: sim/last-door.js, the same day.
+const HOUR = { 5: 264, 10: 404, 15: 439, 20: 539, 25: 582, 30: 674, 35: 713, 40: 824, 45: 870, 50: 910, 55: 1030, 60: 1030, 65: 1160, 70: 1160, 75: 1290, 80: 1290, 85: 1290, 90: 1290, 95: 1530, 100: 1530 };
 const a = (w) => (/^[aeiou]/i.test(w) ? `an ${w}` : `a ${w}`);
 const nice = (bits) => (bits < 100 ? Math.max(10, Math.round(bits / 10) * 10) : Math.round(bits / 50) * 50);
 
@@ -158,7 +161,7 @@ function buildGearFile() {
 }
 
 // Which shop sells what, and stock: tiers 5 and 10 never run out; 15 to
-// 25, 2 of each a day; 30 to 90, 1 a day (the user's "shops run short").
+// 25, 2 of each a day; 30 to 100, 1 a day (the user's "shops run short").
 const stock = (T) => (T <= 10 ? '' : T <= 25 ? ' x2' : ' x1');
 const SHOPS = {
   'broznez-smithy': (it) => (it.kind === 'weapon' && ['dagger', 'sword', 'axe', 'mace', 'spear', 'greataxe', 'maul'].includes(it.weapon))

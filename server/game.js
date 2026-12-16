@@ -2,13 +2,14 @@
 // It knows nothing about the web; it talks to each player through send().
 const { GameError } = require('./errors');
 const { STATS, STAT_NAMES, ANCESTRIES } = require('./ancestries');
-const { pools, isReady, effectiveStats } = require('./characters');
+const { pools, isReady, effectiveStats, titleOf, WARDEN_LEVEL } = require('./characters');
 const { garble, languageName } = require('./languages');
 const { Combat, AREA_RESET_SECONDS } = require('./combat');
 const { Inventory } = require('./inventory');
 const I = require('./items');
 const { Shops } = require('./shops');
 const { Death } = require('./death');
+const { CallBack } = require('./call-back');
 const { Healing } = require('./healing');
 const { Poison } = require('./poison');
 const { Burning } = require('./burning');
@@ -62,7 +63,7 @@ const SHORT_COMMANDS = [
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
-  'roll', 'apply', 'rest', 'sleep',
+  'roll', 'apply', 'rest', 'sleep', 'return',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -78,6 +79,8 @@ const ROPE_GRUMBLES = [
   '"Sergeant says you owe us a drink for this. Up you come."',
 ];
 const ROPE_DOWN = 'The guards loop the rope under your arms, mutter about their backs, and lower you down the outside of the wall. The stones scrape past. Your boots touch frozen mud, and the rope jerks away upward.';
+// What a character of level 100 is sent.
+const WARDEN_LETTER = 'A letter catches up with you. It has the city\'s seal on it and Captain Vorta\'s handwriting. The council has voted, and the king has signed it. You are a Warden of Iron Torvah. There\'s no money in it. You can walk through any gate in the city, at any hour, and people will get up to let you in.';
 // Salvage in the wrecks.
 const SEARCH_EVERY_MS = 60 * 60 * 1000;
 const SEARCH_GEAR_PCT = 20;
@@ -122,6 +125,7 @@ const HELP = [
   'discard <item>: destroy a unique item you carry (it asks first). They can\'t be dropped, sold or given away.',
   'loot: take everything from a corpse. get <item> from corpse: just that.',
   'recover: once an hour, move your own corpse to West Square.',
+  'return: when a priest is calling you back from death, go to them.',
   'drink <potion>: drink a healing draught, remedy, antidote or swiftness draught. In a fight it costs your attack that round.',
   'heal: at the Temple of Ilomadar, be healed for a copper bit a Hit, and cured of poison for a silver moon.',
   'roll: drop and roll to put out flames when you\'re burning. In a fight it costs your attack that round.',
@@ -205,6 +209,7 @@ class Game {
     this.quests = new Quests(this);
     this.classes = new Classes(this);
     this.skills = new Skills(this);
+    this.callBack = new CallBack(this);
     this.raises = new Raises(this);
     this.stealth = new Stealth(this);
     this.giving = new Giving(this);
@@ -392,6 +397,7 @@ class Game {
         while (player.effectClock >= R.ROUND_SOLO) {
           player.effectClock -= R.ROUND_SOLO;
           this.skills.tickRound(player);
+          this.skills.tickLast(player);
           ticked = true;
         }
         if (hasted && ticked) this.sendStatus(player); // the status bar's "Hasted (n)" counts down
@@ -592,6 +598,7 @@ class Game {
       case 'discard': return this.inventory.discard(player, rest);
       case 'loot': return this.inventory.loot(player, rest);
       case 'recover': return this.death.recover(player);
+      case 'return': return this.callBack.answer(player);
       case 'cast':
       case 'cas': // the user's short form, 27 November 2026
       case 'use': return this.useSkill(player, rest);
@@ -954,8 +961,30 @@ class Game {
       player.send(`You have reached level ${ch.level}!`);
       const raise = this.raises.levelLine(ch);
       if (raise) player.send(raise);
+      if (ch.level === WARDEN_LEVEL) this.madeWarden(player);
     }
     this.save(player);
+  }
+
+  // Level 100 (design/last-door-draft.md, section 6): the title, a letter,
+  // and a line to everybody else playing.
+  madeWarden(player) {
+    const name = player.character.name;
+    player.send(WARDEN_LETTER);
+    if (this.invisible(player)) return;
+    for (const p of this.players.values()) if (p !== player) p.send(`Iron Torvah has a new Warden: ${name}.`);
+  }
+
+  // "look <player>": who they are, and their title. Null if there's nobody
+  // of that name to be seen here.
+  describePlayer(player, word) {
+    const w = String(word || '').trim().toLowerCase();
+    const p = ['me', 'self', 'myself'].includes(w) ? player : this.players.get(w);
+    if (!p || (p !== player && (p.character.room !== player.character.room || this.unseen(p)))) return null;
+    const ch = p.character;
+    if (!isReady(ch)) return null;
+    const what = `${ANCESTRIES[ch.ancestry].name.toLowerCase()}${ch.className ? ` ${ch.className}` : ''}`;
+    return `${ch.name}${titleOf(ch) ? `, ${titleOf(ch)}` : ''}: ${/^[aeiou]/.test(what) ? 'an' : 'a'} ${what}.`;
   }
 
   // Changing level raises the maximum pools; current values rise with them.
@@ -1029,6 +1058,7 @@ class Game {
     const progress = level >= R.LEVEL_CAP ? 'the highest level' : `${ch.xp || 0}/${R.experienceToNext(level)} experience to level ${level + 1}`;
     const lines = [
       `${ch.name}, ${a.name}, level ${level}${ch.className ? ` ${ch.className}` : ' (no class yet)'}; ${progress}`,
+      ...(titleOf(ch) ? [`Title: ${titleOf(ch)}`] : []),
       STATS.map((s) => { const g = es[s] - ch.stats[s]; return `${STAT_NAMES[s]} ${es[s]}${g ? ` (${g > 0 ? '+' : ''}${g} from gear)` : ''}`; }).join(', '),
       `Hits ${ch.hits}/${max.hits}${max.stamina ? `, Stamina ${ch.stamina}/${max.stamina}` : ''}${max.power ? `, Power ${ch.power}/${max.power}` : ''}`,
       `Traits: ${a.traits.map((t) => `${t.name} (${t.text})`).join('; ')}`,
@@ -1241,7 +1271,7 @@ class Game {
   who(player) {
     const names = [...this.players.values()]
       .filter((p) => !this.invisible(p) || p === player || player.account.gm)
-      .map((p) => (this.invisible(p) ? `${p.character.name} (invisible)` : p.character.name)).sort();
+      .map((p) => `${p.character.name}${titleOf(p.character) ? ` (${titleOf(p.character)})` : ''}${this.invisible(p) ? ' (invisible)' : ''}`).sort();
     player.send(`In the world (${names.length}): ${names.join(', ')}.`);
   }
 }

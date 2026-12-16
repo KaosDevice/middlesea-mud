@@ -36,14 +36,14 @@ const ROUNDS = {
 const SET_ON_TURN = { bless: 1, armour: 1 };
 // Words for "on me", and the moves and spells that work on you.
 const SELF_WORDS = ['self', 'me', 'myself'];
-const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal', 'second-wind', 'vanish', 'forgefire', 'shield-wall', 'ward', 'healing-circle', 'sanctuary', 'quicken'];
+const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal', 'second-wind', 'vanish', 'forgefire', 'shield-wall', 'ward', 'healing-circle', 'sanctuary', 'quicken', 'last-stand'];
 // Spells that can be cast on another player here too (the user's pick, 15
 // December 2026, "Yes, from level 5").
 const ON_FRIENDS = ['mend', 'blessing', 'renewal', 'ward', 'sanctuary'];
 // Moves for once a fight, and where the fight remembers them.
 // Others that only make sense in the middle of a fight.
-const IN_FIGHT = ['second-wind', 'vanish', 'ward', 'healing-circle', 'sanctuary', 'quicken'];
-const ONCE = { 'second-wind': 'windUsed', vanish: 'vanishUsed', quicken: 'quickenUsed', sanctuary: 'sanctUsed' };
+const IN_FIGHT = ['second-wind', 'vanish', 'ward', 'healing-circle', 'sanctuary', 'quicken', 'last-stand'];
+const ONCE = { 'second-wind': 'windUsed', vanish: 'vanishUsed', quicken: 'quickenUsed', sanctuary: 'sanctUsed', 'last-stand': 'lastUsed', heartseeker: 'heartUsed', skyfall: 'skyUsed', judgment: 'judgeUsed' };
 // What you can do on your turn under Sanctuary without ending it. Anything
 // else is an attack.
 const PEACEFUL = ['mend', 'healing-circle', 'blessing', 'renewal', 'mage-armour', 'endure', 'haste', 'cleanse', 'ward', 'sanctuary', 'second-wind', 'evade', 'blink', 'vanish'];
@@ -113,6 +113,7 @@ class Skills {
     if (id === 'challenge') return this.challenge(player);
     if (id === 'bear-the-wound') return this.bear(player, targetWord);
     if (id === 'snare') return this.snare(player);
+    if (id === 'call-back') return this.game.callBack.cast(player, targetWord);
     if (IN_FIGHT.includes(id) && !combat.inFight(player)) return player.send(`${skill.name} is for the middle of a fight.`);
     if (skill.soon) return player.send(`${skill.name} can't be used yet.`);
     if (skill.timing === 'passive') return player.send(`${skill.name} is always at work; there's nothing to use.`);
@@ -508,6 +509,38 @@ class Skills {
     return has(player) || this.friendsOf(player).some(has) ? R.UNSHAKEN : 0;
   }
 
+  // ---------- The level 95 skills (design/last-door-draft.md, section 8) ----------
+  // Call back is in call-back.js; Finishing blow, Heartseeker and Judgment
+  // are in combat.attackRound.
+
+  // "last": nothing takes you below 1 Hit for a few rounds. If you were on
+  // your feet at 0, you're back at 1.
+  lastStand(player) {
+    const ch = player.character;
+    const f = player.fight;
+    f.lastUsed = true;
+    f.atZero = false;
+    ch.hits = Math.max(1, ch.hits);
+    this.effects(player).last = R.LAST_STAND.rounds;
+    this.game.toRoom(ch.room, `${ch.name} will not fall!`, player);
+    this.game.sendStatus(player);
+    return player.send(`You plant your feet. You are not going down. (Last stand: nothing takes you below 1 Hit, ${R.LAST_STAND.rounds} rounds.)`);
+  }
+
+  // Something has taken a player to 0 or under. Do they stand all the same?
+  stands(player) {
+    const ch = player.character;
+    if (!(player.effects && player.effects.last > 0)) return false;
+    ch.hits = Math.max(1, ch.hits);
+    return true;
+  }
+
+  // Counted down by itself, after venom and burning have had their turn.
+  tickLast(player) {
+    const e = player.effects;
+    if (e && e.last > 0 && --e.last === 0) player.send('(Your last stand is over.)');
+  }
+
   // "snare": set before a fight; kept on the character until one springs it.
   snare(player) {
     const ch = player.character;
@@ -733,6 +766,7 @@ class Skills {
     if (id === 'quicken') f.quickenUsed = true; // once a fight, even if it misfires
     if (this.misfired(player, skill)) return undefined;
     if (id === 'quicken') { f.quicken = true; return player.send('The words of your next spell crowd onto your tongue. (Quicken: your next long spell lands at once.)'); }
+    if (id === 'last-stand') return this.lastStand(player);
     if (id === 'iron-stance') { e.stance = ROUNDS.stance; return player.send('You plant your feet and set your guard. (Iron stance, 5 rounds.)'); }
     if (id === 'divine-inspiration') { e.inspire = ROUNDS.inspire; return player.send('Divine strength fills your arms. (Divine Inspiration, 5 rounds.)'); }
     if (id === 'kindle') return this.applySelf(player, 'kindle');
@@ -978,11 +1012,13 @@ class Skills {
         // Who is beside you now: the foe may be dead when it lands.
         this.startCasting(player, { id: q.id, target: null, circle: [player, ...this.friendsOf(player)] });
         return true;
+      case 'skyfall':
       case 'thunderclap':
       case 'deep-frost':
       case 'mend':
         if (q.player && !this.isHere(player, q.player)) { player.send(`${q.player.character.name} isn't here any more.`); return false; }
         this.pay(ch, skill);
+        if (q.id === 'skyfall') f.skyUsed = true; // once a fight, even if it's spoiled
         this.startCasting(player, { id: q.id, target: null, ...(q.player ? { player: q.player } : {}) });
         return true;
       default:
@@ -1048,6 +1084,11 @@ class Skills {
     if (c.id === 'thunderclap') {
       player.send('Thunder cracks around you!');
       for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 2, 6, null, name, R.MAGE_SPELL_MULT * R.THUNDERCLAP_MULT);
+      return;
+    }
+    if (c.id === 'skyfall') { // full damage to every foe (the user's yes, 15 December 2026)
+      player.send('Fire comes down on everything around you!');
+      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 12, 30, 'int', name, R.MAGE_SPELL_MULT, 'fire');
       return;
     }
     if (c.id === 'deep-frost') {

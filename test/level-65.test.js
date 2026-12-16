@@ -51,7 +51,7 @@ const round = (w, p) => { for (const o of w.people) o.seen.length = 0; w.combat.
 const landing = (w) => { w.rng.pct = (n) => n >= 60; }; // likely blows land, crits don't
 
 test('a level 60 character goes on past 70 to the cap', () => {
-  assert.equal(R.LEVEL_CAP, 90);
+  assert.equal(R.LEVEL_CAP, 100);
   const w = world(['Ana', 'warrior', [], { level: 60, xp: 0 }]);
   w.game.gainExperience(w.people[0].player, 9000000);
   assert.equal(w.people[0].ch.level, R.LEVEL_CAP);

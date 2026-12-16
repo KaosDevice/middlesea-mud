@@ -527,7 +527,7 @@ class Inventory {
     if (!item) {
       if (npc) return player.send(this.game.npcs.describe(npc, player));
       if (m) return player.send(this.game.combat.describe(player, m));
-      return player.send(`You don't see "${word}" here.`);
+      return player.send(this.game.describePlayer(player, word) || `You don't see "${word}" here.`);
     }
     const t = this.t(item);
     if (!t) return player.send('It is too broken to make sense of.');

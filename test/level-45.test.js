@@ -47,7 +47,7 @@ function world(...who) {
 test('growth past 40: weapon skill, kills a level, the cap', () => {
   assert.deepEqual([1, 20, 39, 40, 42, 43, 46, 49, 50, 100].map(R.weaponSkill), [0, 10, 19, 20, 20, 21, 22, 23, 23, 40]);
   assert.deepEqual([39, 40, 41, 49].map((L) => R.experienceToNext(L) / (10 * L)), [83, 85, 85, 85]);
-  assert.equal(R.LEVEL_CAP, 90);
+  assert.equal(R.LEVEL_CAP, 100);
 });
 
 test('a level 40 character goes on past 40 to the cap, and no further', () => {

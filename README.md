@@ -51,7 +51,8 @@ rules of its own, rather than a generic fantasy backdrop.
 
 ## Where it stands
 
-Playable from level 1 to 90, with six classes (warrior, rogue, scout, mage,
+Playable from level 1 to 100 (the region for the last ten levels is still to
+come), with six classes (warrior, rogue, scout, mage,
 priest and holy warrior), seven ancestries, a starting zone, the lower
 city, and regions out to the beast wastes, the northern sea, the deep ice, the halls below it, the Giant's Rampart and the Empire's border, plus quests, shops, trainers, a
 map and the game master's screen. New areas and adventures are added one

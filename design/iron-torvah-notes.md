@@ -3077,4 +3077,46 @@ The user played the start zone and reported, in their words:
   ending (yes). Claude's additions are in section 12.
 - **Approved (15 December 2026):** asked whether they approve the draft with all
   eight recommendations, the user said "Yes, approve it". Half A (the rules)
-  comes first; it isn't started.
+  comes first.
+- **Half A is built (15 December 2026; the user: "Build half A of levels 90 to
+  100").** Level cap 100; gear tiers 95 (true-cast) and 100 (Torvah-made) with
+  +9 drops; the six level 95 skills for 63 gold towers; the Warden title;
+  "return" for Call back. Claude's choices while building, for the user to
+  change:
+  - **Call back** works only out of a fight. The priest stands where the friend
+    fell and stays there; the friend has a minute to type "return". They come
+    back with half their Hits and without the experience penalty. The Power is
+    spent even if nobody answers; the hour starts only when somebody (or a
+    corpse) comes back. Calling your own corpse shares its hour with "recover"
+    and doesn't lift the experience penalty.
+  - **Last stand** also holds off venom and fire, and keeps you at 1 Hit.
+  - **Finishing blow** waits until the foe is low enough, and works with any
+    main weapon. **Heartseeker** works with guns too.
+  - A spoiled **Skyfall** or a misfired **Judgment** is still used up for the
+    fight.
+  - The title also shows in "score". Looking at another player now works at any
+    level (it didn't before). A level set by a GM gives the title without the
+    announcement.
+  - A monster can have its own Hits ("hits:" in an area file), for the two
+    bosses.
+- **Measured on the game's own code** (`node sim/group-skills.js --100`, level
+  100 in shop gear, 1,000 fights, three seeds), winning against a boss with
+  2,912 Hits:
+  - Alone: priest of Ilomadar 10-11%, everyone else 0%.
+  - Pairs: rogue and priest 90-91%; warrior and priest 66-70%; holy warrior and
+    rogue 33-34%; warrior and scout 7-10%; warrior and mage 4-5%; scout and mage
+    0%.
+  - Threes: warrior, mage and priest 99-100%; warrior, rogue and scout 98-99%;
+    holy warrior, scout and rogue 96-97%; holy warrior, mage and priest 94-96%;
+    warrior, mage and scout 70-74%.
+  - The draft's model had said 99% for warrior and priest and 57% for rogue and
+    priest.
+  - One foe three levels above, alone, without and with the skill: Last stand
+    85 to 94%; Finishing blow 92 to 94%; Heartseeker 90 to 94%; Judgment 62 to
+    88%; Skyfall 94 to 96% (cast once Frost grip holds the foe; cast first, from
+    afar, it's spoiled too often and drops to 83%).
+- **Open, for the user: Skyfall adds little.** At level 100 Thunderclap (8
+  Power) does about 85 to every foe after armor and Skyfall (20 Power, once a
+  fight) about 88. A mage using Thunderclap wins 98% without Skyfall and 99%
+  with it. Skyfall is only clearly better against foes weak to fire. Built as
+  approved; nothing changed.

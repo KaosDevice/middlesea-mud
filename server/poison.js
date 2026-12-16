@@ -63,7 +63,7 @@ class Poison {
       ch.hits -= R.VENOM.perRound;
       player.dirty = true;
       player.send(green(`The venom burns.${ch.numbers ? ` (${R.VENOM.perRound})` : ''}`));
-      if (ch.hits <= 0) {
+      if (ch.hits <= 0 && !this.game.skills.stands(player)) { // (a Last stand)
         ch.hits = 0;
         ch.poison = null;
         this.game.death.dies(player, { name: `${p.from}'s venom` });

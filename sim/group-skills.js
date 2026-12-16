@@ -17,6 +17,9 @@
 //     first with all its Hits, the second with a quarter fewer) and against
 //     bands, with and without each level 85 skill
 //     (--90 --play: how badly hurt a friend is before Sanctuary)
+//   --100: level 100 against the King from the Songs or Sessarine (design/
+//     last-door-draft.md: 2,912 Hits), alone, in pairs and threes, and against
+//     bands, with and without each level 95 skill
 //     --60 --play: different ways of playing Bear and Chain lightning
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -41,7 +44,8 @@ const SIXTY = process.argv.includes('--60');
 const SEVENTY = process.argv.includes('--70');
 const EIGHTY = process.argv.includes('--80');
 const NINETY = process.argv.includes('--90');
-const L = NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
+const HUNDRED = process.argv.includes('--100');
+const L = HUNDRED ? 100 : NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
 let HOLY_GOD = 'praxas';
 const simPlayer = (cls) => builtPlayer(cls, L); // (before the growth past 40)
 const YARD = 'proving-ground/yard';
@@ -54,7 +58,7 @@ combat.fumbles = makeRng(SEED + 1);
 game.save = () => {};
 for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
 combat.slots = [];
-for (const [id, t] of Object.entries({ maw: { level: L, kind: 'named', flags: ['huge'] }, second: { level: L, kind: 'named', flags: ['huge'] }, foe: { level: L, kind: 'ordinary', flags: [] }, duo: { level: L - 9, kind: 'ordinary', flags: [] }, trio: { level: L - 14, kind: 'ordinary', flags: [] }, hard: { level: L + 3, kind: 'ordinary', flags: [] }, dead: { level: L + 3, kind: 'ordinary', flags: ['undead'] } })) {
+for (const [id, t] of Object.entries({ maw: { level: L, kind: 'named', flags: ['huge'], ...(HUNDRED ? { hits: 2912 } : {}) }, second: { level: L, kind: 'named', flags: ['huge'] }, foe: { level: L, kind: 'ordinary', flags: [] }, duo: { level: L - 9, kind: 'ordinary', flags: [] }, trio: { level: L - 14, kind: 'ordinary', flags: [] }, hard: { level: L + 3, kind: 'ordinary', flags: [] }, dead: { level: L + 3, kind: 'ordinary', flags: ['undead'] } })) {
   combat.templates[`sim/${id}`] = { ...combat.templates['proving-ground/rat'], id: `sim/${id}`, name: `a ${id}`, keywords: [id], loot: [], weak: [], resists: [], ...t };
 }
 
@@ -62,8 +66,10 @@ const WEIGHT = { warrior: 'heavy', 'holy warrior': 'heavy', priest: 'medium', ro
 const WEAPON = { warrior: ['sword'], 'holy warrior': ['sword'], priest: ['mace'], rogue: ['dagger', 'dagger'], scout: ['bow'], mage: ['staff'] };
 // How the skills are played (trials, --60 --play): bear when the friend is
 // under bearAt and the priest over bearMe, instead of a Mend that round if
-// bearOnly; cast Chain lightning while Power is above chainKeep.
-const PLAY = { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9, wardAt: 0.6, circleAt: 0.7, verdictKeep: 14, banishMost: 1, banishDead: 18, sanctAt: 0.5 };
+// bearOnly; cast Chain lightning while Power is above chainKeep. sky: when
+// Skyfall is cast (while frost holds the foe off, or with Quicken; casting it
+// before the frost loses fights). clap: Thunderclap instead of Chain lightning.
+const PLAY = { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9, wardAt: 0.6, circleAt: 0.7, verdictKeep: 14, banishMost: 1, banishDead: 18, sanctAt: 0.5, sky: 'held', clap: false };
 const spent = { rounds: 0, fights: 0, dry: 0, mageRounds: 0 };
 const people = {};
 function person(cls) {
@@ -116,6 +122,7 @@ function play(p, team) {
     if (knows('challenge') && hurt.length) say('challenge');
     if (knows('shield-wall') && !(e.wall > 0) && p.ch.stamina >= 8 && hit.some((o) => [...o.player.fight.foes.values()].includes(0))) say('wall');
     if (knows('sunder') && f.target && !(f.target.effects && f.target.effects.sunder > 0)) say('sunder');
+    if (knows('last-stand') && !f.lastUsed && share(p) < 0.3 && p.ch.stamina >= 12) say('last');
     if (!(e.stance > 0) && hit.includes(p)) say('stance');
     if (knows('second-wind') && !f.windUsed && share(p) < 0.5) say('wind'); else say('heavy');
   } else if (p.cls === 'holy warrior') {
@@ -123,6 +130,7 @@ function play(p, team) {
     if (knows('bear-the-wound') && worst !== p && share(worst) < PLAY.bearAt && share(p) > PLAY.bearMe) say(`cast bear ${worst.name}`);
     if (knows('verdict') && f.target && f.target.target === p.player && !(f.target.effects && f.target.effects.verdict) && p.ch.power >= PLAY.verdictKeep) say('cast verdict');
     if (knows('divine-inspiration') && !(e.inspire > 0) && p.ch.power >= 5 && [...f.foes.values()].includes(0)) say('cast inspiration');
+    if (knows('judgment') && !f.judgeUsed && p.ch.power >= 15) say('cast judgment');
     if (knows('guard') && o && share(p) > 0.4) say(`guard ${o.name}`);
     if (share(p) < 0.4 && p.ch.power >= 4) say('cast mend'); else { say('heavy'); if (knows('oath-strike')) say('cast oath'); }
   } else if (p.cls === 'priest') {
@@ -139,19 +147,28 @@ function play(p, team) {
     spent.mageRounds++; if (p.ch.power < 4) spent.dry++;
     const pane = knows('ward') && p.ch.power >= 10 && hit.find((o) => share(o) < PLAY.wardAt && !o.player.fight.ward);
     if (pane) { say(pane === p ? 'cast ward' : `cast ward ${pane.name}`); return; }
+    // Skyfall from far off, or made safe by Quicken (as sim/fight-skills.js).
+    if (knows('skyfall') && !f.skyUsed && f.target && p.ch.power >= 20) {
+      const at = f.foes.get(f.target);
+      const held = f.target.effects && f.target.effects.frost > 0;
+      if (PLAY.sky === 'held' ? at > 0 && held : at === 2 && PLAY.sky === 'far') { say('cast skyfall'); return; }
+      if (PLAY.sky === 'late' && f.target.hits < 60) { say('cast skyfall'); return; }
+      if (at === 0 && PLAY.sky !== 'late' && !f.quickenUsed && p.ch.power >= 28) { say('cast quicken'); say('cast skyfall'); return; }
+    }
     const bolt = f.foes.size > 1 && p.ch.power >= 16 ? 16 : 12;
     if (knows('quicken') && !f.quickenUsed && p.ch.power >= bolt && [...f.foes.values()].includes(0)) say('cast quicken');
-    if ((EIGHTY || NINETY) && f.foes.size > 1) { // (the other modes never used Thunderclap)
+    if ((EIGHTY || NINETY || HUNDRED) && f.foes.size > 1) { // (the other modes never used Thunderclap)
       const away = [...f.foes].some(([m, b]) => b > 0 && !(m.effects && m.effects.frost > 0));
       if (knows('deep-frost') && away && p.ch.power >= 12) { say('cast deep'); return; }
       if (p.ch.power >= 8) { say('cast thunderclap'); return; }
     }
     const lone = knows('chain-lightning') && f.foes.size === 1;
     const far = f.target && f.foes.get(f.target) > 0;
+    if (PLAY.clap && !(far && !f.simFrost) && p.ch.power >= 8) { say('cast thunderclap'); return; }
     say(far && !(f.target.effects && f.target.effects.frost > 0) && !f.simFrost ? ((f.simFrost = true), 'cast frost') : lone && p.ch.power >= PLAY.chainKeep ? 'cast chain' : 'cast firebolt');
   }
   else if (p.cls === 'scout' && knows('volley') && f.foes.size > 1 && p.ch.stamina >= 10) say('volley');
-  else if (p.cls === 'scout') { if (!(f.target && f.target.effects && f.target.effects.mark)) say('mark'); say('aim'); if (!f.pinUsed) say('pin'); if (!f.quickUsed) say('quickshot'); } else { say('precise'); if (knows('hamstring') && f.target && !(f.hamTried && f.hamTried.has(f.target))) say('hamstring'); if (knows('vanish') && !f.vanishUsed && hit.includes(p) && f.foes.get(f.target) === 0) say('vanish'); }
+  else if (p.cls === 'scout') { if (knows('heartseeker') && !f.heartUsed && p.ch.stamina >= 12) say('heartseeker'); if (!(f.target && f.target.effects && f.target.effects.mark)) say('mark'); say('aim'); if (!f.pinUsed) say('pin'); if (!f.quickUsed) say('quickshot'); } else { say('precise'); if (knows('finishing-blow') && f.target && f.target.hits < f.target.maxHits / 4 && p.ch.stamina >= 10) say('finish'); if (knows('hamstring') && f.target && !(f.hamTried && f.hamTried.has(f.target))) say('hamstring'); if (knows('vanish') && !f.vanishUsed && hit.includes(p) && f.foes.get(f.target) === 0) say('vanish'); }
 }
 function fightOnce(team, foes, without) {
   for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
@@ -249,10 +266,10 @@ if (EIGHTY) {
   fs.rmSync(dataDir, { recursive: true, force: true });
   process.exit(0);
 }
-if (NINETY) {
+if (NINETY || HUNDRED) {
   const TEAMS = [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['holy warrior', 'rogue'], ['scout', 'mage'], ['warrior', 'scout'],
     ['holy warrior', 'scout', 'rogue'], ['warrior', 'rogue', 'scout'], ['warrior', 'mage', 'scout'], ['warrior', 'mage', 'priest'], ['holy warrior', 'mage', 'priest']];
-  const SKILL = { 'battle-rhythm': 'warrior', 'black-venom': 'rogue', volley: 'scout', quicken: 'mage', sanctuary: 'priest', unshaken: 'holy warrior' };
+  const SKILL = HUNDRED ? { 'last-stand': 'warrior', 'finishing-blow': 'rogue', heartseeker: 'scout', skyfall: 'mage', judgment: 'holy warrior' } : { 'battle-rhythm': 'warrior', 'black-venom': 'rogue', volley: 'scout', quicken: 'mage', sanctuary: 'priest', unshaken: 'holy warrior' };
   if (process.argv.includes('--play')) {
     for (const t of [['warrior', 'priest'], ['rogue', 'priest'], ['holy warrior', 'mage', 'priest']]) {
       console.log(`\n${t.join(' + ')}, the first warlord:\n  no Sanctuary    ${line(t, ['maw'], 'sanctuary')}`);
@@ -261,13 +278,24 @@ if (NINETY) {
     fs.rmSync(dataDir, { recursive: true, force: true });
     process.exit(0);
   }
+  if (HUNDRED && ARGS[2] === 'sky') { // when the mage casts Skyfall (a tactic)
+    for (const foes of [['hard'], ['foe'], ['duo', 'duo'], ['trio', 'trio', 'trio']]) {
+      const tries = [['no Skyfall', 'skyfall', 'far']];
+      for (const sky of ['far', 'held', 'quickened', 'late']) tries.push([sky, null, sky]);
+      if (foes.length === 1) tries.push(['Thunderclap, no Skyfall', 'skyfall', 'held', true], ['Thunderclap and Skyfall', null, 'held', true]);
+      console.log(`mage against ${foes.join(', ')}: ${tries.map(([n, skill, sky, clap = false]) => { PLAY.sky = sky; PLAY.clap = clap; Object.assign(spent, { rounds: 0, fights: 0, dry: 0, mageRounds: 0 }); const l = line(['mage'], foes, skill); return `${n} ${l.slice(0, 4)} (${(spent.rounds / spent.fights).toFixed(1)} rounds, dry ${((100 * spent.dry) / spent.mageRounds).toFixed(0)}%)`; }).join('; ')}`);
+    }
+    fs.rmSync(dataDir, { recursive: true, force: true });
+    process.exit(0);
+  }
   if (!ARGS[2] || ARGS[2] === 'warlords') {
-    console.log('\nThe warlords, all skills: the first / the second, a quarter weaker:');
-    for (const t of [...Object.keys(WEAPON).map((c) => [c]), ...TEAMS]) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, ['maw'], null)} / ${line(t, ['second'], null)}`);
+    if (HUNDRED) console.log('\nThe King from the Songs, or Sessarine (2,912 Hits), all skills:');
+    else console.log('\nThe warlords, all skills: the first / the second, a quarter weaker:');
+    for (const t of [...Object.keys(WEAPON).map((c) => [c]), ...TEAMS]) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, ['maw'], null)}${HUNDRED ? '' : ` / ${line(t, ['second'], null)}`}`);
   }
   for (const [skill, who] of Object.entries(SKILL)) {
     if (ARGS[2] && ARGS[2] !== skill) continue;
-    for (const [what, foes] of [['the first warlord', ['maw']], ['three of your level', ['foe', 'foe', 'foe']], ['two, 9 below, on sight', ['duo', 'duo']], ['three, 14 below, on sight', ['trio', 'trio', 'trio']], ['one, 3 above', ['hard']]]) {
+    for (const [what, foes] of [[HUNDRED ? 'the King or Sessarine' : 'the first warlord', ['maw']], ['three of your level', ['foe', 'foe', 'foe']], ['two, 9 below, on sight', ['duo', 'duo']], ['three, 14 below, on sight', ['trio', 'trio', 'trio']], ['one, 3 above', ['hard']]]) {
       console.log(`\n${skill}, ${what}:`);
       const teams = /below|above/.test(what) ? [[who]] : TEAMS.filter((t) => t.includes(who));
       for (const t of teams) console.log(`  ${t.join(' + ').padEnd(34)} ${line(t, foes, skill)} -> ${line(t, foes, null)}`);

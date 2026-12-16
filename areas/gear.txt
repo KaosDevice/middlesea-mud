@@ -7080,3 +7080,789 @@ value: 6 towers 5 moons
 keywords: charm, oath-lacquered
 description:
   A small carved charm on a thong. Nine coats of black lacquer, and a promise under each.
+
+item: t95-dagger
+name: a true-cast dagger
+kind: weapon
+weapon: dagger
+level: 95
+value: 5 towers 5 moons
+keywords: dagger, knife, true-cast
+description:
+  A sharp dagger with a wrapped grip. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-sword
+name: a true-cast sword
+kind: weapon
+weapon: sword
+level: 95
+value: 15 towers 5 moons
+keywords: sword, blade, true-cast
+description:
+  A straight, double-edged sword. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-axe
+name: a true-cast hand axe
+kind: weapon
+weapon: axe
+level: 95
+value: 11 towers 5 moons
+keywords: axe, hand axe, true-cast
+description:
+  A hand axe with a bearded head. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-mace
+name: a true-cast mace
+kind: weapon
+weapon: mace
+level: 95
+value: 13 towers 5 moons
+keywords: mace, true-cast
+description:
+  A flanged mace on an iron-bound haft. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-spear
+name: a true-cast spear
+kind: weapon
+weapon: spear
+level: 95
+value: 11 towers 5 moons
+keywords: spear, true-cast
+description:
+  A long ash spear with a leaf-shaped head. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-greataxe
+name: a true-cast greataxe
+kind: weapon
+weapon: greataxe
+level: 95
+value: 38 towers 5 moons
+keywords: greataxe, axe, true-cast
+description:
+  A two-handed axe with a broad, curved blade. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-maul
+name: a true-cast maul
+kind: weapon
+weapon: maul
+level: 95
+value: 34 towers 5 moons
+keywords: maul, hammer, true-cast
+description:
+  A two-handed hammer with a heavy square head. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-staff
+name: a true-cast staff
+kind: weapon
+weapon: staff
+level: 95
+value: 2 towers
+keywords: staff, true-cast
+description:
+  A tall staff shod with metal at both ends. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-bow
+name: a true-cast bow
+kind: weapon
+weapon: bow
+level: 95
+value: 19 towers
+keywords: bow, true-cast
+description:
+  A recurved bow of horn and wood, with a waxed string. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-pistol
+name: a true-cast pistol
+kind: weapon
+weapon: pistol
+level: 95
+value: 95 towers 5 moons
+keywords: pistol, gun, true-cast
+description:
+  A wheel-lock pistol with a brass-capped butt. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-arquebus
+name: a true-cast arquebus
+kind: weapon
+weapon: arquebus
+level: 95
+value: 153 towers
+keywords: arquebus, gun, true-cast
+description:
+  A long matchlock gun with a forked rest. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-blunderbuss
+name: a true-cast blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 95
+value: 134 towers
+keywords: blunderbuss, gun, true-cast
+description:
+  A short gun with a wide, flared muzzle. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-heavy-chest
+name: a true-cast breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 39
+level: 95
+value: 15 towers 5 moons
+keywords: breastplate, plate, true-cast
+description:
+  A breastplate of shaped plate over a padded jack. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-heavy-legs
+name: a true-cast pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 25
+level: 95
+value: 7 towers 5 moons
+keywords: greaves, true-cast
+description:
+  Plate greaves with articulated knees. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-heavy-head
+name: a true-cast helm
+kind: armour
+slot: head
+weight: heavy
+armour: 15
+level: 95
+value: 4 towers
+keywords: helm, helmet, true-cast
+description:
+  A plate helm with a hinged visor. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-heavy-hands
+name: a true-cast pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 10
+level: 95
+value: 4 towers
+keywords: gauntlets, true-cast
+description:
+  Plate gauntlets over leather gloves. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-heavy-feet
+name: a true-cast pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 10
+level: 95
+value: 4 towers
+keywords: sabatons, boots, true-cast
+description:
+  Plated boots, heavy and loud on stone. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-medium-chest
+name: a true-cast mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 30
+level: 95
+value: 10 towers 5 moons
+keywords: mail, shirt, true-cast
+description:
+  A shirt of riveted rings, heavy on the shoulders. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-medium-legs
+name: a true-cast pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 19
+level: 95
+value: 5 towers 5 moons
+keywords: leggings, mail, true-cast
+description:
+  Mail leggings laced over padded trousers. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-medium-head
+name: a true-cast mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 11
+level: 95
+value: 2 towers 5 moons
+keywords: coif, mail, true-cast
+description:
+  A hood of mail that covers neck and shoulders. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-medium-hands
+name: a true-cast pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 8
+level: 95
+value: 2 towers 5 moons
+keywords: mittens, mail, true-cast
+description:
+  Mail mittens with leather palms. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-medium-feet
+name: a true-cast pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 7
+level: 95
+value: 2 towers 5 moons
+keywords: boots, mail, true-cast
+description:
+  Leather boots with mail sewn over the tops. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-light-chest
+name: a true-cast leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 20
+level: 95
+value: 7 towers 5 moons
+keywords: jerkin, leather, true-cast
+description:
+  A jerkin of hardened leather, quiet when you move. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-light-legs
+name: a true-cast pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 13
+level: 95
+value: 4 towers
+keywords: breeches, leather, true-cast
+description:
+  Leather breeches, close-fitting and supple. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-light-head
+name: a true-cast leather cap
+kind: armour
+slot: head
+weight: light
+armour: 8
+level: 95
+value: 2 towers
+keywords: cap, leather, true-cast
+description:
+  A close leather cap with ear flaps. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-light-hands
+name: a true-cast pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 5
+level: 95
+value: 2 towers
+keywords: gloves, leather, true-cast
+description:
+  Thin leather gloves that keep a feel for things. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-light-feet
+name: a true-cast pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 5
+level: 95
+value: 2 towers
+keywords: boots, leather, true-cast
+description:
+  Soft-soled leather boots. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-cloth-chest
+name: a true-cast robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 10
+level: 95
+value: 5 towers 5 moons
+keywords: robe, true-cast
+description:
+  A long robe of heavy wool, lined against the cold. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-cloth-legs
+name: a true-cast pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 6
+level: 95
+value: 2 towers 5 moons
+keywords: trousers, true-cast
+description:
+  Quilted trousers stuffed with wool. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-cloth-head
+name: a true-cast hood
+kind: armour
+slot: head
+weight: cloth
+armour: 4
+level: 95
+value: 1 tower 5 moons
+keywords: hood, true-cast
+description:
+  A deep wool hood. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-cloth-hands
+name: a true-cast pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 95
+value: 1 tower 5 moons
+keywords: gloves, wool, true-cast
+description:
+  Fingerless wool gloves. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-cloth-feet
+name: a true-cast pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 95
+value: 1 tower 5 moons
+keywords: shoes, felt, true-cast
+description:
+  Felt shoes with leather soles. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-amulet
+name: a true-cast amulet
+kind: armour
+slot: neck
+armour: 0
+level: 95
+value: 7 towers 5 moons
+keywords: amulet, true-cast
+description:
+  An amulet on a fine chain. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-ring
+name: a true-cast ring
+kind: armour
+slot: finger
+armour: 0
+level: 95
+value: 7 towers 5 moons
+keywords: ring, true-cast
+description:
+  A heavy ring set with a small stone. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t95-charm
+name: a true-cast charm
+kind: armour
+slot: trinket
+armour: 0
+level: 95
+value: 7 towers 5 moons
+keywords: charm, true-cast
+description:
+  A small carved charm on a thong. Poured, cooled and finished by a smith who could see what he was doing.
+
+item: t100-dagger
+name: a Torvah-made dagger
+kind: weapon
+weapon: dagger
+level: 100
+value: 5 towers 5 moons
+keywords: dagger, knife, torvah-made
+description:
+  A sharp dagger with a wrapped grip. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-sword
+name: a Torvah-made sword
+kind: weapon
+weapon: sword
+level: 100
+value: 15 towers 5 moons
+keywords: sword, blade, torvah-made
+description:
+  A straight, double-edged sword. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-axe
+name: a Torvah-made hand axe
+kind: weapon
+weapon: axe
+level: 100
+value: 11 towers 5 moons
+keywords: axe, hand axe, torvah-made
+description:
+  A hand axe with a bearded head. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-mace
+name: a Torvah-made mace
+kind: weapon
+weapon: mace
+level: 100
+value: 13 towers 5 moons
+keywords: mace, torvah-made
+description:
+  A flanged mace on an iron-bound haft. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-spear
+name: a Torvah-made spear
+kind: weapon
+weapon: spear
+level: 100
+value: 11 towers 5 moons
+keywords: spear, torvah-made
+description:
+  A long ash spear with a leaf-shaped head. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-greataxe
+name: a Torvah-made greataxe
+kind: weapon
+weapon: greataxe
+level: 100
+value: 38 towers 5 moons
+keywords: greataxe, axe, torvah-made
+description:
+  A two-handed axe with a broad, curved blade. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-maul
+name: a Torvah-made maul
+kind: weapon
+weapon: maul
+level: 100
+value: 34 towers 5 moons
+keywords: maul, hammer, torvah-made
+description:
+  A two-handed hammer with a heavy square head. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-staff
+name: a Torvah-made staff
+kind: weapon
+weapon: staff
+level: 100
+value: 2 towers
+keywords: staff, torvah-made
+description:
+  A tall staff shod with metal at both ends. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-bow
+name: a Torvah-made bow
+kind: weapon
+weapon: bow
+level: 100
+value: 19 towers
+keywords: bow, torvah-made
+description:
+  A recurved bow of horn and wood, with a waxed string. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-pistol
+name: a Torvah-made pistol
+kind: weapon
+weapon: pistol
+level: 100
+value: 95 towers 5 moons
+keywords: pistol, gun, torvah-made
+description:
+  A wheel-lock pistol with a brass-capped butt. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-arquebus
+name: a Torvah-made arquebus
+kind: weapon
+weapon: arquebus
+level: 100
+value: 153 towers
+keywords: arquebus, gun, torvah-made
+description:
+  A long matchlock gun with a forked rest. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-blunderbuss
+name: a Torvah-made blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 100
+value: 134 towers
+keywords: blunderbuss, gun, torvah-made
+description:
+  A short gun with a wide, flared muzzle. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-heavy-chest
+name: a Torvah-made breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 42
+level: 100
+value: 15 towers 5 moons
+keywords: breastplate, plate, torvah-made
+description:
+  A breastplate of shaped plate over a padded jack. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-heavy-legs
+name: a Torvah-made pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 26
+level: 100
+value: 7 towers 5 moons
+keywords: greaves, torvah-made
+description:
+  Plate greaves with articulated knees. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-heavy-head
+name: a Torvah-made helm
+kind: armour
+slot: head
+weight: heavy
+armour: 16
+level: 100
+value: 4 towers
+keywords: helm, helmet, torvah-made
+description:
+  A plate helm with a hinged visor. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-heavy-hands
+name: a Torvah-made pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 10
+level: 100
+value: 4 towers
+keywords: gauntlets, torvah-made
+description:
+  Plate gauntlets over leather gloves. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-heavy-feet
+name: a Torvah-made pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 10
+level: 100
+value: 4 towers
+keywords: sabatons, boots, torvah-made
+description:
+  Plated boots, heavy and loud on stone. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-medium-chest
+name: a Torvah-made mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 31
+level: 100
+value: 10 towers 5 moons
+keywords: mail, shirt, torvah-made
+description:
+  A shirt of riveted rings, heavy on the shoulders. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-medium-legs
+name: a Torvah-made pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 20
+level: 100
+value: 5 towers 5 moons
+keywords: leggings, mail, torvah-made
+description:
+  Mail leggings laced over padded trousers. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-medium-head
+name: a Torvah-made mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 12
+level: 100
+value: 2 towers 5 moons
+keywords: coif, mail, torvah-made
+description:
+  A hood of mail that covers neck and shoulders. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-medium-hands
+name: a Torvah-made pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 8
+level: 100
+value: 2 towers 5 moons
+keywords: mittens, mail, torvah-made
+description:
+  Mail mittens with leather palms. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-medium-feet
+name: a Torvah-made pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 8
+level: 100
+value: 2 towers 5 moons
+keywords: boots, mail, torvah-made
+description:
+  Leather boots with mail sewn over the tops. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-light-chest
+name: a Torvah-made leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 22
+level: 100
+value: 7 towers 5 moons
+keywords: jerkin, leather, torvah-made
+description:
+  A jerkin of hardened leather, quiet when you move. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-light-legs
+name: a Torvah-made pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 14
+level: 100
+value: 4 towers
+keywords: breeches, leather, torvah-made
+description:
+  Leather breeches, close-fitting and supple. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-light-head
+name: a Torvah-made leather cap
+kind: armour
+slot: head
+weight: light
+armour: 8
+level: 100
+value: 2 towers
+keywords: cap, leather, torvah-made
+description:
+  A close leather cap with ear flaps. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-light-hands
+name: a Torvah-made pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 5
+level: 100
+value: 2 towers
+keywords: gloves, leather, torvah-made
+description:
+  Thin leather gloves that keep a feel for things. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-light-feet
+name: a Torvah-made pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 5
+level: 100
+value: 2 towers
+keywords: boots, leather, torvah-made
+description:
+  Soft-soled leather boots. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-cloth-chest
+name: a Torvah-made robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 10
+level: 100
+value: 5 towers 5 moons
+keywords: robe, torvah-made
+description:
+  A long robe of heavy wool, lined against the cold. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-cloth-legs
+name: a Torvah-made pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 6
+level: 100
+value: 2 towers 5 moons
+keywords: trousers, torvah-made
+description:
+  Quilted trousers stuffed with wool. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-cloth-head
+name: a Torvah-made hood
+kind: armour
+slot: head
+weight: cloth
+armour: 4
+level: 100
+value: 1 tower 5 moons
+keywords: hood, torvah-made
+description:
+  A deep wool hood. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-cloth-hands
+name: a Torvah-made pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 3
+level: 100
+value: 1 tower 5 moons
+keywords: gloves, wool, torvah-made
+description:
+  Fingerless wool gloves. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-cloth-feet
+name: a Torvah-made pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 3
+level: 100
+value: 1 tower 5 moons
+keywords: shoes, felt, torvah-made
+description:
+  Felt shoes with leather soles. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-amulet
+name: a Torvah-made amulet
+kind: armour
+slot: neck
+armour: 0
+level: 100
+value: 7 towers 5 moons
+keywords: amulet, torvah-made
+description:
+  An amulet on a fine chain. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-ring
+name: a Torvah-made ring
+kind: armour
+slot: finger
+armour: 0
+level: 100
+value: 7 towers 5 moons
+keywords: ring, torvah-made
+description:
+  A heavy ring set with a small stone. The best work the city can do, and it's stamped with the city's own mark.
+
+item: t100-charm
+name: a Torvah-made charm
+kind: armour
+slot: trinket
+armour: 0
+level: 100
+value: 7 towers 5 moons
+keywords: charm, torvah-made
+description:
+  A small carved charm on a thong. The best work the city can do, and it's stamped with the city's own mark.

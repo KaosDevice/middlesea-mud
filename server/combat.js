@@ -150,7 +150,7 @@ class Combat {
     const m = {
       template: templateId, name: t.name, keywords: t.keywords, description: t.description,
       level, kind: t.kind, flags: opts.aggressive && !t.flags.includes('aggressive') ? [...t.flags, 'aggressive'] : t.flags,
-      hits: stats.hits, maxHits: stats.maxHits, min: stats.min, max: stats.max,
+      hits: t.hits || stats.hits, maxHits: t.hits || stats.maxHits, min: stats.min, max: stats.max,
       attack: stats.attack, defence: stats.defence, armourRed: stats.armourRed,
       speed: t.flags.includes('fast') ? 2 : 1,
       room: roomId, target: null, slot, band: opts.band || null, patrol: Boolean(t.patrol),
@@ -189,10 +189,15 @@ class Combat {
     return Boolean(rival) && this.slots.some((s) => s.template === rival.id && !s.instance && s.diedAt !== null);
   }
 
+  // A monster's Hits unhurt: by its level and kind, or its own "hits:" line.
+  fullHits(m) {
+    return (this.templates[m.template] || {}).hits || R.monsterStats(m.level, m.kind, m.flags.includes('huge')).maxHits;
+  }
+
   settleRival(m) {
     const t = this.templates[m.template] || {};
     if (!t.rival || this.busy(m)) return;
-    const full = R.monsterStats(m.level, m.kind, m.flags.includes('huge')).maxHits;
+    const full = this.fullHits(m);
     const most = this.rivalDead(m) ? Math.floor(full * (1 - R.RIVAL.fewer)) : full;
     if (m.maxHits === most) return;
     const unhurt = m.hits >= m.maxHits;
@@ -367,7 +372,7 @@ class Combat {
     this.settleRival(m);
     // What shows that its rival is dead (while it's weaker for it).
     const { rival } = this.templates[m.template] || {};
-    const shaken = rival && m.maxHits < R.monsterStats(m.level, m.kind, m.flags.includes('huge')).maxHits ? ` ${rival.gone}` : '';
+    const shaken = rival && m.maxHits < this.fullHits(m) ? ` ${rival.gone}` : '';
     const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
     const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
     const party = m.flags.includes('huge') && c !== 'red' && (player.character.level || 1) - m.level <= R.CONSIDER_HUGE.within;
@@ -655,6 +660,7 @@ class Combat {
     if (this.game.poison && this.game.poison.tick(player)) return;
     // Burning, the same way (burning half B); it can kill too.
     if (this.game.burning && this.game.burning.tick(player)) return;
+    if (this.game.skills) this.game.skills.tickLast(player);
     // Slow and paralysis's safe rounds count down (conditions half A).
     if (this.game.conditions) this.game.conditions.tick(player, { inFight: true });
     // A reload takes the round after firing; a hit during it means
@@ -771,6 +777,16 @@ class Combat {
     if (!opening && useMove('heavy-blow', melee)) { opts.mod -= 10; opts.mult = 1.5; }
     if (useMove('aimed-shot', !melee)) opts.mod += 15;
     if (useMove('precise-strike', true)) opts.critExtra += 20;
+    // Finishing blow: stays readied until the target is nearly done.
+    if (useMove('finishing-blow', t.hits < t.maxHits * R.FINISHING.under)) opts.mult *= R.FINISHING.mult;
+    if (useMove('heartseeker', !melee)) { f.heartUsed = true; opts.sure = true; opts.sureCrit = true; }
+    // Judgment: a spell, so it can misfire (and is used up).
+    let judged = false;
+    if (useMove('judgment', true)) {
+      f.judgeUsed = true;
+      if (skills.misfired(player, SKILLS.judgment)) opts.moves.pop();
+      else { judged = true; opts.sure = true; opts.mult *= R.JUDGMENT.mult; }
+    }
     const cleave = useMove('cleave', melee);
     const quick = !f.quickUsed && useMove('quick-shot', !melee && !w.firearm);
     if (quick) f.quickUsed = true; // once per fight
@@ -782,6 +798,10 @@ class Combat {
     }
 
     const hit = this.playerAttacks(player, t, w, band, opts);
+    if (judged && hit && this.monsters.has(t) && t.hits > 0) {
+      t.stunned = true; // as a Shield bash
+      player.send(`${fightName(t, true)} reels from the judgment.`);
+    }
     if (!player.fight) return;
     // Pinning shot: paid when an arrow or a shot lands on something still at
     // a distance; until then it stays readied.
@@ -838,7 +858,7 @@ class Combat {
   }
 
   // One blow. Returns true if it hit. opts: mod (to hit), mult (damage),
-  // critExtra, offhand (the second weapon: -20% to hit, half Strength
+  // critExtra, sure (it can't miss), sureCrit (it's a critical blow), offhand (the second weapon: -20% to hit, half Strength
   // bonus, +5% critical chance; as in the simulator).
   playerAttacks(player, m, w = this.chooseWeapon(player, 0), band = 0, opts = {}) {
     const ch = player.character;
@@ -871,7 +891,7 @@ class Combat {
     const withWhat = ` with ${weaponWord}${opts.offhand ? ' in your off hand' : ''}`;
     const movesUsed = () => ((opts.moves || []).length ? ` (${opts.moves.join(', ')})` : '');
     const shot = w.firearm ? `Your shot from ${weaponWord}` : null;
-    if (!this.rng.pct(R.hitChance(attack, m.defence, mod))) {
+    if (!opts.sure && !this.rng.pct(R.hitChance(attack, m.defence, mod))) {
       player.send(shot ? `${shot} misses ${fightName(m)}.${movesUsed()}` : `You miss ${fightName(m)}${withWhat}.${movesUsed()}`);
       if (f) this.criticalMiss(player, w, opts);
       return false;
@@ -890,7 +910,7 @@ class Combat {
     // Critical blows: rogues get a dagger's extra chance (as in the
     // simulator); the off hand +5%; Precise strike +20%.
     const weaponCrit = (ch.className === 'rogue' && w.crit) ? w.crit : 0;
-    const crit = this.rng.pct(R.critChance(s.dex, weaponCrit + (opts.offhand ? 5 : 0) + (opts.critExtra || 0)));
+    const crit = Boolean(opts.sureCrit) || this.rng.pct(R.critChance(s.dex, weaponCrit + (opts.offhand ? 5 : 0) + (opts.critExtra || 0)));
     if (crit) dmg = Math.floor(dmg * 1.5);
     // Half-orc Fierce: +10% damage when below half Hits.
     if (ch.ancestry === 'half-orc' && ch.hits < pools(ch).hits / 2) dmg = Math.round(dmg * 1.1);
@@ -1083,15 +1103,16 @@ class Combat {
     const max = pools(ch).hits;
     if (this.game.skills) this.game.skills.maybeSpoil(player); // a hit may spoil a spell
 
-    if (f.atZero) return this.falls(player, m); // the next hit after staying up drops you
+    const last = e.last > 0; // a warrior's Last stand: nothing below 1 Hit
+    if (f.atZero && !last) return this.falls(player, m); // the next hit after staying up drops you
     // Endure (Ilomadar): once, a blow that would drop you leaves you at 1.
-    if (ch.hits - dmg <= 0 && e.endure > 0 && !e.endureUsed) {
+    if (!last && ch.hits - dmg <= 0 && e.endure > 0 && !e.endureUsed) {
       e.endureUsed = true;
       ch.hits = 1;
       player.send(`${name}'s blow should have dropped you, but you endure! (1 Hit left.)`);
       return undefined;
     }
-    if (ch.hits - dmg <= 0) {
+    if (!last && ch.hits - dmg <= 0) {
       // Halfling Lucky: once per fight, that hit misses instead.
       if (ch.ancestry === 'halfling' && !f.luckyUsed) {
         f.luckyUsed = true;
@@ -1113,6 +1134,7 @@ class Combat {
     const [, verbs, extra] = this.hitWords(dmg, max);
     const num = ch.numbers ? ` (${dmg})` : '';
     player.send(`${name} ${verbs} you${extra}.${num}`);
+    if (ch.hits <= 0 && this.game.skills.stands(player)) player.send('It should have dropped you. You don\'t go down.');
     if (this.game.poison) this.game.poison.bitten(player, m); // a venomous bite may poison
     if (this.game.burning) this.game.burning.hit(player, m); // a flame attack may set you alight
     if (this.game.conditions) this.game.conditions.hit(player, m); // it may paralyse or slow you
@@ -1133,7 +1155,7 @@ class Combat {
   // a mastercrafted item of their tier (level rounded down to 5): the
   // chance gives about 12 drops while levelling through a tier, tripled
   // for tough and named monsters. Mostly armour and jewellery, carrying
-  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50), +5 (55-60), +6 (65-70), +7 (75-80) or +8 (85-90) to one stat, three times
+  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50), +5 (55-60), +6 (65-70), +7 (75-80), +8 (85-90) or +9 (95-100) to one stat, three times
   // in four one of the killer's class's main stats; now and then a weapon
   // (+1 damage, no bonus). Tier 5 items carry no bonus.
   dropChance(tier, kind) {
@@ -1144,7 +1166,7 @@ class Combat {
 
   // ownerOf: who the item is for, when a kill is shared (sharing.js).
   mastercraftedDrop(m, killer, ownerOf = () => killer) {
-    const tier = Math.min(90, Math.floor(m.level / 5) * 5);
+    const tier = Math.min(100, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
     const sure = (this.templates[m.template] || {}).sureMastercrafted;
@@ -1156,7 +1178,7 @@ class Combat {
     const id = pool[this.rng.range(0, pool.length - 1)];
     const item = { t: id, q: 'mastercrafted' };
     const owner = ownerOf(item);
-    const bonus = tier >= 85 ? 8 : tier >= 75 ? 7 : tier >= 65 ? 6 : tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
+    const bonus = tier >= 95 ? 9 : tier >= 85 ? 8 : tier >= 75 ? 7 : tier >= 65 ? 6 : tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
     if (bonus && this.game.inventory.templates[id].kind === 'armour') {
       const main = CLASS_MAIN[owner && owner.character && owner.character.className];
       const stats = main && this.rng.pct(75) ? main : STATS;

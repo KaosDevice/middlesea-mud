@@ -3,7 +3,10 @@
 Claude's draft, 15 December 2026. **Approved by the user on 15 December 2026
 ("Yes, approve it"), with all eight recommendations in section 9.** It follows the
 user's picks (notes, section 7.15). Every name, line and number is a draft for
-the user to change. Measured with `node sim/last-door.js`. Nothing is built.
+the user to change. Measured with `node sim/last-door.js`.
+**Half A (the rules) is built (15 December 2026; notes 7.15 has the game's own
+numbers, which differ from section 7's for some pairs). Half B (the region)
+isn't started.**
 
 What the user picked:
 - The place: "Our world, misheard". What the thing wants: "Company". The

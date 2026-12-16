@@ -44,7 +44,7 @@ function world(...who) {
 }
 
 test('a level 50 character goes on past 60 to the cap', () => {
-  assert.equal(R.LEVEL_CAP, 90);
+  assert.equal(R.LEVEL_CAP, 100);
   const w = world(['Ana', 'warrior', [], { level: 50, xp: 0 }]);
   w.game.gainExperience(w.people[0].player, 9000000);
   assert.equal(w.people[0].ch.level, R.LEVEL_CAP);

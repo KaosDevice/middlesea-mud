@@ -16,7 +16,7 @@ const DOC = path.join(__dirname, '..', 'design', 'monsters.md');
 
 const HABITS = {
   aggressive: 'attacks on sight',
-  huge: 'huge (a group fight: twice the Hits and the pay)',
+  huge: 'huge (a group fight: at least twice the Hits, and twice the pay)',
   fast: 'fast',
   hunter: 'chases you when you flee',
   'gun-shy': 'may run from gunfire',
@@ -124,6 +124,7 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
     }
     const s = R.monsterStats(m.level, m.kind, m.flags.includes('huge'));
+    if (m.hits) s.hits = m.hits;
     const big = m.flags.includes('huge') ? R.HUGE : 1;
     const noCoins = m.flags.includes('animal') || m.flags.includes('yields');
     const mult = (KIND_COINS[m.kind] || 1) * big;

@@ -69,7 +69,7 @@ test('the area checker reads "rope:" and "search:", and refuses bad ones', () =>
   assert.match(buildWorld(two('rope: up nowhere\n'), null).errors[0].msg, /doesn't exist/);
   assert.match(buildWorld(two('rope: east b\n'), null).errors[0].msg, /already has an exit east/);
   assert.match(buildWorld(two('rope: sideways b\n'), null).errors[0].msg, /a direction and a room/);
-  assert.match(buildWorld(two('search: 99\n'), null).errors[0].msg, /a level from 1 to 90/);
+  assert.match(buildWorld(two('search: 101\n'), null).errors[0].msg, /a level from 1 to 100/);
 });
 
 // ---------- War bands ----------

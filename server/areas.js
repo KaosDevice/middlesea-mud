@@ -89,6 +89,8 @@
 //                                                  each player it fights makes a Will roll or
 //                                                  cowers and loses that turn; elves +10%;
 //                                                  design/lighthouse-undead-draft.md)
+//   hits: <number>                               (optional; its Hits, instead of what its level and
+//                                                  kind give; design/last-door-draft.md, section 5)
 //   dies: <words>                                 (optional; what the room sees after it dies)
 //   rival: <monster> | <words>                    (optional; while that monster is dead, this one
 //                                                  has a quarter fewer Hits, and looking at it
@@ -359,7 +361,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, dies: null, rival: null, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, dies: null, rival: null, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -378,6 +380,12 @@ function parseArea(text, file) {
           const lv = Number(value);
           if (!Number.isInteger(lv) || lv < 1 || lv > 100) err(n, 'Level must be a whole number from 1 to 100.');
           else monster.level = lv;
+          break;
+        }
+        case 'hits': {
+          const hv = Number(value);
+          if (!Number.isInteger(hv) || hv < 1) err(n, 'Hits must be a whole number, 1 or more: "hits: 2912".');
+          else monster.hits = hv;
           break;
         }
         case 'kind':
@@ -923,7 +931,7 @@ function buildWorld(files, startRoom) {
         else loot.push({ item: full, chance: l.chance });
       }
       monsters[id] = {
-        id, area: p.area.id, name: m.name, level: m.level, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
+        id, area: p.area.id, name: m.name, level: m.level, hits: m.hits, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         patrol: null, // resolved below: { rooms, every }
         arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
         keywords: keywordsFor(m),

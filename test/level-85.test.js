@@ -7,7 +7,7 @@ const os = require('os');
 const path = require('path');
 const { createServer } = require('../server/index');
 const { pools, effectiveStats } = require('../server/characters');
-const { CLASSES, SKILLS, PRICES } = require('../server/class-data');
+const { SKILLS, PRICES } = require('../server/class-data');
 const { buildWorld } = require('../server/areas');
 const R = require('../server/combat-rules');
 
@@ -48,11 +48,11 @@ const round = (w, p) => { for (const o of w.people) o.seen.length = 0; w.combat.
 const landing = (w) => { w.rng.pct = (n) => n >= 60; }; // likely blows land, crits don't
 const count = (text, re) => (text.match(re) || []).length;
 
-test('a level 80 character goes on to 90, and no further', () => {
-  assert.equal(R.LEVEL_CAP, 90);
+test('a level 80 character goes on past 90 to the cap', () => {
+  assert.equal(R.LEVEL_CAP, 100);
   const w = world(['Ana', 'warrior', [], { level: 80, xp: 0 }]);
   w.game.gainExperience(w.people[0].player, 9000000);
-  assert.equal(w.people[0].ch.level, 90);
+  assert.equal(w.people[0].ch.level, R.LEVEL_CAP);
 });
 
 test('each class learns its level 85 skill for 52 gold towers', () => {
@@ -70,7 +70,6 @@ test('each class learns its level 85 skill for 52 gold towers', () => {
     const said = w.say(a, `learn ${SKILLS[id].name}`);
     assert.ok(a.ch.skills.includes(id), `${cls}: ${said}`);
     assert.equal(a.ch.coins, 0);
-    assert.ok(!CLASSES[cls].skills.some(([lv]) => lv > 85));
   }
 });
 
@@ -315,7 +314,7 @@ test('Unshaken: +15% on every Will roll, for the holy warrior and friends; two d
 test('tiers 85 and 90: drops carry +8 to a stat, and the shops sell the gear', () => {
   const w = world(['Ana', 'warrior', []]);
   const [a] = w.people;
-  for (const [level, tier, bonus] of [[84, 80, 7], [85, 85, 8], [90, 90, 8], [99, 90, 8]]) {
+  for (const [level, tier, bonus] of [[84, 80, 7], [85, 85, 8], [90, 90, 8], [94, 90, 8]]) {
     const m = w.foe({ level });
     w.rng.pct = (n) => n > 2 && n !== 15;
     const d = w.combat.mastercraftedDrop(m, a.player);

@@ -124,6 +124,9 @@ class Death {
     // (or, with none in reach, on your cot in the Hall).
     if (game.zone && game.zone.inZone(where)) return this.diesInZone(player, where);
 
+    // Where a priest's Call back can bring you back to (call-back.js).
+    ch.lastDeath = { room: where, at: this.now() };
+
     // What you carry, coins included, stays on your corpse. Carrying
     // nothing leaves no corpse (it would only lie there for ever).
     game.inventory.setUp(ch);

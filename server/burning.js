@@ -46,7 +46,7 @@ class Burning {
     ch.hits -= dmg;
     player.dirty = true;
     player.send(orange(`You burn.${ch.numbers ? ` (${dmg})` : ''}`));
-    if (ch.hits <= 0) {
+    if (ch.hits <= 0 && !this.game.skills.stands(player)) { // (a Last stand)
       ch.hits = 0;
       ch.burning = null;
       this.game.death.dies(player, { name: `${b.from}'s fire` });
