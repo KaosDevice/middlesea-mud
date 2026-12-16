@@ -13,8 +13,9 @@ const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
 const plain = (t) => t.replace(/\{[a-z]+\}|\{\/\}/g, '');
 
 // A level-5 dwarf who has joined a class, at that trainer's, with a rat.
+// Fixed dice: chances under 100% fail and ranges roll low, so no spell misfires.
 function joined(cls, god = '') {
-  const made = createServer({ dataDir: tempDir(), log: () => {} });
+  const made = createServer({ dataDir: tempDir(), log: () => {}, rng: { pct: (n) => n >= 100, range: (lo) => lo } });
   const acc = made.accounts.register('Tester', 'secret1');
   made.accounts.createCharacter(acc, 'Ana');
   made.accounts.finishCharacter(acc, 'Ana', { ancestry: 'dwarf', spend: { ...EVEN } });
