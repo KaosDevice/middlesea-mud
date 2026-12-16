@@ -169,8 +169,6 @@ there too.
 
 ## Known gaps and open items
 
-- **Skyfall (mage, 95) adds little over Thunderclap** except against foes
-  weak to fire (measured, notes 7.15). Built as approved: the user decides.
 - **Combat balance** (combat draft, sections 14 and 18-21): rogues at level
   15 win only 80% of even fights; warriors and scouts beat tougher monsters
   too often at high levels; mages are weak (worst at 35-40); priests dip

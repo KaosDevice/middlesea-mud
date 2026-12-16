@@ -677,7 +677,8 @@ how monsters grow, which touches every region.
 3. **Mastercrafted pieces at 95 and 100: +9 or +8?** Recommended: +9. It keeps 6
    pieces about level with what the fights are tuned for.
 4. **Skyfall: full damage to every foe, instead of half to the rest?** This
-   changes an approved spell. Recommended: yes.
+   changes an approved spell. Recommended: yes. *Doubled since, at the user's
+   request, 15 December 2026 (notes 7.15).*
 5. **Call back: also useful alone?** As approved, it only helps another player who
    has died, and you mostly play alone. It could also bring your own corpse to
    you, once an hour, sharing its hour with "recover". This changes an approved

@@ -20,6 +20,8 @@
 //   --100: level 100 against the King from the Songs or Sessarine (design/
 //     last-door-draft.md: 2,912 Hits), alone, in pairs and threes, and against
 //     bands, with and without each level 95 skill
+//     (--100 <fights> <seed> sky --sky-mult=2: when the mage casts Skyfall,
+//     with Skyfall at another strength; works with any --100 run)
 //     --60 --play: different ways of playing Bear and Chain lightning
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -46,6 +48,8 @@ const EIGHTY = process.argv.includes('--80');
 const NINETY = process.argv.includes('--90');
 const HUNDRED = process.argv.includes('--100');
 const L = HUNDRED ? 100 : NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
+const SKY_MULT = process.argv.find((a) => a.startsWith('--sky-mult='));
+if (SKY_MULT) require('../server/combat-rules').SKYFALL_MULT = Number(SKY_MULT.slice(11));
 let HOLY_GOD = 'praxas';
 const simPlayer = (cls) => builtPlayer(cls, L); // (before the growth past 40)
 const YARD = 'proving-ground/yard';
@@ -58,7 +62,7 @@ combat.fumbles = makeRng(SEED + 1);
 game.save = () => {};
 for (const m of combat.monstersIn(YARD)) combat.monsters.delete(m);
 combat.slots = [];
-for (const [id, t] of Object.entries({ maw: { level: L, kind: 'named', flags: ['huge'], ...(HUNDRED ? { hits: 2912 } : {}) }, second: { level: L, kind: 'named', flags: ['huge'] }, foe: { level: L, kind: 'ordinary', flags: [] }, duo: { level: L - 9, kind: 'ordinary', flags: [] }, trio: { level: L - 14, kind: 'ordinary', flags: [] }, hard: { level: L + 3, kind: 'ordinary', flags: [] }, dead: { level: L + 3, kind: 'ordinary', flags: ['undead'] } })) {
+for (const [id, t] of Object.entries({ maw: { level: L, kind: 'named', flags: ['huge'], ...(HUNDRED ? { hits: 2912 } : {}) }, second: { level: L, kind: 'named', flags: ['huge'] }, foe: { level: L, kind: 'ordinary', flags: [] }, duo: { level: L - 9, kind: 'ordinary', flags: [] }, trio: { level: L - 14, kind: 'ordinary', flags: [] }, hard: { level: L + 3, kind: 'ordinary', flags: [] }, harder: { level: L + 5, kind: 'ordinary', flags: [] }, dead: { level: L + 3, kind: 'ordinary', flags: ['undead'] } })) {
   combat.templates[`sim/${id}`] = { ...combat.templates['proving-ground/rat'], id: `sim/${id}`, name: `a ${id}`, keywords: [id], loot: [], weak: [], resists: [], ...t };
 }
 
@@ -68,7 +72,8 @@ const WEAPON = { warrior: ['sword'], 'holy warrior': ['sword'], priest: ['mace']
 // under bearAt and the priest over bearMe, instead of a Mend that round if
 // bearOnly; cast Chain lightning while Power is above chainKeep. sky: when
 // Skyfall is cast (while frost holds the foe off, or with Quicken; casting it
-// before the frost loses fights). clap: Thunderclap instead of Chain lightning.
+// before the frost loses fights; first: with Quicken, as the fight starts, the
+// only one that casts it much against bands). clap: Thunderclap instead of Chain lightning.
 const PLAY = { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9, wardAt: 0.6, circleAt: 0.7, verdictKeep: 14, banishMost: 1, banishDead: 18, sanctAt: 0.5, sky: 'held', clap: false };
 const spent = { rounds: 0, fights: 0, dry: 0, mageRounds: 0 };
 const people = {};
@@ -152,6 +157,7 @@ function play(p, team) {
       const at = f.foes.get(f.target);
       const held = f.target.effects && f.target.effects.frost > 0;
       if (PLAY.sky === 'held' ? at > 0 && held : at === 2 && PLAY.sky === 'far') { say('cast skyfall'); return; }
+      if (PLAY.sky === 'first' && !f.quickenUsed && p.ch.power >= 28) { say('cast quicken'); say('cast skyfall'); return; }
       if (PLAY.sky === 'late' && f.target.hits < 60) { say('cast skyfall'); return; }
       if (at === 0 && PLAY.sky !== 'late' && !f.quickenUsed && p.ch.power >= 28) { say('cast quicken'); say('cast skyfall'); return; }
     }
@@ -279,9 +285,9 @@ if (NINETY || HUNDRED) {
     process.exit(0);
   }
   if (HUNDRED && ARGS[2] === 'sky') { // when the mage casts Skyfall (a tactic)
-    for (const foes of [['hard'], ['foe'], ['duo', 'duo'], ['trio', 'trio', 'trio']]) {
+    for (const foes of [['harder'], ['hard'], ['foe'], ['duo', 'duo'], ['trio', 'trio', 'trio']]) {
       const tries = [['no Skyfall', 'skyfall', 'far']];
-      for (const sky of ['far', 'held', 'quickened', 'late']) tries.push([sky, null, sky]);
+      for (const sky of ['far', 'held', 'quickened', 'late', 'first']) tries.push([sky, null, sky]);
       if (foes.length === 1) tries.push(['Thunderclap, no Skyfall', 'skyfall', 'held', true], ['Thunderclap and Skyfall', null, 'held', true]);
       console.log(`mage against ${foes.join(', ')}: ${tries.map(([n, skill, sky, clap = false]) => { PLAY.sky = sky; PLAY.clap = clap; Object.assign(spent, { rounds: 0, fights: 0, dry: 0, mageRounds: 0 }); const l = line(['mage'], foes, skill); return `${n} ${l.slice(0, 4)} (${(spent.rounds / spent.fights).toFixed(1)} rounds, dry ${((100 * spent.dry) / spent.mageRounds).toFixed(0)}%)`; }).join('; ')}`);
     }

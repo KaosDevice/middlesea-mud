@@ -1088,7 +1088,7 @@ class Skills {
     }
     if (c.id === 'skyfall') { // full damage to every foe (the user's yes, 15 December 2026)
       player.send('Fire comes down on everything around you!');
-      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 12, 30, 'int', name, R.MAGE_SPELL_MULT, 'fire');
+      for (const m of [...f.foes.keys()]) if (this.combat.monsters.has(m) && m.hits > 0) this.spellDamage(player, m, 12, 30, 'int', name, R.MAGE_SPELL_MULT * R.SKYFALL_MULT, 'fire');
       return;
     }
     if (c.id === 'deep-frost') {

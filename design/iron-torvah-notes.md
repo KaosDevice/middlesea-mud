@@ -3123,7 +3123,23 @@ The user played the start zone and reported, in their words:
     85 to 94%; Finishing blow 92 to 94%; Heartseeker 90 to 94%; Judgment 62 to
     88%; Skyfall 94 to 96% (cast once Frost grip holds the foe; cast first, from
     afar, it's spoiled too often and drops to 83%).
-- **Open, for the user: Skyfall adds little.** At level 100 Thunderclap (8
+- **Skyfall doubled (15 December 2026; the user: "make skyfall stronger").** The
+  amount was Claude's pick, for the user to change (`SKYFALL_MULT` in
+  `server/combat-rules.js`): its dice and Intellect bonus count twice, as
+  Thunderclap's and Deep frost's dice do. At level 100 it does about 196 to each foe after
+  armor, instead of 88. Power, casting time and once a fight are unchanged.
+  Measured with `node sim/group-skills.js --100 1000 <seed> sky --sky-mult=1`
+  (or 2), two seeds, a mage alone at 100 (the foe 5 above: one seed):
+  - Two, 9 below: 83-86% without it, 81-82% as it was, 94% now. Three, 14
+    below: 75-79%, 74-75%, 91-93%. Cast with Quicken as the fight starts.
+  - One foe 3 above: 93-95%, 96-97%, 99%. One 5 above: 89%, 90%, 98%. An even
+    fight takes about 9 rounds instead of 13.
+  - Half as much again gave 88% and 85% against the bands; two and a half times
+    gave 97% and 96%. The boss fights hardly change at any of them.
+  - The simulator's mage hardly ever cast Skyfall against bands before this,
+    so its earlier "with Skyfall" band lines said nothing about the spell. The
+    "first" tactic was added for that.
+- **Was open until then: Skyfall adds little.** At level 100 Thunderclap (8
   Power) does about 85 to every foe after armor and Skyfall (20 Power, once a
   fight) about 88. A mage using Thunderclap wins 98% without Skyfall and 99%
   with it. Skyfall is only clearly better against foes weak to fire. Built as

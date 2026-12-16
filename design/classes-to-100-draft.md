@@ -137,7 +137,7 @@ Raise Intellect and Health to 25, then Will, then Dexterity.
 | 65 | Ward | 10 P | Soaks the next (your level / 2) damage done to you or a friend; instant |
 | 75 | Deep frost | 12 P | 4-10 frost to every foe, and none can move closer for 2 rounds; long. *Changed 15 December 2026: the dice are doubled, as Thunderclap's are (`rampart-draft.md`)* |
 | 85 | Quicken | 8 P | Once a fight: your next long spell is instant and can't be spoiled |
-| 95 | Skyfall | 20 P | Once a fight: 12-30 fire + Intellect bonus to the target, half to the rest; long. *Changed 15 December 2026: full damage to every foe (`last-door-draft.md`)* |
+| 95 | Skyfall | 20 P | Once a fight: 12-30 fire + Intellect bonus to the target, half to the rest; long. *Changed 15 December 2026: full damage to every foe (`last-door-draft.md`), then doubled (notes 7.15)* |
 
 Dice grow with your level, as Firebolt's do. Arcane focus is the one to
 tune first: mages are furthest behind in every run above.

@@ -308,6 +308,9 @@ const DEEP_FROST = { mult: 2, rounds: 2 };
 // Banish: double against the undead (the user: "Yes, both changes", 15
 // December 2026), and a hit can't spoil it (skills.js).
 const BANISH_UNDEAD = 2;
+// Skyfall: its dice are doubled too, before the target's armor (the user:
+// "make skyfall stronger", 15 December 2026).
+const SKYFALL_MULT = 2;
 // The level 85 skills (design/border-draft.md, section 8).
 // Battle rhythm: the chance, once a round, of one more main-hand blow.
 const RHYTHM_PCT = 20;
@@ -354,7 +357,7 @@ module.exports = {
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,
-  SUNDER, RIPOSTE_PCT, RAPID_FIRE_PCT, DEEP_FROST, BANISH_UNDEAD,
+  SUNDER, RIPOSTE_PCT, RAPID_FIRE_PCT, DEEP_FROST, BANISH_UNDEAD, SKYFALL_MULT,
   RHYTHM_PCT, BLACK_VENOM, blackVenomSave, SANCTUARY, UNSHAKEN, RIVAL,
   LAST_STAND, FINISHING, JUDGMENT,
 };
