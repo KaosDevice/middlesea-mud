@@ -2842,7 +2842,84 @@ The user played the start zone and reported, in their words:
     81%, mage 33%. Skarn at 80: warrior 57%, holy warrior 64%, rogue 62%,
     priest 99%, scout 14%, mage 0%.
   - Mages do worse against bands than the draft said (it had scouts lowest).
-    How the test mage plays may be part of it. Nothing was changed. The Fold's
+    How the test mage plays may be part of it. *It was all of it (15 December
+    2026): the test mage never cast Thunderclap or Deep frost. With them it
+    wins 87% against the fold-guards, 97% against the drum-runners and 96%
+    against the champions (`border-draft.md`, section 8). Mages aren't weak
+    against bands.* Nothing was changed. The Fold's
     quest step can also be done by sneaking, praying or reading.
   - A warrior who only swings and never uses a skill wins 39% against the
     brass foreman at 75 and 90% at 80.
+
+### 7.14 Levels 80 to 90 (15 December 2026)
+
+- The user asked for ideas for 81 to 100. Already settled: the growth rules
+  and the level 85 skills (`design/classes-to-100-draft.md`); the Last Door is
+  kept for 90 to 100, as the ending (7.13).
+- **The Black Keep's home is out of scope** (the user): "the Black Keep is
+  very, very far away from iron Torvah. Way beyond the scope of the mud so
+  actually going there isn't going to happen." Its ships and crews can still
+  turn up.
+- **The user's pick for 81 to 90:** "Empire's border", east of the beast
+  wastes. (Claude had recommended sealed halls under Iron Torvah.)
+- Ideas Claude raised that the user hasn't answered, so not settled: for 91
+  to 100, the menhirs as nails holding the Last Door shut, and "Warden" as the
+  level 100 title; more story quests from here on, because 70 to 80 measured
+  about 105 hours alone; a look at mages against bands of three (5% at 75)
+  before more bands are built.
+- **Questions for the user, asked 15 December 2026** (Claude's recommendation
+  first): 1. what the border is (a line of forts and watchfires with one fort
+  cut off; a great wall; a lost province behind the beastmen's lines); 2. the
+  main enemy (a beastman horde under several demon lords; the demons
+  themselves; the Empire's own troops gone wrong); 3. the story (the Empire is
+  losing and hiding it; the beastmen are running from something; somebody in
+  the Empire is feeding the war); 4. size (25 rooms and one optional group
+  boss; 25 and two; 35 and one). Still to ask: the way there, and what signs
+  of the Last Door there are, if any.
+- **The user's picks (15 December 2026):**
+  - **The place:** "A chain of forts": signal towers and forts, each lighting
+    a fire at night to say it still stands. One has gone dark.
+  - **Enemy:** "A great horde": many beastman tribes under several demon
+    lords, Vorrhak among them, far stronger than the Red Jaw and barely
+    holding together.
+  - **Story:** "The Empire hides a defeat": the border is failing, and the
+    officers keep reporting that all is well to their young emperor.
+  - **Size:** "25 rooms, two bosses": two optional group fights. (Claude had
+    recommended one.)
+- **Second set of questions, asked 15 December 2026** (Claude's recommendation
+  first): 1. the way there (on foot from the Eastward Lookout, with a "travel"
+  shortcut; by Imperial ship from the docks; by airship); 2. the Last Door
+  (one or two signs only; a bigger clue; nothing); 3. how it ends (the truth
+  gets out and the line holds for now; the line falls; the player chooses who
+  hears the truth); 4. the second group fight (one boss from each side of the
+  horde's quarrel; one horde boss and one Imperial; one horde boss and one
+  beast).
+- **The user's picks, second set (15 December 2026):**
+  - **The way there:** "On foot, then travel": east from the Eastward Lookout,
+    plus a "travel" shortcut.
+  - **The Last Door:** "Signs only": one or two hints.
+  - **Ending:** "The truth gets out": word reaches the emperor, help is on its
+    way, and the line holds for now. The horde is still out there.
+  - **The two bosses:** "Two rival warlords": leaders of the horde who serve
+    different demon lords and hate each other.
+- **Drafted (15 December 2026; the user: "Yes, write the draft"), waiting for
+  the user:** `design/border-draft.md`, measured with `node sim/border.js`.
+  Open questions, with Claude's recommendation: 1. when one warlord dies, the
+  other has a quarter fewer Hits until it comes back (yes; a new rule for these
+  two); 2. Black venom also does double damage (yes; as approved it makes no
+  difference); 3. mastercrafted pieces at 85 and 90 give +8 (yes); 4. Sorai
+  writes the false reports and the general is never met (yes); 5. the truth gets
+  out by putting every fire out for a night (a dark fort means "send help"), and
+  the horde keeps the last one (yes); 6. a second demon lord, Ulmaz, the Still (yes); 7. the animal-kin Benka
+  and Ruu as the first seen (yes). Claude's additions are in section 12.
+- **Rewritten (15 December 2026).** The user: "why are so many of the plots about
+  count downs and numbers of knocks, etc." It was Claude's habit, not anything
+  the user asked for. Claude offered to take the counting and knocks out of this
+  draft, with Benka's son found alive; the user: "Yes, rewrite it". The watchfires
+  now mean "we're holding" (lit) or "send help" (dark), Benka's story is about her
+  son Tamo, and the Last Door's one sign is the picket watching the ice. Levels,
+  monsters' numbers and rewards are unchanged. Below the engine and the
+  Rampart, already built, stay as they are unless the user says otherwise.
+- **Approved (15 December 2026):** asked whether they approve the rewritten
+  draft with all seven recommendations, the user said "Yes, approve it".
+  Nothing is built yet; half A (the rules) comes first.

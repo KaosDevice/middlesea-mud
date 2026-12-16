@@ -47,7 +47,10 @@ packages.
   for what is behind the Last Door; the user has picked "Signs only" until 90
   to 100. **Levels 70 to 80 (`design/rampart-draft.md`, notes 7.13) are
   approved, with all seven recommendations, and both halves are built (the cap is
-  80, notes 7.13).** Nothing is agreed for above 80.
+  80, notes 7.13).** **Levels 80 to 90 are
+  the Empire's border: `design/border-draft.md` (notes 7.14) is approved, with
+  all seven recommendations; nothing is built yet, and half A comes next.**
+  Nothing is agreed for 90 to 100 except that the Last Door is the ending.
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -357,6 +360,11 @@ there too.
     only a short table and what stands out. Say in one line when
     handing off. The main chat still makes the design calls and shows
     the user the numbers (rule 11). Not worth it for one quick run.
+
+18. **No counting, tallies, roll calls, countdowns or knocks as plot devices** in
+    new stories and room texts (the user, 15 December 2026: "why are so many of
+    the plots about count downs and numbers of knocks"). Claude had overused
+    them. Build stories on people and what they want. This includes 90 to 100.
 
 ## Files
 

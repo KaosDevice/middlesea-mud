@@ -1,5 +1,5 @@
 // Shared by the tools for levels past 40 (sim/northern-sea.js,
-// sim/deep-ice.js, sim/below.js and sim/rampart.js): the test characters, the monsters, and the fights alone
+// sim/deep-ice.js, sim/below.js, sim/rampart.js and sim/border.js): the test characters, the monsters, and the fights alone
 // and in groups. Usage: require('./past-40')(fightsPerLine, firstSeed).
 const R = require('./rules');
 const { makeRng, fight } = require('./fight-skills');
@@ -81,18 +81,29 @@ const NEW75 = {
   warrior: () => ({ sunder: 0.5 }), rogue: () => ({ riposte: 20 }), scout: () => ({ rapid: 50, rapidOther: true }), mage: () => ({ deep: true, deepMult: 2 }),
   priest: () => ({ banish: 1, banishOpen: true }), 'holy warrior': () => ({ hwInspire: true }),
 };
-// skills: true = all of them; 45 = only the level 45 ones; 55 = those and
+// Level 85 skills (design/border-draft.md). Unshaken only counts for the
+// holy warrior here, and Sanctuary for the priest. Black venom (in options())
+// does double damage, as drafted there, not as first approved.
+const NEW85 = {
+  warrior: () => ({ rhythm: 20 }), rogue: () => ({ blackVenom: { rounds: 8, save: 10, mult: 2 } }), scout: () => ({ volley: true }), mage: () => ({ quicken: 'instant' }),
+  priest: () => ({ sanct: 2 }), 'holy warrior': () => ({ unshaken: 15 }),
+};
+// skills: true = all of them; 75 = all but the level 85 ones; 45 = only the level 45 ones; 55 = those and
 // the level 55 ones; 65 = those and the level 65 ones; false = none.
 function options(build, L, diff, how, skills = true) {
   const [cls, god] = build.split(':');
   const o = { ...builtOpts(cls, L, diff, how), god };
   if (skills && L >= 45 && NEW[cls]) o.tune = { ...o.tune, ...NEW[cls](o.tune, L) };
   const late = NEW55[build] || NEW55[cls];
-  if ((skills === true || skills === 55 || skills === 65) && L >= 55 && late) o.tune = { ...o.tune, ...late(o.tune, L) };
+  if ((skills === true || skills === 55 || skills === 65 || skills === 75) && L >= 55 && late) o.tune = { ...o.tune, ...late(o.tune, L) };
   const last = NEW65[build] || NEW65[cls];
-  if ((skills === true || skills === 65) && L >= 65 && last) o.tune = { ...o.tune, ...last(o.tune, L, diff) };
+  if ((skills === true || skills === 65 || skills === 75) && L >= 65 && last) o.tune = { ...o.tune, ...last(o.tune, L, diff) };
   const newest = NEW75[build] || NEW75[cls];
-  if (skills === true && L >= 75 && newest) o.tune = { ...o.tune, ...newest(o.tune, L, diff) };
+  if ((skills === true || skills === 75) && L >= 75 && newest) o.tune = { ...o.tune, ...newest(o.tune, L, diff) };
+  const top = NEW85[build] || NEW85[cls];
+  if (skills === true && L >= 85 && top) o.tune = { ...o.tune, ...top(o.tune, L, diff) };
+  const bv = o.tune.blackVenom;
+  if (bv && o.pPoison) o.pPoison = { ...o.pPoison, rounds: bv.rounds, save: Math.max(5, o.pPoison.save - bv.save), max: Math.floor(o.pPoison.max * (bv.mult || 1)), min: bv.mult > 1 ? bv.mult : o.pPoison.min, spread: bv.spread };
   return o;
 }
 let seed = firstSeed;
@@ -149,5 +160,5 @@ function group(team, L, boss) {
 }
 const PAIRS = [['warrior', 'priest:ilomadar'], ['warrior', 'mage'], ['holy warrior:praxas', 'rogue'], ['scout', 'mage'], ['warrior', 'scout'], ['rogue', 'priest:praxas']];
 const THREES = [['warrior', 'mage', 'priest:ilomadar'], ['holy warrior:praxas', 'scout', 'rogue'], ['warrior', 'rogue', 'scout'], ['warrior', 'mage', 'scout'], ['holy warrior:krakatal', 'mage', 'priest:praxas']];
-return { BUILDS, SHORT, SIGHT, WAITS, NEW, NEW55, NEW65, NEW75, player, monster, options, one, line, averageDamage, group, PAIRS, THREES, nextSeed };
+return { BUILDS, SHORT, SIGHT, WAITS, NEW, NEW55, NEW65, NEW75, NEW85, player, monster, options, one, line, averageDamage, group, PAIRS, THREES, nextSeed };
 };

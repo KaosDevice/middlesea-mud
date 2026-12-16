@@ -153,6 +153,21 @@ function fight(player, monsters, rng, opts = {}) {
     //   cast only with banishKeep more Power left (a tactic); banishOpen: only at a distance.
     // hwInspire - holy warriors get Divine Inspiration (5 Power, free).
     sunder: 0, sunderRounds: 5, riposte: 0, rapid: 0, rapidMult: 1, rapidOther: false, deep: false, deepMult: 1, deepNear: false, banish: 0, banishKeep: 8, banishOpen: false, hwInspire: false,
+    // Level 85 skills (sim/border.js, design/border-draft.md), all off:
+    // rhythm - Battle rhythm: % chance, in a round you strike in melee, of one
+    //   more plain main-hand blow.
+    // volley - Volley (10 Stamina, takes the round): one arrow at every foe,
+    //   cast at volleyMin foes or more (a tactic). volleyMod: its to-hit
+    //   modifier; volleyMult: its damage.
+    // quicken - Quicken (8 Power, once a fight): 'instant' = the next long spell
+    //   lands at once and can't be spoiled; 'free' = it doesn't take the round either.
+    //   Used on the first long spell cast with a foe in melee (a tactic).
+    // sanct - Sanctuary (12 Power, once a fight, takes the round): nothing
+    //   attacks you for this many rounds, or until you attack. Cast below
+    //   sanctAt of your Hits; the test priest Mends under it (a tactic).
+    // unshaken - this much better on your Will rolls.
+    // (Black venom is opts.pPoison: more rounds, a lower save.)
+    rhythm: 0, volley: false, volleyMin: 2, volleyMod: 0, volleyMult: 1, quicken: null, sanct: 0, sanctAt: 0.5, unshaken: 0,
     giftFree: false, bear: 0, forgefire: false, verdict: 0, oath: 0, oathKeep: 4,
     ...(opts.tune || {}),
   };
@@ -233,7 +248,13 @@ function fight(player, monsters, rng, opts = {}) {
   // to hit you and that much harder to hit. Off unless given.
   const GAP = (m) => (opts.gap ? opts.gap * Math.max(0, m.level - L) : 0);
   const PH = opts.pHold || null;
-  const poisonOn = (t) => { if (PP && t.hits > 0 && rng.pct(PP.chance) && !rng.pct(PP.save || 0)) t.fx[PP.kind === 'numbing' ? 'pnumb' : 'venom'] = PP.rounds; };
+  // opts.pPoison.spread: a dose that takes also goes to every other foe at
+  //   hand, each with its own save (sim/border.js); off unless given.
+  const poisonOn = (t) => { if (PP && PP.spread) return poisonAll(t); if (PP && t.hits > 0 && rng.pct(PP.chance) && !rng.pct(PP.save || 0)) t.fx[PP.kind === 'numbing' ? 'pnumb' : 'venom'] = PP.rounds; };
+  function poisonAll(t) {
+    if (t.hits <= 0 || !rng.pct(PP.chance)) return;
+    for (const m of ms) if (m.hits > 0 && (m === t || m.dist === 0) && !rng.pct(PP.save || 0)) m.fx.venom = PP.rounds;
+  }
   let lostTurns = 0;
   let poisonDeath = false;
   const ms = monsters.map((m) => ({ ...m, dist: opts.startDist ?? 2, away: 0, fx: {} }));
@@ -371,6 +392,13 @@ function fight(player, monsters, rng, opts = {}) {
       else if (T.verdict && !(t.fx.verdict > 0) && t.dist === 0) { p.power -= 8; t.fx.verdict = 5; }
       else if (T.bear && p.hits < p.maxHits * 0.6) { p.power -= 8; p.hits = Math.min(p.maxHits, p.hits + T.bear); atZero = false; }
     }
+    if (T.sanct && !fx.sanctUsed && p.hits < p.maxHits * T.sanctAt && power(12)) {
+      p.power -= 12; fx.sanctUsed = true; fx.sanct = T.sanct; tally('sanctuary'); return;
+    }
+    if (fx.sanct > 0) {
+      if (p.hits < p.maxHits * 0.9 && power(4)) { p.power -= 4; casts.push({ kind: 'mend' }); tally('mend'); return; }
+      fx.sanct = 0; // about to attack
+    }
     if (T.secondWind && !fx.winded && p.hits < p.maxHits * T.windAt) {
       fx.winded = true; p.hits = Math.min(p.maxHits, p.hits + Math.floor(p.maxHits * T.secondWind)); atZero = false; tally('second wind'); return;
     }
@@ -424,6 +452,9 @@ function fight(player, monsters, rng, opts = {}) {
         playerHits(t, w, (t.dist === 2 ? 10 : 0) + (t.dist === 0 ? -10 : 0), 1);
         reloading = true;
       }
+    } else if (w.ranged && T.volley && !opening && present().length >= T.volleyMin && stam(10)) {
+      p.stam -= 10; tally('volley');
+      for (const m of present()) playerHits(m, w, (m.dist === 2 ? 10 : 0) + T.volleyMod, T.volleyMult);
     } else if (w.ranged) {
       let mod = t.dist === 2 ? 10 : 0;
       const quick = p.cls === 'scout' && has(25) && stam(T.quickCost) && !(T.quickOnce && quickUsed);
@@ -468,8 +499,38 @@ function fight(player, monsters, rng, opts = {}) {
       if (cleave && hit) { const o = inMelee.find((m) => m !== t && m.hits > 0); if (o) playerHits(o, w, 0, 1); }
       if (fx.inspire > 0 && t.hits > 0) playerHits(t, w, 0, 1);
       offhand(t);
+      if (T.rhythm && rng.pct(T.rhythm)) { const o = t.hits > 0 ? t : present().find((m) => m.dist === 0); if (o) { playerHits(o, w, 0, 1); tally('rhythm'); } }
+    }
+    if (casting && T.quicken && !fx.quickened && p.cls === 'mage' && inMelee.length && power(8)) {
+      p.power -= 8; fx.quickened = true; tally('quicken');
+      land(casting);
+      if (T.quicken === 'free' && !dead) act();
+      return;
     }
     if (casting) casts.push(casting);
+  }
+
+  // A spell lands (at the round's end, or at once if quickened).
+  function land(casting) {
+    if (casting && T.misfirePct && rng.pct(T.misfirePct)) casting = null; // a misfire: Power spent, no effect
+    if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) {
+      if (FIRE === 1) spell(casting.target, 3, 8, 'int');
+      else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
+    }
+    if (casting && casting.kind === 'chain') {
+      const hit = present().filter((m) => m !== casting.target).slice(0, 2);
+      if (casting.target.hits > 0) spell(casting.target, 5, 12, 'int', opts.shock || 1);
+      for (const m of hit) spell(m, 5, 12, 'int', T.chainShare * (opts.shock || 1));
+    }
+    if (casting && casting.kind === 'deep') for (const m of present()) { spell(m, 4, 10, null, T.deepMult); m.fx.frost = 3; }
+    if (casting && casting.kind === 'banish' && casting.target.hits > 0) spell(casting.target, 8, 18, 'spi', T.banish * HOLYM);
+    if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi', T.smiteMult * HOLYM);
+    if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
+    if (casting && casting.kind === 'mend') {
+      const heal = R.spellAtLevel(4, 8, p.level);
+      p.hits = Math.min(p.maxHits, p.hits + rng.range(heal.min, heal.max) + R.statBonus(p.s.spi));
+      if (p.hits > 0) atZero = false;
+    }
   }
 
   const AH = opts.allyHeal ? { ...opts.allyHeal, left: opts.allyHeal.casts } : null;
@@ -514,6 +575,7 @@ function fight(player, monsters, rng, opts = {}) {
     const unseen = fx.unseen; fx.unseen = false;
     for (const m of present()) {
       if (unseen && m.dist === 0) continue; // vanished this round
+      if (fx.sanct > 0 && m.dist === 0) continue; // under Sanctuary
       if (m.fx.held > 0) continue; // held by a priest
       if (m.fx.slow > 0) { // slowed by a mage: every other round
         if (!m.fx.slowActs) { m.fx.slowActs = true; continue; }
@@ -561,37 +623,17 @@ function fight(player, monsters, rng, opts = {}) {
       if (fx.forge > 0) m.fx.forge = 3;
       if (m.fx.verdict > 0) m.hits -= Math.floor(dmg * T.verdict);
       if (p.hits <= 0) {
-        if (!zeroUsed && rng.pct(R.willChance(p.s.wil, -10))) {
+        if (!zeroUsed && rng.pct(R.willChance(p.s.wil, -10 + T.unshaken))) {
           zeroUsed = true; atZero = true; p.hits = 0; log.zeroSaves++;
         } else { dead = true; break; }
       } else if (dmg >= Math.ceil(p.maxHits / 3)) {
-        if (!rng.pct(R.willChance(p.s.wil))) { stunned = true; log.stuns++; }
+        if (!rng.pct(R.willChance(p.s.wil, T.unshaken))) { stunned = true; log.stuns++; }
       }
     }
     if (dead) break;
 
     // --- End of round ---
-    for (let casting of casts) {
-      if (casting && T.misfirePct && rng.pct(T.misfirePct)) casting = null; // a misfire: Power spent, no effect
-      if (casting && casting.kind === 'firebolt' && casting.target.hits > 0) {
-        if (FIRE === 1) spell(casting.target, 3, 8, 'int');
-        else if (FIRE > 0) spell(casting.target, 3, 8, 'int', FIRE);
-      }
-      if (casting && casting.kind === 'chain') {
-        const hit = present().filter((m) => m !== casting.target).slice(0, 2);
-        if (casting.target.hits > 0) spell(casting.target, 5, 12, 'int', opts.shock || 1);
-        for (const m of hit) spell(m, 5, 12, 'int', T.chainShare * (opts.shock || 1));
-      }
-      if (casting && casting.kind === 'deep') for (const m of present()) { spell(m, 4, 10, null, T.deepMult); m.fx.frost = 3; }
-      if (casting && casting.kind === 'banish' && casting.target.hits > 0) spell(casting.target, 8, 18, 'spi', T.banish * HOLYM);
-      if (casting && casting.kind === 'smite' && casting.target.hits > 0) spell(casting.target, 4, 10, 'spi', T.smiteMult * HOLYM);
-      if (casting && casting.kind === 'thunderclap') for (const m of present()) spell(m, 2, 6, null, T.clapMult);
-      if (casting && casting.kind === 'mend') {
-        const heal = R.spellAtLevel(4, 8, p.level);
-        p.hits = Math.min(p.maxHits, p.hits + rng.range(heal.min, heal.max) + R.statBonus(p.s.spi));
-        if (p.hits > 0) atZero = false;
-      }
-    }
+    for (const c of casts) land(c);
     if (numb > 0) numb--;
     if (slow > 0 && --slow === 0) slowActs = false;
     if (frozen === 0 && immune > 0) immune--;
@@ -607,7 +649,7 @@ function fight(player, monsters, rng, opts = {}) {
     }
     if (fx.renew > 0) { fx.renew--; p.hits = Math.min(p.maxHits, p.hits + 4 + Math.floor(R.statBonus(p.s.spi) / 2)); if (p.hits > 0) atZero = false; }
     if (reloadingNow && !reloadSpoiled) reloading = false;
-    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'forge', 'wall']) if (fx[k] > 0) fx[k]--;
+    for (const k of ['bless', 'armour', 'inspire', 'stance', 'evade', 'kindle', 'endure', 'forge', 'wall', 'sanct']) if (fx[k] > 0) fx[k]--;
     if (T.forgefire) for (const m of ms) if (m.fx.forge > 0 && m.hits > 0) m.hits -= rng.range(1, 2 + Math.floor(L / 10));
     if (E) for (const m of ms) if (m.fx.burn > 0 && m.hits > 0) m.hits -= rng.range(E.min, E.max) * elMult;
     if (PP) for (const m of ms) if (m.fx.venom > 0 && m.hits > 0) { const v = rng.range(PP.min, PP.max); m.hits -= v; dealt.venom = (dealt.venom || 0) + v; }
