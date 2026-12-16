@@ -51,7 +51,9 @@ packages.
   the Empire's border: `design/border-draft.md` (notes 7.14) is approved, with
   all seven recommendations. Both halves are built (the cap is 90,
   notes 7.14).**
-  Nothing is agreed for 90 to 100 except that the Last Door is the ending.
+  **Levels 90 to 100 are behind the Last Door, the ending:
+  `design/last-door-draft.md` (notes 7.15) is approved, with all eight
+  recommendations. Next is half A (the rules); nothing is built yet.**
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -371,7 +373,10 @@ there too.
 18. **No counting, tallies, roll calls, countdowns or knocks as plot devices** in
     new stories and room texts (the user, 15 December 2026: "why are so many of
     the plots about count downs and numbers of knocks"). Claude had overused
-    them. Build stories on people and what they want. This includes 90 to 100.
+    them. Build stories on people and what they want. This includes 90 to 100,
+    where the user added: "no weird number related plot elements, no nodes and
+    etc, no AI typical storytelling." So: plain motives, plain speech, ordinary
+    detail and real outcomes; no coy hints or eerie one-line endings.
 
 ## Files
 
@@ -472,7 +477,8 @@ there too.
     before it; `node sim/beast-wastes.js` measures the beast wastes
     (`--before-mage-fix` for the old mage); `node sim/northern-sea.js`
     levels 40 to 50, `node sim/deep-ice.js` levels 50 to 60, `node sim/rampart.js` levels 70 to 80, `node sim/below.js` levels
-    60 to 70 (all use
+    60 to 70, `node sim/border.js` levels 80 to 90, `node sim/last-door.js`
+    levels 90 to 100 (all use
     `sim/past-40.js`); `node sim/group-skills.js` plays group fights on the
     game's own code (Challenge, Guard, Grandmother Maw).
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`

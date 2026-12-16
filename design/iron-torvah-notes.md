@@ -3010,3 +3010,71 @@ The user played the start zone and reported, in their words:
     warrior and priest 74 / 78%, rogue and priest 87 / 87%, warrior and rogue
     39 / 40%, warrior and mage 9 / 10%; warrior, mage and scout 81 / 81%;
     warrior, mage and priest 100 / 100%.
+
+### 7.15 Levels 90 to 100 (15 December 2026)
+
+- The user: "let's look at 90-100". Already settled: the Last Door is the
+  ending (7.13); the growth rules, the level 95 skills (Last stand, Finishing
+  blow, Heartseeker, Skyfall, Call back, Judgment) and a title at 100 with no
+  new skill (`design/classes-to-100-draft.md`); two gear tiers, 95 and 100; no
+  counting, countdowns or knocks as plot devices (handoff rule 18).
+- What is already built about it (`below-draft.md`): the Serpent cult called
+  it; the last sane Serpents shut the cult in with it and gave the keys to the
+  lizard folk; it started the engine to get workers; it's never named or seen.
+  Ilse calls it "polite". It answered for the Speaker in the player's own
+  voice. The cult's roll says "It has never seen us."
+- **Questions for the user, asked 15 December 2026, still open** (Claude's
+  recommendation first): 1. what's behind the Door (our world, copied by
+  something that has only ever heard it; the last Serpent city, whole and still
+  lived in; somewhere else entirely, the outside god's own place); 2. what it
+  wants (company, not understanding the harm it does; to go home; to rule); 3.
+  the main enemy (its copies, and the cult; the Serpents who shut themselves in;
+  everybody who wants the Door open: the Black Keep, the horde and the
+  Unbowed); 4. size (25 rooms and one optional group boss, with an ending one
+  player can finish alone; 25 and two; 35 and one).
+- Still to ask after those: how it ends, how the Door gets opened and the way
+  there, whether it's ever seen or named, the menhirs' part, and the title at
+  100.
+- **The user's picks (15 December 2026):**
+  - **The place:** "Our world, misheard": it has never seen our world, only
+    heard it, and has built a copy from sound.
+  - **What it wants:** "Company": to be among people, not understanding that
+    what it does to them is harm.
+  - **Enemy:** "Its copies, and the cult".
+  - **Size:** "25 rooms, two bosses" (Claude had recommended one). Both are
+    optional group fights; the story's ending can be finished alone.
+- **How it's to be written, in the user's words:** "no countdowns, no weird
+  number related plot elements, no nodes and etc, no AI typical storytelling."
+  (Claude reads "nodes" as the knocks; not confirmed.)
+- **Second set of questions, asked 15 December 2026, still open** (Claude's
+  recommendation first): 1. why you go in (a rescue; the cult gets out first;
+  the king sends you); 2. how it ends (people brought home and the Door shut for
+  good; the thing is killed; it's sent back where it came from); 3. whether the
+  thing is met (yes, plainly, at the end; never, only what it does); 4. the
+  title at 100 (Warden of Iron Torvah; one for each class; no shared title,
+  the player picks from a few).
+- **The user's picks, second set (15 December 2026)**, each the one Claude
+  recommended:
+  - **Why you go in:** "A rescue": the cult has been taking people to keep the
+    thing company; their relatives in Iron Torvah want them back; Tessik has
+    the keys and lets you in.
+  - **Ending:** "Home, and the Door shut": the missing people brought out, the
+    cult broken, the Door shut for good. The thing keeps its copy and loses its
+    captives.
+  - **Meeting it:** "Yes, plainly": seen near the end, described like any other
+    creature, and it can be talked to. This replaces "never named or fully
+    seen" (7.12).
+  - **Title at 100:** "Warden of Iron Torvah", for everyone.
+- **Drafted (15 December 2026; the user: "Yes, write the draft"), waiting for
+  the user:** `design/last-door-draft.md`, measured with `node
+  sim/last-door.js`. Open questions, with Claude's recommendation: 1. the thing
+  behind the Door is a lonely animal the cult took for their god (yes); 2. the
+  two bosses have 2,912 Hits, not the usual 2,496 (yes); 3. mastercrafted pieces
+  at 95 and 100 give +9 (yes); 4. Skyfall does full damage to every foe (yes; as
+  approved it's worse than Thunderclap against bands); 5. Call back can also
+  fetch your own corpse (yes); 6. the family was told Iron Torvah burned (yes);
+  7. one of the missing has died (yes); 8. Tessik still lets you in after the
+  ending (yes). Claude's additions are in section 12.
+- **Approved (15 December 2026):** asked whether they approve the draft with all
+  eight recommendations, the user said "Yes, approve it". Half A (the rules)
+  comes first; it isn't started.

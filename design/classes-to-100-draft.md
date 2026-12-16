@@ -137,7 +137,7 @@ Raise Intellect and Health to 25, then Will, then Dexterity.
 | 65 | Ward | 10 P | Soaks the next (your level / 2) damage done to you or a friend; instant |
 | 75 | Deep frost | 12 P | 4-10 frost to every foe, and none can move closer for 2 rounds; long. *Changed 15 December 2026: the dice are doubled, as Thunderclap's are (`rampart-draft.md`)* |
 | 85 | Quicken | 8 P | Once a fight: your next long spell is instant and can't be spoiled |
-| 95 | Skyfall | 20 P | Once a fight: 12-30 fire + Intellect bonus to the target, half to the rest; long |
+| 95 | Skyfall | 20 P | Once a fight: 12-30 fire + Intellect bonus to the target, half to the rest; long. *Changed 15 December 2026: full damage to every foe (`last-door-draft.md`)* |
 
 Dice grow with your level, as Firebolt's do. Arcane focus is the one to
 tune first: mages are furthest behind in every run above.
@@ -156,7 +156,7 @@ from level 5 (built 15 December 2026, section 8).
 | 65 | Healing circle | 14 P | Mend for everyone fighting beside you; long |
 | 75 | Banish | 10 P | 8-18 + Spirit bonus, half as much again to the undead; long. *Changed 15 December 2026: double to the undead, and a hit can't spoil it (notes 7.13)* |
 | 85 | Sanctuary | 12 P | Once a fight: nothing attacks you or a friend for 2 rounds, or until they attack |
-| 95 | Call back | 30 P | Once an hour: a player who died in the last 10 minutes returns to their corpse, if they agree, with half their Hits and no experience penalty |
+| 95 | Call back | 30 P | Once an hour: a player who died in the last 10 minutes returns to their corpse, if they agree, with half their Hits and no experience penalty. *Changed 15 December 2026: it can also fetch your own corpse, sharing its hour with "recover" (`last-door-draft.md`)* |
 
 Priests measure strongest late on, so theirs are mostly healing and
 protection rather than damage.

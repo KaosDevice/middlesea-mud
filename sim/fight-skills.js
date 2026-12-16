@@ -168,6 +168,20 @@ function fight(player, monsters, rng, opts = {}) {
     // unshaken - this much better on your Will rolls.
     // (Black venom is opts.pPoison: more rounds, a lower save.)
     rhythm: 0, volley: false, volleyMin: 2, volleyMod: 0, volleyMult: 1, quicken: null, sanct: 0, sanctAt: 0.5, unshaken: 0,
+    // Level 95 skills (sim/last-door.js, design/last-door-draft.md), all off:
+    // last - Last stand (12 Stamina, once a fight, free): for this many rounds
+    //   nothing takes you below 1 Hit. Used below lastAt of your Hits (a
+    //   tactic). lastHeal: this share of your Hits back when it ends.
+    // finish - Finishing blow (finishCost Stamina): the main blow does this many
+    //   times its damage to a foe under finishAt of its Hits. finishOnce: once a foe.
+    // heart - Heartseeker (12 Stamina, once a fight): the first shot can't miss
+    //   and is always critical, and does this many times its damage.
+    // sky - Skyfall (20 Power, long, once a fight): 12-30 fire + Intellect bonus, times
+    //   this; skyShare of it to the rest. skyMin: foes needed before it's cast (a tactic).
+    //   skySafe: only cast from far off, or made instant by Quicken (a tactic).
+    // judge - Judgment (15 Power, once a fight): the next blow can't miss, does
+    //   this many times its damage and costs the target its next attack.
+    last: 0, lastAt: 0.3, lastHeal: 0, finish: 0, finishAt: 0.25, finishCost: 10, finishOnce: false, heart: 0, sky: 0, skyMin: 1, skySafe: true, skyShare: 0.5, judge: 0,
     giftFree: false, bear: 0, forgefire: false, verdict: 0, oath: 0, oathKeep: 4,
     ...(opts.tune || {}),
   };
@@ -285,7 +299,7 @@ function fight(player, monsters, rng, opts = {}) {
 
   function playerHits(target, weapon, mod, mult, extra = {}) {
     const ch = R.hitChance(p.attack, target.defence, mod + (fx.bless > 0 ? 10 : 0) + DARK + NUMB() + SLOW() - GAP(target));
-    if (!rng.pct(ch)) { fumble(); return false; }
+    if (!extra.sure && !rng.pct(ch)) { fumble(); return false; }
     let dmg = rng.range(weapon.min, weapon.max);
     if (!weapon.firearm) dmg += weapon.dexBonus ? Math.floor(R.statBonus(p.s.dex) * T.bowDex) : R.statBonus(p.s.str);
     dmg += p.skillDmg;
@@ -293,7 +307,7 @@ function fight(player, monsters, rng, opts = {}) {
     if (HOLY) dmg += T.holyDmg;
     dmg = Math.floor(dmg * mult);
     const critExtra = ((weapon.crit && p.cls === 'rogue') ? (T.rogueCrit ?? weapon.crit) : 0) + (extra.critExtra || 0);
-    if (rng.pct(R.critChance(p.s.dex, critExtra))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
+    if (extra.sureCrit || rng.pct(R.critChance(p.s.dex, critExtra))) { dmg = Math.floor(dmg * 1.5); log.crits++; }
     if (extra.add) dmg += extra.add;
     if (fx.kindle > 0) dmg += Math.floor(rng.range(1, 3) * FIRE * HOLYM);
     if (target.fx.mark > 0) dmg += 2;
@@ -378,6 +392,9 @@ function fight(player, monsters, rng, opts = {}) {
     if (p.cls === 'scout' && has(35) && !t.fx.mark && stam(4)) { p.stam -= 4; t.fx.mark = 5; }
     if (T.blessFree && (p.cls === 'priest' || (p.cls === 'holy warrior' && has(35))) && fx.bless === 0 && power(p.cls === 'priest' ? 7 : 3)) { p.power -= 3; fx.bless = 6; }
 
+    if (T.last && !fx.lastUsed && p.hits < p.maxHits * T.lastAt && stam(12)) {
+      p.stam -= 12; fx.lastUsed = true; fx.last = T.last; p.hits = Math.max(1, p.hits); atZero = false; tally('last stand');
+    }
     if (T.vanish && !fx.vanished && t.dist === 0 && !opening && stam(10)) {
       p.stam -= 10; fx.vanished = true; opening = true; tally('vanish');
       if (!T.vanishFree) { fx.unseen = true; return; }
@@ -410,6 +427,7 @@ function fight(player, monsters, rng, opts = {}) {
       }
       else if (T.blink && has(35) && t.dist === 0 && p.hits < p.maxHits * T.blinkAt && power(6)) {
         p.power -= 6; for (const m of present()) m.dist = Math.min(2, m.dist + 1); tally('Blink');
+      } else if (T.sky && !fx.skyUsed && present().length >= T.skyMin && power(20) && (!T.skySafe || t.dist > 1 || (t.dist === 0 && T.quicken && !fx.quickened && power(28)))) { p.power -= 20; fx.skyUsed = true; casting = { kind: 'sky', target: t }; tally('Skyfall');
       } else if (T.deep && present().length >= 2 && (T.deepNear || present().some((m) => m.dist > 0 && !(m.fx.frost > 0))) && power(12)) { p.power -= 12; casting = { kind: 'deep' }; tally('Deep frost');
       } else if (T.chain && (present().length >= 2 ? T.chainMany : T.chainSolo && (t.dist === 0 || t.frosted)) && power(T.chainCost)) { p.power -= T.chainCost; casting = { kind: 'chain', target: t }; tally('Chain lightning');
       } else if (has(25) && present().length >= 2 && power(8)) { p.power -= 8; casting = { kind: 'thunderclap' }; tally('Thunderclap'); }
@@ -463,7 +481,9 @@ function fight(player, monsters, rng, opts = {}) {
       let mult = 1;
       if (opening) { mod += 20; mult = T.openMult; opening = false; }
       const pin = T.pin && (p.pins || 0) < T.pinMax && t.dist > 0 && !(t.fx.frost > 0) && stam(5);
-      if (playerHits(t, w, mod, mult) && pin) { p.stam -= 5; t.fx.frost = 2; p.pins = (p.pins || 0) + 1; }
+      const heart = T.heart && !fx.heartUsed && stam(12);
+      if (heart) { p.stam -= 12; fx.heartUsed = true; mult *= T.heart; tally('heartseeker'); }
+      if (playerHits(t, w, mod, mult, heart ? { sure: true, sureCrit: true } : {}) && pin) { p.stam -= 5; t.fx.frost = 2; p.pins = (p.pins || 0) + 1; }
       if (T.rapid && rng.pct(T.rapid)) {
         const o = T.rapidOther ? present().find((m) => m !== t) : t.hits > 0 && t;
         if (o) { playerHits(o, w, o.dist === 2 ? 10 : 0, T.rapidMult); tally('rapid'); }
@@ -489,7 +509,11 @@ function fight(player, monsters, rng, opts = {}) {
       if (p.cls === 'rogue' && has(35) && T.precise && stam(4)) { p.stam -= 4; extra.critExtra = 20; }
       const oath = T.oath && power(6 + T.oathKeep);
       if (oath) extra.add = Math.max(0, R.statBonus(p.s.spi)) * T.oath;
+      if (T.finish && t.hits < t.maxHits * T.finishAt && stam(T.finishCost) && !(T.finishOnce && t.fx.finished)) { p.stam -= T.finishCost; t.fx.finished = true; mult *= T.finish; tally('finishing blow'); }
+      const judge = T.judge && !fx.judged && power(15);
+      if (judge) { p.power -= 15; fx.judged = true; extra.sure = true; mult *= T.judge; tally('judgment'); }
       const hit = playerHits(t, w, mod, mult, extra);
+      if (judge && t.hits > 0) t.fx.stunned = true;
       if (oath && hit) p.power -= 6; // it waits for a hit
       if (T.sunder && hit && t.hits > 0 && !(t.fx.sunder > 0) && stam(6)) { p.stam -= 6; t.fx.sunder = T.sunderRounds + 1; }
       if (T.ham && hit && t.hits > 0 && !(t.fx.slow > 0) && stam(5) && (t.hams || 0) < T.hamTries) {
@@ -521,6 +545,10 @@ function fight(player, monsters, rng, opts = {}) {
       const hit = present().filter((m) => m !== casting.target).slice(0, 2);
       if (casting.target.hits > 0) spell(casting.target, 5, 12, 'int', opts.shock || 1);
       for (const m of hit) spell(m, 5, 12, 'int', T.chainShare * (opts.shock || 1));
+    }
+    if (casting && casting.kind === 'sky') {
+      for (const m of present()) if (m !== casting.target) spell(m, 12, 30, 'int', T.skyShare * T.sky * (FIRE || 0.01));
+      if (casting.target.hits > 0) spell(casting.target, 12, 30, 'int', T.sky * (FIRE || 0.01));
     }
     if (casting && casting.kind === 'deep') for (const m of present()) { spell(m, 4, 10, null, T.deepMult); m.fx.frost = 3; }
     if (casting && casting.kind === 'banish' && casting.target.hits > 0) spell(casting.target, 8, 18, 'spi', T.banish * HOLYM);
@@ -611,7 +639,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (fx.ward > 0) { const soaked = Math.min(fx.ward, dmg); fx.ward -= soaked; dmg -= soaked; if (dmg <= 0) continue; }
       if (casts.length && !(T.boltSafe && p.cls === 'mage') && rng.pct(R.spoilChance(p.s.wil, p.shield))) { casts.pop(); log.spoiled++; }
       if (reloadingNow) reloadSpoiled = true;
-      if (atZero) { dead = true; break; }
+      if (atZero && !(fx.last > 0)) { dead = true; break; }
       if (BU && rng.pct(BU.chance)) burning = BU.rounds;
       if (PO && rng.pct(PO.chance)) { if (PO.kind === 'numbing') numb = PO.rounds; else venom = PO.rounds; }
       if (PA && frozen === 0 && immune === 0 && rng.pct(PA.chance) && !(PA.will && rng.pct(R.willChance(p.s.wil)))) {
@@ -620,6 +648,7 @@ function fight(player, monsters, rng, opts = {}) {
       if (SL && rng.pct(SL.chance)) { if (slow === 0) slowActs = false; slow = SL.rounds; }
       if (p.hits - dmg <= 0 && fx.endure > 0 && !fx.endureUsed) { fx.endureUsed = true; p.hits = 1; continue; }
       p.hits -= dmg;
+      if (fx.last > 0 && p.hits < 1) p.hits = 1;
       if (fx.forge > 0) m.fx.forge = 3;
       if (m.fx.verdict > 0) m.hits -= Math.floor(dmg * T.verdict);
       if (p.hits <= 0) {
@@ -634,6 +663,7 @@ function fight(player, monsters, rng, opts = {}) {
 
     // --- End of round ---
     for (const c of casts) land(c);
+    if (fx.last > 0 && --fx.last === 0 && T.lastHeal) p.hits = Math.min(p.maxHits, p.hits + Math.floor(p.maxHits * T.lastHeal));
     if (numb > 0) numb--;
     if (slow > 0 && --slow === 0) slowActs = false;
     if (frozen === 0 && immune > 0) immune--;
