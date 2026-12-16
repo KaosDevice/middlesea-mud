@@ -14,6 +14,8 @@
 // Venom takes 1 to (2 + your level / 10) Hits at the end of each round for
 // 5 rounds; a new dose restarts it. A monster the venom kills counts as
 // your kill.
+// Black venom (rogues, level 85): double damage, 8 rounds, and monsters
+// save 10% less often (R.BLACK_VENOM, design/border-draft.md).
 // The catch and the save roll the fumble dice (as monsters' poison does);
 // the damage rolls the fight dice.
 const R = require('./combat-rules');
@@ -95,14 +97,16 @@ class UsePoison {
     if (!combat.fumbles.pct(R.PLAYER_VENOM.chance)) return;
     const ch = player.character;
     const name = combat.name(m);
-    if (combat.fumbles.pct(R.monsterSave(m.level, ch.level, t.kind === 'named'))) {
+    const black = (ch.skills || []).includes('black-venom');
+    const save = R.monsterSave(m.level, ch.level, t.kind === 'named');
+    if (combat.fumbles.pct(black ? R.blackVenomSave(save) : save)) {
       player.send(green(`${combat.name(m, true)} shrugs off your venom.`));
       return;
     }
     m.effects = m.effects || {};
     const again = Boolean(m.effects.venom);
-    m.effects.venom = { rounds: R.PLAYER_VENOM.rounds, by: player, level: ch.level || 1 };
-    player.send(green(again ? `Fresh venom gets into ${name}.` : `Your venom gets into ${name}!`));
+    m.effects.venom = { rounds: black ? R.BLACK_VENOM.rounds : R.PLAYER_VENOM.rounds, by: player, level: ch.level || 1, ...(black ? { mult: R.BLACK_VENOM.mult } : {}) };
+    player.send(green(again ? `Fresh venom gets into ${name}.` : `Your ${black ? 'black ' : ''}venom gets into ${name}!`));
   }
 
   // At the end of a round (combat.elementsTick): your venom burns in m.
@@ -111,7 +115,7 @@ class UsePoison {
     const v = m.effects && m.effects.venom;
     if (!v || v.by !== player) return false;
     const combat = this.game.combat;
-    const dmg = combat.rng.range(1, R.burnMax(v.level));
+    const dmg = combat.rng.range(1, R.burnMax(v.level)) * (v.mult || 1);
     m.hits -= dmg;
     combat.sharing.hurt(m, player, dmg);
     player.send(green(`${combat.name(m, true)} shudders as your venom burns.${player.character.numbers ? ` (${dmg})` : ''}`));

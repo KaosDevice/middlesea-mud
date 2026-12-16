@@ -36,14 +36,17 @@ const ROUNDS = {
 const SET_ON_TURN = { bless: 1, armour: 1 };
 // Words for "on me", and the moves and spells that work on you.
 const SELF_WORDS = ['self', 'me', 'myself'];
-const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal', 'second-wind', 'vanish', 'forgefire', 'shield-wall', 'ward', 'healing-circle'];
+const ON_YOU = ['mage-armour', 'blessing', 'mend', 'endure', 'kindle', 'iron-stance', 'divine-inspiration', 'evade', 'blink', 'haste', 'renewal', 'second-wind', 'vanish', 'forgefire', 'shield-wall', 'ward', 'healing-circle', 'sanctuary', 'quicken'];
 // Spells that can be cast on another player here too (the user's pick, 15
 // December 2026, "Yes, from level 5").
-const ON_FRIENDS = ['mend', 'blessing', 'renewal', 'ward'];
+const ON_FRIENDS = ['mend', 'blessing', 'renewal', 'ward', 'sanctuary'];
 // Moves for once a fight, and where the fight remembers them.
 // Others that only make sense in the middle of a fight.
-const IN_FIGHT = ['second-wind', 'vanish', 'ward', 'healing-circle'];
-const ONCE = { 'second-wind': 'windUsed', vanish: 'vanishUsed' };
+const IN_FIGHT = ['second-wind', 'vanish', 'ward', 'healing-circle', 'sanctuary', 'quicken'];
+const ONCE = { 'second-wind': 'windUsed', vanish: 'vanishUsed', quicken: 'quickenUsed', sanctuary: 'sanctUsed' };
+// What you can do on your turn under Sanctuary without ending it. Anything
+// else is an attack.
+const PEACEFUL = ['mend', 'healing-circle', 'blessing', 'renewal', 'mage-armour', 'endure', 'haste', 'cleanse', 'ward', 'sanctuary', 'second-wind', 'evade', 'blink', 'vanish'];
 // Spells a hasted player casts again on their second turn (the second
 // piece): the damage spells and Mend.
 const REPEATS = ['firebolt', 'frost-dart', 'chain-lightning', 'smite', 'thunderclap', 'mend', 'deep-frost', 'banish'];
@@ -153,17 +156,18 @@ class Skills {
     const { combat } = this;
     const skill = SKILLS[id];
     const say = (text) => { if (!quiet) player.send(text); };
+    if (ONCE[id] && f[ONCE[id]]) return player.send(`You have already used ${skill.name} in this fight.`);
     if (skill.timing === 'free') return this.free(player, f, id);
     if (id === 'quick-shot' && f.quickUsed) return player.send('You have already used Quick shot in this fight.');
     if (id === 'pinning-shot' && f.pinUsed) return player.send('You have already used Pinning shot in this fight.');
-    if (ONCE[id] && f[ONCE[id]]) return player.send(`You have already used ${skill.name} in this fight.`);
     if (id === 'second-wind' && this.unhurt(player)) return player.send('You aren\'t hurt.');
     if (id === 'vanish' && f.opening) return player.send('You are already out of sight. Strike!');
     if (id === 'hamstring' && f.target && this.hamTried(player, f.target)) return player.send(`You have already tried to hamstring ${the(f.target.name)}.`);
-    if (id === 'ward' && friend && !combat.inFight(friend)) return player.send(`${friend.character.name} isn't fighting anyone.`);
+    if ((id === 'ward' || id === 'sanctuary') && friend && !combat.inFight(friend)) return player.send(`${friend.character.name} isn't fighting anyone.`);
     if (skill.timing === 'next') {
       f.next = f.next || {};
       f.next[id] = true;
+      if (f.sanct) f.sanct.waits = false; // a new attack: no more holding back
       return say(`You ready ${/^[aeiou]/i.test(skill.name) ? 'an' : 'a'} ${skill.name.toLowerCase()}.`);
     }
     // action or long: on your turn.
@@ -460,6 +464,50 @@ class Skills {
     player.send(`You split ${this.combat.name(m)}'s armor open. (Sunder: half its armor is gone, ${ROUNDS.sunder} rounds.)`);
   }
 
+  // ---------- The level 85 skills (design/border-draft.md, section 8) ----------
+
+  // Sanctuary on a player who is fighting. "waits": they hold back their
+  // usual attack, so it isn't thrown away, until they choose to attack.
+  shelter(player) {
+    player.fight.sanct = { rounds: R.SANCTUARY.rounds, waits: true };
+    player.send(`A hush falls around you, and nothing dares to strike. (Sanctuary: ${R.SANCTUARY.rounds} rounds, or until you attack.)`);
+  }
+
+  // They attacked: the sanctuary is over.
+  leaveSanctuary(player) {
+    const f = player.fight;
+    if (!f || !f.sanct) return;
+    f.sanct = null;
+    player.send('(You attack, and the sanctuary is gone.)');
+  }
+
+  // Did this turn's move or spell count as an attack?
+  isAttack(id) {
+    return !PEACEFUL.includes(id);
+  }
+
+  // Volley: an arrow at every foe, the target first. A dropped bow ends it.
+  volley(player, t) {
+    const combat = this.combat;
+    const f = player.fight;
+    const bow = () => this.game.inventory.weapon(player.character, 'ranged');
+    const w = bow();
+    player.send('You loose an arrow at every foe you can see!');
+    const foes = [...f.foes.keys()];
+    for (const m of [t, ...foes.filter((x) => x !== t)]) {
+      if (player.fight !== f || !bow()) return;
+      if (!m || !f.foes.has(m) || !combat.monsters.has(m) || m.hits <= 0) continue;
+      combat.playerAttacks(player, m, w, f.foes.get(m), { moves: [SKILLS.volley.name] });
+    }
+  }
+
+  // Unshaken: how much better this player's Will rolls are. One holy
+  // warrior is enough; two don't add up.
+  unshaken(player) {
+    const has = (p) => (p.character.skills || []).includes('unshaken');
+    return has(player) || this.friendsOf(player).some(has) ? R.UNSHAKEN : 0;
+  }
+
   // "snare": set before a fight; kept on the character until one springs it.
   snare(player) {
     const ch = player.character;
@@ -607,10 +655,21 @@ class Skills {
     return target.send(`${player.character.name} casts Haste on you. ${line}`);
   }
 
-  // A long spell starts: a hasted player may have a second one going.
-  startCasting(f, c) {
+  // A long spell starts: a hasted player may have a second one going. With
+  // Quicken it lands at once instead.
+  startCasting(player, c) {
+    const f = player.fight;
+    const { name } = SKILLS[c.id];
+    const on = c.player ? ` on ${c.player.character.name}` : '';
+    if (f.quicken) {
+      f.quicken = false;
+      player.send(`You cast ${name}${on} in a single breath! (Quicken)`);
+      this.landCast(player, f, c);
+      return;
+    }
     if (f.casting) f.casting2 = c;
     else f.casting = c;
+    player.send(`You begin to cast ${name}${on}...`);
   }
 
   // What Cleanse ends: poison, paralysis and slow (conditions half A).
@@ -671,7 +730,9 @@ class Skills {
     if ((id === 'mark-prey' || id === 'verdict') && !t) return player.send('You need a target.');
     if (id === 'shield-wall' && !this.game.inventory.shieldBonus(ch)) return player.send('You need a shield for a shield wall.');
     this.pay(ch, skill);
+    if (id === 'quicken') f.quickenUsed = true; // once a fight, even if it misfires
     if (this.misfired(player, skill)) return undefined;
+    if (id === 'quicken') { f.quicken = true; return player.send('The words of your next spell crowd onto your tongue. (Quicken: your next long spell lands at once.)'); }
     if (id === 'iron-stance') { e.stance = ROUNDS.stance; return player.send('You plant your feet and set your guard. (Iron stance, 5 rounds.)'); }
     if (id === 'divine-inspiration') { e.inspire = ROUNDS.inspire; return player.send('Divine strength fills your arms. (Divine Inspiration, 5 rounds.)'); }
     if (id === 'kindle') return this.applySelf(player, 'kindle');
@@ -714,6 +775,7 @@ class Skills {
       player.fight.ward = { by, left: Math.max(soak, player.fight.ward ? player.fight.ward.left : 0) };
       return player.send(`A pane of hard light turns slowly around you. (Ward: soaks the next ${player.fight.ward.left} damage from blows.)`);
     }
+    if (id === 'sanctuary') return this.shelter(player);
     if (id === 'endure') {
       e.endure = ROUNDS.endure;
       e.endureUsed = false;
@@ -806,6 +868,13 @@ class Skills {
         f.vanishUsed = true;
         this.vanish(player);
         return true;
+      case 'volley': {
+        const w = this.game.inventory.weapon(ch, 'ranged');
+        if (!w || w.firearm) { player.send('You need a bow for a volley.'); return false; }
+        this.pay(ch, skill);
+        this.volley(player, t);
+        return true;
+      }
       case 'evade':
         this.pay(ch, skill);
         this.effects(player).evade = ROUNDS.evade + 1; // counted down at the end of this round
@@ -877,7 +946,9 @@ class Skills {
         return true;
       }
       case 'ward':
+      case 'sanctuary':
         if (q.player && !combat.inFight(q.player)) { player.send(`${q.player.character.name} isn't fighting any more.`); return false; }
+        if (q.id === 'sanctuary') f.sanctUsed = true; // once a fight, even if it misfires
       // falls through
       case 'mage-armour':
       case 'blessing':
@@ -900,22 +971,19 @@ class Skills {
         if (!t) return false;
         if ((q.id === 'smite' || q.id === 'banish') && band > 1) { player.send(`${cap(the(t.name))} is too far away to ${q.id}.`); return false; }
         this.pay(ch, skill);
-        this.startCasting(f, { id: q.id, target: t });
-        player.send(`You begin to cast ${skill.name}...`);
+        this.startCasting(player, { id: q.id, target: t });
         return true;
       case 'healing-circle':
         this.pay(ch, skill);
         // Who is beside you now: the foe may be dead when it lands.
-        this.startCasting(f, { id: q.id, target: null, circle: [player, ...this.friendsOf(player)] });
-        player.send(`You begin to cast ${skill.name}...`);
+        this.startCasting(player, { id: q.id, target: null, circle: [player, ...this.friendsOf(player)] });
         return true;
       case 'thunderclap':
       case 'deep-frost':
       case 'mend':
         if (q.player && !this.isHere(player, q.player)) { player.send(`${q.player.character.name} isn't here any more.`); return false; }
         this.pay(ch, skill);
-        this.startCasting(f, { id: q.id, target: null, ...(q.player ? { player: q.player } : {}) });
-        player.send(`You begin to cast ${skill.name}${q.player ? ` on ${q.player.character.name}` : ''}...`);
+        this.startCasting(player, { id: q.id, target: null, ...(q.player ? { player: q.player } : {}) });
         return true;
       default:
         return false;
@@ -1045,6 +1113,10 @@ class Skills {
       e.guard = null;
       player.send(`(${by.character.name} is no longer guarding you.)`);
       by.send(`(You are no longer guarding ${player.character.name}.)`);
+    }
+    if (player.fight && player.fight.sanct && --player.fight.sanct.rounds <= 0) {
+      player.fight.sanct = null;
+      player.send('(The sanctuary fades.)');
     }
     if (player.fight) {
       for (const m of [...player.fight.foes.keys()]) {

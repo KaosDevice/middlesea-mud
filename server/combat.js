@@ -180,6 +180,26 @@ class Combat {
     return Boolean(q) && !this.inFight(player) && q.tasksHere(player.character, player.character.room).length > 0;
   }
 
+  // Rivals (a monster's "rival:", design/border-draft.md, section 5): while
+  // one is dead, the other has a quarter fewer Hits, until the dead one is
+  // back. A fight that has already started doesn't change, so this is only
+  // settled while nobody is fighting it: when a fight starts, or on a look.
+  rivalDead(m) {
+    const { rival } = this.templates[m.template] || {};
+    return Boolean(rival) && this.slots.some((s) => s.template === rival.id && !s.instance && s.diedAt !== null);
+  }
+
+  settleRival(m) {
+    const t = this.templates[m.template] || {};
+    if (!t.rival || this.busy(m)) return;
+    const full = R.monsterStats(m.level, m.kind, m.flags.includes('huge')).maxHits;
+    const most = this.rivalDead(m) ? Math.floor(full * (1 - R.RIVAL.fewer)) : full;
+    if (m.maxHits === most) return;
+    const unhurt = m.hits >= m.maxHits;
+    m.maxHits = most;
+    m.hits = unhurt ? most : Math.min(m.hits, most);
+  }
+
   // Is anyone fighting this monster (or it them)?
   busy(m) {
     if (m.target) return true;
@@ -230,6 +250,7 @@ class Combat {
       player.fight = this.newFight();
       if (this.game.usePoison) this.game.usePoison.startFight(player); // a coat of venom put on beforehand
     }
+    this.settleRival(monster);
     const f = player.fight;
     const room = this.game.rooms[player.character.room];
     // Tunnels and narrow places have no "far".
@@ -305,6 +326,7 @@ class Combat {
     this.engage(player, m, fromHiding ? (shooting ? 1 : 0) : 2);
     player.fight.target = m;
     if (setup) setup(player.fight);
+    if (player.fight.sanct) player.fight.sanct.waits = false; // "kill": they mean to attack
     if (wasFighting) return player.send(`You turn your attention to ${the(m.name)}.`);
     if (fromHiding) {
       player.fight.opening = true;
@@ -342,6 +364,10 @@ class Combat {
   // user's wish, 27 November 2026): what it looks like, then how tough it
   // is next to you.
   describe(player, m) {
+    this.settleRival(m);
+    // What shows that its rival is dead (while it's weaker for it).
+    const { rival } = this.templates[m.template] || {};
+    const shaken = rival && m.maxHits < R.monsterStats(m.level, m.kind, m.flags.includes('huge')).maxHits ? ` ${rival.gone}` : '';
     const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
     const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
     const party = m.flags.includes('huge') && c !== 'red' && (player.character.level || 1) - m.level <= R.CONSIDER_HUGE.within;
@@ -349,7 +375,7 @@ class Combat {
     // (under 60% of your Hits), a fair-or-harder fight gets a plain warning.
     const ch = player.character;
     const hurt = c !== 'grey' && c !== 'green' && ch.hits < 0.6 * pools(ch).hits ? ' You are hurt: rest before you fight it.' : '';
-    return `${cap(m.name)}: ${m.description}\n${danger(c, cap(the(m.name)))} ${party ? R.CONSIDER_HUGE.words : R.CONSIDER[c]}.${band}${hurt}`;
+    return `${cap(m.name)}: ${m.description}${shaken}\n${danger(c, cap(the(m.name)))} ${party ? R.CONSIDER_HUGE.words : R.CONSIDER[c]}.${band}${hurt}`;
   }
 
   consider(player, word) {
@@ -499,7 +525,10 @@ class Combat {
     if (!f || !f.foes.size) return null;
     if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
     const skills = this.game.skills;
-    if (q && skills && skills.takeTurn(player, q)) return q;
+    if (q && skills && skills.takeTurn(player, q)) {
+      if (skills.isAttack(q.id)) skills.leaveSanctuary(player);
+      return q;
+    }
     if (!f.foes.size) return null;
     if (!f.target || !f.foes.has(f.target)) f.target = [...f.foes.entries()].sort((a, b) => a[1] - b[1])[0][0];
     const t = f.target;
@@ -508,6 +537,9 @@ class Combat {
     if (w && w.firearm && f.reloading) {
       f.reloadingNow = true; // a hit this round means reloading again
       player.send('You reload.');
+    } else if (f.sanct && f.sanct.waits) { // under Sanctuary: the usual attack waits
+      if (f.sanct.said !== f.rounds) player.send('You hold back, and the hush holds. ("kill" or a move ends the sanctuary.)');
+      f.sanct.said = f.rounds;
     } else if (!w) {
       f.foes.set(t, band - 1);
       player.send(band - 1 === 0 ? `You close to melee with ${fightName(t)}.` : `You close in on ${fightName(t)}.`);
@@ -592,6 +624,7 @@ class Combat {
         continue;
       }
       if (f.unseen) { player.send(`${fightName(m, true)} looks around for you.`); continue; } // Vanish
+      if (f.sanct) { player.send(`${fightName(m, true)} can't bring itself to strike you.`); continue; } // Sanctuary
       if (attackers >= R.MAX_ATTACKERS) continue;
       if (m.flags.includes('harmless')) continue; // practice dummies never hit back
       if (m.stunned) { // Shield bash, or a lightning weapon
@@ -656,13 +689,18 @@ class Combat {
     const name = cap(the(m.name));
     player.send(`${name} wails, a long, hollow sound like wind through a broken wall.`);
     const elf = /-elf$/.test(ch.ancestry || '') ? 10 : 0;
-    if (this.fumbles.pct(R.willChance(effectiveStats(ch).wil, elf))) {
+    if (this.fumbles.pct(R.willChance(effectiveStats(ch).wil, elf + this.unshaken(player)))) {
       player.send('You set your teeth and stand firm.');
       return false;
     }
     player.send(colour('red', 'Terror grips you, and you cower!'));
     this.game.toRoom(ch.room, `${ch.name} cowers from ${the(m.name)}.`, player);
     return true;
+  }
+
+  // A holy warrior's Unshaken, for every Will roll.
+  unshaken(player) {
+    return this.game.skills ? this.game.skills.unshaken(player) : 0;
   }
 
   // Damage words by how much of the target's Hits a blow took.
@@ -785,6 +823,18 @@ class Combat {
       const off = this.game.inventory.weapon(ch, 'off');
       if (off && (ch.skills || []).includes('two-weapons')) this.playerAttacks(player, t, off, 0, { offhand: true });
     }
+    // Battle rhythm: now and then one more main-hand blow, at the same foe
+    // or, if it's down, another at hand. Once a round; not after a fumble.
+    if (melee && band === 0 && (ch.skills || []).includes('battle-rhythm') && player.fight === f && !f.lose && f.rhythmRound !== f.rounds) {
+      f.rhythmRound = f.rounds;
+      const up = ([m, b]) => b === 0 && this.monsters.has(m) && m.hits > 0;
+      const same = f.foes.has(t) && up([t, f.foes.get(t)]);
+      const other = same ? t : ([...f.foes.entries()].find(up) || [])[0];
+      if (other && this.rng.pct(R.RHYTHM_PCT)) {
+        player.send('You find your rhythm, and strike again!');
+        this.playerAttacks(player, other, w, 0);
+      }
+    }
   }
 
   // One blow. Returns true if it hit. opts: mod (to hit), mult (damage),
@@ -800,6 +850,7 @@ class Combat {
     const opening = Boolean(f && f.opening) && !opts.offhand && !opts.riposte;
     if (f && !opts.offhand && !opts.riposte) f.opening = false;
     if (f) f.unseen = false; // striking gives you away (a hasted Vanish)
+    if (f && f.sanct) skills.leaveSanctuary(player);
     if (w.firearm) {
       this.game.inventory.useShot(ch);
       if (f) f.reloading = true;
@@ -1046,7 +1097,7 @@ class Combat {
         player.send(`${name}'s blow should have dropped you, but luck is with you: it misses!`);
         return undefined;
       }
-      if (!f.zeroUsed && this.rng.pct(R.willChance(effectiveStats(ch).wil, -10))) {
+      if (!f.zeroUsed && this.rng.pct(R.willChance(effectiveStats(ch).wil, -10 + this.unshaken(player)))) {
         f.zeroUsed = true;
         f.atZero = true;
         ch.hits = 0;
@@ -1067,7 +1118,7 @@ class Combat {
     // A big blow: roll Will or lose your next round. Dwarves are Steady.
     if (dmg >= Math.ceil(max / 3)) {
       const steady = ch.ancestry === 'dwarf' ? 10 : 0;
-      if (!this.rng.pct(R.willChance(effectiveStats(ch).wil, steady))) {
+      if (!this.rng.pct(R.willChance(effectiveStats(ch).wil, steady + this.unshaken(player)))) {
         f.stunned = true;
         player.send('The blow knocks you off your feet!');
       }
@@ -1081,7 +1132,7 @@ class Combat {
   // a mastercrafted item of their tier (level rounded down to 5): the
   // chance gives about 12 drops while levelling through a tier, tripled
   // for tough and named monsters. Mostly armour and jewellery, carrying
-  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50), +5 (55-60), +6 (65-70) or +7 (75-80) to one stat, three times
+  // +1 (tiers 10-15), +2 (20-30) or +3 (35-40), +4 (45-50), +5 (55-60), +6 (65-70), +7 (75-80) or +8 (85-90) to one stat, three times
   // in four one of the killer's class's main stats; now and then a weapon
   // (+1 damage, no bonus). Tier 5 items carry no bonus.
   dropChance(tier, kind) {
@@ -1092,7 +1143,7 @@ class Combat {
 
   // ownerOf: who the item is for, when a kill is shared (sharing.js).
   mastercraftedDrop(m, killer, ownerOf = () => killer) {
-    const tier = Math.min(80, Math.floor(m.level / 5) * 5);
+    const tier = Math.min(90, Math.floor(m.level / 5) * 5);
     if (tier < 5) return null;
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
     const sure = (this.templates[m.template] || {}).sureMastercrafted;
@@ -1104,7 +1155,7 @@ class Combat {
     const id = pool[this.rng.range(0, pool.length - 1)];
     const item = { t: id, q: 'mastercrafted' };
     const owner = ownerOf(item);
-    const bonus = tier >= 75 ? 7 : tier >= 65 ? 6 : tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
+    const bonus = tier >= 85 ? 8 : tier >= 75 ? 7 : tier >= 65 ? 6 : tier >= 55 ? 5 : tier >= 45 ? 4 : tier >= 35 ? 3 : tier >= 20 ? 2 : tier >= 10 ? 1 : 0;
     if (bonus && this.game.inventory.templates[id].kind === 'armour') {
       const main = CLASS_MAIN[owner && owner.character && owner.character.className];
       const stats = main && this.rng.pct(75) ? main : STATS;

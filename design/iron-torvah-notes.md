@@ -2922,4 +2922,45 @@ The user played the start zone and reported, in their words:
   Rampart, already built, stay as they are unless the user says otherwise.
 - **Approved (15 December 2026):** asked whether they approve the rewritten
   draft with all seven recommendations, the user said "Yes, approve it".
-  Nothing is built yet; half A (the rules) comes first.
+  Half A (the rules) comes first.
+- **Half A built (15 December 2026; "Build half A of levels 80 to 90").**
+- **Claude's choices in half A, for the user to see:**
+  - Battle rhythm rolls once a round, even with haste. The blow goes to
+    another foe at hand if the first one fell, and doesn't come after a
+    critical miss.
+  - Volley needs a bow, not a gun, and works with foes at hand too, even with
+    a hand weapon out. It shoots the target first, and a dropped bow ends it.
+  - Quicken can only be cast in a fight. A 2% misfire still uses it up.
+  - Sanctuary's 2 rounds are the one it's cast in and the next. Whoever is
+    under it holds back their usual attack, so it isn't thrown away: "kill", or
+    a move or spell at a foe, ends it. Foes may still walk up, but they don't
+    turn on somebody else. Venom and burning carry on.
+  - Unshaken from two holy warriors doesn't add up.
+  - A warlord's missing quarter is settled when a fight starts. As it works
+    both ways, the first one back is the weaker one until the second is back.
+  - Gear prices stay at the last two tiers', as the draft says.
+- **Measured on the game's own code** (`node sim/group-skills.js 400 --90`,
+  level 90, plain shop gear; first warlord / second, a quarter weaker):
+  - Alone: priest of Ilomadar 3 / 23%, everybody else 0-1%.
+  - Pairs: warrior and priest 74 / 93%, rogue and priest 85 / 89%; without a
+    priest 0-23 / 10-56%.
+  - Threes: without a priest 76-95 / 96-100%, with one 96-99 / 99-100%.
+  - The draft's model said 98% for warrior and priest, 70% for rogue and
+    priest, and 1-34% for pairs without a priest.
+- **The skills, without -> with** (one monster 3 above, alone, then bands):
+  - Battle rhythm 76 -> 85%; warrior and priest against a warlord 66 -> 78%.
+  - Volley: three 14 below 74 -> 97%, a pair 9 below 85 -> 90%.
+  - Sanctuary, alone, 87 -> 93% (3,000 fights). In a group it depends who it
+    shelters: rogue and priest against a warlord 77 -> 85%, warrior and priest
+    80 -> 75%, as the warrior stops hitting for those rounds. Waiting until
+    they're worse hurt doesn't help (74-78%; `--90 --play`).
+  - Black venom 88 -> 91% alone, 0 to 3 points in groups (3,000 fights).
+  - Quicken 92 -> 93% alone, up to 3 points against bands (3,000 fights).
+  - Unshaken 61 -> 62% alone; 2 to 4 points for a group against a warlord,
+    which 400 fights can't tell from chance.
+- **An old bug found, not changed (open, for the user):** a rogue's venom takes
+  nothing, and doesn't count down, while the monster is after somebody else;
+  fire-weapon burning has the same check. Put right in a scratch copy, Black
+  venom is worth up to 7 points in groups (holy warrior and rogue against a
+  warlord 26 -> 33%), and groups with a rogue win 1 to 3 points more without it.
+  It would touch every rogue and scout in a group from level 15 up.

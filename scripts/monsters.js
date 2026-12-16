@@ -142,6 +142,8 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       ...(m.burns ? [`flame attack (10% of hits: burns 1-${2 + Math.floor(m.level / 10)} a round for 3 rounds)`] : []),
       // Paralysis and slow (design/conditions-draft.md).
       ...(m.paralyses ? ['paralyses (10% of hits, Will resists: frozen 2 rounds)'] : []),
+      // Rivals (design/border-draft.md).
+      ...(m.rival ? [`a quarter fewer Hits while ${world.monsters[m.rival.id].name} is dead`] : []),
       ...(m.slows ? ['slows (10% of hits: every other round for 5 rounds)'] : []),
     ];
     const habits = [...(mixed.has(id) ? ['sometimes attacks on sight (mixed pairs)'] : []), ...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : (mixed.has(id) ? [] : ['waits to be attacked'])), ...(band.has(id) ? ['fights in a war band (the band shares the coins and experience of one room-level monster)'] : []), ...elements].join(', ');

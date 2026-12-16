@@ -6294,3 +6294,789 @@ value: 6 towers 5 moons
 keywords: charm, giant-wrought
 description:
   A small carved charm on a thong. Made by somebody with very large hands and a great deal of patience.
+
+item: t85-dagger
+name: a watch-tempered dagger
+kind: weapon
+weapon: dagger
+level: 85
+value: 5 towers
+keywords: dagger, knife, watch-tempered
+description:
+  A sharp dagger with a wrapped grip. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-sword
+name: a watch-tempered sword
+kind: weapon
+weapon: sword
+level: 85
+value: 13 towers
+keywords: sword, blade, watch-tempered
+description:
+  A straight, double-edged sword. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-axe
+name: a watch-tempered hand axe
+kind: weapon
+weapon: axe
+level: 85
+value: 9 towers 5 moons
+keywords: axe, hand axe, watch-tempered
+description:
+  A hand axe with a bearded head. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-mace
+name: a watch-tempered mace
+kind: weapon
+weapon: mace
+level: 85
+value: 11 towers 5 moons
+keywords: mace, watch-tempered
+description:
+  A flanged mace on an iron-bound haft. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-spear
+name: a watch-tempered spear
+kind: weapon
+weapon: spear
+level: 85
+value: 9 towers 5 moons
+keywords: spear, watch-tempered
+description:
+  A long ash spear with a leaf-shaped head. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-greataxe
+name: a watch-tempered greataxe
+kind: weapon
+weapon: greataxe
+level: 85
+value: 32 towers 5 moons
+keywords: greataxe, axe, watch-tempered
+description:
+  A two-handed axe with a broad, curved blade. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-maul
+name: a watch-tempered maul
+kind: weapon
+weapon: maul
+level: 85
+value: 29 towers
+keywords: maul, hammer, watch-tempered
+description:
+  A two-handed hammer with a heavy square head. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-staff
+name: a watch-tempered staff
+kind: weapon
+weapon: staff
+level: 85
+value: 1 tower 5 moons
+keywords: staff, watch-tempered
+description:
+  A tall staff shod with metal at both ends. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-bow
+name: a watch-tempered bow
+kind: weapon
+weapon: bow
+level: 85
+value: 16 towers
+keywords: bow, watch-tempered
+description:
+  A recurved bow of horn and wood, with a waxed string. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-pistol
+name: a watch-tempered pistol
+kind: weapon
+weapon: pistol
+level: 85
+value: 80 towers 5 moons
+keywords: pistol, gun, watch-tempered
+description:
+  A wheel-lock pistol with a brass-capped butt. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-arquebus
+name: a watch-tempered arquebus
+kind: weapon
+weapon: arquebus
+level: 85
+value: 129 towers
+keywords: arquebus, gun, watch-tempered
+description:
+  A long matchlock gun with a forked rest. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-blunderbuss
+name: a watch-tempered blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 85
+value: 113 towers
+keywords: blunderbuss, gun, watch-tempered
+description:
+  A short gun with a wide, flared muzzle. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-heavy-chest
+name: a watch-tempered breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 36
+level: 85
+value: 13 towers
+keywords: breastplate, plate, watch-tempered
+description:
+  A breastplate of shaped plate over a padded jack. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-heavy-legs
+name: a watch-tempered pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 22
+level: 85
+value: 6 towers 5 moons
+keywords: greaves, watch-tempered
+description:
+  Plate greaves with articulated knees. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-heavy-head
+name: a watch-tempered helm
+kind: armour
+slot: head
+weight: heavy
+armour: 13
+level: 85
+value: 3 towers
+keywords: helm, helmet, watch-tempered
+description:
+  A plate helm with a hinged visor. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-heavy-hands
+name: a watch-tempered pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 9
+level: 85
+value: 3 towers
+keywords: gauntlets, watch-tempered
+description:
+  Plate gauntlets over leather gloves. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-heavy-feet
+name: a watch-tempered pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 9
+level: 85
+value: 3 towers
+keywords: sabatons, boots, watch-tempered
+description:
+  Plated boots, heavy and loud on stone. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-medium-chest
+name: a watch-tempered mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 27
+level: 85
+value: 9 towers
+keywords: mail, shirt, watch-tempered
+description:
+  A shirt of riveted rings, heavy on the shoulders. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-medium-legs
+name: a watch-tempered pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 17
+level: 85
+value: 4 towers 5 moons
+keywords: leggings, mail, watch-tempered
+description:
+  Mail leggings laced over padded trousers. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-medium-head
+name: a watch-tempered mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 10
+level: 85
+value: 2 towers 5 moons
+keywords: coif, mail, watch-tempered
+description:
+  A hood of mail that covers neck and shoulders. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-medium-hands
+name: a watch-tempered pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 7
+level: 85
+value: 2 towers 5 moons
+keywords: mittens, mail, watch-tempered
+description:
+  Mail mittens with leather palms. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-medium-feet
+name: a watch-tempered pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 6
+level: 85
+value: 2 towers 5 moons
+keywords: boots, mail, watch-tempered
+description:
+  Leather boots with mail sewn over the tops. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-light-chest
+name: a watch-tempered leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 18
+level: 85
+value: 6 towers 5 moons
+keywords: jerkin, leather, watch-tempered
+description:
+  A jerkin of hardened leather, quiet when you move. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-light-legs
+name: a watch-tempered pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 11
+level: 85
+value: 3 towers
+keywords: breeches, leather, watch-tempered
+description:
+  Leather breeches, close-fitting and supple. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-light-head
+name: a watch-tempered leather cap
+kind: armour
+slot: head
+weight: light
+armour: 7
+level: 85
+value: 1 tower 5 moons
+keywords: cap, leather, watch-tempered
+description:
+  A close leather cap with ear flaps. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-light-hands
+name: a watch-tempered pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 5
+level: 85
+value: 1 tower 5 moons
+keywords: gloves, leather, watch-tempered
+description:
+  Thin leather gloves that keep a feel for things. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-light-feet
+name: a watch-tempered pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 5
+level: 85
+value: 1 tower 5 moons
+keywords: boots, leather, watch-tempered
+description:
+  Soft-soled leather boots. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-cloth-chest
+name: a watch-tempered robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 9
+level: 85
+value: 4 towers 5 moons
+keywords: robe, watch-tempered
+description:
+  A long robe of heavy wool, lined against the cold. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-cloth-legs
+name: a watch-tempered pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 6
+level: 85
+value: 2 towers 5 moons
+keywords: trousers, watch-tempered
+description:
+  Quilted trousers stuffed with wool. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-cloth-head
+name: a watch-tempered hood
+kind: armour
+slot: head
+weight: cloth
+armour: 3
+level: 85
+value: 1 tower
+keywords: hood, watch-tempered
+description:
+  A deep wool hood. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-cloth-hands
+name: a watch-tempered pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 85
+value: 1 tower
+keywords: gloves, wool, watch-tempered
+description:
+  Fingerless wool gloves. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-cloth-feet
+name: a watch-tempered pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 85
+value: 1 tower
+keywords: shoes, felt, watch-tempered
+description:
+  Felt shoes with leather soles. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-amulet
+name: a watch-tempered amulet
+kind: armour
+slot: neck
+armour: 0
+level: 85
+value: 6 towers 5 moons
+keywords: amulet, watch-tempered
+description:
+  An amulet on a fine chain. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-ring
+name: a watch-tempered ring
+kind: armour
+slot: finger
+armour: 0
+level: 85
+value: 6 towers 5 moons
+keywords: ring, watch-tempered
+description:
+  A heavy ring set with a small stone. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t85-charm
+name: a watch-tempered charm
+kind: armour
+slot: trinket
+armour: 0
+level: 85
+value: 6 towers 5 moons
+keywords: charm, watch-tempered
+description:
+  A small carved charm on a thong. Heated in a border watchfire, and cooled when the watch changed.
+
+item: t90-dagger
+name: an oath-lacquered dagger
+kind: weapon
+weapon: dagger
+level: 90
+value: 5 towers
+keywords: dagger, knife, oath-lacquered
+description:
+  A sharp dagger with a wrapped grip. Nine coats of black lacquer, and a promise under each.
+
+item: t90-sword
+name: an oath-lacquered sword
+kind: weapon
+weapon: sword
+level: 90
+value: 13 towers
+keywords: sword, blade, oath-lacquered
+description:
+  A straight, double-edged sword. Nine coats of black lacquer, and a promise under each.
+
+item: t90-axe
+name: an oath-lacquered hand axe
+kind: weapon
+weapon: axe
+level: 90
+value: 9 towers 5 moons
+keywords: axe, hand axe, oath-lacquered
+description:
+  A hand axe with a bearded head. Nine coats of black lacquer, and a promise under each.
+
+item: t90-mace
+name: an oath-lacquered mace
+kind: weapon
+weapon: mace
+level: 90
+value: 11 towers 5 moons
+keywords: mace, oath-lacquered
+description:
+  A flanged mace on an iron-bound haft. Nine coats of black lacquer, and a promise under each.
+
+item: t90-spear
+name: an oath-lacquered spear
+kind: weapon
+weapon: spear
+level: 90
+value: 9 towers 5 moons
+keywords: spear, oath-lacquered
+description:
+  A long ash spear with a leaf-shaped head. Nine coats of black lacquer, and a promise under each.
+
+item: t90-greataxe
+name: an oath-lacquered greataxe
+kind: weapon
+weapon: greataxe
+level: 90
+value: 32 towers 5 moons
+keywords: greataxe, axe, oath-lacquered
+description:
+  A two-handed axe with a broad, curved blade. Nine coats of black lacquer, and a promise under each.
+
+item: t90-maul
+name: an oath-lacquered maul
+kind: weapon
+weapon: maul
+level: 90
+value: 29 towers
+keywords: maul, hammer, oath-lacquered
+description:
+  A two-handed hammer with a heavy square head. Nine coats of black lacquer, and a promise under each.
+
+item: t90-staff
+name: an oath-lacquered staff
+kind: weapon
+weapon: staff
+level: 90
+value: 1 tower 5 moons
+keywords: staff, oath-lacquered
+description:
+  A tall staff shod with metal at both ends. Nine coats of black lacquer, and a promise under each.
+
+item: t90-bow
+name: an oath-lacquered bow
+kind: weapon
+weapon: bow
+level: 90
+value: 16 towers
+keywords: bow, oath-lacquered
+description:
+  A recurved bow of horn and wood, with a waxed string. Nine coats of black lacquer, and a promise under each.
+
+item: t90-pistol
+name: an oath-lacquered pistol
+kind: weapon
+weapon: pistol
+level: 90
+value: 80 towers 5 moons
+keywords: pistol, gun, oath-lacquered
+description:
+  A wheel-lock pistol with a brass-capped butt. Nine coats of black lacquer, and a promise under each.
+
+item: t90-arquebus
+name: an oath-lacquered arquebus
+kind: weapon
+weapon: arquebus
+level: 90
+value: 129 towers
+keywords: arquebus, gun, oath-lacquered
+description:
+  A long matchlock gun with a forked rest. Nine coats of black lacquer, and a promise under each.
+
+item: t90-blunderbuss
+name: an oath-lacquered blunderbuss
+kind: weapon
+weapon: blunderbuss
+level: 90
+value: 113 towers
+keywords: blunderbuss, gun, oath-lacquered
+description:
+  A short gun with a wide, flared muzzle. Nine coats of black lacquer, and a promise under each.
+
+item: t90-heavy-chest
+name: an oath-lacquered breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 38
+level: 90
+value: 13 towers
+keywords: breastplate, plate, oath-lacquered
+description:
+  A breastplate of shaped plate over a padded jack. Nine coats of black lacquer, and a promise under each.
+
+item: t90-heavy-legs
+name: an oath-lacquered pair of greaves
+kind: armour
+slot: legs
+weight: heavy
+armour: 24
+level: 90
+value: 6 towers 5 moons
+keywords: greaves, oath-lacquered
+description:
+  Plate greaves with articulated knees. Nine coats of black lacquer, and a promise under each.
+
+item: t90-heavy-head
+name: an oath-lacquered helm
+kind: armour
+slot: head
+weight: heavy
+armour: 14
+level: 90
+value: 3 towers
+keywords: helm, helmet, oath-lacquered
+description:
+  A plate helm with a hinged visor. Nine coats of black lacquer, and a promise under each.
+
+item: t90-heavy-hands
+name: an oath-lacquered pair of gauntlets
+kind: armour
+slot: hands
+weight: heavy
+armour: 9
+level: 90
+value: 3 towers
+keywords: gauntlets, oath-lacquered
+description:
+  Plate gauntlets over leather gloves. Nine coats of black lacquer, and a promise under each.
+
+item: t90-heavy-feet
+name: an oath-lacquered pair of sabatons
+kind: armour
+slot: feet
+weight: heavy
+armour: 9
+level: 90
+value: 3 towers
+keywords: sabatons, boots, oath-lacquered
+description:
+  Plated boots, heavy and loud on stone. Nine coats of black lacquer, and a promise under each.
+
+item: t90-medium-chest
+name: an oath-lacquered mail shirt
+kind: armour
+slot: chest
+weight: medium
+armour: 28
+level: 90
+value: 9 towers
+keywords: mail, shirt, oath-lacquered
+description:
+  A shirt of riveted rings, heavy on the shoulders. Nine coats of black lacquer, and a promise under each.
+
+item: t90-medium-legs
+name: an oath-lacquered pair of mail leggings
+kind: armour
+slot: legs
+weight: medium
+armour: 18
+level: 90
+value: 4 towers 5 moons
+keywords: leggings, mail, oath-lacquered
+description:
+  Mail leggings laced over padded trousers. Nine coats of black lacquer, and a promise under each.
+
+item: t90-medium-head
+name: an oath-lacquered mail coif
+kind: armour
+slot: head
+weight: medium
+armour: 11
+level: 90
+value: 2 towers 5 moons
+keywords: coif, mail, oath-lacquered
+description:
+  A hood of mail that covers neck and shoulders. Nine coats of black lacquer, and a promise under each.
+
+item: t90-medium-hands
+name: an oath-lacquered pair of mail mittens
+kind: armour
+slot: hands
+weight: medium
+armour: 7
+level: 90
+value: 2 towers 5 moons
+keywords: mittens, mail, oath-lacquered
+description:
+  Mail mittens with leather palms. Nine coats of black lacquer, and a promise under each.
+
+item: t90-medium-feet
+name: an oath-lacquered pair of mail boots
+kind: armour
+slot: feet
+weight: medium
+armour: 7
+level: 90
+value: 2 towers 5 moons
+keywords: boots, mail, oath-lacquered
+description:
+  Leather boots with mail sewn over the tops. Nine coats of black lacquer, and a promise under each.
+
+item: t90-light-chest
+name: an oath-lacquered leather jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 20
+level: 90
+value: 6 towers 5 moons
+keywords: jerkin, leather, oath-lacquered
+description:
+  A jerkin of hardened leather, quiet when you move. Nine coats of black lacquer, and a promise under each.
+
+item: t90-light-legs
+name: an oath-lacquered pair of leather breeches
+kind: armour
+slot: legs
+weight: light
+armour: 12
+level: 90
+value: 3 towers
+keywords: breeches, leather, oath-lacquered
+description:
+  Leather breeches, close-fitting and supple. Nine coats of black lacquer, and a promise under each.
+
+item: t90-light-head
+name: an oath-lacquered leather cap
+kind: armour
+slot: head
+weight: light
+armour: 7
+level: 90
+value: 1 tower 5 moons
+keywords: cap, leather, oath-lacquered
+description:
+  A close leather cap with ear flaps. Nine coats of black lacquer, and a promise under each.
+
+item: t90-light-hands
+name: an oath-lacquered pair of leather gloves
+kind: armour
+slot: hands
+weight: light
+armour: 5
+level: 90
+value: 1 tower 5 moons
+keywords: gloves, leather, oath-lacquered
+description:
+  Thin leather gloves that keep a feel for things. Nine coats of black lacquer, and a promise under each.
+
+item: t90-light-feet
+name: an oath-lacquered pair of leather boots
+kind: armour
+slot: feet
+weight: light
+armour: 5
+level: 90
+value: 1 tower 5 moons
+keywords: boots, leather, oath-lacquered
+description:
+  Soft-soled leather boots. Nine coats of black lacquer, and a promise under each.
+
+item: t90-cloth-chest
+name: an oath-lacquered robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 9
+level: 90
+value: 4 towers 5 moons
+keywords: robe, oath-lacquered
+description:
+  A long robe of heavy wool, lined against the cold. Nine coats of black lacquer, and a promise under each.
+
+item: t90-cloth-legs
+name: an oath-lacquered pair of quilted trousers
+kind: armour
+slot: legs
+weight: cloth
+armour: 6
+level: 90
+value: 2 towers 5 moons
+keywords: trousers, oath-lacquered
+description:
+  Quilted trousers stuffed with wool. Nine coats of black lacquer, and a promise under each.
+
+item: t90-cloth-head
+name: an oath-lacquered hood
+kind: armour
+slot: head
+weight: cloth
+armour: 4
+level: 90
+value: 1 tower
+keywords: hood, oath-lacquered
+description:
+  A deep wool hood. Nine coats of black lacquer, and a promise under each.
+
+item: t90-cloth-hands
+name: an oath-lacquered pair of wool gloves
+kind: armour
+slot: hands
+weight: cloth
+armour: 2
+level: 90
+value: 1 tower
+keywords: gloves, wool, oath-lacquered
+description:
+  Fingerless wool gloves. Nine coats of black lacquer, and a promise under each.
+
+item: t90-cloth-feet
+name: an oath-lacquered pair of felt shoes
+kind: armour
+slot: feet
+weight: cloth
+armour: 2
+level: 90
+value: 1 tower
+keywords: shoes, felt, oath-lacquered
+description:
+  Felt shoes with leather soles. Nine coats of black lacquer, and a promise under each.
+
+item: t90-amulet
+name: an oath-lacquered amulet
+kind: armour
+slot: neck
+armour: 0
+level: 90
+value: 6 towers 5 moons
+keywords: amulet, oath-lacquered
+description:
+  An amulet on a fine chain. Nine coats of black lacquer, and a promise under each.
+
+item: t90-ring
+name: an oath-lacquered ring
+kind: armour
+slot: finger
+armour: 0
+level: 90
+value: 6 towers 5 moons
+keywords: ring, oath-lacquered
+description:
+  A heavy ring set with a small stone. Nine coats of black lacquer, and a promise under each.
+
+item: t90-charm
+name: an oath-lacquered charm
+kind: armour
+slot: trinket
+armour: 0
+level: 90
+value: 6 towers 5 moons
+keywords: charm, oath-lacquered
+description:
+  A small carved charm on a thong. Nine coats of black lacquer, and a promise under each.

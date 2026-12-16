@@ -90,6 +90,9 @@
 //                                                  cowers and loses that turn; elves +10%;
 //                                                  design/lighthouse-undead-draft.md)
 //   dies: <words>                                 (optional; what the room sees after it dies)
+//   rival: <monster> | <words>                    (optional; while that monster is dead, this one
+//                                                  has a quarter fewer Hits, and looking at it
+//                                                  adds the words; design/border-draft.md)
 //   mastercrafted: sure                           (optional; it always drops a mastercrafted item
 //                                                  of its tier, the lighthouse's bosses)
 //   description:
@@ -356,7 +359,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, dies: null, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, dies: null, rival: null, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -445,6 +448,12 @@ function parseArea(text, file) {
         case 'greets': monster.greets = value; break;
         case 'joins': monster.joins = value; break;
         case 'dies': monster.dies = value; break;
+        case 'rival': {
+          const rv = /^([a-z0-9/-]+)\s*\|\s*(\S.*)$/.exec(value);
+          if (!rv) err(n, 'Rival must be a monster, then what shows on this one while it is dead: "rival: yaghra | His guards have gone."');
+          else monster.rival = { id: rv[1], gone: rv[2], line: n };
+          break;
+        }
         case 'wails': {
           const wl = /^every\s+(\d+)\s+rounds?$/.exec(value);
           if (!wl || Number(wl[1]) < 1) err(n, 'Write "wails: every 3 rounds".');
@@ -930,6 +939,18 @@ function buildWorld(files, startRoom) {
           errors.push({ file: areaFiles.get(p.area.id), line: s.line, msg: `Monster "${m.id}" is level ${m.level}, so a band built for level ${s.band} would be no harder than one of them. A band's level is the room's, above its members'.` });
         } else spawns.push({ monster: id, room: full, count: s.count, ...(s.mixed ? { mixed: true } : {}), ...(s.band ? { band: s.band } : {}) });
       }
+    }
+  }
+  // Rivals ("rival:"): another monster, which must have a place to come back to.
+  for (const p of parsed) {
+    if (!p.area.id) continue;
+    for (const m of p.monsters) {
+      if (!m.rival) continue;
+      const own = `${p.area.id}/${m.id}`;
+      const full = m.rival.id.includes('/') ? m.rival.id : `${p.area.id}/${m.rival.id}`;
+      const wrong = !monsters[full] ? 'isn\'t a monster' : full === own ? 'is itself' : !spawns.some((s) => s.monster === full) ? 'has no spawn line, so it never dies or comes back' : null;
+      if (wrong) errors.push({ file: areaFiles.get(p.area.id), line: m.rival.line, msg: `Monster "${m.id}" has the rival "${m.rival.id}", which ${wrong}.` });
+      else monsters[own].rival = { id: full, gone: m.rival.gone };
     }
   }
   // Patrols: every room must exist and be next to the one before it, and

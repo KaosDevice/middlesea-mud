@@ -74,6 +74,13 @@ const SKILLS = {
   'rapid-fire': { name: 'Rapid fire', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'When you shoot a bow, a 50% chance of a second arrow at another foe fighting you.' },
   'deep-frost': { name: 'Deep frost', pool: 'power', amount: 12, verb: 'deep', timing: 'long', effect: '8-22 frost damage to every foe fighting you (double against monsters weak to frost, none against those that resist it), and none of them can move closer for 2 rounds. Takes the round to cast. Without a weakness to frost, Thunderclap does about as much for less Power; this one also keeps them off.' },
   banish: { name: 'Banish', pool: 'power', amount: 10, verb: 'banish', timing: 'long', effect: '8-18 damage plus your Spirit bonus, doubled against the undead. Reaches close; takes the round to cast, but a hit can\'t spoil it. Costly: best against the undead. Against a living foe already at hand, blows with Divine Inspiration do about as well.' },
+  // The level 85 skills (design/border-draft.md, section 8; approved 15 December 2026).
+  'battle-rhythm': { name: 'Battle rhythm', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'When you attack in melee, a 20% chance each round of one more blow with your main weapon.' },
+  'black-venom': { name: 'Black venom', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'The venom you put on your weapon (Use Poison) does double damage, lasts 8 rounds instead of 5, and is shrugged off 10% less often.' },
+  volley: { name: 'Volley', pool: 'stamina', amount: 10, verb: 'volley', timing: 'action', effect: 'One arrow at every foe fighting you, near or far. Needs a bow. Takes your round. Best against two foes or more.' },
+  quicken: { name: 'Quicken', pool: 'power', amount: 8, verb: 'quicken', timing: 'free', effect: 'The next long spell you cast in this fight lands at once, before your foes can act, and can\'t be spoiled. The spell still takes your round, and its own Power. Once a fight.' },
+  sanctuary: { name: 'Sanctuary', pool: 'power', amount: 12, verb: 'sanctuary', timing: 'action', effect: 'Nothing attacks you, or a player here who is fighting, for 2 rounds (this one and the next), or until they attack: "cast sanctuary" or "cast sanctuary <name>". Whoever is under it holds back their usual attack; a move or a spell at a foe, or "kill", ends it. Healing doesn\'t. Takes your round. Once a fight.' },
+  unshaken: { name: 'Unshaken', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'You and every friend fighting beside you get +15% on Will rolls: to stay on your feet, and against wails and paralysis.' },
   // The gods' gifts.
   endure: { name: 'Endure', pool: 'power', amount: 4, verb: 'endure', timing: 'action', effect: 'For 5 rounds, a blow that would drop you to 0 leaves you at 1 Hit instead (once). Instant.' },
   kindle: { name: 'Kindle', pool: 'power', amount: 4, verb: 'kindle', timing: 'free', effect: 'Your weapon burns for 5 rounds: +1-3 fire damage on each hit (double against monsters weak to fire, none against those that resist it). Doesn\'t use your round.' },
@@ -94,37 +101,37 @@ for (const s of Object.values(SKILLS)) s.cost = s.pool ? `${s.amount} ${s.pool =
 const CLASSES = {
   warrior: {
     name: 'warrior', trainer: 'Dobran Hammerfall', caster: null, god: false,
-    skills: [[5, 'heavy-blow'], [5, 'shield-bash'], [15, 'two-weapons'], [25, 'cleave'], [35, 'iron-stance'], [45, 'challenge'], [55, 'second-wind'], [65, 'shield-wall'], [75, 'sunder']],
+    skills: [[5, 'heavy-blow'], [5, 'shield-bash'], [15, 'two-weapons'], [25, 'cleave'], [35, 'iron-stance'], [45, 'challenge'], [55, 'second-wind'], [65, 'shield-wall'], [75, 'sunder'], [85, 'battle-rhythm']],
     welcome: 'Dobran Hammerfall claps you on the shoulder hard enough to hurt. "Good! Another one for the wall. Heavy blows and a shield in their teeth: that\'s the start of it."',
     trainerDescription: 'A retired dwarf gate guard with a bad knee, a loud voice and a shield dented in a dozen places. Dobran leans on a blunted sword like a walking stick, and watches your feet more than your blade.',
   },
   rogue: {
     name: 'rogue', trainer: 'Lida Sokol', caster: null, god: false,
-    skills: [[5, 'two-weapons'], [5, 'hide'], [15, 'dirty-trick'], [15, 'use-poison'], [25, 'evade'], [35, 'precise-strike'], [45, 'deep-cut'], [55, 'vanish'], [65, 'hamstring'], [75, 'riposte']],
+    skills: [[5, 'two-weapons'], [5, 'hide'], [15, 'dirty-trick'], [15, 'use-poison'], [25, 'evade'], [35, 'precise-strike'], [45, 'deep-cut'], [55, 'vanish'], [65, 'hamstring'], [75, 'riposte'], [85, 'black-venom']],
     welcome: 'Lida Sokol looks you over like a lock worth picking. "You\'ll do. Two blades, and learn to be where nobody\'s looking."',
     trainerDescription: 'A quiet human locksmith with a jeweler\'s loupe on a cord and a ring of picks at her belt. Lida never seems surprised to see anyone, even when the door was locked.',
   },
   scout: {
     name: 'scout', trainer: 'Urza Two-Rivers', caster: null, god: false,
-    skills: [[5, 'aimed-shot'], [5, 'hide'], [15, 'two-weapons'], [25, 'quick-shot'], [25, 'use-poison'], [35, 'mark-prey'], [45, 'pinning-shot'], [55, 'steady-hand'], [65, 'snare'], [75, 'rapid-fire']],
+    skills: [[5, 'aimed-shot'], [5, 'hide'], [15, 'two-weapons'], [25, 'quick-shot'], [25, 'use-poison'], [35, 'mark-prey'], [45, 'pinning-shot'], [55, 'steady-hand'], [65, 'snare'], [75, 'rapid-fire'], [85, 'volley']],
     welcome: 'Urza Two-Rivers nods once. "The tundra will try to kill you. Shoot first, and aim. I\'ll teach you the rest when you\'ve earned it."',
     trainerDescription: 'A rangy half-orc with a weathered face and two blue lines tattooed down one cheek, one for each river of a western tribe\'s home. Urza wears tundra furs even in the city, and has a bowstring always half-restrung.',
   },
   mage: {
     name: 'mage', trainer: 'Velimir Orlov', caster: 'arcane', god: false,
-    skills: [[5, 'firebolt'], [5, 'frost-dart'], [5, 'mage-armour'], [15, 'frost-grip'], [15, 'slow'], [25, 'thunderclap'], [30, 'haste'], [35, 'blink'], [45, 'arcane-focus'], [55, 'chain-lightning'], [65, 'ward'], [75, 'deep-frost']],
+    skills: [[5, 'firebolt'], [5, 'frost-dart'], [5, 'mage-armour'], [15, 'frost-grip'], [15, 'slow'], [25, 'thunderclap'], [30, 'haste'], [35, 'blink'], [45, 'arcane-focus'], [55, 'chain-lightning'], [65, 'ward'], [75, 'deep-frost'], [85, 'quicken']],
     welcome: 'Velimir Orlov shoos two apprentices aside to shake your hand. "Fire first, then armour. The rest is practice, and paying me."',
     trainerDescription: 'A thin, harried human in a robe singed at the cuffs, with two tired apprentices and a lot to say about the price of candles. Velimir talks about magic like any other trade: with chalk, figures and a scowl.',
   },
   priest: {
     name: 'priest', trainer: 'Sister Hester', caster: 'divine', god: true,
-    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [15, 'cleanse'], [15, 'hold-person'], [25, 'smite'], [35, 'hold-monster'], [45, 'renewal'], [55, 'second-gift'], [65, 'healing-circle'], [75, 'banish']],
+    skills: [[5, 'mend'], [5, 'blessing'], [5, 'divine-inspiration'], [5, 'gift'], [15, 'cleanse'], [15, 'hold-person'], [25, 'smite'], [35, 'hold-monster'], [45, 'renewal'], [55, 'second-gift'], [65, 'healing-circle'], [75, 'banish'], [85, 'sanctuary']],
     welcome: 'Sister Hester takes both your hands. "Then you\'ll heal, and bless, and suffer with the rest of us. Go gently."',
     trainerDescription: 'A gentle human woman in plain gray robes, with tired eyes and steady hands. Sister Hester moves between the pallets without hurrying, and always knows which patient needs her next.',
   },
   'holy warrior': {
     name: 'holy warrior', trainer: 'Mirko Dalan', caster: 'holy', god: true,
-    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [25, 'cleanse'], [25, 'hold-person'], [35, 'blessing'], [45, 'guard'], [55, 'oath-strike'], [65, 'second-gift'], [75, 'divine-inspiration']],
+    skills: [[5, 'heavy-blow'], [5, 'gift'], [15, 'shield-bash'], [25, 'mend'], [25, 'cleanse'], [25, 'hold-person'], [35, 'blessing'], [45, 'guard'], [55, 'oath-strike'], [65, 'second-gift'], [75, 'divine-inspiration'], [85, 'unshaken']],
     welcome: 'Mirko Dalan rests a hand on a sword hilt. "Then swear, and mean it. A blade in one hand and your god in the other."',
     trainerDescription: 'A tall human in plain mail with the scale of Praxas worked on his breastplate and a sword worn plain and sharp. Mirko speaks as if every word were an oath, and keeps every one.',
   },
@@ -144,8 +151,8 @@ const GODS = {
 // Level 30 (Haste, the only skill there): 900 bits, the user's pick, 29
 // November 2026. Level 45: 1,800 (design/northern-sea-draft.md).
 // Level 55: 2,500 (design/deep-ice-draft.md). Level 65: 3,300 (design/below-draft.md).
-// Level 75: 4,200 (design/rampart-draft.md).
-const PRICES = { 5: 0, 15: 200, 25: 600, 30: 900, 35: 1200, 45: 1800, 55: 2500, 65: 3300, 75: 4200 };
+// Level 75: 4,200 (design/rampart-draft.md). Level 85: 5,200 (design/border-draft.md).
+const PRICES = { 5: 0, 15: 200, 25: 600, 30: 900, 35: 1200, 45: 1800, 55: 2500, 65: 3300, 75: 4200, 85: 5200 };
 
 const JOIN_LEVEL = 5;
 

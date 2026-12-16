@@ -822,3 +822,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   Gritha's and Oskel's four quests (`quest-script.js`). Nothing new in the
   engine was needed. Claude's additions while building are listed in notes
   7.13. Tests in `test/rampart.test.js`.
+- **Levels 80 to 90, half A** (15 December 2026, `design/border-draft.md`,
+  notes 7.14): the level cap is 90; gear tiers 85 (watch-tempered) and 90
+  (oath-lacquered) in the shops and as drops with +8; the level 85 skills at
+  the trainers for 52 gold towers: Battle rhythm, Black venom
+  (`use-poison.js`), Volley, Quicken (`skills.startCasting` lands the spell
+  at once), Sanctuary (kept on the fight, `fight.sanct`) and Unshaken
+  (`combat.unshaken`, in every Will roll). Rivals: a monster's "rival:" line
+  gives it a quarter fewer Hits while the other is dead
+  (`combat.settleRival`); no monster uses it until half B.
+  `sim/group-skills.js --90` measures it all on the game's own code. Tests in
+  `test/level-85.test.js`.

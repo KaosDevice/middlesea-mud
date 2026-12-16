@@ -246,8 +246,8 @@ function experienceToNext(level) {
   const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : Math.min(85, 5 + 2 * level);
   return 10 * level * kills;
 }
-// 80 since the Giant's Rampart (design/rampart-draft.md, half A).
-const LEVEL_CAP = 80;
+// 90 since the Empire's border (design/border-draft.md, half A).
+const LEVEL_CAP = 90;
 
 // Weapon skill grows by itself: half your level, up to 20 at level 40; past
 // that +1 every 3 levels (the user's pick, 15 December 2026).
@@ -308,6 +308,21 @@ const DEEP_FROST = { mult: 2, rounds: 2 };
 // Banish: double against the undead (the user: "Yes, both changes", 15
 // December 2026), and a hit can't spoil it (skills.js).
 const BANISH_UNDEAD = 2;
+// The level 85 skills (design/border-draft.md, section 8).
+// Battle rhythm: the chance, once a round, of one more main-hand blow.
+const RHYTHM_PCT = 20;
+// Black venom: how long your venom lasts, how much less often monsters save
+// against it, and its damage (the user's yes to double, 15 December 2026).
+const BLACK_VENOM = { rounds: 8, save: 10, mult: 2 };
+const blackVenomSave = (save) => Math.max(5, save - BLACK_VENOM.save);
+// Sanctuary (once a fight): nothing attacks the one under it for this many
+// rounds, the one it's cast in included, or until they attack.
+const SANCTUARY = { rounds: 2 };
+// Unshaken: better Will rolls for a holy warrior and friends in the fight.
+const UNSHAKEN = 15;
+// Rivals (a monster's "rival:"): while one is dead, the other has this
+// share of its Hits fewer (design/border-draft.md, section 5).
+const RIVAL = { fewer: 0.25 };
 // A "huge" monster (the group fights): twice the Hits, and twice the pay.
 const HUGE = 2;
 
@@ -332,4 +347,5 @@ module.exports = {
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,
   SUNDER, RIPOSTE_PCT, RAPID_FIRE_PCT, DEEP_FROST, BANISH_UNDEAD,
+  RHYTHM_PCT, BLACK_VENOM, blackVenomSave, SANCTUARY, UNSHAKEN, RIVAL,
 };

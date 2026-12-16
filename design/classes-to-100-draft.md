@@ -107,7 +107,7 @@ Raise Dexterity and Strength to 25, then Health, then Will.
 | 55 | Vanish | 10 St | Once a fight: slip into hiding mid-fight; your next blow is a strike from hiding |
 | 65 | Hamstring | 5 St | Next hit also slows the target (the mages' Slow); save. *Changed 15 December 2026: 4 rounds, one try on each foe (`below-draft.md`)* |
 | 75 | Riposte | passive | 20% chance to strike back when a blow in melee misses you |
-| 85 | Black venom | passive | Your venom lasts 8 rounds, not 5, and monsters save 10% less often |
+| 85 | Black venom | passive | Your venom lasts 8 rounds, not 5, and monsters save 10% less often. *Changed 15 December 2026: double damage too (`border-draft.md`)* |
 | 95 | Finishing blow | 10 St | Next attack does double damage to a foe under a quarter of its Hits |
 
 ### Scout: nothing reaches you unhurt

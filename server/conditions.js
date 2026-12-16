@@ -54,7 +54,7 @@ class Conditions {
     const ch = player.character;
     if (t.paralyses && !ch.paralysis && !(ch.paralysisSafe > 0) && combat.fumbles.pct(R.PARALYSIS.chance)) {
       const steady = ch.ancestry === 'dwarf' ? 10 : 0;
-      if (combat.fumbles.pct(R.willChance(effectiveStats(ch).wil, steady))) {
+      if (combat.fumbles.pct(R.willChance(effectiveStats(ch).wil, steady + combat.unshaken(player)))) {
         player.send(`A numbing chill spreads from ${the(m.name)}'s blow, but you shake it off.`);
       } else {
         ch.paralysis = { rounds: R.PARALYSIS.rounds, from: the(m.name) };
