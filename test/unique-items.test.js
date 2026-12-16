@@ -23,6 +23,7 @@ const UNIQUE = [
   'border/gate-eaters-cleaver', 'border/pantry-key', 'border/patient-bow', 'border/ruus-post-belt', 'border/second-tongue', 'border/sorais-brush-case',
   'deep-ice/grushas-goggles', 'deep-ice/overseers-rod', 'deep-ice/runas-rope-belt', 'deep-ice/tholes-black-staff',
   'fallen-coast/brass-lens', 'fallen-coast/coral-trident', 'fallen-coast/storm-blade', 'fallen-coast/tooth-necklace',
+  'last-door/first-singers-mace', 'last-door/hammer-from-the-songs', 'last-door/matejs-lucky-pick', 'last-door/skippers-ring', 'last-door/stewards-staff', 'last-door/zofkas-shawl',
   'near-tundra/ivory-charm', 'near-tundra/spirit-post-charm',
   'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',
   'old-mines/engineers-gloves', 'old-mines/foremans-ring', 'old-mines/war-cleaver',
@@ -54,7 +55,7 @@ function world(dataDir = tempDir()) {
   return { ...made, inv, fumbles, join, dataDir };
 }
 
-test('the 38 named items are unique, and nothing else is', () => {
+test('the 44 named items are unique, and nothing else is', () => {
   const t = world().inv.templates;
   assert.deepEqual(Object.keys(t).filter((id) => t[id].unique).sort(), UNIQUE);
 });

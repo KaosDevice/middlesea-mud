@@ -3120,3 +3120,49 @@ The user played the start zone and reported, in their words:
   fight) about 88. A mage using Thunderclap wins 98% without Skyfall and 99%
   with it. Skyfall is only clearly better against foes weak to fire. Built as
   approved; nothing changed.
+- **Half B built** (15 December 2026; the user: "build part B"). Claude's
+  additions while building, for the user to see or change:
+  - The full room texts, grown from the draft's one-line descriptions, and the
+    descriptions of the six rare items.
+  - Matej and Lenka can be talked to in the Doorway once their stories are
+    finished. What everybody says and how they look afterward.
+  - Why the families are still in the Doorway after the ending: a few people are
+    too sick for a sled, and nobody is leaving before they do.
+  - What you see if you fight the gull or Hessik (the draft had no words for
+    those two), and what Tessik says on the way in and out.
+  - Zofka and Jarek talk about what happened to them before their stories are on
+    offer; the draft has the stories come in order.
+  - "says Marta" and the like around the approved words, and the journal lines,
+    which give the quiet way to each step.
+  - Values of the rare items: the three weapons 100 gold towers each, the pick
+    48, the shawl and the ring 50. Any class can wear those three. The shawl and
+    the ring are item level 100, so they can't be worn before 100.
+  - Both wardens must fall if you fight for the Guest Hall.
+  - After the Listener, going straight back through the Guest Hall gets you
+    attacked by the wardens; the journal gives the quiet way round.
+  - Small engine pieces: a person can have other words for "nothing today" once
+    a quest is finished, and can stand somewhere else after one (Anezka).
+- **Walked in the browser** (15 December 2026, desktop size, a throwaway level
+  100 warrior): both ways in and the way home, all three stories from start to
+  finish by reading, sneaking and praying, the rewards worn, the changed rooms
+  and people, the map and the help. The copied drunk was fought and killed for
+  the daily. The wardens attacked once, and were removed with a GM command. No
+  other band, Hessik or either boss was fought there: those are covered by tests
+  and the measurements below.
+- **The region's own monsters, measured on the game's code** (1,000 fights a
+  line, plain shop gear, buffs up, with a scratch copy of
+  `sim/group-skills.js`; weaknesses count, and differences of 2 or 3 points can
+  be chance):
+  - One ordinary monster, alone: 97-100% for every class, at 95 (monsters
+    92-96) and at 100 (96-98).
+  - Bands at 95: footpads 92-100%; gate guards 94-100%, rogue 84%, mage 76%;
+    watchmen 90-99%, scout 83%, mage 73%. At 100 every band is 95-100%.
+  - Growling bear at 95: 95-99%, mage 77%, scout 70%. Herring gull at 100:
+    97-99%, scout 78%, mage 75%. Hessik at 100: priest 99%, warrior 87%, rogue
+    85%, holy warrior 84%, scout 35%, mage 1%.
+  - The King / Sessarine, all level 100: alone, priest 11 / 13%, everybody else
+    0%; warrior and priest 68 / 70%; rogue and priest 91 / 91%; holy warrior and
+    rogue 33 / 33%; warrior and mage 43 / 5%; scout and mage 19 / 0%; warrior
+    and scout 9 / 7%; warrior, mage and scout 97 / 76%; the other threes
+    96-100%. The King is easier for a group with a mage, because he's weak to
+    lightning, which is what mages mostly cast.

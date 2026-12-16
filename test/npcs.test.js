@@ -46,7 +46,7 @@ function whereAll() {
 
 test('every NPC has a description, and "look" and "examine" show it where they stand', () => {
   const npcs = allNpcs();
-  assert.equal(npcs.length, 49, '5 mentors, 31 quest people (Benka, Tamo, Ruu and Sorai on the Empire\'s border; Ruta at the docks, Gritha and Oskel on the Giant\'s Rampart; Tessik, Issa and Ilse below the engine; Runa and Grusha for the deep ice; Halka, Sanna and Dov for the northern sea; Dorn and Rusk in the beast wastes; Karl at the inn; Brakka and Petr at the docks), 8 shopkeepers (Vesna the poisoner), 6 trainers; Urza once');
+  assert.equal(npcs.length, 56, '5 mentors, 38 quest people (Marta, Matej, Zofka, Lenka, Jarek, Anezka and the Listener behind the Last Door; Benka, Tamo, Ruu and Sorai on the Empire\'s border; Ruta at the docks, Gritha and Oskel on the Giant\'s Rampart; Tessik, Issa and Ilse below the engine; Runa and Grusha for the deep ice; Halka, Sanna and Dov for the northern sea; Dorn and Rusk in the beast wastes; Karl at the inn; Brakka and Petr at the docks), 8 shopkeepers (Vesna the poisoner), 6 trainers; Urza once');
   for (const n of npcs) assert.ok(n.description && n.description.length > 40, `${n.name} has a description`);
   for (const spot of whereAll()) {
     const g = game({ inZone: spot.zone });

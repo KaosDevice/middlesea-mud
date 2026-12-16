@@ -44,6 +44,11 @@ description:
   You sit in the basket and pull the rope twice. Nothing happens for long
   enough to think about the knots. Then you go up in jerks, in the dark,
   and somebody is counting above you. Grusha puts the shelf back.
+journey: door
+to: last-door/doorway
+description:
+  Tessik puts down his cup and walks you along to the Last Door himself.
+  He opens it just wide enough for you, and locks it again behind you.
 
 room: scratched-door
 name: The Scratched Door

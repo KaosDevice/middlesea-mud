@@ -1,0 +1,598 @@
+# Behind the Last Door, levels 90 to 100: a copy of our world, built by an
+# animal that has only ever heard it, and the cult that keeps people there.
+# Claude's draft, approved by the user on 15 December 2026
+# (design/last-door-draft.md). Reached by "travel door" from Dockside, or
+# from the Wardens' Post below the engine; "travel docks" from the Doorway
+# goes home. The room called the Last Door, below the engine, stays shut.
+# The Doorway is the campsite; the Root is the menhir, three rooms away, and
+# nothing lives there. Nothing that attacks on sight is in, or next to,
+# either of them. Pairs are 9 levels below the room, threes 14 below. 20 of
+# the 25 rooms can be reached without meeting a band.
+# The copy only has what makes a noise: no heat, no cold, no smells.
+
+area: last-door
+name: Behind the Last Door
+
+# ---------- The copied wilds (levels 91-95) ----------
+
+room: doorway
+name: The Doorway
+light: normal
+terrain: indoors
+rest: campsite
+exits: north=quiet-fields, east=west-road, south=stream
+description:
+  The frame of the Last Door is as deep as a street. The families of the
+  missing have put their tents up in it, with their backs to the locked
+  side. There's a cooking fire, a line of washing and a heap of sleds. The
+  other end of the frame is open, and there's a country out there, lit by
+  lamps on poles.
+journey: docks
+to: west-square/dockside
+description:
+  Tessik opens the Last Door, looks at you hard, and lets you by. Grusha
+  works the basket. A sled takes you over the ice to Jarek Holub's boat,
+  which still smells of wet dog, and the boat takes you home.
+
+room: quiet-fields
+name: The Quiet Fields
+light: dim
+terrain: wild
+exits: east=bear-wood, south=doorway
+description:
+  White fields run off into the dark on both sides of a row of lamps. The
+  snow crunches when you step on it, and it isn't cold. There are no
+  tracks in it, because tracks don't make a noise. Yours fill in behind
+  you.
+
+room: bear-wood
+name: The Bear Wood
+light: dim
+terrain: wild
+exits: east=root, south=west-road, west=quiet-fields
+description:
+  The trees creak as trees do in a wind, and there's no wind. They have
+  trunks and branches and no leaves or bark, and some of them don't reach
+  the ground. Between the trunks to the east you can see black stone.
+
+room: root
+name: The Root
+light: dim
+terrain: wild
+menhir: yes
+exits: east=forge, west=bear-wood
+description:
+  This is the lower end of the same great stone that comes down through
+  the halls above. It's black, rough and cold, and after the fields it's a
+  relief to put your hand on something cold. The copied city wall stops
+  short of it, and you can walk round the end.
+
+room: west-road
+name: The West Road
+light: normal
+terrain: wild
+exits: north=bear-wood, east=west-gate, south=snowfield, west=doorway
+description:
+  A road with cart ruts in it runs east to a city wall. You can hear a
+  cart on it, wheels and harness and a man talking to his horse. The sound
+  goes right past you. There isn't a cart.
+
+room: stream
+name: The Stream
+light: dim
+terrain: wild
+exits: north=doorway, east=snowfield
+description:
+  Running water, by the sound of it. It's a trough of small stones, being
+  tipped from one end to the other and back again. The families tried to
+  fill a kettle here on their first day. Now they bring their water down with them.
+
+room: snowfield
+name: The Snowfield
+light: dim
+terrain: wild
+exits: north=west-road, east=mine-mouth, west=stream
+description:
+  Open ground, with a few boulders about the right size to hide behind.
+  This is where travelers get robbed. The thing that made this place has
+  heard a lot of travelers being robbed.
+
+room: mine-mouth
+name: The Mine Mouth
+light: normal
+terrain: wild
+exits: north=west-gate, east=inn, west=snowfield
+questdone: the-night-shift | A miner's cap hangs on a nail inside. | There's a nail inside, with nothing on it.
+description:
+  A way into a hill, propped with real timber. Somebody has been made to
+  dig here, and to fill it in again. The shovels are leaning by the
+  entrance, worn bright. A miner's cap hangs on a nail inside. A track
+  goes round the bottom of the city wall to the back door of an inn.
+
+room: west-gate
+name: The West Gate
+light: normal
+terrain: city
+exits: east=west-square, south=mine-mouth, west=west-road
+description:
+  It's the city's own gate, with a very good creak. The towers on each
+  side are flat, like a painted wall, and from the side you can see the
+  poles holding them up. People do talk about the towers. They don't often
+  say that they're round.
+
+# ---------- The copied city (levels 94-98) ----------
+
+room: west-square
+name: West Square
+light: normal
+terrain: city
+exits: north=forge, east=long-street, south=inn, west=west-gate
+description:
+  It's market day, by the noise: people, carts, a fiddle, somebody calling
+  hot pies. It's as loud as you remember, and the square is empty. The
+  well is only a ring of stones on the ground. It has an excellent bucket.
+
+room: forge
+name: The Forge
+light: normal
+terrain: city
+exits: east=temple, south=west-square, west=root
+questdone: the-night-shift | Hammers ring on three sides of you. | One hammer is ringing, all by itself.
+description:
+  Hammers ring on three sides of you. There's an anvil, and bellows that
+  wheeze, and no fire. Nothing in here is even warm. Hammers lie in a row
+  along the far wall, small ones, for people.
+
+room: temple
+name: The Temple
+light: normal
+terrain: indoors
+exits: east=little-house, south=long-street, west=forge
+description:
+  The singing is beautiful. It fills the place up to the roof. There are
+  candles that spit and don't burn, and the altar is a box. Nobody has
+  ever described an altar out loud.
+
+room: little-house
+name: The Little House
+light: normal
+terrain: indoors
+exits: east=choir-loft, south=market, west=temple
+questdone: a-place-at-the-table | The table is laid for a family. | The chairs have been pushed back, and nobody has sat in them since.
+description:
+  One room, with a real table in it and four real chairs. Somebody has
+  tried hard to make it nice. There's a rag rug, and a jug with paper
+  flowers. The table is laid for a family. There's a bolt on the front
+  door, and it's on the outside.
+
+room: long-street
+name: Long Street
+light: normal
+terrain: city
+exits: north=temple, east=market, west=west-square
+description:
+  There are doors all the way along both sides. They bang. Behind them
+  people laugh, and quarrel, and call each other in to supper. You try a
+  few of the handles. The doors don't open. They're only doors.
+
+room: market
+name: The Market
+light: normal
+terrain: city
+exits: north=little-house, east=dockside, west=long-street
+description:
+  Rows of stalls with nothing on them, and a great deal of shouting about
+  the price. Coins clink all around you. Anybody who knows this market
+  would tell you that the shouting is about right.
+
+room: inn
+name: The Inn
+light: normal
+terrain: indoors
+exits: north=west-square, east=back-lane, west=mine-mouth
+questdone: the-night-shift | One of the tables has been stood on a good deal. | One of the tables has boot marks on it, and nobody has to stand on it now.
+description:
+  It's the Pig and Shield, at its loudest. Mugs bang and benches scrape.
+  There's no smell of beer at all, and that's how you can tell. One of the
+  tables has been stood on a good deal.
+
+room: back-lane
+name: The Back Lane
+light: dim
+terrain: city
+exits: east=sick-house, west=inn
+description:
+  The lane behind the inn, where the inn's noise goes after closing.
+  There are barrels to fall over. Some of them have been fallen over so
+  often that they're in pieces. Lamplight shows round the edges of a barn
+  door to the east.
+
+room: sick-house
+name: The Sick House
+light: normal
+terrain: indoors
+exits: east=herring-girl, west=back-lane
+questdone: everybody-home | It has real people in it, lying on sacks. | The sacks are still here, and nobody is lying on them.
+description:
+  This is a copied barn. It has real people in it, lying on sacks.
+  Somebody has stuffed the cracks with rags to keep the noise out, and
+  scrubbed the floor, and lined up every pot and bowl in order of size.
+
+# ---------- The cult's end (levels 97-100) ----------
+
+room: dockside
+name: Dockside
+light: normal
+terrain: city
+exits: north=choir-loft, east=guest-hall, south=herring-girl, west=market
+description:
+  Gulls, ropes and water, and a quay that stops at a floor of gravel. Nets
+  are hung along it to dry. They aren't fishing nets. They're too big, and
+  somebody has sewn rags round the weights so they don't rattle.
+
+room: herring-girl
+name: The Herring Girl
+light: normal
+terrain: city
+exits: north=dockside, east=kings-hall, west=sick-house
+questdone: everybody-home | Ropes run up through the pulleys and down again, and they aren't tied to anything. | The ropes are tied off, every one, and nobody is hauling on them.
+description:
+  Half a fishing boat stands on the gravel. It has the half with the
+  pulleys. Ropes run up through the pulleys and down again, and they
+  aren't tied to anything. There's a good strong mast, streaked with white
+  by a very large bird.
+
+room: kings-hall
+name: The King's Hall
+light: normal
+terrain: indoors
+exits: north=guest-hall, west=herring-girl
+description:
+  A hall as big as the songs say it is, with a throne to match. The steps
+  up to the throne come as high as your waist. Every song about the hall
+  mentions the gold, so everything is yellow.
+
+room: guest-hall
+name: The Guest Hall
+light: normal
+terrain: indoors
+exits: north=stewards-house, east=listeners-room, south=kings-hall, west=dockside
+questdone: everybody-home | Each bed has been slept in. | The bolt is drawn, the door is open, and the beds are empty.
+description:
+  A long room with a bed for each guest, and a bolt on the outside of the
+  door. The blankets are clean and there aren't enough of them. Each bed
+  has been slept in. Scraps of bread are hidden under some of the pillows.
+
+room: choir-loft
+name: The Choir Loft
+light: dim
+terrain: indoors
+exits: east=stewards-house, south=dockside, west=little-house
+description:
+  Tiers of stone benches go up into the dark, worn smooth by coils. There's
+  room for hundreds. Most of the choir died a long time ago, and their
+  robes are folded on the benches where they used to lie.
+
+room: stewards-house
+name: The Steward's House
+light: normal
+terrain: indoors
+exits: south=guest-hall, southeast=listeners-room, west=choir-loft
+description:
+  Warm, well lit, and stocked with everything the guests haven't got:
+  hams, blankets, candles, coal, and a shelf of other people's boots.
+  There's a real fire in a real grate. It's the only one in the city.
+
+room: listeners-room
+name: The Listener's Room
+light: dim
+terrain: indoors
+exits: west=guest-hall, northwest=stewards-house
+description:
+  A hollow as big as the harbor, with a smooth floor that slopes down to
+  the middle. Something gray fills most of it. The noise of the city
+  doesn't come in here. You can hear your own boots, and slow breathing,
+  and somebody singing a long way off.
+
+# ---------- Monsters ----------
+# The cult are Serpents and don't like cold, as below the engine.
+
+monster: wrong-wolf
+name: a wrong wolf
+level: 92
+flags: animal
+weak: fire
+keywords: wolf, wrong
+spawn: quiet-fields
+description:
+  The howl is right. The rest is a guess. It's the size of a cow, and it
+  has hooves.
+
+monster: growling-bear
+name: a growling bear
+level: 88
+kind: tough
+flags: animal
+weak: fire
+keywords: bear, growling
+spawn: bear-wood
+description:
+  A great brown heap that growls all the time, breathing in and breathing
+  out. It has claws. People do mention the claws.
+
+monster: copied-footpad
+name: a copied footpad
+level: 85
+attacks: weapon
+flags: aggressive
+weak: lightning
+keywords: footpad, copied, robber
+spawn: snowfield x2 band 94
+description:
+  A man in a hood, with nothing in the hood. "Your money or your life," he
+  says. He doesn't know what money is.
+
+monster: copied-foreman
+name: a copied foreman
+level: 93
+attacks: weapon
+weak: lightning
+keywords: foreman, copied
+spawn: mine-mouth
+description:
+  A stout figure with a hard hat and a mouth. It shouts the things foremen
+  shout, whether or not anybody is working.
+
+monster: copied-gate-guard
+name: a copied gate guard
+level: 82
+attacks: weapon
+flags: aggressive
+weak: lightning
+keywords: guard, gate-guard, copied
+spawn: west-gate x3 band 96
+description:
+  A helmet, a spear and a cough. "Who goes there?" it says, and doesn't
+  wait to hear.
+
+monster: copied-smith
+name: a copied smith
+level: 94
+attacks: weapon
+resists: fire
+keywords: smith, copied
+spawn: forge
+description:
+  Two big arms and a hammer on a block of a body. It never misses the
+  anvil, and there's never anything on it.
+
+monster: copied-singer
+name: a copied singer
+level: 96
+weak: lightning
+keywords: singer, copied, robe
+spawn: temple
+description:
+  A tall robe with a fine voice. Under the robe there's only more robe.
+
+monster: copied-innkeeper
+name: a copied innkeeper
+level: 95
+weak: fire
+keywords: innkeeper, copied
+spawn: inn
+description:
+  It has Karl's voice. Karl is a broad man, and somebody must have said so,
+  because this one is as wide as the bar.
+
+monster: copied-drunk
+name: a copied drunk
+level: 96
+weak: fire
+keywords: drunk, copied, coat
+spawn: back-lane
+description:
+  A coat that falls over things. It knows one song and half of another.
+
+monster: copied-watchman
+name: a copied watchman
+level: 88
+attacks: weapon
+flags: aggressive
+weak: lightning
+keywords: watchman, copied
+spawn: long-street x2 band 97
+description:
+  A cloak, a rattle and a pair of heavy boots. The boots are excellent.
+
+monster: cult-housekeeper
+name: a cult housekeeper
+level: 97
+weak: frost
+keywords: housekeeper, serpent, cult
+spawn: little-house
+description:
+  A Serpent in an apron, with a ring of keys. She keeps the family's house
+  clean, and she keeps the family in it.
+
+monster: copied-haggler
+name: a copied haggler
+level: 98
+flags: aggressive
+weak: lightning
+keywords: haggler, copied
+spawn: market
+description:
+  All elbows and shouting. It gets hold of your sleeve and tells you
+  you're robbing it.
+
+monster: cult-catcher
+name: a cult catcher
+level: 84
+attacks: weapon
+flags: aggressive
+weak: frost
+keywords: catcher, serpent, cult
+spawn: dockside x3 band 98
+description:
+  A Serpent with a net over one shoulder and cork on its scales to keep it
+  quiet. It brings back people who try to leave.
+
+monster: herring-gull
+name: a herring gull
+level: 92
+kind: tough
+flags: animal
+weak: fire
+keywords: gull, herring
+spawn: herring-girl
+description:
+  A gull the size of a rowboat, with a voice to match. It wants your lunch.
+  They always sounded as if they were bigger.
+
+monster: cult-warden
+name: a cult warden
+level: 90
+attacks: weapon
+flags: aggressive
+weak: frost
+keywords: warden, serpent, cult
+spawn: guest-hall x2 band 99
+description:
+  A Serpent in a clean gray robe, with a club. It calls the prisoners
+  "guests" and looks at the beds, not at them.
+
+monster: hessik
+name: Hessik the Steward
+level: 90
+kind: named
+attacks: weapon
+weak: frost
+keywords: hessik, steward, serpent
+loot: stewards-staff 50%
+spawn: stewards-house
+description:
+  A sleek old Serpent in a good wool coat that belonged to a sailor. He has
+  had a long and comfortable life, and he plans to go on having it.
+
+monster: song-king
+name: the King from the Songs
+level: 100
+kind: named
+attacks: weapon
+flags: huge
+hits: 2912
+weak: lightning
+keywords: king, borz, songs
+loot: hammer-from-the-songs 50%
+spawn: kings-hall
+description:
+  King Borz, as the taverns sing him: as tall as a house, with an iron
+  beard and a hammer that breaks mountains. You've met people who have met
+  the king. He's about your height.
+
+monster: sessarine
+name: Sessarine, the First Singer
+level: 100
+kind: named
+attacks: weapon
+flags: huge
+hits: 2912
+weak: frost
+keywords: sessarine, singer, serpent
+loot: first-singers-mace 50%
+spawn: choir-loft
+description:
+  An enormous Serpent, white with age. She led the choir that called the
+  Listener. She has been singing to it ever since, and it has never once
+  told her it's a god.
+
+# ---------- Items ----------
+
+item: stewards-staff
+name: the steward's staff
+kind: weapon
+weapon: staff
+level: 100
+quality: rare
+unique: yes
+effect: fire
+value: 100 towers
+keywords: staff, steward
+description:
+  A tall polished staff of office with a brass knob. The knob is hot. He
+  warmed his hands on it while the guests asked him for blankets.
+
+item: hammer-from-the-songs
+name: the hammer from the songs
+kind: weapon
+weapon: maul
+level: 100
+quality: rare
+unique: yes
+effect: lightning
+value: 100 towers
+keywords: hammer, maul, songs
+description:
+  It's far too big, and it weighs about what a hammer should. The songs
+  say that it thunders when it lands, so it does.
+
+item: first-singers-mace
+name: the First Singer's mace
+kind: weapon
+weapon: mace
+level: 100
+quality: rare
+unique: yes
+effect: frost
+value: 100 towers
+keywords: mace, singer
+description:
+  A white stone mace, carried at the front of the choir when there was a
+  choir. The cold of it goes up your arm. She can't have liked holding it.
+
+item: matejs-lucky-pick
+name: Matej's lucky pick
+kind: armour
+slot: trinket
+armour: 0
+level: 95
+quality: rare
+unique: yes
+bonus: str +9
+value: 48 towers
+keywords: pick, lucky
+description:
+  The head of a miner's pick, worn down small enough to go in a pocket.
+  It's from his first job. He says it's lucky, and he did get home.
+
+item: zofkas-shawl
+name: Zofka's shawl
+kind: armour
+slot: back
+weight: cloth
+armour: 0
+level: 100
+quality: rare
+unique: yes
+bonus: spi +9
+value: 50 towers
+keywords: shawl, cloak
+description:
+  A thick gray shawl, knitted by somebody who doesn't hold with gaps. One
+  corner has been chewed by a child, some years ago.
+
+item: skippers-ring
+name: the skipper's ring
+kind: armour
+slot: finger
+armour: 0
+level: 100
+quality: rare
+unique: yes
+bonus: hea +9
+value: 50 towers
+keywords: ring, skipper
+description:
+  A plain iron ring, worn thin at the back where he turns it with his
+  thumb. A herring is scratched on the inside.

@@ -391,6 +391,14 @@ description:
   bows. Six days west and south, the coast gets up on its hind legs. First
   there are mountains. Then there are walls between the mountains. Ruta
   won't tie up. You jump.
+journey: door
+to: last-door/doorway
+description:
+  Jarek Holub's boat smells of herring and wet dog. There's no dog. He
+  takes you north through the ice as far as it lets him, and a sled takes
+  you the rest. Grusha works the basket. At the bottom Tessik is waiting
+  with his keys. He opens the Last Door just wide enough for you, and
+  locks it again behind you.
 
 room: ice-devils-horn
 name: The Ice Devil's Horn

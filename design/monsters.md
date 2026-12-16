@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-187 monsters in 14 areas.
+205 monsters in 15 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -141,6 +141,29 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a young wolf | `grey/young-wolf` | 3 | weak | 14 | 2-6 | 11 / 10 | animal (no coins) | The Campfire | none | none | 30 | - |
 | the gatekeeper | `grey/gatekeeper` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot), fights with a weapon | The Edge of the Wilds | none | none | 40 | - |
 | a shape in the fog | `grey/shape` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot), a spirit (nothing to hurt) | The Fog's Edge | none | none | 40 | - |
+
+## Behind the Last Door (`areas/last-door.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a copied gate guard | `last-door/copied-gate-guard` | 82 | ordinary | 344 | 42-65 | 90 / 89 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to lightning, fights with a weapon | The West Gate x3 war band (room level 96) | none | 8 silver moons, 2 copper bits to 2 gold towers, 4 silver moons, 6 copper bits | 820 | - |
+| a cult catcher | `last-door/cult-catcher` | 84 | ordinary | 352 | 43-67 | 92 / 91 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to frost, fights with a weapon | Dockside x3 war band (room level 98) | none | 8 silver moons, 4 copper bits to 2 gold towers, 5 silver moons, 2 copper bits | 840 | - |
+| a copied footpad | `last-door/copied-footpad` | 85 | ordinary | 356 | 43-67 | 93 / 92 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to lightning, fights with a weapon | The Snowfield x2 war band (room level 94) | none | 8 silver moons, 5 copper bits to 2 gold towers, 5 silver moons, 5 copper bits | 850 | - |
+| a copied watchman | `last-door/copied-watchman` | 88 | ordinary | 368 | 45-70 | 96 / 95 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to lightning, fights with a weapon | Long Street x2 war band (room level 97) | none | 8 silver moons, 8 copper bits to 2 gold towers, 6 silver moons, 4 copper bits | 880 | - |
+| a growling bear | `last-door/growling-bear` | 88 | tough | 736 | 56-87 | 96 / 95 | animal (no coins), weak to fire | The Bear Wood | none | none | 1760 | - |
+| a cult warden | `last-door/cult-warden` | 90 | ordinary | 376 | 46-71 | 98 / 97 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to frost, fights with a weapon | The Guest Hall x2 war band (room level 99) | none | 9 silver moons to 2 gold towers, 7 silver moons | 900 | Everybody Home |
+| Hessik the Steward | `last-door/hessik` | 90 | named | 1128 | 69-106 | 98 / 97 | waits to be attacked, weak to frost, fights with a weapon | The Steward's House | the steward's staff 50% | 4 gold towers, 5 silver moons to 13 gold towers, 5 silver moons | 4500 | Everybody Home |
+| a herring gull | `last-door/herring-gull` | 92 | tough | 768 | 58-91 | 100 / 99 | animal (no coins), weak to fire | The Herring Girl | none | none | 1840 | Everybody Home |
+| a wrong wolf | `last-door/wrong-wolf` | 92 | ordinary | 384 | 47-73 | 100 / 99 | animal (no coins), weak to fire | The Quiet Fields | none | none | 920 | Wrong Wolves |
+| a copied foreman | `last-door/copied-foreman` | 93 | ordinary | 388 | 47-73 | 101 / 100 | waits to be attacked, weak to lightning, fights with a weapon | The Mine Mouth | none | 9 silver moons, 3 copper bits to 2 gold towers, 7 silver moons, 9 copper bits | 930 | The Night Shift |
+| a copied smith | `last-door/copied-smith` | 94 | ordinary | 392 | 48-74 | 102 / 101 | waits to be attacked, resists fire, fights with a weapon | The Forge | none | 9 silver moons, 4 copper bits to 2 gold towers, 8 silver moons, 2 copper bits | 940 | The Night Shift |
+| a copied innkeeper | `last-door/copied-innkeeper` | 95 | ordinary | 396 | 48-75 | 103 / 102 | waits to be attacked, weak to fire | The Inn | none | 9 silver moons, 5 copper bits to 2 gold towers, 8 silver moons, 5 copper bits | 950 | The Night Shift |
+| a copied drunk | `last-door/copied-drunk` | 96 | ordinary | 400 | 49-76 | 104 / 103 | waits to be attacked, weak to fire | The Back Lane | none | 9 silver moons, 6 copper bits to 2 gold towers, 8 silver moons, 8 copper bits | 960 | Closing Time |
+| a copied singer | `last-door/copied-singer` | 96 | ordinary | 400 | 49-76 | 104 / 103 | waits to be attacked, weak to lightning | The Temple | none | 9 silver moons, 6 copper bits to 2 gold towers, 8 silver moons, 8 copper bits | 960 | A Place at the Table |
+| a cult housekeeper | `last-door/cult-housekeeper` | 97 | ordinary | 404 | 49-76 | 105 / 104 | waits to be attacked, weak to frost | The Little House | none | 9 silver moons, 7 copper bits to 2 gold towers, 9 silver moons, 1 copper bit | 970 | A Place at the Table |
+| a copied haggler | `last-door/copied-haggler` | 98 | ordinary | 408 | 50-77 | 106 / 105 | attacks on sight, weak to lightning | The Market | none | 9 silver moons, 8 copper bits to 2 gold towers, 9 silver moons, 4 copper bits | 980 | A Place at the Table |
+| Sessarine, the First Singer | `last-door/sessarine` | 100 | named | 2912 | 76-118 | 108 / 107 | huge (a group fight: at least twice the Hits, and twice the pay), weak to frost, fights with a weapon | The Choir Loft | the First Singer's mace 50% | 10 gold towers to 30 gold towers | 10000 | - |
+| the King from the Songs | `last-door/song-king` | 100 | named | 2912 | 76-118 | 108 / 107 | huge (a group fight: at least twice the Hits, and twice the pay), weak to lightning, fights with a weapon | The King's Hall | the hammer from the songs 50% | 10 gold towers to 30 gold towers | 10000 | - |
 
 ## The near tundra (`areas/near-tundra.txt`)
 
@@ -371,6 +394,24 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a young wolf** (`grey/young-wolf`): A gangly young wolf circling the campfire, hungry and too curious for its own good.
 - **the gatekeeper** (`grey/gatekeeper`): A gatekeeper in a grey cloak, hood up, with a slate on their knee and a staff across their lap. Nobody gets past without being asked something.
 - **a shape in the fog** (`grey/shape`): Something tall and grey that is only half there, standing in the path where the fog begins.
+- **a copied gate guard** (`last-door/copied-gate-guard`): A helmet, a spear and a cough. "Who goes there?" it says, and doesn't wait to hear.
+- **a cult catcher** (`last-door/cult-catcher`): A Serpent with a net over one shoulder and cork on its scales to keep it quiet. It brings back people who try to leave.
+- **a copied footpad** (`last-door/copied-footpad`): A man in a hood, with nothing in the hood. "Your money or your life," he says. He doesn't know what money is.
+- **a copied watchman** (`last-door/copied-watchman`): A cloak, a rattle and a pair of heavy boots. The boots are excellent.
+- **a growling bear** (`last-door/growling-bear`): A great brown heap that growls all the time, breathing in and breathing out. It has claws. People do mention the claws.
+- **a cult warden** (`last-door/cult-warden`): A Serpent in a clean gray robe, with a club. It calls the prisoners "guests" and looks at the beds, not at them.
+- **Hessik the Steward** (`last-door/hessik`): A sleek old Serpent in a good wool coat that belonged to a sailor. He has had a long and comfortable life, and he plans to go on having it.
+- **a herring gull** (`last-door/herring-gull`): A gull the size of a rowboat, with a voice to match. It wants your lunch. They always sounded as if they were bigger.
+- **a wrong wolf** (`last-door/wrong-wolf`): The howl is right. The rest is a guess. It's the size of a cow, and it has hooves.
+- **a copied foreman** (`last-door/copied-foreman`): A stout figure with a hard hat and a mouth. It shouts the things foremen shout, whether or not anybody is working.
+- **a copied smith** (`last-door/copied-smith`): Two big arms and a hammer on a block of a body. It never misses the anvil, and there's never anything on it.
+- **a copied innkeeper** (`last-door/copied-innkeeper`): It has Karl's voice. Karl is a broad man, and somebody must have said so, because this one is as wide as the bar.
+- **a copied drunk** (`last-door/copied-drunk`): A coat that falls over things. It knows one song and half of another.
+- **a copied singer** (`last-door/copied-singer`): A tall robe with a fine voice. Under the robe there's only more robe.
+- **a cult housekeeper** (`last-door/cult-housekeeper`): A Serpent in an apron, with a ring of keys. She keeps the family's house clean, and she keeps the family in it.
+- **a copied haggler** (`last-door/copied-haggler`): All elbows and shouting. It gets hold of your sleeve and tells you you're robbing it.
+- **Sessarine, the First Singer** (`last-door/sessarine`): An enormous Serpent, white with age. She led the choir that called the Listener. She has been singing to it ever since, and it has never once told her it's a god.
+- **the King from the Songs** (`last-door/song-king`): King Borz, as the taverns sing him: as tall as a house, with an iron beard and a hammer that breaks mountains. You've met people who have met the king. He's about your height.
 - **a tundra bear** (`near-tundra/tundra-bear`): A huge, rangy bear with a yellow-white coat and a scarred muzzle, as tall at the shoulder as a man.
 - **a white wolf** (`near-tundra/white-wolf`): A big wolf, white as the first snow, come down early from the north. It has seen you, and it is not afraid.
 - **a great burrower** (`near-tundra/great-burrower`): A pale, blind thing the size of a pony, with shovel claws and a mouth full of flat teeth, heaving itself half out of a burrow.

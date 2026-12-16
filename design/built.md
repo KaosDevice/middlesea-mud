@@ -854,3 +854,12 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   (`combat.fullHits`); no monster uses it until half B.
   `sim/group-skills.js --100` measures it all on the game's own code. Claude's
   choices are listed in notes 7.15. Tests in `test/level-95.test.js`.
+- **Levels 90 to 100, half B: behind the Last Door** (15 December 2026,
+  `areas/last-door.txt`, the user: "build part B"): 25 rooms, 9 in the copied
+  wilds, 9 in the copied city and 7 at the cult's end; 18 monsters (five bands,
+  Hessik, the King from the Songs and Sessarine); six rare items; "travel door"
+  from Dockside and the Wardens' Post, "travel docks" back; and Marta's,
+  Zofka's, Jarek's and Anezka's five quests, the last of which is the game's
+  ending (`quest-script.js`). New in `server/quests.js`: a person's "movesTo"
+  and "doneNothing". Claude's additions while building are listed in notes 7.15.
+  Tests in `test/last-door.test.js`.

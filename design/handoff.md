@@ -43,9 +43,7 @@ packages.
   (`design/deep-ice-draft.md`, notes 7.11) are approved, with all five
   recommendations, and both halves are built and pushed.** **Levels 60
   to 70 (`design/below-draft.md`, notes 7.12) are approved, with all six
-  recommendations, and both halves are built.** Nothing further is agreed
-  for what is behind the Last Door; the user has picked "Signs only" until 90
-  to 100. **Levels 70 to 80 (`design/rampart-draft.md`, notes 7.13) are
+  recommendations, and both halves are built.** **Levels 70 to 80 (`design/rampart-draft.md`, notes 7.13) are
   approved, with all seven recommendations, and both halves are built (the cap is
   80, notes 7.13).** **Levels 80 to 90 are
   the Empire's border: `design/border-draft.md` (notes 7.14) is approved, with
@@ -53,8 +51,8 @@ packages.
   notes 7.14).**
   **Levels 90 to 100 are behind the Last Door, the ending:
   `design/last-door-draft.md` (notes 7.15) is approved, with all eight
-  recommendations. Half A (the rules) is built: the cap is 100. Next is
-  half B, the region; it isn't started.**
+  recommendations. Both halves are built: the cap is 100, and the game can
+  be played from 1 to 100. No build is agreed as next.**
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -166,6 +164,7 @@ there too.
 - Levels 80 to 90, half A: cap 90, gear tiers 85 and 90, the level 85 skills, rivals (`test/level-85.test.js`)
 - Levels 80 to 90, half B: the Empire's border (`test/border.test.js`)
 - Levels 90 to 100, half A: cap 100, gear tiers 95 and 100, the level 95 skills, the Warden title (`test/level-95.test.js`)
+- Levels 90 to 100, half B: behind the Last Door, the ending (`test/last-door.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items
@@ -460,8 +459,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 875
-  tests in 85 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 902
+  tests in 86 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
