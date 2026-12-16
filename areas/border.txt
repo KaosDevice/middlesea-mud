@@ -1,0 +1,600 @@
+# The Empire's border, levels 80 to 90: a line of twelve forts that light a
+# fire at night to say they still stand, and the horde that has broken it.
+# Claude's draft, approved by the user on 15 December 2026
+# (design/border-draft.md). Reached on foot, east from the beast wastes'
+# Eastward Lookout, or by pony: "travel border" from On the East Wall, and
+# "travel wall" back from the Grass Sea.
+# The Way-House is the campsite; the Leaning Stone is the menhir, four rooms
+# away, and nothing lives there. Nothing that attacks on sight is in, or next
+# to, the Way-House or the Grass Sea. Pairs are 9 levels below the room,
+# threes 14 below. 20 of the 25 rooms can be reached without meeting a band.
+# One sign of the Last Door, and no more: the picket that watches the ice.
+
+area: border
+name: The Empire's Border
+
+# ---------- The lost fields (levels 81-84) ----------
+
+room: grass-sea
+name: The Grass Sea
+light: sunlit
+terrain: wild
+exits: north=way-house, east=milestones, west=beast-wastes/eastward-lookout
+questdone: all-is-well | They look very steady from here. | There are gaps in the row of them now. The ones that are left are true.
+description:
+  The grass comes up to your chest, and it goes on all the way to a ridge
+  with fires along it. They look very steady from here. A milestone stands
+  at the side of what used to be a road, and the rock you climb to get
+  back to the beast wastes is behind you, to the west.
+journey: wall
+to: west-square/east-wall
+description:
+  You wait by the last milestone with your hat on a stick. The ponies come
+  before dark. Five nights later Dorn lets down the rope, and looks you
+  over for missing parts on the way up.
+
+room: way-house
+name: The Way-House
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=granary, south=grass-sea
+description:
+  This was an inn for post riders. Half the roof has gone, and the half
+  that's left is over the kitchen, which is still going. There's a bench
+  by the fire, and a row of hooks for riders' hats with nothing on them.
+
+room: milestones
+name: The Milestones
+light: sunlit
+terrain: wild
+exits: north=granary, east=burnt-village, south=drowned-paddies, west=grass-sea
+description:
+  A straight road runs between the fields with a stone at every mile. Each
+  one says how far it is to the emperor. None of them says how far it is
+  to anything else.
+
+room: granary
+name: The Granary
+light: dim
+terrain: indoors
+exits: east=shrine-grove, south=milestones, west=way-house
+description:
+  A round tower with rice running out of a hole in the side, in a thin
+  dry stream that never quite stops. Round the back there's another hole,
+  a good deal bigger. Something is going in by that one.
+
+room: drowned-paddies
+name: The Drowned Paddies
+light: sunlit
+terrain: wild
+exits: north=milestones, east=leaning-stone
+description:
+  Terraces of still water step down the hillside with the sky in them. The
+  rice came up by itself this year. It's ripe, and nobody has cut it. A
+  few sickles are lying in the mud where their owners fell over.
+
+room: burnt-village
+name: The Burnt Village
+light: sunlit
+terrain: wild
+exits: north=shrine-grove, south=leaning-stone, west=milestones, up=wall-road
+description:
+  A street of black houses, and not one of them has a door. The doors went
+  to make shields. Somebody has gone along afterward and swept the steps.
+  A cart track climbs from the end of the street to the ridge.
+
+room: shrine-grove
+name: The Shrine Grove
+light: sunlit
+terrain: wild
+exits: south=burnt-village, west=granary, up=ninth-fire
+description:
+  Small stone houses for small gods stand about under the trees, each with
+  a bowl outside its door. One of the bowls is full, and it isn't rice.
+  Behind the last of them a goat path goes up toward the nearest fort.
+
+room: leaning-stone
+name: The Leaning Stone
+light: sunlit
+terrain: wild
+menhir: yes
+exits: north=burnt-village, west=drowned-paddies
+description:
+  One old standing stone leans toward the ridge, like somebody listening
+  at a wall. The beastmen have tramped a road through the fields as wide
+  as a river. It splits in two here, goes round the stone, and joins up
+  again on the far side.
+
+# ---------- The line (levels 84-87) ----------
+
+room: ninth-fire
+name: The Ninth Fire
+light: sunlit
+terrain: wild
+exits: north=copying-room, east=wall-road, south=killing-ground, down=shrine-grove
+questdone: all-is-well | Two watchfires are burning where there should be one, a little way apart. | One watchfire is burning, and an Imperial flag flies over it with a real person underneath.
+description:
+  This fort was built for two hundred, and there's a handful of people in
+  it. The rest are coats on poles, set out along the wall with their
+  collars turned up. Two watchfires are burning where there should be one,
+  a little way apart.
+
+room: copying-room
+name: The Copying Room
+light: dim
+terrain: indoors
+exits: east=pony-lines, south=ninth-fire
+questdone: all-is-well | Copies of one letter are stacked beside it, all the way up to the window. | The floor has been swept, and you can see out of the window. There's one clean sheet of paper on the desk.
+description:
+  A small room with a lamp and a desk. Copies of one letter are stacked
+  beside it, all the way up to the window. There are black drips on the
+  rafters, as if it had rained ink.
+
+room: wall-road
+name: The Wall Road
+light: sunlit
+terrain: wild
+exits: north=pony-lines, east=tenth-fire, south=powder-house, west=ninth-fire, down=burnt-village
+description:
+  The road runs along the top of the ridge, from fort to fort. Boots wore
+  it hollow over the years. The only new marks in it are hoofprints, small
+  ones, going both ways, and always in a hurry.
+
+room: pony-lines
+name: The Pony Lines
+light: dim
+terrain: indoors
+exits: east=pantry-door, south=wall-road, west=copying-room
+description:
+  A long row of stalls stands under one roof, nearly all of them empty.
+  The ponies that are left are asleep on their feet with their saddles on.
+  Every one of them has straw tied round its hooves.
+
+room: tenth-fire
+name: The Tenth Fire
+light: sunlit
+terrain: wild
+exits: north=pantry-door, south=eleventh-fire, west=wall-road, down=tent-sea
+description:
+  The gate is off this fort, and the brazier on the wall is cold. It's
+  the only one that nobody could bear to light. Below the far wall the
+  ground goes down to a very great many tents.
+
+room: pantry-door
+name: The Pantry Door
+light: dim
+terrain: indoors
+exits: south=tenth-fire, west=pony-lines
+questdone: nobody-rode-out | Everything in here is broken except one small door, and that's shut. | Everything in here is broken except one small door, and that's standing open.
+description:
+  These were the kitchens of the Tenth Fire. Everything in here is broken
+  except one small door, and that's shut. The floor in front of it has
+  been scuffed by one pair of boots, back and forth, back and forth.
+
+room: killing-ground
+name: The Killing Ground
+light: sunlit
+terrain: wild
+exits: north=ninth-fire, east=powder-house
+description:
+  Open ground slopes away under the wall of the Ninth Fire, with every
+  bush cut down so that the archers can see. There aren't any archers. The
+  horde comes here most nights to see whether the coats move.
+
+room: powder-house
+name: The Powder House
+light: dim
+terrain: indoors
+exits: north=wall-road, east=eleventh-fire, west=killing-ground
+description:
+  Barrels are stacked to the roof, each with the Empire's seal on it in
+  red wax. There are no lamps in here, very sensibly. When you bump into a
+  barrel, it makes the wrong sort of noise.
+
+room: eleventh-fire
+name: The Eleventh Fire
+light: sunlit
+terrain: wild
+exits: north=tenth-fire, west=powder-house, down=wrong-way-picket
+questdone: all-is-well | The fire on the wall is burning beautifully. | The brazier on the wall is cold, and nobody is pretending it isn't.
+description:
+  The fire on the wall is burning beautifully. The beds in the guardroom
+  are made, and the table is laid for supper. There's dust on the soup. A
+  path goes down from the back gate, on the horde's side.
+
+# ---------- The horde (levels 87-90) ----------
+
+room: wrong-way-picket
+name: The Wrong-Way Picket
+light: sunlit
+terrain: wild
+exits: north=siege-yard, east=tent-sea, south=twelfth-fire, up=eleventh-fire
+description:
+  A lookout's hole has been dug on a bare rise, with a good bank of earth
+  to hide behind. The bank is on the north side. Anybody using it would
+  have to sit with their back to the whole of the Empire.
+
+room: tent-sea
+name: The Tent Sea
+light: sunlit
+terrain: wild
+exits: north=ground-between, east=larder, south=hungry-camp, west=wrong-way-picket, up=tenth-fire
+questdone: two-tents | Every tribe has its own drum, and every drum is beating a different time. | The drums have taken sides. They're arguing, and neither side is listening.
+description:
+  Hide tents go all the way to the skyline, hundreds of tribes of them,
+  each with a different skull on a pole. Every tribe has its own drum, and
+  every drum is beating a different time.
+
+room: larder
+name: The Larder
+light: dim
+terrain: indoors
+exits: north=quiet-camp, west=tent-sea
+description:
+  This is a long tent full of racks and hooks and salt. It's very clean.
+  The boots are in a row by the door. You recognize some of them.
+
+room: siege-yard
+name: The Siege Yard
+light: sunlit
+terrain: wild
+exits: east=ground-between, south=wrong-way-picket
+description:
+  Siege towers and ladders stand about in a trampled field, and they're
+  very well made. Half of them have been cut down again for firewood, by
+  the other half of the horde.
+
+room: ground-between
+name: The Ground Between
+light: sunlit
+terrain: wild
+exits: east=quiet-camp, south=tent-sea, west=siege-yard
+questdone: two-tents | A stool stands exactly in the middle. | A stool lies on its side, exactly in the middle.
+description:
+  A strip of bare mud runs between two camps, and nobody on either side
+  has pitched a tent on it. A stool stands exactly in the middle. The
+  footprints go from the stool to one camp, and from the stool to the
+  other.
+
+room: twelfth-fire
+name: The Twelfth Fire
+light: sunlit
+terrain: wild
+exits: north=wrong-way-picket, east=hungry-camp
+questdone: all-is-well | The fire is lit, right on time, by the wrong people. | The fire is lit again, right on time, by the wrong people. Everybody knows it now.
+description:
+  This is the last fort on the line. Horned skulls hang where the flag
+  used to be. The fire is lit, right on time, by the wrong people.
+
+room: hungry-camp
+name: The Hungry Camp
+light: sunlit
+terrain: wild
+exits: north=tent-sea, west=twelfth-fire
+description:
+  The cook fires here are the size of houses, and every one of them has
+  gone out, for want of anything to cook. Crowds of beastmen stand round
+  them all the same, looking at the pots. Then they look at you.
+
+room: quiet-camp
+name: The Quiet Camp
+light: sunlit
+terrain: wild
+exits: south=larder, west=ground-between
+description:
+  There are thousands of them here, sitting in rows on the ground, all
+  facing the ridge. Nobody speaks. You can hear the mud dry.
+
+# ---------- Monsters ----------
+# Beastmen are weak to fire, as in the old mines and the beast wastes,
+# except where the approved table says otherwise.
+
+monster: granary-worm
+name: a granary worm
+level: 78
+kind: tough
+flags: animal
+weak: fire
+keywords: worm, granary
+spawn: granary
+description:
+  A white worm as wide as a cart, full of rice. You can hear it shift
+  inside when the worm breathes.
+
+monster: paddy-heron
+name: a paddy heron
+level: 82
+flags: animal
+weak: lightning
+keywords: heron, paddy
+spawn: drowned-paddies
+description:
+  A gray heron twice your height, standing on one leg. It has learned that
+  soldiers fall over in mud.
+
+monster: reaver
+name: a ram-headed reaver
+level: 75
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: reaver, ram-headed, ram, beastman
+spawn: burnt-village x2 band 84
+description:
+  A beastman with a ram's curled horns, and a village door strapped to one
+  arm. Somebody's lucky sign is still painted on it.
+
+monster: shrine-sitter
+name: a shrine-sitter
+level: 83
+keywords: sitter, shrine-sitter, demon
+spawn: shrine-grove
+description:
+  A small demon in a stone house meant for a small god. It has put its
+  feet up. It has been getting the god's rice.
+
+monster: ink-drinker
+name: an ink-drinker
+level: 84
+weak: fire
+keywords: drinker, ink-drinker, demon
+spawn: copying-room
+description:
+  A thin black thing folded up in the rafters over the desk. It comes down
+  for the ink. It likes the taste of "all is well" best.
+
+monster: gnawer
+name: a rat-headed gnawer
+level: 72
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: gnawer, rat-headed, rat, beastman
+spawn: tenth-fire x3 band 86
+description:
+  A hunched beastman with a rat's head and an Imperial helmet on back to
+  front. It's eating the gate.
+
+monster: door-sergeant
+name: the door-sergeant
+level: 85
+attacks: weapon
+flags: aggressive, undead
+keywords: sergeant, door-sergeant, ghost
+spawn: pantry-door
+description:
+  The ghost of a big sergeant with his back against a small door. He was
+  told to hold it. Nobody has told him he can stop.
+
+monster: cellar-centipede
+name: a cellar centipede
+level: 85
+flags: animal
+weak: frost
+keywords: centipede, cellar
+spawn: powder-house
+description:
+  A centipede as long as a rowboat, coiled round the barrels. They're
+  sand, and it likes sand.
+
+monster: coat-on-a-pole
+name: a coat on a pole
+level: 86
+weak: fire
+resists: frost
+keywords: coat, pole
+spawn: eleventh-fire
+description:
+  A soldier's coat on a pole, with a helmet on top. It's here to look like
+  a guard. It has been taking the job very seriously.
+
+monster: shield-breaker
+name: a boar-headed shield-breaker
+level: 78
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: breaker, shield-breaker, boar-headed, boar, beastman
+spawn: killing-ground x2 band 87
+description:
+  A beastman with a boar's head and a hammer made from a fence post. He's
+  come to see whether the coats bleed.
+
+monster: picket-owl
+name: a picket owl
+level: 87
+attacks: weapon
+weak: fire
+keywords: owl, picket, owl-headed, beastman
+spawn: wrong-way-picket
+description:
+  A beastman with an owl's flat face. The body faces north. The head turns
+  all the way round to look at you, and then turns back.
+
+monster: tent-guard
+name: a jackal-headed tent-guard
+level: 74
+attacks: weapon
+flags: aggressive
+weak: fire
+keywords: guard, tent-guard, jackal-headed, jackal, beastman
+spawn: tent-sea x3 band 88
+description:
+  A lean beastman with a jackal's head and a tent pole sharpened at both
+  ends. It guards this tent from the next tent.
+
+monster: siege-beast
+name: a siege-beast
+level: 82
+kind: tough
+flags: animal
+weak: lightning
+keywords: beast, siege-beast, ox
+spawn: siege-yard
+description:
+  Something between an ox and a hill, with a tower strapped to its back.
+  Nobody has fed it. It's started on the tower.
+
+monster: fire-tender
+name: a fire-tender
+level: 88
+attacks: weapon
+flags: aggressive
+resists: fire
+keywords: tender, fire-tender, salamander-headed, salamander, beastman
+spawn: twelfth-fire
+description:
+  A salamander-headed beastman, gray with ash, feeding the fire one stick
+  at a time. It takes great pride in its work.
+
+monster: butcher
+name: a crocodile-headed butcher
+level: 80
+attacks: weapon
+flags: aggressive
+weak: frost
+keywords: butcher, crocodile-headed, crocodile, beastman
+spawn: larder x2 band 89
+description:
+  A wide beastman with a crocodile's head and a leather apron. It has
+  labels.
+
+monster: ozrek
+name: Ozrek Two-Tongues
+level: 83
+kind: named
+attacks: weapon
+weak: fire
+keywords: ozrek, two-tongues, weasel, beastman
+loot: second-tongue 50%
+spawn: ground-between
+description:
+  A weasel-headed beastman on a stool, in half of one general's coat and
+  half of another's. He carries every message between the two camps, and
+  improves them.
+
+monster: khorvun
+name: Khorvun Gate-Eater
+level: 90
+kind: named
+attacks: weapon
+flags: huge
+weak: frost
+keywords: khorvun, gate-eater, bull, warlord, beastman
+loot: gate-eaters-cleaver 50%
+rival: yaghra | Khorvun is shouting for his guards. They've gone to see what Yaghra had in her tent.
+spawn: hungry-camp
+description:
+  A bull-headed giant of a beastman with splinters in his teeth, as thick
+  as your wrist. He really did eat one.
+
+monster: yaghra
+name: Yaghra the Patient
+level: 90
+kind: named
+attacks: weapon
+flags: huge
+weak: fire
+keywords: yaghra, patient, heron, warlord, beastwoman
+loot: patient-bow 50%
+rival: khorvun | Yaghra is sitting quite still. There used to be rows behind her.
+spawn: quiet-camp
+description:
+  A heron-headed beastwoman, very tall, sitting so still that moss has
+  started on one side of her. Only her eye moves. It's been on you since
+  the ridge.
+
+# ---------- Items ----------
+
+item: second-tongue
+name: Ozrek's second tongue
+kind: weapon
+weapon: dagger
+level: 90
+quality: rare
+unique: yes
+effect: frost
+value: 90 towers
+keywords: tongue, dagger, second
+description:
+  A long thin dagger with a fork at the tip, so cold that it sticks to
+  your glove. He kept it up the sleeve of whichever coat he wasn't
+  talking from.
+
+item: gate-eaters-cleaver
+name: the gate-eater's cleaver
+kind: weapon
+weapon: greataxe
+level: 90
+quality: rare
+unique: yes
+effect: fire
+value: 90 towers
+keywords: cleaver, greataxe, axe
+description:
+  A slab of iron on a gatepost. It still has one of the hinges on it.
+  When it's swung, the edge catches light like a coal in a wind.
+
+item: patient-bow
+name: the patient bow
+kind: weapon
+weapon: bow
+level: 90
+quality: rare
+unique: yes
+effect: lightning
+value: 90 towers
+keywords: bow, patient
+description:
+  A tall bow of gray wood with moss on the grip. Draw it, and the hair
+  stands up on your arms, and you have the feeling that it's waiting for
+  you to be sure.
+
+item: pantry-key
+name: the pantry key
+kind: armour
+slot: neck
+armour: 0
+level: 85
+quality: rare
+unique: yes
+bonus: spi +8
+value: 43 towers
+keywords: key, pantry, necklace
+description:
+  A small iron key on a loop of kitchen string, to hang round your neck. A
+  sergeant locked a door with it, and pushed it back underneath.
+
+item: ruus-post-belt
+name: Ruu's post belt
+kind: armour
+slot: waist
+weight: cloth
+armour: 0
+level: 90
+quality: rare
+unique: yes
+bonus: hea +8
+value: 45 towers
+keywords: belt, post
+description:
+  A post rider's broad leather belt, with a strap and a hook to hold a
+  sleeping rider in the saddle. It has been let out, with a nail, to go
+  round somebody bigger.
+
+item: sorais-brush-case
+name: Sorai's brush case
+kind: armour
+slot: trinket
+armour: 0
+level: 90
+quality: rare
+unique: yes
+bonus: int +8
+value: 45 towers
+keywords: case, brush
+description:
+  A slim black case with three writing brushes in it, all worn down to the
+  wood. The lid is scratched on the inside, where nobody would look: the
+  date, and then the truth, in very small letters.

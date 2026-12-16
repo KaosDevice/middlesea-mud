@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-169 monsters in 13 areas.
+187 monsters in 14 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -58,6 +58,29 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a brass door-warden | `below/door-warden` | 68 | ordinary | 288 | 35-55 | 76 / 75 | waits to be attacked, weak to lightning, resists fire | The Last Door | none | 6 silver moons, 8 copper bits to 2 gold towers, 4 copper bits | 680 | - |
 | a hollow sailor | `below/hollow-sailor` | 69 | ordinary | 292 | 35-55 | 77 / 76 | attacks on sight, undead | The Listening Cell | none | 6 silver moons, 9 copper bits to 2 gold towers, 7 copper bits | 690 | Rest, Bosun |
 | the Coiled Saint | `below/coiled-saint` | 70 | named | 1776 | 54-84 | 78 / 77 | huge (a group fight: twice the Hits and the pay), weak to frost | The High Nest | the Saint's rib 50% | 7 gold towers to 21 gold towers | 7000 | - |
+
+## The Empire's Border (`areas/border.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a rat-headed gnawer | `border/gnawer` | 72 | ordinary | 304 | 37-58 | 80 / 79 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Tenth Fire x3 war band (room level 86) | none | 7 silver moons, 2 copper bits to 2 gold towers, 1 silver moon, 6 copper bits | 720 | Nobody Rode Out |
+| a jackal-headed tent-guard | `border/tent-guard` | 74 | ordinary | 312 | 38-59 | 82 / 81 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Tent Sea x3 war band (room level 88) | none | 7 silver moons, 4 copper bits to 2 gold towers, 2 silver moons, 2 copper bits | 740 | - |
+| a ram-headed reaver | `border/reaver` | 75 | ordinary | 316 | 38-60 | 83 / 82 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Burnt Village x2 war band (room level 84) | none | 7 silver moons, 5 copper bits to 2 gold towers, 2 silver moons, 5 copper bits | 750 | - |
+| a granary worm | `border/granary-worm` | 78 | tough | 656 | 50-77 | 86 / 85 | animal (no coins), weak to fire | The Granary | none | none | 1560 | - |
+| a boar-headed shield-breaker | `border/shield-breaker` | 78 | ordinary | 328 | 40-62 | 86 / 85 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Killing Ground x2 war band (room level 87) | none | 7 silver moons, 8 copper bits to 2 gold towers, 3 silver moons, 4 copper bits | 780 | - |
+| a crocodile-headed butcher | `border/butcher` | 80 | ordinary | 336 | 41-64 | 88 / 87 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to frost, fights with a weapon | The Larder x2 war band (room level 89) | none | 8 silver moons to 2 gold towers, 4 silver moons | 800 | - |
+| a paddy heron | `border/paddy-heron` | 82 | ordinary | 344 | 42-65 | 90 / 89 | animal (no coins), weak to lightning | The Drowned Paddies | none | none | 820 | Off My Rice |
+| a siege-beast | `border/siege-beast` | 82 | tough | 688 | 52-81 | 90 / 89 | animal (no coins), weak to lightning | The Siege Yard | none | none | 1640 | Two Tents |
+| Ozrek Two-Tongues | `border/ozrek` | 83 | named | 1044 | 63-99 | 91 / 90 | waits to be attacked, weak to fire, fights with a weapon | The Ground Between | Ozrek's second tongue 50% | 4 gold towers, 1 silver moon, 5 copper bits to 12 gold towers, 4 silver moons, 5 copper bits | 4150 | Two Tents |
+| a shrine-sitter | `border/shrine-sitter` | 83 | ordinary | 348 | 42-66 | 91 / 90 | waits to be attacked | The Shrine Grove | none | 8 silver moons, 3 copper bits to 2 gold towers, 4 silver moons, 9 copper bits | 830 | - |
+| an ink-drinker | `border/ink-drinker` | 84 | ordinary | 352 | 43-67 | 92 / 91 | waits to be attacked, weak to fire | The Copying Room | none | 8 silver moons, 4 copper bits to 2 gold towers, 5 silver moons, 2 copper bits | 840 | All Is Well |
+| a cellar centipede | `border/cellar-centipede` | 85 | ordinary | 356 | 43-67 | 93 / 92 | animal (no coins), weak to frost | The Powder House | none | none | 850 | Nobody Rode Out |
+| the door-sergeant | `border/door-sergeant` | 85 | ordinary | 356 | 43-67 | 93 / 92 | attacks on sight, undead, fights with a weapon | The Pantry Door | none | 8 silver moons, 5 copper bits to 2 gold towers, 5 silver moons, 5 copper bits | 850 | Nobody Rode Out |
+| a coat on a pole | `border/coat-on-a-pole` | 86 | ordinary | 360 | 44-68 | 94 / 93 | waits to be attacked, weak to fire, resists frost | The Eleventh Fire | none | 8 silver moons, 6 copper bits to 2 gold towers, 5 silver moons, 8 copper bits | 860 | The Night Round, All Is Well |
+| a picket owl | `border/picket-owl` | 87 | ordinary | 364 | 44-69 | 95 / 94 | waits to be attacked, weak to fire, fights with a weapon | The Wrong-Way Picket | none | 8 silver moons, 7 copper bits to 2 gold towers, 6 silver moons, 1 copper bit | 870 | Two Tents |
+| a fire-tender | `border/fire-tender` | 88 | ordinary | 368 | 45-70 | 96 / 95 | attacks on sight, resists fire, fights with a weapon | The Twelfth Fire | none | 8 silver moons, 8 copper bits to 2 gold towers, 6 silver moons, 4 copper bits | 880 | All Is Well |
+| Khorvun Gate-Eater | `border/khorvun` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: twice the Hits and the pay), weak to frost, fights with a weapon, a quarter fewer Hits while Yaghra the Patient is dead | The Hungry Camp | the gate-eater's cleaver 50% | 9 gold towers to 27 gold towers | 9000 | - |
+| Yaghra the Patient | `border/yaghra` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: twice the Hits and the pay), weak to fire, fights with a weapon, a quarter fewer Hits while Khorvun Gate-Eater is dead | The Quiet Camp | the patient bow 50% | 9 gold towers to 27 gold towers | 9000 | - |
 
 ## The deep ice (`areas/deep-ice.txt`)
 
@@ -285,6 +308,24 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a brass door-warden** (`below/door-warden`): A brass figure with a lizard's head, the lizard folk's own work. It stands in front of the Last Door and lets nobody near it, friend or not.
 - **a hollow sailor** (`below/hollow-sailor`): A drowned-looking man in a Black Keep coat, with his head on one side, listening. Nothing behind his eyes moves.
 - **the Coiled Saint** (`below/coiled-saint`): The oldest of them, and the first that was changed: a hundred feet of white coils with a small, wise, human face.
+- **a rat-headed gnawer** (`border/gnawer`): A hunched beastman with a rat's head and an Imperial helmet on back to front. It's eating the gate.
+- **a jackal-headed tent-guard** (`border/tent-guard`): A lean beastman with a jackal's head and a tent pole sharpened at both ends. It guards this tent from the next tent.
+- **a ram-headed reaver** (`border/reaver`): A beastman with a ram's curled horns, and a village door strapped to one arm. Somebody's lucky sign is still painted on it.
+- **a granary worm** (`border/granary-worm`): A white worm as wide as a cart, full of rice. You can hear it shift inside when the worm breathes.
+- **a boar-headed shield-breaker** (`border/shield-breaker`): A beastman with a boar's head and a hammer made from a fence post. He's come to see whether the coats bleed.
+- **a crocodile-headed butcher** (`border/butcher`): A wide beastman with a crocodile's head and a leather apron. It has labels.
+- **a paddy heron** (`border/paddy-heron`): A gray heron twice your height, standing on one leg. It has learned that soldiers fall over in mud.
+- **a siege-beast** (`border/siege-beast`): Something between an ox and a hill, with a tower strapped to its back. Nobody has fed it. It's started on the tower.
+- **Ozrek Two-Tongues** (`border/ozrek`): A weasel-headed beastman on a stool, in half of one general's coat and half of another's. He carries every message between the two camps, and improves them.
+- **a shrine-sitter** (`border/shrine-sitter`): A small demon in a stone house meant for a small god. It has put its feet up. It has been getting the god's rice.
+- **an ink-drinker** (`border/ink-drinker`): A thin black thing folded up in the rafters over the desk. It comes down for the ink. It likes the taste of "all is well" best.
+- **a cellar centipede** (`border/cellar-centipede`): A centipede as long as a rowboat, coiled round the barrels. They're sand, and it likes sand.
+- **the door-sergeant** (`border/door-sergeant`): The ghost of a big sergeant with his back against a small door. He was told to hold it. Nobody has told him he can stop.
+- **a coat on a pole** (`border/coat-on-a-pole`): A soldier's coat on a pole, with a helmet on top. It's here to look like a guard. It has been taking the job very seriously.
+- **a picket owl** (`border/picket-owl`): A beastman with an owl's flat face. The body faces north. The head turns all the way round to look at you, and then turns back.
+- **a fire-tender** (`border/fire-tender`): A salamander-headed beastman, gray with ash, feeding the fire one stick at a time. It takes great pride in its work.
+- **Khorvun Gate-Eater** (`border/khorvun`): A bull-headed giant of a beastman with splinters in his teeth, as thick as your wrist. He really did eat one.
+- **Yaghra the Patient** (`border/yaghra`): A heron-headed beastwoman, very tall, sitting so still that moss has started on one side of her. Only her eye moves. It's been on you since the ridge.
 - **a Black Keep soldier** (`deep-ice/soldier`): A soldier in black mail with a spear and a wool-lined helmet. The wool is there to keep out the song.
 - **a Black Guard of the Wrack** (`deep-ice/black-guard`): A tall soldier in black plate with a wreck painted on the shield. They don't talk, even to each other.
 - **a Black Keep sledger** (`deep-ice/sledger`): A big sailor in a harness, with wool in his ears and an ice axe in each hand.

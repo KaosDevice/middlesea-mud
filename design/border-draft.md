@@ -5,8 +5,8 @@ Claude's draft, 15 December 2026. **Approved by the user on 15 December 2026
 the user's picks (notes, section 7.14). Every name, line
 and number is a draft for the user to change. Rewritten the same day, after the
 user asked why so many plots turn on counting and knocks: those are gone.
-Measured with `node sim/border.js`. **Half A is built (15 December 2026);**
-half B, the region, isn't. The game's own numbers are in the notes, 7.14.
+Measured with `node sim/border.js`. **Both halves are built (15 December
+2026).** The game's own numbers are in the notes, 7.14.
 
 What the user picked:
 - The place: "A chain of forts", each lighting a fire at night to say it still

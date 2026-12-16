@@ -28,8 +28,9 @@ function exitsOf(room) {
   return e;
 }
 
-// Lay out one area: { roomId: [x, y, floor] }.
-function layoutArea(rooms, ids) {
+// Lay out one area: { roomId: [x, y, floor] }. floorsFirst: finish each floor
+// before taking any stairs from it.
+function layoutArea(rooms, ids, floorsFirst = false) {
   const inArea = new Set(ids);
   const pos = {};
   const taken = new Map(); // "x,y,z" -> room id
@@ -43,12 +44,14 @@ function layoutArea(rooms, ids) {
     taken.set(key(pos[start]), start);
     let buildings = 0;
     const queue = [start];
-    while (queue.length) {
-      const id = queue.shift();
+    const stairs = []; // [room, way] still to take, with floorsFirst
+    while (queue.length || stairs.length) {
+      const [id, only] = queue.length ? [queue.shift()] : stairs.shift();
       const exits = exitsOf(rooms[id]);
-      for (const dir of ORDER) {
+      for (const dir of only ? [only] : ORDER) {
         const to = exits[dir];
         if (!to || !inArea.has(to) || pos[to]) continue;
+        if (floorsFirst && !only && !FLAT[dir]) { stairs.push([id, dir]); continue; }
         const [x, y, z] = pos[id];
         let want;
         if (FLAT[dir]) {
@@ -82,12 +85,36 @@ function layoutArea(rooms, ids) {
   return pos;
 }
 
+// How many flat paths of a layout don't run in their own direction.
+function crooked(rooms, pos) {
+  let n = 0;
+  for (const [id, [x, y, z]] of Object.entries(pos)) {
+    for (const [dir, to] of Object.entries(exitsOf(rooms[id]))) {
+      if (!FLAT[dir] || !pos[to]) continue;
+      const [dx, dy] = FLAT[dir];
+      const [ax, ay] = [pos[to][0] - x, pos[to][1] - y];
+      if (pos[to][2] !== z || Math.sign(ax) !== dx || Math.sign(ay) !== dy || (dx && dy && Math.abs(ax) !== Math.abs(ay))) n += 1;
+    }
+  }
+  return n;
+}
+
+// The usual layout, unless finishing each floor first draws straighter paths
+// (the Empire's border, whose three ways up don't line up with each other).
+function bestLayout(rooms, ids) {
+  const usual = layoutArea(rooms, ids);
+  const bent = crooked(rooms, usual);
+  if (!bent) return usual;
+  const other = layoutArea(rooms, ids, true);
+  return crooked(rooms, other) < bent ? other : usual;
+}
+
 // Layouts for every area: { areaId: { roomId: [x, y, z] } }.
 function layoutWorld(rooms) {
   const byArea = {};
   for (const [id, r] of Object.entries(rooms)) (byArea[r.area] ||= []).push(id);
   const out = {};
-  for (const [area, ids] of Object.entries(byArea)) out[area] = layoutArea(rooms, ids);
+  for (const [area, ids] of Object.entries(byArea)) out[area] = bestLayout(rooms, ids);
   return out;
 }
 

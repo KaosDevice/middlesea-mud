@@ -49,8 +49,8 @@ packages.
   approved, with all seven recommendations, and both halves are built (the cap is
   80, notes 7.13).** **Levels 80 to 90 are
   the Empire's border: `design/border-draft.md` (notes 7.14) is approved, with
-  all seven recommendations. Half A, the rules, is built (the cap is 90,
-  notes 7.14). Next: half B, the region (section 11 of the draft).**
+  all seven recommendations. Both halves are built (the cap is 90,
+  notes 7.14).**
   Nothing is agreed for 90 to 100 except that the Last Door is the ending.
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
@@ -161,6 +161,7 @@ there too.
 - Levels 70 to 80, half A: cap 80, gear tiers 75 and 80, the level 75 skills (`test/level-75.test.js`)
 - Levels 70 to 80, half B: the Giant's Rampart (`test/rampart.test.js`)
 - Levels 80 to 90, half A: cap 90, gear tiers 85 and 90, the level 85 skills, rivals (`test/level-85.test.js`)
+- Levels 80 to 90, half B: the Empire's border (`test/border.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items
@@ -450,8 +451,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 828
-  tests in 74 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 854
+  tests in 84 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

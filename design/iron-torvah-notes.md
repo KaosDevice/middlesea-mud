@@ -2971,3 +2971,42 @@ The user played the start zone and reported, in their words:
   - The figures above were measured before the fix.
   - Fire-weapon burning and the frost chill have the same check and were left
     as they are (open, for the user).
+- **Half B built** (15 December 2026; the user: "Build Half B").
+  Claude's additions while building, for the user to see or change:
+  - The full room texts, grown from the draft's one-line descriptions, and the
+    descriptions of the six rare items.
+  - What people say and how they look once their stories are finished. Tamo is
+    somebody you can talk to at the Way-House after Nobody Rode Out.
+  - After All Is Well, the Eleventh Fire is cold, and the Twelfth is lit again
+    but fools nobody. The draft only said the fires left are true ones.
+  - The Eastward Lookout says there's a way down its far side.
+  - Dorn's new lines come after the old ones about the rope.
+  - "says Benka" and the like around the approved words, and the journal
+    lines, which say where each step is.
+  - Values of the rare items: the three weapons 90 gold towers each, the key
+    43, the belt and the brush case 45. Any class can wear those three.
+  - All three gnawers must fall if you fight for the Tenth Fire.
+  - The in-game map drew the border bent, since its three ways up to the ridge
+    don't line up. Now an area that would be drawn bent is also tried one floor
+    at a time, and the straighter one is used. No other area's map changes.
+- **Walked in the browser** (15 December 2026, desktop size, a throwaway level
+  90 warrior): the ponies both ways, all three stories from start to finish by
+  reading, sneaking and praying, the three rewards worn, the changed rooms, and
+  the map. A fight with the paddy heron was started and fled from, as the test
+  character had only a starting club. No quest step was fought for there, and
+  no band, Ozrek or warlord fought: those are covered by tests and the sim.
+- **The region's own monsters, measured on the game's code** (400 fights a
+  line, plain shop gear, with a scratch copy of `sim/group-skills.js`, after
+  the venom fix):
+  - One ordinary monster, alone: 88-100% for every class, at 85 (monsters
+    82-86) and at 90 (87-88).
+  - Bands at 85: two reavers 96-100%; three gnawers 91-100%, mage 81%; two
+    shield-breakers 92-99%, mage 83%. At 90: tent-guards 91-100%, butchers
+    95-100%.
+  - Granary worm at 85: 94-100%, scout 77%, mage 60%. Siege-beast at 90:
+    93-100%, scout 75%. Ozrek at 90: warrior 59%, holy warrior 51%, rogue 58%,
+    priest 98%, scout 12%, mage 0%.
+  - Khorvun / Yaghra at full strength: alone, priest 4%, everybody else 0%;
+    warrior and priest 74 / 78%, rogue and priest 87 / 87%, warrior and rogue
+    39 / 40%, warrior and mage 9 / 10%; warrior, mage and scout 81 / 81%;
+    warrior, mage and priest 100 / 100%.

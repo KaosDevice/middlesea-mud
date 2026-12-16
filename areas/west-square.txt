@@ -296,6 +296,14 @@ description:
   heavy rope and a brazier for the guards. To the east the beast wastes
   spread out below: twisted black woods, broken hills, a gray shore, and
   far off, smoke.
+journey: border
+to: border/grass-sea
+description:
+  Sergeant Dorn whistles over the parapet. Down in the dark, something
+  whistles back. A very small rider in a very large hat is holding two
+  ponies. "Keep your mouth shut and your knees in," the rider says. You go
+  round the wastes by the north, at night, for five nights. On the sixth
+  morning there's grass.
 
 # ---------- Shops (build step 5). Claude's draft descriptions and stock. ----------
 

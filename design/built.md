@@ -833,3 +833,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   (`combat.settleRival`); no monster uses it until half B.
   `sim/group-skills.js --90` measures it all on the game's own code. Tests in
   `test/level-85.test.js`.
+- **Levels 80 to 90, half B: the Empire's border** (15 December 2026,
+  `areas/border.txt`, the user: "Build Half B"): 25 rooms, 8 in the lost
+  fields, 9 on the line and 8 among the horde; 18 monsters (five bands, Ozrek
+  Two-Tongues, and the two warlords, who use "rival:"); six rare items; on
+  foot from the Eastward Lookout or by pony ("travel border" from On the East
+  Wall, "travel wall" back); and Benka's, Ruu's and Sorai's five quests
+  (`quest-script.js`). In `server/map.js`, an area whose paths would be
+  drawn bent is also laid out one floor at a time, and the straighter of the
+  two is used; only the border's map changes. Claude's additions while
+  building are listed in notes 7.14. Tests in `test/border.test.js`.

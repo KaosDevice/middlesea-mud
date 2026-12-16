@@ -285,11 +285,12 @@ room: eastward-lookout
 name: The Eastward Lookout
 light: sunlit
 terrain: wild
-exits: south=war-camp
+exits: east=border/grass-sea, south=war-camp
 description:
   A high rock above the war camp, with the whole of the wastes spread out
   below. Far to the east, on clear nights, the watchfires of the Empire
-  burn along the edge of the world.
+  burn along the edge of the world. A way goes down the far side of the
+  rock toward them, and there's grass at the bottom of it.
 
 # ---------- Monsters ----------
 # Beastmen fight with weapons and are weak to fire (as in the old mines).
