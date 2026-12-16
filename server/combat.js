@@ -1029,8 +1029,9 @@ class Combat {
     if (!f) return;
     for (const m of [...f.foes.keys()]) {
       const e = m.effects;
-      if (!e || m.target !== player || !this.monsters.has(m)) continue;
-      if (e.burn && e.burn.by === player) {
+      if (!e || !this.monsters.has(m)) continue;
+      const after = m.target === player; // is it attacking this player?
+      if (after && e.burn && e.burn.by === player) {
         const dmg = this.elementRoll(e.burn.w) * this.elementMult(m, 'fire');
         m.hits -= dmg;
         this.sharing.hurt(m, player, dmg);
@@ -1038,8 +1039,8 @@ class Combat {
         if (--e.burn.rounds <= 0) e.burn = null;
         if (m.hits <= 0) { this.monsterDies(m, player); continue; }
       }
-      if (e.chill > 0 && --e.chill === 0) player.send(`${fightName(m, true)} shakes off the chill.`);
-      if (e.venom && this.game.usePoison && this.game.usePoison.tick(player, m)) continue; // your venom
+      if (after && e.chill > 0 && --e.chill === 0) player.send(`${fightName(m, true)} shakes off the chill.`);
+      if (e.venom && this.game.usePoison && this.game.usePoison.tick(player, m)) continue; // your venom, whoever it's attacking
     }
   }
 

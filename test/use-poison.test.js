@@ -200,3 +200,36 @@ test('"app" is still appeal; "appl" is apply', () => {
   assert.deepEqual(shortCommand('appl'), ['apply']);
   assert.deepEqual(shortCommand('appe'), ['appeal']);
 });
+
+// Venom used to wait, neither burning nor wearing off, while the monster
+// attacked somebody else (found at level 85; the user: "Yes, fix venom",
+// 15 December 2026).
+test('your venom burns and wears off while the monster attacks a friend, and its kill is yours', () => {
+  const w = rogue(world());
+  const acc = w.accounts.register('Second', 'secret1');
+  w.accounts.createCharacter(acc, 'Bram');
+  w.accounts.finishCharacter(acc, 'Bram', { ancestry: 'dwarf', spend: { ...EVEN } });
+  Object.assign(acc.characters[0], { room: YARD, zone: { done: true } });
+  const bram = w.game.enter(acc, 'Bram', () => {}, () => {});
+  const m = lurkerFight(w);
+  w.combat.engage(bram, m, 0);
+  m.target = bram;
+  m.effects = { venom: { rounds: 2, by: w.player, level: 15 } };
+  m.hits = 50;
+  w.combat.elementsTick(bram);
+  assert.equal(m.hits, 50, "it isn't Bram's venom, so it doesn't burn twice a round");
+  w.combat.elementsTick(w.player);
+  assert.equal(m.hits, 47);
+  assert.equal(m.effects.venom.rounds, 1);
+  assert.match(w.text(), /The mud-lurker shudders as your venom burns\./);
+  w.combat.elementsTick(w.player);
+  assert.equal(m.hits, 44);
+  assert.equal(m.effects.venom, null, 'it wears off');
+  m.effects.venom = { rounds: 2, by: w.player, level: 15 };
+  m.hits = 2;
+  w.combat.elementsTick(w.player);
+  assert.ok(!w.combat.monsters.has(m), 'the venom killed it');
+  assert.match(w.text(), /The mud-lurker dies\./);
+  assert.equal(w.player.fight.foes.size, 0);
+  assert.equal(bram.fight ? bram.fight.foes.size : 0, 0, "it's gone from Bram's fight too");
+});

@@ -2958,9 +2958,16 @@ The user played the start zone and reported, in their words:
   - Quicken 92 -> 93% alone, up to 3 points against bands (3,000 fights).
   - Unshaken 61 -> 62% alone; 2 to 4 points for a group against a warlord,
     which 400 fights can't tell from chance.
-- **An old bug found, not changed (open, for the user):** a rogue's venom takes
-  nothing, and doesn't count down, while the monster is after somebody else;
-  fire-weapon burning has the same check. Put right in a scratch copy, Black
-  venom is worth up to 7 points in groups (holy warrior and rogue against a
-  warlord 26 -> 33%), and groups with a rogue win 1 to 3 points more without it.
-  It would touch every rogue and scout in a group from level 15 up.
+- **An old bug, fixed (15 December 2026; the user: "Yes, fix venom"):** a
+  rogue's or scout's venom took nothing, and didn't count down, while the
+  monster was after somebody else. Now it burns and wears off whoever the
+  monster is after (`combat.elementsTick`); alone, nothing changes.
+  - Win %, before -> after, 2,000 fights a line, eight teams at levels 50, 60
+    and 90 against a named monster and three ordinary ones of their level:
+    mostly 0 to 5 points more, 8 at most (warrior and scout against three at
+    level 60, 51 -> 59%); warrior and rogue against a warlord 40 -> 45%; rogue
+    and priest no real change. A 2-point difference can be chance. Not
+    measured below level 50.
+  - The figures above were measured before the fix.
+  - Fire-weapon burning and the frost chill have the same check and were left
+    as they are (open, for the user).
