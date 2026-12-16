@@ -1043,15 +1043,17 @@ class Combat {
     player.send(ELEMENT_WORDS[el].special.replace('{M}', fightName(m, true)));
   }
 
-  // At the end of a round: burning foes burn; chill wears off.
+  // At the end of a player's round: foes they set alight burn, whoever the
+  // monster is attacking. Chill is one count shared by everybody, so it only
+  // goes down on the round of the player being attacked, which is when the
+  // monster strikes.
   elementsTick(player) {
     const f = player.fight;
     if (!f) return;
     for (const m of [...f.foes.keys()]) {
       const e = m.effects;
       if (!e || !this.monsters.has(m)) continue;
-      const after = m.target === player; // is it attacking this player?
-      if (after && e.burn && e.burn.by === player) {
+      if (e.burn && e.burn.by === player) {
         const dmg = this.elementRoll(e.burn.w) * this.elementMult(m, 'fire');
         m.hits -= dmg;
         this.sharing.hurt(m, player, dmg);
@@ -1059,7 +1061,7 @@ class Combat {
         if (--e.burn.rounds <= 0) e.burn = null;
         if (m.hits <= 0) { this.monsterDies(m, player); continue; }
       }
-      if (after && e.chill > 0 && --e.chill === 0) player.send(`${fightName(m, true)} shakes off the chill.`);
+      if (m.target === player && e.chill > 0 && --e.chill === 0) player.send(`${fightName(m, true)} shakes off the chill.`);
       if (e.venom && this.game.usePoison && this.game.usePoison.tick(player, m)) continue; // your venom, whoever it's attacking
     }
   }

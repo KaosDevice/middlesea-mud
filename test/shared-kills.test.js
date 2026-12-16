@@ -295,3 +295,48 @@ test('a full pack leaves your item on the corpse, still yours', () => {
   assert.equal(a.ch.inventory.length, n);
   assert.ok(ids(a).includes('common/axe'));
 });
+
+// Burning from a fire weapon used to wait, neither hurting nor wearing off,
+// while the monster attacked somebody else, as venom did (the user: "fix the
+// fire and frost weapons like venom", 15 December 2026).
+test('a monster you set alight burns and burns out while it attacks a friend, and its kill is yours', () => {
+  const w = world(['Ana', 10], ['Bor', 10]);
+  const [a, b] = w.people;
+  const m = w.monster();
+  w.fight(m, b, a);
+  assert.equal(m.target, b.player);
+  m.effects = { burn: { by: a.player, rounds: 2, w: { itemLevel: 20 } } };
+  w.combat.elementsTick(b.player);
+  assert.equal(m.hits, 50, "it isn't Bor's fire, so it doesn't burn twice a round");
+  w.combat.elementsTick(a.player);
+  assert.equal(m.hits, 49);
+  assert.equal(m.effects.burn.rounds, 1);
+  assert.match(a.text(), /The beast burns\./);
+  w.combat.elementsTick(a.player);
+  assert.equal(m.hits, 48);
+  assert.equal(m.effects.burn, null, 'it burns out');
+  m.effects.burn = { by: a.player, rounds: 2, w: { itemLevel: 20 } };
+  m.hits = 1;
+  w.combat.elementsTick(a.player);
+  assert.ok(!w.combat.monsters.has(m), 'the fire killed it');
+  assert.ok(gained(a) > 0);
+  assert.equal(b.player.fight ? b.player.fight.foes.size : 0, 0, "it's gone from Bor's fight too");
+});
+
+// Chill never had that bug: it's one count, and goes down when the monster
+// strikes, so it covers three strikes whoever it's after.
+test('a chill covers three of the monster\'s strikes, alone or while it attacks a friend', () => {
+  for (const names of [['Ana'], ['Ana', 'Bor'], ['Ana', 'Bor', 'Cat']]) {
+    const w = world(...names.map((n) => [n, 10]));
+    const m = w.monster({ m: { hits: 500, maxHits: 500 } });
+    w.fight(m, ...[...w.people].reverse()); // it attacks the last of them
+    const target = w.people.at(-1).player;
+    assert.equal(m.target, target);
+    m.effects = { chill: 3 }; // Ana's frost weapon
+    const strikes = [];
+    const real = w.combat.monsterAttacks.bind(w.combat);
+    w.combat.monsterAttacks = (x, p) => { strikes.push(x.effects.chill > 0); return real(x, p); };
+    for (let i = 0; i < 5; i++) for (const p of w.people) w.combat.round(p.player);
+    assert.deepEqual(strikes, [true, true, true, false, false], `${names.length} fighting`);
+  }
+});

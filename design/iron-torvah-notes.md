@@ -2969,8 +2969,16 @@ The user played the start zone and reported, in their words:
     and priest no real change. A 2-point difference can be chance. Not
     measured below level 50.
   - The figures above were measured before the fix.
-  - Fire-weapon burning and the frost chill have the same check and were left
-    as they are (open, for the user).
+  - **Burning fixed too (15 December 2026; the user: "fix the fire and frost
+    weapons like venom"):** a monster set alight by a fire weapon now burns,
+    and burns out, whoever it's after.
+  - **Chill needed no fix.** It's one count on the monster, and goes down when
+    the monster strikes, so it covers three strikes whoever it's after.
+    Dropping its check as for venom would end it two or three times sooner in
+    a group. Tests in `test/shared-kills.test.js` cover both.
+  - Measured, 2,000 fights a line, warriors and holy warriors with a fire
+    weapon, nine teams at levels 80 and 90 against a named monster and three
+    ordinary ones: no change beyond 1 point either way, which is chance.
 - **Half B built** (15 December 2026; the user: "Build Half B").
   Claude's additions while building, for the user to see or change:
   - The full room texts, grown from the draft's one-line descriptions, and the

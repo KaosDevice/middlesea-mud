@@ -171,10 +171,6 @@ there too.
 
 - **Skyfall (mage, 95) adds little over Thunderclap** except against foes
   weak to fire (measured, notes 7.15). Built as approved: the user decides.
-- **A fire weapon's burning, and a frost weapon's chill, wait while the
-  monster is after somebody else**: `combat.elementsTick` skips them for
-  anyone the monster isn't attacking. Venom had the same bug, fixed 15
-  December 2026 (notes 7.14). Not changed: the user decides.
 - **Combat balance** (combat draft, sections 14 and 18-21): rogues at level
   15 win only 80% of even fights; warriors and scouts beat tougher monsters
   too often at high levels; mages are weak (worst at 35-40); priests dip
@@ -459,7 +455,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 902
+- `test/`: one file per step or piece (named in its index line above), 904
   tests in 86 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
