@@ -53,7 +53,22 @@
     $('gm-screen').hidden = false;
     stream = new EventSource(`/api/gm/stream?token=${encodeURIComponent(token)}`);
     stream.onmessage = (e) => show(JSON.parse(e.data));
-    stream.onerror = () => { stream.close(); say('Lost touch with the game. Reload the page.', true); };
+    // A dropped connection: the browser keeps trying by itself.
+    let lost = false;
+    stream.onopen = () => {
+      if (lost) say('Back in touch with the game.');
+      lost = false;
+    };
+    stream.onerror = () => {
+      if (stream.readyState === EventSource.CLOSED) {
+        // The server turned the reconnection down: most likely it was
+        // restarted, which forgets logins.
+        say('Lost touch with the game. Reload the page and log in again.', true);
+      } else if (!lost) {
+        lost = true;
+        say('Lost touch with the game. Trying to reconnect...', true);
+      }
+    };
   }
 
   // Popped out from the game page: the login comes in the address's #.

@@ -91,9 +91,12 @@ test('the stream sends a snapshot of the world to GMs', async () => {
   try {
     const res = await fetch(`${base}/api/gm/stream?token=${token}`, { signal: ctrl.signal });
     assert.match(res.headers.get('content-type'), /text\/event-stream/);
+    // The stream starts with "retry:" (how soon to reconnect), then the
+    // first snapshot.
     const reader = res.body.getReader();
-    const { value } = await reader.read();
-    const first = JSON.parse(Buffer.from(value).toString('utf8').replace(/^data: /, '').trim());
+    let got = '';
+    while (!/^data: .*\n\n/m.test(got)) got += Buffer.from((await reader.read()).value).toString('utf8');
+    const first = JSON.parse(/^data: (.*)$/m.exec(got)[1]);
     assert.equal(first.players[0].name, 'Ana');
   } finally {
     ctrl.abort();

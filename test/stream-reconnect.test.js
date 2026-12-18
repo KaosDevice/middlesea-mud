@@ -74,6 +74,36 @@ test('logging in from somewhere else says bye to the old stream', async () => {
   }
 });
 
+test('the GM screen\'s stream asks for a retry too, and takes the same login back after a drop', async () => {
+  const w = await world();
+  try {
+    const acc = w.accounts.load('webby');
+    acc.gm = true;
+    w.accounts.save(acc);
+    const base = `http://127.0.0.1:${w.server.address().port}`;
+    const openGm = async (token) => {
+      const abort = new AbortController();
+      const res = await fetch(`${base}/api/gm/stream?token=${token}`, { signal: abort.signal });
+      return { res, abort };
+    };
+    const first = await openGm(w.token);
+    assert.equal(first.res.status, 200);
+    const reader = first.res.body.getReader();
+    const { value } = await reader.read();
+    assert.ok(new TextDecoder().decode(value).startsWith('retry: 3000\n\n'));
+    first.abort.abort(); // the network drops
+    const again = await openGm(w.token);
+    assert.equal(again.res.status, 200);
+    again.abort.abort();
+    // A login the server doesn't know (as after a restart) is turned down,
+    // which makes the browser stop trying.
+    const stranger = await openGm('not-a-login');
+    assert.equal(stranger.res.status, 400);
+  } finally {
+    w.server.close();
+  }
+});
+
 test('after a dropped connection the same login gets back into the world', async () => {
   const w = await world();
   try {

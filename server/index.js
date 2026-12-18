@@ -260,6 +260,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
     if (route === 'GET /api/gm/stream') {
       gmAccount(url.searchParams.get('token'));
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
+      res.write('retry: 3000\n\n'); // after a drop, the browser tries again in 3 seconds
       const push = () => safely('the GM screen update', () => res.write(`data: ${JSON.stringify(game.gmScreen.snapshot())}\n\n`));
       push();
       const every = setInterval(push, 1000);
