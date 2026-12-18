@@ -399,13 +399,30 @@
     lastGear = '';
     show('game-screen');
     const url = `/api/stream?token=${encodeURIComponent(token)}&character=${encodeURIComponent(name)}`;
-    stream = new EventSource(url);
-    stream.onmessage = (e) => print(JSON.parse(e.data));
-    stream.addEventListener('status', (e) => showStatus(JSON.parse(e.data)));
-    stream.onerror = () => {
-      // The server closed the stream (quit, or logged in elsewhere).
-      stream.close();
+    const mine = new EventSource(url);
+    stream = mine;
+    let lost = false;
+    mine.onmessage = (e) => print(JSON.parse(e.data));
+    mine.addEventListener('status', (e) => showStatus(JSON.parse(e.data)));
+    // The server closed it on purpose (quit, or logged in elsewhere).
+    mine.addEventListener('bye', () => {
+      mine.close();
       print('[Disconnected. Reload the page to play again.]');
+    });
+    mine.onopen = () => {
+      if (lost) print('[Reconnected.]');
+      lost = false;
+    };
+    mine.onerror = () => {
+      if (mine.readyState === EventSource.CLOSED) {
+        // The server turned the reconnection down: most likely it was
+        // restarted, which forgets logins.
+        print('[Disconnected. Reload the page and log in again.]');
+      } else if (!lost) {
+        // A dropped connection: the browser keeps trying by itself.
+        lost = true;
+        print('[Connection lost. Trying to reconnect...]');
+      }
     };
     $('command').focus();
   }

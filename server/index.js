@@ -214,9 +214,13 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       if (!wanted) throw new GameError('No character by that name on this account.');
       if (!isReady(wanted)) throw new GameError(`${wanted.name} needs setting up before playing.`);
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
+      // If the connection drops, the browser tries again after 3 seconds.
+      res.write('retry: 3000\n\n');
       const send = (text) => res.write(`data: ${JSON.stringify(text)}\n\n`);
       let closed = false;
-      const close = () => { if (!closed) { closed = true; res.end(); } };
+      // Closing on purpose (quit, or logged in from somewhere else) says
+      // "bye" first, so the page knows not to reconnect.
+      const close = () => { if (!closed) { closed = true; res.end('event: bye\ndata: {}\n\n'); } };
       // The status bar's data goes as its own event type, so it never shows as text.
       const status = (data) => { if (!closed) res.write(`event: status\ndata: ${JSON.stringify(data)}\n\n`); };
       const player = game.enter(account, url.searchParams.get('character'), send, close, status);
