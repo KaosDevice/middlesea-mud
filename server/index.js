@@ -101,10 +101,32 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
     clearInterval(ticker);
   }
 
+  // Things that run on a timer have nobody to hand an error back to, so an
+  // error there would stop the whole server. Instead: write it to the log
+  // and carry on. The same error every second is written once, then once a
+  // minute with a count, so the log stays readable.
+  const lastError = { text: null, repeats: 0 };
+  function safely(what, run) {
+    try {
+      run();
+    } catch (err) {
+      const text = `${what}: ${err && err.stack ? err.stack : err}`;
+      if (text === lastError.text) {
+        lastError.repeats += 1;
+        if (lastError.repeats % 60 === 0) log(`The same error again (${lastError.repeats} times now) in ${what}.`);
+        return;
+      }
+      lastError.text = text;
+      lastError.repeats = 0;
+      log(`ERROR in ${text}\nThe game carries on.`);
+    }
+  }
+
   // Once a second: regeneration and anything else that runs on time.
   let ticker = null;
+  const tickOnce = () => safely('the game tick', () => game.tick(1));
   function startTicking() {
-    ticker = setInterval(() => game.tick(1), 1000);
+    ticker = setInterval(tickOnce, 1000);
   }
   const sessions = new Map(); // token -> { accountKey, player }
 
@@ -234,7 +256,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
     if (route === 'GET /api/gm/stream') {
       gmAccount(url.searchParams.get('token'));
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
-      const push = () => res.write(`data: ${JSON.stringify(game.gmScreen.snapshot())}\n\n`);
+      const push = () => safely('the GM screen update', () => res.write(`data: ${JSON.stringify(game.gmScreen.snapshot())}\n\n`));
       push();
       const every = setInterval(push, 1000);
       req.on('close', () => clearInterval(every));
@@ -286,7 +308,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   });
 
   server.on('close', stopWatching);
-  return { server, game, accounts, reloadAreas, watchAreas, startTicking, stopWatching, editor };
+  return { server, game, accounts, reloadAreas, watchAreas, startTicking, tickOnce, stopWatching, editor };
 }
 
 // Where the server listens. Normally this PC only; "--lan" (the user's yes,
