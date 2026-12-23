@@ -76,6 +76,23 @@ module.exports = [
     ],
   },
   {
+    id: 'standing',
+    title: 'Standing',
+    words: ['standing', 'reputation', 'friend', 'faction', 'factions'],
+    text: [
+      'Three groups of people remember what you do for them: Iron Torvah, the camps (the people of the tribe lands and the ice hunters) and the free giants of the Giant\'s Rampart. "standing" shows what each thinks of you, and so does "score".',
+      'You start as a stranger. At 10 points you are known, at 25 you are trusted, and at 50 you are a friend. It never goes down, and helping one group doesn\'t cost you with another.',
+      [
+        'Finishing one of their stories: 10 points.',
+        'Choosing in their favor, when somebody asks you to decide something: 10 points. You choose once, with "ask 1" or "ask 2".',
+        'Beating an enemy of theirs for the first time: 5 points.',
+        'Finishing one of their daily patrols: 1 point.',
+      ],
+      'People who trust you greet you differently. The city\'s shops take 5% off and pay you 5% more once you\'re trusted, and 10% as a friend. Brannoc, at the Crossing Camp, asks a friend for one trade good less. The first time you\'re a friend, somebody in each group has a gift for you.',
+      'Strangers can still take every quest, use every shop and make every journey.',
+    ],
+  },
+  {
     id: 'groups',
     title: 'Groups and chat',
     words: ['group', 'tell', 'reply', 'chat', 'ignore', 'follow'],
@@ -272,7 +289,7 @@ module.exports = [
       'Iron Torvah mints its own coins: 10 copper bits make a silver moon, and 10 silver moons make a gold tower.',
       'To give coins to another player in the same place: "give 3 moons to <player>", or "give 2 towers 5 moons to <player>". It happens at once, and only the two of you see how much. You can\'t give in the middle of a fight, in the dark, or before you reach the city, and unique items and your trainer\'s kit can\'t be given at all.',
       'In a shop, "list" (or "trade") shows what\'s for sale at about your level ("list all" for everything you can use), "buy <item>" buys it, "value <item>" asks what the shop would pay, and "sell <item>" sells it. Shops pay about a quarter of an item\'s worth; some pay more for what they like, less for what they don\'t, and some won\'t buy at all. Better gear is limited: a shop may only have one or two a day.',
-      'Shopkeepers will talk, too. "talk <name>", or just "talk" in a shop, gets a greeting and a few things to ask about: "ask <number>" picks one, and the last choice is always Trade. It\'s a good way to hear the news.',
+      'Shopkeepers will talk, too. "talk <name>", or just "talk" in a shop, gets a greeting and a few things to ask about: "ask <number>" picks one, and the last choice is always Trade. It\'s a good way to hear the news. If the city trusts you, its shops give you better prices (see Standing).',
       'The shops in the lower city, round West Square and Harbour Road: Ivas\' Goods (supplies, lights, daggers, staves, bows), Ondra Broznez\'s smithy (weapons, heavy and medium armour), Zora Pell\'s tailoring (light armour and cloth), Taras Icebreak\'s powder shop (guns, shot and powder) and Milena Kos\'s apothecary (healing draughts).',
     ],
   },

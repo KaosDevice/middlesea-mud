@@ -325,3 +325,21 @@ keywords: charm, ivory, mastodon
 description:
   A charm cut from the enraged mastodon's broken tusk, yellow and
   heavy, bound with sinew.
+
+# Kesh's gift to a friend of the camps (design/factions-draft.md).
+item: camp-cord
+name: the cord of the camps
+kind: armour
+slot: wrists
+weight: cloth
+armour: 0
+level: 30
+quality: rare
+unique: yes
+bonus: dex +3
+value: 15 towers
+keywords: cord, beads, camps
+description:
+  A cord of twisted sinew with a bead from each camp: whalebone, antler,
+  amber and plain wood. Whoever sees it on your wrist will know that you
+  were asked to sit down.

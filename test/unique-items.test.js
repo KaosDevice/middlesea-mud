@@ -26,16 +26,16 @@ const UNIQUE = [
   'hill-fort/bar-gloves', 'hill-fort/dog-hair-coat', 'hill-fort/gate-staff', 'hill-fort/grells-book', 'hill-fort/grells-ring', 'hill-fort/red-scarf',
   'keep/chair-blanket', 'keep/climbing-leathers', 'keep/drosas-boots', 'keep/goat-bell', 'keep/vigmars-gate-key',
   'last-door/first-singers-mace', 'last-door/hammer-from-the-songs', 'last-door/matejs-lucky-pick', 'last-door/skippers-ring', 'last-door/stewards-staff', 'last-door/zofkas-shawl',
-  'near-tundra/ivory-charm', 'near-tundra/spirit-post-charm',
+  'near-tundra/camp-cord', 'near-tundra/ivory-charm', 'near-tundra/spirit-post-charm',
   'north-pass/dragonscale-breastplate', 'north-pass/dragonscale-coat', 'north-pass/dragonscale-jerkin', 'north-pass/frost-white-robe', 'north-pass/hatchlings-tooth',
   'north-pass/icicle-staff', 'north-pass/road-ring', 'north-pass/shed-claw', 'north-pass/white-bow', 'north-pass/winters-edge',
   'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',
   'old-mines/engineers-gloves', 'old-mines/foremans-ring', 'old-mines/war-cleaver',
-  'rampart/breakers-maul', 'rampart/grandmothers-ring', 'rampart/oskels-rag', 'rampart/skarns-knife',
+  'rampart/breakers-maul', 'rampart/grandmothers-ring', 'rampart/grithas-thimble', 'rampart/oskels-rag', 'rampart/skarns-knife',
   'ruin/barrel-strap', 'ruin/captains-call', 'ruin/gunners-gloves', 'ruin/gunners-rammer', 'ruin/krazhuls-loan', 'ruin/skorvugs-keys',
   'sewer/drain-boots', 'sewer/marten-hood', 'sewer/powder-bow',
   'tribe-lands/bone-amulet', 'tribe-lands/bone-maul', 'tribe-lands/fur-cloak',
-  'west-square/crab-shell-charm',
+  'west-square/crab-shell-charm', 'west-square/gate-belt',
 ];
 
 function world(dataDir = tempDir()) {

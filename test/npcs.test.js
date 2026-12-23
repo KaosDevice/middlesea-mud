@@ -39,7 +39,7 @@ function game({ inZone = false } = {}) {
 function whereAll() {
   const out = [];
   for (const m of Object.values(S.mentors)) out.push({ name: m.name, room: S.YARD, word: m.keywords[0], zone: true });
-  for (const p of Object.values(people)) out.push({ name: p.name, room: p.room, word: p.keywords[0], onlyFor: p.onlyFor, onlyAfter: p.onlyAfter });
+  for (const p of Object.values(people)) out.push({ name: p.name, room: p.room, word: p.keywords[0], onlyFor: p.onlyFor, onlyAfter: p.onlyAfter, description: p.onlyChoice && p.description });
   for (const [room, k] of Object.entries(SHOP_TALK)) out.push({ name: k.name, room, word: k.keywords[0], zone: room.startsWith('grey/') });
   return out;
 }
@@ -53,7 +53,8 @@ test('every NPC has a description, and "look" and "examine" show it where they s
     if (spot.onlyFor) g.game.quests.state(g.ch).active[spot.onlyFor] = { step: 0 };
     if (spot.onlyAfter) g.game.quests.state(g.ch).done[spot.onlyAfter] = 1;
     g.at(spot.room);
-    const desc = npcs.find((n) => n.name === spot.name).description;
+    if (spot.description) g.game.standing.state(g.ch).foes['hill-fort/grell'] = true; // Olen, out on the path
+    const desc = spot.description || npcs.find((n) => n.name === spot.name).description;
     const looked = plain(g.say(`look ${spot.word}`));
     assert.ok(looked.endsWith(desc), `look ${spot.word} at ${spot.room}: ${looked}`);
     assert.equal(plain(g.say(`examine ${spot.word}`)), looked);

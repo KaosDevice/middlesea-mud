@@ -119,6 +119,11 @@ test('Olen talks, and goes home once Grell is dead, until the next visit', () =>
   assert.doesNotMatch(ana.say('look'), /Olen/);
   assert.doesNotMatch(ana.say('talk olen'), /Tovik has the gate/);
   w.game.dungeons.reset(F('fort-path'));
+  // Until you've told him which load goes first, he's out on the path (standing.js).
+  assert.equal(w.game.quests.peopleIn(F('storehouse'), ana.ch).length, 0);
+  ana.ch.room = F('fort-path');
+  ana.say('talk olen');
+  ana.say('ask 1');
   assert.equal(w.game.quests.peopleIn(F('storehouse'), ana.ch).length, 1);
 });
 

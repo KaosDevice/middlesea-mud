@@ -101,7 +101,9 @@ class Quests {
   // "onlySteps" for its first steps only (the herder, until freed); with
   // "onlyAfter", once they've finished it (Issa, back at her post). With
   // "goneOnceDead" they leave a dungeon once that monster is dead (Olen); with
-  // "movesTo" they stand somewhere else after that quest (Anezka).
+  // "movesTo" they stand somewhere else after that quest (Anezka). With
+  // "onlyChoice" they're there while you have that choice to make, and with
+  // "notChoice" they aren't (Olen, outside or in; standing.js).
   peopleIn(roomId, ch = null) {
     const roomOf = (p) => (p.movesTo && ch && this.state(ch).done[p.movesTo.quest] ? p.movesTo.room : p.room);
     return Object.entries(this.script.people)
@@ -109,7 +111,9 @@ class Quests {
       .filter(([, p]) => !p.goneOnceDead || !this.game.dungeons.fallen(roomId, p.goneOnceDead))
       .filter(([, p]) => !p.onlyFor || (ch && this.state(ch).active[p.onlyFor]))
       .filter(([, p]) => !p.onlySteps || (ch && this.state(ch).active[p.onlyFor].step < p.onlySteps))
-      .filter(([, p]) => !p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]));
+      .filter(([, p]) => !p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]))
+      .filter(([, p]) => !p.onlyChoice || (ch && this.game.standing.pending(ch, p.onlyChoice)))
+      .filter(([, p]) => !p.notChoice || !ch || !this.game.standing.pending(ch, p.notChoice));
   }
 
   // The step you're on in a quest, or null once it's time to go back.
@@ -183,7 +187,9 @@ class Quests {
     if (!pid) return false;
     const person = this.script.people[pid];
     const st = this.state(ch);
+    const { standing } = this.game;
     this.checkBring(player);
+    standing.gift(player, pid);
     // Handing in: a quest of theirs with every step done.
     const ready = Object.keys(st.active).find((id) => this.quest(id).giver === pid && !this.current(ch, id));
     if (ready) {
@@ -200,11 +206,17 @@ class Quests {
       return s && s.type === 'talk' && s.person === pid;
     });
     if (talkSteps.length) { for (const id of talkSteps) this.advance(player, id); return true; }
+    standing.news(player, { person: pid });
+    // How they greet someone they trust, or a friend (standing.js). It takes
+    // the place of the plain greeting, and follows one a story has changed.
+    const warm = standing.personGreeting(ch, pid);
     const offers = this.available(ch, pid);
     if (offers.length) {
       player.offer = { person: pid, room: ch.room, ids: offers };
       const dg = person.doneGreet;
-      const lines = [dg && st.done[dg.quest] ? dg.text : person.greet];
+      const changed = dg && st.done[dg.quest] ? dg.text : null;
+      const lines = [changed, warm].filter(Boolean);
+      if (!lines.length) lines.push(person.greet);
       if (offers.length === 1) {
         const q = this.quest(offers[0]);
         lines.push(q.offer, `(${q.title}: ${this.label(q)}. Type "accept" to take it.)`);
@@ -214,16 +226,20 @@ class Quests {
         lines.push('(Type "accept <number>" to hear more and take one.)');
       }
       player.send(lines.join('\n'));
+      standing.offer(player, pid);
       return true;
     }
     // Still working on something for them.
     const mine = Object.keys(st.active).find((id) => this.quest(id).giver === pid);
     if (mine) {
       player.send(`${person.name} says, "How goes it?" (${this.quest(mine).title}: ${this.current(ch, mine).journal})`);
+      standing.offer(player, pid);
       return true;
     }
+    if (warm) player.send(warm);
     const dn = person.doneNothing;
     player.send(dn && st.done[dn.quest] ? dn.text : person.nothing);
+    standing.offer(player, pid);
     return true;
   }
 
@@ -360,6 +376,7 @@ class Quests {
       let left = s.count;
       ch.inventory = ch.inventory.filter((i) => !(i.t === s.item && left > 0 && left--));
     }
+    const tell = this.game.standing.watch(player);
     delete st.active[id];
     st.done[id] = new Date(this.now()).toISOString();
     player.send(q.handIn || `${this.script.people[q.giver].name} nods. "Good work."`);
@@ -368,20 +385,31 @@ class Quests {
       ch.coins = (ch.coins || 0) + r.coins;
       player.send(`You are paid ${formatMoney(r.coins)}.`);
     }
-    for (const it of r.items || []) {
-      const item = { t: it };
-      game.inventory.setUp(ch);
-      const second = game.inventory.secondUnique(ch, item);
-      if (second) { player.send(second); continue; }
-      if (game.inventory.fits(ch, [item])) { ch.inventory.push(item); player.send(`You receive ${game.inventory.name(item)}.`); } else {
-        if (game.inventory.isUnique(item)) game.inventory.leaveFor(ch, item, ch.room);
-        else game.inventory.putOnFloor(ch.room, item);
-        player.send(`You have no room for ${game.inventory.name(item)}, so it is set on the ground.`);
-      }
-    }
+    for (const it of r.items || []) this.receive(player, it);
     if (r.xp) game.gainExperience(player, this.worth(q, ch.level || 1));
-    if (q.daily) player.send('(You can take this patrol again in a day.)');
+    if (q.daily) {
+      this.game.standing.patrol(ch, q.giver);
+      player.send('(You can take this patrol again in a day.)');
+    }
+    tell();
     game.save(player);
+  }
+
+  // An item given to you: into your pack, or at your feet if it won't fit.
+  receive(player, id) {
+    const inv = this.game.inventory;
+    const ch = player.character;
+    const item = { t: id };
+    inv.setUp(ch);
+    const second = inv.secondUnique(ch, item);
+    if (second) return player.send(second);
+    if (inv.fits(ch, [item])) {
+      ch.inventory.push(item);
+      return player.send(`You receive ${inv.name(item)}.`);
+    }
+    if (inv.isUnique(item)) inv.leaveFor(ch, item, ch.room);
+    else inv.putOnFloor(ch.room, item);
+    return player.send(`You have no room for ${inv.name(item)}, so it is set on the ground.`);
   }
 
   // A reward's experience. The patrols past level 40 pay 5% of a level, once a

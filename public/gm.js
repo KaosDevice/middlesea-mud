@@ -180,6 +180,7 @@
         `Wearing: ${d.wearing.length ? d.wearing.join('; ') : 'nothing'}`,
         `Carrying: ${d.carrying.length ? d.carrying.join('; ') : 'nothing'}`,
         `Quests: ${d.quests.length ? d.quests.join('; ') : 'none'}`,
+        ...(d.standing ? [d.standing] : []),
       ].join('\n');
     } catch (err) { say(err.message, true); }
   }

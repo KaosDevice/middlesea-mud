@@ -2,7 +2,8 @@
 //
 // Buying costs an item's full value. Selling pays a quarter of it; a shop
 // pays 40% for what it likes and 10% for what it dislikes, and won't buy
-// what it refuses (the user's rule; reputation adjusts prices later).
+// what it refuses (the user's rule). People the city trusts pay a little
+// less and are paid a little more (standing.js, design/factions-draft.md).
 // Items with a stock ("x30" in the area file) run out and refill once a
 // day by the real calendar, saved in data/shops.json so the day is right
 // even after the server has been off.
@@ -94,8 +95,18 @@ class Shops {
     return list.includes(t.kind) || list.includes(t.quality) || list.includes(id);
   }
 
-  // What this shop would pay for an item, or null if it won't buy it.
-  offer(shop, item) {
+  // What this many of an item cost you here, in copper bits.
+  cost(ch, roomId, t, count = 1) {
+    return Math.ceil((t.value * count * (100 - this.game.standing.discount(ch, roomId))) / 100);
+  }
+
+  // What an item costs you here in trade goods.
+  goodsCost(ch, roomId, t) {
+    return Math.max(1, goodsPrice(t) - this.game.standing.goodsOff(ch, roomId));
+  }
+
+  // What this shop would pay you for an item, or null if it won't buy it.
+  offer(shop, item, ch = null, roomId = null) {
     const inv = this.game.inventory;
     const t = inv.t(item);
     if (!t) return null;
@@ -103,7 +114,8 @@ class Shops {
     const share = this.matches(shop.likes, t, item.t) ? SELL_SHARE.likes
       : this.matches(shop.dislikes, t, item.t) ? SELL_SHARE.dislikes : SELL_SHARE.normal;
     const count = t.kind === 'ammo' ? item.n || 0 : 1;
-    return Math.floor(t.value * count * share);
+    const pay = Math.floor(t.value * count * share);
+    return Math.floor((pay * (100 + this.game.standing.discount(ch, roomId))) / 100);
   }
 
   // What this shop shows you: items above your level stay out of sight
@@ -137,7 +149,10 @@ class Shops {
     if (w && !keeper.keywords.includes(w) && !keeper.name.toLowerCase().split(/\s+/).includes(w)
       && !keeper.keywords.some((k) => k.startsWith(w))) return false;
     player.shopMenu = { room: player.character.room };
-    const lines = [keeper.greet];
+    const { standing } = this.game;
+    const { room } = player.character;
+    standing.news(player, { shop: room });
+    const lines = [standing.shopGreeting(player.character, room) || keeper.greet];
     keeper.topics.forEach((t, i) => lines.push(`  ${i + 1}. ${t.label}`));
     lines.push(`  ${keeper.topics.length + 1}. Trade`, '(Type "ask <number>", or "trade".)');
     player.send(lines.join('\n'));
@@ -175,11 +190,14 @@ class Shops {
     const sells = showAll ? all : all.filter(near);
     if (!sells.length) return player.send(`${cap(shop.name)} has nothing for sale just now.`);
     const lines = [`${cap(shop.name)} sells:`];
+    const off = this.game.standing.discount(player.character, roomId);
     for (const e of sells) {
       const t = inv.templates[e.item];
       const left = this.left(roomId, shop, e);
-      const price = shop.barter ? goodsWord(goodsPrice(t))
-        : t.kind === 'ammo' ? `${I.formatMoney(t.value)} a shot` : I.formatMoney(t.value);
+      const price = shop.barter ? goodsWord(this.goodsCost(player.character, roomId, t))
+        // Part of a copper bit off each shot can't be shown, so ten together.
+        : t.kind === 'ammo' ? (off ? `${I.formatMoney(this.cost(player.character, roomId, t, 10))} for 10 shots` : `${I.formatMoney(t.value)} a shot`)
+          : I.formatMoney(this.cost(player.character, roomId, t));
       const stock = left === Infinity ? '' : left <= 0 ? '  (sold out until tomorrow)' : `  (${left} left today)`;
       const q = I.qualityWord(t.quality);
       lines.push(`  {item}${t.name}{/}${q ? ` (${q})` : ''}: ${price}${stock}`);
@@ -188,7 +206,11 @@ class Shops {
     if (shop.barter) {
       const n = this.tradeGoods(player.character).length;
       lines.push(`You carry ${n} trade ${n === 1 ? 'good' : 'goods'}.`);
-    } else lines.push(`You have ${I.formatMoney(player.character.coins || 0)}.`);
+      if (this.game.standing.goodsOff(player.character, roomId)) lines.push('(Prices for a friend: one good less each, but never below one.)');
+    } else {
+      if (off) lines.push(`(Your prices: ${off}% off, for your standing in the city.)`);
+      lines.push(`You have ${I.formatMoney(player.character.coins || 0)}.`);
+    }
     return player.send(lines.join('\n'));
   }
 
@@ -215,7 +237,7 @@ class Shops {
     if (left <= 0) return player.send(`${cap(t.name)}: sold out until tomorrow.`);
     if (count > left) return player.send(`Only ${left} left today.`);
     if (shop.barter) return this.barterBuy(player, here, entry, t, left);
-    const cost = t.value * count;
+    const cost = this.cost(ch, roomId, t, count);
     if ((ch.coins || 0) < cost) return player.send(`That costs ${I.formatMoney(cost)}, and you have ${I.formatMoney(ch.coins || 0)}.`);
 
     // Shot and powder joins any stack you already carry.
@@ -241,7 +263,7 @@ class Shops {
   barterBuy(player, { roomId, shop }, entry, t, left) {
     const ch = player.character;
     const inv = this.game.inventory;
-    const cost = goodsPrice(t);
+    const cost = this.goodsCost(ch, roomId, t);
     const goods = this.tradeGoods(ch);
     if (goods.length < cost) return player.send(`That costs ${goodsWord(cost)}, and you carry ${goodsWord(goods.length)}.`);
     const paid = goods.slice(0, cost);
@@ -286,7 +308,7 @@ class Shops {
     if (!item) return player.send(`You aren't carrying "${word}". (Remove things you're wearing first.)`);
     if (item.kit) return player.send(this.notKit(player));
     if (inv.isUnique(item)) return player.send(inv.yoursAlone(item));
-    const pay = this.offer(here.shop, item);
+    const pay = this.offer(here.shop, item, ch, here.roomId);
     if (pay === null) return player.send(`${cap(here.shop.name)} won't buy ${inv.name(item)}.`);
     if (pay <= 0) return player.send(`${cap(inv.name(item))} isn't worth anything here.`);
     const t = inv.t(item);
@@ -310,7 +332,7 @@ class Shops {
     if (!item) return player.send(`You aren't carrying "${word}". (Remove things you're wearing first.)`);
     if (item.kit) return player.send(this.notKit(player));
     if (inv.isUnique(item)) return player.send(inv.yoursAlone(item));
-    const pay = this.offer(here.shop, item);
+    const pay = this.offer(here.shop, item, ch, here.roomId);
     if (pay === null) return player.send(`${cap(here.shop.name)} wouldn't buy ${inv.name(item)}.`);
     if (pay <= 0) return player.send(`${cap(inv.name(item))} isn't worth anything here.`);
     return player.send(`${cap(here.shop.name)} would pay ${I.formatMoney(pay)} for ${inv.name(item)}.`);

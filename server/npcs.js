@@ -19,7 +19,7 @@ const PLAIN_END = '\u0002';
 const plain = (text) => `${PLAIN_START}${text}${PLAIN_END}`;
 
 // Titles that come before a name ("Captain Tyrus Vorta").
-const TITLES = ['Captain', 'Fire Master', 'Corporal', 'Engineer', 'Elder', 'Hunt-leader', 'Sister'];
+const TITLES = ['Captain', 'Fire Master', 'Corporal', 'Sergeant', 'Engineer', 'Elder', 'Hunt-leader', 'Sister'];
 
 // Every NPC in the game data, once each, as { name, words, description }.
 function allNpcs() {
@@ -78,11 +78,13 @@ class Npcs {
       if (roomId === S.YARD) for (const m of Object.values(S.mentors)) names.add(m.name);
       else if (z.mentor && S.mentors[z.mentor]) names.add(S.mentors[z.mentor].name);
     }
-    if (game.quests) for (const [, p] of game.quests.peopleIn(roomId, ch)) names.add(p.name);
+    // Someone in two places has a description for each (Olen, in and out).
+    const own = new Map();
+    if (game.quests) for (const [, p] of game.quests.peopleIn(roomId, ch)) { names.add(p.name); own.set(p.name, p.description); }
     const room = game.rooms[roomId];
     if (room && room.shop && SHOP_TALK[roomId]) names.add(SHOP_TALK[roomId].name);
     if (room && room.trainer && CLASSES[room.trainer]) names.add(CLASSES[room.trainer].trainer);
-    return this.all.filter((n) => names.has(n.name));
+    return this.all.filter((n) => names.has(n.name)).map((n) => ({ ...n, description: own.get(n.name) || n.description }));
   }
 
   // The NPC here that a word means ("vorta", "captain", "the quartermaster").

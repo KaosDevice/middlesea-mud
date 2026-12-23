@@ -3421,3 +3421,19 @@ it's over. Settled by the user before that:
   251 (simulated).
 - **Claude's addition, for the user to change:** below a patrol's level, you get the
   same share of your own level.
+
+### 7.26 Factions (23 December 2026)
+
+- **The user:** "draft the factions", then "Build it", which accepts the draft's four
+  recommendations: the city, the camps and the free giants; the ice hunters count as
+  part of the camps; standing never goes down; and both choices as written.
+- **Built** (`design/factions-draft.md`, `server/standing.js`): points for stories,
+  patrols, choices and one enemy each; "standing" and a line in "score"; two warmer
+  greetings for each person; up to 10% off in the city, and one good less from
+  Brannoc; one gift from each group.
+- **Claude's choices, for the user to change:** the three gifts (the gate guard's
+  belt, the cord of the camps, Gritha's thimble) and all the greetings; warmer
+  greetings are said even when somebody has no work for you; where a story has changed
+  what somebody says, the warmer greeting comes after it; and shot is priced by the
+  ten for people with a discount.
+- **Doesn't change:** any fight, and nothing is locked.

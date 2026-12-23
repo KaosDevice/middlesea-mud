@@ -559,3 +559,20 @@ description:
   The red rag an Unbowed giant ties where a collar would go. It's good
   thick cloth, and big enough to make you a cloak down to the knees. It
   has been folded very small, and the creases won't come out.
+
+# Gritha's gift to a friend of the free giants (design/factions-draft.md).
+item: grithas-thimble
+name: Gritha's thimble
+kind: armour
+slot: trinket
+armour: 0
+level: 80
+quality: rare
+unique: yes
+bonus: hea +7
+value: 40 towers
+keywords: thimble, gritha
+description:
+  An iron thimble the size of a bucket, dented all over by needles as
+  long as your arm. Nothing has ever come through it. You carry it on a
+  strap, and it's useful for porridge.

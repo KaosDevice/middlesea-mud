@@ -28,7 +28,7 @@ if (questErrors.length) {
   process.exit(1);
 }
 // What shopkeepers say must belong to real shops.
-const talkErrors = require('../server/shops').validateTalk(rooms);
+const talkErrors = [...require('../server/shops').validateTalk(rooms), ...require('../server/standing').validateStanding(questScript, { rooms, monsters, items })];
 if (talkErrors.length) {
   console.log(`Found ${talkErrors.length} problem(s) in what shopkeepers say:`);
   for (const e of talkErrors) console.log(`  ${e}`);

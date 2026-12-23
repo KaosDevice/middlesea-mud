@@ -13,6 +13,9 @@
 //   only there for characters who have finished it (Issa). hereDone: { quest,
 //   text }: shown instead of "here" once you've finished that quest;
 //   doneGreet, doneDescription and doneNothing work the same way.
+//   trusted, friend: how they greet someone their group trusts, or a
+//   friend of it (standing.js). onlyChoice, notChoice: a choice's id in
+//   standing.js; there only while you have it to make, or only when you don't.
 //   movesTo: { quest, room }: where they stand instead once you've
 //   finished that quest (Anezka).
 //
@@ -59,6 +62,8 @@ module.exports = {
       here: 'Captain Tyrus Vorta of the militia stands in the gateway with a slate of duty rosters, watching the road.',
       description: 'A lean human captain of the militia in dark wool, with a slate of duty rosters under one arm and a sword that has seen use. Vorta watches the road west the way a farmer watches the sky.',
       greet: 'Captain Vorta looks you over. "Another one out of the fog. Good. The militia always needs hands."',
+      trusted: '"You again. Good," says Captain Vorta. "I\'ve stopped writing your name in the gate book. The guards know it."',
+      friend: '"If it\'s work you\'re after, I\'ll look at the slate," says Captain Vorta. "If it\'s the stove, go on in. There\'s tea on it."',
       nothing: '"Nothing for you today," says Captain Vorta. "Come back tomorrow; the road never stays quiet for long."',
     },
     harg: {
@@ -68,6 +73,8 @@ module.exports = {
       here: 'Fire Master Harg, high priest of Krakatal, tends the forge, sleeves rolled to the shoulder.',
       description: 'A broad dwarf, high priest of Krakatal, sleeves rolled to the shoulder and forearms scarred white by sparks. Harg\'s beard is braided tight against the fire, and the hammer at Harg\'s belt is worn smooth with use.',
       greet: 'Fire Master Harg looks up from the coals. "Krakatal\'s fire burns for anyone willing to work. Are you?"',
+      trusted: '"I\'ve heard the smiths talk about you," says Fire Master Harg. "They don\'t talk about many people who can\'t make a nail."',
+      friend: 'Fire Master Harg pulls a stool up to the coals with one foot. "Sit by the fire. Friends of the city don\'t stand at the back."',
       nothing: 'Fire Master Harg turns back to the forge. "Not today. The fire will tell me when I need you."',
     },
     danek: {
@@ -77,6 +84,8 @@ module.exports = {
       here: 'Corporal Ilka Danek of the militia warms both hands at the brazier by the door.',
       description: 'A wiry human corporal of the militia, wrapped in a cloak that has been rained on too often. Danek keeps both hands near the brazier and both eyes on the road.',
       greet: 'Corporal Danek nods to you.',
+      trusted: 'Corporal Danek moves over to make room at the brazier. "They say you\'re all right, down at the gate."',
+      friend: 'Corporal Danek hands you a tin cup before you\'ve sat down. "It\'s only hot water. I tell people it\'s soup."',
       nothing: 'Corporal Danek nods. "Quiet out here, mostly. Mind the wolves."',
     },
     // Karl of the Pig and Shield (the user's report, 29 November 2026:
@@ -89,6 +98,8 @@ module.exports = {
       here: 'Karl stands behind the long table, wiping a mug that is already clean.',
       description: 'A broad, slow-spoken human with forearms like hams, and a face that remembers everyone who has ever owed him a copper. He keeps one eye on the door and one on the hearth.',
       greet: 'Karl looks at you a moment, the way he looks at everyone, as if filing you away.',
+      trusted: '"I\'ve heard your name in here three times this week," says Karl. "Nobody was complaining, either."',
+      friend: '"That\'s your chair," says Karl. "I moved a man out of it."',
       nothing: 'Karl looks at you a moment, the way he looks at everyone, as if filing you away. "Sit by the fire. You\'ll mend faster in here than out there. And no, I won\'t say which came first, the pig or the shield."',
     },
     // ---------- Dockside (the user, 30 November 2026; design/ice-crabs-draft.md) ----------
@@ -103,6 +114,8 @@ module.exports = {
       here: 'Brakka Ironfin is behind the bar, pouring a beer and listening to the fishers complain.',
       description: 'A broad half-orc with a shaved head, a gold ring through one tusk, and forearms covered in old net scars. Brakka fished these waters for twenty years before buying the tavern, and still checks the sky through the window every few minutes.',
       greet: 'Brakka Ironfin sets down the jug and leans on the bar.',
+      trusted: '"The dockers speak well of you," says Brakka Ironfin. "They don\'t speak well of each other."',
+      friend: 'Brakka Ironfin sets a cup in front of you. "You don\'t pay for the first one. Don\'t tell the table by the door, they\'ve been trying for years."',
       nothing: '"Sit down, warm up, buy something," says Brakka Ironfin. "The horn? An ice devil\'s. No, I won\'t say who killed it."',
     },
     petr: {
@@ -112,6 +125,8 @@ module.exports = {
       here: 'Petr Solny, the dockmaster, is here, checking a list of barrels against his ledger.',
       description: 'A lean, gray-bearded human in an oilskin coat, with a ledger under one arm and a pencil behind each ear. He counts every barrel that comes off a boat and frowns at the ones that are short.',
       greet: 'Petr Solny looks up from the ledger.',
+      trusted: '"You\'re on my good list," says Petr Solny. "It\'s a short list. It fits on the back of a label."',
+      friend: 'Petr Solny pushes a barrel toward you with one foot, for a seat. "Not that one. That one\'s herring."',
       nothing: '"Busy," says Petr Solny, without looking up. "Come back when I\'m not."',
     },
     // ---------- The near tundra (step 9; approved 26 November 2026) ----------
@@ -122,6 +137,8 @@ module.exports = {
       here: 'Urza Two-Rivers is here, between lessons, with a map of the near tundra scratched on a hide.',
       description: 'A rangy half-orc with a weathered face and two blue lines tattooed down one cheek, one for each river of a western tribe\'s home. Urza wears tundra furs even in the city, and has a bowstring always half-restrung.',
       greet: 'Urza Two-Rivers looks up from the bowstring. "Looking for tundra work? I have hunts for anyone who can travel."',
+      trusted: '"I had a letter from home," says Urza Two-Rivers. "Well, a knot in a string. You\'re in it. It\'s a good knot."',
+      friend: '"When you go out west, you don\'t need me to speak for you now," says Urza Two-Rivers. "I\'ll have to find something else to be good at."',
       nothing: '"Nothing today," says Urza Two-Rivers. "The tundra will have more work tomorrow."',
     },
     kesh: {
@@ -132,6 +149,8 @@ module.exports = {
       hereDone: { quest: 'stolen-post', text: 'Kesh, the half-orc go-between for the tribes, stands by the ancestor post in the middle of the camp.' },
       description: 'A half-orc in layered furs, with the beads of several tribes worked into one long braid. Kesh stands very still, the way people do when they are holding something in.',
       greet: 'Kesh looks at you for a long moment before speaking.',
+      trusted: '"The families ask me who you are," says Kesh. "I used to say, a traveler. Now I tell them your name."',
+      friend: '"There\'s a place for you at the fire," says Kesh. "Nobody has to ask me first any more."',
       nothing: '"The camp is grateful," says Kesh. "Go well. When you are stronger, the tribes\' own camps lie far to the west, round the shoulder of the mountains. Travel there from the Tundra\'s Edge, east of here."',
     },
     // ---------- The old mines (step 9; approved 26 November 2026) ----------
@@ -142,6 +161,8 @@ module.exports = {
       here: 'Bogdan Mardelve, foreman of the miners\' guild, leans on the barrier, listening to the dark.',
       description: 'A stocky dwarf foreman of the miners\' guild, his beard gray with rock dust and a lamp hooked to his belt. Bogdan keeps glancing past the barrier into the dark, frowning.',
       greet: 'Bogdan Mardelve looks you over. "You\'ve a light? Good. We\'ve work below."',
+      trusted: '"The lads have been asking if you\'re coming down with them," says Bogdan Mardelve. "They feel better with you about. So do I."',
+      friend: '"There\'s a lamp on the hook with your name on it," says Bogdan Mardelve. "The guild pays for the oil."',
       nothing: '"Nothing for you today," says Bogdan Mardelve. "The mountain keeps its own hours."',
     },
     radka: {
@@ -152,6 +173,8 @@ module.exports = {
       description: 'A neat, careful dwarf of the blast engineers\' guild, eyebrows singed short, fingers quick and steady. Radka sorts fuses by length and never once looks at the lamp.',
       greet: 'Radka Icebreak glances up without stopping. "Careful hands? I need careful hands."',
       doneNothing: { quest: 'the-long-song', text: '"Nothing needs blowing up or fixing today," says Radka Icebreak. "If you see my sister, tell her I know about the long fuse. I counted them."' },
+      trusted: '"You can stand on this side of the rope," says Radka Icebreak. "I don\'t let people on this side of the rope."',
+      friend: '"Hold this," says Radka Icebreak, and gives you the end of a fuse. "I wouldn\'t give it to anybody else. Don\'t let go of it."',
       nothing: '"Nothing needs blowing up or fixing today," says Radka Icebreak. "Come back tomorrow."',
     },
     // ---------- The tribe lands (step 9; approved 26 November 2026) ----------
@@ -163,6 +186,8 @@ module.exports = {
       description: 'An old woman of the shore tribe, weathered as driftwood, with a net across both knees and hands that mend it without needing her eyes. Mirka watches the sea while she works.',
       greet: 'Mirka Grey-Gull looks up from the net. "A traveller from the city. Sit. The fishers always need a strong back."',
       doneNothing: { quest: 'the-walkers', text: '"Nothing today," says Mirka Grey-Gull. "Bera walked in with a wool hat on, wanting supper. I hear we have you to thank."' },
+      trusted: '"Take the dry end of the log," says Mirka Grey-Gull. "I keep it for people I like."',
+      friend: 'Mirka Grey-Gull puts a bowl in your hands. "Eat first. You can tell me what you want when it\'s empty."',
       nothing: '"Nothing today," says Mirka Grey-Gull. "The sea is quiet, and so are we."',
     },
     // Brannoc Many-Knots, the trader at the Crossing Camp, is a barter shop
@@ -174,6 +199,8 @@ module.exports = {
       here: 'Hunt-leader Toruk Far-Spear, a broad half-orc with a grey braid, leans on a spear taller than any of the others.',
       description: 'A broad half-orc with a gray braid and a hunter\'s scars, leaning on a spear taller than any of the others. Toruk looks at you the way he might judge a frozen lake: where it will hold, and where it won\'t.',
       greet: 'Toruk Far-Spear looks you up and down. "You carry a weapon like you know the end that bites. Good."',
+      trusted: '"Sit on this side of the fire," says Toruk Far-Spear. "The smoke goes the other way."',
+      friend: '"My sister\'s boy asks if you\'re coming on the autumn hunt," says Toruk Far-Spear. "I said I\'d ask you, so I\'ve asked."',
       nothing: '"No hunt for you today," says Toruk Far-Spear. "Rest. The land will still be here."',
     },
     // ---------- Shut-Gate Keep (the level 75 dungeon; approved 22 December 2026, design/keep-draft.md) ----------
@@ -207,10 +234,23 @@ module.exports = {
       keywords: ['olen', 'birk', 'driver'],
       room: 'hill-fort/storehouse',
       goneOnceDead: 'hill-fort/grell',
+      notChoice: 'two-loads',
       here: 'Olen Birk, a sledge driver, sits on the straw bed with a blanket round him.',
       description: 'A round-faced sledge driver in his forties, unshaven, in a coat with the buttons gone. He looks bored more than frightened.',
       greet: OLEN,
       nothing: OLEN,
+    },
+    // The same Olen, free, once you've beaten Grell, until you've told him
+    // which load goes first (standing.js, design/factions-draft.md).
+    'olen-out': {
+      name: 'Olen Birk',
+      keywords: ['olen', 'birk', 'driver'],
+      room: 'hill-fort/fort-path',
+      onlyChoice: 'two-loads',
+      here: 'Olen Birk is putting dogs in harness in front of an empty sledge. He waves you over. (Type "talk olen".)',
+      description: 'A round-faced sledge driver in his forties, unshaven, in a coat with the buttons gone. He has tied it shut with a bit of harness, and he looks pleased to be cold.',
+      greet: 'Olen Birk nods to you.',
+      nothing: 'Olen Birk nods to you.',
     },
     // ---------- The beast wastes (step 9; approved 28 November 2026) ----------
     dorn: {
@@ -220,6 +260,8 @@ module.exports = {
       here: 'Sergeant Ilka Dorn is here, watching the wastes.',
       description: 'A broad, weathered woman in a guard\'s mail coat with the city\'s iron tower on the chest, a crossbow propped beside her. Names are chalked on the parapet behind her, and some are crossed out.',
       greet: 'Sergeant Dorn looks round. "Want to go over? We lower you on the rope. To come back, say \'rope\' from the bottom and we\'ll haul you up. Don\'t make us wait in the cold. Or there\'s the border, by pony: say \'travel border\'. You\'ll want to be eighty. The Red Jaw were the ones who got left behind."',
+      trusted: '"I told the winch crew to be quick when it\'s you on the rope," says Sergeant Dorn. "They\'re quick for me and the captain. Now it\'s three."',
+      friend: '"Come up out of the wind," says Sergeant Dorn. "I\'ve got half a pie. My sister thinks I don\'t eat."',
       nothing: '"Nothing for you today," says Sergeant Dorn. "Watch yourself out there."',
     },
     rusk: {
@@ -230,6 +272,8 @@ module.exports = {
       description: 'A thin, sunburned sailor in a salt-stained coat, one arm in a sling made of sailcloth. He keeps a boat hook across his knees and watches the beach through a crack in the hull.',
       greet: 'Rusk looks round. "The tide threw us up here three weeks ago. I\'m the last. The rest went into the hills, or into the beastmen. I know there\'s a rope up the wall. I\'m not going home without the captain\'s chest. The current runs in a circle round the whole Middle Sea, you know. Everything that\'s lost out there ends up on this shore sooner or later. Us too."',
       doneGreet: { quest: 'captains-chest', text: 'Rusk looks round, with one hand on the captain\'s chest. "I\'m for the rope, as soon as this arm\'s mended. There are families waiting on their pay."' },
+      trusted: '"The guards shouted your name down the wall the other night," says Rusk. "They wanted to know if I\'d seen you. They sounded worried."',
+      friend: '"There\'s a bit of ship\'s biscuit left," says Rusk, and breaks it in two. "They think a lot of you up there. I can see why."',
       nothing: '"Nothing today," says Rusk. "Sit by the fire a while, if you like."',
     },
     // ---------- The northern sea (levels 40 to 50; approved 15 December 2026, design/northern-sea-draft.md) ----------
@@ -241,6 +285,8 @@ module.exports = {
       here: 'Halka Long-Track is here, checking her dogs\' harness.',
       description: 'A lean, wind-burned woman in sealskin, with frost scars across both cheeks. She checks each dog\'s paws before she looks at you.',
       greet: HALKA,
+      trusted: '"Pat the dogs if you like," says Halka. "Not the lead dog. She\'ll get used to you."',
+      friend: 'The lead dog leans on your leg. "She doesn\'t do that," says Halka. "She doesn\'t do that to me."',
       nothing: HALKA,
       doneNothing: { quest: 'the-taken', text: HALKA_DONE },
     },
@@ -253,6 +299,8 @@ module.exports = {
       doneDescription: { quest: 'the-taken', text: 'An old woman in a sealskin coat sewn with small bone fish. Her hands are burned by cold and rope. All five snow houses are lit now, and she still counts them.' },
       greet: 'Sanna moves over to make room by the fire. "Warm yourself. Sleep here if you need to. Nine of ours are gone, and it wasn\'t the sea that took them."',
       doneGreet: { quest: 'the-taken', text: 'Sanna moves over to make room by the fire. "Warm yourself. Sleep here if you need to. There\'s always a place for you."' },
+      trusted: '"They told us about you down in the camps," says Sanna. "They said you eat what you\'re given and don\'t complain. That\'s good manners out here."',
+      friend: '"I\'ve mended your blanket," says Sanna. "It wasn\'t your blanket before. It is now."',
       nothing: '"Nothing today," says Sanna. "If you go as far as the bay on the far shore, look at the ice before you stand on it. Grandmother Maw lives under it. She\'s older than our songs. Don\'t go to the bay alone."',
     },
     dov: {
@@ -277,6 +325,8 @@ module.exports = {
       greet: 'Runa pulls the wool out of one ear. "Put wool in your ears when you sleep. I mean it. I\'m Sanna\'s daughter. I follow the ones who walk, and I bring back who I can."',
       doneGreet: { quest: 'the-long-song', text: 'Runa pulls the wool out of one ear, and remembers she doesn\'t have to. "It\'s stopped. I\'m Sanna\'s daughter. I\'m looking for the ones who walked and haven\'t got home yet."' },
       doneNothing: { quest: 'the-long-song', text: '"Nothing today," says Runa. "I slept all night. I\'d forgotten you could."' },
+      trusted: '"The camps sent word about you," says Runa. "I was glad. Most people who come this far, nobody knows them."',
+      friend: '"I\'ve saved you the good wool," says Runa. "It\'s only less bad. But I saved it."',
       nothing: '"Nothing today," says Runa. "If you can\'t hear yourself think, go and stand by the black stone. I don\'t know why it works."',
     },
     grusha: {
@@ -287,6 +337,8 @@ module.exports = {
       description: 'A short, square dwarf with no eyebrows left at all and a satchel she doesn\'t let you stand near. The tower of Iron Torvah is stamped on the buckle.',
       greet: '"Blast engineers\' guild," Grusha whispers. "You\'ll know my sister, Radka. She sorts fuses. I light them. I\'m not here, and the king doesn\'t know. Somebody had to come and look. Now I\'ve looked, and I wish I\'d brought more powder."',
       doneGreet: { quest: 'the-long-song', text: '"Listen to that," says Grusha. "Nothing. Well, next to nothing. I\'m staying until I\'m sure. If you see my sister, Radka, tell her I used the long fuse."' },
+      trusted: '"Word gets about in the guild," Grusha whispers. "They say you listen when somebody shouts \'get down\'. That\'s all we ask of anybody."',
+      friend: '"They\'d stand you a drink in any guild hall in the city," Grusha whispers. "When we\'re home, I\'ll come with you and have one too."',
       nothing: '"Nothing today," says Grusha. "There\'s a thing in the court to the west of the gate. My charges wouldn\'t scratch it. Take friends or leave it be."',
     },
     herder: {
@@ -362,6 +414,8 @@ module.exports = {
       description: 'A giantess sitting down, which puts her face level with yours if you stand on the table. She has a goat under one arm and flour up to the elbows.',
       greet: '"Mind the step," says Gritha. "It\'s a big one. My grandmother laid this stretch of wall with a collar on, and the day it came off she cut a door in it and moved in. I don\'t kneel to anybody. I don\'t want anybody kneeling to me either. The draft\'s bad enough."',
       doneGreet: { quest: 'the-shepherds-count', text: '"Mind the step," says Gritha, "and mind the little ones. I counted them last night. Eleven. I did it again this morning, for the pleasure of it."' },
+      trusted: '"I\'ve put a stool out," says Gritha. "It\'s a bucket, but it\'s the right height."',
+      friend: '"The little ones have been arguing about who gets to carry you in," says Gritha. "Nobody does. I\'ve told them."',
       nothing: '"Nothing today," says Gritha. "Sit by the fire. You\'re not in the way. You\'d have to be a good deal bigger to be in the way."',
     },
     oskel: {
@@ -374,6 +428,8 @@ module.exports = {
       doneDescription: { quest: 'small-collars', text: 'A young giant sitting in the open with his legs stretched out, getting the cramp out of them. There\'s nothing in his fist, and nothing round his neck.' },
       greet: '"You can see me?" says Oskel. "Everybody can see me. I carried a spear for them for two years. Nobody makes you kneel, they said. It\'s true, nobody does. Then I asked the smith who the little ones were for."',
       doneGreet: { quest: 'small-collars', text: '"You can see me," says Oskel. "Good. Forty of them came by here on the way home, and they could all see me too. One of them waved."' },
+      trusted: '"I told Gritha\'s family about you," says Oskel. "I did all the voices."',
+      friend: '"I made you a chair," says Oskel. "It came out a bit big. You could live in it."',
       nothing: '"Nothing today," says Oskel. "Don\'t go up to the chair. She\'s not cruel. She\'ll ask you to stand aside, once, nicely. Bring friends, or stand aside."',
     },
 

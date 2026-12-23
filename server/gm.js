@@ -115,6 +115,7 @@ class Gm {
       money: I.formatMoney(ch.coins || 0),
       wearing: ch.equipment ? inv.equipped(ch).map(([slot, item]) => `${slot}: ${inv.name(item)}`) : [],
       carrying: (ch.inventory || []).map((item) => inv.name(item)),
+      standing: this.game.standing.scoreLines(ch).join('') || null,
       quests: Object.keys(quests.state(ch).active || {}).map((id) => (quests.quest(id) || { title: id }).title),
     };
   }

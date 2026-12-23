@@ -18,6 +18,7 @@ const { UsePoison } = require('./use-poison');
 const HELP_TOPICS = require('./help');
 const { Zone, tally, classesOffered } = require('./zone');
 const { Quests } = require('./quests');
+const { Standing } = require('./standing');
 const { Classes } = require('./classes');
 const { Skills } = require('./skills');
 const { Raises } = require('./raises');
@@ -66,13 +67,13 @@ const SHORT_COMMANDS = [
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
-  'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight',
+  'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight', 'standing',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
 // Short words that stay with the older command when a newer one shares
-// them: "app" is still appeal ("appl" is apply, Use Poison).
-const KEEP_SHORT = { app: 'appeal' };
+// them: "app" is still appeal ("appl" is apply, Use Poison), and "stan" is stand.
+const KEEP_SHORT = { app: 'appeal', stan: 'stand' };
 
 // The east wall's rope (the beast wastes, design/beast-wastes-draft.md).
 const ROPE_WAIT_SECONDS = 6;
@@ -144,6 +145,7 @@ const HELP = [
   'stand: get up. rest (or sit, sleep): says how resting works; there is nothing to do but wait.',
   'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
   'accept [number or a word from its title]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
+  'standing: what the city, the camps and the free giants think of you.',
   'sneak, pray, read <something>: other ways to solve a problem (in the grey zone, and in some quests).',
   'apply <poison>: (rogues and scouts with Use Poison) coat your weapon with venom. In a fight it costs your attack that round.',
   'hide: (rogues and scouts) hide; your next "kill" is a strike from hiding. sneak <direction>: move while hidden.',
@@ -221,6 +223,7 @@ class Game {
     this.usePoison = new UsePoison(this);
     this.zone = new Zone(this);
     this.quests = new Quests(this);
+    this.standing = new Standing(this); // what the city, the camps and the free giants think of you
     this.classes = new Classes(this);
     this.skills = new Skills(this);
     this.callBack = new CallBack(this);
@@ -609,6 +612,7 @@ class Game {
       case 'map': return player.send(this.map.text(player));
       case 'appeal': return this.gmScreen.appeal(player, rest);
       case 'score': return this.score(player);
+      case 'standing': return this.standing.show(player);
       case 'language':
       case 'languages': return this.language(player, rest);
       case 'prompt': return this.setPrompt(player, rest);
@@ -691,7 +695,7 @@ class Game {
         return this.inventory.examine(player, rest);
       case 'list':
       case 'trade': return this.shops.list(player, rest);
-      case 'ask': return this.shops.ask(player, rest);
+      case 'ask': return this.standing.ask(player, rest) || this.shops.ask(player, rest);
       case 'buy': return this.shops.buy(player, rest);
       case 'sell': return this.shops.sell(player, rest);
       case 'value': return this.shops.value(player, rest);
@@ -918,6 +922,7 @@ class Game {
     lines.push(...this.classes.describeRoom(player, player.character.room));
     lines.push(...this.zone.describeRoom(player, player.character.room));
     lines.push(...this.quests.describeRoom(player, player.character.room));
+    lines.push(...this.standing.describeRoom(player, player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     if (player.hidden) lines.push('You are hidden.');
     if (this.invisible(player)) lines.push('You are invisible (GM).');
@@ -1130,6 +1135,7 @@ class Game {
       ...this.raises.scoreLines(ch),
       ...this.classes.scoreLines(ch, player),
       ...this.zone.scoreLines(ch),
+      ...this.standing.scoreLines(ch),
       ...this.death.scoreLines(ch),
       ...this.poison.scoreLines(ch),
       ...this.burning.scoreLines(ch),

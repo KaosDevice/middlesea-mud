@@ -1473,6 +1473,7 @@ class Combat {
       this.game.gainExperience(p, pay.get(p));
       if (this.game.zone) this.game.zone.onKill(p, m, room);
       if (this.game.quests) this.game.quests.onKill(p, m, room);
+      if (this.game.standing) this.game.standing.onKill(p, m);
     }
     this.joinWhenFree(m, killer);
   }

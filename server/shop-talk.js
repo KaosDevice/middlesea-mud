@@ -3,7 +3,8 @@
 // choice is always Trade (the shop's list). Approved by the user on 26
 // November 2026 ("Approve, build it"; design/shopkeeper-talk-draft.md).
 // Plain data, keyed by shop room, easy to edit. Talking never changes
-// prices or stock. The deep ice is talked of on the tundra only (Brannoc),
+// prices or stock. trusted and friend take greet's place for people the
+// city or the camps trust (standing.js). The deep ice is talked of on the tundra only (Brannoc),
 // and only vaguely; the quartermaster says nothing about the grey zone.
 //
 // Each shop: name, keywords (what "talk <word>" finds them by), greet, and
@@ -14,6 +15,8 @@ module.exports = {
     name: 'Ivas',
     keywords: ['ivas', 'shopkeeper'],
     greet: 'Ivas looks up from a tally of socks. "Buying, selling or just listening? I do all three."',
+    trusted: 'Ivas waves you past two people who were there first. "Buying, selling or just listening? They can wait. They only want string."',
+    friend: 'Ivas has the kettle on before the door shuts behind you. "I\'ve got gossip, and nobody to tell it to who isn\'t in it."',
     description: 'A sharp-eyed human with a pencil behind one ear and a tally of socks on the counter. Ivas weighs every customer quickly and fairly, the same way Ivas weighs rope.',
     topics: [
       {
@@ -34,6 +37,8 @@ module.exports = {
     name: 'Ondra Broznez',
     keywords: ['ondra', 'broznez', 'smith', 'shopkeeper'],
     greet: 'Ondra Broznez works the bellows a moment longer before turning. "Speak up. The forge doesn\'t stop for talk."',
+    trusted: '"You know what good work looks like," says Ondra Broznez. "Look, then, and tell me what you need."',
+    friend: '"I kept the better one back for you," says Ondra Broznez. "Don\'t tell the others I\'ve got a back."',
     description: 'A dwarf smith in a scorched leather apron, arms like bridge cables, beard tucked into a belt away from the sparks. Ondra looks every blade over twice before it goes up on the wall.',
     topics: [
       {
@@ -50,6 +55,8 @@ module.exports = {
     name: 'Zora Pell',
     keywords: ['zora', 'pell', 'tailor', 'shopkeeper'],
     greet: 'Zora Pell doesn\'t stop sewing. "Wool, canvas or leather? Sit, if you can find somewhere. Not on the red braid."',
+    trusted: 'Zora Pell clears a pile of wool off the good chair. "Sit. I know your size by now."',
+    friend: 'Zora Pell bites off a thread. "Give me that coat a minute. No, I\'m not charging you, I just can\'t look at that sleeve any longer."',
     description: 'A halfling of the weavers\' guild sitting cross-legged on the counter, a needle flashing in and out of dark wool. A strip of bright red braid is pinned on Zora\'s own collar, the same as the one in the window.',
     topics: [
       {
@@ -66,6 +73,8 @@ module.exports = {
     name: 'Taras Icebreak',
     keywords: ['taras', 'icebreak', 'shopkeeper'],
     greet: 'Taras Icebreak keeps both hands flat on the counter, well away from the kegs. "Licence first, questions second. What is it?"',
+    trusted: 'Taras Icebreak takes one hand off the counter to wave. "I don\'t need to see your papers. I need to have asked. So, I\'ve asked."',
+    friend: 'Taras Icebreak takes both hands off the counter, and looks surprised to have done it. "Come in. Stamp your feet out there, not in here."',
     description: 'A careful dwarf with both hands kept flat on the counter, well away from the kegs. Taras smells faintly of sulfur, and wears the royal licence\'s crown mark stitched on one sleeve.',
     topics: [
       {
@@ -82,6 +91,8 @@ module.exports = {
     name: 'Milena Kos',
     keywords: ['milena', 'kos', 'apothecary', 'shopkeeper'],
     greet: 'Milena Kos peers at you over a jar of something green. "You look whole. Mostly. What can I do?"',
+    trusted: '"Show me your hands," says Milena Kos. "Good. All ten. I do worry, you know, with the places you go."',
+    friend: '"You\'re late," says Milena Kos. "I look for you about this time. What is it today, and does it hurt when I do this?"',
     description: 'A brisk halfling with green-stained fingertips and a sprig of something drying in her hair. Milena looks at you the way she looks at a jar on the shelf: checking what\'s inside, and how much is left.',
     topics: [
       {
@@ -127,6 +138,8 @@ module.exports = {
     name: 'Brannoc Many-Knots',
     keywords: ['brannoc', 'many-knots', 'trader', 'shopkeeper'],
     greet: 'Brannoc looks up from a string of knotted cords and pats the sledge beside the fire. "Sit. Warm your hands. Then we\'ll talk about what\'s in your pack."',
+    trusted: 'Brannoc makes room on the sledge without being asked. "Sit. There\'s a cord for you now. Look, this knot\'s your first trade."',
+    friend: '"I\'ll lose on this and be glad to," says Brannoc, and pats the sledge. "Don\'t let the others hear me. They think I\'m getting old."',
     description: 'An old trader wrapped in furs, sitting on a sledge with a string of knotted cords running through his fingers. Every knot is a trade remembered, and Brannoc remembers a great many.',
     topics: [
       {

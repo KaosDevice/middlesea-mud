@@ -72,7 +72,9 @@ packages.
   All 36 bosses were then set for players in found gear, not plain gear
   (`design/boss-gear-draft.md`, notes 7.24): use its numbers, not the older drafts'.
   Rest speeds up past level 40, and the daily patrols there pay 5% of a level
-  (`design/leveling-draft.md`, notes 7.25).
+  (`design/leveling-draft.md`, notes 7.25). The city, the camps and the free giants
+  now remember what a player does for them (`design/factions-draft.md`,
+  `server/standing.js`, notes 7.26).
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
@@ -291,7 +293,7 @@ there too.
   two. Only happens when someone edits areas mid-fight; not decided
   either way.
 - **Not built yet:** from the GM screen: new areas, monsters, items,
-  shops and trainers (rooms themselves can be edited and made); bind rings; folk beliefs; factions; reputation;
+  shops and trainers (rooms themselves can be edited and made); bind rings; folk beliefs; more factions, and quests for friends of the ones there are;
   generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
   used yet (anything costing credits needs the user's yes first).

@@ -485,3 +485,21 @@ keywords: charm, crab, shell
 description:
   A disk of blue-white shell from the big hungry ice crab, drilled and
   hung on a cord. It's always cold to the touch.
+
+# Captain Vorta's gift to a friend of the city (design/factions-draft.md).
+item: gate-belt
+name: the gate guard's belt
+kind: armour
+slot: waist
+weight: cloth
+armour: 0
+level: 35
+quality: rare
+unique: yes
+bonus: hea +3
+value: 18 towers
+keywords: belt, gate, guard
+description:
+  A broad black belt with the city's iron tower on the buckle. The holes
+  have been punched by several different people, none of them your size.
+  There's room for one more.
