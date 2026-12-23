@@ -44,6 +44,7 @@
 
 // Halka Long-Track runs the sled to the sea ice.
 const EYLA = 'Eyla keeps her voice down. "They took us off the shore, a boatload at a time. Skorvug Dhazh has the pens on the ice. He\'ll tell you how well he feeds us. The walrus only minds the crew. Ghezhk won\'t leave those guns, and wants paying. The captain\'s right at the back of the ship, and her brother with her. If you hit one you\'ll have both. I can walk these people home, but not while she\'s alive to send the boats after us."';
+const HALVAR = 'Halvar leans on his fork. "You\'ll have met Mugg. Drosa\'s next, on the sand, and then the little dwarf upstairs with the pick. Mind him. Asta\'s above that. She\'s a good girl, and she\'ll fight you, but she knows when to stop. And he\'s at the top, at his window, looking at the valley they put him out of. Three families came up to his gate in a bad winter, with their herds, and he kept it shut. Some of them died in the snow. He\'ll tell you there wasn\'t the hay. There was. I stacked it, and I\'d counted it twice. I told him so in the spring. He\'s hardly said a word to me since."';
 const OLEN = 'Olen pulls the blanket round his shoulders. "Forty sacks of meal I had on, and they fed me my own meal. Tovik has the gate. Sour, but never hit me. Yeva\'s up past the dogs, and that bear does what she says. Grell\'s in the top hall. Grell reckons somebody will pay to have me back. My brother won\'t, I can tell you that. I\'ll sit here till it\'s over, if it\'s all the same to you."';
 const HALKA = 'Halka doesn\'t look up from the harness. "I run to the sea ice and back. Say \'travel sea\' when you\'re ready. The hunters out there are my mother\'s people, and some of them are missing. And mind yourself. Out there the bears are the easy part."';
 
@@ -174,6 +175,18 @@ module.exports = {
       description: 'A broad half-orc with a gray braid and a hunter\'s scars, leaning on a spear taller than any of the others. Toruk looks at you the way he might judge a frozen lake: where it will hold, and where it won\'t.',
       greet: 'Toruk Far-Spear looks you up and down. "You carry a weapon like you know the end that bites. Good."',
       nothing: '"No hunt for you today," says Toruk Far-Spear. "Rest. The land will still be here."',
+    },
+    // ---------- Shut-Gate Keep (the level 75 dungeon; approved 22 December 2026, design/keep-draft.md) ----------
+    // Halvar gives no quests. He takes the hay down to the families once Vigmar is dead, until the next visit.
+    halvar: {
+      name: 'Halvar',
+      keywords: ['halvar', 'giant'],
+      room: 'keep/hay-barn',
+      goneOnceDead: 'keep/vigmar',
+      here: 'Halvar, an old giant, is squaring off a haystack that was square already.',
+      description: 'An old giant with a bent back and hayseed in his eyebrows. He came into exile with the family because somebody had to see to the hay. He looks at the stack while he talks to you.',
+      greet: HALVAR,
+      nothing: HALVAR,
     },
     // ---------- The Ruin (the level 50 dungeon; approved 22 December 2026, design/ruin-draft.md) ----------
     // Eyla gives no quests. She takes the captives home once the captain is dead, until the next visit.

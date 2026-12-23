@@ -96,7 +96,7 @@
 //                                                  design/lighthouse-undead-draft.md)
 //   hits: <number>                               (optional; its Hits, instead of what its level and
 //                                                  kind give; design/last-door-draft.md, section 5)
-//   dies: <words>                                 (optional; what the room sees after it dies)
+//   dies: <words>                                 (optional; what the room sees after it dies, or gives up)
 //   rival: <monster> | <words>                    (optional; while that monster is dead, this one
 //                                                  has a quarter fewer Hits, and looking at it
 //                                                  adds the words; design/border-draft.md)

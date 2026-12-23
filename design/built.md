@@ -885,3 +885,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `design/abyssal.md`): new names for Black Keep people and the border
   beastmen, and Abyssal or Low Tennic in their writing and speech. Ids in the
   area files didn't change, except in the *Ruin*, which wasn't committed yet.
+- **Shut-Gate Keep, the level 75 dungeon** (22 December 2026,
+  `design/keep-draft.md`, notes 7.17): `areas/keep.txt`, 20 rooms and the Inlet
+  Path outside. Mugg, Drosa, Radko and Asta each bar the way, then Vigmar
+  Shut-Gate and his gate key. Asta gives up instead of dying: a monster that
+  "yields" can now have a "dies:" line. Halvar is in `quest-script.js`. Tests in
+  `test/keep.test.js`.

@@ -19,13 +19,13 @@ room: stone-landing
 name: The Stone Landing
 light: sunlit
 terrain: wild
-exits: north=long-scree, west=low-door
+exits: north=long-scree, south=keep/inlet-path, west=low-door
 description:
   A quay stands in a narrow inlet under the first of the mountains. Its
   steps are as high as your waist, and it has mooring rings a ship could
   sail through. Nothing has tied up here for a very long time. There's a
   black patch on the stone where people have lit fires to be fetched home
-  by.
+  by. To the south a ledge goes off round the head of the inlet.
 journey: docks
 to: west-square/dockside
 description:

@@ -66,6 +66,7 @@ test('the map: 25 rooms, every way has a way back, and the approved links', () =
   for (const id of ids) {
     for (const [dir, to] of Object.entries(rooms[id].exits)) {
       assert.equal(rooms[to].exits[OPP[dir]], id, `${id} ${dir}`);
+      if (to === 'keep/inlet-path') continue; // Shut-Gate Keep (keep.test.js)
       links.add([id, to].map((x) => x.slice(8)).sort().join(' '));
     }
   }

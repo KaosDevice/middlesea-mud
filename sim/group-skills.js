@@ -175,7 +175,7 @@ function play(p, team) {
     }
     const bolt = f.foes.size > 1 && p.ch.power >= 16 ? 16 : 12;
     if (knows('quicken') && !f.quickenUsed && p.ch.power >= bolt && [...f.foes.values()].includes(0)) say('cast quicken');
-    if ((EIGHTY || NINETY || HUNDRED) && f.foes.size > 1) { // (the other modes never used Thunderclap)
+    if (L >= 75 && f.foes.size > 1) { // (level 80 and up, and the level 75 dungeon; the other modes never used Thunderclap)
       const away = [...f.foes].some(([m, b]) => b > 0 && !(m.effects && m.effects.frost > 0));
       if (knows('deep-frost') && away && p.ch.power >= 12) { say('cast deep'); return; }
       if (p.ch.power >= 8) { say('cast thunderclap'); return; }

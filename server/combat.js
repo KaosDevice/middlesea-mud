@@ -1251,6 +1251,9 @@ class Combat {
       // Sparring partners and dummies give up: no corpse, no loot.
       killer.send(`${cap(the(m.name))} is beaten.`);
       this.game.toRoom(room, `${cap(the(m.name))} is beaten.`, killer);
+      // What the room sees when it gives up (Asta, in Shut-Gate Keep).
+      const { dies } = this.templates[m.template] || {};
+      if (dies) { killer.send(dies); this.game.toRoom(room, dies, killer); }
     } else {
       // What it leaves: coins (animals carry none) and any loot it rolls.
       const t = this.templates[m.template] || { loot: [] };

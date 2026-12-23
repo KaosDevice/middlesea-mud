@@ -1,0 +1,384 @@
+# Shut-Gate Keep: the level 75 dungeon, for one to four players.
+# Claude's draft, approved by the user on 22 December 2026
+# (design/keep-draft.md). The way in is south from the Giant's Rampart's
+# Stone Landing. The Inlet Path is outside the dungeon and always quiet:
+# anyone who dies inside comes back there. Its rules are in server/dungeon.js.
+# Asta gives up instead of dying. Halvar, in the Hay Barn, is in
+# server/quest-script.js.
+
+area: keep
+name: Shut-Gate Keep
+
+# ---------- Outside ----------
+
+room: inlet-path
+name: The Inlet Path
+light: sunlit
+terrain: wild
+dungeon: in | level 73 | Shut-Gate Keep
+exits: in=the-cutting, north=rampart/stone-landing
+description:
+  A ledge goes round the head of the inlet, with goat droppings on it the
+  size of apples. At the far end somebody has hacked a notch through the
+  ridge. A square gray keep stands behind it, one window at the top and a
+  very big gate at the bottom. The gate is shut.
+
+# ---------- Outside the walls ----------
+
+room: the-cutting
+name: The Cutting
+light: sunlit
+terrain: wild
+each: guard | levels 72-74
+exits: out=inlet-path, south=tent-lines
+description:
+  A notch cut through the ridge, new and rough, just wide enough for a
+  giant to go sideways. The chips have been thrown over the edge into the
+  sea. There's a bench for whoever is on watch, and nobody has bothered to
+  make it comfortable.
+
+room: tent-lines
+name: The Tent Lines
+light: sunlit
+terrain: wild
+each: hired-blade | levels 72-74
+exits: north=the-cutting, west=smithy, east=cook-fire, south=dry-ditch
+description:
+  There are tents here of every kind there is, from a sealskin cone to a
+  striped silk thing with a fringe. None of them has its door facing
+  another. The people who sleep in them came for the money, one at a
+  time.
+
+room: smithy
+name: The Smithy
+light: dim
+terrain: indoors
+each: hired-blade | levels 72-74
+exits: east=tent-lines
+description:
+  A giant's anvil fills most of the shed, with wooden steps built up to it
+  for a smith of the ordinary size. Swords and axes wait in a rack to be
+  sharpened. Each has a name on a tag, and a price.
+
+room: cook-fire
+name: The Cook Fire
+light: normal
+terrain: wild
+rest: campsite
+exits: west=tent-lines
+description:
+  A goat turns on a spit over a long fire, and logs have been rolled up
+  for people to sit on. It takes four of them to turn it. They've gone off
+  and left it, and it's nearly done.
+
+room: dry-ditch
+name: The Dry Ditch
+light: normal
+terrain: wild
+exits: north=tent-lines, west=goat-pens, south=great-gate
+description:
+  A wide ditch goes round the keep. It was dug to hold water, and it
+  doesn't. There are goat bones along the bottom of it, sorted into heaps,
+  and a bed of old sacks under the bridge.
+
+room: goat-pens
+name: The Goat Pens
+light: sunlit
+terrain: wild
+each: hound | levels 72-74
+exits: east=dry-ditch
+description:
+  Goats as tall as ponies are packed in behind hurdles, chewing. Four
+  different owners' marks are cut in their ears. Nobody here has troubled
+  to cut a fifth.
+
+# ---------- The ground floor ----------
+
+room: great-gate
+name: The Great Gate
+light: normal
+terrain: wild
+each: guard | levels 72-74
+exits: north=dry-ditch, south=long-yard
+description:
+  Two leaves of oak stand thirty feet high, with a bar across them made
+  from a ship's keel. It looks as if it's never lifted. A small door has
+  been cut in the left leaf for the help, and that one is open.
+
+room: long-yard
+name: The Long Yard
+light: sunlit
+terrain: wild
+each: hired-blade | levels 72-74
+exits: north=great-gate, west=hay-barn, east=well-house, south=practice-ground
+description:
+  The cobbles are as big as tables, and swept clean. Everything in the
+  yard was built for giants, from the mounting block to the boot scraper.
+  Ordinary-sized footprints go across it in all directions. There are only
+  three sets of the other kind.
+
+room: hay-barn
+name: The Hay Barn
+light: dim
+terrain: indoors
+exits: east=long-yard
+description:
+  Hay is stacked to the roof, bay after bay of it, dry and sweet and very
+  neatly squared off. It's more than the goats outside could eat in three
+  winters.
+
+room: well-house
+name: The Well House
+light: dim
+terrain: indoors
+exits: west=long-yard
+description:
+  A stone well with a bucket you could take a bath in. Somebody has tied a
+  small one beside it on a line of its own. The rim is worn in two places,
+  one high and one low.
+
+room: practice-ground
+name: The Practice Ground
+light: sunlit
+terrain: wild
+exits: north=long-yard, east=armory, up=tall-stair
+description:
+  A square of raked sand, with straw men along one side and lines scratched
+  for people to stand on. The straw men have been hit a great many times
+  in the same three places. Steps go up into the keep from the far end.
+
+room: armory
+name: The Armory
+light: dim
+terrain: indoors
+each: hired-blade | levels 72-74
+exits: west=practice-ground
+description:
+  Racks of spears and shields go down both walls, for people your size,
+  oiled and counted. The giants' rack is at the end. It has pegs for
+  twenty, and there are two spears on it.
+
+# ---------- Above the yard ----------
+
+room: tall-stair
+name: The Tall Stair
+light: dim
+terrain: indoors
+each: guard | levels 72-74
+exits: down=practice-ground, south=feasting-hall
+description:
+  Each step comes up to your waist. A knotted rope has been fixed down one
+  side for climbing, and the stone beside it is black from hands. The
+  middle of the stair isn't worn at all.
+
+room: feasting-hall
+name: The Feasting Hall
+light: dim
+terrain: indoors
+each: hired-blade | levels 72-74
+exits: north=tall-stair, west=kitchen, south=helmet-gallery
+description:
+  A table laid out for forty giants runs the length of the hall, with
+  forty chairs. Two of the chairs show any wear. The hired people eat
+  under the far end of it, out of the draft, on boxes.
+
+room: kitchen
+name: The Kitchen
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=feasting-hall
+description:
+  There are six hearths, and one of them is lit, with one pot on it. A
+  stool has been pulled up close, with a cushion. Whoever cooks here eats
+  here too, by the look of it.
+
+room: helmet-gallery
+name: The Helmet Gallery
+light: dim
+terrain: indoors
+exits: north=feasting-hall, up=valley-room
+description:
+  Giants' helmets hang along a passage in two rows, some of them dented
+  and some with a small neat hole. They've all been turned round to face
+  the wall. A stair goes up at the end.
+
+# ---------- The top ----------
+
+room: valley-room
+name: The Valley Room
+light: normal
+terrain: indoors
+exits: down=helmet-gallery, east=small-bedroom, south=roof-walk
+description:
+  The whole floor is a valley, modeled in clay, with every barn and stream
+  and sheep track. There are thumbprints all over it, large and small. The
+  wall across the top end has a gate in it no longer than your hand, and
+  the gate is shut.
+
+room: small-bedroom
+name: The Small Bedroom
+light: normal
+terrain: indoors
+exits: west=valley-room
+description:
+  A child's bed stands by the window, cut down from a big one, with goats
+  carved along the side. They get better as they go. The blankets are
+  clean and folded, and a good deal too short for anybody who lives here
+  now.
+
+room: roof-walk
+name: The Roof Walk
+light: sunlit
+terrain: wild
+each: hound | levels 72-74
+exits: north=valley-room, up=high-room
+description:
+  The wind comes straight in off the sea up here. Kennels have been built
+  against the chimney, on the warm side. A last flight of steps goes up to
+  the one room higher than this.
+
+room: high-room
+name: The High Room
+light: normal
+terrain: indoors
+exits: down=roof-walk
+description:
+  It's a plain room, with a bed, a chest and a chair, and one wide window.
+  The chair is set in front of the window. On a clear day you can see a
+  green valley from it, a long way off, with smoke going up from somebody
+  else's chimneys.
+
+# ---------- The people of the keep ----------
+
+monster: hired-blade
+name: a hired blade
+level: 73
+attacks: weapon
+keywords: blade, hired
+description:
+  A sword for hire, a long way from home, in good mail and somebody else's
+  boots. It's an even bet which of you is worth more, and you're both
+  working it out.
+
+monster: guard
+name: a keep guard
+level: 73
+flags: aggressive
+attacks: weapon
+keywords: guard, keep
+description:
+  A guard with a tall shield and a long spear, paid by the week. The shield
+  has a gate painted on it.
+
+monster: hound
+name: a keep hound
+level: 73
+flags: aggressive, animal
+keywords: hound, dog, keep
+description:
+  A gray hound as big as a plow horse. It was bred to mind giants' goats,
+  and it's been told that you're after them.
+
+monster: mugg
+name: Mugg
+level: 73
+kind: named
+weak: fire
+keywords: mugg, troll
+lair: dry-ditch
+fits: hits 50% 110% 190% 290% | damage 55% 75% 80% 80%
+bars: south | Mugg puts an arm across the bridge. "No goat, no bridge," he says.
+greets: A troll sits up under the bridge and counts you on his fingers. "None of you is a goat," says Mugg. He sounds let down.
+description:
+  A troll the color of a wet wall, with moss on his shoulders and arms down
+  to his ankles. He's paid one goat a day to live in the ditch. He doesn't
+  know what the quarrel is about, and nobody has ever told him there is
+  one.
+
+monster: drosa
+name: Drosa of Kalymnos
+level: 74
+kind: named
+attacks: weapon
+keywords: drosa, kalymnos, half-orc
+lair: practice-ground
+fits: hits 40% 85% 145% 230% | damage 60% 90% 100% 100%
+bars: up | Drosa steps in front of the stair and grounds her axe. "Nobody goes up who hasn't been past me."
+greets: Drosa of Kalymnos looks at how you're standing. "Feet," she says, and picks up her axe. "Never mind. Show me."
+description:
+  A tall half-orc, gray at the temples, with a long axe and a voice made
+  for shouting across sand. She went west to the war for pay, and came
+  home, which not many did. The islands were rich and quiet, and she
+  couldn't settle. Here there's always somebody to train.
+
+monster: radko
+name: Radko Giant-Killer
+level: 74
+kind: named
+attacks: weapon
+keywords: radko, giant-killer, dwarf
+lair: helmet-gallery
+fits: hits 30% 60% 105% 175% | damage 80% 120% 120% 120%
+bars: up | Radko is on the bottom step before you are. "He pays me to stop that," he says.
+greets: A dwarf hops down off a box, where he's been dusting. "I used to charge by the giant," says Radko. "Now I'm on wages to keep one alive. It's steadier. I'll have to ask you to leave."
+description:
+  A small, quick dwarf with a gray plait and a pick on a long handle, made
+  for reaching up. He hunted giants for years, for whoever put up the
+  money. The helmets are his. He turned them to the wall when he moved in,
+  to be polite.
+
+monster: asta
+name: Asta
+level: 75
+kind: named
+attacks: weapon
+flags: yields
+keywords: asta, daughter, giant, giantess
+lair: valley-room
+fits: hits 35% 85% 145% 230% | damage 60% 90% 100% 100%
+bars: south | Asta moves her spear across the door. "He's resting," she says. "You can talk to me."
+greets: A young giantess stands up in the middle of the valley, taking care where she puts her feet. "I was on the right side of that gate," says Asta. "I was four. So don't tell me about it. I'm the one person who can't complain."
+dies: Asta lets go of her spear and sits down hard on a clay hillside. "That's enough," she says. "I can't stop you. He won't listen to me about it, so go up and see if he listens to you." She gets up, holding on to the wall, and goes away down the stair.
+description:
+  Vigmar's daughter, a giantess of about thirty, in a leather coat with
+  clay on the knees. She was a small child behind the gate that winter.
+  She runs the keep. She's alive because he shut it, and nobody else has
+  ever thanked him for that, so she does.
+
+monster: vigmar
+name: Vigmar Shut-Gate
+level: 75
+kind: named
+attacks: weapon
+keywords: vigmar, shut-gate, giant
+lair: high-room
+fits: hits 45% 105% 170% 290% | damage 60% 90% 100% 110%
+loot: vigmars-gate-key 50%
+mastercrafted: sure
+greets: The giant in the chair doesn't turn round at once. "If you've come to ask whether I'm sorry, I'm not," says Vigmar. "Everybody on my side of it lived." He reaches for the hammer beside the chair, and gets up.
+dies: From somewhere below, Asta calls out of a window. "Halvar! Get the bar off that gate, and bring the big cart round. It's all going down to them. All of it."
+description:
+  An old giant, still very strong, with a white beard cut short and bad
+  knees. A key hangs from his belt. He had the best valley in these
+  mountains, and he wants to be back in his own house before he's too old
+  to climb the stairs.
+
+# ---------- Items ----------
+
+item: vigmars-gate-key
+name: Vigmar's gate key
+kind: armour
+slot: waist
+weight: cloth
+armour: 0
+level: 75
+quality: rare
+unique: yes
+bonus: int +7
+value: 38 towers
+keywords: key, gate, belt
+description:
+  An iron key as long as your forearm, on a strap to hang at your belt. It
+  belongs to a gate in a valley he hasn't seen up close for years. It's
+  been kept oiled.

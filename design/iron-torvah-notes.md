@@ -3274,6 +3274,13 @@ Grell; and the fights stay as they are for groups without a priest, in both
 dungeons, until real groups have tried them. `areas/ruin.txt`, east from the
 Pressure Ridge; Eyla in `quest-script.js`; tests in `test/ruin.test.js`.
 
+**Level 75 is approved and built** (`design/keep-draft.md`, 22 December 2026).
+The user: "Asta gives up, Vigmar's story jibes with the giants having internal
+squabbles, that priest thing seems like something for some testing." Tested:
+harder bosses hurt groups without a priest far more than groups with one, so
+the fights stay as drafted. `areas/keep.txt`, south from the Stone Landing;
+Halvar in `quest-script.js`; tests in `test/keep.test.js`.
+
 Open, for the dragon: where the lair is, why she's there, and whether the fight
 fits the number of players.
 

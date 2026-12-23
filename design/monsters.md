@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-220 monsters in 17 areas.
+228 monsters in 18 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -154,6 +154,19 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Yeva | `hill-fort/yeva` | 24 | named | 336 | 19-33 | 32 / 31 | waits to be attacked, fights with a weapon | The Bear Yard, once a visit; for 1/2/3/4 players: Hits 30%/60%/130%/200%, damage 60%/100%/100%/100% (coins and experience follow its Hits) | none | 1 gold tower, 2 silver moons to 3 gold towers, 6 silver moons | 1200 | - |
 | Yeva's bear | `hill-fort/yevas-bear` | 24 | ordinary | 112 | 13-22 | 32 / 31 | animal (no coins) | The Bear Yard, once a visit; for 1/2/3/4 players: level 18/22/24/24, ordinary/ordinary/ordinary/tough | none | none | 240 | - |
 | Grell | `hill-fort/grell` | 25 | named | 348 | 19-33 | 33 / 32 | waits to be attacked, fights with a weapon | Grell's Hall, once a visit; for 1/2/3/4 players: Hits 45%/100%/170%/300%, damage 70%/90%/100%/100% (coins and experience follow its Hits) | always a mastercrafted item of its tier, Grell's gold ring 50% | 1 gold tower, 2 silver moons, 5 copper bits to 3 gold towers, 7 silver moons, 5 copper bits | 1250 | - |
+
+## Shut-Gate Keep (`areas/keep.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a keep guard | `keep/guard` | 73 | ordinary | 308 | 37-58 | 81 / 80 | attacks on sight, fights with a weapon | The Cutting, one for each player, levels 72-74, The Great Gate, one for each player, levels 72-74, The Tall Stair, one for each player, levels 72-74 | none | 7 silver moons, 3 copper bits to 2 gold towers, 1 silver moon, 9 copper bits | 730 | - |
+| a hired blade | `keep/hired-blade` | 73 | ordinary | 308 | 37-58 | 81 / 80 | waits to be attacked, fights with a weapon | The Tent Lines, one for each player, levels 72-74, The Smithy, one for each player, levels 72-74, The Long Yard, one for each player, levels 72-74, The Armory, one for each player, levels 72-74, The Feasting Hall, one for each player, levels 72-74 | none | 7 silver moons, 3 copper bits to 2 gold towers, 1 silver moon, 9 copper bits | 730 | - |
+| a keep hound | `keep/hound` | 73 | ordinary | 308 | 37-58 | 81 / 80 | attacks on sight, animal (no coins) | The Goat Pens, one for each player, levels 72-74, The Roof Walk, one for each player, levels 72-74 | none | none | 730 | - |
+| Mugg | `keep/mugg` | 73 | named | 924 | 55-87 | 81 / 80 | waits to be attacked, weak to fire | The Dry Ditch, once a visit; for 1/2/3/4 players: Hits 50%/110%/190%/290%, damage 55%/75%/80%/80% (coins and experience follow its Hits) | none | 3 gold towers, 6 silver moons, 5 copper bits to 10 gold towers, 9 silver moons, 5 copper bits | 3650 | - |
+| Drosa of Kalymnos | `keep/drosa` | 74 | named | 936 | 57-88 | 82 / 81 | waits to be attacked, fights with a weapon | The Practice Ground, once a visit; for 1/2/3/4 players: Hits 40%/85%/145%/230%, damage 60%/90%/100%/100% (coins and experience follow its Hits) | none | 3 gold towers, 7 silver moons to 11 gold towers, 1 silver moon | 3700 | - |
+| Radko Giant-Killer | `keep/radko` | 74 | named | 936 | 57-88 | 82 / 81 | waits to be attacked, fights with a weapon | The Helmet Gallery, once a visit; for 1/2/3/4 players: Hits 30%/60%/105%/175%, damage 80%/120%/120%/120% (coins and experience follow its Hits) | none | 3 gold towers, 7 silver moons to 11 gold towers, 1 silver moon | 3700 | - |
+| Asta | `keep/asta` | 75 | named | 948 | 57-90 | 83 / 82 | gives up instead of dying (no corpse, no loot), fights with a weapon | The Valley Room, once a visit; for 1/2/3/4 players: Hits 35%/85%/145%/230%, damage 60%/90%/100%/100% (coins and experience follow its Hits) | none | none | 3750 | - |
+| Vigmar Shut-Gate | `keep/vigmar` | 75 | named | 948 | 57-90 | 83 / 82 | waits to be attacked, fights with a weapon | The High Room, once a visit; for 1/2/3/4 players: Hits 45%/105%/170%/290%, damage 60%/90%/100%/110% (coins and experience follow its Hits) | always a mastercrafted item of its tier, Vigmar's gate key 50% | 3 gold towers, 7 silver moons, 5 copper bits to 11 gold towers, 2 silver moons, 5 copper bits | 3750 | - |
 
 ## Behind the Last Door (`areas/last-door.txt`)
 
@@ -427,6 +440,14 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **Yeva** (`hill-fort/yeva`): A small, weathered woman in a coat covered with dog hair, a goad in one hand. She drove the best team on the pass until her dogs bit a trader and she was told to drown them. Grell gave the dogs a roof.
 - **Yeva's bear** (`hill-fort/yevas-bear`): A brown bear with a red wool collar. The chain on the post isn't fastened to it.
 - **Grell** (`hill-fort/grell`): The robber chief, lean and gray, in a plain wool shirt with the sleeves rolled up and a heavy axe within reach. There is one gold ring, and no other show of money. Grell shares out every load to the last bit, which is why the others stay.
+- **a keep guard** (`keep/guard`): A guard with a tall shield and a long spear, paid by the week. The shield has a gate painted on it.
+- **a hired blade** (`keep/hired-blade`): A sword for hire, a long way from home, in good mail and somebody else's boots. It's an even bet which of you is worth more, and you're both working it out.
+- **a keep hound** (`keep/hound`): A gray hound as big as a plow horse. It was bred to mind giants' goats, and it's been told that you're after them.
+- **Mugg** (`keep/mugg`): A troll the color of a wet wall, with moss on his shoulders and arms down to his ankles. He's paid one goat a day to live in the ditch. He doesn't know what the quarrel is about, and nobody has ever told him there is one.
+- **Drosa of Kalymnos** (`keep/drosa`): A tall half-orc, gray at the temples, with a long axe and a voice made for shouting across sand. She went west to the war for pay, and came home, which not many did. The islands were rich and quiet, and she couldn't settle. Here there's always somebody to train.
+- **Radko Giant-Killer** (`keep/radko`): A small, quick dwarf with a gray plait and a pick on a long handle, made for reaching up. He hunted giants for years, for whoever put up the money. The helmets are his. He turned them to the wall when he moved in, to be polite.
+- **Asta** (`keep/asta`): Vigmar's daughter, a giantess of about thirty, in a leather coat with clay on the knees. She was a small child behind the gate that winter. She runs the keep. She's alive because he shut it, and nobody else has ever thanked him for that, so she does.
+- **Vigmar Shut-Gate** (`keep/vigmar`): An old giant, still very strong, with a white beard cut short and bad knees. A key hangs from his belt. He had the best valley in these mountains, and he wants to be back in his own house before he's too old to climb the stairs.
 - **a copied gate guard** (`last-door/copied-gate-guard`): A helmet, a spear and a cough. "Who goes there?" it says, and doesn't wait to hear.
 - **a cult catcher** (`last-door/cult-catcher`): A Serpent with a net over one shoulder and cork on its scales to keep it quiet. It brings back people who try to leave.
 - **a copied footpad** (`last-door/copied-footpad`): A man in a hood, with nothing in the hood. "Your money or your life," he says. He doesn't know what money is.
