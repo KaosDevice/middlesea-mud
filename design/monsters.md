@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-213 monsters in 16 areas.
+220 monsters in 17 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -71,7 +71,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a crocodile-headed butcher | `border/butcher` | 80 | ordinary | 336 | 41-64 | 88 / 87 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to frost, fights with a weapon | The Larder x2 war band (room level 89) | none | 8 silver moons to 2 gold towers, 4 silver moons | 800 | - |
 | a paddy heron | `border/paddy-heron` | 82 | ordinary | 344 | 42-65 | 90 / 89 | animal (no coins), weak to lightning | The Drowned Paddies | none | none | 820 | Off My Rice |
 | a siege-beast | `border/siege-beast` | 82 | tough | 688 | 52-81 | 90 / 89 | animal (no coins), weak to lightning | The Siege Yard | none | none | 1640 | Two Tents |
-| Ozrek Two-Tongues | `border/ozrek` | 83 | named | 1044 | 63-99 | 91 / 90 | waits to be attacked, weak to fire, fights with a weapon | The Ground Between | Ozrek's second tongue 50% | 4 gold towers, 1 silver moon, 5 copper bits to 12 gold towers, 4 silver moons, 5 copper bits | 4150 | Two Tents |
+| Ozh-Rin Two-Tongues | `border/ozrek` | 83 | named | 1044 | 63-99 | 91 / 90 | waits to be attacked, weak to fire, fights with a weapon | The Ground Between | Ozh-Rin's second tongue 50% | 4 gold towers, 1 silver moon, 5 copper bits to 12 gold towers, 4 silver moons, 5 copper bits | 4150 | Two Tents |
 | a shrine-sitter | `border/shrine-sitter` | 83 | ordinary | 348 | 42-66 | 91 / 90 | waits to be attacked | The Shrine Grove | none | 8 silver moons, 3 copper bits to 2 gold towers, 4 silver moons, 9 copper bits | 830 | - |
 | an ink-drinker | `border/ink-drinker` | 84 | ordinary | 352 | 43-67 | 92 / 91 | waits to be attacked, weak to fire | The Copying Room | none | 8 silver moons, 4 copper bits to 2 gold towers, 5 silver moons, 2 copper bits | 840 | All Is Well |
 | a cellar centipede | `border/cellar-centipede` | 85 | ordinary | 356 | 43-67 | 93 / 92 | animal (no coins), weak to frost | The Powder House | none | none | 850 | Nobody Rode Out |
@@ -79,8 +79,8 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a coat on a pole | `border/coat-on-a-pole` | 86 | ordinary | 360 | 44-68 | 94 / 93 | waits to be attacked, weak to fire, resists frost | The Eleventh Fire | none | 8 silver moons, 6 copper bits to 2 gold towers, 5 silver moons, 8 copper bits | 860 | The Night Round, All Is Well |
 | a picket owl | `border/picket-owl` | 87 | ordinary | 364 | 44-69 | 95 / 94 | waits to be attacked, weak to fire, fights with a weapon | The Wrong-Way Picket | none | 8 silver moons, 7 copper bits to 2 gold towers, 6 silver moons, 1 copper bit | 870 | Two Tents |
 | a fire-tender | `border/fire-tender` | 88 | ordinary | 368 | 45-70 | 96 / 95 | attacks on sight, resists fire, fights with a weapon | The Twelfth Fire | none | 8 silver moons, 8 copper bits to 2 gold towers, 6 silver moons, 4 copper bits | 880 | All Is Well |
-| Khorvun Gate-Eater | `border/khorvun` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: at least twice the Hits, and twice the pay), weak to frost, fights with a weapon, a quarter fewer Hits while Yaghra the Patient is dead | The Hungry Camp | the gate-eater's cleaver 50% | 9 gold towers to 27 gold towers | 9000 | - |
-| Yaghra the Patient | `border/yaghra` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: at least twice the Hits, and twice the pay), weak to fire, fights with a weapon, a quarter fewer Hits while Khorvun Gate-Eater is dead | The Quiet Camp | the patient bow 50% | 9 gold towers to 27 gold towers | 9000 | - |
+| Khor-Tae Gate-Eater | `border/khorvun` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: at least twice the Hits, and twice the pay), weak to frost, fights with a weapon, a quarter fewer Hits while Yagh-Seo the Patient is dead | The Hungry Camp | the gate-eater's cleaver 50% | 9 gold towers to 27 gold towers | 9000 | - |
+| Yagh-Seo the Patient | `border/yaghra` | 90 | named | 2256 | 69-106 | 98 / 97 | huge (a group fight: at least twice the Hits, and twice the pay), weak to fire, fights with a weapon, a quarter fewer Hits while Khor-Tae Gate-Eater is dead | The Quiet Camp | the patient bow 50% | 9 gold towers to 27 gold towers | 9000 | - |
 
 ## The deep ice (`areas/deep-ice.txt`)
 
@@ -96,7 +96,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a cistern serpent | `deep-ice/cistern-serpent` | 52 | tough | 448 | 33-53 | 60 / 59 | waits to be attacked, weak to lightning | The Cistern | none | 1 gold tower, 4 copper bits to 3 gold towers, 1 silver moon, 2 copper bits | 1040 | - |
 | a rime troll | `deep-ice/rime-troll` | 52 | ordinary | 224 | 27-43 | 60 / 59 | waits to be attacked, weak to fire, resists frost | The Blue Crevasse | none | 5 silver moons, 2 copper bits to 1 gold tower, 5 silver moons, 6 copper bits | 520 | - |
 | a brass scuttler | `deep-ice/brass-scuttler` | 54 | ordinary | 232 | 28-44 | 62 / 61 | attacks on sight, weak to lightning, resists fire | The Fallen Roof | none | 5 silver moons, 4 copper bits to 1 gold tower, 6 silver moons, 2 copper bits | 540 | - |
-| Varn Thole | `deep-ice/varn-thole` | 54 | named | 696 | 42-66 | 62 / 61 | waits to be attacked, fights with a weapon | The Map Room | Thole's black staff 50% | 2 gold towers, 7 silver moons to 8 gold towers, 1 silver moon | 2700 | The Long Song |
+| Urzhan Dhol | `deep-ice/varn-thole` | 54 | named | 696 | 42-66 | 62 / 61 | waits to be attacked, fights with a weapon | The Map Room | Dhol's black staff 50% | 2 gold towers, 7 silver moons to 8 gold towers, 1 silver moon | 2700 | The Long Song |
 | a pale eel | `deep-ice/pale-eel` | 55 | ordinary | 236 | 28-45 | 63 / 62 | animal (no coins) | The Dry Canal | none | none | 550 | - |
 | a basalt guardian | `deep-ice/basalt-guardian` | 56 | ordinary | 240 | 29-46 | 64 / 63 | waits to be attacked, resists fire | The Statue Walk | none | 5 silver moons, 6 copper bits to 1 gold tower, 6 silver moons, 8 copper bits | 560 | - |
 | a glass serpent | `deep-ice/glass-serpent` | 56 | ordinary | 240 | 29-46 | 64 / 63 | waits to be attacked, resists fire and frost | The House of Scales | none | 5 silver moons, 6 copper bits to 1 gold tower, 6 silver moons, 8 copper bits | 560 | - |
@@ -208,7 +208,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a hunting orca | `northern-sea/orca` | 43 | ordinary | 188 | 22-36 | 51 / 50 | animal (no coins), resists frost | The Whale Road | none | none | 430 | - |
 | a drowned sailor | `northern-sea/drowned-sailor` | 44 | ordinary | 192 | 23-37 | 52 / 51 | attacks on sight, undead, weak to fire, resists frost | The Frozen Cog | none | 4 silver moons, 4 copper bits to 1 gold tower, 3 silver moons, 2 copper bits | 440 | - |
 | an ice-cave spider | `northern-sea/ice-spider` | 45 | ordinary | 196 | 23-37 | 53 / 52 | animal (no coins), weak to fire | The Blue Mouth | none | none | 450 | - |
-| Captain Sethra Vane | `northern-sea/vane` | 45 | named | 588 | 34-55 | 53 / 52 | waits to be attacked, fights with a weapon | The Captain's Cabin | Vane's black cutlass 50% | 2 gold towers, 2 silver moons, 5 copper bits to 6 gold towers, 7 silver moons, 5 copper bits | 2250 | The Singing |
+| Captain Zaghra Vukh | `northern-sea/vane` | 45 | named | 588 | 34-55 | 53 / 52 | waits to be attacked, fights with a weapon | The Captain's Cabin | Vukh's black cutlass 50% | 2 gold towers, 2 silver moons, 5 copper bits to 6 gold towers, 7 silver moons, 5 copper bits | 2250 | The Singing |
 | a brass sentinel | `northern-sea/brass-sentinel` | 47 | ordinary | 204 | 24-39 | 55 / 54 | waits to be attacked, weak to lightning, resists fire | The Green Stair | none | 4 silver moons, 7 copper bits to 1 gold tower, 4 silver moons, 1 copper bit | 470 | The Singing |
 | a hold warden | `northern-sea/hold-warden` | 48 | ordinary | 208 | 25-40 | 56 / 55 | attacks on sight, fights with a weapon | The Slave Hold | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | - |
 | a Black Keep hexer | `northern-sea/hexer` | 49 | ordinary | 212 | 25-40 | 57 / 56 | attacks on sight, fights with a weapon | The Black Chapel | none | 4 silver moons, 9 copper bits to 1 gold tower, 4 silver moons, 7 copper bits | 490 | The Singing |
@@ -267,6 +267,18 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | an Unbowed smith | `rampart/unbowed-smith` | 78 | ordinary | 328 | 40-62 | 86 / 85 | waits to be attacked, weak to frost, resists fire, fights with a weapon | The New Forge | none | 7 silver moons, 8 copper bits to 2 gold towers, 3 silver moons, 4 copper bits | 780 | Small Collars |
 | Ymra Never-Knelt | `rampart/ymra` | 80 | named | 2016 | 61-96 | 88 / 87 | huge (a group fight: at least twice the Hits, and twice the pay), fights with a weapon | The High Seat | the breaker's maul 50% | 8 gold towers to 24 gold towers | 8000 | - |
 
+## The Ruin (`areas/ruin.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dhorg Krazhul | `ruin/mate` | 48 | ordinary | 208 | 25-40 | 56 / 55 | waits to be attacked, fights with a weapon | The Great Cabin, once a visit; for 1/2/3/4 players: level 38/40/44/44, ordinary/ordinary/ordinary/tough | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | - |
+| a sailor of the Ruin | `ruin/sailor` | 48 | ordinary | 208 | 25-40 | 56 / 55 | waits to be attacked, fights with a weapon | The Trodden Yard, one for each player, levels 47-49, The Snow Bunks, one for each player, levels 47-49, The Boat Shed, one for each player, levels 47-49, The Cable Tier, one for each player, levels 47-49, The Crew's Berth, one for each player, levels 47-49, The Main Deck, one for each player, levels 47-49, The Forecastle, one for each player, levels 47-49 | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | - |
+| a ship's sentry | `ruin/sentry` | 48 | ordinary | 208 | 25-40 | 56 / 55 | attacks on sight, fights with a weapon | The Slip, one for each player, levels 47-49, The Loading Port, one for each player, levels 47-49, The Chart Room, one for each player, levels 47-49 | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | - |
+| Skorvug Dhazh | `ruin/slave-master` | 48 | named | 624 | 37-60 | 56 / 55 | waits to be attacked, fights with a weapon | The Holding Pens, once a visit; for 1/2/3/4 players: Hits 45%/100%/175%/260%, damage 70%/100%/100%/100% (coins and experience follow its Hits) | none | 2 gold towers, 4 silver moons to 7 gold towers, 2 silver moons | 2400 | - |
+| Bolzhug | `ruin/walrus` | 48 | named | 624 | 37-60 | 56 / 55 | animal (no coins) | The Hauling Hole, once a visit; for 1/2/3/4 players: Hits 60%/130%/220%/340%, damage 55%/75%/80%/80% (coins and experience follow its Hits) | none | none | 2400 | - |
+| Ghezhk | `ruin/gunner` | 49 | named | 636 | 37-60 | 57 / 56 | waits to be attacked, fights with a weapon | The Gun Deck, once a visit; for 1/2/3/4 players: Hits 35%/75%/130%/200%, damage 80%/120%/120%/120% (coins and experience follow its Hits) | none | 2 gold towers, 4 silver moons, 5 copper bits to 7 gold towers, 3 silver moons, 5 copper bits | 2450 | - |
+| Captain Uzhda Krazhul | `ruin/captain` | 50 | named | 648 | 39-61 | 58 / 57 | waits to be attacked, fights with a weapon | The Great Cabin, once a visit; for 1/2/3/4 players: Hits 30%/70%/120%/180%, damage 55%/85%/100%/100% (coins and experience follow its Hits) | always a mastercrafted item of its tier, Krazhul's silver call 50% | 2 gold towers, 5 silver moons to 7 gold towers, 5 silver moons | 2500 | - |
+
 ## The tribe lands (`areas/tribe-lands.txt`)
 
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
@@ -310,22 +322,22 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 ## Descriptions
 
 - **a beastman wrecker** (`beast-wastes/wrecker`): A beastman with a dog's head and a sailor's coat torn at the seams, prying at the hull with an iron bar.
-- **a hyena-headed skulker** (`beast-wastes/hyena-skulker`): A hunched beastman with a hyena's spotted head, giggling to itself in Abyssal, a rusty knife in each hand.
+- **a hyena-headed skulker** (`beast-wastes/hyena-skulker`): A hunched beastman with a hyena's spotted head, a rusty knife in each hand. "Vorr, vorr, vorr," it giggles.
 - **a jackal-headed wrecker** (`beast-wastes/jackal-wrecker`): A thin beastman with a jackal's head, dragging a sack of salvage and a boat hook. It yelps "Mine! Mine!" in broken Common.
 - **a ram-headed brute** (`beast-wastes/ram-brute`): A hulking beastman with a ram's curled horns and a club made from a ship's capstan bar, blocking the track.
 - **a Red Jaw warrior** (`beast-wastes/warrior`): A beastman with a dog's head and a red jaw painted across its muzzle, sharpening an axe by a cook fire.
-- **a goat-headed stalker** (`beast-wastes/goat-stalker`): A lean beastman with a goat's head and long yellow eyes, moving from tree to tree with a stolen spear. It mutters to itself in Abyssal.
+- **a goat-headed stalker** (`beast-wastes/goat-stalker`): A lean beastman with a goat's head and long yellow eyes, moving from tree to tree with a stolen spear. It mutters to itself in Abyssal: "Nagh. Nagh. Vorr."
 - **a thorn-backed boar** (`beast-wastes/thorn-boar`): A huge boar whose bristles have grown into thorns, scraping the bark off the trees as it pushes through.
-- **a wolf-headed hunter** (`beast-wastes/wolf-hunter`): A rangy beastman with a gray wolf's head and a hunting spear, sniffing the wind. It barks a word of bad Tennic to its partner.
+- **a wolf-headed hunter** (`beast-wastes/wolf-hunter`): A rangy beastman with a gray wolf's head and a hunting spear, sniffing the wind. "Haeng!" it barks to its partner, in bad Tennic. "Haeng un vorr!"
 - **a Red Jaw sentry** (`beast-wastes/sentry`): A beastman with a boar's head, a red jaw painted on its shield, watching the gate.
 - **a great shore crab** (`beast-wastes/shore-crab`): A crab as wide as a cart, its shell crusted with barnacles and ice, picking at the rock pools with one huge claw.
 - **a vulture-headed lookout** (`beast-wastes/vulture-lookout`): A bony beastman with a vulture's bald head, crouched on the rocks with a crossbow of Imperial make. It screeches "Torvah! Torvah comes!"
 - **a hill bear** (`beast-wastes/hill-bear`): A brown bear with a scarred muzzle, bigger than the tundra's bears and far less patient.
-- **a bull-headed reaver** (`beast-wastes/bull-reaver`): A huge bull-headed beastman in pieces of stolen armor, swinging a great hooked blade. It roars, "Torvah meat! Good meat!"
+- **a bull-headed reaver** (`beast-wastes/bull-reaver`): A huge bull-headed beastman in pieces of stolen armor, swinging a great hooked blade. It roars, "Torvah sunmei! Good meat! Vorr!"
 - **an enraged mastodon** (`beast-wastes/mastodon`): A shaggy mastodon with one tusk broken short, stamping and trumpeting at anything that moves.
 - **Ghorrak Torvah-Bane** (`beast-wastes/ghorrak`): A wolf-headed beastman a head taller than any other, his gray fur braided with Iron Torvah coins. He wears a city guard's breastplate, dented and painted red, and sits on a pile of hides by the map.
-- **a beastman shaman** (`beast-wastes/shaman`): A beastman with a goat's skull worn over its own head, hung with bone charms, its hands painted red to the elbow. It chants in Abyssal.
-- **a hound of the Hunger** (`beast-wastes/hound`): A hound of black, wet-looking flesh with too many teeth and no eyes. Steam rises off it in the cold. It is no beast of this world.
+- **a beastman shaman** (`beast-wastes/shaman`): A beastman with a goat's skull worn over its own head, hung with bone charms, its hands painted red to the elbow. "Vorrhak!" it chants. "Hak un vorr! Vorrhak!"
+- **a hound of the Hunger** (`beast-wastes/hound`): A hound of black, wet-looking flesh with too many teeth and no eyes. Steam rises off it in the cold. It is no beast of this world. The noise it makes is a word: "Vorr."
 - **a stair-guard** (`below/stair-guard`): A Serpent in green brass mail, its spear tied to it with wire. It counts under its breath when you step on the ramp.
 - **a feaster** (`below/feaster`): A Serpent with a napkin tied round its neck and its jaw already unhinged.
 - **a woken sleeper** (`below/woken-sleeper`): A thin Serpent in the rags of a red robe, gray with dust on one side. Its eyes are open, but it isn't looking with them.
@@ -352,18 +364,18 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a crocodile-headed butcher** (`border/butcher`): A wide beastman with a crocodile's head and a leather apron. It has labels.
 - **a paddy heron** (`border/paddy-heron`): A gray heron twice your height, standing on one leg. It has learned that soldiers fall over in mud.
 - **a siege-beast** (`border/siege-beast`): Something between an ox and a hill, with a tower strapped to its back. Nobody has fed it. It's started on the tower.
-- **Ozrek Two-Tongues** (`border/ozrek`): A weasel-headed beastman on a stool, in half of one general's coat and half of another's. He carries every message between the two camps, and improves them.
-- **a shrine-sitter** (`border/shrine-sitter`): A small demon in a stone house meant for a small god. It has put its feet up. It has been getting the god's rice.
-- **an ink-drinker** (`border/ink-drinker`): A thin black thing folded up in the rafters over the desk. It comes down for the ink. It likes the taste of "all is well" best.
+- **Ozh-Rin Two-Tongues** (`border/ozrek`): A weasel-headed beastman on a stool, in half of one general's coat and half of another's. He carries every message between the two camps, and improves them.
+- **a shrine-sitter** (`border/shrine-sitter`): A small demon in a stone house meant for a small god. It has put its feet up. It has been getting the god's rice. "Ozh," it tells you, with its mouth full. That's Abyssal for "mine."
+- **an ink-drinker** (`border/ink-drinker`): A thin black thing folded up in the rafters over the desk. It comes down for the ink. It likes the taste of "all is well" best. "Vorr," it whispers to the inkpot.
 - **a cellar centipede** (`border/cellar-centipede`): A centipede as long as a rowboat, coiled round the barrels. They're sand, and it likes sand.
 - **the door-sergeant** (`border/door-sergeant`): The ghost of a big sergeant with his back against a small door. He was told to hold it. Nobody has told him he can stop.
 - **a coat on a pole** (`border/coat-on-a-pole`): A soldier's coat on a pole, with a helmet on top. It's here to look like a guard. It has been taking the job very seriously.
 - **a picket owl** (`border/picket-owl`): A beastman with an owl's flat face. The body faces north. The head turns all the way round to look at you, and then turns back.
 - **a fire-tender** (`border/fire-tender`): A salamander-headed beastman, gray with ash, feeding the fire one stick at a time. It takes great pride in its work.
-- **Khorvun Gate-Eater** (`border/khorvun`): A bull-headed giant of a beastman with splinters in his teeth, as thick as your wrist. He really did eat one.
-- **Yaghra the Patient** (`border/yaghra`): A heron-headed beastwoman, very tall, sitting so still that moss has started on one side of her. Only her eye moves. It's been on you since the ridge.
+- **Khor-Tae Gate-Eater** (`border/khorvun`): A bull-headed giant of a beastman with splinters in his teeth, as thick as your wrist. He really did eat one.
+- **Yagh-Seo the Patient** (`border/yaghra`): A heron-headed beastwoman, very tall, sitting so still that moss has started on one side of her. Only her eye moves. It's been on you since the ridge.
 - **a Black Keep soldier** (`deep-ice/soldier`): A soldier in black mail with a spear and a wool-lined helmet. The wool is there to keep out the song.
-- **a Black Guard of the Wrack** (`deep-ice/black-guard`): A tall soldier in black plate with a wreck painted on the shield. They don't talk, even to each other.
+- **a Black Guard of the Wrack** (`deep-ice/black-guard`): A tall soldier in black plate with a wreck painted on the shield, and SKRAVHUL lettered under it. They don't talk, even to each other.
 - **a Black Keep sledger** (`deep-ice/sledger`): A big sailor in a harness, with wool in his ears and an ice axe in each hand.
 - **a Black Keep collar-wright** (`deep-ice/collar-wright`): A smith in a leather apron with a brass collar over one arm. He looks at your neck first.
 - **a white wyrm** (`deep-ice/white-wyrm`): A blind white worm as long as a street. It hums the song to itself, and doesn't seem to know that it's doing it.
@@ -372,7 +384,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a cistern serpent** (`deep-ice/cistern-serpent`): Only the head is out of the water: a snake's head the size of a cart, green brass and real scales together.
 - **a rime troll** (`deep-ice/rime-troll`): A troll with a hide of blue ice, twice your height. It cracks when it moves, and the cracks close again.
 - **a brass scuttler** (`deep-ice/brass-scuttler`): A crab of green brass, as big as a dog, with a saw for one claw. It keeps the roof clear of ice, and of you.
-- **Varn Thole** (`deep-ice/varn-thole`): A thin, tidy old man in a captain's coat, taking notes. His eyes are kind. Nothing else about him is.
+- **Urzhan Dhol** (`deep-ice/varn-thole`): A thin, tidy old man in a captain's coat, taking notes. His eyes are kind. Nothing else about him is.
 - **a pale eel** (`deep-ice/pale-eel`): An eel as thick as a man, white as candle wax, sliding over dry stone where the water used to be.
 - **a basalt guardian** (`deep-ice/basalt-guardian`): A stone serpent with arms, holding a stone sword. There's no dust on it, and there are fresh chips on the blade.
 - **a glass serpent** (`deep-ice/glass-serpent`): A snake made of hundreds of glass rings. The light of the lamps goes round and round inside it.
@@ -446,7 +458,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a Black Keep raider** (`northern-sea/raider`): A hard-faced sailor in a black fur coat, with a net over one shoulder and a short sword.
 - **a Black Keep sailor** (`northern-sea/black-keep-sailor`): A ragged sailor with frostbitten fingers and an axe meant for cutting ice.
 - **a drowned boatswain** (`northern-sea/drowned-boatswain`): A huge dead man with a rope's end wound round his fist. He's still calling a crew that isn't there.
-- **a Black Keep overseer** (`northern-sea/overseer`): A thick-armed sailor with a whip and a lamp, watching the diggers and not the dark behind.
+- **a Black Keep overseer** (`northern-sea/overseer`): A thick-armed sailor with a whip and a lamp, shouting "Mokh! Mokh!" at the diggers and not watching the dark behind.
 - **a long-toothed seal** (`northern-sea/long-toothed-seal`): A seal as long as a rowboat, with teeth like tent pegs. It doesn't move away from its hole.
 - **a Black Keep sentry** (`northern-sea/sentry`): A sailor in a black iron breastplate, stamping against the cold, a horn at the belt.
 - **a white ice bear** (`northern-sea/ice-bear`): A white bear, taller on its hind legs than a door. Old scars show pink through its fur.
@@ -454,10 +466,10 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a hunting orca** (`northern-sea/orca`): A black and white whale sliding along the edge of the ice. It tips the floes to see what falls off.
 - **a drowned sailor** (`northern-sea/drowned-sailor`): A dead man with frost in his beard, walking the deck of his ship. Seawater runs out of his boots and never stops.
 - **an ice-cave spider** (`northern-sea/ice-spider`): A spider the size of a pony, clear as glass, so that you can see its last meal.
-- **Captain Sethra Vane** (`northern-sea/vane`): A tall woman in a black sea coat with silver buttons, her hair cropped short. She looks at you as if working out what you'd sell for.
+- **Captain Zaghra Vukh** (`northern-sea/vane`): A tall woman in a black sea coat with silver buttons, her hair cropped short. She looks at you as if working out what you'd sell for.
 - **a brass sentinel** (`northern-sea/brass-sentinel`): A tall figure of green brass with a serpent's head. Something inside it ticks. It stands in front of the sealed door.
 - **a hold warden** (`northern-sea/hold-warden`): A broad woman in a leather apron, with a club in one hand and a tally stick in the other.
-- **a Black Keep hexer** (`northern-sea/hexer`): A shaved, pale man with Abyssal words tattooed across his scalp. His lips never stop moving.
+- **a Black Keep hexer** (`northern-sea/hexer`): A shaved, pale man with Abyssal words tattooed across his scalp. His lips never stop moving. "Ulgha," he says, over and over. "Ulgha brodh."
 - **a woolly rhinoceros** (`northern-sea/woolly-rhinoceros`): A shaggy rhinoceros with a horn as long as a spear, sweeping snow off the grass with it.
 - **Grandmother Maw** (`northern-sea/grandmother-maw`): A whale older than the hunters' songs, white with scars, with a mouth that could take a sled and its dogs whole. She breaks the ice from below and waits to see what falls in.
 - **a giant tunnel rat** (`old-mines/tunnel-rat`): A rat the size of a dog, scarred and bald in patches, with long yellow teeth.
@@ -467,7 +479,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a beastman brute** (`old-mines/beastman-brute`): A hulking beastman with the head of a bull, wallowing in the sump, head and shoulders above the water.
 - **a fungus shambler** (`old-mines/fungus-shambler`): A man-shaped heap of fungus and rotten sacking that lurches between the beds, shedding a fine grey dust.
 - **a blind eel** (`old-mines/blind-eel`): A long, pale eel as thick as a man's leg, coiled in the outflow from the sluice.
-- **the beastman war-leader** (`old-mines/war-leader`): A huge beastman with a boar's head, its tusks capped with iron, in a coat of riveted plates. It stands in the mouth of the tunnel, roaring orders into the dark behind it.
+- **the beastman war-leader** (`old-mines/war-leader`): A huge beastman with a boar's head, its tusks capped with iron, in a coat of riveted plates. It stands in the mouth of the tunnel, roaring into the dark behind it: "Mokh! Mokh, un nagh hurgh!"
 - **a deep crawler** (`old-mines/deep-crawler`): A crawler grown huge in the deep places, black and glistening, that drops from the fallen slabs onto whatever passes.
 - **a beastman scout** (`old-mines/beastman-scout`): A lean beastman with a jackal's head, ears flat, a curved knife in its fist, sniffing the air.
 - **a beastman raider** (`old-mines/beastman-raider`): A beastman with a ram's head and curling horns, in scraps of stolen mail, swinging a miner's pick as a weapon.
@@ -497,6 +509,13 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a war hound** (`rampart/war-hound`): A gray hound as big as a plow horse. It doesn't bark. It leans down to see whether you're worth getting up for, and gets up.
 - **an Unbowed smith** (`rampart/unbowed-smith`): A giant in a scorched apron, with tongs as long as you. She has a box by her foot, and she moves in front of it.
 - **Ymra Never-Knelt** (`rampart/ymra`): The tallest of them, white-haired, with a ring of old scar round her neck from a collar she wore for one day, as a child. She has never sat in the chair. She says it makes your knees bend.
+- **Dhorg Krazhul** (`ruin/mate`): The first mate, a big man with his sister's square face. He has sailed with her since they were children. He looks to see what she's going to do, and then he does it too.
+- **a sailor of the Ruin** (`ruin/sailor`): A sailor in a black coat with a blanket worn over it, and a short hooked sword. There's tar under the fingernails and frost in the eyebrows.
+- **a ship's sentry** (`ruin/sentry`): A sentry in black mail over two jerseys, with a boarding pike. Standing about in this cold hasn't done much for anyone's temper.
+- **Skorvug Dhazh** (`ruin/slave-master`): A tidy, heavy man with a ring of keys and a weighted stick. He gets a share for each one sold alive, so he sees to it that they are. He thinks that makes him a decent man.
+- **Bolzhug** (`ruin/walrus`): A bull walrus the size of a cart, with brass caps on his tusks. The crew raised him from a calf and named him Barrel, in Abyssal. He hauls their boats and their anchor cable. He knows everyone who's allowed here, and you aren't one of them.
+- **Ghezhk** (`ruin/gunner`): The gunner, small and quick, with burn scars to the elbow and a brass rammer in both hands. Ghezhk was hired at double pay, and hasn't seen any of it since the ice closed.
+- **Captain Uzhda Krazhul** (`ruin/captain`): A square, gray-haired woman in a plain black coat, with a silver call on a chain and a cutlass worn thin with sharpening. She borrowed the money for this ship, and she talks about the people below as cargo, because that's how the loan is written.
 - **a tusked walrus** (`tribe-lands/walrus`): A huge brown walrus, wrinkled and scarred, propped on its flippers on the shingle. Its long tusks are yellow and chipped.
 - **a great elk** (`tribe-lands/great-elk`): An elk taller than a horse, with antlers spread wide as a sledge, pawing the snow for grazing.
 - **a frost wolf** (`tribe-lands/frost-wolf`): A long, pale wolf with rime frozen in its fur and eyes like chips of ice. It has your scent.
@@ -507,7 +526,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a blood-cult raider** (`tribe-lands/cult-raider`): A raider in furs stiff with old blood, red hand-marks painted across the face, picking through the ashes for anything left to take.
 - **the blood-cult warlord** (`tribe-lands/warlord`): A huge figure in a cloak of human hair, painted red from crown to heel, with a bone maul across the shoulders. The warlord stands in the middle of the Skull Ring, chanting to the north.
 - **a cult hunter** (`tribe-lands/cult-hunter`): A lean cultist with a bone-tipped spear, painted red to the elbows, who moves through the ash without a sound.
-- **a blood-cult bonecaller** (`tribe-lands/bonecaller`): A stooped figure hung with rattling bones, chanting in a voice that doesn't sound like one person.
+- **a blood-cult bonecaller** (`tribe-lands/bonecaller`): A stooped figure hung with rattling bones, chanting "Hak um zherugh, hak um zherugh" in a voice that doesn't sound like one person.
 - **a tundra troll** (`tribe-lands/tundra-troll`): A grey-skinned troll half again the height of a man, with moss growing on its shoulders and a club made from a whole tree trunk.
 - **a footpad** (`west-road/footpad`): A thin figure in a patched hood, one hand never far from a knife.
 - **a frost burrower** (`west-road/burrower`): A fat, pale, blind thing the size of a dog, with digging claws and a mouth full of flat yellow teeth, half out of a fresh mound of earth.

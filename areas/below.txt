@@ -444,7 +444,7 @@ monster: hollow-sailor
 name: a hollow sailor
 level: 69
 flags: aggressive, undead
-keywords: sailor, hollow, joss, bosun
+keywords: sailor, hollow, dhosk, bosun
 spawn: listening-cell
 description:
   A drowned-looking man in a Black Keep coat, with his head on one side,

@@ -76,11 +76,12 @@ room: pressure-ridge
 name: The Pressure Ridge
 light: normal
 terrain: wild
-exits: west=shore-ice
+exits: west=shore-ice, east=ruin/ice-track
 description:
   Two sheets of ice have met here and neither gave way. Slabs as big as
   houses stand on end, blue at the edges, with caves and corners between
-  them. There are claw marks on the ice, higher than you can reach.
+  them. There are claw marks on the ice, higher than you can reach. To the
+  east somebody has cut a sledge track through the slabs.
 
 room: whale-road
 name: The Whale Road
@@ -220,8 +221,9 @@ terrain: wild
 exits: south=slaver-picket, east=sorrow-deck, north=far-shore
 description:
   A black hull leans over you, tarred and strapped with iron, the ice piled
-  against her as high as the gunports. Her name is cut into the stern and
-  painted white: the Sorrow. A plank goes up to her deck on the east side.
+  against her as high as the gunports. Her name is cut into the stern in
+  white Abyssal letters, UGHRAMA, with the Common under it for the harbor
+  men: the Sorrow. A plank goes up to her deck on the east side.
 
 room: sorrow-deck
 name: The Deck of the Sorrow
@@ -250,7 +252,8 @@ terrain: indoors
 exits: west=sorrow-deck
 description:
   A cabin painted black, floor and ceiling too, with Abyssal written on
-  every wall in a small, neat hand. Candles of gray fat burn on a black
+  every wall in a small, neat hand. Every line begins the same way: OZH
+  SKORR, OZH MARUKH. Candles of gray fat burn on a black
   altar at the far end.
 
 room: captains-cabin
@@ -396,8 +399,8 @@ flags: aggressive
 keywords: overseer, black, keep, sailor
 spawn: slave-diggings x2 band 47
 description:
-  A thick-armed sailor with a whip and a lamp, watching the diggers and not
-  the dark behind.
+  A thick-armed sailor with a whip and a lamp, shouting "Mokh! Mokh!" at the
+  diggers and not watching the dark behind.
 
 monster: brass-sentinel
 name: a brass sentinel
@@ -465,14 +468,14 @@ keywords: hexer, black, keep
 spawn: black-chapel
 description:
   A shaved, pale man with Abyssal words tattooed across his scalp. His lips
-  never stop moving.
+  never stop moving. "Ulgha," he says, over and over. "Ulgha brodh."
 
 monster: vane
-name: Captain Sethra Vane
+name: Captain Zaghra Vukh
 level: 45
 kind: named
 attacks: weapon
-keywords: vane, sethra, captain
+keywords: vukh, zaghra, captain
 loot: vanes-cutlass 50%
 spawn: captains-cabin
 description:
@@ -507,7 +510,7 @@ description:
 # ---------- Items ----------
 
 item: vanes-cutlass
-name: Vane's black cutlass
+name: Vukh's black cutlass
 kind: weapon
 weapon: sword
 level: 50
@@ -515,7 +518,7 @@ quality: rare
 unique: yes
 effect: lightning
 value: 55 towers
-keywords: cutlass, black, sword, vane
+keywords: cutlass, black, sword, vukh
 description:
   A heavy cutlass of black iron with a silver guard. Small blue sparks run
   along the edge when it's drawn, and the air round it smells of rain.

@@ -332,7 +332,8 @@ keywords: sitter, shrine-sitter, demon
 spawn: shrine-grove
 description:
   A small demon in a stone house meant for a small god. It has put its
-  feet up. It has been getting the god's rice.
+  feet up. It has been getting the god's rice. "Ozh," it tells you, with its
+  mouth full. That's Abyssal for "mine."
 
 monster: ink-drinker
 name: an ink-drinker
@@ -342,7 +343,8 @@ keywords: drinker, ink-drinker, demon
 spawn: copying-room
 description:
   A thin black thing folded up in the rafters over the desk. It comes down
-  for the ink. It likes the taste of "all is well" best.
+  for the ink. It likes the taste of "all is well" best. "Vorr,"
+  it whispers to the inkpot.
 
 monster: gnawer
 name: a rat-headed gnawer
@@ -461,12 +463,12 @@ description:
   labels.
 
 monster: ozrek
-name: Ozrek Two-Tongues
+name: Ozh-Rin Two-Tongues
 level: 83
 kind: named
 attacks: weapon
 weak: fire
-keywords: ozrek, two-tongues, weasel, beastman
+keywords: ozh-rin, ozh, rin, two-tongues, weasel, beastman
 loot: second-tongue 50%
 spawn: ground-between
 description:
@@ -475,30 +477,30 @@ description:
   improves them.
 
 monster: khorvun
-name: Khorvun Gate-Eater
+name: Khor-Tae Gate-Eater
 level: 90
 kind: named
 attacks: weapon
 flags: huge
 weak: frost
-keywords: khorvun, gate-eater, bull, warlord, beastman
+keywords: khor-tae, khor, tae, gate-eater, bull, warlord, beastman
 loot: gate-eaters-cleaver 50%
-rival: yaghra | Khorvun is shouting for his guards. They've gone to see what Yaghra had in her tent.
+rival: yaghra | Khor-Tae is shouting for his guards. They've gone to see what Yagh-Seo had in her tent.
 spawn: hungry-camp
 description:
   A bull-headed giant of a beastman with splinters in his teeth, as thick
   as your wrist. He really did eat one.
 
 monster: yaghra
-name: Yaghra the Patient
+name: Yagh-Seo the Patient
 level: 90
 kind: named
 attacks: weapon
 flags: huge
 weak: fire
-keywords: yaghra, patient, heron, warlord, beastwoman
+keywords: yagh-seo, yagh, seo, patient, heron, warlord, beastwoman
 loot: patient-bow 50%
-rival: khorvun | Yaghra is sitting quite still. There used to be rows behind her.
+rival: khorvun | Yagh-Seo is sitting quite still. There used to be rows behind her.
 spawn: quiet-camp
 description:
   A heron-headed beastwoman, very tall, sitting so still that moss has
@@ -508,7 +510,7 @@ description:
 # ---------- Items ----------
 
 item: second-tongue
-name: Ozrek's second tongue
+name: Ozh-Rin's second tongue
 kind: weapon
 weapon: dagger
 level: 90

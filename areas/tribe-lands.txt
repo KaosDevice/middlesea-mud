@@ -348,8 +348,8 @@ flags: aggressive
 keywords: bonecaller, cultist
 spawn: red-cairns
 description:
-  A stooped figure hung with rattling bones, chanting in a voice that
-  doesn't sound like one person.
+  A stooped figure hung with rattling bones, chanting "Hak um zherugh, hak
+  um zherugh" in a voice that doesn't sound like one person.
 
 monster: tundra-troll
 name: a tundra troll

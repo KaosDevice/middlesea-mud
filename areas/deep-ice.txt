@@ -439,8 +439,8 @@ flags: aggressive
 keywords: guard, black, wrack, soldier
 spawn: long-march x3 band 58
 description:
-  A tall soldier in black plate with a wreck painted on the shield. They
-  don't talk, even to each other.
+  A tall soldier in black plate with a wreck painted on the shield, and
+  SKRAVHUL lettered under it. They don't talk, even to each other.
 
 monster: brass-gatekeeper
 name: a brass gatekeeper
@@ -454,11 +454,11 @@ description:
   turning.
 
 monster: varn-thole
-name: Varn Thole
+name: Urzhan Dhol
 level: 54
 kind: named
 attacks: weapon
-keywords: thole, varn, captain, master
+keywords: dhol, urzhan, captain, master
 loot: tholes-black-staff 50%
 spawn: map-room
 description:
@@ -504,7 +504,7 @@ description:
 # ---------- Items ----------
 
 item: tholes-black-staff
-name: Thole's black staff
+name: Dhol's black staff
 kind: weapon
 weapon: staff
 level: 60

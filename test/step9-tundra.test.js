@@ -152,7 +152,7 @@ test('The Stolen Post: the herder only during the quest; talk, then read; the ra
   assert.match(look, /Daubed marks on the stones point west\./);
   assert.match(w.say('say Where did they take it?'), /They took it to the ruin, west, below the stones\.[\s\S]*\(They took it to the Serpent ruin\./);
   w.ch.room = 'near-tundra/sunken-hall';
-  assert.match(w.say('read rite'), /You read the rite aloud, backwards[\s\S]*You have the ancestor post[\s\S]*The Stolen Post: done/);
+  assert.match(w.say('read rite'), /You read it aloud, backwards[\s\S]*You have the ancestor post[\s\S]*The Stolen Post: done/);
   w.ch.room = 'near-tundra/winter-camp';
   const out = w.say('talk kesh');
   assert.match(out, /Every family will hear of this[\s\S]*You are paid 6 gold towers\.\nYou receive the spirit-post charm \(rare\)\.[\s\S]*You gain 1200 experience\./);

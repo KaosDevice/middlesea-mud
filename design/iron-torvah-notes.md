@@ -3267,5 +3267,32 @@ camps in an old war between them.
   Claude added while building, and the measured whole visits, are in the draft,
   sections 4 and 5.
 
+**Level 50 is approved and built** (`design/ruin-draft.md`; the user: "Build
+it", 22 December 2026), with its three recommendations: a brother and sister
+run the *Ruin* on borrowed money; she can be beaten again and again, like
+Grell; and the fights stay as they are for groups without a priest, in both
+dungeons, until real groups have tried them. `areas/ruin.txt`, east from the
+Pressure Ridge; Eyla in `quest-script.js`; tests in `test/ruin.test.js`.
+
 Open, for the dragon: where the lair is, why she's there, and whether the fight
 fits the number of players.
+
+### 7.18 Abyssal across the whole game (22 December 2026)
+
+- **The user:** "People from that Black Keep speak Abyssal which sounds kind of
+  like the Black Speech from the lord of the rings, the names, etc. should
+  reflect that, in fact through out the whole MUD should reflect that where ever
+  the Black Keep is involved and there are names, clues, or any writing.
+  Additionally all demons speak the same same language and demon lords. The
+  Beastmen speak a mix of it and Low Tennec from the Empire."
+- **The rules, the word list and every old and new name** are in
+  `design/abyssal.md`. Read it before writing anything for the Black Keep, a
+  demon, a demon lord's cult or a beastman.
+- **Done:** twelve names changed; Abyssal, or Abyssal and Low Tennic, in the
+  ships' names, orders, tallies, altars, spells, letters and shouts. Every clue
+  still gives its meaning in Common. No fight, reward or room changed.
+- **Claude's choices, for the user to change:** the words themselves; the three
+  ships' Abyssal names; Ozrek, Khorvun and Yaghra take half Tennic names because
+  they live beside the Empire, while Ghorrak keeps his; Dov and Eyla keep theirs
+  because they aren't Black Keep people.
+- Sections above this one, and the older drafts, still use the old names.

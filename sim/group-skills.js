@@ -27,7 +27,8 @@
 //     written n23 (named, level 23), o24 (ordinary), t22 (tough); x2 after it
 //     doubles its Hits, d1.5 its damage: n23x2d1.5,o20
 //   --visit <visits> <seed> <level> <way in> <room>,<room>,... [team size]: whole
-//     visits to a dungeon, room by room, resting between fights until everyone
+//     visits to a dungeon, room by room, resting between fights (at the first campsite,
+//     once the way to it is clear) until everyone
 //     has 80% of their Hits and 60% of their Power (all of both before a boss). The dead walk back in and
 //     carry on; a visit is given up after 3 deaths for each player:
 //     --visit 40 1 25 hill-fort/fort-path the-gate,guardroom,lower-yard,...
@@ -215,12 +216,26 @@ if (VISIT) {
   const wayIn = ARGS[3];
   const rooms = ARGS[4].split(',').map((r) => `${wayIn.split('/')[0]}/${r}`);
   const { dungeons } = game;
+  // They rest at the dungeon's first campsite, once the way to it is open.
+  const camp = [...dungeons.inside(wayIn)].find((id) => game.rooms[id].rest);
   const TEAMS = { 1: Object.keys(WEAPON).map((c) => [c]), 2: [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['scout', 'mage']],
     3: [['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'mage', 'scout']], 4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'rogue', 'scout', 'mage']] };
   // What the test characters keep up before each fight (as ready() does).
   const refresh = (p) => { if (p.cls === 'mage') p.player.effects.armour = 50; if (p.cls === 'priest') p.player.effects.bless = 6; if (p.cls === 'rogue') p.ch.weaponPoison = { kind: 'venom' }; };
   const rested = (p, boss) => { const max = pools(p.ch); return p.ch.hits >= (boss ? 0.98 : 0.8) * max.hits && (!max.power || p.ch.power >= (boss ? 0.98 : 0.6) * max.power) && !p.ch.poison; };
   let where = {}; // deaths by room
+  // Can you walk from the way in to this room through rooms already cleared?
+  const open = (to, cleared) => {
+    const seen = new Set([rooms[0]]);
+    if (!cleared.includes(rooms[0])) return false;
+    for (const id of seen) {
+      for (const next of Object.values(game.rooms[id].exits)) {
+        if (next === to) return true;
+        if (cleared.includes(next)) seen.add(next);
+      }
+    }
+    return false;
+  };
   const once = (team) => {
     combat.corpses.clear();
     if (dungeons.claims.size) dungeons.reset(wayIn);
@@ -235,12 +250,13 @@ if (VISIT) {
     try {
       for (const room of rooms) {
         const boss = Object.values(combat.templates).some((x) => x.lair === room);
+        const restRoom = camp && open(camp, rooms.slice(0, rooms.indexOf(room))) ? camp : rooms[0];
         const foes = () => combat.monstersIn(room).filter((m) => m.dungeon);
         while (foes().length) {
           if (deaths >= 3 * team.length) return { done: false, deaths, seconds, bosses };
           let wait = 0;
-          YARD = rooms[0];
-          for (const p of team) p.ch.room = rooms[0];
+          YARD = restRoom;
+          for (const p of team) p.ch.room = restRoom;
           while (!team.every((p) => rested(p, boss)) && wait++ < 900) { game.tick(4); seconds += 4; }
           YARD = room;
           for (const p of team) refresh(p);

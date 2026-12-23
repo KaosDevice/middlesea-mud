@@ -307,7 +307,8 @@ keywords: stalker, goat-headed, goat, beastman
 spawn: twisted-wood
 description:
   A lean beastman with a goat's head and long yellow eyes, moving from
-  tree to tree with a stolen spear. It mutters to itself in Abyssal.
+  tree to tree with a stolen spear. It mutters to itself in
+  Abyssal: "Nagh. Nagh. Vorr."
 
 monster: thorn-boar
 name: a thorn-backed boar
@@ -328,8 +329,8 @@ weak: fire
 keywords: skulker, hyena-headed, hyena, beastman
 spawn: hanging-trees x2 band 32
 description:
-  A hunched beastman with a hyena's spotted head, giggling to itself in
-  Abyssal, a rusty knife in each hand.
+  A hunched beastman with a hyena's spotted head, a rusty knife in each
+  hand. "Vorr, vorr, vorr," it giggles.
 
 monster: shore-crab
 name: a great shore crab
@@ -410,7 +411,8 @@ keywords: shaman, beastman, goat-skull
 spawn: serpent-steps
 description:
   A beastman with a goat's skull worn over its own head, hung with bone
-  charms, its hands painted red to the elbow. It chants in Abyssal.
+  charms, its hands painted red to the elbow. "Vorrhak!" it chants. "Hak
+  un vorr! Vorrhak!"
 
 monster: bull-reaver
 name: a bull-headed reaver
@@ -422,7 +424,7 @@ keywords: reaver, bull-headed, bull, beastman
 spawn: black-ice
 description:
   A huge bull-headed beastman in pieces of stolen armor, swinging a great
-  hooked blade. It roars, "Torvah meat! Good meat!"
+  hooked blade. It roars, "Torvah sunmei! Good meat! Vorr!"
 
 monster: wolf-hunter
 name: a wolf-headed hunter
@@ -434,7 +436,8 @@ keywords: hunter, wolf-headed, wolf, beastman
 spawn: wolf-run x2 band 37
 description:
   A rangy beastman with a gray wolf's head and a hunting spear, sniffing
-  the wind. It barks a word of bad Tennic to its partner.
+  the wind. "Haeng!" it barks to its partner, in bad Tennic. "Haeng un
+  vorr!"
 
 monster: mastodon
 name: an enraged mastodon
@@ -456,7 +459,8 @@ keywords: hound, hunger, demon
 spawn: altar-of-hunger
 description:
   A hound of black, wet-looking flesh with too many teeth and no eyes.
-  Steam rises off it in the cold. It is no beast of this world.
+  Steam rises off it in the cold. It is no beast of this world. The noise
+  it makes is a word: "Vorr."
 
 monster: sentry
 name: a Red Jaw sentry

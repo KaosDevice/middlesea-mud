@@ -119,7 +119,7 @@ test('five bands: pairs 7 below the room, threes 12 below', () => {
   assert.deepEqual(bands, { 'empty-camp': [2, 43, 7], 'slaver-picket': [3, 45, 12], 'slave-diggings': [2, 47, 7], 'ships-shadow': [2, 48, 7], 'sorrow-deck': [3, 49, 12] });
 });
 
-test('Grandmother Maw is huge and waits; Vane and Maw may drop their weapons', () => {
+test('Grandmother Maw is huge and waits; Vukh and Maw may drop their weapons', () => {
   const w = world({ level: 50, at: NS('breaking-place') });
   const [maw] = w.combat.monstersIn(NS('breaking-place'));
   assert.equal(maw.maxHits, 1296);
@@ -177,7 +177,7 @@ test('both dailies, played through', () => {
 // Each story step, every way that isn't a fight.
 const WAYS = [
   ['the-taken', 0, 'empty-camp', 'read drag marks', /west into the blue caves/, /They don't last long in the diggings/, /Snow blows up in a sheet/],
-  ['the-taken', 1, 'slave-diggings', 'read work tally', /Shift's up!/, /cut the rope/, /Every lamp in the pit goes out/],
+  ['the-taken', 1, 'slave-diggings', 'read work tally', /Gruzh! Vashk!/, /cut the rope/, /Every lamp in the pit goes out/],
   ['the-singing', 0, 'green-stair', 'read carvings', /every carved head faces the same way/, /only when it ticks/, /only a statue/],
   ['the-singing', 1, 'black-chapel', 'read orders', /The Wrack's people have gone ahead/, /lift the orders/, /holding his throat/],
   ['the-singing', 2, 'captains-cabin', 'read sea chart', /only a small empty circle/, /through the stern window/, /groans from end to end/],

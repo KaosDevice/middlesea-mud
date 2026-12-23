@@ -273,7 +273,7 @@ module.exports = [
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
         '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west. The robbers\' hill fort there is a dungeon for one to four players ("help dungeons").',
         '**The beast wastes** (levels 30 to 40): east of the city, over the wall. From West Square go east along Harbour Road and Net-Menders\' Street to the Foot of the East Wall, climb up, and the guards lower you on a rope ("say rope" at the bottom to come back). Or walk through the old mines\' Beast Tunnel. Beastmen there fight in war bands of two or three.',
-        '**The northern sea** (levels 40 to 50): "travel sea" from the Sledge Camp, at the north end of the tribe lands. Halka Long-Track\'s dog sled takes you out onto the sea ice. Black Keep slavers there fight in bands, and the bay on the far shore is no place to go alone.',
+        '**The northern sea** (levels 40 to 50): "travel sea" from the Sledge Camp, at the north end of the tribe lands. Halka Long-Track\'s dog sled takes you out onto the sea ice. Black Keep slavers there fight in bands, and the bay on the far shore is no place to go alone. The slave ship Ruin, east of the Pressure Ridge, is a dungeon for one to four players ("help dungeons").',
         '**The deep ice** (levels 50 to 60): "travel ice" from the northern sea\'s Sled Landing, or walk north from the Last Cairn. Follow the singing. There\'s more than one way down, and one of them is quieter. Leave the court west of the great gate alone unless you have friends with you.',
         '**Below the engine** (levels 60 to 70): "travel below" from the deep ice\'s Tally House, or walk down the Throat to the one door that\'s open. There are two ways further down, and the Drain is the quieter one. Leave the nest past the digging alone unless you have friends with you.',
         '**The Giant\'s Rampart** (levels 70 to 80): "travel rampart" from Dockside, aboard Captain Ruta Maslen\'s ship, and "travel docks" from the Stone Landing to come home. The way up by the Bend, the Wind Gallery and the Long Stair is the quieter one. Leave the one who stands beside the High Seat alone unless you have friends with you.',
@@ -294,7 +294,8 @@ module.exports = [
       'Many of those inside wait until you hit one, so gather first. Then everything in the room fights, spread over the players who are there. Some attack as soon as they see you. What you kill stays dead until you\'ve finished.',
       'If you die inside, you wake at the way in with everything you carried, and earn half experience for 30 minutes as usual. You can walk straight back in, and out and in again to rest. Once none of you has been inside for 5 minutes, the visit is over. If you all stand about for 15 minutes without typing anything, you\'re put outside.',
       'You can go in afresh an hour after you last did.',
-      ['**The hill fort** (level 23 and up, made for 25): east from the Windward Slope, in the tribe lands. Robbers hold it, and take what they like from the sledges on the pass.'],
+      ['**The hill fort** (level 23 and up, made for 25): east from the Windward Slope, in the tribe lands. Robbers hold it, and take what they like from the sledges on the pass.',
+        '**The Ruin** (level 48 and up, made for 50): east from the Pressure Ridge, in the northern sea. A Black Keep slave ship, frozen in, with her crew camped beside her on the ice.'],
     ],
   },
   {

@@ -333,7 +333,7 @@ spawn: breach
 description:
   A huge beastman with a boar's head, its tusks capped with iron, in a
   coat of riveted plates. It stands in the mouth of the tunnel, roaring
-  orders into the dark behind it.
+  into the dark behind it: "Mokh! Mokh, un nagh hurgh!"
 
 # ---------- Items ----------
 

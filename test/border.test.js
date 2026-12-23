@@ -1,6 +1,6 @@
 // Levels 80 to 90, half B: the Empire's border (approved by the user on 15
 // December 2026, design/border-draft.md): 25 rooms, 18 monsters with five
-// bands, Ozrek and the two warlords, who weaken each other; the way in on
+// bands, Ozh-Rin and the two warlords, who weaken each other; the way in on
 // foot and by pony; and Benka's, Ruu's and Sorai's dailies and stories.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -155,8 +155,8 @@ test('five bands, at the approved room levels', () => {
 
 test('the warlords are huge and wait; when one dies the other has a quarter fewer Hits, and shows it', () => {
   for (const [dead, deadRoom, left, leftRoom, words] of [
-    ['yaghra', 'quiet-camp', 'khorvun', 'hungry-camp', /They've gone to see what Yaghra had in her tent\./],
-    ['khorvun', 'hungry-camp', 'yaghra', 'quiet-camp', /There used to be rows behind her\./]]) {
+    ['yaghra', 'quiet-camp', 'khor-tae', 'hungry-camp', /They've gone to see what Yagh-Seo had in her tent\./],
+    ['khorvun', 'hungry-camp', 'yagh-seo', 'quiet-camp', /There used to be rows behind her\./]]) {
     const w = world({ level: 90, at: P(leftRoom) });
     const [m] = w.combat.monstersIn(P(leftRoom));
     assert.deepEqual([m.maxHits, m.min, m.max], [2256, 69, 106]);
@@ -173,7 +173,7 @@ test('the warlords are huge and wait; when one dies the other has a quarter fewe
   }
 });
 
-test('Ozrek and the warlords may drop their weapons; the six rare items', () => {
+test('Ozh-Rin and the warlords may drop their weapons; the six rare items', () => {
   const w = world();
   const T = w.combat.templates;
   for (const [m, item] of [['ozrek', 'second-tongue'], ['khorvun', 'gate-eaters-cleaver'], ['yaghra', 'patient-bow']]) assert.ok(T[P(m)].loot.some((l) => l.item === P(item) && l.chance === 50), m);

@@ -1,7 +1,7 @@
 // Levels 60 to 70, half B: below the engine (approved by the user on 15
 // December 2026, design/below-draft.md): 25 rooms in the shut halls and the
 // cult's halls; 18 monsters, with five bands, the Speaker and the Coiled
-// Saint; and Tessik's and Ilse Varga's dailies and stories.
+// Saint; and Tessik's and Izhra Vargh's dailies and stories.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -160,7 +160,7 @@ test('the four rare items', () => {
   assert.deepEqual(row('downward-compass'), ['trinket', 70, 'rare', { hea: 6 }, true]);
 });
 
-test('Tessik and Ilse each offer a daily and a story; Tessik warns about the nest', () => {
+test('Tessik and Izhra each offer a daily and a story; Tessik warns about the nest', () => {
   const w = world({ at: B('wardens-post') });
   assert.match(w.say('talk tessik'), /There is tea[\s\S]*1\. Back to Bed \(a daily patrol, suggested level 63\)\n {2}2\. The Shut Door \(a story quest, suggested level 66\)/);
   w.ch.room = B('lost-camp');

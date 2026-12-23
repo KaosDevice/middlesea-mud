@@ -55,8 +55,11 @@ packages.
   be played from 1 to 100.**
   **Dungeons (22 December 2026, notes 7.17):** the user asked for three, at
   levels 25, 50 and 75, then a white dragon for level 100 characters, one at a
-  time. The first, the hill fort (`design/hill-fort-draft.md`), is built, not
-  yet played by a person. Next is a draft for level 50, the Black Keep ship.
+  time. The first, the hill fort (`design/hill-fort-draft.md`), is built. So is
+  the second, the slave ship *Ruin* (`design/ruin-draft.md`). Neither has been
+  played by a person. Next is a draft for level 75, the exiled giant's keep.
+  **Before writing Black Keep people, demons, demon cults or beastmen, read
+  `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -170,6 +173,7 @@ there too.
 - Levels 90 to 100, half A: cap 100, gear tiers 95 and 100, the level 95 skills, the Warden title (`test/level-95.test.js`)
 - Levels 90 to 100, half B: behind the Last Door, the ending (`test/last-door.test.js`)
 - The hill fort, the level 25 dungeon, and the rules for all three dungeons (`test/dungeon-rules.test.js`, `test/hill-fort.test.js`)
+- The *Ruin*, the level 50 dungeon (`test/ruin.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items

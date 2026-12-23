@@ -126,7 +126,7 @@ test('five bands: pairs 8 below the room, threes 13 below', () => {
   assert.deepEqual(bands, { 'sledge-park': [2, 53, 8], 'melted-dome': [3, 55, 13], 'hall-of-collars': [2, 56, 8], 'long-march': [3, 58, 13], 'work-pens': [2, 59, 8] });
 });
 
-test('the First Overseer is huge and waits; it and Thole may drop their weapons', () => {
+test('the First Overseer is huge and waits; it and Dhol may drop their weapons', () => {
   const w = world({ level: 60, at: DI('first-court') });
   const [m] = w.combat.monstersIn(DI('first-court'));
   assert.deepEqual([m.maxHits, m.min, m.max], [1536, 46, 73]);
@@ -178,7 +178,7 @@ const WAYS = [
   ['the-walkers', 0, 'walking-line', 'read footprints', /One of them is a child/, /without using her hands/, /ten small shapes/],
   ['the-walkers', 1, 'hall-of-collars', 'read fitting list', /Every collar in the hall falls open/, /They see the collars\. They run\./, /The child starts to cry/],
   ['the-long-song', 0, 'choir-room', 'read music', /It's a list of orders/, /when she breathes in/, /turns your whisper into a shout/],
-  ['the-long-song', 1, 'map-room', 'read map', /It's Iron Torvah\./, /the notebook out of his coat/, /Thole bows to you/],
+  ['the-long-song', 1, 'map-room', 'read map', /It's Iron Torvah\./, /the notebook out of his coat/, /Dhol bows to you/],
   ['the-long-song', 2, 'engine-hall', 'read plates', /Wake, walk, kneel, work, sleep\./, /ride the great wheel/, /it's you who's moving/],
 ];
 for (const [quest, step, room, read, study, sneak, pray] of WAYS) {

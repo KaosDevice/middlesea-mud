@@ -177,26 +177,28 @@ gear, starting each fight fresh. 2,000 fights for each number (two runs of
 Measured after building, with 400 visits for each team (two runs of 200).
 Everyone is level 25 in plain good gear and fights in every room that has
 monsters. They rest to 80% Hits and 60% Power before an ordinary room, and to
-full before a boss. The dead walk back in and carry on. A visit is given up
+full before a boss, in the cookhouse once they can reach it. (The first
+version of this table had them rest at the gate, which made visits look about
+twice as long.) The dead walk back in and carry on. A visit is given up
 after three deaths for each player. Where the two runs differ, both are shown.
 
 | Team | Finish | With no deaths | Deaths a visit | Minutes |
 | --- | --- | --- | --- | --- |
-| Warrior | 93-94% | 66-71% | 0.4-0.5 | 35 |
-| Holy warrior | 90-93% | 57-59% | 0.6-0.7 | 35 |
-| Priest | 93-95% | 67-70% | 0.5 | 21 |
-| Rogue | 91-98% | 49-63% | 0.5-0.8 | 40 |
-| Scout | 89-91% | 38-45% | 0.9-1.0 | 37 |
-| Mage | 85-86% | 25-30% | 1.2-1.3 | 37 |
-| Rogue, priest | 100% | 79% | 0.4 | 21 |
-| Warrior, priest | 99-100% | 64-65% | 0.6-0.7 | 23 |
-| Scout, mage | 80-82% | 6-7% | 3.5-3.6 | 41 |
-| Warrior, mage | 70-75% | 4-8% | 3.9-4.0 | 47 |
-| Warrior, mage, priest | 99-100% | 37-45% | 1.2-1.6 | 30 |
-| Holy warrior, scout, rogue | 98% | 3-4% | 3.0-3.4 | 42 |
-| Warrior, mage, scout | 91-92% | 0-1% | 5.3-5.5 | 47 |
-| Warrior, rogue, mage, priest | 100% | 16-18% | 2.2-2.3 | 34 |
-| Holy warrior, rogue, scout, mage | 83-86% | 0-1% | 7.7-8.1 | 48 |
+| Warrior | 90-92% | 63-71% | 0.5-0.6 | 21 |
+| Holy warrior | 91-92% | 58-62% | 0.6-0.7 | 21 |
+| Priest | 97% | 69-72% | 0.4 | 15 |
+| Rogue | 95-96% | 58-62% | 0.6 | 23 |
+| Scout | 88-89% | 40-45% | 0.9-1.0 | 22 |
+| Mage | 84-86% | 30-34% | 1.2 | 23 |
+| Rogue, priest | 99-100% | 72-81% | 0.3-0.6 | 13 |
+| Warrior, priest | 98-99% | 57-60% | 0.8-0.9 | 15 |
+| Scout, mage | 78-79% | 6% | 3.4-3.6 | 24 |
+| Warrior, mage | 68-70% | 4-7% | 4.1 | 28 |
+| Warrior, mage, priest | 98-100% | 40-43% | 1.4-1.5 | 19 |
+| Holy warrior, scout, rogue | 96-100% | 4-6% | 3.3-3.4 | 24 |
+| Warrior, mage, scout | 89% | 0% | 5.3-5.5 | 27 |
+| Warrior, rogue, mage, priest | 100% | 19-21% | 2.2-2.4 | 21 |
+| Holy warrior, rogue, scout, mage | 87-88% | 0-1% | 7.5-7.6 | 28 |
 
 Deaths are for the whole team together. Most happen to the three bosses. A
 priest makes the biggest difference; a team without one usually loses people

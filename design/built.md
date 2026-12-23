@@ -800,7 +800,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   in the shut halls and 15 in the cult's halls under them, 18 monsters
   (five bands, the Speaker, the Coiled Saint), four rare items, the way
   down from the Throat and Grusha's basket ("travel below" from the Tally
-  House, "travel tally" back), and Tessik's and Ilse Varga's four quests
+  House, "travel tally" back), and Tessik's and Izhra Vargh's four quests
   (`quest-script.js`). Two new things quests can do: a task's `fight` can
   have a `count`, so both of a pair must fall before the step is done (the
   Hall of Hands, the Dig), and a person can be `onlyAfter` a quest, there
@@ -835,7 +835,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `test/level-85.test.js`.
 - **Levels 80 to 90, half B: the Empire's border** (15 December 2026,
   `areas/border.txt`, the user: "Build Half B"): 25 rooms, 8 in the lost
-  fields, 9 on the line and 8 among the horde; 18 monsters (five bands, Ozrek
+  fields, 9 on the line and 8 among the horde; 18 monsters (five bands, Ozh-Rin
   Two-Tongues, and the two warlords, who use "rival:"); six rare items; on
   foot from the Eastward Lookout or by pony ("travel border" from On the East
   Wall, "travel wall" back); and Benka's, Ruu's and Sorai's five quests
@@ -874,3 +874,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   Olen is in `quest-script.js` ("goneOnceDead"). `sim/group-skills.js
   --dungeon` measures single fights and `--visit` whole visits. Tests in
   `test/dungeon-rules.test.js` and `test/hill-fort.test.js`.
+- **The *Ruin*, the level 50 dungeon** (22 December 2026,
+  `design/ruin-draft.md`, notes 7.17, the user: "Build it"): `areas/ruin.txt`,
+  18 rooms and the Ice Track outside, on the hill fort's rules with nothing new
+  in the engine: Skorvug Dhazh, Bolzhug and Ghezhk, who each bar the way, then
+  Captain Uzhda Krazhul with her brother Dhorg, and Krazhul's silver call. Eyla is in
+  `quest-script.js`. `sim/group-skills.js --visit` now rests at the first
+  campsite, not at the gate. Tests in `test/ruin.test.js`.
+- **Abyssal across the game** (22 December 2026, notes 7.18,
+  `design/abyssal.md`): new names for Black Keep people and the border
+  beastmen, and Abyssal or Low Tennic in their writing and speech. Ids in the
+  area files didn't change, except in the *Ruin*, which wasn't committed yet.

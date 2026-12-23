@@ -29,6 +29,7 @@ const UNIQUE = [
   'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',
   'old-mines/engineers-gloves', 'old-mines/foremans-ring', 'old-mines/war-cleaver',
   'rampart/breakers-maul', 'rampart/grandmothers-ring', 'rampart/oskels-rag', 'rampart/skarns-knife',
+  'ruin/captains-call',
   'tribe-lands/bone-amulet', 'tribe-lands/bone-maul', 'tribe-lands/fur-cloak',
   'west-square/crab-shell-charm',
 ];

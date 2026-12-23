@@ -1,0 +1,340 @@
+# The Ruin: the level 50 dungeon, for one to four players.
+# Claude's draft, approved by the user on 22 December 2026
+# (design/ruin-draft.md). The way in is east from the northern sea's Pressure
+# Ridge. The Ice Track is outside the dungeon and always quiet: anyone who
+# dies inside comes back there. Its rules are in server/dungeon.js.
+# Eyla, in the Hold, is in server/quest-script.js.
+
+area: ruin
+name: The Ruin
+
+# ---------- Outside ----------
+
+room: ice-track
+name: The Ice Track
+light: sunlit
+terrain: wild
+dungeon: in | level 48 | the Ruin
+exits: in=the-slip, west=northern-sea/pressure-ridge
+description:
+  A sledge track cut straight through the ridge with axes. At the far end
+  three black masts lean out of the pack ice, with smoke going up beside
+  them. The name on the ship's stern has been freshly painted: DHURZAK, and
+  under it, smaller, RUIN.
+
+# ---------- On the ice ----------
+
+room: the-slip
+name: The Slip
+light: normal
+terrain: wild
+each: sentry | levels 47-49
+exits: out=ice-track, north=trodden-yard
+description:
+  A ramp cut down through the pack ice, wide enough for a boat on runners.
+  Ashes have been thrown over it so that nobody slips. The marks of bare
+  feet go down it among the boot prints.
+
+room: trodden-yard
+name: The Trodden Yard
+light: sunlit
+terrain: wild
+each: sailor | levels 47-49
+exits: south=the-slip, west=snow-bunks, east=cook-house, north=holding-pens
+description:
+  Dirty snow between walls of cut ice, with ash heaps in the corners. A
+  row of shirts has frozen stiff on a line. The ship stands over
+  everything to the north, tipped a little to one side.
+
+room: snow-bunks
+name: The Snow Bunks
+light: normal
+terrain: indoors
+each: sailor | levels 47-49
+exits: east=trodden-yard
+description:
+  A long room cut into the ice and lined with old sailcloth. Bunks made
+  from hatch covers stand along both sides. Somebody has painted a window
+  on the end wall, with a green hill in it.
+
+room: cook-house
+name: The Cook House
+light: normal
+terrain: indoors
+rest: campsite
+exits: west=trodden-yard
+description:
+  An upturned boat makes the roof, and the ship's own stove stands under
+  it with the kettle on. The benches are dry. A slate lists what's left in
+  the stores, and there's a good deal of dried fish on it.
+
+room: holding-pens
+name: The Holding Pens
+light: normal
+terrain: wild
+exits: south=trodden-yard, west=boat-shed, north=hauling-hole
+description:
+  Pens built from ship's timber, with clean straw and water buckets.
+  They're empty just now, and the gates stand open. MARUKH is chalked on
+  each gate post, with a price, and beside it a smaller one.
+
+room: boat-shed
+name: The Boat Shed
+light: normal
+terrain: indoors
+each: sailor | levels 47-49
+exits: east=holding-pens
+description:
+  Three long boats on runners, for sea or ice, under a roof of spare
+  sail. Nets are folded in the bows, the sort for throwing over people.
+  Tar is warming in a pot.
+
+room: hauling-hole
+name: The Hauling Hole
+light: normal
+terrain: wild
+exits: south=holding-pens, up=loading-port
+description:
+  A wide hole kept open in the ice against the ship's side, with black
+  water in it. A leather harness big enough for a team of horses hangs on
+  a frame. The snow is covered with fish bones, and a plank ramp goes up
+  to a door in the hull.
+
+# ---------- Below decks ----------
+
+room: loading-port
+name: The Loading Port
+light: normal
+terrain: indoors
+each: sentry | levels 47-49
+exits: down=hauling-hole, west=the-hold, east=cable-tier, up=crews-berth
+description:
+  A square door in the ship's side, wide enough for two barrels at once.
+  Inside it there's a lantern, a tall desk and a ledger on a chain, with
+  two columns: SKORR and MARUKH. The
+  planks under your feet slope to the left.
+
+room: the-hold
+name: The Hold
+light: normal
+terrain: indoors
+exits: east=loading-port
+description:
+  Shelves run the length of the hold on both sides, too low to sit up
+  on. Each has a blanket and a tin cup. The ice has pushed two of the
+  hull planks in, and the gap is stuffed with wool.
+
+room: cable-tier
+name: The Cable Tier
+light: normal
+terrain: indoors
+each: sailor | levels 47-49
+exits: west=loading-port
+description:
+  Anchor cable as thick as your leg, laid in coils as high as your
+  chest. It smells of mud from a warmer harbor. A hammock is slung in the
+  middle, where it's quiet.
+
+room: crews-berth
+name: The Crew's Berth
+light: normal
+terrain: indoors
+each: sailor | levels 47-49
+exits: down=loading-port, west=galley, north=gun-deck
+description:
+  Hammocks hang in rows, most of them rolled up. There's frost on the
+  inside of the planks. A few of the crew would still sooner sleep here
+  than in the ice, and their sea chests are lashed to the wall.
+
+room: galley
+name: The Galley
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=crews-berth
+description:
+  Two big brick ovens stand cold, cracked across when the ship tipped.
+  A small iron stove between them is lit, and somebody has left bread
+  on top to warm. It's the driest room on board.
+
+room: gun-deck
+name: The Gun Deck
+light: normal
+terrain: indoors
+exits: south=crews-berth, east=powder-room, up=main-deck
+description:
+  Four cannon, polished until they shine, with their ports frozen shut
+  in front of them. Each has a name plate and its own rack of tools.
+  The rest of the ship is dirty, but you could eat off this floor.
+
+room: powder-room
+name: The Powder Room
+light: normal
+terrain: indoors
+exits: west=gun-deck
+description:
+  Kegs with copper hoops, wedged so that they can't roll. The only
+  light comes through a thick pane of glass from a lamp in the next room.
+  Felt slippers stand in a row by the door, for wearing over your boots.
+
+# ---------- On deck ----------
+
+room: main-deck
+name: The Main Deck
+light: sunlit
+terrain: wild
+each: sailor | levels 47-49
+exits: down=gun-deck, south=forecastle, north=chart-room
+description:
+  Ice on every rope, and a path scraped clear down the middle of the
+  deck. The sails have been taken down and stowed. From here you can see
+  the whole camp, and a long way over the frozen sea.
+
+room: forecastle
+name: The Forecastle
+light: normal
+terrain: indoors
+each: sailor | levels 47-49
+exits: north=main-deck
+description:
+  The sail store, up in the bows, with a sailmaker's bench under the
+  one good window. A black sail lies across it, half patched. The
+  needles are stuck in a potato.
+
+room: chart-room
+name: The Chart Room
+light: normal
+terrain: indoors
+each: sentry | levels 47-49
+exits: south=main-deck, north=great-cabin
+description:
+  Tide tables, price lists and a chart of the northern coast, with
+  small crosses along the shore. In a frame over the desk hangs a loan,
+  written out in Abyssal and again in Common, for the price of one ship.
+  It's signed Uzhda Krazhul.
+
+room: great-cabin
+name: The Great Cabin
+light: normal
+terrain: indoors
+exits: south=chart-room
+description:
+  Wide stern windows look out over the ice. There's a good carpet, a
+  table laid for two, and a shelf of account books held shut with a rail.
+  A child's drawing of a ship is pinned up by the door, gone brown with
+  age. OZH KRADH, it says underneath, in big careful letters: our ship.
+
+# ---------- The people of the ship ----------
+
+monster: sailor
+name: a sailor of the Ruin
+level: 48
+attacks: weapon
+keywords: sailor, ruin
+description:
+  A sailor in a black coat with a blanket worn over it, and a short
+  hooked sword. There's tar under the fingernails and frost in the
+  eyebrows.
+
+monster: sentry
+name: a ship's sentry
+level: 48
+flags: aggressive
+attacks: weapon
+keywords: sentry, ship
+description:
+  A sentry in black mail over two jerseys, with a boarding pike. Standing
+  about in this cold hasn't done much for anyone's temper.
+
+monster: slave-master
+name: Skorvug Dhazh
+level: 48
+kind: named
+attacks: weapon
+keywords: skorvug, dhazh, slave-master, master
+lair: holding-pens
+fits: hits 45% 100% 175% 260% | damage 70% 100% 100% 100%
+bars: north | Skorvug Dhazh shuts the gate to the hole and stands in front of it. "Hurgh! Crew only."
+greets: Skorvug Dhazh puts down a water bucket. "They get two meals a day from me," he says. "Ask anyone. You won't find that on the other ships."
+description:
+  A tidy, heavy man with a ring of keys and a weighted stick. He gets a
+  share for each one sold alive, so he sees to it that they are. He
+  thinks that makes him a decent man.
+
+monster: walrus
+name: Bolzhug
+level: 48
+kind: named
+flags: animal
+keywords: bolzhug, barrel, walrus
+lair: hauling-hole
+fits: hits 60% 130% 220% 340% | damage 55% 75% 80% 80%
+bars: up | Bolzhug rolls across the foot of the ramp and stays there.
+greets: Bolzhug heaves himself up out of the hole and bellows at you, blowing fish.
+description:
+  A bull walrus the size of a cart, with brass caps on his tusks. The crew
+  raised him from a calf and named him Barrel, in Abyssal. He hauls their
+  boats and their anchor cable. He knows everyone who's allowed here, and
+  you aren't one of them.
+
+monster: gunner
+name: Ghezhk
+level: 49
+kind: named
+attacks: weapon
+keywords: ghezhk, gunner
+lair: gun-deck
+fits: hits 35% 75% 130% 200% | damage 80% 120% 120% 120%
+bars: up | Ghezhk has a foot on the ladder and a rammer across it. "Nagh. You've walked on my floor in those boots," says Ghezhk. "You're not going up as well."
+greets: Ghezhk looks up from polishing a cannon. "If you've come from the captain, I want my money. If you haven't, get off my deck."
+description:
+  The gunner, small and quick, with burn scars to the elbow and a brass
+  rammer in both hands. Ghezhk was hired at double pay, and hasn't seen any
+  of it since the ice closed.
+
+monster: captain
+name: Captain Uzhda Krazhul
+level: 50
+kind: named
+attacks: weapon
+keywords: krazhul, uzhda, captain
+lair: great-cabin
+fits: hits 30% 70% 120% 180% | damage 55% 85% 100% 100%
+loot: captains-call 50%
+mastercrafted: sure
+greets: Captain Krazhul looks you over from behind the table. "That's my cargo you've been walking past," she says. "If I go home without it they take the ship. Dhorg! Vashk!" Her brother gets up.
+dies: Down in the hold a woman's voice calls out, "She's dead! Bring the blankets, all of them. We're going home."
+description:
+  A square, gray-haired woman in a plain black coat, with a silver call on
+  a chain and a cutlass worn thin with sharpening. She borrowed the money
+  for this ship, and she talks about the people below as cargo, because
+  that's how the loan is written.
+
+monster: mate
+name: Dhorg Krazhul
+level: 48
+attacks: weapon
+keywords: dhorg, mate, brother
+lair: great-cabin
+fits: levels 38 40 44 44 | kinds ordinary ordinary ordinary tough
+description:
+  The first mate, a big man with his sister's square face. He has sailed
+  with her since they were children. He looks to see what she's going to
+  do, and then he does it too.
+
+# ---------- Items ----------
+
+item: captains-call
+name: Krazhul's silver call
+kind: armour
+slot: neck
+armour: 0
+level: 50
+quality: rare
+unique: yes
+bonus: dex +4
+value: 25 towers
+keywords: call, silver, krazhul, whistle
+description:
+  A thin silver whistle on a chain, the kind used for giving orders over
+  the wind. The mouthpiece is worn flat on one side.
