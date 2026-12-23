@@ -40,7 +40,7 @@ function world({ at = 'west-square/west-gate', level = 80, done = [], standing }
 test('the groups, their stories, and greetings for everyone in them', () => {
   assert.deepEqual(validateStanding(SCRIPT, WORLD), []);
   assert.deepEqual(stories('city').sort(), ['captains-chest', 'cold-altar', 'docks-crabs', 'drowned-gallery', 'noises-below', 'red-jaw', 'short-count', 'the-long-song']);
-  assert.deepEqual(stories('camps').sort(), ['burnt-camp', 'silent-drum', 'stolen-post', 'the-taken', 'the-walkers']);
+  assert.deepEqual(stories('camps').sort(), ['burnt-camp', 'silent-drum', 'stolen-post', 'the-taken', 'the-walkers', 'washed-hands']);
   assert.deepEqual(stories('giants').sort(), ['small-collars', 'the-shepherds-count']);
   // An enemy counted here is never also a step in a story.
   const steps = JSON.stringify(Object.values(SCRIPT.quests).map((q) => q.steps));

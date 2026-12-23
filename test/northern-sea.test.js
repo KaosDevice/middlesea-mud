@@ -93,7 +93,7 @@ test('one campsite and one menhir, four rooms apart; no attackers in or next to 
   }
 });
 
-test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
+test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const w = world();
   const T = w.combat.templates;
   const want = {
@@ -103,8 +103,9 @@ test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
     'brass-sentinel': [47, 'ordinary', '', 'lightning', 'fire'], 'ice-worm': [43, 'tough', '', 'fire', 'frost'], sentry: [41, 'ordinary', 'sight', '', ''],
     'black-keep-sailor': [37, 'ordinary', 'sight', '', ''], 'hold-warden': [48, 'ordinary', 'sight', '', ''], hexer: [49, 'ordinary', 'sight', '', ''],
     vane: [45, 'named', '', '', ''], 'woolly-rhinoceros': [49, 'ordinary', '', '', 'frost'], 'grandmother-maw': [50, 'named', '', '', 'frost'],
+    'red-tracker': [47, 'ordinary', '', '', ''], // Washed Hands (design/washed-hands-draft.md)
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith('northern-sea/')).length, 18);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith('northern-sea/')).length, 19);
   for (const [id, row] of Object.entries(want)) {
     const t = T[NS(id)];
     assert.deepEqual([t.level, t.kind, t.flags.includes('aggressive') ? 'sight' : '', (t.weak || []).join(), (t.resists || []).join()], row, id);

@@ -3449,3 +3449,15 @@ it's over. Settled by the user before that:
   first, and Taras's blasting whistle.
 - **New for quests:** `friends: 'city'` keeps a quest for a group's friends, and a
   shopkeeper can give quests (`keeper: true`).
+
+### 7.28 Washed Hands, the first quest for friends of the camps (23 December 2026)
+
+- **The user:** "draft the first quest for friends of the camps", then "Build it",
+  which accepts the draft's five recommendations: the hunters' camp was burned because
+  it took Arvo in; the choice is where he lives; level 48 on the sea ice; the tracker
+  can be talked round by a prayer; and Arvo is Toruk's brother.
+- **Built** (`design/washed-hands-draft.md`): four steps and the choice, which gives no
+  points. New: Arvo Far-Spear, a red-handed tracker on the Shore Ice who doesn't attack
+  first, and Arvo's mittens. No new rules.
+- **Small change:** anybody with a choice for you now asks it as soon as you hand in
+  their quest (Oskel too), and not the next time you talk.

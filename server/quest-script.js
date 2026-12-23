@@ -330,6 +330,20 @@ module.exports = {
       nothing: HALKA,
       doneNothing: { quest: 'the-taken', text: HALKA_DONE },
     },
+    // ---------- Washed Hands (design/washed-hands-draft.md, approved 23 December 2026) ----------
+    arvo: {
+      name: 'Arvo Far-Spear',
+      keywords: ['arvo', 'far-spear', 'man', 'brother'],
+      room: 'northern-sea/pressure-ridge',
+      onlyFor: 'washed-hands',
+      fromStep: 1,
+      onlySteps: 3,
+      answers: 'washed-hands',
+      here: 'Arvo Far-Spear is here, sitting on a rolled sealskin with his feet tucked under him.',
+      description: 'A half-orc with Toruk\'s shoulders and not much else left on him. His hands are scrubbed raw, and there\'s still red round the nails.',
+      greet: 'Arvo nods to you.',
+      nothing: '"She\'s by the signpost, on the shore ice," says Arvo. "I\'ll come when you say it\'s all right."',
+    },
     sanna: {
       name: 'Sanna Seal-Caller',
       keywords: ['sanna', 'seal-caller', 'hunter'],
@@ -1143,6 +1157,64 @@ module.exports = {
       ],
       handIn: '"Then tonight we can hunt."',
       reward: { coins: 30, xp: 1850 },
+    },
+    // For friends of the camps (design/washed-hands-draft.md, approved by the
+    // user on 23 December 2026, "Build it"). The choice at the end, where
+    // Arvo lives, is in standing.js ('arvos-place').
+    'washed-hands': {
+      giver: 'toruk',
+      title: 'Washed Hands',
+      level: 48,
+      friends: 'camps',
+      after: 'burnt-camp',
+      offer: 'Toruk walks you out past the antler fence before he says anything. "I told the camps my brother died on the ice. He didn\'t. He went to the red hands. When I sent you up to that ring, I was afraid it\'d be Arvo you found in the middle of it." He shows you a small bone knife. "This is his. Halka brought it to me. She won\'t say any more to me, because I shouted. Would you go?"',
+      accept: '"If I go myself, the whole camp will want to know where," says Toruk. "Talk to Halka first. She likes you. Tell her I\'m sorry I shouted."',
+      steps: [
+        {
+          type: 'talk',
+          person: 'halka',
+          journal: 'Ask Halka Long-Track, at the Sledge Camp, about the bone knife.',
+          done: '"He\'d scrubbed his hands raw, and there was still red round the nails," says Halka. "He had nothing to pay with but that knife. I took him, and I didn\'t talk to him for two days. He went on past the hunters\' camp, north and then east, to where the ice stands up. I\'ve felt bad about it since. Not very bad."',
+        },
+        {
+          type: 'task',
+          room: 'northern-sea/pressure-ridge',
+          journal: 'Find Arvo on the sea ice: the Pressure Ridge, east of the Shore Ice, which is north of the Hunters\' Camp.',
+          hint: 'Smoke is coming out of a gap between two slabs of ice, where Arvo is trying to mend a boot. Tally marks are scratched on the ice beside him. You could sneak closer, talk to him, pray, or read the marks.',
+          sneak: 'You get right up to the gap. He\'s telling the boot about a dog he used to have. When he sees you he puts his hands up, and the boot goes in the fire.',
+          talk: '"If you\'re from the red hands, I\'m not coming," says Arvo. "If you\'re from my brother, I don\'t know what to say to him."',
+          pray: 'You say a prayer for the people of the burnt camp. Arvo joins in. He knows all their names.',
+          study: {
+            read: ['marks', 'mark', 'tally', 'tally marks'],
+            shows: 'marks',
+            text: 'They\'re fish. He has caught four since he got here, and he has scratched one of them out again.',
+          },
+          done: '"They took me in," says Arvo. "That camp. I\'d run from the red hands, and I didn\'t say so. I thought they\'d put me out. I was getting water when it happened. They were looking for me." He picks up his other boot. "I\'ll go back and say it. But there\'s one of them on the shore ice, asking after me, and I can\'t get past her."',
+        },
+        {
+          type: 'task',
+          room: 'northern-sea/shore-ice',
+          journal: 'Get Arvo past the red-handed tracker on the Shore Ice, west of the Pressure Ridge.',
+          hint: 'A woman with red hands stands at the whale-rib signpost, frowning at the words cut into it. You could fight her, sneak past with Arvo, pray, or read her the signpost.',
+          fight: { monster: 'northern-sea/red-tracker' },
+          sneak: 'You put Arvo under a sealskin and drag him past. She looks at the skin, and at you, and asks if you\'ve seen a man. You say you\'ve seen a seal.',
+          pray: 'You pray. She pulls her hands up into her sleeves. "Tell him they\'ve stopped feeding us," she says after a while, and starts walking home.',
+          study: {
+            read: ['signpost', 'sign', 'post', 'words'],
+            shows: 'signpost',
+            text: 'She can\'t read Common, so you read it out for her. You tell her the fire is to the north. That\'s where the Black Keep\'s raiders are camped. She thanks you.',
+          },
+          done: 'Arvo lets his breath out. "Is there anything to eat at that camp?" he says.',
+        },
+        {
+          type: 'talk',
+          person: 'sanna',
+          journal: 'Take Arvo to Sanna Seal-Caller, at the Hunters\' Camp, south of the Shore Ice.',
+          done: 'Sanna looks at Arvo\'s hands, and then at his feet. "One boot," she says. She finds him another, and a bowl. "Eat that. Halka can take him home when he\'s slept." She turns to you. "Go and tell his brother to stop pacing."',
+        },
+      ],
+      handIn: 'Halka\'s sled was quicker than you. All the camps have come, and they\'ve waited for you, and you walk up to the burnt camp together. Arvo stands by the old fire and tells them what he did, and he doesn\'t leave anything out. Nobody speaks. Then Elder Mirka starts the song, and he gives her the names, one after another, so that everybody is sung over.\n\nBack at the Antler Camp, Toruk gives you a pair of mittens. "Our mother made them the winter he left," he says. "The fingers fold back, for a bowstring. He says they\'re yours. He says his hands are warm enough."',
+      reward: { coins: 2200, xp: 12200, items: ['northern-sea/arvos-mittens'] },
     },
     'the-taken': {
       giver: 'sanna',

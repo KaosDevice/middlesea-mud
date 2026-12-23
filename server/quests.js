@@ -202,7 +202,10 @@ class Quests {
     if (person.answers && this.tasksHere(ch, ch.room).some(({ id }) => id === person.answers) && this.task(player, 'talk')) return true;
     this.checkBring(player);
     standing.gift(player, pid);
-    if (this.handBack(player, pid)) return true;
+    if (this.handBack(player, pid)) {
+      standing.offer(player, pid); // a question that comes with the ending
+      return true;
+    }
     // "Talk to this person" steps (one talk finishes all of them).
     const talkSteps = Object.keys(st.active).filter((id) => {
       const s = this.current(ch, id);

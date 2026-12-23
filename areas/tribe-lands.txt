@@ -182,6 +182,7 @@ name: The Burnt Camp
 light: sunlit
 terrain: wild
 exits: south=thaw-pools, east=ash-fields
+questdone: washed-hands | a scorched drum lies on its side by the old fire. | a new cairn stands by the old fire, with a scorched drum set upright on top of it.
 description:
   A hunters' camp, burned last month: black tent poles stand in the snow
   like burnt fingers, and a scorched drum lies on its side by the old

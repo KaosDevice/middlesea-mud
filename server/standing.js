@@ -124,6 +124,26 @@ const CHOICES = {
       },
     ],
   },
+  // Washed Hands (design/washed-hands-draft.md): where Arvo lives. No points.
+  'arvos-place': {
+    person: 'toruk',
+    quest: 'washed-hands',
+    text: '"Half of them say Arvo can stay and work for the families of the dead," says Toruk. "The other half can\'t look at him. Sanna says she\'ll have him, out on the ice. He says he\'ll do whichever he\'s told. I can\'t choose, I\'m his brother. They want you to say, because you\'re a friend and you\'re nobody\'s cousin. What would you do?"',
+    options: [
+      {
+        label: 'Let him stay and work for the families',
+        text: '"All right," says Toruk. He goes and tells them, and there\'s some shouting, and then there isn\'t. Arvo picks up two buckets and asks somebody where they\'d like the water.',
+        room: { id: 'tribe-lands/antler-camp', text: 'Arvo is carrying water from tent to tent. He leaves it at the door.' },
+        says: { person: 'toruk', text: '"Old Ketta threw the water at him, the first week," says Toruk. "Now she just tells him he\'s late."' },
+      },
+      {
+        label: 'Let him go to Sanna\'s hunters',
+        text: '"All right," says Toruk. He goes and tells them, and nobody argues. "She says I can have him back for a week each spring." He walks Arvo up to Halka\'s sled himself, and carries his bag.',
+        room: { id: 'northern-sea/hunters-camp', text: 'Arvo is mending a seal net. He has two boots on, and they nearly match.' },
+        says: { person: 'sanna', text: '"He talks to the dogs all day, and he can\'t fish," says Sanna. "I\'d miss him, though."' },
+      },
+    ],
+  },
 };
 
 const groupOf = (pid) => Object.keys(GROUPS).find((g) => GROUPS[g].people.includes(pid)) || null;

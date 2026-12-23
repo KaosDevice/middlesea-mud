@@ -335,6 +335,18 @@ description:
   A black and white whale sliding along the edge of the ice. It tips the
   floes to see what falls off.
 
+# She only fights if you do (design/washed-hands-draft.md).
+monster: red-tracker
+name: a red-handed tracker
+level: 47
+attacks: weapon
+keywords: tracker, red-handed, woman, cultist
+spawn: shore-ice
+description:
+  A lean woman in patched furs, with both hands painted red to the wrist
+  and a bone spear on her back. She has walked a long way, and her boots
+  show it.
+
 monster: raider
 name: a Black Keep raider
 level: 36
@@ -571,3 +583,20 @@ keywords: ring, carpenter
 description:
   A plain ring of dark gold, too heavy for its size. Serpents are cut round
   the inside, where the one who wears it can't see them.
+
+# Toruk's thanks for "Washed Hands" (design/washed-hands-draft.md).
+item: arvos-mittens
+name: Arvo's mittens
+kind: armour
+slot: hands
+weight: light
+armour: 3
+level: 45
+quality: rare
+unique: yes
+bonus: dex +4
+value: 23 towers
+keywords: mittens, arvo, gloves
+description:
+  Sealskin mittens with the fur inside, sewn in small, even stitches. The
+  fingers fold back and button down, to leave them free for a bowstring.

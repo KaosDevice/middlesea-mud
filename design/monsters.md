@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-234 monsters in 20 areas.
+235 monsters in 20 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -230,6 +230,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | an ice-cave spider | `northern-sea/ice-spider` | 45 | ordinary | 196 | 23-37 | 53 / 52 | animal (no coins), weak to fire | The Blue Mouth | none | none | 450 | - |
 | Captain Zaghra Vukh | `northern-sea/vane` | 45 | named | 588 | 34-55 | 53 / 52 | waits to be attacked, fights with a weapon, fits the fight: with 1/2/3/4 players, Hits 79%/84%/169%/292% and damage 100%/140%/140%/140% of what's shown (coins and experience don't change) | The Captain's Cabin | Vukh's black cutlass 50% | 2 gold towers, 2 silver moons, 5 copper bits to 6 gold towers, 7 silver moons, 5 copper bits | 2250 | The Singing |
 | a brass sentinel | `northern-sea/brass-sentinel` | 47 | ordinary | 204 | 24-39 | 55 / 54 | waits to be attacked, weak to lightning, resists fire | The Green Stair | none | 4 silver moons, 7 copper bits to 1 gold tower, 4 silver moons, 1 copper bit | 470 | The Singing |
+| a red-handed tracker | `northern-sea/red-tracker` | 47 | ordinary | 204 | 24-39 | 55 / 54 | waits to be attacked, fights with a weapon | The Shore Ice | none | 4 silver moons, 7 copper bits to 1 gold tower, 4 silver moons, 1 copper bit | 470 | Washed Hands |
 | a hold warden | `northern-sea/hold-warden` | 48 | ordinary | 208 | 25-40 | 56 / 55 | attacks on sight, fights with a weapon | The Slave Hold | none | 4 silver moons, 8 copper bits to 1 gold tower, 4 silver moons, 4 copper bits | 480 | - |
 | a Black Keep hexer | `northern-sea/hexer` | 49 | ordinary | 212 | 25-40 | 57 / 56 | attacks on sight, fights with a weapon | The Black Chapel | none | 4 silver moons, 9 copper bits to 1 gold tower, 4 silver moons, 7 copper bits | 490 | The Singing |
 | a woolly rhinoceros | `northern-sea/woolly-rhinoceros` | 49 | ordinary | 212 | 25-40 | 57 / 56 | animal (no coins), resists frost | The Far Shore | none | none | 490 | - |
@@ -507,6 +508,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **an ice-cave spider** (`northern-sea/ice-spider`): A spider the size of a pony, clear as glass, so that you can see its last meal.
 - **Captain Zaghra Vukh** (`northern-sea/vane`): A tall woman in a black sea coat with silver buttons, her hair cropped short. She looks at you as if working out what you'd sell for.
 - **a brass sentinel** (`northern-sea/brass-sentinel`): A tall figure of green brass with a serpent's head. Something inside it ticks. It stands in front of the sealed door.
+- **a red-handed tracker** (`northern-sea/red-tracker`): A lean woman in patched furs, with both hands painted red to the wrist and a bone spear on her back. She has walked a long way, and her boots show it.
 - **a hold warden** (`northern-sea/hold-warden`): A broad woman in a leather apron, with a club in one hand and a tally stick in the other.
 - **a Black Keep hexer** (`northern-sea/hexer`): A shaved, pale man with Abyssal words tattooed across his scalp. His lips never stop moving. "Ulgha," he says, over and over. "Ulgha brodh."
 - **a woolly rhinoceros** (`northern-sea/woolly-rhinoceros`): A shaggy rhinoceros with a horn as long as a spear, sweeping snow off the grass with it.
