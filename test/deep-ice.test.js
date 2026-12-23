@@ -129,8 +129,8 @@ test('five bands: pairs 8 below the room, threes 13 below', () => {
 test('the First Overseer is huge and waits; it and Dhol may drop their weapons', () => {
   const w = world({ level: 60, at: DI('first-court') });
   const [m] = w.combat.monstersIn(DI('first-court'));
-  assert.deepEqual([m.maxHits, m.min, m.max], [1536, 46, 73]);
-  assert.equal(m.maxHits, R.monsterStats(60, 'named').hits * 2);
+  assert.equal(R.monsterStats(60, 'named', true).hits, 1536);
+  assert.deepEqual([m.maxHits, m.min, m.max], [369, 52, 83], 'for one player: 24% of its Hits, 115% of 46-73');
   assert.equal(w.player.fight || null, null, 'it never attacks first');
   const T = w.combat.templates;
   assert.ok(T[DI('first-overseer')].loot.some((l) => l.item === DI('overseers-rod') && l.chance === 50));

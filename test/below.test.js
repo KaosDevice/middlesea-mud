@@ -142,10 +142,10 @@ test('five bands, at the approved room levels', () => {
 test('the Coiled Saint is huge and waits; it and the Speaker may drop their weapons', () => {
   const w = world({ level: 70, at: B('high-nest') });
   const [m] = w.combat.monstersIn(B('high-nest'));
-  assert.deepEqual([m.maxHits, m.min, m.max], [1776, 54, 84]);
-  assert.equal(m.maxHits, R.monsterStats(70, 'named').hits * 2);
+  assert.equal(R.monsterStats(70, 'named', true).hits, 1776);
+  assert.deepEqual([m.maxHits, m.min, m.max], [480, 62, 96], 'for one player: 27% of its Hits, 115% of 54-84');
   assert.equal(w.player.fight || null, null, 'it never attacks first');
-  assert.match(w.say('look saint'), /would be a fight for a whole party/);
+  assert.match(w.say('look saint'), /would be a hard fight alone, and gets stronger with everyone who joins in/);
   const T = w.combat.templates;
   assert.ok(T[B('coiled-saint')].loot.some((l) => l.item === B('saints-rib') && l.chance === 50));
   assert.ok(T[B('speaker')].loot.some((l) => l.item === B('speakers-fang') && l.chance === 50));

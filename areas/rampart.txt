@@ -468,6 +468,8 @@ monster: marshal-skarn
 name: Marshal Skarn
 level: 73
 kind: named
+fits: hits 53% 59% 136% 258% | damage 100% 140% 140% 140%
+shuts: Skarn has tipped a bench over in the way. "Excuse me," he says. "You've had your turn."
 attacks: weapon
 keywords: skarn, marshal, giant
 loot: skarns-knife 50%
@@ -480,6 +482,8 @@ monster: ymra
 name: Ymra Never-Knelt
 level: 80
 kind: named
+fits: hits 26% 44% 90% 168% | damage 115% 140% 140% 140%
+shuts: Ymra has pushed a boulder onto the path with her foot. "Sit down," she says. "You've done enough."
 attacks: weapon
 flags: huge
 keywords: ymra, never-knelt, giant, giantess

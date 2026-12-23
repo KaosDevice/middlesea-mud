@@ -168,6 +168,7 @@ class Combat {
       m.min = Math.floor((m.min * opts.damagePct) / 100);
       m.max = Math.floor((m.max * opts.damagePct) / 100);
     }
+    if (this.fitsFight(m)) this.setStrength(m); // for one, until somebody joins in
     if (opts.tag) opts.tag(m);
     this.monsters.add(m);
     // An aggressive monster appearing next to someone attacks them (not
@@ -202,9 +203,57 @@ class Combat {
     return Boolean(rival) && this.slots.some((s) => s.template === rival.id && !s.instance && s.diedAt !== null);
   }
 
-  // A monster's Hits unhurt: by its level and kind, or its own "hits:" line.
+  // A monster's Hits unhurt: by its level and kind, or its own "hits:" line,
+  // and for a boss that fits the fight, by how many are in it.
   fullHits(m) {
-    return (this.templates[m.template] || {}).hits || R.monsterStats(m.level, m.kind, m.flags.includes('huge')).maxHits;
+    const full = (this.templates[m.template] || {}).hits || R.monsterStats(m.level, m.kind, m.flags.includes('huge')).maxHits;
+    return this.fitsFight(m) ? Math.round((full * this.fitPct(m, 'hits')) / 100) : full;
+  }
+
+  // Bosses outside the dungeons fit the fight (the user's pick, 23 December
+  // 2026: "Fit the group"; design/boss-odds-draft.md): with "fits:" and no
+  // "lair:", one is as strong as the number of players who have fought it, or
+  // healed someone fighting it, since the fight began (m.fitFor, their
+  // names). It grows as they join, keeps the wounds it has, and never gets
+  // weaker until the fight is over. What it pays doesn't change.
+  fitsFight(m) {
+    const t = this.templates[m.template] || {};
+    return Boolean(t.fits) && !t.lair;
+  }
+
+  // Its share of an ordinary boss's Hits or damage now. Past four players,
+  // each one adds as many Hits as the fourth did.
+  fitPct(m, what) {
+    const four = this.templates[m.template].fits[what];
+    if (!four) return 100;
+    const n = Math.max(1, m.fitFor ? m.fitFor.size : 0);
+    if (n <= 4) return four[n - 1];
+    return what === 'hits' ? four[3] + (n - 4) * Math.max(0, four[3] - four[2]) : four[3];
+  }
+
+  // Bring its Hits and damage to what fullHits() and fitPct() say now.
+  // share: 1, or less while its rival is dead.
+  setStrength(m, share = 1) {
+    const full = Math.floor(this.fullHits(m) * share);
+    m.hits = Math.max(1, m.hits + full - m.maxHits);
+    m.maxHits = full;
+    const { min, max } = R.monsterStats(m.level, m.kind);
+    const pct = this.fitPct(m, 'damage');
+    m.min = Math.floor((min * pct) / 100);
+    m.max = Math.floor((max * pct) / 100);
+  }
+
+  // This player joins the fight against it, with a blow or by healing.
+  joinsFight(m, player) {
+    if (!this.fitsFight(m)) return;
+    const name = player.character.name.toLowerCase();
+    if (m.fitFor && m.fitFor.has(name)) return;
+    const share = m.maxHits < this.fullHits(m) ? 1 - R.RIVAL.fewer : 1;
+    m.fitFor = (m.fitFor || new Set()).add(name);
+    if (m.fitFor.size < 2) return;
+    this.setStrength(m, share);
+    const n = m.fitFor.size;
+    this.game.toRoom(m.room, `${cap(the(m.name))} fights harder, now that there are ${['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n - 2] || n} of you.`);
   }
 
   settleRival(m) {
@@ -269,6 +318,7 @@ class Combat {
       if (this.game.usePoison) this.game.usePoison.startFight(player); // a coat of venom put on beforehand
     }
     this.settleRival(monster);
+    this.joinsFight(monster, player);
     const f = player.fight;
     const room = this.game.rooms[player.character.room];
     // Tunnels and narrow places have no "far".
@@ -406,12 +456,14 @@ class Combat {
     const shaken = rival && m.maxHits < this.fullHits(m) ? ` ${rival.gone}` : '';
     const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
     const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
-    const party = m.flags.includes('huge') && c !== 'red' && (player.character.level || 1) - m.level <= R.CONSIDER_HUGE.within;
+    // One that fits the fight is never easy for its level, however many come.
+    const fitted = this.fitsFight(m) && (c === 'white' || c === 'yellow');
+    const party = !this.fitsFight(m) && m.flags.includes('huge') && c !== 'red' && (player.character.level || 1) - m.level <= R.CONSIDER_HUGE.within;
     // "Fair" is judged for a rested fighter. Said while you are badly hurt
     // (under 60% of your Hits), a fair-or-harder fight gets a plain warning.
     const ch = player.character;
     const hurt = c !== 'grey' && c !== 'green' && ch.hits < 0.6 * pools(ch).hits ? ' You are hurt: rest before you fight it.' : '';
-    return `${cap(m.name)}: ${m.description}${shaken}\n${danger(c, cap(the(m.name)))} ${party ? R.CONSIDER_HUGE.words : R.CONSIDER[c]}.${band}${hurt}`;
+    return `${cap(m.name)}: ${m.description}${shaken}\n${danger(c, cap(the(m.name)))} ${fitted ? R.CONSIDER_FITS : party ? R.CONSIDER_HUGE.words : R.CONSIDER[c]}.${band}${hurt}`;
   }
 
   consider(player, word) {
@@ -534,7 +586,7 @@ class Combat {
   }
 
   // They fell or fled. A foe with "shuts:" (Kethis, and the
-  // dungeons' named foes) won't have them back while
+  // other named foes, in the dungeons and out) won't have them back while
   // others fight on (design/dragon-draft.md, section 5). Losing your
   // connection doesn't count.
   leftFight(player) {
@@ -565,6 +617,11 @@ class Combat {
       } else {
         m.target = null;
         m.hits = m.maxHits;
+        if (m.fitFor) { // and it's as strong as for one again
+          const share = m.maxHits < this.fullHits(m) ? 1 - R.RIVAL.fewer : 1;
+          m.fitFor = null;
+          this.setStrength(m, share);
+        }
         m.out = null; // everyone may try again
         m.healedBy = null;
         m.hurtBy = null; // a new fight: who shares the kill starts again

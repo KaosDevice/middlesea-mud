@@ -122,8 +122,8 @@ test('five bands: pairs 7 below the room, threes 12 below', () => {
 test('Grandmother Maw is huge and waits; Vukh and Maw may drop their weapons', () => {
   const w = world({ level: 50, at: NS('breaking-place') });
   const [maw] = w.combat.monstersIn(NS('breaking-place'));
-  assert.equal(maw.maxHits, 1296);
-  assert.equal(maw.maxHits, R.monsterStats(50, 'named').hits * 2);
+  assert.equal(R.monsterStats(50, 'named', true).hits, 1296);
+  assert.equal(maw.maxHits, 285, 'for one player: 22%, and more as others join (test/boss-odds.test.js)');
   assert.equal(w.player.fight || null, null, 'she never attacks first');
   const T = w.combat.templates;
   assert.ok(T[NS('grandmother-maw')].loot.some((l) => l.item === NS('maws-tooth') && l.chance === 50));

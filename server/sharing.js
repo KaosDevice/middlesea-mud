@@ -36,7 +36,10 @@ class Sharing {
   // This player gave Hits back to a friend.
   healed(healer, friend, hits) {
     if (!(hits > 0) || healer === friend || !friend.fight) return;
-    for (const m of friend.fight.foes.keys()) (m.healedBy = m.healedBy || new Set()).add(keyOf(healer));
+    for (const m of friend.fight.foes.keys()) {
+      (m.healedBy = m.healedBy || new Set()).add(keyOf(healer));
+      this.combat.joinsFight(m, healer); // a boss that fits the fight counts healers
+    }
   }
 
   // Who shares the kill. A monster nobody hurt (it finished itself off)

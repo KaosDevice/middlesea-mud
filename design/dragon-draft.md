@@ -131,8 +131,8 @@ to ("Those targets are good, start with Kethis"), for a first try:
 | Minibosses | 80-90% |
 
 The three dungeons' bosses were brought to the same targets the same day ("Yes,
-the dungeons"; the results are in their drafts). Fights outside the dungeons may
-come later, on the user's word.
+the dungeons"; the results are in their drafts). The bosses outside
+the dungeons followed on 23 December 2026 (`boss-odds-draft.md`).
 
 **As built,** on the real rooms: 600 fights for each team (two runs of 300), one
 try each, in plain level 100 gear (`sim/group-skills.js --boss`). Hits and

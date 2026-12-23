@@ -131,7 +131,10 @@
 //         ordinary ordinary tough                 (optional, with "lair:"; what it is for one, two, three
 //                                                  and four players; any of the four parts may be left
 //                                                  out; what it pays follows its hits). In a
-//                                                  dungeon for up to 10, ten values in each part
+//                                                  dungeon for up to 10, ten values in each part.
+//                                                  Without "lair:", for a boss outside the dungeons:
+//                                                  only hits and damage, and it grows as players join
+//                                                  the fight (design/boss-odds-draft.md)
 //   bars: north | <words>                         (optional, with "lair:"; nobody walks or flees that way
 //                                                  while it stands, unless hidden; the words say why)
 //   mastercrafted: sure                           (optional; it always drops a mastercrafted item
@@ -1258,7 +1261,8 @@ function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles })
     }
     for (const m of p.monsters) {
       const t = monsters[full(m.id)];
-      if (m.fits && !m.lair) problem(p, m.fits.line, `Monster "${m.id}" has "fits:", so it needs a "lair:" too.`);
+      if (m.fits && !m.lair && (m.fits.levels || m.fits.kinds || !m.fits.hits || m.fits.hits.length !== 4)) problem(p, m.fits.line, `Monster "${m.id}" has no "lair:", so its "fits:" takes only hits and damage, four values each.`);
+      if (m.fits && !m.lair && m.spawns.some((s) => s.band || s.mixed || s.count > 1)) problem(p, m.fits.line, `Monster "${m.id}" has "fits:", so it must be the only one of its kind.`);
       if (m.lair) {
         if (!inside.has(full(m.lair.room))) problem(p, m.lair.line, `Monster "${m.id}" has its lair in "${m.lair.room}", which isn't a room inside a dungeon.`);
         else t.lair = full(m.lair.room);

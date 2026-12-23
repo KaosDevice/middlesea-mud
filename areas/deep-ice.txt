@@ -457,6 +457,8 @@ monster: varn-thole
 name: Urzhan Dhol
 level: 54
 kind: named
+fits: hits 45% 44% 103% 168% | damage 100% 140% 140% 140%
+shuts: The door is locked. "I have my notes on you already," says Dhol, through it.
 attacks: weapon
 keywords: dhol, urzhan, captain, master
 loot: tholes-black-staff 50%
@@ -492,6 +494,8 @@ monster: first-overseer
 name: the First Overseer
 level: 60
 kind: named
+fits: hits 24% 37% 74% 139% | damage 115% 140% 140% 140%
+shuts: The Overseer has laid the end of its tail across the way in. It's as thick as a barrel, and it's brass.
 flags: huge
 resists: fire
 keywords: overseer, first, serpent, brass

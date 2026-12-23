@@ -454,6 +454,8 @@ monster: speaker
 name: the Speaker
 level: 63
 kind: named
+fits: hits 47% 55% 120% 222% | damage 100% 140% 140% 140%
+shuts: The pegs have been pulled down across the door, robes and all. "We have heard you," says the Speaker.
 weak: frost
 keywords: speaker, serpent
 loot: speakers-fang 50%
@@ -466,6 +468,8 @@ monster: coiled-saint
 name: the Coiled Saint
 level: 70
 kind: named
+fits: hits 27% 43% 90% 168% | damage 115% 140% 140% 140%
+shuts: A coil of the Saint has filled the way in from wall to wall.
 flags: huge
 weak: frost
 keywords: saint, coiled, serpent

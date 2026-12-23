@@ -160,6 +160,8 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       ...(m.paralyses ? ['paralyses (10% of hits, Will resists: frozen 2 rounds)'] : []),
       // Rivals (design/border-draft.md).
       ...(m.rival ? [`a quarter fewer Hits while ${world.monsters[m.rival.id].name} is dead`] : []),
+      // Bosses outside the dungeons fit the fight (design/boss-odds-draft.md).
+      ...(m.fits && !m.lair ? [`fits the fight: with 1/2/3/4 players, Hits ${m.fits.hits.map((x) => `${x}%`).join('/')} and damage ${(m.fits.damage || [100, 100, 100, 100]).map((x) => `${x}%`).join('/')} of what's shown (coins and experience don't change)`] : []),
       ...(m.slows ? ['slows (10% of hits: every other round for 5 rounds)'] : []),
     ];
     const habits = [...(mixed.has(id) ? ['sometimes attacks on sight (mixed pairs)'] : []), ...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : (mixed.has(id) ? [] : ['waits to be attacked'])), ...(band.has(id) ? ['fights in a war band (the band shares the coins and experience of one room-level monster)'] : []), ...elements].join(', ');

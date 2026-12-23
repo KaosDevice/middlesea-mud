@@ -3290,8 +3290,8 @@ rules, in area files: "up to 10" on a "dungeon:" line, "pass:", "breathes:",
 "hoard:" and "gives:". **How often players should win** (agreed by the user the
 same day; table in the draft, section 5): about 50-60% against her with a priest,
 35-50% without, 20-40% alone, 65-75% for a dungeon's last boss, 80-90% for a
-miniboss. Kethis and the three dungeons' bosses are tuned to it; fights outside
-them aren't. The minibosses in the
+miniboss. Kethis and the three dungeons' bosses are tuned to it; the bosses
+outside them followed (7.20). The minibosses in the
 Ruin and the keep were then eased to about 90% ("Ease them a little"), because
 whole visits were too hard without a priest. "shuts:" keeps anyone who fell or fled out of a boss's fight until
 it's over. Settled by the user before that:
@@ -3339,3 +3339,16 @@ it's over. Settled by the user before that:
      often come up short.
 - **Claude's choices, for the user to change:** Havel Krupa, a fur trapper turned
   thief; Button, his wolverine; the three rare pieces for scouts.
+
+### 7.20 Bosses outside the dungeons fit the fight (23 December 2026)
+
+- **The user:** "now extend the win-rate targets to fights outside the dungeons".
+  Asked how, the user picked "Fit the group" (a boss gets stronger as more players
+  join, never weaker during the fight) and, for one player alone, "20-40%, like
+  Kethis".
+- **Built** for all 22 named monsters outside the dungeons
+  (`design/boss-odds-draft.md`): main bosses are won 65-75% of the time, lesser
+  ones 80-90%, about 30% alone.
+- **Claude's choices, for the user to change:** which bosses count as lesser;
+  healers count as joining; what a boss pays doesn't change; and if you fall or
+  flee you can't go back until the fight is over, as in the dungeons.

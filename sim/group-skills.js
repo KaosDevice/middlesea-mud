@@ -37,6 +37,12 @@
 //     room of a dungeon, as built, for a team of 1 to 10 (design/dragon-draft.md):
 //     --boss 200 1 100 north-pass/saddle high-shelf 10
 //     (any level: they wear the newest plain gear they can use)
+//   --named <fights> <seed> <level> <monster> [size]: one try at a boss outside the
+//     dungeons, as built (design/boss-odds-draft.md): --named 300 1 38 beast-wastes/ghorrak
+//     ("<guard>,<boss>": the guard first, then the boss, with no rest between;
+//     --hits=130 --damage=90: at other shares of its strength, for this size;
+//     --aim=70: find the Hits that make it won 70% of the time on average, at
+//     several damages, and how far apart the teams come out)
 //     (--back: the fallen walk back into the fight, while others keep it going)
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -65,7 +71,9 @@ const HUNDRED = process.argv.includes('--100');
 const VISIT = process.argv.includes('--visit');
 const BOSS = process.argv.includes('--boss');
 const BACK = process.argv.includes('--back');
-const DUNGEON = VISIT || BOSS || process.argv.includes('--dungeon');
+const NAMED = process.argv.includes('--named');
+const pct = (what) => Number((process.argv.find((a) => a.startsWith(`--${what}=`)) || '=100').split('=')[1]);
+const DUNGEON = VISIT || BOSS || NAMED || process.argv.includes('--dungeon');
 const L = DUNGEON ? Number(ARGS[2] || 25) : HUNDRED ? 100 : NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
 const SKY_MULT = process.argv.find((a) => a.startsWith('--sky-mult='));
 if (SKY_MULT) require('../server/combat-rules').SKYFALL_MULT = Number(SKY_MULT.slice(11));
@@ -205,15 +213,31 @@ function fightOnce(team, foes, without) {
   combat.corpses.clear();
   for (const p of Object.values(people)) if (!team.includes(p)) { p.ch.room = 'proving-ground/rat-pit'; p.player.fight = null; }
   for (const p of team) ready(p, without);
-  const ms = foes.map((id) => combat.spawn(`sim/${id}`, YARD));
+  const ms = foes.map((id) => combat.spawn(NAMED ? id : `sim/${id}`, YARD));
+  // An open-world boss may wait behind a guard ("<guard>,<boss>"): it joins once the guard is down.
+  const next = NAMED && ms.length > 1 ? ms.splice(1) : [];
+  for (const m of next) m.waitsFor = [ms[0]];
   if (foes[0] === 'second') ms[0].hits = ms[0].maxHits = Math.floor(ms[0].maxHits * 0.75); // its rival is dead
   // The foes start on different players where there's more than one.
-  team.forEach((p, i) => { for (let k = 0; k < ms.length; k++) combat.engage(p.player, ms[(i + k) % ms.length], /duo|trio/.test(foes[0]) ? 1 : 2); });
+  team.forEach((p, i) => { for (let k = 0; k < ms.length; k++) combat.engage(p.player, ms[(i + k) % ms.length], /duo|trio/.test(foes[0]) || (NAMED && ms[0].flags.includes('aggressive')) ? 1 : 2); });
   for (const p of team) p.player.fight.roundIn = 4;
   let rounds = 0;
   while (rounds++ < 200 && ms.some((m) => combat.monsters.has(m)) && team.some((p) => p.player.fight)) {
     for (const p of team) play(p, team);
     combat.tick(4);
+    if (NAMED && BACK) { // the fallen walk back in, three rounds later, as hurt as they woke
+      for (const p of team) {
+        if (p.player.fight || p.ch.room === YARD) { p.out = 0; continue; }
+        if (!ms.some((m) => combat.monsters.has(m)) || !team.some((o) => o.player.fight) || (p.out = (p.out || 0) + 1) < 3) continue;
+        p.out = 0; p.ch.room = YARD;
+        for (const m of ms) if (combat.monsters.has(m)) combat.engage(p.player, m, 2);
+        p.player.fight.roundIn = 4;
+      }
+    }
+    if (next.length && !combat.monsters.has(ms[0])) {
+      ms.push(...next.splice(0));
+      for (const p of team) if (p.ch.room === YARD) { combat.engage(p.player, ms[1], 1); p.player.fight.roundIn = 4; }
+    }
   }
   spent.rounds += rounds; spent.fights++;
   return { win: !ms.some((m) => combat.monsters.has(m)), fallen: team.filter((p) => p.ch.room !== YARD).length };
@@ -351,6 +375,7 @@ if (VISIT) {
 }
 if (DUNGEON) {
   const foes = String(ARGS[3]).split(',').map((spec) => {
+    if (NAMED) return spec;
     const [, k, lv, x, d] = /^([not])(\d+)(?:x([\d.]+))?(?:d([\d.]+))?$/.exec(spec);
     const kind = { n: 'named', o: 'ordinary', t: 'tough' }[k];
     const base = require('../server/combat-rules').monsterStats(Number(lv), kind);
@@ -358,12 +383,33 @@ if (DUNGEON) {
     return spec;
   });
   const spawn = combat.spawn.bind(combat);
-  combat.spawn = (id, ...rest) => { const m = spawn(id, ...rest); const d = combat.templates[id].simDamage || 1; m.min = Math.floor(m.min * d); m.max = Math.floor(m.max * d); return m; };
+  combat.spawn = (id, ...rest) => { const m = spawn(id, ...rest); const d = combat.templates[id].simDamage; if (d) { m.min = Math.floor(m.min * d); m.max = Math.floor(m.max * d); } return m; };
   const TEAMS = { 1: Object.keys(WEAPON).map((c) => [c]),
     2: [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['holy warrior', 'rogue'], ['scout', 'mage'], ['warrior', 'scout']],
     3: [['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'rogue', 'scout'], ['warrior', 'mage', 'scout']],
-    4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'warrior', 'scout', 'rogue'], ['warrior', 'scout', 'mage', 'priest'], ['rogue', 'rogue', 'scout', 'mage'].filter((c, i, a) => a.indexOf(c) === i).concat('holy warrior')] };
+    4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'warrior', 'scout', 'rogue'], ['warrior', 'scout', 'mage', 'priest'], ['rogue', 'rogue', 'scout', 'mage'].filter((c, i, a) => a.indexOf(c) === i).concat('holy warrior')],
+    5: [['warrior', 'rogue', 'mage', 'priest', 'scout'], ['warrior', 'holy warrior', 'rogue', 'scout', 'mage']], 6: [['warrior', 'holy warrior', 'rogue', 'scout', 'mage', 'priest'], ['warrior', 'holy warrior', 'rogue', 'scout', 'mage', 'mage2']] };
   for (const size of ARGS[4] ? [Number(ARGS[4])] : [1, 2, 3, 4]) {
+    if (NAMED) {
+      const t = combat.templates[foes[foes.length - 1]];
+      const own = t.fits || { hits: [100, 100, 100, 100], damage: [100, 100, 100, 100] };
+      const set = (h, d) => { t.fits = { hits: own.hits.map((x, i) => (i === Math.min(size, 4) - 1 && h ? h : x)), damage: (own.damage || [100, 100, 100, 100]).map((x, i) => (i === Math.min(size, 4) - 1 && d ? d : x)) }; };
+      const given = (what) => (process.argv.some((a) => a.startsWith(`--${what}=`)) ? pct(what) : 0);
+      if (process.argv.some((a) => a.startsWith('--aim='))) {
+        const wins = () => TEAMS[size].map((c) => Number(line(c, foes, null).slice(0, 3)));
+        const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+        for (const d of given('damage') ? [given('damage')] : size === 1 ? [70, 80, 90, 100] : [90, 100, 115, 130, 150]) {
+          let lo = 10, hi = size === 1 ? 110 : 420;
+          while (hi - lo > Math.max(1, lo * 0.02)) { const mid = Math.round((lo + hi) / 2); set(mid, d); if (mean(wins()) > pct('aim')) lo = mid; else hi = mid; if (hi - lo <= 1) break; }
+          set(lo, d);
+          Object.assign(spent, { rounds: 0, fights: 0 });
+          const w = wins();
+          console.log(`${foes[foes.length - 1]} ${size}: hits ${lo}% damage ${d}%: average ${mean(w).toFixed(0)}%, teams ${w.join('/')}, spread ${Math.sqrt(mean(w.map((x) => (x - mean(w)) ** 2))).toFixed(0)}, ${(spent.rounds / spent.fights).toFixed(0)} rounds`);
+        }
+        continue;
+      }
+      set(given('hits'), given('damage'));
+    }
     Object.assign(spent, { rounds: 0, fights: 0 });
     const got = TEAMS[size].map((t) => `${t.map((c) => c.split(' ').map((w) => w[0]).join('')).join('+')} ${line(t, foes, null).trim()}`);
     console.log(`level ${L}, ${size} v ${foes.join(',')}: ${got.join('; ')}; ${(spent.rounds / spent.fights).toFixed(0)} rounds`);

@@ -490,6 +490,8 @@ monster: ghorrak
 name: Ghorrak Torvah-Bane
 level: 38
 kind: named
+fits: hits 59% 80% 168% 264% | damage 100% 140% 140% 140%
+shuts: Ghorrak has thrown the brazier into the door of the tent, and it's burning too hot to pass.
 attacks: weapon
 weak: fire
 keywords: ghorrak, torvah-bane, chief, war-chief, beastman

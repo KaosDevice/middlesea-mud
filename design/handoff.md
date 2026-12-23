@@ -62,7 +62,9 @@ packages.
   players of level 100, are built as well. None of the four has been played by a
   person. Kethis
   and the three dungeons' bosses are tuned to the win rates the user agreed
-  (notes 7.17). The sewer dungeon, the smugglers' den for
+  (notes 7.17), and since 23 December so are the 22 bosses outside the dungeons,
+  which now get stronger as players join the fight (`design/boss-odds-draft.md`,
+  notes 7.20). The sewer dungeon, the smugglers' den for
   levels 15 to 20 (`design/sewer-draft.md`), is built as well, and not yet played
   by a person.
   **Before writing Black Keep people, demons, demon cults or beastmen, read

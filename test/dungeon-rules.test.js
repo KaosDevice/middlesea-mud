@@ -372,7 +372,7 @@ test('the area checker catches mistakes in a dungeon', () => {
   assert.match(problems('in | level 23', 'west | level 23'), /there is no exit that way/);
   assert.match(problems('each: thug |', 'each: nobody |'), /"nobody" in "yard" isn't a monster/);
   assert.match(problems('lair: hall\nfits: hits', 'lair: field\nfits: hits'), /isn't a room inside a dungeon/);
-  assert.match(problems('lair: hall\nfits: hits', 'fits: hits'), /needs a "lair:" too/);
+  assert.match(problems('lair: hall\nfits: levels', 'fits: levels'), /has no "lair:", so its "fits:" takes only hits and damage/);
   assert.match(problems('hits 45% 100% 170% 300%', 'hits 45% 100% 170%'), /four values/);
   assert.match(problems('name: a thug\nlevel: 23\n', 'name: a thug\nlevel: 23\nspawn: yard\n'), /inside a dungeon\. Use "lair:"/);
 });

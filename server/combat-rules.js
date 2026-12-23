@@ -229,6 +229,8 @@ const CONSIDER = {
 };
 // A "huge" monster: most classes can't beat one alone until they are more
 // than 12 levels above it (sim/past-40.js).
+// A boss outside the dungeons that fits the fight (combat.js).
+const CONSIDER_FITS = 'would be a hard fight alone, and gets stronger with everyone who joins in';
 const CONSIDER_HUGE = { words: 'would be a fight for a whole party', within: 12 };
 
 function experienceFor(playerLevel, monster) {
@@ -353,7 +355,7 @@ module.exports = {
   UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
-  fleeChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
+  fleeChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,

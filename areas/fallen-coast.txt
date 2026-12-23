@@ -309,6 +309,8 @@ monster: expedition-leader
 name: the scaled expedition leader
 level: 17
 kind: named
+fits: hits 45% 54% 113% 190% | damage 100% 140% 140% 140%
+shuts: The expedition leader holds its trident across the opening without turning round, and you can't get past the points.
 attacks: weapon
 keywords: leader, expedition, scaled
 mastercrafted: sure
@@ -335,6 +337,8 @@ monster: scaled-ritualist
 name: the scaled ritualist
 level: 16
 kind: named
+fits: hits 22% 48% 112% 203% | damage 100% 140% 140% 140%
+shuts: The fight is right up against the ladder, and there's nowhere to put your feet.
 attacks: spirit
 slows: yes
 keywords: ritualist, scaled
@@ -450,6 +454,8 @@ monster: dead-keeper
 name: the dead keeper
 level: 16
 kind: named
+fits: hits 41% 48% 100% 177% | damage 100% 140% 140% 140%
+shuts: The keeper has dragged the broken lamp across the opening, and it won't shift.
 flags: undead
 keywords: keeper, dead
 mastercrafted: sure
@@ -476,6 +482,8 @@ monster: drowned-captain
 name: the drowned captain
 level: 16
 kind: named
+fits: hits 23% 49% 112% 203% | damage 100% 140% 140% 140%
+shuts: The drowned crew have closed up round the ladder, shoulder to shoulder, and they don't move for you.
 flags: undead
 attacks: weapon
 keywords: captain, drowned

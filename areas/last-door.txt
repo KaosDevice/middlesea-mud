@@ -467,6 +467,8 @@ monster: hessik
 name: Hessik the Steward
 level: 90
 kind: named
+fits: hits 63% 70% 152% 300% | damage 100% 140% 140% 140%
+shuts: Hessik has locked the door. "We're full," he says, through the letter slot.
 attacks: weapon
 weak: frost
 keywords: hessik, steward, serpent
@@ -480,6 +482,8 @@ monster: song-king
 name: the King from the Songs
 level: 100
 kind: named
+fits: hits 30% 59% 113% 200% | damage 115% 140% 140% 140%
+shuts: The King has kicked the doors shut, and they're as big as the songs say. You can't move them.
 attacks: weapon
 flags: huge
 hits: 2912
@@ -496,6 +500,8 @@ monster: sessarine
 name: Sessarine, the First Singer
 level: 100
 kind: named
+fits: hits 28% 50% 101% 177% | damage 115% 140% 140% 140%
+shuts: Sessarine has swept the benches down across the way in, and you can't climb them in time.
 attacks: weapon
 flags: huge
 hits: 2912

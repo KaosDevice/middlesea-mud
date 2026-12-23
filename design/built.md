@@ -912,3 +912,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   open once Krupa is dead). Three rare scout items. `sim/group-skills.js` now
   takes any level, in the newest plain gear for it. Tests in
   `test/sewer.test.js`.
+- **Bosses outside the dungeons fit the fight (23 December 2026)**
+  (`design/boss-odds-draft.md`, notes 7.20): all 22 have "fits:" (hits and damage
+  only, with no "lair:") and "shuts:". `combat.js`: `fitsFight`, `setStrength` and
+  `joinsFight`; `sharing.js` counts healers. `sim/group-skills.js --named` measures
+  one, and `--aim=70` finds its strength. Tests in `test/boss-odds.test.js`.
