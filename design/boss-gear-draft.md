@@ -127,6 +127,8 @@ How often each kind of player would win afterward, across those twelve bosses:
 
 ## 9. As built
 
+**These numbers were too high, and have been replaced: see `boss-stats-draft.md`.**
+
 All 36 bosses have more Hits, and the same damage as before. Anyone who fights
 beside a boss (Dhorg, Yeva's bear, Button) went up by the same share. The numbers
 below are from fresh dice, 250 fights for each team, for 1 / 2 / 3 / 4 players.

@@ -211,7 +211,7 @@ attacks: weapon
 keywords: tovik, captain, gate
 lair: the-gate
 prizes: 35% | gate-staff = mage, bar-gloves = warrior/holy warrior
-fits: hits 44% 104% 186% 291% | damage 85% 120% 128% 135%
+fits: hits 32% 75% 143% 204% | damage 85% 120% 128% 135%
 shuts: Tovik has a hand flat against the front of whoever comes back. "One go each," says Tovik.
 bars: north | Tovik steps across the passage. "Nobody goes by. That's the whole job."
 greets: Tovik looks up from the bar. "No sledge, no toll. No toll, no business here. Go home."
@@ -229,7 +229,7 @@ attacks: weapon
 keywords: yeva, beast-keeper, keeper
 lair: bear-yard
 prizes: 35% | dog-hair-coat = rogue/scout, red-scarf = priest/holy warrior
-fits: hits 29% 61% 136% 211% | damage 70% 130% 120% 110%
+fits: hits 20% 41% 102% 152% | damage 70% 130% 120% 110%
 shuts: Yeva cracks her goad across the way in. "I've seen you off once," she says.
 bars: north | Yeva puts herself between you and the steps. "Not that way," she says. "Not past me."
 greets: Yeva is waiting at the foot of the steps with a goad in her hand. "You came through my dogs," she says. "I heard it."
@@ -244,7 +244,7 @@ level: 24
 flags: animal
 keywords: bear
 lair: bear-yard
-fits: hits 97% 104% 105% 105% | damage 120% 130% 120% 110% | levels 18 22 24 24 | kinds ordinary ordinary ordinary tough
+fits: hits 68% 70% 79% 76% | damage 120% 130% 120% 110% | levels 18 22 24 24 | kinds ordinary ordinary ordinary tough
 description:
   A brown bear with a red wool collar. The chain on the post isn't
   fastened to it.
@@ -256,7 +256,7 @@ kind: named
 attacks: weapon
 keywords: grell, chief, robber-chief
 lair: grells-hall
-fits: hits 46% 110% 210% 303% | damage 90% 120% 120% 130%
+fits: hits 31% 77% 151% 218% | damage 90% 120% 120% 130%
 shuts: Somebody has pushed the long table up against the door. "You've been," says Grell, from behind it.
 prizes: 50% | grells-book = mage, grells-ring
 mastercrafted: sure

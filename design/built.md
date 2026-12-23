@@ -949,3 +949,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `combat.mastercraftedItem` is the drop itself, split from the chance of one.
   `server/save-backups.js` runs only in the real server, not in tests' `createServer`.
   Tests in `test/test-characters.test.js` and `test/save-backups.test.js`.
+- **Bosses set with real stats (23 December 2026)** (`design/boss-stats-draft.md`,
+  notes 7.31): `sim/group-skills.js` with `--worn` or `--prizes` takes its stats from
+  `statsAt` in `server/test-characters.js`, so gear isn't counted twice. The first
+  number in every boss's "fits:" came down. Tune bosses with `sim/tune-bosses.js`.

@@ -487,7 +487,7 @@ monster: vane
 name: Captain Zaghra Vukh
 level: 45
 kind: named
-fits: hits 79% 84% 169% 292% | damage 100% 140% 140% 140%
+fits: hits 49% 51% 113% 184% | damage 100% 140% 140% 140%
 shuts: The cabin door is bolted. "One at a time, and you've been," says Captain Vukh, from behind it.
 attacks: weapon
 keywords: vukh, zaghra, captain
@@ -512,7 +512,7 @@ monster: grandmother-maw
 name: Grandmother Maw
 level: 50
 kind: named
-fits: hits 35% 54% 106% 190% | damage 115% 140% 140% 140%
+fits: hits 22% 34% 68% 112% | damage 115% 140% 140% 140%
 shuts: The ice you came off has broken up, and there's open water between you and the others.
 flags: huge
 resists: frost

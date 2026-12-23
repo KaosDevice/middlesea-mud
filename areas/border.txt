@@ -466,7 +466,7 @@ monster: ozrek
 name: Ozh-Rin Two-Tongues
 level: 83
 kind: named
-fits: hits 107% 99% 201% 453% | damage 100% 140% 140% 140%
+fits: hits 61% 66% 135% 299% | damage 100% 140% 140% 140%
 shuts: A crowd from both camps has come to watch, and they won't let you back through. Ozh-Rin seems to have told them something about you.
 attacks: weapon
 weak: fire
@@ -482,7 +482,7 @@ monster: khorvun
 name: Khor-Tae Gate-Eater
 level: 90
 kind: named
-fits: hits 53% 72% 146% 303% | damage 115% 140% 140% 140%
+fits: hits 31% 49% 96% 191% | damage 115% 140% 140% 140%
 shuts: The crowd round the fires has closed up behind you, and nobody will give up a place at the front.
 attacks: weapon
 flags: huge
@@ -499,7 +499,7 @@ monster: yaghra
 name: Yagh-Seo the Patient
 level: 90
 kind: named
-fits: hits 54% 74% 149% 289% | damage 115% 140% 140% 140%
+fits: hits 30% 50% 94% 191% | damage 115% 140% 140% 140%
 shuts: The rows have closed up where you came out. Nobody looks at you, and nobody moves.
 attacks: weapon
 flags: huge

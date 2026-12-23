@@ -75,7 +75,7 @@ test('who is where, for one and for four', () => {
       'long-drain a smuggler': n, 'boat-landing a smuggler': n, 'dry-store a sneak thief': n, 'pelt-room a sneak thief': n,
       'krupas-den Havel Krupa': 1, 'krupas-den Button': 1,
     });
-    assert.equal(w.one('krupa').maxHits, n === 1 ? 86 : 494);
+    assert.equal(w.one('krupa').maxHits, n === 1 ? 65 : 372);
   }
 });
 

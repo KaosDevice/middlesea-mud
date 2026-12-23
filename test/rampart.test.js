@@ -141,7 +141,7 @@ test('five bands, at the approved room levels', () => {
 test('Ymra is huge and waits; she and Skarn may drop their weapons', () => {
   const w = world({ level: 80, at: P('high-seat') });
   const [m] = w.combat.monstersIn(P('high-seat'));
-  assert.deepEqual([m.maxHits, m.min, m.max], [988, 70, 110], 'for one player: 49% of 2,016 Hits, 115% of 61-96');
+  assert.deepEqual([m.maxHits, m.min, m.max], [564, 70, 110], 'for one player: 28% of 2,016 Hits, 115% of 61-96');
   assert.equal(w.player.fight || null, null, 'she never attacks first');
   assert.match(w.say('look ymra'), /would be a hard fight alone, and gets stronger with everyone who joins in/);
   const T = w.combat.templates;

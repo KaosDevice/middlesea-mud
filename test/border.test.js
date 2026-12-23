@@ -159,8 +159,8 @@ test('the warlords are huge and wait; when one dies the other has a quarter fewe
     ['khorvun', 'hungry-camp', 'yagh-seo', 'quiet-camp', /There used to be rows behind her\./]]) {
     const w = world({ level: 90, at: P(leftRoom) });
     const [m] = w.combat.monstersIn(P(leftRoom));
-    // For one player: 53% and 54% of 2,256 Hits, and 115% of 69-106.
-    const alone = dead === 'yaghra' ? 1196 : 1218;
+    // For one player: 31% and 30% of 2,256 Hits, and 115% of 69-106.
+    const alone = dead === 'yaghra' ? 699 : 677;
     assert.deepEqual([m.maxHits, m.min, m.max], [alone, 79, 121]);
     assert.equal(w.player.fight || null, null, 'never attacks first');
     const before = w.say(`look ${left}`);

@@ -367,7 +367,7 @@ name: the blood-cult warlord
 level: 26
 attacks: weapon
 kind: named
-fits: hits 63% 93% 181% 290% | damage 100% 140% 140% 140%
+fits: hits 44% 65% 134% 209% | damage 100% 140% 140% 140%
 shuts: The warlord has pulled down two of the poles and jammed them across the gap in the ring.
 keywords: warlord, blood-cult, cultist
 loot: bone-maul 50%

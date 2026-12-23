@@ -143,7 +143,7 @@ test('the Coiled Saint is huge and waits; it and the Speaker may drop their weap
   const w = world({ level: 70, at: B('high-nest') });
   const [m] = w.combat.monstersIn(B('high-nest'));
   assert.equal(R.monsterStats(70, 'named', true).hits, 1776);
-  assert.deepEqual([m.maxHits, m.min, m.max], [817, 62, 96], 'for one player: 46% of its Hits, 115% of 54-84');
+  assert.deepEqual([m.maxHits, m.min, m.max], [515, 62, 96], 'for one player: 29% of its Hits, 115% of 54-84');
   assert.equal(w.player.fight || null, null, 'it never attacks first');
   assert.match(w.say('look saint'), /would be a hard fight alone, and gets stronger with everyone who joins in/);
   const T = w.combat.templates;

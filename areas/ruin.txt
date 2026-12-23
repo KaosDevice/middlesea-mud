@@ -254,7 +254,7 @@ attacks: weapon
 keywords: skorvug, dhazh, slave-master, master
 lair: holding-pens
 prizes: 35% | skorvugs-keys = priest/holy warrior
-fits: hits 47% 117% 192% 380% | damage 85% 120% 130% 130%
+fits: hits 30% 76% 138% 220% | damage 85% 120% 130% 130%
 shuts: Skorvug Dhazh has put a bucket down in the way and is standing behind it. "Nagh," he says. "Not again."
 bars: north | Skorvug Dhazh shuts the gate to the hole and stands in front of it. "Hurgh! Crew only."
 greets: Skorvug Dhazh puts down a water bucket. "They get two meals a day from me," he says. "Ask anyone. You won't find that on the other ships."
@@ -271,7 +271,7 @@ flags: animal
 keywords: bolzhug, barrel, walrus
 lair: hauling-hole
 prizes: 35% | barrel-strap = warrior/holy warrior
-fits: hits 58% 131% 254% 418% | damage 70% 105% 110% 120%
+fits: hits 41% 89% 173% 247% | damage 70% 105% 110% 120%
 shuts: Bolzhug is throwing himself about on the ice, and there's no room to get past him.
 bars: up | Bolzhug rolls across the foot of the ramp and stays there.
 greets: Bolzhug heaves himself up out of the hole and bellows at you, blowing fish.
@@ -289,7 +289,7 @@ attacks: weapon
 keywords: ghezhk, gunner
 lair: gun-deck
 prizes: 35% | gunners-rammer = mage, gunners-gloves = rogue/scout/priest
-fits: hits 40% 104% 169% 268% | damage 85% 125% 145% 160%
+fits: hits 26% 68% 113% 180% | damage 85% 125% 145% 160%
 shuts: Ghezhk has rolled a cannon across the way in. "You've bled on my floor," says Ghezhk. "Stay out."
 bars: up | Ghezhk has a foot on the ladder and a rammer across it. "Nagh. You've walked on my floor in those boots," says Ghezhk. "You're not going up as well."
 greets: Ghezhk looks up from polishing a cannon. "If you've come from the captain, I want my money. If you haven't, get off my deck."
@@ -305,7 +305,7 @@ kind: named
 attacks: weapon
 keywords: krazhul, uzhda, captain
 lair: great-cabin
-fits: hits 37% 96% 158% 243% | damage 75% 125% 130% 135%
+fits: hits 24% 60% 103% 146% | damage 75% 125% 130% 135%
 shuts: The cabin door is held shut from inside. "I've heard what you had to say," says Captain Krazhul.
 prizes: 50% | krazhuls-loan = mage, captains-call = warrior/rogue/scout/holy warrior
 mastercrafted: sure
@@ -323,7 +323,7 @@ level: 48
 attacks: weapon
 keywords: dhorg, mate, brother
 lair: great-cabin
-fits: hits 123% 132% 130% 137% | damage 135% 145% 130% 135% | levels 38 40 44 44 | kinds ordinary ordinary ordinary tough
+fits: hits 80% 82% 85% 82% | damage 135% 145% 130% 135% | levels 38 40 44 44 | kinds ordinary ordinary ordinary tough
 description:
   The first mate, a big man with his sister's square face. He has sailed
   with her since they were children. He looks to see what she's going to

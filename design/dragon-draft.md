@@ -118,7 +118,7 @@ hit one person and the other nine would be safe. So she needs something new:
 - **Sanctuary keeps the breath off,** and she can't breathe while she's held or
   stunned. Armor doesn't help against it. (Decided while building.)
 
-**Hits went up again on 23 December 2026: see `boss-gear-draft.md`, section 9.**
+**Hits have changed since: see `boss-stats-draft.md`.**
 
 **What she should win and lose.** She was built to be beaten nearly every time.
 The user, 22 December 2026: "that's not great". The targets the user then agreed

@@ -135,7 +135,11 @@ function person(key) {
 // first stat counts 1, of its other main stats 0.6, of the rest 0.1, and 4 armor 1).
 const MAIN = { warrior: ['str', 'hea', 'dex'], rogue: ['dex', 'str', 'hea'], scout: ['dex', 'hea', 'str'], mage: ['int', 'hea', 'wil'], priest: ['spi', 'dex', 'hea'], 'holy warrior': ['str', 'spi', 'hea'] };
 const kits = {};
-const { foundGear } = require('../server/test-characters');
+const { foundGear, statsAt } = require('../server/test-characters');
+// In real gear (--worn, --worn=0 for plain shop gear, or --prizes), the stats are
+// only what raises give. builtPlayer's also hold a guess at the bonuses from gear,
+// so with real gear on top they'd count it twice (design/boss-stats-draft.md).
+const REAL = PRIZES || process.argv.some((a) => a.startsWith('--worn='));
 function kit(p, plainGear) {
   const list = (kits[p.cls] = kits[p.cls] || []);
   if (list.length >= 60) return list[rng.range(0, 59)];
@@ -176,7 +180,7 @@ function ready(p, without) {
   p.ch.className = p.cls;
   if (WORN) Object.assign(eq, kit(p, eq));
   Object.assign(p.ch, {
-    room: YARD, level: L, className: p.cls, caster: c.caster, god, equipment: eq, inventory: [], stats: { ...builtPlayer(p.cls, L).s },
+    room: YARD, level: L, className: p.cls, caster: c.caster, god, equipment: eq, inventory: [], stats: { ...(REAL ? statsAt(p.cls, L).stats : builtPlayer(p.cls, L).s) },
     skills: game.classes.skillsFor(p.cls, god).filter((s) => s.level <= L).map((s) => s.id).filter((id) => id !== without), poison: null, slow: null, paralysis: null,
   });
   const max = pools(p.ch);
@@ -298,8 +302,8 @@ const line = (classes, foes, without) => {
 };
 // The share of its Hits at which it's won FIND% of the time.
 function find(teams, strength) {
-  let lo = 80, hi = 400;
-  while (hi - lo > 4) { const mid = Math.round((lo + hi) / 2); strength(mid); if (teams() > FIND) lo = mid; else hi = mid; }
+  let lo = 15, hi = 250;
+  while (hi - lo > Math.max(1, lo * 0.03)) { const mid = Math.round((lo + hi) / 2); strength(mid); if (teams() > FIND) lo = mid; else hi = mid; }
   return `${Math.round((lo + hi) / 2)}% of its Hits`;
 }
 if (BOSS) {

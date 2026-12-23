@@ -70,7 +70,7 @@ packages.
   the fight panel (`design/fight-panel-draft.md`, notes 7.22),
   and better dungeon loot (`design/dungeon-loot-draft.md`, notes 7.23).
   All 36 bosses were then set for players in found gear, not plain gear
-  (`design/boss-gear-draft.md`, notes 7.24): use its numbers, not the older drafts'.
+  (`design/boss-gear-draft.md`, notes 7.24), and corrected in notes 7.31.
   Rest speeds up past level 40, and the daily patrols there pay 5% of a level
   (`design/leveling-draft.md`, notes 7.25). The city, the camps and the free giants
   now remember what a player does for them (`design/factions-draft.md`,
@@ -83,8 +83,8 @@ packages.
   built: a GM can make one of any class and level on the GM screen, so the regions,
   dungeons and bosses can now be played by a person. The game also copies its saves
   once a day.
-  **Open:** the boss simulator counts gear twice, so the bosses may be much harder than
-  their targets (section 12 there).
+  **All 36 bosses have fewer Hits** (`design/boss-stats-draft.md`, notes 7.31): the
+  simulator had counted gear twice. Use its numbers, not `boss-gear-draft.md`'s.
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that

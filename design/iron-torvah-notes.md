@@ -3481,6 +3481,12 @@ it's over. Settled by the user before that:
   make and delete them, "gm remake", and a copy of the saves each day with
   "restore-saves" to put one back.
 - **Doesn't change:** any fight rule, monster, price or drop.
-- **Found, open:** the boss simulator counts gear twice, so the bosses may be much harder
-  than their targets (the same section has the numbers). Nothing changed; the user's
-  choice.
+- **Found:** the boss simulator counted gear twice, so the bosses were much harder than
+  their targets (7.31).
+
+### 7.31 Bosses set with the stats players really have (23 December 2026)
+
+- **The user:** "Fix bosses first", before committing 7.30.
+- **Built** (`design/boss-stats-draft.md`): the simulator uses the stats the game allows,
+  and all 36 bosses have fewer Hits, by about 15-45%. Same targets, same damage.
+- **Replaces** the Hits in 7.24.

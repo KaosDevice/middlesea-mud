@@ -193,7 +193,9 @@ Hits change a little with the gear rolled.
 - **A restore can be undone:** what you had is put in the same list, as "before the
   restore of" a date. Those aren't thrown away after 14 days.
 
-### Found while building: the bosses may be set too strong
+### Found while building: the bosses were set too strong
+
+**Fixed the same day: see `boss-stats-draft.md`.**
 
 The boss simulator (`sim/group-skills.js`) counts gear twice. Its characters' stats
 already include the tuning's guess at gear bonuses, and "found gear" is then worn on
@@ -212,5 +214,5 @@ How often teams win, 100 fights for each team, in found gear, for 1/2/3/4 player
 | Ymra (80) | 30/70/70/70 | 31/70/73/77 | 13/41/30/21 |
 | Sessarine (100) | 30/70/70/70 | 29/72/70/69 | 16/45/26/26 |
 
-Nothing about the bosses was changed. Test characters have the stats the game allows,
+Test characters have the stats the game allows,
 so they meet the bosses as real players would.

@@ -62,7 +62,7 @@ test('level 72 is turned away; 73 goes in', () => {
 });
 
 test('who is where, for one to four', () => {
-  const PCT = { mugg: [0.6, 1.42, 1.97, 4.28], drosa: [0.52, 1.17, 1.76, 3.87], radko: [0.44, 1.01, 1.69, 3.96], asta: [0.46, 1.26, 1.55, 3.53], vigmar: [0.65, 1.65, 2.43, 4.48] };
+  const PCT = { mugg: [0.41, 0.95, 1.32, 2.78], drosa: [0.35, 0.77, 1.18, 2.59], radko: [0.28, 0.62, 1.25, 2.57], asta: [0.3, 0.86, 1.12, 2.22], vigmar: [0.44, 1.12, 1.57, 2.96] };
   const FULL = { mugg: 924, drosa: 936, radko: 936, asta: 948, vigmar: 948 };
   for (const n of [1, 2, 3, 4]) {
     const w = world();
