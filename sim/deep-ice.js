@@ -117,8 +117,8 @@ if (PARTS.includes('final')) { // the fights as drafted
 }
 const WALK = 30;
 const QUESTS = [
-  { name: 'Daily: Cut the Traces', L: 53, kills: [[53]], rooms: 6, xp: 190, coins: 40 },
-  { name: 'Daily: The Choir', L: 57, kills: [[57]], rooms: 2, xp: 85, coins: 20 },
+  { name: 'Daily: Cut the Traces', L: 53, kills: [[53]], rooms: 6, xp: 2250, coins: 40 },
+  { name: 'Daily: The Choir', L: 57, kills: [[57]], rooms: 2, xp: 2400, coins: 20 },
   { name: 'Story: The Walkers', L: 56, kills: [[56]], rooms: 18, xp: 14300, coins: 2400 },
   { name: 'Story: The Long Song', L: 59, kills: [[57], [54, true], [59]], rooms: 18, xp: 15000, coins: 2600 },
 ];

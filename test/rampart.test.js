@@ -175,13 +175,13 @@ test('both dailies, played through', () => {
   w.killOne(P('hauler'));
   assert.match(w.killOne(P('hauler')), /Fewer Backs: done/);
   w.ch.room = P('low-door');
-  assert.match(w.say('talk gritha'), /two more in the morning[\s\S]*You are paid 9 silver moons\.[\s\S]*You gain 440 experience\./);
+  assert.match(w.say('talk gritha'), /two more in the morning[\s\S]*You are paid 9 silver moons\.[\s\S]*You gain 3150 experience\./);
   w.ch.room = P('culvert');
   w.say('talk oskel'); w.say('accept 1');
   w.ch.room = P('foremans-tower');
   assert.match(w.killOne(P('brass-foreman')), /The Brass Voice: done/);
   w.ch.room = P('culvert');
-  assert.match(w.say('talk oskel'), /it keeps them angry[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 250 experience\./);
+  assert.match(w.say('talk oskel'), /it keeps them angry[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 3250 experience\./);
 });
 
 // Each story step, every way. "kills" is how many the fight takes.

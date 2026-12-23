@@ -164,14 +164,14 @@ test('both dailies, played through', () => {
   w.killOne(NS('raider'));
   assert.match(w.killOne(NS('raider')), /Break the Raid: done/);
   w.ch.room = NS('hunters-camp');
-  assert.match(w.say('talk sanna'), /Then tonight we can hunt[\s\S]*You are paid 3 silver moons\.[\s\S]*You gain 135 experience\./);
+  assert.match(w.say('talk sanna'), /Then tonight we can hunt[\s\S]*You are paid 3 silver moons\.[\s\S]*You gain 1850 experience\./);
   w.ch.room = NS('echo-gallery');
   w.say('talk dov'); w.say('accept 1');
   w.ch.room = NS('slave-diggings');
   w.killOne(NS('overseer'));
   assert.match(w.killOne(NS('overseer')), /The Overseers: done/);
   w.ch.room = NS('echo-gallery');
-  assert.match(w.say('talk dov'), /a whole loaf[\s\S]*You are paid 1 silver moon, 5 copper bits\.[\s\S]*You gain 75 experience\./);
+  assert.match(w.say('talk dov'), /a whole loaf[\s\S]*You are paid 1 silver moon, 5 copper bits\.[\s\S]*You gain 1957 experience\./); // a little under 2000: below its level
 });
 
 // Each story step, every way that isn't a fight.

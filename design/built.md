@@ -938,3 +938,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   --worn=6` dresses the test characters in what they'd have found, using the game's
   own drops, and `sim/tune-bosses.js` checks or tunes all 36 bosses at once.
   **Tune new bosses with it, not in plain gear.**
+- **Faster leveling past 40 (23 December 2026)** (`design/leveling-draft.md`, notes
+  7.25): `R.restSpeed(level)` speeds up rest past 40; `quests.worth` pays the
+  patrols past 40, and less to someone below their level. `sim/leveling.js` shows
+  where a kill's time goes and tries other rules. Tests in `test/leveling.test.js`.

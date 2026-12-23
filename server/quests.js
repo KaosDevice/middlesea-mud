@@ -379,9 +379,18 @@ class Quests {
         player.send(`You have no room for ${game.inventory.name(item)}, so it is set on the ground.`);
       }
     }
-    if (r.xp) game.gainExperience(player, r.xp);
+    if (r.xp) game.gainExperience(player, this.worth(q, ch.level || 1));
     if (q.daily) player.send('(You can take this patrol again in a day.)');
     game.save(player);
+  }
+
+  // A reward's experience. The patrols past level 40 pay 5% of a level, once a
+  // day: someone below the patrol's level, helped by stronger friends, gets the
+  // same share of their own level (design/leveling-draft.md).
+  worth(q, level) {
+    const xp = q.reward.xp;
+    if (!q.daily || q.level <= 40 || level >= q.level) return xp;
+    return Math.round((xp * R.experienceToNext(level)) / R.experienceToNext(q.level));
   }
 
   // ---------- The journal ----------

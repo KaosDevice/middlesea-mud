@@ -179,13 +179,13 @@ test('both dailies, played through', () => {
   w.killOne(B('woken-sleeper'));
   assert.match(w.killOne(B('woken-sleeper')), /Back to Bed: done/);
   w.ch.room = B('wardens-post');
-  assert.match(w.say('talk tessik'), /a great many shelves[\s\S]*You are paid 6 silver moons\.[\s\S]*You gain 300 experience\./);
+  assert.match(w.say('talk tessik'), /a great many shelves[\s\S]*You are paid 6 silver moons\.[\s\S]*You gain 2700 experience\./);
   w.ch.room = B('lost-camp');
   w.say('talk ilse'); w.say('accept 1');
   w.ch.room = B('listening-cell');
   assert.match(w.killOne(B('hollow-sailor')), /Rest, Bosun: done/);
   w.ch.room = B('lost-camp');
-  assert.match(w.say('talk ilse'), /I'd like him to have the night[\s\S]*You are paid 1 gold tower, 4 silver moons\.[\s\S]*You gain 700 experience\./);
+  assert.match(w.say('talk ilse'), /I'd like him to have the night[\s\S]*You are paid 1 gold tower, 4 silver moons\.[\s\S]*You gain 2822 experience\./); // a little under 2950: below its level
 });
 
 // Each story step, every way. "kills" is how many the fight takes.

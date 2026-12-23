@@ -3410,3 +3410,14 @@ it's over. Settled by the user before that:
   mage.
 - **This answers the open question in 7.23.** The strengths and win rates in the
   older drafts are from before this change.
+
+### 7.25 Faster leveling past 40 (23 December 2026)
+
+- **The user:** "draft the faster leveling after 40", then "Build it", which accepts
+  the draft's three recommendations: rest speeds up to four times at level 100; 85
+  kills a level stays; daily patrols past 40 pay 5% of a level.
+- **Why rest and not kills:** 77 to 86% of the time a kill takes past 40 was waiting
+  for Hits. Alone, using camps, 40 to 100 goes from about 359 hours of hunting to
+  251 (simulated).
+- **Claude's addition, for the user to change:** below a patrol's level, you get the
+  same share of your own level.

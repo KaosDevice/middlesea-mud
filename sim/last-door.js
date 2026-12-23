@@ -108,8 +108,8 @@ if (on('final')) { // the fights as drafted
 }
 const WALK = 30;
 const QUESTS = [
-  { name: 'Daily: Wrong Wolves', L: 92, kills: [[92]], rooms: 6, xp: 300, coins: 60 },
-  { name: 'Daily: Closing Time', L: 96, kills: [[96]], rooms: 6, xp: 310, coins: 60 },
+  { name: 'Daily: Wrong Wolves', L: 92, kills: [[92]], rooms: 6, xp: 3900, coins: 60 },
+  { name: 'Daily: Closing Time', L: 96, kills: [[96]], rooms: 6, xp: 4100, coins: 60 },
   { name: 'Story: The Night Shift', L: 94, kills: [[93], [94], [95]], rooms: 14, xp: 24000, coins: 4200 },
   { name: 'Story: A Place at the Table', L: 97, kills: [[96], [98], [97]], rooms: 14, xp: 24700, coins: 4300 },
   { name: 'Story: Everybody Home', L: 99, kills: [[92, false, 2], [90], [90], [90, true]], rooms: 22, xp: 25200, coins: 4400 },

@@ -108,8 +108,8 @@ if (on('final')) { // the fights as drafted
 }
 const WALK = 30;
 const QUESTS = [
-  { name: 'Daily: Back to Bed', L: 63, kills: [[63]], rooms: 8, xp: 300, coins: 60 },
-  { name: 'Daily: Rest, Bosun', L: 69, kills: [[69]], rooms: 16, xp: 700, coins: 140 },
+  { name: 'Daily: Back to Bed', L: 63, kills: [[63]], rooms: 8, xp: 2700, coins: 60 },
+  { name: 'Daily: Rest, Bosun', L: 69, kills: [[69]], rooms: 16, xp: 2950, coins: 140 },
   { name: 'Story: The Shut Door', L: 66, kills: [[61], [66]], rooms: 14, xp: 16800, coins: 2900 },
   { name: 'Story: What They Dig', L: 69, kills: [[66], [63, true], [69]], rooms: 16, xp: 17600, coins: 3100 },
 ];

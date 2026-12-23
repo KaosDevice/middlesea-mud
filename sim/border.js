@@ -113,8 +113,8 @@ if (on('final')) { // the fights as drafted
 }
 const WALK = 30;
 const QUESTS = [
-  { name: 'Daily: Off My Rice', L: 82, kills: [[82]], rooms: 6, xp: 260, coins: 50 },
-  { name: 'Daily: The Night Round', L: 86, kills: [[86]], rooms: 6, xp: 280, coins: 50 },
+  { name: 'Daily: Off My Rice', L: 82, kills: [[82]], rooms: 6, xp: 3500, coins: 50 },
+  { name: 'Daily: The Night Round', L: 86, kills: [[86]], rooms: 6, xp: 3650, coins: 50 },
   { name: 'Story: Nobody Rode Out', L: 85, kills: [[84], [85], [86]], rooms: 14, xp: 21700, coins: 3800 },
   { name: 'Story: Two Tents', L: 88, kills: [[87], [82], [83, true]], rooms: 14, xp: 22400, coins: 3900 },
   { name: 'Story: All Is Well', L: 89, kills: [[85], [86], [88]], rooms: 16, xp: 22700, coins: 4000 },

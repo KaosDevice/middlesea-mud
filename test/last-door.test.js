@@ -213,7 +213,7 @@ test('both dailies, played through, and Anezka\'s warning', () => {
   w.ch.room = P('quiet-fields');
   assert.match(w.killOne(P('wrong-wolf')), /Wrong Wolves: done/);
   w.ch.room = P('doorway');
-  assert.match(w.say('talk marta'), /she'll get one night[\s\S]*You are paid 6 silver moons\.[\s\S]*You gain 300 experience\./);
+  assert.match(w.say('talk marta'), /she'll get one night[\s\S]*You are paid 6 silver moons\.[\s\S]*You gain 3900 experience\./);
   w.player.fight = null;
   w.ch.room = P('sick-house');
   assert.match(w.say('talk anezka'), /I'll kiss you[\s\S]*it's a coat that sings[\s\S]*Closing Time: a daily patrol, suggested level 96/);
@@ -221,7 +221,7 @@ test('both dailies, played through, and Anezka\'s warning', () => {
   w.ch.room = P('back-lane');
   assert.match(w.killOne(P('copied-drunk')), /Closing Time: done/);
   w.ch.room = P('sick-house');
-  assert.match(w.say('talk anezka'), /Oh, that's lovely[\s\S]*You are paid 6 silver moons\.[\s\S]*You gain 310 experience\./);
+  assert.match(w.say('talk anezka'), /Oh, that's lovely[\s\S]*You are paid 6 silver moons\.[\s\S]*You gain 4100 experience\./);
   assert.match(w.say('talk anezka'), /Don't go into the King's Hall by yourself[\s\S]*run out of bandages/);
 });
 

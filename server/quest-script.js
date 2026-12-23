@@ -988,7 +988,7 @@ module.exports = {
         { type: 'kill', monster: 'northern-sea/raider', count: 2, journal: 'Kill the 2 Black Keep raiders at the Empty Camp (north of the Shore Ice).' },
       ],
       handIn: '"Then tonight we can hunt."',
-      reward: { coins: 30, xp: 135 },
+      reward: { coins: 30, xp: 1850 },
     },
     'the-taken': {
       giver: 'sanna',
@@ -1034,7 +1034,7 @@ module.exports = {
         { type: 'kill', monster: 'northern-sea/overseer', count: 2, journal: 'Kill the 2 Black Keep overseers at the Slave Diggings (east of the Echo Gallery).' },
       ],
       handIn: '"I got a whole loaf. Here, take something for it."',
-      reward: { coins: 15, xp: 75 },
+      reward: { coins: 15, xp: 2000 },
     },
     'the-singing': {
       giver: 'dov',
@@ -1093,7 +1093,7 @@ module.exports = {
         { type: 'kill', monster: 'deep-ice/sledger', count: 2, journal: 'Kill the 2 Black Keep sledgers at the Sledge Park (north of the Frozen Herd).' },
       ],
       handIn: '"Two fewer. And I\'ve got their dogs."',
-      reward: { coins: 40, xp: 190 },
+      reward: { coins: 40, xp: 2250 },
     },
     'the-walkers': {
       giver: 'runa',
@@ -1138,7 +1138,7 @@ module.exports = {
         { type: 'kill', monster: 'deep-ice/song-hexer', count: 1, journal: 'Kill the song-hexer in the Choir Room (north of the Tally House).' },
       ],
       handIn: '"Quieter already. They\'ll send another one tomorrow."',
-      reward: { coins: 20, xp: 85 },
+      reward: { coins: 20, xp: 2400 },
     },
     'the-long-song': {
       giver: 'grusha',
@@ -1197,7 +1197,7 @@ module.exports = {
         { type: 'kill', monster: 'below/woken-sleeper', count: 2, journal: 'Kill the 2 woken sleepers in the Sleepers\' Hall (north of the Shed Gallery).' },
       ],
       handIn: '"Good. Two more will wake tomorrow. There are a great many shelves."',
-      reward: { coins: 60, xp: 300 },
+      reward: { coins: 60, xp: 2700 },
     },
     'the-shut-door': {
       giver: 'tessik',
@@ -1243,7 +1243,7 @@ module.exports = {
         { type: 'kill', monster: 'below/hollow-sailor', count: 1, journal: 'Kill the hollow sailor in the Listening Cell (north of the Robing Room, which is east of the Last Door).' },
       ],
       handIn: '"Thank you. He\'ll be up tomorrow. I\'d like him to have the night."',
-      reward: { coins: 140, xp: 700 },
+      reward: { coins: 140, xp: 2950 },
     },
     'what-they-dig': {
       giver: 'ilse',
@@ -1302,7 +1302,7 @@ module.exports = {
         { type: 'kill', monster: 'rampart/hauler', count: 2, journal: 'Kill the 2 Unbowed haulers on the Block Road (up from the Drowned Quarry).' },
       ],
       handIn: '"That\'s one block that stays where it is," says Gritha. "They\'ll send two more in the morning."',
-      reward: { coins: 90, xp: 440 },
+      reward: { coins: 90, xp: 3150 },
     },
     'the-shepherds-count': {
       giver: 'gritha',
@@ -1348,7 +1348,7 @@ module.exports = {
         { type: 'kill', monster: 'rampart/brass-foreman', count: 1, journal: 'Kill the brass foreman in the Foreman\'s Tower (east of the Hand Wall).' },
       ],
       handIn: '"Listen to that," says Oskel. "Nothing. They\'ll wind it up again tomorrow. They say it keeps them angry."',
-      reward: { coins: 50, xp: 250 },
+      reward: { coins: 50, xp: 3250 },
     },
     'small-collars': {
       giver: 'oskel',
@@ -1407,7 +1407,7 @@ module.exports = {
         { type: 'kill', monster: 'border/paddy-heron', count: 1, journal: 'Kill the paddy heron in the Drowned Paddies (south of the Milestones).' },
       ],
       handIn: '"Good," says Benka. "I can send the boys down for an hour. There\'ll be another one tomorrow. There\'s always another one."',
-      reward: { coins: 50, xp: 260 },
+      reward: { coins: 50, xp: 3500 },
     },
     'nobody-rode-out': {
       giver: 'benka',
@@ -1464,7 +1464,7 @@ module.exports = {
         { type: 'kill', monster: 'border/coat-on-a-pole', count: 1, journal: 'Kill the coat on a pole at the Eleventh Fire (east of the Powder House, which is south of the Wall Road).' },
       ],
       handIn: '"Back on its nail?" says Ruu. "Good. We\'ll have to put it up again tomorrow. We haven\'t got enough people who aren\'t coats."',
-      reward: { coins: 50, xp: 280 },
+      reward: { coins: 50, xp: 3650 },
     },
     'two-tents': {
       giver: 'ruu',
@@ -1568,7 +1568,7 @@ module.exports = {
         { type: 'kill', monster: 'last-door/wrong-wolf', count: 1, journal: 'Kill the wrong wolf in the Quiet Fields (north of the Doorway).' },
       ],
       handIn: '"That\'s better," says Marta. "There\'ll be another along, but she\'ll get one night."',
-      reward: { coins: 60, xp: 300 },
+      reward: { coins: 60, xp: 3900 },
     },
     'the-night-shift': {
       giver: 'marta',
@@ -1733,7 +1733,7 @@ module.exports = {
         { type: 'kill', monster: 'last-door/copied-drunk', count: 1, journal: 'Kill the copied drunk in the Back Lane (west of the Sick House, east of the Inn).' },
       ],
       handIn: '"Oh, that\'s lovely," says Anezka. "Sit down for a minute, if you want. It\'ll be back tomorrow."',
-      reward: { coins: 60, xp: 310 },
+      reward: { coins: 60, xp: 4100 },
     },
   },
 };

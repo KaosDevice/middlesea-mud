@@ -107,8 +107,8 @@ if (on('final')) { // the fights as drafted
 }
 const WALK = 30;
 const QUESTS = [
-  { name: 'Daily: Fewer Backs', L: 74, kills: [[74]], rooms: 10, xp: 440, coins: 90 },
-  { name: 'Daily: The Brass Voice', L: 76, kills: [[76]], rooms: 6, xp: 250, coins: 50 },
+  { name: 'Daily: Fewer Backs', L: 74, kills: [[74]], rooms: 10, xp: 3150, coins: 90 },
+  { name: 'Daily: The Brass Voice', L: 76, kills: [[76]], rooms: 6, xp: 3250, coins: 50 },
   { name: 'Story: The Shepherd\'s Count', L: 76, kills: [[75], [76]], rooms: 16, xp: 19400, coins: 3400 },
   { name: 'Story: Small Collars', L: 79, kills: [[76], [78], [73, true]], rooms: 14, xp: 20100, coins: 3600 },
 ];

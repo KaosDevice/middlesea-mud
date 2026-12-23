@@ -71,6 +71,8 @@ packages.
   and better dungeon loot (`design/dungeon-loot-draft.md`, notes 7.23).
   All 36 bosses were then set for players in found gear, not plain gear
   (`design/boss-gear-draft.md`, notes 7.24): use its numbers, not the older drafts'.
+  Rest speeds up past level 40, and the daily patrols there pay 5% of a level
+  (`design/leveling-draft.md`, notes 7.25).
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that

@@ -100,7 +100,8 @@ function shortCommand(word) {
 
 // Regeneration out of a fight (draft combat numbers, section 5): Stamina and
 // Power 1 point every 4 seconds, Hits 1 every 8 seconds; three times as
-// fast in a room marked as an inn or campsite.
+// fast in a room marked as an inn or campsite, and faster with each level past
+// 40 (restSpeed in combat-rules.js).
 const REGEN = { hitsEvery: 8, staminaEvery: 4, powerEvery: 4, restMultiplier: 3 };
 const SAVE_EVERY_SECONDS = 10; // how often regeneration is written to disk
 
@@ -424,7 +425,7 @@ class Game {
       }
       const max = pools(ch);
       const room = this.rooms[ch.room];
-      const rate = room && room.rest ? REGEN.restMultiplier : 1;
+      const rate = (room && room.rest ? REGEN.restMultiplier : 1) * R.restSpeed(ch.level);
       let changed = false;
       for (const [pool, every] of [['hits', REGEN.hitsEvery], ['stamina', REGEN.staminaEvery], ['power', REGEN.powerEvery]]) {
         if (ch[pool] >= max[pool]) { player.regen[pool] = 0; continue; }
@@ -1142,11 +1143,12 @@ class Game {
   // "rest", "sit" and "sleep": there is nothing to do, you recover on your
   // own. Said so plainly (and where is quicker), instead of "Unknown command".
   restHint(player) {
+    const seconds = Math.round(REGEN.hitsEvery / R.restSpeed(player.character.level));
     const room = this.rooms[player.character.room];
     const here = room && room.rest
       ? 'This is a place for resting: you recover three times as fast here.'
       : 'An inn or a campsite (each region has one) is three times as fast.';
-    return player.send(`There is nothing to type: just wait, and your Hits, Stamina and Power come back by themselves (a Hit about every ${REGEN.hitsEvery} seconds). ${here}`);
+    return player.send(`There is nothing to type: just wait, and your Hits, Stamina and Power come back by themselves (a Hit about every ${seconds} seconds). ${here}`);
   }
 
   setPrompt(player, value) {

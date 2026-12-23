@@ -207,13 +207,13 @@ test('both dailies, played through', () => {
   w.ch.room = P('drowned-paddies');
   assert.match(w.killOne(P('paddy-heron')), /Off My Rice: done/);
   w.ch.room = P('way-house');
-  assert.match(w.say('talk benka'), /always another one[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 260 experience\./);
+  assert.match(w.say('talk benka'), /always another one[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 3500 experience\./);
   w.ch.room = P('pony-lines');
   w.say('talk ruu'); w.say('accept 1');
   w.ch.room = P('eleventh-fire');
   assert.match(w.killOne(P('coat-on-a-pole')), /The Night Round: done/);
   w.ch.room = P('pony-lines');
-  assert.match(w.say('talk ruu'), /people who aren't coats[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 280 experience\./);
+  assert.match(w.say('talk ruu'), /people who aren't coats[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 3650 experience\./);
 });
 
 // Each story step, every way. "kills" is how many the fight takes.

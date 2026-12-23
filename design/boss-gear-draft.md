@@ -206,6 +206,8 @@ two with a priest won 33% and 68%, and the one without 47%.
   warrior and a mage and four without a priest, both 40%.
 - **In the hill fort** teams finish 60-100% of visits, and in the smugglers' den
   87-100%.
+- **A lone priest's visits were measured wrong** (100% in the keep). It's about 92%:
+  see `leveling-draft.md`, section 8.
 - Visits are counted as failed after three deaths for each player. Real players can
   carry on. 60 visits for each team in the keep, and 30 in the others.
 

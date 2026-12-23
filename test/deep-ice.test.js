@@ -164,13 +164,13 @@ test('both dailies, played through', () => {
   w.killOne(DI('sledger'));
   assert.match(w.killOne(DI('sledger')), /Cut the Traces: done/);
   w.ch.room = DI('windbreak');
-  assert.match(w.say('talk runa'), /I've got their dogs[\s\S]*You are paid 4 silver moons\.[\s\S]*You gain 190 experience\./);
+  assert.match(w.say('talk runa'), /I've got their dogs[\s\S]*You are paid 4 silver moons\.[\s\S]*You gain 2250 experience\./);
   w.ch.room = DI('tally-house');
   w.say('talk grusha'); w.say('accept 1');
   w.ch.room = DI('choir-room');
   assert.match(w.killOne(DI('song-hexer')), /The Choir: done/);
   w.ch.room = DI('tally-house');
-  assert.match(w.say('talk grusha'), /Quieter already[\s\S]*You are paid 2 silver moons\.[\s\S]*You gain 85 experience\./);
+  assert.match(w.say('talk grusha'), /Quieter already[\s\S]*You are paid 2 silver moons\.[\s\S]*You gain 2358 experience\./); // a little under 2400: below its level
 });
 
 // Each story step, every way that isn't a fight.

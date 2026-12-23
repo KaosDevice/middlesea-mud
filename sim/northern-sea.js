@@ -125,8 +125,8 @@ if (PARTS.includes('gear')) {
 }
 const WALK = 30;
 const QUESTS = [
-  { name: 'Daily: Break the Raid', L: 43, kills: [[43]], rooms: 4, xp: 135, coins: 30 },
-  { name: 'Daily: The Overseers', L: 47, kills: [[47]], rooms: 2, xp: 75, coins: 15 },
+  { name: 'Daily: Break the Raid', L: 43, kills: [[43]], rooms: 4, xp: 1850, coins: 30 },
+  { name: 'Daily: The Overseers', L: 47, kills: [[47]], rooms: 2, xp: 2000, coins: 15 },
   { name: 'Story: The Taken', L: 46, kills: [[43], [47]], rooms: 16, xp: 11700, coins: 2100 },
   { name: 'Story: The Singing', L: 49, kills: [[47], [49], [45, true]], rooms: 20, xp: 12500, coins: 2300 },
 ];

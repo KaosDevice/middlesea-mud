@@ -248,6 +248,13 @@ function experienceToNext(level) {
   const kills = level <= 4 ? [0, 2, 3, 4, 5][level] : Math.min(85, 5 + 2 * level);
   return 10 * level * kills;
 }
+// Out of a fight, Hits, Stamina and Power come back this many times as fast as
+// at level 40 and below: x2 at 60, x3 at 80, x4 at 100 (approved 23 December
+// 2026, design/leveling-draft.md). Your Hits grow with every level, so waiting
+// had become most of the time a level took (sim/leveling.js).
+function restSpeed(level) {
+  return 1 + Math.max(0, (level || 1) - 40) / 20;
+}
 // 100 since the Last Door (design/last-door-draft.md, half A). It's the last.
 const LEVEL_CAP = 100;
 
@@ -355,7 +362,7 @@ module.exports = {
   UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
-  fleeChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, LEVEL_CAP, coinsFor,
+  fleeChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, restSpeed, LEVEL_CAP, coinsFor,
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,

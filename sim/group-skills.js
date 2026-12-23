@@ -289,7 +289,7 @@ function fightOnce(team, foes, without) {
   team.forEach((p, i) => { for (let k = 0; k < ms.length; k++) combat.engage(p.player, ms[(i + k) % ms.length], /duo|trio/.test(foes[0]) || (NAMED && ms[0].flags.includes('aggressive')) ? 1 : 2); });
   for (const p of team) p.player.fight.roundIn = 4;
   let rounds = 0;
-  while (rounds++ < 200 && ms.some((m) => combat.monsters.has(m)) && team.some((p) => p.player.fight)) {
+  while (rounds++ < 2000 && ms.some((m) => combat.monsters.has(m)) && team.some((p) => p.player.fight)) {
     for (const p of team) play(p, team);
     combat.tick(4);
     if (NAMED && BACK) { // the fallen walk back in, three rounds later, as hurt as they woke
@@ -425,7 +425,7 @@ if (VISIT) {
           for (const p of team) refresh(p);
           for (const p of team) { p.ch.room = room; combat.onEnter(p.player); }
           let rounds = 0;
-          while (rounds++ < 300 && foes().length && team.some((p) => p.ch.room === room)) {
+          while (rounds++ < 3000 && foes().length && team.some((p) => p.ch.room === room)) {
             for (const p of team) {
               if (p.ch.room !== room) continue;
               p.player.lastCommand = Infinity;
