@@ -27,6 +27,8 @@ const UNIQUE = [
   'keep/vigmars-gate-key',
   'last-door/first-singers-mace', 'last-door/hammer-from-the-songs', 'last-door/matejs-lucky-pick', 'last-door/skippers-ring', 'last-door/stewards-staff', 'last-door/zofkas-shawl',
   'near-tundra/ivory-charm', 'near-tundra/spirit-post-charm',
+  'north-pass/dragonscale-breastplate', 'north-pass/dragonscale-coat', 'north-pass/dragonscale-jerkin', 'north-pass/frost-white-robe', 'north-pass/hatchlings-tooth',
+  'north-pass/icicle-staff', 'north-pass/road-ring', 'north-pass/shed-claw', 'north-pass/white-bow', 'north-pass/winters-edge',
   'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',
   'old-mines/engineers-gloves', 'old-mines/foremans-ring', 'old-mines/war-cleaver',
   'rampart/breakers-maul', 'rampart/grandmothers-ring', 'rampart/oskels-rag', 'rampart/skarns-knife',
@@ -58,7 +60,7 @@ function world(dataDir = tempDir()) {
   return { ...made, inv, fumbles, join, dataDir };
 }
 
-test('the 44 named items are unique, and nothing else is', () => {
+test('the named items are unique, and nothing else is', () => {
   const t = world().inv.templates;
   assert.deepEqual(Object.keys(t).filter((id) => t[id].unique).sort(), UNIQUE);
 });

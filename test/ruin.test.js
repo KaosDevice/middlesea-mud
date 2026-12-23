@@ -76,7 +76,7 @@ test('who is where, for one and for four', () => {
     for (const r of ['the-slip', 'loading-port', 'chart-room']) want[`${r} sentry`] = n;
     for (const r of ['trodden-yard', 'snow-bunks', 'boat-shed', 'cable-tier', 'crews-berth', 'main-deck', 'forecastle']) want[`${r} sailor`] = n;
     assert.deepEqual(count, want);
-    const pct = n === 1 ? [0.45, 0.6, 0.35, 0.3] : [2.6, 3.4, 2, 1.8];
+    const pct = n === 1 ? [0.34, 0.46, 0.31, 0.27] : [2.47, 2.75, 1.89, 1.6];
     assert.deepEqual(['slave-master', 'walrus', 'gunner', 'captain'].map((id) => w.one(id).maxHits), [624, 624, 636, 648].map((h, i) => Math.round(h * pct[i])));
     assert.deepEqual([w.one('mate').level, w.one('mate').kind], n === 1 ? [38, 'ordinary'] : [44, 'tough']);
   }

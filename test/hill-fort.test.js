@@ -61,7 +61,7 @@ test('one of the slope\'s visitors goes in: who is where, for one and for four',
       'guardroom a hired guard': n, 'upper-yard a hired guard': n, 'dog-pens a sled dog': n, 'wall-walk a lookout': n,
       'lower-yard a robber': n, 'sledge-shed a robber': n, 'bunk-hall a robber': n,
     });
-    assert.deepEqual(['tovik', 'yeva', 'grell'].map((id) => w.one(id).maxHits), n === 1 ? [151, 101, 157] : [924, 672, 1044]);
+    assert.deepEqual(['tovik', 'yeva', 'grell'].map((id) => w.one(id).maxHits), n === 1 ? [134, 84, 139] : [790, 571, 887]);
   }
 });
 

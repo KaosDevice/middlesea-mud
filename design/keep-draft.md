@@ -138,21 +138,63 @@ be hit. Mugg is weak to fire, like the tundra trolls.
 
 | Boss | | 1 player | 2 players | 3 players | 4 players |
 | --- | --- | --- | --- | --- | --- |
-| **Mugg** (73) | Hits | 50% | 110% | 190% | 290% |
-| | Damage | 55% | 75% | 80% | 80% |
-| **Drosa** (74) | Hits | 40% | 85% | 145% | 230% |
-| | Damage | 60% | 90% | 100% | 100% |
-| **Radko** (74) | Hits | 30% | 60% | 105% | 175% |
-| | Damage | 80% | 120% | 120% | 120% |
-| **Asta** (75) | Hits | 35% | 85% | 145% | 230% |
-| | Damage | 60% | 90% | 100% | 100% |
-| **Vigmar** (75) | Hits | 45% | 105% | 170% | 290% |
-| | Damage | 60% | 90% | 100% | 110% |
+| **Mugg** (73) | Hits | 43% | 97% | 148% | 286% |
+| | Damage | 80% | 120% | 160% | 160% |
+| **Drosa** (74) | Hits | 35% | 76% | 131% | 252% |
+| | Damage | 85% | 130% | 160% | 160% |
+| **Radko** (74) | Hits | 28% | 58% | 131% | 252% |
+| | Damage | 95% | 150% | 160% | 160% |
+| **Asta** (75) | Hits | 31% | 80% | 112% | 225% |
+| | Damage | 85% | 115% | 160% | 160% |
+| **Vigmar** (75) | Hits | 45% | 105% | 155% | 305% |
+| | Damage | 85% | 115% | 155% | 160% |
 
 100% is an ordinary named monster of that level: 924 Hits at 73, 936 at 74,
 948 at 75. Mugg is slow work, and Radko is short and dangerous.
 
-### One fight at a time
+### How often players win now (changed 22 December 2026)
+
+The user found the old results too easy ("that's not great") and agreed to these
+targets: a miniboss should be won 80-90% of the time and a last boss 65-75%, on a
+first try. The table above has the new numbers: harder blows, and not many more
+Hits. Whole visits then came out very hard without a priest, so the user had the
+minibosses here eased to about 90%, with fewer Hits. If you fall or flee, you can't go back in until that fight is over
+("shuts:"), or the dead would just keep walking back.
+
+600 fights for each team (two runs of 300), in plain gear, starting fresh
+(`sim/group-skills.js --boss`). For groups, the worst and best team tried.
+
+| Boss | Alone | 2-4, with a priest | 2-4, without |
+| --- | --- | --- | --- |
+| Mugg | 82-97% | 88-98% | 69-95% |
+| Drosa | 86-95% | 86-95% | 74-97% |
+| Radko | 83-98% | 86-96% | 76-100% |
+| Asta | 84-94% | 84-96% | 76-98% |
+| Vigmar | 37-87% | 70-94% | 49-84% |
+
+**Whole visits now**, 150 for each team, measured as described further down:
+
+| Team | Finish | With no deaths | Deaths a visit | Minutes |
+| --- | --- | --- | --- | --- |
+| Warrior | 86% | 43% | 1.0 | 82 |
+| Holy warrior | 63% | 23% | 1.7 | 76 |
+| Priest | 91% | 63% | 0.6 | 32 |
+| Rogue | 93% | 50% | 0.7 | 63 |
+| Scout | 53% | 5% | 2.1 | 103 |
+| Mage | 53% | 15% | 1.9 | 101 |
+| Warrior, priest | 95% | 38% | 1.5 | 44 |
+| Rogue, priest | 99% | 36% | 1.3 | 33 |
+| Warrior, mage | 45% | 2% | 5.1 | 104 |
+| Scout, mage | 52% | 3% | 4.7 | 108 |
+| Warrior, mage, priest | 80% | 12% | 4.9 | 75 |
+| Holy warrior, scout, rogue | 65% | 0% | 7.6 | 112 |
+| Warrior, mage, scout | 21% | 0% | 9.1 | 119 |
+| Warrior, rogue, mage, priest | 84% | 3% | 6.4 | 76 |
+| Holy warrior, rogue, scout, mage | 32% | 0% | 12.0 | 116 |
+
+"Finish" gives up after three deaths for each player. Real players can carry on.
+
+### One fight at a time (before that change)
 
 Played on the game's own fighting code, everyone level 75 in plain gear and
 starting fresh. 1,000 fights for each number (two runs of 500). Mugg's weakness
@@ -174,7 +216,7 @@ to fire wasn't counted here, so mages will do a little better against him.
 | Asta | 96% to 100% | 98% to 100% | 100% |
 | Vigmar | 77% to 100% | 94% to 100% | 97% to 100% |
 
-### Whole visits
+### Whole visits (before that change)
 
 Measured on a rough copy of the map above, before building: 400 visits for each
 team (two runs of 200). Another 400 on the real rooms came out the same, give

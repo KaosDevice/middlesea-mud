@@ -123,21 +123,62 @@ levels 47 to 49. Sentries attack on sight; sailors wait to be hit.
 
 | Boss | | 1 player | 2 players | 3 players | 4 players |
 | --- | --- | --- | --- | --- | --- |
-| **Skorvug Dhazh** (48) | Hits | 45% | 100% | 175% | 260% |
-| | Damage | 70% | 100% | 100% | 100% |
-| **Bolzhug** (48) | Hits | 60% | 130% | 220% | 340% |
-| | Damage | 55% | 75% | 80% | 80% |
-| **Ghezhk** (49) | Hits | 35% | 75% | 130% | 200% |
-| | Damage | 80% | 120% | 120% | 120% |
-| **Captain Krazhul** (50) | Hits | 30% | 70% | 120% | 180% |
-| | Damage | 55% | 85% | 100% | 100% |
+| **Skorvug Dhazh** (48) | Hits | 34% | 81% | 138% | 247% |
+| | Damage | 85% | 120% | 130% | 130% |
+| **Bolzhug** (48) | Hits | 46% | 99% | 173% | 275% |
+| | Damage | 70% | 105% | 110% | 120% |
+| **Ghezhk** (49) | Hits | 31% | 66% | 110% | 189% |
+| | Damage | 85% | 125% | 145% | 160% |
+| **Captain Krazhul** (50) | Hits | 27% | 65% | 110% | 160% |
+| | Damage | 75% | 125% | 130% | 135% |
 | **Dhorg Krazhul** | Level | 38 | 40 | 44 | 44, tough |
 
 100% is an ordinary named monster of that level: 624 Hits at 48, 636 at 49,
 648 at 50. Bolzhug is slow work and Ghezhk is short and dangerous. The
 Krazhuls fight together.
 
-### One fight at a time
+### How often players win now (changed 22 December 2026)
+
+The user found the old results too easy ("that's not great") and agreed to these
+targets: a miniboss should be won 80-90% of the time and a last boss 65-75%, on a
+first try. The table above has the new numbers: harder blows, and not many more
+Hits. Whole visits then came out very hard without a priest, so the user had the
+minibosses here eased to about 90%, with fewer Hits. Dhorg has 90% of his Hits, and 135%, 145%, 130% and 135% of his damage. If you fall or flee, you can't go back in until that fight is over
+("shuts:"), or the dead would just keep walking back.
+
+600 fights for each team (two runs of 300), in plain gear, starting fresh
+(`sim/group-skills.js --boss`). For groups, the worst and best team tried.
+
+| Boss | Alone | 2-4, with a priest | 2-4, without |
+| --- | --- | --- | --- |
+| Skorvug | 78-98% | 94-95% | 81-96% |
+| Bolzhug | 81-100% | 97-98% | 76-97% |
+| Ghezhk | 80-97% | 90-95% | 86-99% |
+| The Krazhuls | 30-97% | 76-82% | 49-78% |
+
+**Whole visits now**, 150 for each team, measured as described further down:
+
+| Team | Finish | With no deaths | Deaths a visit | Minutes |
+| --- | --- | --- | --- | --- |
+| Warrior | 89% | 59% | 0.7 | 59 |
+| Holy warrior | 70% | 20% | 1.6 | 60 |
+| Priest | 93% | 89% | 0.2 | 22 |
+| Rogue | 79% | 33% | 1.3 | 66 |
+| Scout | 87% | 35% | 1.1 | 58 |
+| Mage | 73% | 12% | 1.7 | 71 |
+| Warrior, priest | 97% | 25% | 2.0 | 30 |
+| Rogue, priest | 99% | 38% | 1.5 | 27 |
+| Warrior, mage | 54% | 1% | 4.9 | 81 |
+| Scout, mage | 71% | 1% | 4.4 | 78 |
+| Warrior, mage, priest | 97% | 11% | 3.4 | 42 |
+| Holy warrior, scout, rogue | 85% | 0% | 5.9 | 77 |
+| Warrior, mage, scout | 67% | 0% | 7.4 | 86 |
+| Warrior, rogue, mage, priest | 96% | 5% | 5.4 | 46 |
+| Holy warrior, rogue, scout, mage | 68% | 0% | 10.5 | 86 |
+
+"Finish" gives up after three deaths for each player. Real players can carry on.
+
+### One fight at a time (before that change)
 
 Played on the game's own fighting code, everyone level 50 in plain gear and
 starting fresh. 2,000 fights for each number (two runs of 1,000).
@@ -156,7 +197,7 @@ starting fresh. 2,000 fights for each number (two runs of 1,000).
 | Ghezhk | 80% to 97% | 92% to 98% | 97% to 99% |
 | The Krazhuls | 79% to 100% | 82% to 97% | 93% to 98% |
 
-### Whole visits
+### Whole visits (before that change)
 
 Measured on a rough copy of the map above, before building: 400 visits for
 each team (two runs of 200). Another 400 on the real rooms came out the same,

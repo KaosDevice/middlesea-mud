@@ -459,7 +459,10 @@ class Inventory {
   // can only be looted by its owner.
   getFromCorpse(player, what, from) {
     const ch = player.character;
-    if (!/^corpse/.test(from.trim().toLowerCase())) return player.send(`You can only take things from a corpse.`);
+    // (or from what one that gave up has left: "loot heap")
+    const word = from.trim().toLowerCase();
+    const hoard = (this.game.combat.corpses.get(ch.room) || []).some((c) => c.hoard && c.name.toLowerCase().split(' ').includes(word));
+    if (!/^corpse/.test(word) && !hoard) return player.send(`You can only take things from a corpse.`);
     const death = this.game.death;
     const own = death.ownCorpsesHere(player)[0] || null;
     const corpses = this.game.combat.corpses.get(ch.room) || [];

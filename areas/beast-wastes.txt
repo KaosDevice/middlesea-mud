@@ -204,11 +204,11 @@ room: frozen-flats
 name: The Frozen Flats
 light: sunlit
 terrain: wild
-exits: south=goat-track, east=black-ice
+exits: south=goat-track, east=black-ice, west=north-pass/cracked-edge
 description:
   Flat white land, cracked like old paint, under a huge empty sky. The
   wind never stops. Nothing grows here, and nothing seems to live here
-  either.
+  either. Goat tracks climb to the west, to a broken edge of green stone.
 
 room: black-ice
 name: The Black Ice

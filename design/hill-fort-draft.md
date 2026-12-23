@@ -134,17 +134,56 @@ above, levels 22 to 24, fighting together.
 
 | Boss | 1 player | 2 players | 3 players | 4 players |
 | --- | --- | --- | --- | --- |
-| **Tovik** (24) Hits | 45% | 100% | 175% | 275% |
-| Tovik's damage | 70% | 100% | 100% | 100% |
-| **Yeva** (24) Hits | 30% | 60% | 130% | 200% |
-| Yeva's damage | 60% | 100% | 100% | 100% |
+| **Tovik** (24) Hits | 40% | 85% | 150% | 235% |
+| Tovik's damage | 85% | 120% | 128% | 135% |
+| **Yeva** (24) Hits | 25% | 50% | 110% | 170% |
+| Yeva's damage | 70% | 130% | 120% | 110% |
 | Yeva's bear | level 18 | level 22 | level 24 | level 24, tough |
-| **Grell** (25) Hits | 45% | 100% | 170% | 300% |
-| Grell's damage | 70% | 90% | 100% | 100% |
+| **Grell** (25) Hits | 40% | 85% | 163% | 255% |
+| Grell's damage | 90% | 120% | 120% | 130% |
 
 100% is an ordinary named monster of that level: 336 Hits at 24, 348 at 25.
 
-### How often players win
+### How often players win now (changed 22 December 2026)
+
+The user found the old results too easy ("that's not great") and agreed to these
+targets: a miniboss should be won 80-90% of the time and a last boss 65-75%, on a
+first try. The table above has the new numbers: harder blows, and not many more
+Hits. Yeva's bear has 85% of its Hits and her share of the damage. If you fall or flee, you can't go back in until that fight is over
+("shuts:"), or the dead would just keep walking back.
+
+600 fights for each team (two runs of 300), in plain gear, starting fresh
+(`sim/group-skills.js --boss`). For groups, the worst and best team tried.
+
+| Boss | Alone | 2-4, with a priest | 2-4, without |
+| --- | --- | --- | --- |
+| Tovik | 75-87% | 84-91% | 70-93% |
+| Yeva and bear | 66-93% | 85-94% | 71-97% |
+| Grell | 51-73% | 71-88% | 52-85% |
+
+**Whole visits now**, 150 for each team, measured as described further down:
+
+| Team | Finish | With no deaths | Deaths a visit | Minutes |
+| --- | --- | --- | --- | --- |
+| Warrior | 87% | 47% | 0.9 | 22 |
+| Holy warrior | 81% | 40% | 1.1 | 21 |
+| Priest | 83% | 46% | 1.0 | 15 |
+| Rogue | 92% | 49% | 0.8 | 23 |
+| Scout | 76% | 35% | 1.3 | 23 |
+| Mage | 71% | 23% | 1.5 | 22 |
+| Warrior, priest | 92% | 21% | 2.3 | 17 |
+| Rogue, priest | 99% | 48% | 1.1 | 14 |
+| Warrior, mage | 56% | 3% | 4.6 | 27 |
+| Scout, mage | 87% | 8% | 3.0 | 22 |
+| Warrior, mage, priest | 90% | 11% | 3.9 | 21 |
+| Holy warrior, scout, rogue | 96% | 0% | 4.3 | 25 |
+| Warrior, mage, scout | 81% | 0% | 6.2 | 27 |
+| Warrior, rogue, mage, priest | 93% | 7% | 4.8 | 22 |
+| Holy warrior, rogue, scout, mage | 83% | 1% | 8.3 | 28 |
+
+"Finish" gives up after three deaths for each player. Real players can carry on.
+
+### How often players win (before that change)
 
 Played on the game's own fighting code, everyone level 25 in plain good
 gear, starting each fight fresh. 2,000 fights for each number (two runs of
@@ -172,7 +211,7 @@ gear, starting each fight fresh. 2,000 fights for each number (two runs of
 - A level 20 character alone beats Grell 0 to 3% of the time. A level 30
   one, 98 to 100%.
 
-### Whole visits, from gate to hall
+### Whole visits, from gate to hall (before that change)
 
 Measured after building, with 400 visits for each team (two runs of 200).
 Everyone is level 25 in plain good gear and fights in every room that has

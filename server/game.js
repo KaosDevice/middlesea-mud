@@ -917,7 +917,7 @@ class Game {
       if (blocked) return player.send(blocked);
       // The lighthouse's door: barred, or forced and claimed.
       if (this.lighthouse.enter(player, dir)) return undefined;
-      const inTheWay = this.dungeons.barred(player, dir);
+      const inTheWay = this.passShut(player, dir) || this.dungeons.barred(player, dir);
       if (inTheWay) return player.send(inTheWay);
       // A dungeon's way in: who goes, or why not.
       if (this.dungeons.enter(player, dir, words)) return undefined;
@@ -926,6 +926,16 @@ class Game {
     this.stealth.reveal(player, 'You step out of hiding.');
     this.zone.beforeMove(player, from, this.rooms[from].exits[dir]);
     return this.moveTo(player, dir, `${player.character.name} ${leavesWord(dir)}.`);
+  }
+
+  // A way only for those of a level ("pass:", the north pass): what turns
+  // this player back, or null. The same for a fight they're out of
+  // ("shuts:", the dragon). GMs always get through.
+  passShut(player, dir) {
+    const { pass } = this.rooms[player.character.room];
+    if (player.account && player.account.gm) return null;
+    if (!pass || pass.dir !== dir) return this.combat.shutOut(player, dir);
+    return (player.character.level || 1) < pass.level ? `${pass.text} (Only those of level ${pass.level} get through here.)` : null;
   }
 
   // Move a player out of the room by an exit (or straight to a room), with

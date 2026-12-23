@@ -161,7 +161,7 @@ class Skills {
     if (skill.timing === 'free') return this.free(player, f, id);
     if (id === 'quick-shot' && f.quickUsed) return player.send('You have already used Quick shot in this fight.');
     if (id === 'pinning-shot' && f.pinUsed) return player.send('You have already used Pinning shot in this fight.');
-    if (id === 'second-wind' && this.unhurt(player)) return player.send('You aren\'t hurt.');
+    if (id === 'second-wind' && this.unhurt(player)) return player.send(this.noNeed(player));
     if (id === 'vanish' && f.opening) return player.send('You are already out of sight. Strike!');
     if (id === 'hamstring' && f.target && this.hamTried(player, f.target)) return player.send(`You have already tried to hamstring ${the(f.target.name)}.`);
     if ((id === 'ward' || id === 'sanctuary') && friend && !combat.inFight(friend)) return player.send(`${friend.character.name} isn't fighting anyone.`);
@@ -227,7 +227,7 @@ class Skills {
     if (!isReady(friend.character)) return player.send(`You can't cast ${skill.name} on ${friend.character.name} yet.`);
     if (combat.inFight(player)) return this.ready(player, player.fight, id, null, false, friend);
     if (id === 'mend') {
-      if (this.unhurt(friend)) return player.send(`${friend.character.name} isn't hurt.`);
+      if (this.unhurt(friend)) return player.send(this.noNeed(friend, friend.character.name));
       if (combat.inFight(friend)) {
         if (combat.now < (player.mendAgain || 0)) return player.send('You are still gathering yourself after the last Mend. (One a round, on someone who is fighting.)');
         player.mendAgain = combat.now + combat.roundLength(friend);
@@ -342,7 +342,7 @@ class Skills {
     if (friend === player) return player.send('You already bear your own wounds.');
     const fch = friend.character;
     if (!isReady(fch)) return player.send(`You can't cast ${skill.name} on ${fch.name} yet.`);
-    if (this.unhurt(friend)) return player.send(`${fch.name} isn't hurt.`);
+    if (this.unhurt(friend)) return player.send(this.noNeed(friend, fch.name));
     if (player.fight && player.fight.stunned) return player.send('You have no time for that this round. Wait for the next one.');
     if (combat.now < (player.bearAgain || 0)) return player.send('You can only bear one wound a round.');
     if (ch.hits <= 1) return player.send('You are too badly hurt to bear anyone else\'s wounds.');
@@ -350,7 +350,7 @@ class Skills {
     this.pay(ch, skill);
     player.bearAgain = combat.now + combat.roundLength(player);
     if (!this.misfired(player, skill)) {
-      const taken = Math.min(R.BEAR.most, pools(fch).hits - fch.hits, 2 * (ch.hits - 1));
+      const taken = Math.min(R.BEAR.most, this.mostHits(friend) - fch.hits, 2 * (ch.hits - 1));
       const lost = Math.ceil(taken / 2);
       fch.hits += taken;
       ch.hits -= lost;
@@ -609,7 +609,7 @@ class Skills {
     const r = player.effects.renew;
     const ch = player.character;
     const before = ch.hits;
-    ch.hits = Math.min(pools(ch).hits, ch.hits + r.heal);
+    ch.hits = Math.max(ch.hits, Math.min(this.mostHits(player), ch.hits + r.heal));
     const healed = ch.hits - before;
     if (player.fight && ch.hits > 0) player.fight.atZero = false;
     if (healed > 0) {
@@ -624,7 +624,21 @@ class Skills {
   }
 
   unhurt(player) {
-    return player.character.hits >= pools(player.character).hits;
+    return player.character.hits >= this.mostHits(player);
+  }
+
+  // The most Hits healing can bring someone to: all of them, unless frostbite
+  // has set in during this fight (design/dragon-draft.md, section 5).
+  mostHits(player) {
+    const full = pools(player.character).hits;
+    const bitten = (player.fight && player.fight.bitten) || 0;
+    return bitten ? Math.max(1, Math.floor((full * (100 - bitten)) / 100)) : full;
+  }
+
+  // Why healing would do nothing for them.
+  noNeed(player, who) {
+    if (player.character.hits < pools(player.character).hits) return `${who ? `${who} is` : 'You are'} frostbitten, and can't be healed any higher until this fight ends.`;
+    return who ? `${who} isn't hurt.` : 'You aren\'t hurt.';
   }
 
   // Still in the world, and in the same room?
@@ -830,9 +844,8 @@ class Skills {
   heal(player, by = player.character) {
     const ch = player.character;
     const s = R.spellAtLevel(4, 8, by.level || 1);
-    const max = pools(ch).hits;
     const before = ch.hits;
-    ch.hits = Math.min(max, ch.hits + this.rng.range(s.min, s.max) + R.statBonus(effectiveStats(by).spi));
+    ch.hits = Math.max(before, Math.min(this.mostHits(player), before + this.rng.range(s.min, s.max) + R.statBonus(effectiveStats(by).spi)));
     if (player.fight && ch.hits > 0) player.fight.atZero = false;
     return ch.hits - before;
   }
@@ -891,7 +904,7 @@ class Skills {
         f.windUsed = true;
         const max = pools(ch).hits;
         const before = ch.hits;
-        ch.hits = Math.min(max, ch.hits + Math.floor(max * R.SECOND_WIND));
+        ch.hits = Math.max(before, Math.min(this.mostHits(player), before + Math.floor(max * R.SECOND_WIND)));
         f.atZero = false;
         const got = ch.hits - before;
         player.send(`You catch your breath and set your teeth. (Second wind: ${got} Hit${got === 1 ? '' : 's'} back.)`);

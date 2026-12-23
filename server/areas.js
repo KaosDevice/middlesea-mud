@@ -31,7 +31,11 @@
 //                                                  server/lighthouse.js, design/lighthouse-draft.md)
 //   dungeon: in | level 23 | <name>               (optional: that exit leads into a dungeon for one to
 //                                                  four players, called e.g. "the hill fort";
-//                                                  server/dungeon.js, design/hill-fort-draft.md)
+//                                                  server/dungeon.js, design/hill-fort-draft.md).
+//                                                  "| up to 10" at the end lets that many in
+//   pass: east | level 100 | <words>              (optional: only players of that level or more get
+//                                                  through that exit; the words are what the others
+//                                                  see; design/dragon-draft.md)
 //   each: <monster>, <monster> | levels 22-24     (optional, rooms inside a dungeon: one of these for
 //                                                  each player who went in, fighting together)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
@@ -97,6 +101,20 @@
 //   hits: <number>                               (optional; its Hits, instead of what its level and
 //                                                  kind give; design/last-door-draft.md, section 5)
 //   dies: <words>                                 (optional; what the room sees after it dies, or gives up)
+//   breathes: every 4 rounds | 50% | <words>      (optional; every that many rounds of a fight, its
+//                                                  breath hits each player it fights, for that share
+//                                                  of a full-strength blow, or half of that on a
+//                                                  Health roll; design/dragon-draft.md. With
+//                                                  "| frostbite 15% |" before the words, each breath
+//                                                  also takes that share of your full Hits off the
+//                                                  most you can be healed to, until the fight ends)
+//   shuts: <words>                                (optional; if you fall or flee while others fight it on,
+//                                                  you can't walk back in to it until that fight is over)
+//   hoard: <name>                                 (optional, with the flag "yields"; what it leaves you to
+//                                                  take from, instead of a corpse)
+//   gives: <item> = <class>/<class>, <item>       (optional, with "hoard:"; everyone who fought it gets one
+//                                                  they don't have yet, first those for their class;
+//                                                  no "=" means any class)
 //   rival: <monster> | <words>                    (optional; while that monster is dead, this one
 //                                                  has a quarter fewer Hits, and looking at it
 //                                                  adds the words; design/border-draft.md)
@@ -105,7 +123,8 @@
 //   fits: hits 45% 100% 175% 275% | damage 70% 100% 100% 100% | levels 18 22 24 24 | kinds ordinary
 //         ordinary ordinary tough                 (optional, with "lair:"; what it is for one, two, three
 //                                                  and four players; any of the four parts may be left
-//                                                  out; what it pays follows its hits)
+//                                                  out; what it pays follows its hits). In a
+//                                                  dungeon for up to 10, ten values in each part
 //   bars: north | <words>                         (optional, with "lair:"; nobody walks or flees that way
 //                                                  while it stands, unless hidden; the words say why)
 //   mastercrafted: sure                           (optional; it always drops a mastercrafted item
@@ -245,7 +264,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, writing: null, questDone: [], trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null, door: null, dungeon: null, each: null,
+        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null, door: null, pass: null, dungeon: null, each: null,
       };
       rooms.push(room);
       monster = null;
@@ -374,7 +393,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, dies: null, rival: null, lair: null, fits: null, bars: null, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, shuts: null, hoard: null, gives: [], dies: null, rival: null, lair: null, fits: null, bars: null, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -407,7 +426,7 @@ function parseArea(text, file) {
         }
         case 'fits': {
           const fits = readFits(value);
-          if (!fits) err(n, 'Write fits with four values in each part, for one to four players: "fits: hits 45% 100% 175% 275% | damage 70% 100% 100% 100% | levels 18 22 24 24 | kinds ordinary ordinary ordinary tough".');
+          if (!fits) err(n, 'Write fits with four values in each part, for one to four players (or ten, in a dungeon for up to 10): "fits: hits 45% 100% 175% 275% | damage 70% 100% 100% 100% | levels 18 22 24 24 | kinds ordinary ordinary ordinary tough".');
           else monster.fits = { ...fits, line: n };
           break;
         }
@@ -485,6 +504,7 @@ function parseArea(text, file) {
         case 'greets': monster.greets = value; break;
         case 'joins': monster.joins = value; break;
         case 'dies': monster.dies = value; break;
+        case 'shuts': monster.shuts = value; break;
         case 'rival': {
           const rv = /^([a-z0-9/-]+)\s*\|\s*(\S.*)$/.exec(value);
           if (!rv) err(n, 'Rival must be a monster, then what shows on this one while it is dead: "rival: yaghra | His guards have gone."');
@@ -497,6 +517,26 @@ function parseArea(text, file) {
           else monster.wails = Number(wl[1]);
           break;
         }
+        case 'breathes': {
+          const br = /^every\s+(\d+)\s+rounds?\s*\|\s*(\d+)%\s*\|(?:\s*frostbite\s+(\d+)%\s*\|)?\s*(\S.*)$/.exec(value);
+          if (!br || Number(br[1]) < 1 || Number(br[2]) < 1) err(n, 'Write "breathes: every 4 rounds | 50% | Frost rolls over you."');
+          else monster.breathes = { every: Number(br[1]), pct: Number(br[2]), bite: Number(br[3] || 0), text: br[4] };
+          break;
+        }
+        case 'hoard':
+          if (!value) err(n, 'Hoard must be a name, like "hoard: the heap of old gold".');
+          else monster.hoard = value;
+          monster.hoardLine = n;
+          break;
+        case 'gives':
+          for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
+            const g = /^(\S+)(?:\s*=\s*(.+))?$/.exec(part);
+            const classes = g && g[2] ? g[2].split('/').map((c) => c.trim()) : null;
+            const wrong = classes && classes.find((c) => !CLASS_IDS.includes(c));
+            if (!g || wrong !== null && wrong !== undefined) { err(n, `Can't read gives "${part}". Write it like "old-sword = warrior/holy warrior, old-ring".`); continue; }
+            monster.gives.push({ item: g[1], classes, line: n });
+          }
+          break;
         case 'mastercrafted':
           if (value !== 'sure') err(n, 'Write "mastercrafted: sure" (it always drops a mastercrafted item of its tier).');
           else monster.sureMastercrafted = true;
@@ -682,9 +722,9 @@ function parseArea(text, file) {
       }
       case 'dungeon': {
         // "dungeon: in | level 23 | the hill fort" (design/hill-fort-draft.md).
-        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*(.+)$/.exec(value);
-        if (!d || !DIRECTIONS.includes(d[1])) err(n, 'Write a dungeon like "dungeon: in | level 23 | the hill fort".');
-        else room.dungeon = { dir: d[1], level: Number(d[2]), name: d[3], line: n };
+        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*([^|]+?)(?:\s*\|\s*up to (\d+))?$/.exec(value);
+        if (!d || !DIRECTIONS.includes(d[1]) || (d[4] && Number(d[4]) < 1)) err(n, 'Write a dungeon like "dungeon: in | level 23 | the hill fort" (and "| up to 10", for more than four players).');
+        else room.dungeon = { dir: d[1], level: Number(d[2]), name: d[3], ...(d[4] ? { most: Number(d[4]) } : {}), line: n };
         break;
       }
       case 'each': {
@@ -693,6 +733,12 @@ function parseArea(text, file) {
         if (!kinds.length) err(n, 'Write each like "each: robber, lookout | levels 22-24".');
         else if (Number(e[2]) < 1 || Number(e[3]) > LEVEL_CAP || Number(e[2]) > Number(e[3])) err(n, `Levels must run low to high, from 1 to ${LEVEL_CAP}, like "levels 22-24".`);
         else room.each = { monsters: kinds, min: Number(e[2]), max: Number(e[3]), line: n };
+        break;
+      }
+      case 'pass': {
+        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*(\S.*)$/.exec(value);
+        if (!d || !DIRECTIONS.includes(d[1])) err(n, 'Write a pass like "pass: east | level 100 | The wind turns you back."');
+        else room.pass = { dir: d[1], level: Number(d[2]), text: d[3], line: n };
         break;
       }
       case 'door': {
@@ -857,7 +903,8 @@ function buildWorld(files, startRoom) {
         search: r.search,
         wanders: null, // resolved below, once monsters are known: { monsters, min, max }
         door: null, // resolved below: { dir, level, look, adventures }
-        dungeon: null, // resolved below: { dir, level, name }
+        pass: null, // resolved below: { dir, level, text }
+        dungeon: null, // resolved below: { dir, level, name, most }
         each: null, // resolved below: { monsters, min, max }
         trainer: r.trainer,
         floor: [], // filled in below, once items are known
@@ -976,11 +1023,20 @@ function buildWorld(files, startRoom) {
         if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: l.line, msg: `Monster "${m.id}" drops "${l.item}", which isn't an item.` });
         else loot.push({ item: full, chance: l.chance });
       }
+      const gives = [];
+      for (const g of m.gives) {
+        const full = g.item.includes('/') ? g.item : `${p.area.id}/${g.item}`;
+        if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: g.line, msg: `Monster "${m.id}" gives "${g.item}", which isn't an item.` });
+        else if (!items[full].unique) errors.push({ file: areaFiles.get(p.area.id), line: g.line, msg: `Monster "${m.id}" gives "${g.item}", which must be "unique: yes" (one for each player).` });
+        else gives.push({ item: full, classes: g.classes });
+      }
+      if (m.hoard && !m.flags.includes('yields')) errors.push({ file: areaFiles.get(p.area.id), line: m.hoardLine, msg: `Monster "${m.id}" has "hoard:", so it needs the flag "yields".` });
+      if (gives.length && !m.hoard) errors.push({ file: areaFiles.get(p.area.id), line: m.gives[0].line, msg: `Monster "${m.id}" has "gives:", so it needs "hoard:" too.` });
       monsters[id] = {
         id, area: p.area.id, name: m.name, level: m.level, hits: m.hits, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         patrol: null, // resolved below: { rooms, every }
         lair: null, fits: null, bars: null, // resolved below: a room id; { hits, damage, levels, kinds }
-        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
+        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, shuts: m.shuts, hoard: m.hoard, gives, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -1107,12 +1163,15 @@ function buildWorld(files, startRoom) {
 }
 
 // "fits:" for a dungeon's monster: { hits, damage, levels, kinds }, each four
-// values for one to four players, or null if it can't be read.
+// values for one to four players (or as many as its dungeon takes, checked in
+// resolveDungeons), or null if it can't be read.
 function readFits(value) {
   const fits = {};
+  let size = 0;
   for (const part of value.split('|')) {
     const [what, ...four] = part.trim().split(/\s+/);
-    if (four.length !== 4 || fits[what]) return null;
+    size = size || four.length;
+    if (four.length < 4 || four.length !== size || fits[what]) return null;
     if (what === 'kinds') {
       if (four.some((k) => !MONSTER_KINDS.includes(k))) return null;
       fits.kinds = four;
@@ -1132,13 +1191,14 @@ function readFits(value) {
 // way in or out, and nothing in it spawns as in the open world.
 function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles }) {
   const inside = new Set();
+  const mostIn = new Map(); // room inside -> how many players its dungeon takes
   const areas = parsed.filter((p) => p.area.id);
   const problem = (p, line, msg) => errors.push({ file: areaFiles.get(p.area.id), line, msg });
   const fullIn = (p) => (x) => (x.includes('/') ? x : `${p.area.id}/${x}`);
   for (const p of areas) {
     for (const r of p.rooms) {
       if (!r.dungeon) continue;
-      const { dir, level, name, line } = r.dungeon;
+      const { dir, level, name, most, line } = r.dungeon;
       const id = `${p.area.id}/${r.id}`;
       const room = rooms[id];
       if (!room.exits[dir]) { problem(p, line, `The dungeon in "${r.id}" is on the way ${dir}, but there is no exit that way.`); continue; }
@@ -1147,8 +1207,16 @@ function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles })
       const leak = Object.values(rooms).find((o) => !behind.has(o.id) && o.id !== id && Object.values(o.exits).some((to) => behind.has(to)))
         || Object.entries(room.exits).map(([d, to]) => (d !== dir && behind.has(to) ? rooms[to] : null)).find(Boolean);
       if (leak) { problem(p, line, `The dungeon in "${r.id}" must have no other way in or out, but "${leak.id}" is joined to it.`); continue; }
-      room.dungeon = { dir, level, name };
-      for (const b of behind) inside.add(b);
+      room.dungeon = { dir, level, name, ...(most ? { most } : {}) };
+      for (const b of behind) { inside.add(b); mostIn.set(b, most || 4); }
+    }
+    for (const r of p.rooms) {
+      if (!r.pass) continue;
+      const { dir, level, text, line } = r.pass;
+      const room = rooms[`${p.area.id}/${r.id}`];
+      if (!room.exits[dir]) problem(p, line, `The pass in "${r.id}" is on the way ${dir}, but there is no exit that way.`);
+      else if (level < 1 || level > LEVEL_CAP) problem(p, line, `A pass's level must be from 1 to ${LEVEL_CAP}.`);
+      else room.pass = { dir, level, text };
     }
   }
   for (const p of areas) {
@@ -1173,7 +1241,13 @@ function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles })
         else if (!rooms[t.lair].exits[m.bars.dir]) problem(p, m.bars.line, `Monster "${m.id}" bars the way ${m.bars.dir}, but there is no exit that way.`);
         else t.bars = { dir: m.bars.dir, text: m.bars.text };
       }
-      if (m.fits) { const { line, ...fits } = m.fits; t.fits = fits; }
+      if (m.fits) {
+        const { line, ...fits } = m.fits;
+        const want = mostIn.get(t.lair);
+        const wrong = want && Object.values(fits).find((v) => v.length !== want);
+        if (wrong) problem(p, line, `Monster "${m.id}" has ${wrong.length} values in "fits:", but its dungeon takes up to ${want}.`);
+        t.fits = fits;
+      }
       for (const s of m.spawns) if (inside.has(full(s.room))) problem(p, s.line, `Monster "${m.id}" spawns in "${s.room}", inside a dungeon. Use "lair:" there, or "each:" in the room.`);
     }
   }

@@ -253,7 +253,8 @@ kind: named
 attacks: weapon
 keywords: skorvug, dhazh, slave-master, master
 lair: holding-pens
-fits: hits 45% 100% 175% 260% | damage 70% 100% 100% 100%
+fits: hits 34% 81% 138% 247% | damage 85% 120% 130% 130%
+shuts: Skorvug Dhazh has put a bucket down in the way and is standing behind it. "Nagh," he says. "Not again."
 bars: north | Skorvug Dhazh shuts the gate to the hole and stands in front of it. "Hurgh! Crew only."
 greets: Skorvug Dhazh puts down a water bucket. "They get two meals a day from me," he says. "Ask anyone. You won't find that on the other ships."
 description:
@@ -268,7 +269,8 @@ kind: named
 flags: animal
 keywords: bolzhug, barrel, walrus
 lair: hauling-hole
-fits: hits 60% 130% 220% 340% | damage 55% 75% 80% 80%
+fits: hits 46% 99% 173% 275% | damage 70% 105% 110% 120%
+shuts: Bolzhug is throwing himself about on the ice, and there's no room to get past him.
 bars: up | Bolzhug rolls across the foot of the ramp and stays there.
 greets: Bolzhug heaves himself up out of the hole and bellows at you, blowing fish.
 description:
@@ -284,7 +286,8 @@ kind: named
 attacks: weapon
 keywords: ghezhk, gunner
 lair: gun-deck
-fits: hits 35% 75% 130% 200% | damage 80% 120% 120% 120%
+fits: hits 31% 66% 110% 189% | damage 85% 125% 145% 160%
+shuts: Ghezhk has rolled a cannon across the way in. "You've bled on my floor," says Ghezhk. "Stay out."
 bars: up | Ghezhk has a foot on the ladder and a rammer across it. "Nagh. You've walked on my floor in those boots," says Ghezhk. "You're not going up as well."
 greets: Ghezhk looks up from polishing a cannon. "If you've come from the captain, I want my money. If you haven't, get off my deck."
 description:
@@ -299,7 +302,8 @@ kind: named
 attacks: weapon
 keywords: krazhul, uzhda, captain
 lair: great-cabin
-fits: hits 30% 70% 120% 180% | damage 55% 85% 100% 100%
+fits: hits 27% 65% 110% 160% | damage 75% 125% 130% 135%
+shuts: The cabin door is held shut from inside. "I've heard what you had to say," says Captain Krazhul.
 loot: captains-call 50%
 mastercrafted: sure
 greets: Captain Krazhul looks you over from behind the table. "That's my cargo you've been walking past," she says. "If I go home without it they take the ship. Dhorg! Vashk!" Her brother gets up.
@@ -316,7 +320,7 @@ level: 48
 attacks: weapon
 keywords: dhorg, mate, brother
 lair: great-cabin
-fits: levels 38 40 44 44 | kinds ordinary ordinary ordinary tough
+fits: hits 90% 90% 90% 90% | damage 135% 145% 130% 135% | levels 38 40 44 44 | kinds ordinary ordinary ordinary tough
 description:
   The first mate, a big man with his sister's square face. He has sailed
   with her since they were children. He looks to see what she's going to

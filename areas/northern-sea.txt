@@ -20,12 +20,13 @@ room: sled-landing
 name: The Sled Landing
 light: sunlit
 terrain: wild
-exits: west=hunters-camp
+exits: west=hunters-camp, east=north-pass/lee-shore
 description:
   Flat ice below the last beach of the tundra. A red flag snaps on a pole
   frozen into the ice, and a second team of dogs waits beside it, ready to
   run back to the Sledge Camp. Smoke goes up from a camp to the west. A
-  third team stands apart, and its driver keeps his back to the north.
+  third team stands apart, and its driver keeps his back to the north. To
+  the east the shore goes on, close under the mountains.
 journey: tundra
 to: tribe-lands/sledge-camp
 description:

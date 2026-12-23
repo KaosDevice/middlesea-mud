@@ -287,7 +287,8 @@ kind: named
 weak: fire
 keywords: mugg, troll
 lair: dry-ditch
-fits: hits 50% 110% 190% 290% | damage 55% 75% 80% 80%
+fits: hits 43% 97% 148% 286% | damage 80% 120% 160% 160%
+shuts: Mugg puts an arm across the way. "You had a go," he says.
 bars: south | Mugg puts an arm across the bridge. "No goat, no bridge," he says.
 greets: A troll sits up under the bridge and counts you on his fingers. "None of you is a goat," says Mugg. He sounds let down.
 description:
@@ -303,7 +304,8 @@ kind: named
 attacks: weapon
 keywords: drosa, kalymnos, half-orc
 lair: practice-ground
-fits: hits 40% 85% 145% 230% | damage 60% 90% 100% 100%
+fits: hits 35% 76% 131% 252% | damage 85% 130% 160% 160%
+shuts: "You're out," says Drosa, without looking round. "Stay there and watch their feet."
 bars: up | Drosa steps in front of the stair and grounds her axe. "Nobody goes up who hasn't been past me."
 greets: Drosa of Kalymnos looks at how you're standing. "Feet," she says, and picks up her axe. "Never mind. Show me."
 description:
@@ -319,7 +321,8 @@ kind: named
 attacks: weapon
 keywords: radko, giant-killer, dwarf
 lair: helmet-gallery
-fits: hits 30% 60% 105% 175% | damage 80% 120% 120% 120%
+fits: hits 28% 58% 131% 252% | damage 95% 150% 160% 160%
+shuts: Radko has kicked his box across the way. "I'm not paid to do you twice," he says.
 bars: up | Radko is on the bottom step before you are. "He pays me to stop that," he says.
 greets: A dwarf hops down off a box, where he's been dusting. "I used to charge by the giant," says Radko. "Now I'm on wages to keep one alive. It's steadier. I'll have to ask you to leave."
 description:
@@ -336,7 +339,8 @@ attacks: weapon
 flags: yields
 keywords: asta, daughter, giant, giantess
 lair: valley-room
-fits: hits 35% 85% 145% 230% | damage 60% 90% 100% 100%
+fits: hits 31% 80% 112% 225% | damage 85% 115% 160% 160%
+shuts: Asta puts the end of her spear across the way. "You're hurt," she says. "Go and sit down."
 bars: south | Asta moves her spear across the door. "He's resting," she says. "You can talk to me."
 greets: A young giantess stands up in the middle of the valley, taking care where she puts her feet. "I was on the right side of that gate," says Asta. "I was four. So don't tell me about it. I'm the one person who can't complain."
 dies: Asta lets go of her spear and sits down hard on a clay hillside. "That's enough," she says. "I can't stop you. He won't listen to me about it, so go up and see if he listens to you." She gets up, holding on to the wall, and goes away down the stair.
@@ -353,7 +357,8 @@ kind: named
 attacks: weapon
 keywords: vigmar, shut-gate, giant
 lair: high-room
-fits: hits 45% 105% 170% 290% | damage 60% 90% 100% 110%
+fits: hits 45% 105% 155% 305% | damage 85% 115% 155% 160%
+shuts: Vigmar has pulled his chair across the top of the stair. "I've finished with you," he says.
 loot: vigmars-gate-key 50%
 mastercrafted: sure
 greets: The giant in the chair doesn't turn round at once. "If you've come to ask whether I'm sorry, I'm not," says Vigmar. "Everybody on my side of it lived." He reaches for the hammer beside the chair, and gets up.

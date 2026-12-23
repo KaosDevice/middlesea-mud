@@ -126,8 +126,8 @@ class Healing {
       game.toRoom(ch.room, `${ch.name} drinks ${inv.name(item)}.`, player);
       return player.send(`You drink ${the(inv.name(item))}. {green}${cured}{/}${f ? ' (It costs you your attack this round.)' : ''}`);
     }
-    const max = pools(ch).hits;
-    if (ch.hits >= max) return player.send('You aren\'t hurt.');
+    const max = game.skills.mostHits(player);
+    if (ch.hits >= max) return player.send(game.skills.noNeed(player));
     ch.inventory.splice(ch.inventory.indexOf(item), 1);
     const healed = Math.min(t.heals, max - ch.hits);
     ch.hits += healed;

@@ -49,6 +49,11 @@ class Sharing {
     return [...fighters, ...healers];
   }
 
+  // Did this player hurt it, or heal someone fighting it, wherever they are now?
+  fought(m, player) {
+    return Boolean((m.hurtBy && m.hurtBy.has(keyOf(player))) || (m.healedBy && m.healedBy.has(keyOf(player))));
+  }
+
   // One helper's experience: worked out from their own level, or at the
   // highest-level helper's rate if that's lower, then their share of it.
   experience(player, m, helpers) {
@@ -80,7 +85,7 @@ class Sharing {
   }
 
   // Set a new corpse's coins and items aside. owners: item -> player.
-  setAside(corpse, helpers, killer, owners) {
+  setAside(corpse, helpers, killer, owners, seconds = SET_ASIDE_SECONDS) {
     const each = Math.floor(corpse.coins / helpers.length);
     const coins = new Map(helpers.map((p) => [keyOf(p), each]));
     // The odd bits go to whoever struck the last blow.
@@ -88,7 +93,21 @@ class Sharing {
     coins.set(keyOf(last), each + corpse.coins - each * helpers.length);
     const items = new Map();
     for (const [item, p] of owners) if (p) items.set(item, keyOf(p));
-    corpse.shares = { until: this.combat.now + SET_ASIDE_SECONDS, coins, items };
+    corpse.shares = { until: this.combat.now + seconds, coins, items };
+  }
+
+  // The same for a hoard (combat.leaveHoard): all of it stays set aside until
+  // it's gone. fell: those who aren't there any more.
+  tellHoard(heap, helpers, fell, name) {
+    const inv = this.game.inventory;
+    const minutes = Math.round((heap.rotAt - this.combat.now) / 60);
+    for (const p of [...helpers, ...fell]) {
+      const { coins, items } = this.partFor(p, heap);
+      const mine = [...(coins ? [I.formatMoney(coins)] : []), ...items.map((i) => inv.name(i))];
+      const news = fell.includes(p) ? `${name} is beaten. ` : '';
+      if (mine.length) p.send(`${news}Yours, from ${heap.name}: ${mine.join(', ')}. (${news ? 'Go back up and "loot"' : '"loot"'} within ${minutes} minutes.)`);
+      else if (news) p.send(news.trim());
+    }
   }
 
   // Tell each helper what is theirs.

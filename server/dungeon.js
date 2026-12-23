@@ -1,10 +1,11 @@
-// Dungeons for one to four players (the user's request, 22 December 2026;
+// Dungeons for one to four players, or more where the area file says so
+// ("| up to 10", the dragon's lair; design/dragon-draft.md) (the user's request, 22 December 2026;
 // notes 7.17; design/hill-fort-draft.md, section 4, approved "Build it").
 // Any room with a "dungeon:" line is a way in; everything behind that exit
 // is the dungeon.
 //
 // - "enter" takes in everyone of the level standing there, up to 4. With
-//   more than 4, or to choose: "enter Anna, Bram", or "enter alone".
+//   more than that, or to choose: "enter Anna, Bram", or "enter alone".
 // - It is theirs until they have finished: nobody else gets in, and there is
 //   no time limit. It resets 5 minutes after the last of them leaves, so
 //   they can go back in after a death or a lost connection. A group that
@@ -22,7 +23,7 @@
 const { isReady } = require('./characters');
 const { roomsBehind } = require('./areas');
 
-const MOST = 4; // players in one dungeon
+const MOST = 4; // players in one dungeon, unless it says otherwise
 const EMPTY = 5 * 60; // seconds with nobody inside, then it resets
 const IDLE_MS = 15 * 60 * 1000; // a group that types nothing for this long is put out
 const BETWEEN_MS = 60 * 60 * 1000; // between fresh visits, for each character
@@ -124,6 +125,7 @@ class Dungeons {
     const d = this.at(here, dir);
     if (!d) return false;
     if (this.member(player, here) || (this.gm(player) && this.claims.has(here))) return false; // in and out as normal
+    const most = d.most || MOST;
     const no = this.shut(player, here);
     if (no) { player.send(no); return true; }
 
@@ -139,11 +141,11 @@ class Dungeons {
         if (!this.ready(p, here)) { player.send(this.combat.inFight(p) ? `${p.character.name} is fighting.` : `${p.character.name} can't go in yet.`); return true; }
         if (!others.includes(p)) others.push(p);
       }
-      if (others.length > MOST - 1) { player.send(`At most ${MOST} of you can go in, you included.`); return true; }
+      if (others.length > most - 1) { player.send(`At most ${most} of you can go in, you included.`); return true; }
     } else {
       others = game.inRoom(here, player).filter((p) => this.ready(p, here));
-      if (others.length > MOST - 1) {
-        player.send(`There are more than ${MOST} of you here, and at most ${MOST} can go in. Say who goes with you: "enter <name>, <name>", or "enter alone".`);
+      if (others.length > most - 1) {
+        player.send(`There are more than ${most} of you here, and at most ${most} can go in. Say who goes with you: "enter <name>, <name>", or "enter alone".`);
         return true;
       }
     }
@@ -169,7 +171,7 @@ class Dungeons {
 
   // Start a visit: who, how many, and the monsters to fit them.
   start(doorId, names) {
-    const claim = { names: new Set(names.map((n) => n.toLowerCase())), size: Math.min(MOST, names.length), emptySince: this.combat.now, dead: new Set() };
+    const claim = { names: new Set(names.map((n) => n.toLowerCase())), size: Math.min(this.game.rooms[doorId].dungeon.most || MOST, names.length), emptySince: this.combat.now, dead: new Set() };
     this.claims.set(doorId, claim);
     for (const n of claim.names) this.visits.set(`${doorId}|${n}`, this.now());
     const inside = this.inside(doorId);
@@ -241,7 +243,7 @@ class Dungeons {
     if (!d) return [];
     if (this.member(player, roomId)) return [`You can still go back into ${d.name}: type "enter".`];
     if (this.claims.has(roomId)) return [`Others are in ${d.name} now.`];
-    return [`This is the way into ${d.name}, for 1 to ${MOST} players of level ${d.level} or more. Type "enter" to go in with everyone here, "enter <name>, <name>" to choose who, or "enter alone".`];
+    return [`This is the way into ${d.name}, for 1 to ${d.most || MOST} players of level ${d.level} or more. Type "enter" to go in with everyone here, "enter <name>, <name>" to choose who, or "enter alone".`];
   }
 
   // The visitors who are inside now.

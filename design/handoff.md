@@ -57,8 +57,12 @@ packages.
   levels 25, 50 and 75, then a white dragon for level 100 characters, one at a
   time. The first, the hill fort (`design/hill-fort-draft.md`), is built. So is
   the second, the slave ship *Ruin* (`design/ruin-draft.md`). The third,
-  Shut-Gate Keep (`design/keep-draft.md`), is built too. None of them has been
-  played by a person. Next is a draft for the white dragon's lair.
+  Shut-Gate Keep (`design/keep-draft.md`), is built too. The
+  white dragon and the North Pass (`design/dragon-draft.md`), for one to ten
+  players of level 100, are built as well. None of the four has been played by a
+  person. Kethis
+  and the three dungeons' bosses are tuned to the win rates the user agreed
+  (notes 7.17). Next is the sewer dungeon, when the user asks for it.
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
@@ -176,6 +180,7 @@ there too.
 - The hill fort, the level 25 dungeon, and the rules for all three dungeons (`test/dungeon-rules.test.js`, `test/hill-fort.test.js`)
 - The *Ruin*, the level 50 dungeon (`test/ruin.test.js`)
 - Shut-Gate Keep, the level 75 dungeon (`test/keep.test.js`)
+- The North Pass and the white dragon, level 100 (`test/dragon.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items

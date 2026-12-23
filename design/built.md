@@ -891,3 +891,16 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   Shut-Gate and his gate key. Asta gives up instead of dying: a monster that
   "yields" can now have a "dies:" line. Halvar is in `quest-script.js`. Tests in
   `test/keep.test.js`.
+- **The North Pass and the white dragon** (22 December 2026,
+  `design/dragon-draft.md`, notes 7.17): `areas/north-pass.txt`, a level 100
+  short cut from the Sled Landing to the Frozen Flats, with Kethis's lair above
+  it for one to ten players, and ten unique items. New in area files: "up to 10"
+  (`dungeon.js`), "pass:" (`game.js`, `passShut`), "breathes:", "hoard:" and
+  "gives:" (`combat.js`, `breath` and `leaveHoard`). `sim/group-skills.js
+  --boss` measures one try at a dungeon's boss for one to ten players. Her
+  breath leaves frostbite ("breathes: ... | frostbite 15% |"), which limits all
+  healing until the fight ends (`skills.js`, `mostHits`), so that a group with
+  a priest can lose. If you fall or flee, "shuts:" keeps you out until the fight
+  is over (`combat.js`, `leftFight` and `shutOut`). The three dungeons' bosses
+  hit harder and have "shuts:" too, tuned to the same targets. Tests in
+  `test/dragon.test.js`.

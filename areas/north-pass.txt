@@ -1,0 +1,294 @@
+# The north pass and the white dragon's lair, for level 100 characters.
+# Claude's draft, approved by the user on 22 December 2026
+# (design/dragon-draft.md). The road runs along the back of the mountains
+# from the northern sea's Sled Landing to the beast wastes' Frozen Flats, a
+# short cut for anyone of level 100. Nothing on the road fights. The lair is
+# a dungeon for one to ten players, up from the Saddle: its rules are in
+# server/dungeon.js. Kethis gives up instead of dying, and everyone who
+# fought her takes one thing from her heap.
+
+area: north-pass
+name: The North Pass
+
+# ---------- The road ----------
+
+room: lee-shore
+name: The Lee Shore
+light: sunlit
+terrain: wild
+pass: east | level 100 | A white shape lifts its head, a long way up the mountain. Then the wind comes down the road and puts you back where you started.
+exits: west=northern-sea/sled-landing, east=green-road
+description:
+  A strip of shingle under the back of the mountains, out of the wind.
+  Iron Torvah is on the other side of them, a long way through solid rock.
+  A road starts here, cut in green stone, and much too good for the place
+  it's in. It goes up to the east.
+
+room: green-road
+name: The Green Road
+light: sunlit
+terrain: wild
+exits: west=lee-shore, east=saddle
+description:
+  The road climbs in long, easy bends, since Serpents never cared for
+  steps. The snow has been blown off it, all in one direction, from above.
+  Whoever keeps it clear doesn't use a broom.
+
+room: saddle
+name: The Saddle
+light: sunlit
+terrain: wild
+rest: campsite
+dungeon: in | level 100 | Kethis's lair | up to 10
+exits: west=green-road, east=long-cutting, in=ice-stair
+description:
+  The top of the pass. You can see the frozen sea one way and the wastes
+  the other, and there's a hollow out of the wind to lie down in. The road
+  goes straight on. A slope of blue ice goes up from it, to the one peak
+  that's higher than this.
+
+room: long-cutting
+name: The Long Cutting
+light: normal
+terrain: wild
+exits: west=saddle, east=cracked-edge
+description:
+  Here the road goes through the mountain in a straight slot with green
+  stone walls. The marks of the tools are still sharp on them. Slaves cut
+  this, and somebody made them do it neatly.
+
+room: cracked-edge
+name: The Cracked Edge
+light: sunlit
+terrain: wild
+pass: west | level 100 | A white shape lifts its head, a long way up the mountain. Then the wind comes down the road and puts you back where you started.
+exits: west=long-cutting, east=beast-wastes/frozen-flats
+description:
+  The road comes out of the mountain above the badlands and stops, broken
+  off clean, as if the rest of it had been wanted somewhere else. A few
+  goat tracks go on down to the flats in the east.
+
+# ---------- The lair ----------
+
+room: ice-stair
+name: The Ice Stair
+light: sunlit
+terrain: wild
+exits: out=saddle, east=cold-gallery
+description:
+  Hollows have been worn in a slope of old ice by something heavy going up
+  and down it for a very long time. You can use them as steps, if you
+  don't mind steps nine feet apart.
+
+room: cold-gallery
+name: The Cold Gallery
+light: normal
+terrain: indoors
+exits: west=ice-stair, north=shedding-floor
+description:
+  A long cave of ice. Whole reindeer are frozen into one wall, side by
+  side, with the oldest at the back. It's a larder, and a tidy one.
+
+room: shedding-floor
+name: The Shedding Floor
+light: normal
+terrain: indoors
+exits: south=cold-gallery, up=high-shelf
+description:
+  Shed scales have drifted against the walls like leaves, white and gray
+  and clear as glass. Some are as big as shields. There's a rough patch on
+  one side of the cave, at about the height of a shoulder, where she
+  scratches.
+
+room: high-shelf
+name: The High Shelf
+light: sunlit
+terrain: wild
+exits: down=shedding-floor
+description:
+  A wide floor at the top of the mountain, open to the sky. You can see
+  the sea, and the road, and everyone on it. There's a heap of old green
+  gold in the middle, Serpent work, pressed flat where she sleeps on it.
+
+# ---------- Kethis ----------
+# Measured with sim/group-skills.js --boss (design/dragon-draft.md, section 5).
+
+monster: kethis
+name: Kethis
+level: 100
+kind: named
+flags: yields
+weak: fire
+resists: frost
+keywords: kethis, dragon, white
+lair: high-shelf
+fits: hits 55% 160% 270% 465% 600% 785% 960% 1180% 1290% 1460% | damage 105% 95% 100% 105% 110% 115% 120% 125% 130% 135%
+breathes: every 4 rounds | 50% | frostbite 15% | Kethis breathes out, and the frost goes over everyone in front of her.
+shuts: Kethis puts one wing across the way up. "You've had your turn," says Kethis.
+hoard: the heap of green gold
+gives: winters-edge = warrior/holy warrior, hatchlings-tooth = rogue, white-bow = scout, icicle-staff = mage, dragonscale-breastplate = warrior/holy warrior, dragonscale-coat = priest, dragonscale-jerkin = rogue/scout, frost-white-robe = mage, shed-claw, road-ring
+greets: The white dragon on the heap opens one eye. "You could have gone by," says Kethis. "I let you go by. The road's down there."
+dies: "Enough," says Kethis. "Take something and go home." She climbs out over the edge of the mountain, and you hear her wings open.
+description:
+  A white dragon, as long as a trading ship, with old scars on her
+  shoulders and one chipped horn. The Serpents set her here to watch their
+  road. Their empire fell, and nobody came to tell her she could stop, and
+  by then she liked it. She doesn't get up for people who are only passing.
+
+# ---------- Items ----------
+# All ten are what "gives:" above hands out: one to each player who fought
+# her, never one they already have.
+
+item: winters-edge
+name: Winter's edge
+kind: weapon
+weapon: sword
+level: 100
+quality: rare
+unique: yes
+effect: frost
+value: 100 towers
+keywords: sword, edge, winter
+description:
+  A long pale sword with a green gold hilt. Somebody brought it up here to
+  kill her with. It has been under the heap ever since, and the cold has
+  got into it.
+
+item: hatchlings-tooth
+name: the hatchling's tooth
+kind: weapon
+weapon: dagger
+level: 100
+quality: rare
+unique: yes
+effect: frost
+value: 100 towers
+keywords: dagger, tooth, hatchling
+description:
+  A dragon's first tooth, the length of your hand, set in a bone grip. It
+  was hers. She kept it, the way anybody's mother would have, except that
+  she had to do it herself.
+
+item: white-bow
+name: the white bow
+kind: weapon
+weapon: bow
+level: 100
+quality: rare
+unique: yes
+effect: frost
+value: 100 towers
+keywords: bow, white
+description:
+  A bow made from one long white whisker, bent and never quite tamed. The
+  string is a thinner one. Arrows leave it with frost on them.
+
+item: icicle-staff
+name: the icicle staff
+kind: weapon
+weapon: staff
+level: 100
+quality: rare
+unique: yes
+effect: frost
+value: 100 towers
+keywords: staff, icicle
+description:
+  An icicle as tall as you are, from the roof over the larder. It doesn't
+  melt, not even in a pocket of the city where the forges are. You'll want
+  gloves.
+
+item: dragonscale-breastplate
+name: the dragonscale breastplate
+kind: armour
+slot: chest
+weight: heavy
+armour: 42
+level: 100
+quality: rare
+unique: yes
+bonus: str +9
+value: 60 towers
+keywords: breastplate, dragonscale, scale
+description:
+  Two shed scales, front and back, on a harness of Serpent work. There's a
+  scratch across the front one. Whatever did it didn't get through.
+
+item: dragonscale-coat
+name: the dragonscale coat
+kind: armour
+slot: chest
+weight: medium
+armour: 31
+level: 100
+quality: rare
+unique: yes
+bonus: spi +9
+value: 60 towers
+keywords: coat, dragonscale, scale
+description:
+  A long coat of small white scales, each one sewn on by hand. It's quiet
+  to walk in, and it's never quite warm.
+
+item: dragonscale-jerkin
+name: the dragonscale jerkin
+kind: armour
+slot: chest
+weight: light
+armour: 22
+level: 100
+quality: rare
+unique: yes
+bonus: hea +9
+value: 60 towers
+keywords: jerkin, dragonscale, scale
+description:
+  A jerkin made of the thin clear scales from under her wings. From a few
+  yards off, in snow, it's hard to say where the edges of you are.
+
+item: frost-white-robe
+name: the frost-white robe
+kind: armour
+slot: chest
+weight: cloth
+armour: 10
+level: 100
+quality: rare
+unique: yes
+bonus: int +9
+value: 60 towers
+keywords: robe, frost, white
+description:
+  A heavy white robe with frost growing on it in the shape of ferns. Brush
+  it off and it's back by morning, in a different pattern.
+
+item: shed-claw
+name: the shed claw
+kind: armour
+slot: neck
+armour: 0
+level: 100
+quality: rare
+unique: yes
+bonus: hea +9
+value: 50 towers
+keywords: claw, shed, necklace
+description:
+  The tip of a dragon's claw on a cord. It came off by itself, like a
+  toenail, though it's better not to put it that way when you're asked.
+
+item: road-ring
+name: the Serpents' road ring
+kind: armour
+slot: finger
+armour: 0
+level: 100
+quality: rare
+unique: yes
+bonus: wil +9
+value: 50 towers
+keywords: ring, road, serpents
+description:
+  A ring of green gold, with a road winding round it that has no end. The
+  officer in charge of the pass wore it. She remembers him. He was
+  punctual.

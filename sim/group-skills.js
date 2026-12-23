@@ -33,6 +33,10 @@
 //     carry on; a visit is given up after 3 deaths for each player:
 //     --visit 40 1 25 hill-fort/fort-path the-gate,guardroom,lower-yard,...
 //     --60 --play: different ways of playing Bear and Chain lightning
+//   --boss <fights> <seed> <level> <way in> <room> <size>: one try at the boss in that
+//     room of a dungeon, as built, for a team of 1 to 10 (design/dragon-draft.md):
+//     --boss 200 1 100 north-pass/saddle high-shelf 10
+//     (--back: the fallen walk back into the fight, while others keep it going)
 //
 // The test characters have the tuning's stats (sim/rules.js, with
 // the growth past 40) and plain tier 50 gear. How they play is a SIM-ONLY
@@ -58,7 +62,9 @@ const EIGHTY = process.argv.includes('--80');
 const NINETY = process.argv.includes('--90');
 const HUNDRED = process.argv.includes('--100');
 const VISIT = process.argv.includes('--visit');
-const DUNGEON = VISIT || process.argv.includes('--dungeon');
+const BOSS = process.argv.includes('--boss');
+const BACK = process.argv.includes('--back');
+const DUNGEON = VISIT || BOSS || process.argv.includes('--dungeon');
 const L = DUNGEON ? Number(ARGS[2] || 25) : HUNDRED ? 100 : NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
 const SKY_MULT = process.argv.find((a) => a.startsWith('--sky-mult='));
 if (SKY_MULT) require('../server/combat-rules').SKYFALL_MULT = Number(SKY_MULT.slice(11));
@@ -89,15 +95,17 @@ const WEAPON = { warrior: ['sword'], 'holy warrior': ['sword'], priest: ['mace']
 const PLAY = { bearAt: 0.6, bearMe: 0.5, bearOnly: false, chainKeep: 9, wardAt: 0.6, circleAt: 0.7, verdictKeep: 14, banishMost: 1, banishDead: 18, sanctAt: 0.5, sky: 'held', clap: false };
 const spent = { rounds: 0, fights: 0, dry: 0, mageRounds: 0 };
 const people = {};
-function person(cls) {
-  if (people[cls]) return people[cls];
-  const name = cls.replace(/\W/g, '').replace(/^./, (c) => c.toUpperCase()).slice(0, 10);
+// key: a class, or a second one of it ("mage2").
+function person(key) {
+  if (people[key]) return people[key];
+  const cls = key.replace(/2$/, '');
+  const name = cls.replace(/\W/g, '').replace(/^./, (c) => c.toUpperCase()).slice(0, 10) + (key === cls ? '' : 'b');
   const acc = made.accounts.register(`${name}login`, 'secret1');
   made.accounts.createCharacter(acc, name);
   made.accounts.finishCharacter(acc, name, { ancestry: 'dwarf', spend: { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 } });
   Object.assign(acc.characters[0], { room: YARD, level: L, zone: { started: true, done: true } });
   const player = game.enter(acc, name, () => {}, () => {});
-  return (people[cls] = { cls, name, player, ch: player.character });
+  return (people[key] = { cls, name, player, ch: player.character });
 }
 function ready(p, without) {
   const c = CLASSES[p.cls];
@@ -123,6 +131,7 @@ function ready(p, without) {
   if (p.cls === 'rogue') p.ch.weaponPoison = { kind: 'venom' };
 }
 const share = (p) => p.ch.hits / pools(p.ch).hits;
+const need = (p) => p.ch.hits / game.skills.mostHits(p.player); // of what healing can reach (frostbite)
 function play(p, team) {
   const f = p.player.fight;
   if (!f || p.ch.room !== YARD) return;
@@ -149,17 +158,18 @@ function play(p, team) {
     if (knows('divine-inspiration') && !(e.inspire > 0) && p.ch.power >= 5 && [...f.foes.values()].includes(0)) say('cast inspiration');
     if (knows('judgment') && !f.judgeUsed && p.ch.power >= 15) say('cast judgment');
     if (knows('guard') && o && share(p) > 0.4) say(`guard ${o.name}`);
-    if (share(p) < 0.4 && p.ch.power >= 4) say('cast mend'); else { say('heavy'); if (knows('oath-strike')) say('cast oath'); }
+    if (need(p) < 0.4 && p.ch.power >= 4) say('cast mend'); else { say('heavy'); if (knows('oath-strike')) say('cast oath'); }
   } else if (p.cls === 'priest') {
     if (knows('sanctuary') && !f.sanctUsed && p.ch.power >= 12 && share(worst) < PLAY.sanctAt && hit.includes(worst)) { say(worst === p ? 'cast sanctuary' : `cast sanctuary ${worst.name}`); return; }
-    if (f.sanct && share(p) < 0.9) { say('cast mend'); return; }
+    if (f.sanct && need(p) < 0.9) { say('cast mend'); return; }
     if (!(e.inspire > 0) && p.ch.power > 30) say('cast inspiration');
     if (knows('bear-the-wound') && worst !== p && share(worst) < PLAY.bearAt && share(p) > PLAY.bearMe) { say(`cast bear ${worst.name}`); if (PLAY.bearOnly) return; }
-    if (knows('healing-circle') && p.ch.power >= 14 && up.filter((o) => share(o) < PLAY.circleAt).length >= 2) { say('cast circle'); return; }
+    if (knows('healing-circle') && p.ch.power >= 14 && up.filter((o) => need(o) < PLAY.circleAt).length >= 2) { say('cast circle'); return; }
     const reach = f.target ? f.foes.get(f.target) : 2;
     if (knows('banish') && share(worst) >= 0.6 && p.ch.power >= 18 && reach <= 1 && ((reach === 1 && (f.simBanish || 0) < PLAY.banishMost) || (f.target.flags.includes('undead') && p.ch.power >= PLAY.banishDead))) { f.simBanish = (f.simBanish || 0) + 1; say('cast banish'); return; }
-    if (share(worst) < 0.6) say(worst === p ? 'cast mend' : `cast mend ${worst.name}`);
-    else if (hit[0] && !(hit[0].player.effects || {}).renew && share(hit[0]) < 0.9) say(`cast renewal ${hit[0].name}`);
+    const sick = [...up].sort((a, b) => need(a) - need(b))[0];
+    if (need(sick) < 0.6) say(sick === p ? 'cast mend' : `cast mend ${sick.name}`);
+    else if (hit[0] && !(hit[0].player.effects || {}).renew && need(hit[0]) < 0.9) say(`cast renewal ${hit[0].name}`);
   } else if (p.cls === 'mage') {
     spent.mageRounds++; if (p.ch.power < 4) spent.dry++;
     const pane = knows('ward') && p.ch.power >= 10 && hit.find((o) => share(o) < PLAY.wardAt && !o.player.fight.ward);
@@ -212,6 +222,53 @@ const line = (classes, foes, without) => {
   for (let i = 0; i < N; i++) { const r = fightOnce(team, foes, without); if (r.win) w++; down += r.fallen; }
   return `${((100 * w) / N).toFixed(0).padStart(3)}% (${(down / N).toFixed(1)} fall)`;
 };
+if (BOSS) {
+  const [, , , wayIn, where, size] = ARGS;
+  const lair = `${wayIn.split('/')[0]}/${where}`;
+  const mix = ['warrior', 'holy warrior', 'rogue', 'scout', 'mage'];
+  const TEAMS = { 1: Object.keys(WEAPON).map((c) => [c]), 2: [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['scout', 'mage'], ['holy warrior', 'rogue']],
+    3: [['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'mage', 'scout']], 4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'rogue', 'scout', 'mage'], ['warrior', 'holy warrior', 'scout', 'rogue']],
+    5: [['warrior', 'rogue', 'mage', 'priest', 'scout'], mix], 6: [[...mix, 'priest'], [...mix, 'mage2']], 7: [[...mix, 'priest', 'mage2'], [...mix, 'rogue2', 'mage2']],
+    8: [[...mix, 'priest', 'mage2', 'rogue2'], [...mix, 'warrior2', 'mage2', 'rogue2']], 9: [[...mix, 'priest', 'mage2', 'rogue2', 'scout2'], [...mix, 'warrior2', 'mage2', 'rogue2', 'scout2']],
+    10: [[...mix, 'priest', 'priest2', 'mage2', 'rogue2', 'scout2'], [...mix, 'warrior2', 'priest', 'mage2', 'rogue2', 'scout2'], [...mix, 'warrior2', 'holy warrior2', 'mage2', 'rogue2', 'scout2']] };
+  for (const t of TEAMS[size]) {
+    const team = t.map(person);
+    let won = 0, down = 0, rounds = 0;
+    for (let i = 0; i < N; i++) {
+      combat.corpses.clear();
+      if (game.dungeons.claims.size) game.dungeons.reset(wayIn);
+      for (const p of Object.values(people)) { p.player.fight = null; p.ch.room = 'proving-ground/rat-pit'; }
+      YARD = lair;
+      for (const p of team) ready(p, null);
+      game.dungeons.start(wayIn, team.map((p) => p.name));
+      const foes = combat.monstersIn(lair).filter((m) => m.dungeon);
+      const left = () => foes.some((m) => combat.monsters.has(m));
+      for (const p of team) { p.player.lastCommand = Infinity; for (const m of foes) combat.engage(p.player, m, 2); }
+      if (foes.length > 1) foes.forEach((m, k) => { m.target = team[k % team.length].player; }); // each after somebody else
+      for (const p of team) p.player.fight.target = foes[0];
+      for (const p of team) p.player.fight.roundIn = 4;
+      let r = 0;
+      while (r++ < 200 && left() && team.some((p) => p.player.fight)) {
+        for (const p of team) play(p, team);
+        combat.tick(4);
+        if (!BACK || !left() || !team.some((p) => p.player.fight)) continue;
+        for (const p of team) { // the fallen walk back in, three rounds later, as hurt as they woke
+          if (p.player.fight) { p.out = 0; continue; }
+          if ((p.out = (p.out || 0) + 1) < 3) continue;
+          p.out = 0; p.ch.room = lair;
+          for (const m of foes) if (combat.monsters.has(m)) combat.engage(p.player, m, 2);
+          p.player.fight.roundIn = 4;
+        }
+      }
+      rounds += r;
+      if (!left()) won++;
+      down += team.filter((p) => p.ch.room !== lair).length;
+    }
+    console.log(`${size}: ${t.join(' + ').padEnd(104)} won ${((100 * won) / N).toFixed(0).padStart(3)}%, ${(down / N).toFixed(1)} down, ${(rounds / N).toFixed(0)} rounds`);
+  }
+  fs.rmSync(dataDir, { recursive: true, force: true });
+  process.exit(0);
+}
 if (VISIT) {
   const wayIn = ARGS[3];
   const rooms = ARGS[4].split(',').map((r) => `${wayIn.split('/')[0]}/${r}`);

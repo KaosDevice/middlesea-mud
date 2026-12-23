@@ -3281,8 +3281,28 @@ harder bosses hurt groups without a priest far more than groups with one, so
 the fights stay as drafted. `areas/keep.txt`, south from the Stone Landing;
 Halvar in `quest-script.js`; tests in `test/keep.test.js`.
 
-Open, for the dragon: where the lair is, why she's there, and whether the fight
-fits the number of players.
+**The white dragon is approved and built** (`design/dragon-draft.md`; the user:
+"Build it", 22 December 2026): `areas/north-pass.txt`, tests in
+`test/dragon.test.js`. With its three recommendations: Kethis gives up instead of
+dying; everyone who fought her gets one item each time, never a repeat; and the
+Serpents set her to watch their road, and she stayed because she liked it. New
+rules, in area files: "up to 10" on a "dungeon:" line, "pass:", "breathes:",
+"hoard:" and "gives:". **How often players should win** (agreed by the user the
+same day; table in the draft, section 5): about 50-60% against her with a priest,
+35-50% without, 20-40% alone, 65-75% for a dungeon's last boss, 80-90% for a
+miniboss. Kethis and the three dungeons' bosses are tuned to it; fights outside
+them aren't. The minibosses in the
+Ruin and the keep were then eased to about 90% ("Ease them a little"), because
+whole visits were too hard without a priest. "shuts:" keeps anyone who fell or fled out of a boss's fight until
+it's over. Settled by the user before that:
+
+- **Where:** "far to the north", with "entrances both from the beastlands and
+  from the ice, so if you were level 100 you could have a short cut between the
+  two regions that would let you skip going back to town. It would be on the
+  backside of the mountains that Iron Torvah is on the south side of."
+- **Why she's there:** "She's always been there, since the Serpent Empire."
+- **The fight:** it "should scale up to 10 people, with unique dragon and frost
+  themed items."
 
 ### 7.18 Abyssal across the whole game (22 December 2026)
 

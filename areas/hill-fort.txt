@@ -210,7 +210,8 @@ kind: named
 attacks: weapon
 keywords: tovik, captain, gate
 lair: the-gate
-fits: hits 45% 100% 175% 275% | damage 70% 100% 100% 100%
+fits: hits 40% 85% 150% 235% | damage 85% 120% 128% 135%
+shuts: Tovik has a hand flat against the front of whoever comes back. "One go each," says Tovik.
 bars: north | Tovik steps across the passage. "Nobody goes by. That's the whole job."
 greets: Tovik looks up from the bar. "No sledge, no toll. No toll, no business here. Go home."
 description:
@@ -226,7 +227,8 @@ kind: named
 attacks: weapon
 keywords: yeva, beast-keeper, keeper
 lair: bear-yard
-fits: hits 30% 60% 130% 200% | damage 60% 100% 100% 100%
+fits: hits 25% 50% 110% 170% | damage 70% 130% 120% 110%
+shuts: Yeva cracks her goad across the way in. "I've seen you off once," she says.
 bars: north | Yeva puts herself between you and the steps. "Not that way," she says. "Not past me."
 greets: Yeva is waiting at the foot of the steps with a goad in her hand. "You came through my dogs," she says. "I heard it."
 description:
@@ -240,7 +242,7 @@ level: 24
 flags: animal
 keywords: bear
 lair: bear-yard
-fits: levels 18 22 24 24 | kinds ordinary ordinary ordinary tough
+fits: hits 85% 85% 85% 85% | damage 120% 130% 120% 110% | levels 18 22 24 24 | kinds ordinary ordinary ordinary tough
 description:
   A brown bear with a red wool collar. The chain on the post isn't
   fastened to it.
@@ -252,7 +254,8 @@ kind: named
 attacks: weapon
 keywords: grell, chief, robber-chief
 lair: grells-hall
-fits: hits 45% 100% 170% 300% | damage 70% 90% 100% 100%
+fits: hits 40% 85% 163% 255% | damage 90% 120% 120% 130%
+shuts: Somebody has pushed the long table up against the door. "You've been," says Grell, from behind it.
 loot: grells-ring 50%
 mastercrafted: sure
 greets: Grell closes the account book and gets up. "Eleven years I walked beside those sledges, and they docked my pay for the boots I wore out. So I won't be saying sorry."

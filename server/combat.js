@@ -439,6 +439,7 @@ class Combat {
     const exits = Object.entries(this.game.rooms[here].exits)
       .filter(([dir, to]) => !zone || (!zone.blocked(player, dir) && !(zone.inZone(here) && !zone.inZone(to))))
       .filter(([dir]) => !this.game.lighthouse || !this.game.lighthouse.blocked(player, dir))
+      .filter(([dir]) => !this.game.passShut || !this.game.passShut(player, dir))
       .filter(([dir]) => !this.game.dungeons || (!this.game.dungeons.blocked(player, dir) && !this.game.dungeons.barred(player, dir)))
       .map(([dir]) => dir);
     if (!exits.length) return player.send(blink ? 'You blink, but there is nowhere to go!' : 'There is nowhere to run!');
@@ -462,6 +463,7 @@ class Combat {
       .map((m) => ({ m, hits: m.hits, hurtBy: m.hurtBy, healedBy: m.healedBy }));
     const way = wayWord(dir); // "outside", not "out"
     player.send(blink ? `You blink out of the fight and away ${way}!` : `You flee ${way}!`);
+    this.leftFight(player);
     this.disengage(player);
     this.game.moveTo(player, dir, blink ? `${player.character.name} vanishes in a blink, away ${way}!` : `${player.character.name} flees ${way}!`);
     for (const { m, hits, hurtBy, healedBy } of followers) {
@@ -531,6 +533,24 @@ class Combat {
     }
   }
 
+  // They fell or fled. A foe with "shuts:" (Kethis, and the
+  // dungeons' named foes) won't have them back while
+  // others fight on (design/dragon-draft.md, section 5). Losing your
+  // connection doesn't count.
+  leftFight(player) {
+    if (!player.fight) return;
+    for (const m of player.fight.foes.keys()) {
+      if ((this.templates[m.template] || {}).shuts) (m.out = m.out || new Set()).add(player.character.name);
+    }
+  }
+
+  // What keeps them out of the room that way, or null.
+  shutOut(player, dir) {
+    const m = this.monstersIn(this.game.rooms[player.character.room].exits[dir]).find((x) => x.out && x.out.has(player.character.name));
+    const on = m && [...this.game.players.values()].some((p) => p.fight && p.fight.foes.has(m));
+    return on ? `${this.templates[m.template].shuts} (You can't go back in until this fight is over.)` : null;
+  }
+
   // End a player's fight. A monster that was after them turns on anyone
   // else still fighting it (keeping its wounds); with nobody left, it
   // stops and catches its breath (heals).
@@ -545,6 +565,7 @@ class Combat {
       } else {
         m.target = null;
         m.hits = m.maxHits;
+        m.out = null; // everyone may try again
         m.healedBy = null;
         m.hurtBy = null; // a new fight: who shares the kill starts again
         if (m.effects) { m.effects.slowed = null; m.effects.held = 0; } // Slow and holds last the fight, no longer
@@ -604,6 +625,8 @@ class Combat {
     const hasted = Boolean(player.effects && player.effects.haste > 0);
     const evened = hasted && Boolean(ch.slow);
     const cowers = this.wail(player);
+    this.breath(player);
+    if (!player.fight) return; // the breath dropped them
     if (this.game.conditions && this.game.conditions.turnLost(player, { ignoreSlow: evened })) {
       // frozen, or slowed this round
     } else if (cowers) {
@@ -735,6 +758,36 @@ class Combat {
     player.send(colour('red', 'Terror grips you, and you cower!'));
     this.game.toRoom(ch.room, `${ch.name} cowers from ${the(m.name)}.`, player);
     return true;
+  }
+
+  // A foe that breathes (the white dragon; design/dragon-draft.md, section 5,
+  // approved 22 December 2026): every few rounds of your fight with it, its
+  // breath hits you, whoever it's attacking. A Health roll halves it. Armour
+  // doesn't help; Sanctuary, or holding or stunning it, does. Its own dice
+  // (fumbles), so the fight's dice aren't shifted. Frostbite ("bite") lowers the
+  // most you can be healed to, until your fight ends (skills.js, mostHits).
+  breath(player) {
+    const f = player.fight;
+    const m = [...f.foes.keys()].find((x) => this.monsters.has(x) && x.hits > 0 && (this.templates[x.template] || {}).breathes);
+    if (!m || f.sanct || m.stunned || (m.effects && m.effects.held > 0)) return;
+    const { every, pct, bite, text } = this.templates[m.template].breathes;
+    if (f.rounds % every !== 0) return;
+    const ch = player.character;
+    const full = R.monsterStats(m.level, m.kind); // the same however many went in
+    let dmg = this.fumbles.range(Math.floor((full.min * pct) / 100), Math.floor((full.max * pct) / 100));
+    const braced = this.fumbles.pct(R.willChance(effectiveStats(ch).hea));
+    if (braced) dmg = Math.floor(dmg / 2);
+    player.send(`${colour('red', text)}${braced ? ' You hunch up and take the worst of it on your back.' : ''}${ch.numbers ? ` (${dmg})` : ''}`);
+    ch.hits -= dmg;
+    player.dirty = true;
+    if (bite && this.game.skills) {
+      f.bitten = (f.bitten || 0) + bite;
+      player.send(`Frostbite: until this fight ends, you can't be healed above ${this.game.skills.mostHits(player)} Hits.`);
+    }
+    if (ch.hits > 0) return;
+    if (this.game.skills && this.game.skills.stands(player)) { player.send('It should have dropped you. You don\'t go down.'); return; }
+    ch.hits = 0;
+    this.falls(player, m);
   }
 
   // A holy warrior's Unshaken, for every Will roll.
@@ -1240,6 +1293,31 @@ class Combat {
     return Math.round(R.experienceFor(level, { level: m.band.level, kind: m.kind }) / m.band.size);
   }
 
+  // What one that gives up leaves you to take from ("hoard:", "gives:";
+  // design/dragon-draft.md, section 6): its coins, shared as usual, and for
+  // everyone who fought it one item they don't have yet, first those meant
+  // for their class. Those who fell in the fight get theirs too, if they
+  // climb back up for it before it's gone.
+  leaveHoard(m, killer, helpers) {
+    const { game } = this;
+    const t = this.templates[m.template];
+    const inv = game.inventory;
+    const coins = Math.round(R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b)) * (m.pays || 1));
+    const fell = [...game.players.values()].filter((p) => !helpers.includes(p) && this.sharing.fought(m, p) && game.dungeons.member(p, m.dungeon));
+    const owners = new Map();
+    for (const p of [...helpers, ...fell]) {
+      const ch = p.character;
+      const lacks = (t.gives || []).filter((g) => !inv.owns(ch, g.item));
+      const fits = lacks.filter((g) => (!g.classes || g.classes.includes(ch.className)) && game.classes.mayWield(ch, inv.templates[g.item]));
+      const pool = fits.length ? fits : lacks;
+      if (pool.length) owners.set({ t: pool[this.rng.range(0, pool.length - 1)].item }, p);
+    }
+    const heap = { name: t.hoard, hoard: true, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items: [...owners.keys()] };
+    this.sharing.setAside(heap, helpers, killer, owners, CORPSE_ROT_SECONDS);
+    this.corpses.set(m.room, [...(this.corpses.get(m.room) || []), heap]);
+    this.sharing.tellHoard(heap, helpers, fell, cap(the(m.name)));
+  }
+
   monsterDies(m, killer) {
     const room = m.room;
     const helpers = this.sharing.helpers(m, killer);
@@ -1252,8 +1330,9 @@ class Combat {
       killer.send(`${cap(the(m.name))} is beaten.`);
       this.game.toRoom(room, `${cap(the(m.name))} is beaten.`, killer);
       // What the room sees when it gives up (Asta, in Shut-Gate Keep).
-      const { dies } = this.templates[m.template] || {};
+      const { dies, hoard } = this.templates[m.template] || {};
       if (dies) { killer.send(dies); this.game.toRoom(room, dies, killer); }
+      if (hoard) this.leaveHoard(m, killer, helpers);
     } else {
       // What it leaves: coins (animals carry none) and any loot it rolls.
       const t = this.templates[m.template] || { loot: [] };
@@ -1370,7 +1449,8 @@ class Combat {
     for (const m of [...this.monsters]) if (m.away && this.now >= m.away.until) this.returnFromAway(m);
     for (const [room, list] of this.corpses) {
       const left = list.filter((c) => c.rotAt > this.now);
-      if (left.length < list.length) this.game.toRoom(room, 'A corpse rots away.');
+      for (const c of list) if (c.hoard && !left.includes(c)) this.game.toRoom(room, `There's nothing left of ${c.name}.`);
+      if (list.some((c) => !c.hoard && !left.includes(c))) this.game.toRoom(room, 'A corpse rots away.');
       if (left.length) this.corpses.set(room, left); else this.corpses.delete(room);
     }
     for (const [area, at] of this.nextReset) {
