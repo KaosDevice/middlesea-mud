@@ -67,7 +67,10 @@ packages.
   notes 7.20). The sewer dungeon, the smugglers' den for
   levels 15 to 20 (`design/sewer-draft.md`), is built as well, and not yet played
   by a person. So are groups, tells and chat (`design/groups-draft.md`, notes 7.21),
-  and the fight panel (`design/fight-panel-draft.md`, notes 7.22).
+  the fight panel (`design/fight-panel-draft.md`, notes 7.22),
+  and better dungeon loot (`design/dungeon-loot-draft.md`, notes 7.23).
+  All 36 bosses were then set for players in found gear, not plain gear
+  (`design/boss-gear-draft.md`, notes 7.24): use its numbers, not the older drafts'.
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that

@@ -56,6 +56,8 @@ the classes closer together.
 
 ## 4. As built
 
+**Hits went up again on 23 December 2026: see `boss-gear-draft.md`, section 9.**
+
 400 fights for each team on a new seed, one try each, at the boss's level in plain
 gear (`sim/group-skills.js --named`). Averages over 6 single classes, 6 pairs, 4
 threes and 4 fours. Hits are for 1/2/3/4 players.

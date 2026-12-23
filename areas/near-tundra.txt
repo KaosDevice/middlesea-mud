@@ -273,7 +273,7 @@ monster: mastodon
 name: the enraged mastodon
 level: 12
 kind: named
-fits: hits 45% 62% 138% 232% | damage 100% 140% 140% 140%
+fits: hits 48% 64% 148% 248% | damage 100% 140% 140% 140%
 shuts: The mastodon is charging up and down with the others under its feet, and there's no safe way back in.
 flags: aggressive, animal
 resists: frost

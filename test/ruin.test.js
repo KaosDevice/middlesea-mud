@@ -76,7 +76,7 @@ test('who is where, for one and for four', () => {
     for (const r of ['the-slip', 'loading-port', 'chart-room']) want[`${r} sentry`] = n;
     for (const r of ['trodden-yard', 'snow-bunks', 'boat-shed', 'cable-tier', 'crews-berth', 'main-deck', 'forecastle']) want[`${r} sailor`] = n;
     assert.deepEqual(count, want);
-    const pct = n === 1 ? [0.34, 0.46, 0.31, 0.27] : [2.47, 2.75, 1.89, 1.6];
+    const pct = n === 1 ? [0.47, 0.58, 0.4, 0.37] : [3.8, 4.18, 2.68, 2.43];
     assert.deepEqual(['slave-master', 'walrus', 'gunner', 'captain'].map((id) => w.one(id).maxHits), [624, 624, 636, 648].map((h, i) => Math.round(h * pct[i])));
     assert.deepEqual([w.one('mate').level, w.one('mate').kind], n === 1 ? [38, 'ordinary'] : [44, 'tough']);
   }
@@ -134,9 +134,9 @@ test('the captain always leaves something mastercrafted, and half the time her c
   const { game } = world();
   const t = game.combat.templates[S('captain')];
   assert.equal(t.sureMastercrafted, true);
-  assert.deepEqual(t.loot, [{ item: S('captains-call'), chance: 50 }]);
+  assert.deepEqual([t.prizes.chance, t.prizes.items[1].item], [50, S('captains-call')]);
   const call = game.inventory.templates[S('captains-call')];
-  assert.deepEqual([call.slot, call.level, call.quality, call.unique, call.bonus], ['neck', 50, 'rare', true, { dex: 4 }]);
+  assert.deepEqual([call.slot, call.level, call.quality, call.unique, call.bonus], ['neck', 50, 'rare', true, { str: 4, dex: 2 }]);
 });
 
 test('the two dungeons don\'t get in each other\'s way: separate groups, separate hours', () => {

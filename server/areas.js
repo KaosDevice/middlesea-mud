@@ -122,6 +122,10 @@
 //   gives: <item> = <class>/<class>, <item>       (optional, with "hoard:"; everyone who fought it gets one
 //                                                  they don't have yet, first those for their class;
 //                                                  no "=" means any class)
+//   prizes: 35% | <item> = <class>/<class>, <item>  (optional; when it dies, everyone who shared the
+//                                                  kill has that chance of one of them, only from those
+//                                                  for their class that they don't have yet;
+//                                                  design/dungeon-loot-draft.md)
 //   rival: <monster> | <words>                    (optional; while that monster is dead, this one
 //                                                  has a quarter fewer Hits, and looking at it
 //                                                  adds the words; design/border-draft.md)
@@ -234,6 +238,14 @@ const AREA_EXT = '.txt';
 function parseArea(text, file) {
   const errors = [];
   const err = (line, msg) => errors.push({ file, line, msg });
+  // "old-sword = warrior/holy warrior, old-ring" ("gives:" and "prizes:").
+  const itemsForClasses = (key, value, n) => value.split(',').map((s) => s.trim()).filter(Boolean).flatMap((part) => {
+    const g = /^(\S+)(?:\s*=\s*(.+))?$/.exec(part);
+    const classes = g && g[2] ? g[2].split('/').map((c) => c.trim()) : null;
+    if (g && !(classes || []).some((c) => !CLASS_IDS.includes(c))) return [{ item: g[1], classes, line: n }];
+    err(n, `Can't read ${key} "${part}". Write it like "old-sword = warrior/holy warrior, old-ring".`);
+    return [];
+  });
   const area = { id: null, name: null, line: 0 };
   const rooms = [];
   const monsters = [];
@@ -403,7 +415,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, shuts: null, hoard: null, gives: [], dies: null, rival: null, lair: null, fits: null, bars: null, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, shuts: null, hoard: null, gives: [], prizes: null, dies: null, rival: null, lair: null, fits: null, bars: null, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -539,14 +551,14 @@ function parseArea(text, file) {
           monster.hoardLine = n;
           break;
         case 'gives':
-          for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
-            const g = /^(\S+)(?:\s*=\s*(.+))?$/.exec(part);
-            const classes = g && g[2] ? g[2].split('/').map((c) => c.trim()) : null;
-            const wrong = classes && classes.find((c) => !CLASS_IDS.includes(c));
-            if (!g || wrong !== null && wrong !== undefined) { err(n, `Can't read gives "${part}". Write it like "old-sword = warrior/holy warrior, old-ring".`); continue; }
-            monster.gives.push({ item: g[1], classes, line: n });
-          }
+          monster.gives.push(...itemsForClasses('gives', value, n));
           break;
+        case 'prizes': {
+          const pr = /^(\d+)%\s*\|\s*(\S.*)$/.exec(value);
+          if (!pr || Number(pr[1]) < 1 || Number(pr[1]) > 100) err(n, 'Write "prizes: 35% | old-sword = warrior/holy warrior, old-ring".');
+          else monster.prizes = { chance: Number(pr[1]), items: itemsForClasses('prizes', pr[2], n), line: n };
+          break;
+        }
         case 'mastercrafted':
           if (value !== 'sure') err(n, 'Write "mastercrafted: sure" (it always drops a mastercrafted item of its tier).');
           else monster.sureMastercrafted = true;
@@ -1040,20 +1052,23 @@ function buildWorld(files, startRoom) {
         if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: l.line, msg: `Monster "${m.id}" drops "${l.item}", which isn't an item.` });
         else loot.push({ item: full, chance: l.chance });
       }
-      const gives = [];
-      for (const g of m.gives) {
+      const oneEach = (list, verb) => list.flatMap((g) => {
         const full = g.item.includes('/') ? g.item : `${p.area.id}/${g.item}`;
-        if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: g.line, msg: `Monster "${m.id}" gives "${g.item}", which isn't an item.` });
-        else if (!items[full].unique) errors.push({ file: areaFiles.get(p.area.id), line: g.line, msg: `Monster "${m.id}" gives "${g.item}", which must be "unique: yes" (one for each player).` });
-        else gives.push({ item: full, classes: g.classes });
-      }
+        if (!items[full]) errors.push({ file: areaFiles.get(p.area.id), line: g.line, msg: `Monster "${m.id}" ${verb} "${g.item}", which isn't an item.` });
+        else if (!items[full].unique) errors.push({ file: areaFiles.get(p.area.id), line: g.line, msg: `Monster "${m.id}" ${verb} "${g.item}", which must be "unique: yes" (one for each player).` });
+        else return [{ item: full, classes: g.classes }];
+        return [];
+      });
+      const gives = oneEach(m.gives, 'gives');
+      const prizes = m.prizes && { chance: m.prizes.chance, items: oneEach(m.prizes.items, 'has the prize') };
+      if (prizes && m.flags.includes('yields')) errors.push({ file: areaFiles.get(p.area.id), line: m.prizes.line, msg: `Monster "${m.id}" gives up instead of dying, so "prizes:" does nothing. Use "hoard:" and "gives:".` });
       if (m.hoard && !m.flags.includes('yields')) errors.push({ file: areaFiles.get(p.area.id), line: m.hoardLine, msg: `Monster "${m.id}" has "hoard:", so it needs the flag "yields".` });
       if (gives.length && !m.hoard) errors.push({ file: areaFiles.get(p.area.id), line: m.gives[0].line, msg: `Monster "${m.id}" has "gives:", so it needs "hoard:" too.` });
       monsters[id] = {
         id, area: p.area.id, name: m.name, level: m.level, hits: m.hits, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         patrol: null, // resolved below: { rooms, every }
         lair: null, fits: null, bars: null, // resolved below: a room id; { hits, damage, levels, kinds }
-        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, shuts: m.shuts, hoard: m.hoard, gives, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
+        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, shuts: m.shuts, hoard: m.hoard, gives, prizes, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

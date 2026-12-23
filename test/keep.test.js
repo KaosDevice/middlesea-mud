@@ -62,7 +62,7 @@ test('level 72 is turned away; 73 goes in', () => {
 });
 
 test('who is where, for one to four', () => {
-  const PCT = { mugg: [0.43, 0.97, 1.48, 2.86], drosa: [0.35, 0.76, 1.31, 2.52], radko: [0.28, 0.58, 1.31, 2.52], asta: [0.31, 0.8, 1.12, 2.25], vigmar: [0.45, 1.05, 1.55, 3.05] };
+  const PCT = { mugg: [0.6, 1.42, 1.97, 4.28], drosa: [0.52, 1.17, 1.76, 3.87], radko: [0.44, 1.01, 1.69, 3.96], asta: [0.46, 1.26, 1.55, 3.53], vigmar: [0.65, 1.65, 2.43, 4.48] };
   const FULL = { mugg: 924, drosa: 936, radko: 936, asta: 948, vigmar: 948 };
   for (const n of [1, 2, 3, 4]) {
     const w = world();
@@ -144,9 +144,9 @@ test('Vigmar always leaves something mastercrafted, and half the time his key', 
   const { game } = world();
   const t = game.combat.templates[S('vigmar')];
   assert.equal(t.sureMastercrafted, true);
-  assert.deepEqual(t.loot, [{ item: S('vigmars-gate-key'), chance: 50 }]);
+  assert.deepEqual([t.prizes.chance, t.prizes.items[0]], [50, { item: S('vigmars-gate-key'), classes: ['mage'] }]);
   const key = game.inventory.templates[S('vigmars-gate-key')];
-  assert.deepEqual([key.slot, key.level, key.quality, key.unique, key.bonus], ['waist', 75, 'rare', true, { int: 7 }]);
+  assert.deepEqual([key.slot, key.level, key.quality, key.unique, key.bonus], ['waist', 75, 'rare', true, { int: 7, wil: 3 }]);
 });
 
 test('no quest leads there: the keep stands on its own', () => {

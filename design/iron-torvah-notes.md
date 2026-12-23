@@ -3383,3 +3383,30 @@ it's over. Settled by the user before that:
   starts the command, as it needs a name; clicking a grey button prints its reason;
   and on a short window the map shrinks during a fight.
 - **Doesn't change:** any fight rule.
+
+### 7.23 Better dungeon loot (23 December 2026)
+
+- **The user:** "draft the better dungeon loot", then "Build it", which accepts the
+  draft's three recommendations: each player rolls for themselves; 35% at a
+  miniboss and 50% at the last boss; and Asta still leaves nothing.
+- **Built** (`design/dungeon-loot-draft.md`): fourteen new rare pieces in the hill
+  fort, the *Ruin* and Shut-Gate Keep, and a second bonus on the three that were
+  there. Krazhul's call is now Strength +4 and Dexterity +2.
+- **Open, for the user:** the bosses were set against plain gear. With two or three
+  good pieces, these or mastercrafted, players win more often than the targets say.
+  Should the bosses be set against better gear?
+- **Doesn't change:** the bosses, coins, experience, the smugglers' den and Kethis.
+
+### 7.24 Bosses for players with good gear (23 December 2026)
+
+- **The user:** "Draft it", then "Build it", which accepts the draft's three
+  recommendations: bosses expect the gear a player finds at 6 mastercrafted drops in
+  each five levels; Kethis goes up too; and dungeon bosses pay more, as their pay
+  follows their Hits.
+- **Built** (`design/boss-gear-draft.md`): all 36 bosses have more Hits, and the
+  same damage. The targets haven't changed.
+- **Claude's choice, for the user to change:** the keep's minibosses are won about
+  90% of the time, like the *Ruin*'s, because longer fights wore out groups with a
+  mage.
+- **This answers the open question in 7.23.** The strengths and win rates in the
+  older drafts are from before this change.

@@ -172,12 +172,12 @@ test('the King from the Songs and Sessarine: 2,912 Hits, they wait, and one dyin
   const [singer] = w.combat.monstersIn(P('choir-loft'));
   for (const id of ['song-king', 'sessarine']) assert.equal(w.combat.templates[P(id)].hits, 2912);
   // For one player: 30% and 28% of that, and 115% of 76-118.
-  assert.deepEqual([king.hits, king.maxHits, king.min, king.max], [874, 874, 87, 135]);
-  assert.deepEqual([singer.hits, singer.maxHits, singer.min, singer.max], [815, 815, 87, 135]);
+  assert.deepEqual([king.hits, king.maxHits, king.min, king.max], [1631, 1631, 87, 135]);
+  assert.deepEqual([singer.hits, singer.maxHits, singer.min, singer.max], [1572, 1572, 87, 135]);
   assert.match(w.say('look king'), /He's about your height\.[\s\S]*would be a hard fight alone, and gets stronger with everyone who joins in/);
   assert.equal(w.player.fight || null, null);
   w.killOne(P('song-king'));
-  assert.deepEqual([singer.hits, singer.maxHits], [815, 815]);
+  assert.deepEqual([singer.hits, singer.maxHits], [1572, 1572]);
 });
 
 test('Hessik and the two bosses may drop their weapons; the six rare items', () => {

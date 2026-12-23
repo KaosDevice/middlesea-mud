@@ -121,7 +121,7 @@ kind: named
 attacks: weapon
 keywords: havel, krupa, trapper, smuggler
 lair: krupas-den
-fits: hits 28% 60% 120% 184% | damage 71% 97% 106% 100%
+fits: hits 36% 79% 143% 206% | damage 71% 97% 106% 100%
 shuts: The door is wedged from inside, and something is snuffling along the bottom of it. "She's got your smell now," says Krupa. "I'd stay out there."
 loot: powder-bow 30%, drain-boots 35%, marten-hood 35%
 mastercrafted: sure
@@ -136,7 +136,7 @@ level: 15
 flags: animal
 keywords: button, wolverine
 lair: krupas-den
-fits: hits 30% 50% 60% 90% | damage 71% 81% 88% 83% | levels 10 14 15 15 | kinds ordinary ordinary ordinary tough
+fits: hits 38% 66% 71% 101% | damage 71% 81% 88% 83% | levels 10 14 15 15 | kinds ordinary ordinary ordinary tough
 description:
   A wolverine as big as a sheepdog, dark brown and very well fed. Krupa
   found her in one of his own traps when she was small enough to carry in

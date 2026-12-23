@@ -43,6 +43,14 @@
 //     --hits=130 --damage=90: at other shares of its strength, for this size;
 //     --aim=70: find the Hits that make it won 70% of the time on average, at
 //     several damages, and how far apart the teams come out)
+//     --prizes=hill-fort: they also wear every piece that dungeon's bosses have for
+//     their class (design/dungeon-loot-draft.md); works with --boss and --named
+//     (--pieces=main: without their second bonuses; --pieces=mastercrafted: as many
+//     mastercrafted ones instead)
+//     --worn=12: dressed in what they'd have found by that level, at that many
+//     mastercrafted drops in each tier (12 is what the game gives someone alone;
+//     design/boss-gear-draft.md); --by=130: bosses with 130% of their Hits;
+//     --find=70: the share of their Hits at which teams win 70% on average
 //     (--back: the fallen walk back into the fight, while others keep it going)
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -72,7 +80,12 @@ const VISIT = process.argv.includes('--visit');
 const BOSS = process.argv.includes('--boss');
 const BACK = process.argv.includes('--back');
 const NAMED = process.argv.includes('--named');
+const PRIZES = (process.argv.find((a) => a.startsWith('--prizes=')) || '').slice(9);
+const WORN = Number((process.argv.find((a) => a.startsWith('--worn=')) || '').slice(7));
+const PIECES = (process.argv.find((a) => a.startsWith('--pieces=')) || '').slice(9);
 const pct = (what) => Number((process.argv.find((a) => a.startsWith(`--${what}=`)) || '=100').split('=')[1]);
+const BY = pct('by');
+const FIND = process.argv.some((a) => a.startsWith('--find=')) ? pct('find') : 0;
 const DUNGEON = VISIT || BOSS || NAMED || process.argv.includes('--dungeon');
 const L = DUNGEON ? Number(ARGS[2] || 25) : HUNDRED ? 100 : NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
 const SKY_MULT = process.argv.find((a) => a.startsWith('--sky-mult='));
@@ -117,6 +130,38 @@ function person(key) {
   const player = game.enter(acc, name, () => {}, () => {});
   return (people[key] = { cls, name, player, ch: player.character });
 }
+// What someone of this class wears by level L: every tier's drops, from the
+// game's own code, and the best for each place (SIM-ONLY: a point of the class's
+// first stat counts 1, of its other main stats 0.6, of the rest 0.1, and 4 armor 1).
+const MAIN = { warrior: ['str', 'hea', 'dex'], rogue: ['dex', 'str', 'hea'], scout: ['dex', 'hea', 'str'], mage: ['int', 'hea', 'wil'], priest: ['spi', 'dex', 'hea'], 'holy warrior': ['str', 'spi', 'hea'] };
+const kits = {};
+const { itemView, armourValue, mayWearWeight } = require('../server/items');
+function kit(p, plainGear) {
+  const list = (kits[p.cls] = kits[p.cls] || []);
+  if (list.length >= 60) return list[rng.range(0, 59)];
+  const view = (i) => itemView(game.inventory.templates[i.t], i);
+  const worth = (i) => { const v = view(i); return armourValue(v) / 4 + Object.entries(v.bonus || {}).reduce((a, [s, n]) => a + (s === 'dex' ? Math.min(n, 2) : n) * (s === MAIN[p.cls][0] ? 1 : MAIN[p.cls].includes(s) ? 0.6 : 0.1), 0); };
+  combat.templates['sim/dropper'] = { sureMastercrafted: true };
+  const found = [];
+  for (let t = 5; t <= GT; t += 5) {
+    const n = t < GT ? WORN : Math.round((WORN * (L - GT)) / 5);
+    for (let i = 0; i < n; i++) found.push(combat.mastercraftedDrop({ level: t, kind: 'ordinary', template: 'sim/dropper' }, p.player));
+  }
+  const eq = { ...plainGear };
+  const usable = found.filter((i) => i && view(i).kind === 'armour' && mayWearWeight(p.cls, view(i).weight)).sort((a, b) => worth(b) - worth(a));
+  for (const i of usable) {
+    const s = view(i).slot;
+    const places = ['finger', 'trinket'].includes(s) ? [`${s}1`, `${s}2`] : [s];
+    const free = places.find((x) => !eq[x] || (!eq[x].q && worth(eq[x]) < worth(i)));
+    if (free) eq[free] = i;
+  }
+  for (const s of ['main', 'off', 'ranged']) { // a weapon of their own kind and tier
+    const i = eq[s] && found.find((f) => f && f.t === eq[s].t);
+    if (i) eq[s] = { t: i.t, q: 'mastercrafted' };
+  }
+  list.push(eq);
+  return eq;
+}
 function ready(p, without) {
   const c = CLASSES[p.cls];
   const god = c.god ? (L > 50 && p.cls === 'priest' ? 'ilomadar' : HOLY_GOD) : null;
@@ -127,6 +172,28 @@ function ready(p, without) {
   if (w[1]) eq.off = { t: `gear/t${GT}-${w[1]}` };
   if (WEIGHT[p.cls] === 'heavy') eq.off = { t: 'common/kite-shield' };
   if (p.cls === 'priest') eq.off = { t: 'common/buckler' };
+  if (PRIZES) {
+    const spare = []; // --pieces=mastercrafted: as many mastercrafted ones instead
+    for (const [id, m] of Object.entries(combat.templates)) {
+      if (!id.startsWith(`${PRIZES}/`) || !m.prizes) continue;
+      for (const g of m.prizes.items) {
+        if (g.classes && !g.classes.includes(p.cls)) continue;
+        const t = game.inventory.templates[g.item];
+        const slot = t.kind === 'weapon' ? 'main' : ['finger', 'trinket'].includes(t.slot) ? `${t.slot}1` : t.slot;
+        if (PIECES === 'mastercrafted') spare.push(t.kind);
+        else eq[slot] = { t: g.item, ...(PIECES === 'main' && t.kind !== 'weapon' ? { b: Object.fromEntries(Object.entries(t.bonus).slice(0, 1)) } : {}) };
+      }
+    }
+    const main = { warrior: 'str', 'holy warrior': 'str', priest: 'spi', rogue: 'str', scout: 'hea', mage: 'int' }[p.cls];
+    const bonus = GT >= 95 ? 9 : GT >= 85 ? 8 : GT >= 75 ? 7 : GT >= 50 ? 4 : 2;
+    const places = [['neck', 'amulet'], ['finger1', 'ring'], ['trinket1', 'charm']];
+    for (const kind of spare) {
+      if (kind === 'weapon') eq.main = { ...eq.main, q: 'mastercrafted' };
+      else { const [slot, id] = places.shift(); eq[slot] = { t: `gear/t${GT}-${id}`, q: 'mastercrafted', b: { [main]: bonus } }; }
+    }
+  }
+  p.ch.className = p.cls;
+  if (WORN) Object.assign(eq, kit(p, eq));
   Object.assign(p.ch, {
     room: YARD, level: L, className: p.cls, caster: c.caster, god, equipment: eq, inventory: [], stats: { ...builtPlayer(p.cls, L).s },
     skills: game.classes.skillsFor(p.cls, god).filter((s) => s.level <= L).map((s) => s.id).filter((id) => id !== without), poison: null, slow: null, paralysis: null,
@@ -248,6 +315,12 @@ const line = (classes, foes, without) => {
   for (let i = 0; i < N; i++) { const r = fightOnce(team, foes, without); if (r.win) w++; down += r.fallen; }
   return `${((100 * w) / N).toFixed(0).padStart(3)}% (${(down / N).toFixed(1)} fall)`;
 };
+// The share of its Hits at which it's won FIND% of the time.
+function find(teams, strength) {
+  let lo = 80, hi = 400;
+  while (hi - lo > 4) { const mid = Math.round((lo + hi) / 2); strength(mid); if (teams() > FIND) lo = mid; else hi = mid; }
+  return `${Math.round((lo + hi) / 2)}% of its Hits`;
+}
 if (BOSS) {
   const [, , , wayIn, where, size] = ARGS;
   const lair = `${wayIn.split('/')[0]}/${where}`;
@@ -257,7 +330,10 @@ if (BOSS) {
     5: [['warrior', 'rogue', 'mage', 'priest', 'scout'], mix], 6: [[...mix, 'priest'], [...mix, 'mage2']], 7: [[...mix, 'priest', 'mage2'], [...mix, 'rogue2', 'mage2']],
     8: [[...mix, 'priest', 'mage2', 'rogue2'], [...mix, 'warrior2', 'mage2', 'rogue2']], 9: [[...mix, 'priest', 'mage2', 'rogue2', 'scout2'], [...mix, 'warrior2', 'mage2', 'rogue2', 'scout2']],
     10: [[...mix, 'priest', 'priest2', 'mage2', 'rogue2', 'scout2'], [...mix, 'warrior2', 'priest', 'mage2', 'rogue2', 'scout2'], [...mix, 'warrior2', 'holy warrior2', 'mage2', 'rogue2', 'scout2']] };
-  for (const t of TEAMS[size]) {
+  const own = new Map(Object.values(combat.templates).filter((t) => t.lair === lair).map((t) => [t, t.fits]));
+  const strength = (by) => { for (const [t, f] of own) t.fits = { ...f, hits: f.hits.map((h) => (h * by) / 100) }; };
+  strength(BY);
+  const tryTeam = (t, quiet) => {
     const team = t.map(person);
     let won = 0, down = 0, rounds = 0;
     for (let i = 0; i < N; i++) {
@@ -290,8 +366,12 @@ if (BOSS) {
       if (!left()) won++;
       down += team.filter((p) => p.ch.room !== lair).length;
     }
-    console.log(`${size}: ${t.join(' + ').padEnd(104)} won ${((100 * won) / N).toFixed(0).padStart(3)}%, ${(down / N).toFixed(1)} down, ${(rounds / N).toFixed(0)} rounds`);
-  }
+    if (!quiet) console.log(`${size}: ${t.join(' + ').padEnd(104)} won ${((100 * won) / N).toFixed(0).padStart(3)}%, ${(down / N).toFixed(1)} down, ${(rounds / N).toFixed(0)} rounds`);
+    return (100 * won) / N;
+  };
+  const teams = () => { const w = TEAMS[size].map((t) => tryTeam(t, FIND)); return w.reduce((a, b) => a + b) / w.length; };
+  if (FIND) console.log(`${lair} ${size}: ${find(teams, strength)}`);
+  else console.log(`${lair} ${size} average ${teams().toFixed(0)}%`);
   fs.rmSync(dataDir, { recursive: true, force: true });
   process.exit(0);
 }
@@ -409,6 +489,11 @@ if (DUNGEON) {
         continue;
       }
       set(given('hits'), given('damage'));
+      const strength = (by) => { t.fits = { ...own, hits: own.hits.map((h) => (h * by) / 100) }; };
+      if (BY !== 100) strength(BY);
+      const teams = () => { const w = TEAMS[size].map((c) => Number(line(c, foes, null).slice(0, 3))); return w.reduce((a, b) => a + b) / w.length; };
+      if (FIND) { console.log(`${foes[foes.length - 1]} ${size}: ${find(teams, strength)}`); continue; }
+      if (process.argv.includes('--brief')) { console.log(`${foes[foes.length - 1]} ${size} average ${teams().toFixed(0)}%`); continue; }
     }
     Object.assign(spent, { rounds: 0, fights: 0 });
     const got = TEAMS[size].map((t) => `${t.map((c) => c.split(' ').map((w) => w[0]).join('')).join('+')} ${line(t, foes, null).trim()}`);

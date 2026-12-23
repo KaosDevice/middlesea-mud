@@ -1398,6 +1398,22 @@ class Combat {
     this.sharing.tellHoard(heap, helpers, fell, cap(the(m.name)));
   }
 
+  // A dungeon boss's own pieces ("prizes:"; design/dungeon-loot-draft.md):
+  // everyone who shared the kill rolls for themselves, and only gets one meant
+  // for their class that they don't have yet. Returns [item, player] pairs.
+  prizesFor(t, helpers) {
+    const inv = this.game.inventory;
+    const won = [];
+    for (const p of t.prizes ? helpers : []) {
+      if (!this.rng.pct(t.prizes.chance)) continue;
+      const ch = p.character;
+      const pool = t.prizes.items.filter((g) => (!g.classes || g.classes.includes(ch.className)) && !inv.owns(ch, g.item)
+        && this.game.classes.mayWield(ch, inv.templates[g.item]));
+      if (pool.length) won.push([{ t: pool[this.rng.range(0, pool.length - 1)].item }, p]);
+    }
+    return won;
+  }
+
   monsterDies(m, killer) {
     const room = m.room;
     const helpers = this.sharing.helpers(m, killer);
@@ -1430,6 +1446,7 @@ class Combat {
       [...items].sort((a, b) => unique(a) - unique(b)).forEach(ownerOf);
       const found = this.mastercraftedDrop(m, killer, ownerOf);
       if (found) items.push(found);
+      for (const [item, p] of this.prizesFor(t, helpers)) { items.push(item); owners.set(item, p); }
       const list = this.corpses.get(room) || [];
       const corpse = { name: `the corpse of ${m.name}`, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items };
       if (shared) this.sharing.setAside(corpse, helpers, killer, owners);

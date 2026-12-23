@@ -253,7 +253,8 @@ kind: named
 attacks: weapon
 keywords: skorvug, dhazh, slave-master, master
 lair: holding-pens
-fits: hits 34% 81% 138% 247% | damage 85% 120% 130% 130%
+prizes: 35% | skorvugs-keys = priest/holy warrior
+fits: hits 47% 117% 192% 380% | damage 85% 120% 130% 130%
 shuts: Skorvug Dhazh has put a bucket down in the way and is standing behind it. "Nagh," he says. "Not again."
 bars: north | Skorvug Dhazh shuts the gate to the hole and stands in front of it. "Hurgh! Crew only."
 greets: Skorvug Dhazh puts down a water bucket. "They get two meals a day from me," he says. "Ask anyone. You won't find that on the other ships."
@@ -269,14 +270,15 @@ kind: named
 flags: animal
 keywords: bolzhug, barrel, walrus
 lair: hauling-hole
-fits: hits 46% 99% 173% 275% | damage 70% 105% 110% 120%
+prizes: 35% | barrel-strap = warrior/holy warrior
+fits: hits 58% 131% 254% 418% | damage 70% 105% 110% 120%
 shuts: Bolzhug is throwing himself about on the ice, and there's no room to get past him.
 bars: up | Bolzhug rolls across the foot of the ramp and stays there.
 greets: Bolzhug heaves himself up out of the hole and bellows at you, blowing fish.
 description:
   A bull walrus the size of a cart, with brass caps on his tusks. The crew
   raised him from a calf and named him Barrel, in Abyssal. He hauls their
-  boats and their anchor cable. He knows everyone who's allowed here, and
+  boats and their anchor cable, in a harness with a broad strap. He knows everyone who's allowed here, and
   you aren't one of them.
 
 monster: gunner
@@ -286,7 +288,8 @@ kind: named
 attacks: weapon
 keywords: ghezhk, gunner
 lair: gun-deck
-fits: hits 31% 66% 110% 189% | damage 85% 125% 145% 160%
+prizes: 35% | gunners-rammer = mage, gunners-gloves = rogue/scout/priest
+fits: hits 40% 104% 169% 268% | damage 85% 125% 145% 160%
 shuts: Ghezhk has rolled a cannon across the way in. "You've bled on my floor," says Ghezhk. "Stay out."
 bars: up | Ghezhk has a foot on the ladder and a rammer across it. "Nagh. You've walked on my floor in those boots," says Ghezhk. "You're not going up as well."
 greets: Ghezhk looks up from polishing a cannon. "If you've come from the captain, I want my money. If you haven't, get off my deck."
@@ -302,9 +305,9 @@ kind: named
 attacks: weapon
 keywords: krazhul, uzhda, captain
 lair: great-cabin
-fits: hits 27% 65% 110% 160% | damage 75% 125% 130% 135%
+fits: hits 37% 96% 158% 243% | damage 75% 125% 130% 135%
 shuts: The cabin door is held shut from inside. "I've heard what you had to say," says Captain Krazhul.
-loot: captains-call 50%
+prizes: 50% | krazhuls-loan = mage, captains-call = warrior/rogue/scout/holy warrior
 mastercrafted: sure
 greets: Captain Krazhul looks you over from behind the table. "That's my cargo you've been walking past," she says. "If I go home without it they take the ship. Dhorg! Vashk!" Her brother gets up.
 dies: Down in the hold a woman's voice calls out, "She's dead! Bring the blankets, all of them. We're going home."
@@ -320,7 +323,7 @@ level: 48
 attacks: weapon
 keywords: dhorg, mate, brother
 lair: great-cabin
-fits: hits 90% 90% 90% 90% | damage 135% 145% 130% 135% | levels 38 40 44 44 | kinds ordinary ordinary ordinary tough
+fits: hits 123% 132% 130% 137% | damage 135% 145% 130% 135% | levels 38 40 44 44 | kinds ordinary ordinary ordinary tough
 description:
   The first mate, a big man with his sister's square face. He has sailed
   with her since they were children. He looks to see what she's going to
@@ -336,9 +339,86 @@ armour: 0
 level: 50
 quality: rare
 unique: yes
-bonus: dex +4
+bonus: str +4, dex +2
 value: 25 towers
 keywords: call, silver, krazhul, whistle
 description:
   A thin silver whistle on a chain, the kind used for giving orders over
   the wind. The mouthpiece is worn flat on one side.
+
+item: skorvugs-keys
+name: Skorvug's keys
+kind: armour
+slot: trinket
+armour: 0
+level: 50
+quality: rare
+unique: yes
+bonus: spi +4, hea +2
+value: 25 towers
+keywords: keys, key, ring, skorvug
+description:
+  An iron ring with eleven keys on it. Between them they fit every cuff in
+  the hold.
+
+item: barrel-strap
+name: the barrel strap
+kind: armour
+slot: waist
+weight: heavy
+armour: 0
+level: 50
+quality: rare
+unique: yes
+bonus: str +4, hea +2
+value: 25 towers
+keywords: strap, barrel, belt, harness
+description:
+  The broad strap from Bolzhug's harness, thick hide with a brass buckle.
+  Wound twice around you, it makes a belt.
+
+item: gunners-rammer
+name: Ghezhk's rammer
+kind: weapon
+weapon: staff
+level: 50
+quality: rare
+unique: yes
+effect: fire
+value: 55 towers
+keywords: rammer, staff, brass, ghezhk
+description:
+  A long brass rammer for a ship's cannon, polished every day. One end is
+  scorched black, and it still smells of powder.
+
+item: gunners-gloves
+name: the gunner's gloves
+kind: armour
+slot: hands
+weight: light
+armour: 3
+level: 50
+quality: rare
+unique: yes
+bonus: hea +4, str +2
+value: 26 towers
+keywords: gloves, gunner, ghezhk
+description:
+  Close-fitting leather gloves. They've been burned through twice, and
+  patched both times with great care.
+
+item: krazhuls-loan
+name: Krazhul's loan
+kind: armour
+slot: trinket
+armour: 0
+level: 50
+quality: rare
+unique: yes
+bonus: int +4, wil +2
+value: 25 towers
+keywords: loan, paper, krazhul
+description:
+  The paper Captain Krazhul borrowed the price of her ship on, folded small.
+  The margins are full of her sums: how many aboard, how many sold, and
+  what would be left. The answer is never enough.

@@ -326,7 +326,7 @@ name: the beastman war-leader
 level: 21
 attacks: weapon
 kind: named
-fits: hits 61% 89% 177% 284% | damage 100% 140% 140% 140%
+fits: hits 71% 109% 207% 332% | damage 100% 140% 140% 140%
 shuts: The war-leader has kicked a pit prop across the tunnel, and half the wall came down with it. "Nagh!" it roars at you.
 weak: fire
 keywords: war-leader, leader, beastman

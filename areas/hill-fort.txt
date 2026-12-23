@@ -210,7 +210,8 @@ kind: named
 attacks: weapon
 keywords: tovik, captain, gate
 lair: the-gate
-fits: hits 40% 85% 150% 235% | damage 85% 120% 128% 135%
+prizes: 35% | gate-staff = mage, bar-gloves = warrior/holy warrior
+fits: hits 44% 104% 186% 291% | damage 85% 120% 128% 135%
 shuts: Tovik has a hand flat against the front of whoever comes back. "One go each," says Tovik.
 bars: north | Tovik steps across the passage. "Nobody goes by. That's the whole job."
 greets: Tovik looks up from the bar. "No sledge, no toll. No toll, no business here. Go home."
@@ -227,7 +228,8 @@ kind: named
 attacks: weapon
 keywords: yeva, beast-keeper, keeper
 lair: bear-yard
-fits: hits 25% 50% 110% 170% | damage 70% 130% 120% 110%
+prizes: 35% | dog-hair-coat = rogue/scout, red-scarf = priest/holy warrior
+fits: hits 29% 61% 136% 211% | damage 70% 130% 120% 110%
 shuts: Yeva cracks her goad across the way in. "I've seen you off once," she says.
 bars: north | Yeva puts herself between you and the steps. "Not that way," she says. "Not past me."
 greets: Yeva is waiting at the foot of the steps with a goad in her hand. "You came through my dogs," she says. "I heard it."
@@ -242,7 +244,7 @@ level: 24
 flags: animal
 keywords: bear
 lair: bear-yard
-fits: hits 85% 85% 85% 85% | damage 120% 130% 120% 110% | levels 18 22 24 24 | kinds ordinary ordinary ordinary tough
+fits: hits 97% 104% 105% 105% | damage 120% 130% 120% 110% | levels 18 22 24 24 | kinds ordinary ordinary ordinary tough
 description:
   A brown bear with a red wool collar. The chain on the post isn't
   fastened to it.
@@ -254,9 +256,9 @@ kind: named
 attacks: weapon
 keywords: grell, chief, robber-chief
 lair: grells-hall
-fits: hits 40% 85% 163% 255% | damage 90% 120% 120% 130%
+fits: hits 46% 110% 210% 303% | damage 90% 120% 120% 130%
 shuts: Somebody has pushed the long table up against the door. "You've been," says Grell, from behind it.
-loot: grells-ring 50%
+prizes: 50% | grells-book = mage, grells-ring
 mastercrafted: sure
 greets: Grell closes the account book and gets up. "Eleven years I walked beside those sledges, and they docked my pay for the boots I wore out. So I won't be saying sorry."
 dies: Down in the storehouse somebody shouts, "Is that Grell finished? Then I'm off home!"
@@ -276,9 +278,85 @@ armour: 0
 level: 25
 quality: rare
 unique: yes
-bonus: hea +3
+bonus: hea +3, str +1
 value: 13 towers
 keywords: ring, gold, grell
 description:
   A broad gold ring, the first thing Grell ever bought with the money
   from a stolen load. It has been worn for work, and it's scratched.
+
+item: gate-staff
+name: Tovik's gate staff
+kind: weapon
+weapon: staff
+level: 25
+quality: rare
+unique: yes
+effect: frost
+value: 30 towers
+keywords: staff, gate, tovik
+description:
+  A long staff shod with iron. It has stood in the snow by the gate for so
+  many winters that the cold has stayed in the iron.
+
+item: bar-gloves
+name: Tovik's bar gloves
+kind: armour
+slot: hands
+weight: heavy
+armour: 3
+level: 25
+quality: rare
+unique: yes
+bonus: str +3, hea +1
+value: 14 towers
+keywords: gloves, bar, tovik
+description:
+  Thick gloves with iron plates on the backs. The palms are worn smooth
+  from lifting the log across the gate, morning and night.
+
+item: dog-hair-coat
+name: Yeva's dog-hair coat
+kind: armour
+slot: chest
+weight: light
+armour: 6
+level: 25
+quality: rare
+unique: yes
+bonus: hea +3, dex +1
+value: 14 towers
+keywords: coat, dog, hair, yeva
+description:
+  A long felt coat, warm and light, with the hair of a dozen dogs worked
+  into it. Dogs sniff it once and lose interest in you.
+
+item: red-scarf
+name: Yeva's red scarf
+kind: armour
+slot: neck
+armour: 0
+level: 25
+quality: rare
+unique: yes
+bonus: spi +3, hea +1
+value: 13 towers
+keywords: scarf, red, yeva
+description:
+  A red wool scarf, knitted from the same ball as the bear's collar. She
+  did the collar first, and had to finish the scarf in a hurry.
+
+item: grells-book
+name: Grell's account book
+kind: armour
+slot: trinket
+armour: 0
+level: 25
+quality: rare
+unique: yes
+bonus: int +3, wil +1
+value: 13 towers
+keywords: book, account, grell
+description:
+  A small, thick book of loads, prices and shares, all in the same neat
+  hand. Every share is worked out to the last bit, and the sums are right.

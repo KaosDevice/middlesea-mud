@@ -139,6 +139,8 @@ Krazhuls fight together.
 
 ### How often players win now (changed 22 December 2026)
 
+**Hits went up again on 23 December 2026: see `boss-gear-draft.md`, section 9.**
+
 The user found the old results too easy ("that's not great") and agreed to these
 targets: a miniboss should be won 80-90% of the time and a last boss 65-75%, on a
 first try. The table above has the new numbers: harder blows, and not many more

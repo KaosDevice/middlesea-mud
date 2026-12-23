@@ -166,7 +166,8 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     ];
     const habits = [...(mixed.has(id) ? ['sometimes attacks on sight (mixed pairs)'] : []), ...(m.flags.length ? m.flags.map((f) => HABITS[f] || f) : (mixed.has(id) ? [] : ['waits to be attacked'])), ...(band.has(id) ? ['fights in a war band (the band shares the coins and experience of one room-level monster)'] : []), ...elements].join(', ');
     const loot = [...(m.sureMastercrafted ? ['always a mastercrafted item of its tier'] : []),
-      ...m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`)].join(', ') || 'none';
+      ...m.loot.map((l) => `${(world.items[l.item] && world.items[l.item].name) || l.item} ${l.chance}%`),
+      ...(m.prizes ? [`for each player, a ${m.prizes.chance}% chance of one for their class: ${m.prizes.items.map((g) => `${world.items[g.item].name} (${g.classes ? g.classes.join(', ') : 'any class'})`).join('; ')}`] : [])].join(', ') || 'none';
     const quests = questsFor(id);
     lines.push(`| ${cell(m.name)} | \`${id}\` | ${m.level} | ${m.kind} | ${s.hits} | ${s.min}-${s.max} | ${s.attack} / ${s.defence} | ${cell(habits)} | ${cell((where[id] || ['nowhere (spawned by GMs)']).map((x) => (typeof x === 'function' ? x() : x)).join(', '))} | ${cell(loot)} | ${coins} | ${xp} | ${cell(quests.join(', ') || '-')} |`);
   }

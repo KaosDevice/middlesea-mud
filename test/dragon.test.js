@@ -91,14 +91,14 @@ test('ten can go in together, and not eleven; she is made to fit', () => {
   team[10].ch.room = P('green-road');
   team[0].say('enter');
   assert.ok(team.slice(0, 10).every((p) => p.ch.room === P('ice-stair')));
-  assert.equal(w.kethis().maxHits, Math.round(1248 * 14.6));
-  const PCT = [55, 160, 270, 465, 600, 785, 960, 1180, 1290, 1460];
+  assert.equal(w.kethis().maxHits, Math.round(1248 * 21.75));
+  const PCT = [92, 267, 416, 693, 894, 1170, 1459, 1794, 1961, 2175];
   const { fits } = w.game.combat.templates[P('kethis')];
   assert.deepEqual(fits.hits, PCT);
   assert.equal(fits.damage.length, 10);
   const solo = world();
   solo.join('Ana').say('enter alone');
-  assert.equal(solo.kethis().maxHits, Math.round(1248 * 0.55));
+  assert.equal(solo.kethis().maxHits, Math.round(1248 * 0.92));
 });
 
 test('the other dungeons still take four', () => {

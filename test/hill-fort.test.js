@@ -61,7 +61,7 @@ test('one of the slope\'s visitors goes in: who is where, for one and for four',
       'guardroom a hired guard': n, 'upper-yard a hired guard': n, 'dog-pens a sled dog': n, 'wall-walk a lookout': n,
       'lower-yard a robber': n, 'sledge-shed a robber': n, 'bunk-hall a robber': n,
     });
-    assert.deepEqual(['tovik', 'yeva', 'grell'].map((id) => w.one(id).maxHits), n === 1 ? [134, 84, 139] : [790, 571, 887]);
+    assert.deepEqual(['tovik', 'yeva', 'grell'].map((id) => w.one(id).maxHits), n === 1 ? [148, 97, 160] : [978, 709, 1054]);
   }
 });
 
@@ -126,9 +126,9 @@ test('Grell always leaves something mastercrafted, and half the time the ring', 
   const { game } = world();
   const t = game.combat.templates[F('grell')];
   assert.equal(t.sureMastercrafted, true);
-  assert.deepEqual(t.loot, [{ item: F('grells-ring'), chance: 50 }]);
+  assert.deepEqual([t.prizes.chance, t.prizes.items[1]], [50, { item: F('grells-ring'), classes: null }]);
   const ring = game.inventory.templates[F('grells-ring')];
-  assert.deepEqual([ring.slot, ring.level, ring.quality, ring.unique, ring.bonus], ['finger', 25, 'rare', true, { hea: 3 }]);
+  assert.deepEqual([ring.slot, ring.level, ring.quality, ring.unique, ring.bonus], ['finger', 25, 'rare', true, { hea: 3, str: 1 }]);
 });
 
 test('no quest leads there: the fort stands on its own', () => {

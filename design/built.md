@@ -928,3 +928,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `skills.js` and the others, so **a new skill, or a new reason to refuse one, needs
   a line there too**; the tests compare each reason with the command's own answer.
   `combat.numberFoe` gives out foe numbers. Tests in `test/fight-panel.test.js`.
+- **Dungeon loot (23 December 2026)** (`design/dungeon-loot-draft.md`, notes 7.23):
+  "prizes: 35% | item = class/class, item" in an area file; `combat.prizesFor` rolls
+  once for each helper. `sim/group-skills.js --prizes=keep` dresses the test
+  characters in a dungeon's pieces, and `--pieces=mastercrafted` in as many
+  mastercrafted ones. Tests in `test/dungeon-loot.test.js`.
+- **Bosses for good gear (23 December 2026)** (`design/boss-gear-draft.md`, notes
+  7.24): the first number in each boss's "fits:" went up. `sim/group-skills.js
+  --worn=6` dresses the test characters in what they'd have found, using the game's
+  own drops, and `sim/tune-bosses.js` checks or tunes all 36 bosses at once.
+  **Tune new bosses with it, not in plain gear.**
