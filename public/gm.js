@@ -49,6 +49,7 @@
     for (const i of lists.items) $('gm-give-item').appendChild(option(i.id, i.label));
     for (const r of lists.rooms) $('gm-move-room').appendChild(option(r.id, r.label));
     await loadRooms();
+    await loadTests();
     $('gm-login').hidden = true;
     $('gm-screen').hidden = false;
     stream = new EventSource(`/api/gm/stream?token=${encodeURIComponent(token)}`);
@@ -403,5 +404,74 @@
   $('gm-move').addEventListener('submit', (e) => {
     e.preventDefault();
     act('/api/gm/move', { player: $('gm-move-player').value, room: $('gm-move-room').value });
+  });
+
+  // ---------- Test characters (design/test-characters-draft.md) ----------
+
+  let tests = null;
+  // What happened is said beside the box too: the page's top line may be
+  // scrolled out of sight.
+  async function testAct(url, body, after) {
+    const line = $('gm-test-result');
+    try {
+      const r = await post(url, body);
+      say(r.text);
+      line.textContent = r.text;
+      line.className = 'gm-ok';
+      await after();
+    } catch (err) {
+      say(err.message, true);
+      line.textContent = err.message;
+      line.className = 'error';
+    }
+  }
+  async function loadTests() {
+    const first = !tests;
+    tests = await post('/api/gm/test-options');
+    if (first) {
+      for (const c of tests.classes) $('gm-test-class').appendChild(option(c.id, c.id));
+      for (const g of tests.gods) $('gm-test-god').appendChild(option(g.id, g.name));
+      $('gm-test-level').min = tests.least;
+      $('gm-test-level').max = tests.most;
+      testChoices();
+    }
+    const list = $('gm-test-mine');
+    list.textContent = '';
+    for (const c of tests.mine) {
+      const li = make('li', `${c.label} `);
+      const b = make('button', 'Delete', 'gm-link');
+      b.type = 'button';
+      // Asks first: the button changes to "Really delete <name>?".
+      b.addEventListener('click', () => {
+        if (!b.dataset.sure) { b.dataset.sure = 'yes'; b.textContent = `Really delete ${c.name}?`; return; }
+        testAct('/api/gm/test-delete', { name: c.name }, loadTests);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    }
+  }
+
+  // A god only for the classes that have one; the camp and the dungeon
+  // doors that go with the level.
+  function testChoices() {
+    const c = tests.classes.find((x) => x.id === $('gm-test-class').value);
+    $('gm-test-god-row').hidden = !(c && c.god);
+    const level = Number($('gm-test-level').value);
+    const start = $('gm-test-start');
+    const was = start.value;
+    start.textContent = '';
+    const camp = tests.camps.find((x) => level >= x.from);
+    start.appendChild(option('camp', camp ? `The camp: ${camp.name}` : 'The camp'));
+    for (const d of tests.doors) if (d.level <= level) start.appendChild(option(d.id, `The way into ${d.name} (level ${d.level})`));
+    if ([...start.options].some((o) => o.value === was)) start.value = was;
+  }
+  $('gm-test-class').addEventListener('change', testChoices);
+  $('gm-test-level').addEventListener('input', testChoices);
+  $('gm-test').addEventListener('submit', (e) => {
+    e.preventDefault();
+    testAct('/api/gm/test-make', {
+      name: $('gm-test-name').value.trim(), className: $('gm-test-class').value, god: $('gm-test-god-row').hidden ? null : $('gm-test-god').value,
+      level: Number($('gm-test-level').value), gear: $('gm-test-gear').value, start: $('gm-test-start').value,
+    }, () => { $('gm-test-name').value = ''; return loadTests(); });
   });
 })();

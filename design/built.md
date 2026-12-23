@@ -942,3 +942,10 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   7.25): `R.restSpeed(level)` speeds up rest past 40; `quests.worth` pays the
   patrols past 40, and less to someone below their level. `sim/leveling.js` shows
   where a kill's time goes and tries other rules. Tests in `test/leveling.test.js`.
+- **Ready-made test characters and the daily saves copy (23 December 2026)**
+  (`design/test-characters-draft.md`, notes 7.30): `server/test-characters.js` makes,
+  remakes and deletes characters marked `test: true`, and refuses any other. Its
+  `foundGear` is shared with `sim/group-skills.js`, so the order of its dice matters.
+  `combat.mastercraftedItem` is the drop itself, split from the chance of one.
+  `server/save-backups.js` runs only in the real server, not in tests' `createServer`.
+  Tests in `test/test-characters.test.js` and `test/save-backups.test.js`.

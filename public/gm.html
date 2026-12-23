@@ -64,6 +64,23 @@
             <h2>Recent actions</h2>
             <ul id="gm-log"></ul>
           </section>
+
+          <!-- Ready-made test characters (design/test-characters-draft.md) -->
+          <section class="gm-box">
+            <h2>Make a test character</h2>
+            <form id="gm-test" class="gm-form">
+              <label>Name <input id="gm-test-name" maxlength="16" autocomplete="off" required></label>
+              <label>Level <input id="gm-test-level" type="number" min="5" max="100" value="25" required></label>
+              <label>Class <select id="gm-test-class" required></select></label>
+              <label id="gm-test-god-row" hidden>God <select id="gm-test-god"></select></label>
+              <label>Gear <select id="gm-test-gear"><option value="found">Found gear</option><option value="plain">Plain shop gear</option></select></label>
+              <label>Starts at <select id="gm-test-start"></select></label>
+              <button type="submit">Make it</button>
+            </form>
+            <p id="gm-test-result" role="status"></p>
+            <p class="hint">It goes on your own account: pick it on the game page. While playing it, "gm remake 60 mage" changes its level and class.</p>
+            <ul id="gm-test-mine"></ul>
+          </section>
         </div>
 
         <div class="gm-col">

@@ -3470,3 +3470,17 @@ it's over. Settled by the user before that:
   without it; and "she" for the drum-runner at the door and the war hound.
 - **Built** (`design/big-pot-draft.md`): three steps and the choice, which gives no
   points. New: only the copper rivet. The pit cook and the war hound were there already.
+
+### 7.30 Ready-made test characters and a daily copy of the saves (23 December 2026)
+
+- **The user:** "Draft it", to the first of five suggested improvements (test
+  characters, with the saves backup included), then "Build it", which accepts the
+  draft's three recommendations: they live in the real game on your GM account; stories
+  more than ten levels below count as finished; and 14 days of saves are kept.
+- **Built** (`design/test-characters-draft.md`, section 12): a box on the GM screen to
+  make and delete them, "gm remake", and a copy of the saves each day with
+  "restore-saves" to put one back.
+- **Doesn't change:** any fight rule, monster, price or drop.
+- **Found, open:** the boss simulator counts gear twice, so the bosses may be much harder
+  than their targets (the same section has the numbers). Nothing changed; the user's
+  choice.

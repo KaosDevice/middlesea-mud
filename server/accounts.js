@@ -112,6 +112,13 @@ class Accounts {
     return character;
   }
 
+  // For test characters only (test-characters.js checks that).
+  deleteCharacter(account, character) {
+    account.characters.splice(account.characters.indexOf(character), 1);
+    this.characterOwner.delete(character.name.toLowerCase());
+    this.save(account);
+  }
+
   // Step 3: give a character its ancestry, stats and languages. A character
   // can only be set up once.
   finishCharacter(account, name, build) {

@@ -16,6 +16,7 @@ const { isReady, BASE, POINTS, MIN, MAX_AT_CREATION } = require('./characters');
 const config = require('./config');
 const { NEVER } = require('./rng');
 const { RoomEditor } = require('./room-editor');
+const { SaveBackups } = require('./save-backups');
 
 // What the character set-up screens need to know.
 const SETUP_OPTIONS = {
@@ -281,6 +282,10 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       case '/api/gm/move': return done(game.gmScreen.move(gm.name, body.player, body.room));
       case '/api/gm/answer': return done(game.gmScreen.answer(gm.name, body.id, body.text));
       case '/api/gm/close': return done(game.gmScreen.close(gm.name, body.id));
+      // Ready-made test characters, on the GM's own account
+      case '/api/gm/test-options': return json(res, 200, game.testCharacters.options(gm));
+      case '/api/gm/test-make': return done(game.testCharacters.make(gm, body));
+      case '/api/gm/test-delete': return done(game.testCharacters.delete(gm, body.name));
       // Rooms and areas
       case '/api/gm/rooms': return json(res, 200, editor.lists());
       case '/api/gm/room': return json(res, 200, editor.room(body.id));
@@ -354,6 +359,7 @@ if (require.main === module) {
   const { server, watchAreas, startTicking } = made;
   watchAreas();
   startTicking();
+  new SaveBackups(dataDir).start(); // a copy of the saves each day (design/test-characters-draft.md, section 7)
   server.listen(port, host, () => {
     console.log(`Iron Torvah is running at http://localhost:${port}`);
     if (host === '127.0.0.1') return;

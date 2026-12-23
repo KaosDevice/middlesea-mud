@@ -14,7 +14,8 @@
     "backup-prep": "node scripts/backup-prep.js",
     "backup-verify": "node scripts/backup-verify.js",
     "restart": "node scripts/restart.js",
-    "set-password": "node scripts/set-password.js"
+    "set-password": "node scripts/set-password.js",
+    "restore-saves": "node scripts/restore-saves.js"
   },
   "engines": {
     "node": ">=22"

@@ -135,30 +135,11 @@ function person(key) {
 // first stat counts 1, of its other main stats 0.6, of the rest 0.1, and 4 armor 1).
 const MAIN = { warrior: ['str', 'hea', 'dex'], rogue: ['dex', 'str', 'hea'], scout: ['dex', 'hea', 'str'], mage: ['int', 'hea', 'wil'], priest: ['spi', 'dex', 'hea'], 'holy warrior': ['str', 'spi', 'hea'] };
 const kits = {};
-const { itemView, armourValue, mayWearWeight } = require('../server/items');
+const { foundGear } = require('../server/test-characters');
 function kit(p, plainGear) {
   const list = (kits[p.cls] = kits[p.cls] || []);
   if (list.length >= 60) return list[rng.range(0, 59)];
-  const view = (i) => itemView(game.inventory.templates[i.t], i);
-  const worth = (i) => { const v = view(i); return armourValue(v) / 4 + Object.entries(v.bonus || {}).reduce((a, [s, n]) => a + (s === 'dex' ? Math.min(n, 2) : n) * (s === MAIN[p.cls][0] ? 1 : MAIN[p.cls].includes(s) ? 0.6 : 0.1), 0); };
-  combat.templates['sim/dropper'] = { sureMastercrafted: true };
-  const found = [];
-  for (let t = 5; t <= GT; t += 5) {
-    const n = t < GT ? WORN : Math.round((WORN * (L - GT)) / 5);
-    for (let i = 0; i < n; i++) found.push(combat.mastercraftedDrop({ level: t, kind: 'ordinary', template: 'sim/dropper' }, p.player));
-  }
-  const eq = { ...plainGear };
-  const usable = found.filter((i) => i && view(i).kind === 'armour' && mayWearWeight(p.cls, view(i).weight)).sort((a, b) => worth(b) - worth(a));
-  for (const i of usable) {
-    const s = view(i).slot;
-    const places = ['finger', 'trinket'].includes(s) ? [`${s}1`, `${s}2`] : [s];
-    const free = places.find((x) => !eq[x] || (!eq[x].q && worth(eq[x]) < worth(i)));
-    if (free) eq[free] = i;
-  }
-  for (const s of ['main', 'off', 'ranged']) { // a weapon of their own kind and tier
-    const i = eq[s] && found.find((f) => f && f.t === eq[s].t);
-    if (i) eq[s] = { t: i.t, q: 'mastercrafted' };
-  }
+  const eq = foundGear(game, p.player, p.cls, L, plainGear, { drops: WORN, main: MAIN[p.cls] });
   list.push(eq);
   return eq;
 }

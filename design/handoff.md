@@ -79,6 +79,12 @@ packages.
   first for friends of the camps, Washed Hands (`design/washed-hands-draft.md`,
   notes 7.28). The free giants' first is The Big Pot (`design/big-pot-draft.md`,
   notes 7.29).
+  **Ready-made test characters** (`design/test-characters-draft.md`, notes 7.30) are
+  built: a GM can make one of any class and level on the GM screen, so the regions,
+  dungeons and bosses can now be played by a person. The game also copies its saves
+  once a day.
+  **Open:** the boss simulator counts gear twice, so the bosses may be much harder than
+  their targets (section 12 there).
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
@@ -196,6 +202,7 @@ there too.
 - Shut-Gate Keep, the level 75 dungeon (`test/keep.test.js`)
 - The North Pass and the white dragon, level 100 (`test/dragon.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
+- Ready-made test characters, "gm remake" and the daily copy of the saves (`test/test-characters.test.js`, `test/save-backups.test.js`)
 
 ## Known gaps and open items
 
@@ -548,7 +555,9 @@ there too.
     `node sim/half-b.js` measures the western road's
     monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
     `loot-money.js`, `pace.js`.
-- `data/` (not in git): save files with password hashes; `shops.json`.
+- `data/` (not in git): save files with password hashes; `shops.json`;
+  `save-backups/`, a copy for each of the last 14 days (`npm.cmd run
+  restore-saves` puts one back, with the game stopped).
 
 ## Commands for the user
 
@@ -605,7 +614,7 @@ there too.
   start again (save it without a byte-order mark). GM commands: `gm set`,
   `gm goto` (e.g. `proving-ground/yard`), `gm spawn`, `gm level`, `gm give`,
   `gm hide`, `gm scare`, `gm tally`, `gm invis`, `gm kill`, `gm revive`,
-  `gm heal` (`help gm` lists them all). GMs can `join` any class.
+  `gm heal`, `gm remake` (test characters only) (`help gm` lists them all). GMs can `join` any class.
 - **The GM screen:** a GM account sees a "GM screen" button in the game's
   status bar (it pops the screen out, logged in), or open
   `http://localhost:4000/gm` and log in. Open appeals show as a number in

@@ -31,6 +31,7 @@ const { Patrol } = require('./patrol');
 const { Lighthouse } = require('./lighthouse');
 const { Dungeons } = require('./dungeon');
 const { Gm } = require('./gm');
+const { TestCharacters } = require('./test-characters');
 const { Giving } = require('./giving');
 const { Groups, clean } = require('./groups');
 const { FightPanel } = require('./fight-panel');
@@ -177,6 +178,7 @@ const GM_HELP = [
   'gm goto <area/room>: jump to a room. The test area is proving-ground/yard.',
   'gm spawn <monster>: make a monster appear here, e.g. gm spawn wolf.',
   'gm level <number>: set your level.',
+  'gm remake <level> [class] [god] [plain]: turn the test character you are playing into another one, ready to play, at the camp for its level. Its old gear, money and quests are replaced. E.g. gm remake 60, gm remake 60 priest praxas. "plain" is shop gear. Make test characters on the GM screen.',
   'gm give <item> [count]: give yourself an item, e.g. gm give sword, gm give shot 20.',
   'gm hide: your next "kill" is an opening strike from hiding (test hook).',
   'gm scare <monster>: as if shot by a firearm; gun-shy monsters may run (test hook).',
@@ -240,6 +242,7 @@ class Game {
     });
     // The GM screen's game side and players' appeals (step 10).
     this.gmScreen = new Gm(this, accounts.store, clock);
+    this.testCharacters = new TestCharacters(this); // design/test-characters-draft.md
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -1040,7 +1043,7 @@ class Game {
   madeWarden(player) {
     const name = player.character.name;
     player.send(WARDEN_LETTER);
-    if (this.invisible(player)) return;
+    if (this.invisible(player) || player.character.test) return;
     for (const p of this.players.values()) if (p !== player) p.send(`Iron Torvah has a new Warden: ${name}.`);
   }
 
@@ -1177,6 +1180,7 @@ class Game {
     if (what === 'kill') return this.gmKill(player, arg);
     if (what === 'revive') return this.gmRevive(player, arg);
     if (what === 'heal') return this.gmHeal(player, arg);
+    if (what === 'remake') return this.testCharacters.remake(player, arg);
     if (what === 'set' && ['hits', 'stamina', 'power'].includes(a)) {
       if (!isReady(ch)) return player.send('Set up this character first.');
       const n = Number(b);
@@ -1343,7 +1347,7 @@ class Game {
   who(player) {
     const names = [...this.players.values()]
       .filter((p) => !this.invisible(p) || p === player || player.account.gm)
-      .map((p) => `${p.character.name}${titleOf(p.character) ? ` (${titleOf(p.character)})` : ''}${this.invisible(p) ? ' (invisible)' : ''}`).sort();
+      .map((p) => `${p.character.name}${titleOf(p.character) ? ` (${titleOf(p.character)})` : ''}${p.character.test ? ' (test)' : ''}${this.invisible(p) ? ' (invisible)' : ''}`).sort();
     player.send(`In the world (${names.length}): ${names.join(', ')}.`);
   }
 }

@@ -251,6 +251,7 @@ select {
 .gm-link:hover { background: none; color: #c3dcf2; }
 .gm-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
 .gm-form label { margin: 0; }
+.gm-form label[hidden] { display: none; }
 .gm-form select, .gm-form input { max-width: 100%; margin: 2px 0 0; }
 .gm-form select { display: block; width: 100%; }
 .gm-form label:has(select) { flex: 1 1 100%; }

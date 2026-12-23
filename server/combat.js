@@ -1339,6 +1339,11 @@ class Combat {
     // "mastercrafted: sure": always (the lighthouse's bosses, the user's pick "Both").
     const sure = (this.templates[m.template] || {}).sureMastercrafted;
     if (!sure && !this.rng.pct(this.dropChance(tier, m.kind))) return null;
+    return this.mastercraftedItem(tier, ownerOf);
+  }
+
+  // One mastercrafted item of a tier, for whoever ownerOf gives it to.
+  mastercraftedItem(tier, ownerOf) {
     const ids = Object.keys(this.game.inventory.templates).filter((id) => id.startsWith(`gear/t${tier}-`));
     const kind = this.rng.pct(WEAPON_DROP_PCT) ? 'weapon' : 'armour';
     const pool = ids.filter((id) => this.game.inventory.templates[id].kind === kind);
