@@ -3461,3 +3461,12 @@ it's over. Settled by the user before that:
   first, and Arvo's mittens. No new rules.
 - **Small change:** anybody with a choice for you now asks it as soon as you hand in
   their quest (Oskel too), and not the next time you talk.
+
+### 7.29 The Big Pot, the first quest for friends of the free giants (23 December 2026)
+
+- **The user:** "draft the first quest for friends of the giants", then "Build it",
+  which accepts the draft's five recommendations: a lighter story; the choice is what
+  happens to the pot; the pit cook stays in the camp; the camp's young ones go hungry
+  without it; and "she" for the drum-runner at the door and the war hound.
+- **Built** (`design/big-pot-draft.md`): three steps and the choice, which gives no
+  points. New: only the copper rivet. The pit cook and the war hound were there already.

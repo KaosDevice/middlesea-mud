@@ -1576,6 +1576,58 @@ module.exports = {
       handIn: '"Listen to that," says Oskel. "Nothing. They\'ll wind it up again tomorrow. They say it keeps them angry."',
       reward: { coins: 50, xp: 3250 },
     },
+    // For friends of the free giants (design/big-pot-draft.md, approved by the
+    // user on 23 December 2026, "Build it"). The choice at the end, what
+    // happens to the pot, is in standing.js ('grithas-pot').
+    'big-pot': {
+      giver: 'gritha',
+      title: 'The Big Pot',
+      level: 80,
+      friends: 'giants',
+      after: 'small-collars',
+      offer: '"I don\'t ask for things," says Gritha. "So I\'ll say it quickly. Some of those forty hadn\'t got a home to go to. They\'re camped on my scree, and they\'re hungry, and all I\'ve got is a bread pan. We had a pot. The Unbowed took it the same night they took my eight. I didn\'t bring it up. You don\'t, do you, when it\'s a pot? But I\'d like it back."',
+      accept: '"Ask Oskel where they keep it," says Gritha. "He ate up there for two years. He\'ll tell you it was awful. He had thirds."',
+      steps: [
+        {
+          type: 'talk',
+          person: 'oskel',
+          journal: 'Ask Oskel, at the Culvert, where the Unbowed keep Gritha\'s pot.',
+          done: '"The copper one? With the dent?" says Oskel. "That\'s the soup pot. The cook has it, up at the pits. He\'s all right. He used to save me the ends." He thinks about it. "You won\'t be able to lift it. Get it as far as the Long Stair and give it a push. I\'ll be at the bottom. I\'ll stand to one side."',
+        },
+        {
+          type: 'task',
+          room: 'rampart/cook-pits',
+          journal: 'Get the pot from the Cook Pits, north of the Stone Table.',
+          hint: 'A copper pot as big as a hay cart stands by the empty pit, with a dent in one side. The pit cook is stirring it. A slate hangs from his belt. You could fight him, sneak in, pray, or read the slate.',
+          fight: { monster: 'rampart/pit-cook', text: 'The soup went over in the fight. It was only onions.' },
+          sneak: 'You wait until he goes for more onions, and roll it away past the pits. It makes a terrible noise. He thinks it\'s the young ones playing, and shouts at them to mind the ox.',
+          pray: 'You say a blessing over the food. The cook takes his cap off. "My mother used to do that," he says, and he turns his back and gets very busy with an onion.',
+          study: {
+            read: ['slate', 'menu'],
+            shows: 'slate',
+            text: 'It says "Ox. Ox. Ox. Ox. Ox and turnip." You ask him about the turnip. Nobody has ever asked him about the turnip. By the time he has finished telling you, he\'s helping you roll the pot.',
+          },
+          done: 'The pot is on its side. It rolls well, once it has started.',
+        },
+        {
+          type: 'task',
+          room: 'rampart/long-stair',
+          journal: 'Roll the pot to the Long Stair: south to the Stone Table, west to the Wall\'s Crown, then south.',
+          hint: 'You\'ve got the pot to the top of the stair. The war hound is lying across the first step with its chin on its paws, watching you. Somebody has chalked a line on the wall above it. You could fight the hound, sneak round it, pray, or read the chalk.',
+          fight: { monster: 'rampart/war-hound' },
+          sneak: 'You get inside the pot and roll it from there. The hound sniffs it all over and smells soup. It licks the outside, and moves over.',
+          pray: 'You pray. The hound yawns, gets up, turns round, and lies down again a few feet to the left. You decide that counts.',
+          study: {
+            read: ['chalk', 'line', 'wall'],
+            shows: 'chalk',
+            text: 'It says "She likes sticks." Somebody has dropped a drumstick, and it\'s as long as you are. You throw it as far as you can, which isn\'t far, but she\'s very pleased.',
+          },
+          done: 'You give the pot a push. It goes down four hundred steps, and you can hear every one of them, and so can everybody else on the mountain. There\'s a long quiet at the bottom. Then Oskel shouts up, "Got it!"',
+        },
+      ],
+      handIn: 'Gritha has scrubbed the pot twice and says the new dents suit it. There\'s goat stew, and the family sits down one side of the fire. The ones from the scree stand in the doorway with their caps in their hands. Some of them held the nets. Nobody says anything. Then the smallest of Gritha\'s family carries a bowl over to them, spilling most of it, and goes back for another.\n\nGritha drops something small into your hand. "That came out on the stairs," she says. "Oskel found it in his hair. I\'ve put a new one in. It\'s the right size for you."',
+      reward: { coins: 3700, xp: 20300, items: ['rampart/copper-rivet'] },
+    },
     'small-collars': {
       giver: 'oskel',
       title: 'Small Collars',

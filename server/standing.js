@@ -144,6 +144,26 @@ const CHOICES = {
       },
     ],
   },
+  // The Big Pot (design/big-pot-draft.md): what happens to it. No points.
+  'grithas-pot': {
+    person: 'gritha',
+    quest: 'big-pot',
+    text: 'There\'s a drum-runner at the door, holding an empty bowl. She has walked down by herself. "The spears get the ox," she says. "We got the soup." Gritha gives her stew, and watches her eat it, and comes over to you. "I hadn\'t thought of that," she says. "It\'s my pot. But there are more young ones up there than there are down here. If I send it up every other day, mine go short, and I\'m feeding people who\'d put them back under a net. What would you do?"',
+    options: [
+      {
+        label: 'Keep the pot here',
+        text: '"Then it stays," says Gritha. She fills the drum-runner\'s bowl again. "Tell the others where the door is," she says to her. "It\'s twenty feet high. They\'ll find it."',
+        room: { id: 'rampart/low-door', text: 'A copper pot as big as a hay cart hangs over the fire. There\'s a line for it.' },
+        says: { person: 'gritha', text: '"Four more came down last night," says Gritha. "They said they were only here for the stew. I\'ve given them blankets."' },
+      },
+      {
+        label: 'Send it up every other day',
+        text: '"Then it goes up," says Gritha. "Every other day, and it comes back clean." The drum-runner says she\'ll tell the cook. Gritha looks at the bread pan, and sighs, and gets the flour out.',
+        room: { id: 'rampart/low-door', text: 'There\'s an empty hook over the fire. The pot has gone up the hill today.' },
+        says: { person: 'oskel', text: '"I carry it up and I carry it down," says Oskel. "The young ones help me now. Two of them forgot to go back."' },
+      },
+    ],
+  },
 };
 
 const groupOf = (pid) => Object.keys(GROUPS).find((g) => GROUPS[g].people.includes(pid)) || null;

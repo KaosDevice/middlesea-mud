@@ -208,6 +208,7 @@ name: The Long Stair
 light: sunlit
 terrain: wild
 exits: north=walls-crown, east=new-forge, down=listening-stone
+questdone: big-pot | each one a climb. | each one a climb. A good many of them have fresh chips out of the edge, all the way down.
 description:
   Four hundred steps go up the side of the mountain, each one a climb.
   Somebody has cut smaller ones beside them, for prisoners. Those aren't
@@ -576,3 +577,19 @@ description:
   An iron thimble the size of a bucket, dented all over by needles as
   long as your arm. Nothing has ever come through it. You carry it on a
   strap, and it's useful for porridge.
+
+# Gritha's thanks for "The Big Pot" (design/big-pot-draft.md).
+item: copper-rivet
+name: a copper rivet
+kind: armour
+slot: finger
+armour: 0
+level: 80
+quality: rare
+unique: yes
+bonus: dex +7
+value: 40 towers
+keywords: rivet, copper, ring
+description:
+  A rivet out of a giant's cooking pot, with a hole through it that fits
+  your finger. It smells very slightly of onions.

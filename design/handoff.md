@@ -77,7 +77,8 @@ packages.
   `server/standing.js`, notes 7.26). The first quest for friends of the city, The
   Short Count, is built (`design/short-count-draft.md`, notes 7.27), and so is the
   first for friends of the camps, Washed Hands (`design/washed-hands-draft.md`,
-  notes 7.28).
+  notes 7.28). The free giants' first is The Big Pot (`design/big-pot-draft.md`,
+  notes 7.29).
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
@@ -296,7 +297,7 @@ there too.
   two. Only happens when someone edits areas mid-fight; not decided
   either way.
 - **Not built yet:** from the GM screen: new areas, monsters, items,
-  shops and trainers (rooms themselves can be edited and made); bind rings; folk beliefs; more factions, and quests for friends of the giants;
+  shops and trainers (rooms themselves can be edited and made); bind rings; folk beliefs; more factions;
   generated dungeons; telnet; the other gods.
 - **Agents:** the user allowed up to 5 Haiku agents for playtesting; none
   used yet (anything costing credits needs the user's yes first).
