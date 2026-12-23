@@ -88,8 +88,8 @@ module.exports = [
         'Beating an enemy of theirs for the first time: 5 points.',
         'Finishing one of their daily patrols: 1 point.',
       ],
-      'People who trust you greet you differently. The city\'s shops take 5% off and pay you 5% more once you\'re trusted, and 10% as a friend. Brannoc, at the Crossing Camp, asks a friend for one trade good less. The first time you\'re a friend, somebody in each group has a gift for you.',
-      'Strangers can still take every quest, use every shop and make every journey.',
+      'People who trust you greet you differently. The city\'s shops take 5% off and pay you 5% more once you\'re trusted, and 10% as a friend. Brannoc, at the Crossing Camp, asks a friend for one trade good less. The first time you\'re a friend, somebody in each group has a gift for you. Friends are sometimes asked for a favor nobody else is asked for.',
+      'Strangers can still take every other quest, use every shop and make every journey.',
     ],
   },
   {

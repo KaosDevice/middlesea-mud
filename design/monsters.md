@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-233 monsters in 20 areas.
+234 monsters in 20 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -30,6 +30,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a great shore crab | `beast-wastes/shore-crab` | 33 | ordinary | 148 | 17-28 | 41 / 40 | animal (no coins), resists frost | The Tide Flats | none | none | 330 | - |
 | a vulture-headed lookout | `beast-wastes/vulture-lookout` | 34 | ordinary | 152 | 18-29 | 42 / 41 | attacks on sight, fast, chases you when you flee, weak to fire, fights with a weapon | The Tunnel Mouth | none | 3 silver moons, 4 copper bits to 1 gold tower, 2 copper bits | 340 | The Red Jaw |
 | a hill bear | `beast-wastes/hill-bear` | 35 | ordinary | 156 | 18-30 | 43 / 42 | attacks on sight, animal (no coins) | The Bear Den | none | none | 350 | - |
+| a ram-headed digger | `beast-wastes/ram-digger` | 35 | ordinary | 156 | 18-30 | 43 / 42 | waits to be attacked, weak to fire, fights with a weapon | The Clawed Run | none | 3 silver moons, 5 copper bits to 1 gold tower, 5 copper bits | 350 | The Short Count |
 | a bull-headed reaver | `beast-wastes/bull-reaver` | 36 | ordinary | 160 | 19-31 | 44 / 43 | attacks on sight, weak to fire, fights with a weapon | The Black Ice | none | 3 silver moons, 6 copper bits to 1 gold tower, 8 copper bits | 360 | - |
 | an enraged mastodon | `beast-wastes/mastodon` | 37 | ordinary | 164 | 19-31 | 45 / 44 | animal (no coins), resists frost | The Mastodon Ground | none | none | 370 | - |
 | Ghorrak Torvah-Bane | `beast-wastes/ghorrak` | 38 | named | 504 | 30-48 | 46 / 45 | waits to be attacked, weak to fire, fights with a weapon, fits the fight: with 1/2/3/4 players, Hits 85%/118%/222%/362% and damage 100%/140%/140%/140% of what's shown (coins and experience don't change) | The Chief's Tent | Ghorrak's bone-toothed axe 50% | 1 gold tower, 9 silver moons to 5 gold towers, 7 silver moons | 1900 | The Red Jaw |
@@ -361,6 +362,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a great shore crab** (`beast-wastes/shore-crab`): A crab as wide as a cart, its shell crusted with barnacles and ice, picking at the rock pools with one huge claw.
 - **a vulture-headed lookout** (`beast-wastes/vulture-lookout`): A bony beastman with a vulture's bald head, crouched on the rocks with a crossbow of Imperial make. It screeches "Torvah! Torvah comes!"
 - **a hill bear** (`beast-wastes/hill-bear`): A brown bear with a scarred muzzle, bigger than the tundra's bears and far less patient.
+- **a ram-headed digger** (`beast-wastes/ram-digger`): A beastman with a ram's head and forearms like bridge posts, carrying a pick and a basket of stones. He looks you over and goes on working.
 - **a bull-headed reaver** (`beast-wastes/bull-reaver`): A huge bull-headed beastman in pieces of stolen armor, swinging a great hooked blade. It roars, "Torvah sunmei! Good meat! Vorr!"
 - **an enraged mastodon** (`beast-wastes/mastodon`): A shaggy mastodon with one tusk broken short, stamping and trumpeting at anything that moves.
 - **Ghorrak Torvah-Bane** (`beast-wastes/ghorrak`): A wolf-headed beastman a head taller than any other, his gray fur braided with Iron Torvah coins. He wears a city guard's breastplate, dented and painted red, and sits on a pile of hides by the map.

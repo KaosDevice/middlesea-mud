@@ -503,3 +503,20 @@ description:
   A broad black belt with the city's iron tower on the buckle. The holes
   have been punched by several different people, none of them your size.
   There's room for one more.
+
+# Taras's thanks for "The Short Count" (design/short-count-draft.md).
+item: blasting-whistle
+name: Taras's blasting whistle
+kind: armour
+slot: neck
+armour: 0
+level: 35
+quality: rare
+unique: yes
+bonus: int +3
+value: 18 towers
+keywords: whistle, blasting, taras
+description:
+  A brass whistle on a leather cord, of the kind the blast engineers blow
+  before they light anything. It's very loud, and people who know the
+  sound leave the room.

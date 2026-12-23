@@ -379,6 +379,18 @@ description:
   A hulking beastman with a ram's curled horns and a club made from a
   ship's capstan bar, blocking the track.
 
+# He only fights if you do (design/short-count-draft.md).
+monster: ram-digger
+name: a ram-headed digger
+level: 35
+attacks: weapon
+weak: fire
+keywords: digger, ram-headed, ram, beastman
+spawn: clawed-run
+description:
+  A beastman with a ram's head and forearms like bridge posts, carrying
+  a pick and a basket of stones. He looks you over and goes on working.
+
 monster: vulture-lookout
 name: a vulture-headed lookout
 level: 34

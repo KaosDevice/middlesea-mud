@@ -148,6 +148,9 @@ class Shops {
     const w = String(word).trim().toLowerCase();
     if (w && !keeper.keywords.includes(w) && !keeper.name.toLowerCase().split(/\s+/).includes(w)
       && !keeper.keywords.some((k) => k.startsWith(w))) return false;
+    const { quests } = this.game;
+    // Handing in work to a shopkeeper, or a question of theirs (Taras).
+    if (quests.keeperFirst(player)) { player.shopMenu = null; return true; }
     player.shopMenu = { room: player.character.room };
     const { standing } = this.game;
     const { room } = player.character;
@@ -156,6 +159,7 @@ class Shops {
     keeper.topics.forEach((t, i) => lines.push(`  ${i + 1}. ${t.label}`));
     lines.push(`  ${keeper.topics.length + 1}. Trade`, '(Type "ask <number>", or "trade".)');
     player.send(lines.join('\n'));
+    quests.keeperWork(player);
     return true;
   }
 

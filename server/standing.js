@@ -4,7 +4,8 @@
 // 10 for each of its stories you finish, 10 for a choice in its favor, 5
 // the first time you beat an enemy of its, and 1 for each patrol. It
 // changes greetings, city prices and Brannoc's, and a friend gets one gift.
-// Nothing is locked, and nothing here touches a fight.
+// Only favors for friends are kept from strangers (quests with "friends"),
+// and nothing here touches a fight.
 //
 // Stories are counted from the character's list of finished quests, so
 // characters from before this have their points already. The rest is saved
@@ -25,7 +26,7 @@ const DISCOUNT = { friend: 10, trusted: 5 };
 const GROUPS = {
   city: {
     name: 'Iron Torvah', thinks: 'Iron Torvah thinks',
-    people: ['vorta', 'danek', 'dorn', 'harg', 'karl', 'brakka', 'petr', 'bogdan', 'radka', 'grusha', 'rusk'],
+    people: ['vorta', 'danek', 'dorn', 'harg', 'karl', 'brakka', 'petr', 'bogdan', 'radka', 'grusha', 'rusk', 'taras'],
     // Vesna, in her back cellar, answers to nobody.
     shops: ['west-square/ivas-goods', 'west-square/broznez-smithy', 'west-square/pell-tailor', 'west-square/icebreak-powder', 'west-square/kos-apothecary'],
     foes: ['sewer/krupa'],
@@ -62,7 +63,7 @@ const GROUPS = {
 // Two choices, each made once with "ask 1" or "ask 2" (the draft, section
 // 5). person: who asks. ready: what must have happened first. room: shown
 // afterwards with "look" there. says: said once, the next time you talk to
-// that person or shopkeeper.
+// that person or shopkeeper. An option without a group gives no points.
 const CHOICES = {
   'two-loads': {
     person: 'olen-out',
@@ -99,6 +100,27 @@ const CHOICES = {
         text: '"All right," says Oskel. "She\'ll know where to put it." He looks at it a bit longer, and puts it in his pocket. "I\'ll take it over tonight. She does a stew."',
         room: { id: 'rampart/low-door', text: 'There is a patch of new mortar in the wall beside the fire.' },
         says: { person: 'gritha', text: '"It\'s in the wall," says Gritha, "with a good thick bed of mortar on it. Your people have got enough reasons to be afraid of us. They don\'t need one they can hold."' },
+      },
+    ],
+  },
+  // The Short Count (design/short-count-draft.md): what goes in Taras's book.
+  // Neither is the right answer, so neither gives points.
+  'the-book': {
+    person: 'taras',
+    quest: 'short-count',
+    text: '"Four people have told me what a brave thing it was," says Taras. "It was. It was also three of the king\'s kegs. I\'ve got to write something in the book. If I write the truth, the lad stands in front of the magistrate. If I write that the miners\' guild bought them, Bogdan will sign for it. He\'s offered. Then nobody asks. I\'ve never put a lie in that book. What would you do?"',
+    options: [
+      {
+        label: 'Write the truth',
+        text: 'Taras writes it down, all of it, and blows on the ink. "There," he says. Stevko has gone pale under the soot, but he nods. The magistrate sees him the same afternoon. He\'s fined the price of the powder, and he\'s to work it off with the blast engineers, who say he has a lot to learn.',
+        room: { id: 'west-square/icebreak-powder', text: 'Three slips of paper are pinned up behind the counter. Each says "one keg, will pay", and each is stamped "paid".' },
+        says: { shop: 'west-square/icebreak-powder', text: '"He wouldn\'t speak to me for a week," says Taras. "Then he came to supper, and told me about fuses for two hours. I think he likes it."' },
+      },
+      {
+        label: 'Let Bogdan sign for it',
+        text: 'Taras writes a short line and turns the book round, so that he doesn\'t have to look at it while the ink dries. Bogdan comes down from the adit and signs. "Good powder," he says, to nobody in particular. Stevko keeps his job. He\'ll pay his uncle back a little each week.',
+        room: { id: 'west-square/icebreak-powder', text: 'Stevko Icebreak is stacking kegs at the back. He counts each one out loud.' },
+        says: { shop: 'west-square/icebreak-powder', text: '"Every evening I count, and every evening it\'s right," says Taras. "And then I turn back to that page and have a look at it."' },
       },
     ],
   },
@@ -214,12 +236,14 @@ class Standing {
     return c.foe ? Boolean(st.foes[c.foe]) : Boolean(this.game.quests.state(ch).done[c.quest]);
   }
 
-  // "talk" to someone with a choice for you: they ask it last.
+  // "talk" to someone with a choice for you: they ask it last. True if they
+  // have one.
   offer(player, pid) {
     const id = Object.keys(CHOICES).find((x) => CHOICES[x].person === pid && this.pending(player.character, x));
-    if (!id) return;
+    if (!id) return false;
     player.choice = { id, room: player.character.room };
     player.send([CHOICES[id].text, ...CHOICES[id].options.map((o, i) => `  ${i + 1}. ${o.label}`), '(Type "ask 1" or "ask 2". You choose once.)'].join('\n'));
+    return true;
   }
 
   // "ask <number>" while a choice is open. Returns false if there isn't one.
@@ -286,7 +310,7 @@ function validateStanding(script, world) {
   const { rooms, monsters, items } = world;
   const bad = (text) => errors.push(`standing: ${text}`);
   for (const [g, group] of Object.entries(GROUPS)) {
-    for (const p of group.people) if (!people[p] || !people[p].trusted || !people[p].friend) bad(`"${p}" (${g}) needs to exist, with "trusted" and "friend" greetings.`);
+    for (const p of group.people) if (!people[p] || (!people[p].keeper && !people[p].trusted) || (!people[p].keeper && !people[p].friend)) bad(`"${p}" (${g}) needs to exist, with "trusted" and "friend" greetings.`);
     for (const r of group.shops) if (!TALK[r] || !TALK[r].trusted || !TALK[r].friend) bad(`shop "${r}" (${g}) needs "trusted" and "friend" greetings.`);
     for (const m of group.foes) if (!monsters[m]) bad(`no monster "${m}".`);
     if (!items[group.gift.item] || !group.people.includes(group.gift.from)) bad(`the gift of "${g}" needs a real item and giver.`);
@@ -294,7 +318,7 @@ function validateStanding(script, world) {
   for (const [id, c] of Object.entries(CHOICES)) {
     if (!people[c.person] || (c.foe ? !monsters[c.foe] : !quests[c.quest])) bad(`choice "${id}" needs a real person, and a monster or quest.`);
     for (const o of c.options) {
-      if (!GROUPS[o.group] || !rooms[o.room.id]) bad(`choice "${id}": "${o.label}" needs a real group and room.`);
+      if ((o.group && !GROUPS[o.group]) || !rooms[o.room.id]) bad(`choice "${id}": "${o.label}" needs a real group and room.`);
       if (o.says.person ? !people[o.says.person] : !TALK[o.says.shop]) bad(`choice "${id}": nobody to say what came of "${o.label}".`);
     }
   }

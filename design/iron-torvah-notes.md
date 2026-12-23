@@ -3437,3 +3437,15 @@ it's over. Settled by the user before that:
   what somebody says, the warmer greeting comes after it; and shot is priced by the
   ten for people with a discount.
 - **Doesn't change:** any fight, and nothing is locked.
+
+### 7.27 The Short Count, the first quest for friends (23 December 2026)
+
+- **The user:** "draft the first quest for friends of the city", then "Build it", which
+  accepts the draft's five recommendations: only after The Noises Below; the same
+  reward for both endings; Jasko's brother Ignac died in the mines; Stevko is Taras's
+  nephew; and "he" for Taras and Bogdan.
+- **Built** (`design/short-count-draft.md`): four steps (the draft's three, and
+  crawling back out before the roof comes down) and what goes in Taras's book. New: Stevko Icebreak, Jasko Mardelve, a ram-headed digger who doesn't attack
+  first, and Taras's blasting whistle.
+- **New for quests:** `friends: 'city'` keeps a quest for a group's friends, and a
+  shopkeeper can give quests (`keeper: true`).

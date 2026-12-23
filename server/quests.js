@@ -13,6 +13,8 @@ const { readable } = require('./npcs');
 const { formatMoney } = require('./items');
 const DEFAULT_SCRIPT = require('./quest-script');
 
+const { GROUPS } = require('./standing');
+
 const DAILY_MS = 24 * 60 * 60 * 1000;
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
 
@@ -30,7 +32,9 @@ function validate(script, world) {
     if (!rooms[p.room]) errors.push(`Person "${id}" stands in "${p.room}", which isn't a room.`);
     if (p.onlyFor && !(script.quests || {})[p.onlyFor]) errors.push(`Person "${id}" is only there for quest "${p.onlyFor}", which doesn't exist.`);
     if (p.goneOnceDead && !(monsters[p.goneOnceDead] || {}).lair) errors.push(`Person "${id}" leaves once "${p.goneOnceDead}" is dead, which isn't a dungeon's monster.`);
-    if (p.onlySteps && !p.onlyFor) errors.push(`Person "${id}" has "onlySteps" without "onlyFor".`);
+    if ((p.onlySteps || p.fromStep) && !p.onlyFor) errors.push(`Person "${id}" has "onlySteps" or "fromStep" without "onlyFor".`);
+    if (p.answers && !(script.quests || {})[p.answers]) errors.push(`Person "${id}" answers for quest "${p.answers}", which doesn't exist.`);
+    if (p.keeper && !(rooms[p.room] || {}).shop) errors.push(`Person "${id}" is a keeper, but "${p.room}" isn't a shop.`);
     if (p.onlyAfter && !(script.quests || {})[p.onlyAfter]) errors.push(`Person "${id}" is only there after quest "${p.onlyAfter}", which doesn't exist.`);
     if (p.movesTo && (!rooms[p.movesTo.room] || !(script.quests || {})[p.movesTo.quest])) errors.push(`Person "${id}": "movesTo" needs a room and a quest that exist.`);
     for (const f of ['hereDone', 'doneGreet', 'doneDescription', 'doneNothing']) {
@@ -63,6 +67,7 @@ function validate(script, world) {
         if (s.study && !(Array.isArray(s.study.read) && s.study.read.length && s.study.text)) errors.push(`${at}: study needs read words and text.`);
       } else errors.push(`${at}: unknown step type "${s.type}".`);
     });
+    if (q.friends && !GROUPS[q.friends]) errors.push(`${where}: "friends" must be a group in standing.js.`);
     for (const it of (q.reward && q.reward.items) || []) if (!items[it]) errors.push(`${where}: no reward item "${it}".`);
   }
   return errors;
@@ -103,13 +108,16 @@ class Quests {
   // "goneOnceDead" they leave a dungeon once that monster is dead (Olen); with
   // "movesTo" they stand somewhere else after that quest (Anezka). With
   // "onlyChoice" they're there while you have that choice to make, and with
-  // "notChoice" they aren't (Olen, outside or in; standing.js).
+  // "notChoice" they aren't (Olen, outside or in; standing.js). A
+  // "keeper" is a shopkeeper with work to give (Taras): the shop answers
+  // for them, and asks keeperWork.
   peopleIn(roomId, ch = null) {
     const roomOf = (p) => (p.movesTo && ch && this.state(ch).done[p.movesTo.quest] ? p.movesTo.room : p.room);
     return Object.entries(this.script.people)
-      .filter(([, p]) => roomOf(p) === roomId)
+      .filter(([, p]) => roomOf(p) === roomId && !p.keeper)
       .filter(([, p]) => !p.goneOnceDead || !this.game.dungeons.fallen(roomId, p.goneOnceDead))
       .filter(([, p]) => !p.onlyFor || (ch && this.state(ch).active[p.onlyFor]))
+      .filter(([, p]) => !p.fromStep || (ch && this.state(ch).active[p.onlyFor].step >= p.fromStep))
       .filter(([, p]) => !p.onlySteps || (ch && this.state(ch).active[p.onlyFor].step < p.onlySteps))
       .filter(([, p]) => !p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]))
       .filter(([, p]) => !p.onlyChoice || (ch && this.game.standing.pending(ch, p.onlyChoice)))
@@ -167,6 +175,8 @@ class Quests {
       // after: not offered until that quest is finished (Petr's daily after
       // Brakka's story, design/ice-crabs-draft.md, 30 November 2026).
       .filter(([, q]) => !q.after || st.done[q.after])
+      // friends: only for friends of that group (standing.js).
+      .filter(([, q]) => !q.friends || this.game.standing.rank(ch, q.friends).id === 'friend')
       .map(([id]) => id);
   }
 
@@ -188,18 +198,11 @@ class Quests {
     const person = this.script.people[pid];
     const st = this.state(ch);
     const { standing } = this.game;
+    // Someone who is part of a task answers for it (Stevko and Jasko).
+    if (person.answers && this.tasksHere(ch, ch.room).some(({ id }) => id === person.answers) && this.task(player, 'talk')) return true;
     this.checkBring(player);
     standing.gift(player, pid);
-    // Handing in: a quest of theirs with every step done.
-    const ready = Object.keys(st.active).find((id) => this.quest(id).giver === pid && !this.current(ch, id));
-    if (ready) {
-      // You must still have what you were asked to bring (things can be
-      // given away; design/sharing-draft.md, section 3).
-      const short = this.quest(ready).steps.find((s) => s.type === 'bring' && this.holding(ch, s.item) < s.count);
-      if (short) player.send(`${person.name} looks over what you have. "That isn't all of it." (${this.quest(ready).title}: ${short.journal} You have ${this.holding(ch, short.item)} of ${short.count}.)`);
-      else this.handIn(player, ready);
-      return true;
-    }
+    if (this.handBack(player, pid)) return true;
     // "Talk to this person" steps (one talk finishes all of them).
     const talkSteps = Object.keys(st.active).filter((id) => {
       const s = this.current(ch, id);
@@ -217,22 +220,13 @@ class Quests {
       const changed = dg && st.done[dg.quest] ? dg.text : null;
       const lines = [changed, warm].filter(Boolean);
       if (!lines.length) lines.push(person.greet);
-      if (offers.length === 1) {
-        const q = this.quest(offers[0]);
-        lines.push(q.offer, `(${q.title}: ${this.label(q)}. Type "accept" to take it.)`);
-      } else {
-        lines.push('There is work on offer:');
-        offers.forEach((id, i) => lines.push(`  ${i + 1}. ${this.quest(id).title} (${this.label(this.quest(id))})`));
-        lines.push('(Type "accept <number>" to hear more and take one.)');
-      }
+      lines.push(...this.offerLines(offers));
       player.send(lines.join('\n'));
       standing.offer(player, pid);
       return true;
     }
     // Still working on something for them.
-    const mine = Object.keys(st.active).find((id) => this.quest(id).giver === pid);
-    if (mine) {
-      player.send(`${person.name} says, "How goes it?" (${this.quest(mine).title}: ${this.current(ch, mine).journal})`);
+    if (this.stillWorking(player, pid)) {
       standing.offer(player, pid);
       return true;
     }
@@ -243,8 +237,68 @@ class Quests {
     return true;
   }
 
+  // Handing in: a quest of theirs with every step done. True if there was one.
+  handBack(player, pid) {
+    const ch = player.character;
+    const ready = Object.keys(this.state(ch).active).find((id) => this.quest(id).giver === pid && !this.current(ch, id));
+    if (!ready) return false;
+    // You must still have what you were asked to bring (things can be
+    // given away; design/sharing-draft.md, section 3).
+    const short = this.quest(ready).steps.find((s) => s.type === 'bring' && this.holding(ch, s.item) < s.count);
+    if (short) player.send(`${this.script.people[pid].name} looks over what you have. "That isn't all of it." (${this.quest(ready).title}: ${short.journal} You have ${this.holding(ch, short.item)} of ${short.count}.)`);
+    else this.handIn(player, ready);
+    return true;
+  }
+
+  offerLines(offers) {
+    if (offers.length === 1) {
+      const q = this.quest(offers[0]);
+      return [q.offer, `(${q.title}: ${this.label(q)}. Type "accept" to take it.)`];
+    }
+    return ['There is work on offer:',
+      ...offers.map((id, i) => `  ${i + 1}. ${this.quest(id).title} (${this.label(this.quest(id))})`),
+      '(Type "accept <number>" to hear more and take one.)'];
+  }
+
+  // You're still busy with something for them. True if you are.
+  stillWorking(player, pid) {
+    const ch = player.character;
+    const mine = Object.keys(this.state(ch).active).find((id) => this.quest(id).giver === pid);
+    if (!mine) return false;
+    player.send(`${this.script.people[pid].name} says, "How goes it?" (${this.quest(mine).title}: ${this.current(ch, mine).journal})`);
+    return true;
+  }
+
+  // ---------- A shopkeeper with work to give (Taras) ----------
+
+  keeperOf(roomId) {
+    return Object.keys(this.script.people).find((id) => this.script.people[id].keeper && this.script.people[id].room === roomId) || null;
+  }
+
+  // Before the shop's own talk: handing in, or a question they're waiting
+  // on. True if that was all there is to say for now.
+  keeperFirst(player) {
+    const pid = this.keeperOf(player.character.room);
+    if (!pid) return false;
+    this.checkBring(player);
+    const handed = this.handBack(player, pid);
+    return this.game.standing.offer(player, pid) || handed;
+  }
+
+  // After it: what they'd like you to do, or how it's going.
+  keeperWork(player) {
+    const ch = player.character;
+    const pid = this.keeperOf(ch.room);
+    if (!pid) return;
+    const offers = this.available(ch, pid);
+    if (offers.length) {
+      player.offer = { person: pid, room: ch.room, ids: offers };
+      player.send(this.offerLines(offers).join('\n'));
+    } else this.stillWorking(player, pid);
+  }
+
   label(q) {
-    return `${q.daily ? 'a daily patrol' : 'a story quest'}${q.level ? `, suggested level ${q.level}` : ''}${q.maxLevel ? `, up to level ${q.maxLevel}` : ''}`;
+    return `${q.daily ? 'a daily patrol' : 'a story quest'}${q.level ? `, suggested level ${q.level}` : ''}${q.maxLevel ? `, up to level ${q.maxLevel}` : ''}${q.friends ? ', for friends only' : ''}`;
   }
 
   accept(player, rest) {

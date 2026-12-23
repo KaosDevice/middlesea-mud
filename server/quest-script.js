@@ -19,6 +19,11 @@
 //   movesTo: { quest, room }: where they stand instead once you've
 //   finished that quest (Anezka).
 //
+//   keeper: true for a shopkeeper who also gives quests; the shop does the
+//   talking (shop-talk.js), and nothing but name and room is needed here.
+//   fromStep: with onlyFor, not before that step (counted from 0).
+//   answers: a quest whose task here they can be talked to about.
+//
 // quests: { id: quest }. A quest:
 //   giver: a person's id. title. daily: true for patrols (again 24 real
 //   hours after you hand one in); otherwise a story quest, done once.
@@ -27,6 +32,7 @@
 //   offer: what the giver says when offering it. accept: said on "accept".
 //   after: a quest id; not offered until you have finished that quest
 //   (Petr's daily after Brakka's story, 30 November 2026).
+//   friends: a group in standing.js; only offered to its friends.
 //   steps: done in order (see below). handIn: said when you hand it in.
 //   reward: { coins (copper bits), xp, items: [item ids] }.
 //
@@ -152,6 +158,40 @@ module.exports = {
       trusted: '"The families ask me who you are," says Kesh. "I used to say, a traveler. Now I tell them your name."',
       friend: '"There\'s a place for you at the fire," says Kesh. "Nobody has to ask me first any more."',
       nothing: '"The camp is grateful," says Kesh. "Go well. When you are stronger, the tribes\' own camps lie far to the west, round the shoulder of the mountains. Travel there from the Tundra\'s Edge, east of here."',
+    },
+    // ---------- The Short Count (design/short-count-draft.md, approved 23 December 2026) ----------
+    taras: {
+      name: 'Taras Icebreak',
+      keywords: ['taras', 'icebreak'],
+      room: 'west-square/icebreak-powder',
+      keeper: true,
+      description: 'A careful dwarf with both hands kept flat on the counter, well away from the kegs. Taras smells faintly of sulfur, and wears the royal licence\'s crown mark stitched on one sleeve.',
+    },
+    stevko: {
+      name: 'Stevko Icebreak',
+      keywords: ['stevko', 'icebreak', 'nephew'],
+      room: 'old-mines/beast-tunnel',
+      onlyFor: 'short-count',
+      fromStep: 1,
+      onlySteps: 4,
+      answers: 'short-count',
+      here: 'Stevko Icebreak is here with a coil of fuse over his shoulder.',
+      description: 'A young dwarf in a good coat with powder on the cuffs. His beard has only just started, and he keeps touching it to see how it\'s getting on.',
+      greet: 'Stevko nods to you.',
+      nothing: '"We\'re nearly done," says Stevko. "It\'s the one on the other side I don\'t like. If you could keep him busy, that\'d be a great help."',
+    },
+    jasko: {
+      name: 'Jasko Mardelve',
+      keywords: ['jasko', 'mardelve', 'miner'],
+      room: 'old-mines/beast-tunnel',
+      onlyFor: 'short-count',
+      fromStep: 1,
+      onlySteps: 4,
+      answers: 'short-count',
+      here: 'Jasko Mardelve, a young miner, is wedging a handcart so that it won\'t roll.',
+      description: 'A broad young dwarf in a miner\'s leather cap. The cap has another name inked inside the brim, and it\'s a little too big for him.',
+      greet: 'Jasko nods to you.',
+      nothing: '"He\'s just through there," says Jasko. "East. Mind your head on the way."',
     },
     // ---------- The old mines (step 9; approved 26 November 2026) ----------
     bogdan: {
@@ -819,6 +859,64 @@ module.exports = {
       ],
       handIn: '"You got it going? Then the upper workings will stay dry." Radka hands you a pair of gloves. "Proper engineer\'s gloves. Steady hands."',
       reward: { coins: 900, xp: 2700, items: ['old-mines/engineers-gloves'] },
+    },
+    // For friends of the city (design/short-count-draft.md, approved by the
+    // user on 23 December 2026, "Build it"). The choice at the end, what
+    // Taras writes in his book, is in standing.js ('the-book').
+    'short-count': {
+      giver: 'taras',
+      title: 'The Short Count',
+      level: 36,
+      friends: 'city',
+      after: 'noises-below',
+      offer: 'Taras gets up and shuts the door. "I\'m three kegs down, and it isn\'t the lot in the drains. They don\'t leave notes." He puts three slips of paper on the counter. Each one says "one keg, will pay". "That\'s my nephew\'s writing. Stevko. He carries for me. If I tell the militia, he\'s in front of a magistrate by supper. Find out what he wants it for. Please."',
+      accept: '"He goes about with a miner called Jasko Mardelve," says Taras. "Ask Bogdan, up at the adit. Don\'t tell him why you\'re asking. He\'s a good man, but he\'d have to do something about it."',
+      steps: [
+        {
+          type: 'talk',
+          person: 'bogdan',
+          journal: 'Ask Bogdan Mardelve, at the Old Adit, about a miner called Jasko.',
+          done: '"Jasko?" says Bogdan Mardelve. "Went down this morning, with the Icebreak lad and a handcart. Lamp oil, they said. It\'s a lot of lamp oil."',
+        },
+        {
+          type: 'task',
+          room: 'old-mines/beast-tunnel',
+          journal: 'Find Stevko and Jasko in the old mines: the Beast Tunnel, east of the Breach.',
+          hint: 'Powder kegs are stacked against the rubble by the crawl hole, with a list pinned to the top one. You could sneak closer, talk to them, pray, or read the list.',
+          sneak: 'You get close enough to hear them argue about how long a fuse should be. Neither of them knows. Then Stevko sees your boots.',
+          talk: '"It\'s all right," says Stevko, with his hands up. "It\'s all paid for. Well, it\'s all written down."',
+          pray: 'A name is chalked on the kegs: Ignac. You say a prayer for him, whoever he was. Jasko takes his cap off. "My brother," he says. "He went down to look, when the noises started. Before the guild sent anybody."',
+          study: {
+            read: ['list', 'keg', 'kegs', 'paper'],
+            shows: 'list',
+            text: 'It\'s what they owe. Three kegs, a coil of fuse, a borrowed handcart. At the bottom it says, "Mother: say we are at the baths."',
+          },
+          done: '"They\'ve dug through again," says Jasko. "The guild\'s been talking about it ever since. My brother Ignac never came out of here, and my mother sleeps just up from that gate." He looks at the crawl hole. "There\'s one on the other side. We can hear him working."',
+        },
+        {
+          type: 'task',
+          room: 'beast-wastes/clawed-run',
+          journal: 'Keep the far end quiet while they lay the charge: the Clawed Run, east through the crawl hole.',
+          hint: 'A ram-headed digger is widening the crawl hole from this side, one stone at a time. A card has come off one of the kegs and lies by the hole. You could fight him, sneak in, pray, or read the card.',
+          fight: { monster: 'beast-wastes/ram-digger' },
+          sneak: 'You roll his basket of stones away down the slope while his back is turned. He goes after it, swearing, and that\'s all the time they need.',
+          pray: 'You pray. The digger stops, sniffs the powder and thinks about it. He\'s no fool either. He picks up his basket and goes home.',
+          study: {
+            read: ['card', 'engineers card'],
+            shows: 'card',
+            text: 'It\'s the blast engineers\' own card. "Stack low, on your own side, and stand well back." They\'ve stacked it high. You read it out to them through the hole, and you can hear them shifting kegs. The digger never looks round.',
+          },
+          done: '"It\'s lit!" Stevko shouts through the hole. "Come on!"',
+        },
+        {
+          type: 'go',
+          room: 'old-mines/beast-tunnel',
+          journal: 'The fuse is lit. Crawl back through the hole, west to the Beast Tunnel.',
+          done: 'Jasko pulls you out of the hole by the collar, and you all run. The roof comes down behind you, a good deal more of it than last time. When the dust settles, Jasko sits on the floor and laughs until he has to wipe his face. "I\'ll tell my mother," he says. Stevko goes to tell his uncle.',
+        },
+      ],
+      handIn: 'Stevko has got here before you. He\'s standing in the middle of the shop, black from head to foot, trying not to touch anything. Taras looks him over, and then you. "Nobody\'s missing any fingers. Good." He takes a brass whistle off its hook and puts it in your hand. "You blow it before you light anything. I never gave the boy one. That was my mistake."',
+      reward: { coins: 1800, xp: 8300, items: ['west-square/blasting-whistle'] },
     },
     'noises-below': {
       giver: 'bogdan',

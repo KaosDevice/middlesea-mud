@@ -207,6 +207,7 @@ light: dark
 terrain: tunnel
 exits: west=breach, east=beast-wastes/clawed-run
 questdone: noises-below | Claw marks are fresh on the stones. | After a few yards it is choked with rubble, but someone has dug a crawl hole through it from the far side. Claw marks are fresh on the stones.
+questdone: short-count | The air coming through smells of blood and smoke. | The newest of the rubble is black with powder, and a narrow way has already been scraped round one side of it. The air coming through smells of blood and smoke.
 description:
   A raw tunnel running east into the dark, clawed through the rock.
   Claw marks are fresh on the stones. The air coming through smells of

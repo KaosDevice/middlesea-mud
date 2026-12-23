@@ -1,7 +1,7 @@
 // Step 9, the beast wastes, half B (approved by the user on 28 November
 // 2026, design/beast-wastes-draft.md): 25 rooms east of the city, reached
 // down the east wall on the guards' rope or through the old mines' Beast
-// Tunnel; 17 monsters with six war bands; salvage in three wrecks; and
+// Tunnel; 18 monsters with six war bands; salvage in three wrecks; and
 // Sergeant Ilka Dorn's and Mate Pavel Rusk's dailies and stories.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -120,14 +120,15 @@ test('the monsters: levels, kinds and habits as approved', () => {
     'jackal-wrecker': [27, 'ordinary'], wrecker: [24, 'ordinary'], 'ram-brute': [29, 'tough'], 'vulture-lookout': [34, 'ordinary'],
     'hill-bear': [35, 'ordinary'], shaman: [38, 'ordinary'], 'bull-reaver': [36, 'ordinary'], 'wolf-hunter': [31, 'ordinary'],
     mastodon: [37, 'ordinary'], hound: [39, 'ordinary'], sentry: [32, 'ordinary'], warrior: [29, 'ordinary'], ghorrak: [38, 'named'],
+    'ram-digger': [35, 'ordinary'], // The Short Count (design/short-count-draft.md)
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith('beast-wastes/')).length, 17);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith('beast-wastes/')).length, 18);
   for (const [id, [level, kind]] of Object.entries(want)) {
     assert.equal(T[BW(id)].level, level, id);
     assert.equal(T[BW(id)].kind, kind, id);
   }
   const waits = Object.keys(want).filter((id) => !T[BW(id)].flags.includes('aggressive')).sort();
-  assert.deepEqual(waits, ['ghorrak', 'goat-stalker', 'mastodon', 'ram-brute', 'shore-crab', 'thorn-boar']);
+  assert.deepEqual(waits, ['ghorrak', 'goat-stalker', 'mastodon', 'ram-brute', 'ram-digger', 'shore-crab', 'thorn-boar']);
   assert.deepEqual(T[BW('hound')].resists, ['fire']);
   for (const id of ['goat-stalker', 'hyena-skulker', 'wrecker', 'ghorrak', 'warrior']) assert.deepEqual(T[BW(id)].weak, ['fire'], id);
   assert.ok(T[BW('ghorrak')].loot.some((l) => l.item === BW('ghorrak-axe') && l.chance === 50));

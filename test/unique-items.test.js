@@ -35,7 +35,7 @@ const UNIQUE = [
   'ruin/barrel-strap', 'ruin/captains-call', 'ruin/gunners-gloves', 'ruin/gunners-rammer', 'ruin/krazhuls-loan', 'ruin/skorvugs-keys',
   'sewer/drain-boots', 'sewer/marten-hood', 'sewer/powder-bow',
   'tribe-lands/bone-amulet', 'tribe-lands/bone-maul', 'tribe-lands/fur-cloak',
-  'west-square/crab-shell-charm', 'west-square/gate-belt',
+  'west-square/blasting-whistle', 'west-square/crab-shell-charm', 'west-square/gate-belt',
 ];
 
 function world(dataDir = tempDir()) {

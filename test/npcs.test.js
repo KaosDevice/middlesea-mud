@@ -39,18 +39,18 @@ function game({ inZone = false } = {}) {
 function whereAll() {
   const out = [];
   for (const m of Object.values(S.mentors)) out.push({ name: m.name, room: S.YARD, word: m.keywords[0], zone: true });
-  for (const p of Object.values(people)) out.push({ name: p.name, room: p.room, word: p.keywords[0], onlyFor: p.onlyFor, onlyAfter: p.onlyAfter, description: p.onlyChoice && p.description });
+  for (const p of Object.values(people)) if (!p.keeper) out.push({ name: p.name, room: p.room, word: p.keywords[0], onlyFor: p.onlyFor, step: p.fromStep || 0, onlyAfter: p.onlyAfter, description: p.onlyChoice && p.description });
   for (const [room, k] of Object.entries(SHOP_TALK)) out.push({ name: k.name, room, word: k.keywords[0], zone: room.startsWith('grey/') });
   return out;
 }
 
 test('every NPC has a description, and "look" and "examine" show it where they stand', () => {
   const npcs = allNpcs();
-  assert.equal(npcs.length, 59, '5 mentors, 41 quest people (Olen in the hill fort, Eyla on the Ruin, Halvar in Shut-Gate Keep; Marta, Matej, Zofka, Lenka, Jarek, Anezka and the Listener behind the Last Door; Benka, Tamo, Ruu and Sorai on the Empire\'s border; Ruta at the docks, Gritha and Oskel on the Giant\'s Rampart; Tessik, Issa and Ilse below the engine; Runa and Grusha for the deep ice; Halka, Sanna and Dov for the northern sea; Dorn and Rusk in the beast wastes; Karl at the inn; Brakka and Petr at the docks), 8 shopkeepers (Vesna the poisoner), 6 trainers; Urza once');
+  assert.equal(npcs.length, 61, '5 mentors, 43 quest people (Stevko and Jasko in the old mines; Olen in the hill fort, Eyla on the Ruin, Halvar in Shut-Gate Keep; Marta, Matej, Zofka, Lenka, Jarek, Anezka and the Listener behind the Last Door; Benka, Tamo, Ruu and Sorai on the Empire\'s border; Ruta at the docks, Gritha and Oskel on the Giant\'s Rampart; Tessik, Issa and Ilse below the engine; Runa and Grusha for the deep ice; Halka, Sanna and Dov for the northern sea; Dorn and Rusk in the beast wastes; Karl at the inn; Brakka and Petr at the docks), 8 shopkeepers (Vesna the poisoner), 6 trainers; Urza once');
   for (const n of npcs) assert.ok(n.description && n.description.length > 40, `${n.name} has a description`);
   for (const spot of whereAll()) {
     const g = game({ inZone: spot.zone });
-    if (spot.onlyFor) g.game.quests.state(g.ch).active[spot.onlyFor] = { step: 0 };
+    if (spot.onlyFor) g.game.quests.state(g.ch).active[spot.onlyFor] = { step: spot.step };
     if (spot.onlyAfter) g.game.quests.state(g.ch).done[spot.onlyAfter] = 1;
     g.at(spot.room);
     if (spot.description) g.game.standing.state(g.ch).foes['hill-fort/grell'] = true; // Olen, out on the path
