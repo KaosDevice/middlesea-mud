@@ -1204,4 +1204,4 @@ const WEARS_OFF = {
   forge: 'The forge fire around you dies down.',
 };
 
-module.exports = { Skills, ROUNDS };
+module.exports = { Skills, ROUNDS, SELF_ONLY_IN_FIGHT: IN_FIGHT, ONCE_A_FIGHT: ONCE, FRIEND_SPELLS: ON_FRIENDS };

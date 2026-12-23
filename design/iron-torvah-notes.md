@@ -3369,3 +3369,17 @@ it's over. Settled by the user before that:
   group; an ignored player isn't told; ignoring somebody doesn't hide what they
   say to a group you're both in.
 - **Doesn't change:** experience, coins, loot and fights.
+
+### 7.22 The fight panel (23 December 2026)
+
+- **The user:** "draft the fight panel", then "Build it", which accepts the draft's
+  three recommendations: words and a five-step bar for monsters, not exact Hits;
+  the skill buttons stay when you're not fighting; and Flee works on one click.
+- **Built** (`server/fight-panel.js`, `design/fight-panel-draft.md`): the Foes box,
+  foe numbers ("kill 2"), "fight", the skill buttons, the Help row, Flee and Drink.
+- **Claude's choices, for the user to change:** foe numbers are the same for
+  everybody fighting in the room; "fight rat" means "kill rat"; the two holds share
+  one button, as "cast hold" already picks between them; Call back's button only
+  starts the command, as it needs a name; clicking a grey button prints its reason;
+  and on a short window the map shrinks during a fight.
+- **Doesn't change:** any fight rule.

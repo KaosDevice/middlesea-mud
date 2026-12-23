@@ -60,6 +60,7 @@ class Combat {
     this.templates = {};
     this.slots = []; // spawn places: { template, room, area, named, instance, diedAt }
     this.nextReset = new Map(); // area -> time of the next refill
+    this.lastNo = new Map(); // room -> the last foe number given out there (numberFoe)
     this.corpses = new Map(); // room -> [{ name, rotAt }]
   }
 
@@ -283,6 +284,8 @@ class Combat {
   find(roomId, word, player = null) {
     const w = String(word || '').trim().toLowerCase();
     if (!w) return null;
+    // A foe's number in the fight here ("kill 2").
+    if (/^\d+$/.test(w)) return this.monstersIn(roomId).find((m) => m.fightNo === Number(w) && this.fought(m)) || null;
     const named = this.monstersIn(roomId).filter((m) => m.keywords.includes(w) || m.keywords.some((k) => k.startsWith(w)));
     const foes = player && player.fight ? player.fight.foes : null;
     return (foes && named.find((m) => foes.has(m))) || named[0] || null;
@@ -311,6 +314,23 @@ class Combat {
     return { foes: new Map(), target: null, roundIn: 0, rounds: 0, stunned: false, skipNext: false, atZero: false, zeroUsed: false, luckyUsed: false };
   }
 
+  // Is anybody fighting this monster?
+  fought(m) {
+    return [...this.game.players.values()].some((p) => p.fight && p.fight.foes.has(m));
+  }
+
+  // A foe's number, for telling three rats apart ("kill 2"): the same for
+  // everybody fighting in the room, and not used again until they've all
+  // stopped (design/fight-panel-draft.md).
+  numberFoe(m) {
+    if (this.fought(m)) return;
+    const going = this.monstersIn(m.room).some((o) => o !== m && this.fought(o))
+      || this.game.inRoom(m.room).some((p) => this.inFight(p));
+    const last = going ? this.lastNo.get(m.room) || 0 : 0;
+    m.fightNo = last + 1;
+    this.lastNo.set(m.room, m.fightNo);
+  }
+
   // Add a monster to a player's fight at a range band (2 far, 1 close, 0 melee).
   engage(player, monster, band) {
     if (!player.fight) {
@@ -323,7 +343,10 @@ class Combat {
     const room = this.game.rooms[player.character.room];
     // Tunnels and narrow places have no "far".
     const start = room && room.terrain === 'tunnel' ? Math.min(band, 1) : band;
-    if (!f.foes.has(monster)) f.foes.set(monster, start);
+    if (!f.foes.has(monster)) {
+      this.numberFoe(monster);
+      f.foes.set(monster, start);
+    }
     if (!monster.target) monster.target = player;
     if (!f.target) f.target = monster;
     // War band members help each other: the rest of the band in the room

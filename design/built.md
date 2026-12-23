@@ -923,3 +923,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `groups.walked`, which moves followers. `dungeon.js` and `lighthouse.js` ask
   `groups.goesWith` who goes in. "say" has a 300-character limit and drops color
   codes. Tests in `test/groups.test.js`.
+- **The fight panel (23 December 2026)** (`design/fight-panel-draft.md`, notes 7.22):
+  `server/fight-panel.js` only reads the game. Its `why` repeats the checks in
+  `skills.js` and the others, so **a new skill, or a new reason to refuse one, needs
+  a line there too**; the tests compare each reason with the command's own answer.
+  `combat.numberFoe` gives out foe numbers. Tests in `test/fight-panel.test.js`.

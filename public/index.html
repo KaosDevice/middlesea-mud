@@ -108,6 +108,11 @@
             <svg id="map-svg" viewBox="0 0 210 150" role="img" aria-label="Map of the rooms around you"></svg>
             <div id="map-key">&#9632; you &nbsp;&#9650; up &nbsp;&#9660; down<br>&#9646; door &nbsp;$ shop &nbsp;* person</div>
           </aside>
+          <!-- Who you're fighting (design/fight-panel-draft.md) -->
+          <aside id="foes-box" hidden aria-label="Foes">
+            <div class="side-title">Foes</div>
+            <ul id="foes-list"></ul>
+          </aside>
           <!-- Your group, or an invitation to one (design/groups-draft.md) -->
           <aside id="group-box" hidden aria-label="Group">
             <div class="side-title" id="group-title">Group</div>
@@ -128,6 +133,10 @@
           <span class="status-right"><span id="st-xp"></span><span id="st-coins"></span></span>
         </div>
         <div class="status-pools" id="st-pools"></div>
+        <!-- A button for each skill, then who your healing goes to
+             (design/fight-panel-draft.md) -->
+        <div class="status-skills" id="st-skills" hidden></div>
+        <div class="status-skills" id="st-helping" hidden></div>
         <div class="status-buttons">
           <span class="status-label">Exits</span><span id="st-exits"></span>
           <span class="status-quick">

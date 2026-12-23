@@ -32,6 +32,7 @@ const { Dungeons } = require('./dungeon');
 const { Gm } = require('./gm');
 const { Giving } = require('./giving');
 const { Groups, clean } = require('./groups');
+const { FightPanel } = require('./fight-panel');
 const { YARD } = require('./zone-script');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
@@ -65,7 +66,7 @@ const SHORT_COMMANDS = [
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
-  'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore',
+  'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -123,6 +124,7 @@ const HELP = [
   'language: list your languages. language <name>: speak that one.',
   'score: your character, stats and pools.',
   'kill <monster> (k, or attack): start a fight. Your basic attack then happens every round.',
+  'fight: who you\'re fighting, how hurt they look and how far away. Each has a number: kill 2, bash 2, cast firebolt 2.',
   'consider <monster> (con): how dangerous is it?',
   'flee: try to run out a random exit.',
   'numbers on / numbers off: show damage figures in fights.',
@@ -225,6 +227,7 @@ class Game {
     this.stealth = new Stealth(this);
     this.giving = new Giving(this);
     this.groups = new Groups(this); // groups, tells and chat (design/groups-draft.md)
+    this.panel = new FightPanel(this); // the page's foes and skill buttons (design/fight-panel-draft.md)
     this.npcs = new Npcs(this);
     // The map (step 10): a person is a quest giver, trainer, healer or the grey zone's mentors.
     this.map = new GameMap(this, (id) => {
@@ -442,6 +445,7 @@ class Game {
       }
     }
     this.groups.tick();
+    this.panel.tick();
   }
 
   inRoom(roomId, except) {
@@ -515,6 +519,7 @@ class Game {
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
       ...this.groups.status(player), // the Group box, or an invitation
+      ...this.panel.status(player), // the Foes box and the skill buttons
     };
   }
 
@@ -522,7 +527,9 @@ class Game {
   sendStatus(player) {
     const ch = player.character;
     if (!player.status || !isReady(ch) || !this.players.has(ch.name.toLowerCase())) return;
-    player.status(this.statusData(player));
+    const data = this.statusData(player);
+    player.panelSent = this.panel.key(data); // so the panel's tick knows what's shown
+    player.status(data);
   }
 
   // After each reply: the status bar's data, then the text status line for
@@ -609,6 +616,7 @@ class Game {
       case 'attack': return this.combat.kill(player, rest);
       case 'con':
       case 'consider': return this.combat.consider(player, rest);
+      case 'fight': return rest ? this.combat.kill(player, rest) : this.panel.text(player);
       case 'flee': return this.combat.flee(player);
       case 'numbers': return this.setNumbers(player, rest);
       case 'i':

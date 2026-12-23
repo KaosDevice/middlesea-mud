@@ -116,8 +116,8 @@ select {
 #game-main { display: flex; gap: 8px; flex: 1; min-height: 0; }
 /* The map box (step 10) */
 #side-panel { width: 236px; flex: none; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; }
-#map-box[hidden], #gear-box[hidden], #group-box[hidden] { display: none; }
-#map-box, #gear-box, #group-box {
+#map-box[hidden], #gear-box[hidden], #group-box[hidden], #foes-box[hidden] { display: none; }
+#map-box, #gear-box, #group-box, #foes-box {
   padding: 6px 8px;
   background: #1b1e22;
   border: 1px solid #2c3036;
@@ -126,6 +126,30 @@ select {
 }
 #map-title, .side-title { color: #e8b86a; margin-bottom: 4px; }
 #map-title { min-height: 2.4em; }
+/* The Foes box under the map */
+#foes-box { flex: none; }
+#foes-list { list-style: none; margin: 0; padding: 0; }
+#foes-list li + li { margin-top: 6px; }
+#foes-list .foe { display: block; width: 100%; min-height: 0; padding: 2px 4px; background: none; border: 1px solid transparent; color: #f2efe8; font: inherit; text-align: left; cursor: pointer; }
+#foes-list .foe:hover { border-color: #6f7a86; }
+#foes-list .foe.aimed { border-color: #e8b86a; cursor: default; }
+#foes-list .foe-line { display: flex; gap: 4px; }
+#foes-list .foe-arrow { color: #e8b86a; }
+#foes-list .foe-arrow:empty { display: none; }
+#foes-list .look-0 .foe-name { color: #f07a6a; }
+#foes-list .bar { display: block; height: 6px; margin: 2px 0; background: #0e0f11; border: 1px solid #2c3036; border-radius: 4px; overflow: hidden; }
+#foes-list .fill { display: block; height: 100%; background: #c9564a; }
+#foes-list .foe-note { color: #a9a49a; }
+/* On a short window the map shrinks in a fight, so that the Foes and Group
+   boxes both fit. */
+@media (max-height: 900px) {
+  .fighting #map-key { display: none; }
+  .fighting #map-title { min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fighting #map-svg { height: 72px; }
+  .fighting #foes-list li + li { margin-top: 1px; }
+  .fighting #foes-list .foe { padding: 0 4px; line-height: 1.3; }
+  .fighting #group-list li + li { margin-top: 3px; }
+}
 /* The Group box under the map */
 #group-box { flex: none; }
 #group-list { list-style: none; margin: 0; padding: 0; }
@@ -194,6 +218,16 @@ select {
 .pool.power .fill { background: #5a8fd0; }
 .status-buttons { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .status-label { color: #a9a49a; margin-right: 2px; }
+/* The skill buttons and the Help row (design/fight-panel-draft.md) */
+.status-skills { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+.status-skills[hidden] { display: none; }
+#status-bar .skill { min-height: 26px; padding: 2px 8px; font-size: 0.8rem; border: 1px solid transparent; }
+#status-bar .skill .cost.stamina { color: #e6bb63; }
+#status-bar .skill .cost.power { color: #9cc3f0; }
+#status-bar .skill.off { background: #22262b; color: #8d877d; cursor: default; }
+#status-bar .skill.off .cost { color: inherit; }
+#status-bar .skill.lit { border-color: #e8b86a; color: #f2d49a; }
+#status-bar .skill.flee { margin-left: 8px; }
 #st-exits { display: flex; gap: 6px; flex-wrap: wrap; }
 .status-quick { margin-left: auto; display: flex; gap: 6px; }
 #status-bar button { min-height: 30px; padding: 3px 10px; font-size: 0.85rem; }

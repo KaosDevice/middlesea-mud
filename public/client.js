@@ -270,6 +270,104 @@
     showMap(s.map);
     showGear(s.gear);
     showGroup(s.group, s.groupInvite);
+    showFoes(s.foes);
+    showSkills(s);
+  }
+
+  // ---------- The fight panel (design/fight-panel-draft.md) ----------
+  // The Foes box: a click turns on that foe. Every part is redrawn only
+  // when it changes, or a click could land on a button being replaced.
+  let lastFoes = '';
+  function showFoes(foes) {
+    $('foes-box').hidden = !foes;
+    $('side-panel').classList.toggle('fighting', Boolean(foes)); // a short window shrinks the map
+    const key = JSON.stringify(foes);
+    if (key === lastFoes) return;
+    lastFoes = key;
+    const list = $('foes-list');
+    list.textContent = '';
+    for (const x of foes || []) {
+      const li = make('li');
+      const b = make('button', undefined, `foe look-${x.look}${x.aimed ? ' aimed' : ''}`);
+      b.type = 'button';
+      b.title = x.aimed ? 'You are attacking this one' : `Attack this one (kill ${x.no})`;
+      const line = make('span', undefined, 'foe-line');
+      line.appendChild(make('span', x.aimed ? '\u25B6' : '', 'foe-arrow'));
+      line.appendChild(make('span', `${x.no} ${x.name}`, 'foe-name'));
+      b.appendChild(line);
+      const bar = make('span', undefined, 'bar');
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = make('span', undefined, 'fill');
+      fill.style.width = `${[20, 40, 60, 80, 100][x.look]}%`;
+      bar.appendChild(fill);
+      b.appendChild(bar);
+      b.appendChild(make('span', [x.word, x.on ? `${x.range}, on ${x.on}` : x.range, ...x.marks].join(' \u00B7 '), 'foe-note'));
+      b.addEventListener('click', () => { if (!x.aimed) sendCommand(`kill ${x.no}`); $('command').focus(); });
+      li.appendChild(b);
+      list.appendChild(li);
+    }
+  }
+
+  // The skill buttons, Flee and Drink, and the Help row: who your healing
+  // goes to, until you change it or the fight ends.
+  let lastSkills = '';
+  let helping = null;
+  let wasFighting = false;
+  let lastStatus = {};
+  function showSkills(s) {
+    lastStatus = s;
+    if (wasFighting && !s.foes) helping = null;
+    wasFighting = Boolean(s.foes);
+    const names = s.helping || [];
+    if (!names.includes(helping)) helping = null;
+    const key = JSON.stringify([s.skills, names, helping, s.foes ? [s.flee, s.drink] : null]);
+    if (key === lastSkills) return;
+    lastSkills = key;
+    const row = $('st-skills');
+    row.textContent = '';
+    row.hidden = !s.skills && !s.foes;
+    if (!row.hidden) row.appendChild(make('span', s.skills ? 'Skills' : 'Fight', 'status-label'));
+    // type: what it types. why: it would do nothing, and this is the reason.
+    const add = (label, type, { cost, pool, title, why, lit, fill, cls } = {}) => {
+      const b = make('button', label, `skill${why ? ' off' : ''}${lit ? ' lit' : ''}${cls ? ` ${cls}` : ''}`);
+      b.type = 'button';
+      if (typeof lit === 'number') b.appendChild(make('span', ` (${lit})`, 'left'));
+      if (cost) b.appendChild(make('span', ` ${cost}`, `cost ${pool}`));
+      b.title = [why, title].filter(Boolean).join('\n\n');
+      if (why) b.setAttribute('aria-disabled', 'true');
+      b.addEventListener('click', () => {
+        if (why) print(`[${why}]`);
+        else if (fill) $('command').value = `${type} `;
+        else sendCommand(type);
+        $('command').focus();
+      });
+      row.appendChild(b);
+    };
+    const at = names.indexOf(helping);
+    for (const k of s.skills || []) {
+      const friend = at >= 0 && k.friends;
+      add(k.name, friend ? `${k.type} ${helping}` : k.type, {
+        cost: k.cost, pool: k.pool, lit: k.lit, fill: k.fill, why: friend ? k.friends[at] : k.why,
+        title: `${k.effect}${k.cost ? ` (${k.cost} ${k.pool === 'power' ? 'Power' : 'Stamina'})` : ''}`,
+      });
+    }
+    if (s.foes) {
+      add('Flee', 'flee', { title: 'Try to run out a random exit.', why: s.flee && s.flee.why, cls: 'flee' });
+      if (s.drink) add(`Drink (${s.drink.count})`, s.drink.type, { title: `Drink a ${s.drink.name}. It costs your attack this round.`, why: s.drink.why });
+    }
+    const who = $('st-helping');
+    who.textContent = '';
+    who.hidden = !names.length;
+    if (!names.length) return;
+    who.appendChild(make('span', 'Help', 'status-label'));
+    for (const name of [null, ...names]) {
+      const b = make('button', name || 'You', `skill${name === helping ? ' lit' : ''}`);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(name === helping));
+      b.title = name ? `Healing and help go to ${name}` : 'Healing and help go to you';
+      b.addEventListener('click', () => { helping = name; showSkills(lastStatus); $('command').focus(); });
+      who.appendChild(b);
+    }
   }
 
   // ---------- The Group box under the map (design/groups-draft.md) ----------
@@ -451,6 +549,12 @@
     lastGear = '';
     $('group-box').hidden = true;
     lastGroup = '';
+    $('foes-box').hidden = true;
+    $('side-panel').classList.remove('fighting');
+    lastFoes = '';
+    lastSkills = '';
+    helping = null;
+    wasFighting = false;
     show('game-screen');
     const url = `/api/stream?token=${encodeURIComponent(token)}&character=${encodeURIComponent(name)}`;
     const mine = new EventSource(url);
