@@ -52,7 +52,11 @@ packages.
   **Levels 90 to 100 are behind the Last Door, the ending:
   `design/last-door-draft.md` (notes 7.15) is approved, with all eight
   recommendations. Both halves are built: the cap is 100, and the game can
-  be played from 1 to 100. No build is agreed as next.**
+  be played from 1 to 100.**
+  **Dungeons (22 December 2026, notes 7.17):** the user asked for three, at
+  levels 25, 50 and 75, then a white dragon for level 100 characters, one at a
+  time. The first, the hill fort (`design/hill-fort-draft.md`), is built, not
+  yet played by a person. Next is a draft for level 50, the Black Keep ship.
   Monsters that
   attack on sight hold off from someone with a quest task in that room.
   The area map is `design/world-map.html`; `node scripts/world-map.js`
@@ -60,7 +64,7 @@ packages.
 - **The user is walking around the game and reporting what they find.**
   Each report goes in `design/playtest-list.md`; nothing on it is
   waiting except two ideas the user has said to hold (American spelling
-  for old text, wandering monsters). No build is agreed as next: ask.
+  for old text, wandering monsters).
 - **Latest work (3 December):** the Fallen Coast (`design/fallen-coast-draft.md`):
   13 rooms southwest of the Serpent Stones for levels about 10 to 18,
   with a broken lighthouse and new "enter"/"exit" exits; then its
@@ -165,6 +169,7 @@ there too.
 - Levels 80 to 90, half B: the Empire's border (`test/border.test.js`)
 - Levels 90 to 100, half A: cap 100, gear tiers 95 and 100, the level 95 skills, the Warden title (`test/level-95.test.js`)
 - Levels 90 to 100, half B: behind the Last Door, the ending (`test/last-door.test.js`)
+- The hill fort, the level 25 dungeon, and the rules for all three dungeons (`test/dungeon-rules.test.js`, `test/hill-fort.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 
 ## Known gaps and open items

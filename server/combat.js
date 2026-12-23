@@ -69,7 +69,9 @@ class Combat {
   // place now. Monsters already in a fight are left alone.
   setWorld(templates = {}, spawns = []) {
     this.templates = templates;
-    for (const m of [...this.monsters]) if (!m.target) this.monsters.delete(m);
+    // A dungeon's monsters stay through a reload: a visit makes them only once.
+    const visiting = (m) => m.dungeon && templates[m.template] && this.game.rooms[m.room];
+    for (const m of [...this.monsters]) if (!m.target && !visiting(m)) this.monsters.delete(m);
     this.slots = [];
     for (const s of spawns) {
       // A "mixed" pair shares a group: the room fills only once both are
@@ -143,18 +145,29 @@ class Combat {
   // opts.level: its level, instead of the template's (wandering monsters,
   // design/scaled-ones-draft.md: their level is set when they turn up).
   // opts.tag(m): called before it can attack, to mark it (a wanderer).
+  // opts.kind, opts.hitsPct, opts.damagePct: a dungeon's monster, made to fit
+  // how many went in (dungeon.js); its pay follows its Hits.
   spawn(templateId, roomId, slot = null, opts = {}) {
     const t = this.templates[templateId];
     const level = opts.level || t.level;
-    const stats = R.monsterStats(level, t.kind, t.flags.includes('huge'));
+    const kind = opts.kind || t.kind;
+    const stats = R.monsterStats(level, kind, t.flags.includes('huge'));
     const m = {
       template: templateId, name: t.name, keywords: t.keywords, description: t.description,
-      level, kind: t.kind, flags: opts.aggressive && !t.flags.includes('aggressive') ? [...t.flags, 'aggressive'] : t.flags,
+      level, kind, flags: opts.aggressive && !t.flags.includes('aggressive') ? [...t.flags, 'aggressive'] : t.flags,
       hits: t.hits || stats.hits, maxHits: t.hits || stats.maxHits, min: stats.min, max: stats.max,
       attack: stats.attack, defence: stats.defence, armourRed: stats.armourRed,
       speed: t.flags.includes('fast') ? 2 : 1,
       room: roomId, target: null, slot, band: opts.band || null, patrol: Boolean(t.patrol),
     };
+    if (opts.hitsPct && opts.hitsPct !== 100) {
+      m.hits = m.maxHits = Math.round((m.maxHits * opts.hitsPct) / 100);
+      m.pays = opts.hitsPct / 100;
+    }
+    if (opts.damagePct && opts.damagePct !== 100) {
+      m.min = Math.floor((m.min * opts.damagePct) / 100);
+      m.max = Math.floor((m.max * opts.damagePct) / 100);
+    }
     if (opts.tag) opts.tag(m);
     this.monsters.add(m);
     // An aggressive monster appearing next to someone attacks them (not
@@ -269,6 +282,24 @@ class Combat {
       if (o.room !== monster.room || f.foes.has(o) || o.target) continue;
       this.game.toRoom(o.room, `${cap(the(o.name))} joins the fight!`);
       this.engage(player, o, band);
+    }
+    this.rouseDungeon(player, monster, band);
+  }
+
+  // A dungeon's monsters in one room fight together, spread over the
+  // visitors who are there (dungeon.js).
+  rouseDungeon(player, monster, band) {
+    const { dungeons } = this.game;
+    if (!dungeons || !monster.dungeon) return;
+    for (const o of dungeons.mates(monster)) {
+      if (o.target || !this.monsters.has(o)) continue;
+      const victim = dungeons.victimFor(o, player);
+      const wasFighting = this.inFight(victim);
+      victim.send(`${cap(the(o.name))} joins the fight, and comes for you!`);
+      this.game.toRoom(o.room, `${cap(the(o.name))} joins the fight, and goes for ${victim.character.name}!`, victim);
+      o.target = victim;
+      this.engage(victim, o, band);
+      if (!wasFighting && victim !== player) victim.fight.roundIn = this.roundLength(victim);
     }
   }
 
@@ -408,6 +439,7 @@ class Combat {
     const exits = Object.entries(this.game.rooms[here].exits)
       .filter(([dir, to]) => !zone || (!zone.blocked(player, dir) && !(zone.inZone(here) && !zone.inZone(to))))
       .filter(([dir]) => !this.game.lighthouse || !this.game.lighthouse.blocked(player, dir))
+      .filter(([dir]) => !this.game.dungeons || (!this.game.dungeons.blocked(player, dir) && !this.game.dungeons.barred(player, dir)))
       .map(([dir]) => dir);
     if (!exits.length) return player.send(blink ? 'You blink, but there is nowhere to go!' : 'There is nowhere to run!');
     if (!this.rng.pct(chance)) {
@@ -425,6 +457,7 @@ class Combat {
       .filter((m) => !(m.patrol && indoors))
       // Nothing from inside the lighthouse follows anyone out of its door.
       .filter((m) => !(this.game.lighthouse && this.game.lighthouse.staysIn(m, here, this.game.rooms[here].exits[dir])))
+      .filter((m) => !(this.game.dungeons && this.game.dungeons.staysIn(m, here, this.game.rooms[here].exits[dir])))
       .filter(() => this.rng.pct(50))
       .map((m) => ({ m, hits: m.hits, hurtBy: m.hurtBy, healedBy: m.healedBy }));
     const way = wayWord(dir); // "outside", not "out"
@@ -1202,6 +1235,7 @@ class Combat {
 
   // What it pays a character of this level.
   experienceAt(level, m) {
+    if (m.pays) return Math.round(R.experienceFor(level, m) * m.pays); // a dungeon's boss: by its Hits
     if (!m.band) return R.experienceFor(level, m) * (m.flags && m.flags.includes('huge') ? R.HUGE : 1);
     return Math.round(R.experienceFor(level, { level: m.band.level, kind: m.kind }) / m.band.size);
   }
@@ -1211,6 +1245,7 @@ class Combat {
     const helpers = this.sharing.helpers(m, killer);
     const shared = helpers.length > 1;
     this.monsters.delete(m);
+    if (this.game.dungeons) this.game.dungeons.died(m);
     if (m.slot) { m.slot.instance = null; m.slot.diedAt = this.now; }
     if (m.flags.includes('yields')) {
       // Sparring partners and dummies give up: no corpse, no loot.
@@ -1222,7 +1257,7 @@ class Combat {
       // A war band member carries its share of one band-level monster's coins.
       const coins = m.flags.includes('animal') ? 0
         : m.band ? Math.floor(R.coinsFor(m.band.level, m.kind, (a, b) => this.rng.range(a, b)) / m.band.size)
-          : R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b)) * (m.flags.includes('huge') ? R.HUGE : 1);
+          : Math.round(R.coinsFor(m.level, m.kind, (a, b) => this.rng.range(a, b)) * (m.pays || (m.flags.includes('huge') ? R.HUGE : 1)));
       const items = (t.loot || []).filter((l) => this.rng.pct(l.chance)).map((l) => ({ t: l.item }));
       // A shared kill: each item is for one helper (sharing.js).
       const owners = new Map();

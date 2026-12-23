@@ -28,6 +28,7 @@ const { GameMap } = require('./map');
 const { Wander } = require('./wander');
 const { Patrol } = require('./patrol');
 const { Lighthouse } = require('./lighthouse');
+const { Dungeons } = require('./dungeon');
 const { Gm } = require('./gm');
 const { Giving } = require('./giving');
 const { YARD } = require('./zone-script');
@@ -199,6 +200,8 @@ class Game {
     this.patrol = new Patrol(this);
     // The lighthouse's door and claims (design/lighthouse-draft.md), with its own dice.
     this.lighthouse = new Lighthouse(this, tower);
+    // Dungeons for one to four players (design/hill-fort-draft.md).
+    this.dungeons = new Dungeons(this, tower);
     this.death = new Death(this);
     this.healing = new Healing(this);
     this.poison = new Poison(this);
@@ -278,6 +281,7 @@ class Game {
     if (!this.rooms[character.room]) character.room = this.homeRoom(character);
     // Behind the lighthouse's door with no claim of yours: you wake outside it.
     character.room = this.lighthouse.arrival(character);
+    character.room = this.dungeons.arrival(character); // the same for a dungeon
     // Everyone set up gets the starting kit once, including older characters.
     this.inventory.giveKit(character, this.kit);
     // A unique item left lying when they last played comes back to them.
@@ -342,6 +346,7 @@ class Game {
     this.wander.tick();
     this.patrol.tick();
     this.lighthouse.tick();
+    this.dungeons.tick();
     this.ropeTick();
     this.inventory.tick();
     // Items lying in rooms ("floor:") come back when areas refill.
@@ -543,7 +548,7 @@ class Game {
     const dir = DIR_ALIASES[verb] || (DIRECTIONS.includes(verb) ? verb : null);
     // Paralyzed: only talking, looking and checking things (conditions half A).
     if (this.conditions.frozen(player.character) && !this.frozenMayUse(verb)) return player.send('You can\'t move! You\'re paralyzed.');
-    if (dir) return this.move(player, dir);
+    if (dir) return this.move(player, dir, rest);
     // "bash door" or "break door": breaking a rotten door (the lighthouse,
     // adventure 3). "bash" with anything else is still Shield bash.
     if ((verb === 'bash' || verb === 'break') && this.lighthouse.isDoorWord(player, rest)) {
@@ -874,6 +879,7 @@ class Game {
       const typed = words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words[words.length - 1]}` : words[0];
       lines.push(`From here you can travel: ${room.journeys.map((j) => j.word).join(', ')}. (Type ${typed}.)`);
     }
+    lines.push(...this.dungeons.describeRoom(player, player.character.room));
     lines.push(...this.healing.describeRoom(player.character.room));
     lines.push(...this.classes.describeRoom(player, player.character.room));
     lines.push(...this.zone.describeRoom(player, player.character.room));
@@ -887,7 +893,8 @@ class Game {
     player.send(lines.join('\n'));
   }
 
-  move(player, dir) {
+  // words: what was typed after the direction ("enter Anna, Bram", at a dungeon).
+  move(player, dir, words = '') {
     const from = player.character.room;
     const rope = this.rooms[from].rope;
     if (!this.rooms[from].exits[dir] && rope && rope.dir === dir) return this.rope(player);
@@ -910,6 +917,10 @@ class Game {
       if (blocked) return player.send(blocked);
       // The lighthouse's door: barred, or forced and claimed.
       if (this.lighthouse.enter(player, dir)) return undefined;
+      const inTheWay = this.dungeons.barred(player, dir);
+      if (inTheWay) return player.send(inTheWay);
+      // A dungeon's way in: who goes, or why not.
+      if (this.dungeons.enter(player, dir, words)) return undefined;
     }
     // Walking normally gives you away (use "sneak <direction>").
     this.stealth.reveal(player, 'You step out of hiding.');

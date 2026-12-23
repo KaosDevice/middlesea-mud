@@ -43,6 +43,7 @@
 // After the last step, you return to the giver and "talk" to hand in.
 
 // Halka Long-Track runs the sled to the sea ice.
+const OLEN = 'Olen pulls the blanket round his shoulders. "Forty sacks of meal I had on, and they fed me my own meal. Tovik has the gate. Sour, but never hit me. Yeva\'s up past the dogs, and that bear does what she says. Grell\'s in the top hall. Grell reckons somebody will pay to have me back. My brother won\'t, I can tell you that. I\'ll sit here till it\'s over, if it\'s all the same to you."';
 const HALKA = 'Halka doesn\'t look up from the harness. "I run to the sea ice and back. Say \'travel sea\' when you\'re ready. The hunters out there are my mother\'s people, and some of them are missing. And mind yourself. Out there the bears are the easy part."';
 
 const HALKA_DONE = 'Halka looks up from the harness. "I run to the sea ice and back. Say \'travel sea\' when you\'re ready. The hunters out there are my mother\'s people, and they\'re all home. You ride free. And mind yourself. Out there the bears are the easy part."';
@@ -172,6 +173,18 @@ module.exports = {
       description: 'A broad half-orc with a gray braid and a hunter\'s scars, leaning on a spear taller than any of the others. Toruk looks at you the way he might judge a frozen lake: where it will hold, and where it won\'t.',
       greet: 'Toruk Far-Spear looks you up and down. "You carry a weapon like you know the end that bites. Good."',
       nothing: '"No hunt for you today," says Toruk Far-Spear. "Rest. The land will still be here."',
+    },
+    // ---------- The hill fort (the level 25 dungeon; approved 22 December 2026, design/hill-fort-draft.md) ----------
+    // Olen gives no quests. He goes home once Grell is dead, until the next visit.
+    olen: {
+      name: 'Olen Birk',
+      keywords: ['olen', 'birk', 'driver'],
+      room: 'hill-fort/storehouse',
+      goneOnceDead: 'hill-fort/grell',
+      here: 'Olen Birk, a sledge driver, sits on the straw bed with a blanket round him.',
+      description: 'A round-faced sledge driver in his forties, unshaven, in a coat with the buttons gone. He looks bored more than frightened.',
+      greet: OLEN,
+      nothing: OLEN,
     },
     // ---------- The beast wastes (step 9; approved 28 November 2026) ----------
     dorn: {

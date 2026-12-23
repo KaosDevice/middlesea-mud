@@ -22,6 +22,15 @@
 //     bands, with and without each level 95 skill
 //     (--100 <fights> <seed> sky --sky-mult=2: when the mage casts Skyfall,
 //     with Skyfall at another strength; works with any --100 run)
+//   --dungeon <fights> <seed> <level> <foes> [team size]: any fight for one to
+//     four players, for the dungeons (design/hill-fort-draft.md). Foes are
+//     written n23 (named, level 23), o24 (ordinary), t22 (tough); x2 after it
+//     doubles its Hits, d1.5 its damage: n23x2d1.5,o20
+//   --visit <visits> <seed> <level> <way in> <room>,<room>,... [team size]: whole
+//     visits to a dungeon, room by room, resting between fights until everyone
+//     has 80% of their Hits and 60% of their Power (all of both before a boss). The dead walk back in and
+//     carry on; a visit is given up after 3 deaths for each player:
+//     --visit 40 1 25 hill-fort/fort-path the-gate,guardroom,lower-yard,...
 //     --60 --play: different ways of playing Bear and Chain lightning
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -47,12 +56,14 @@ const SEVENTY = process.argv.includes('--70');
 const EIGHTY = process.argv.includes('--80');
 const NINETY = process.argv.includes('--90');
 const HUNDRED = process.argv.includes('--100');
-const L = HUNDRED ? 100 : NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
+const VISIT = process.argv.includes('--visit');
+const DUNGEON = VISIT || process.argv.includes('--dungeon');
+const L = DUNGEON ? Number(ARGS[2] || 25) : HUNDRED ? 100 : NINETY ? 90 : EIGHTY ? 80 : SEVENTY ? 70 : SIXTY ? 60 : 50;
 const SKY_MULT = process.argv.find((a) => a.startsWith('--sky-mult='));
 if (SKY_MULT) require('../server/combat-rules').SKYFALL_MULT = Number(SKY_MULT.slice(11));
 let HOLY_GOD = 'praxas';
 const simPlayer = (cls) => builtPlayer(cls, L); // (before the growth past 40)
-const YARD = 'proving-ground/yard';
+let YARD = 'proving-ground/yard'; // where the fight is (moves with --visit)
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-sim-'));
 const rng = makeRng(SEED);
 const made = createServer({ dataDir, log: () => {}, rng });
@@ -200,6 +211,91 @@ const line = (classes, foes, without) => {
   for (let i = 0; i < N; i++) { const r = fightOnce(team, foes, without); if (r.win) w++; down += r.fallen; }
   return `${((100 * w) / N).toFixed(0).padStart(3)}% (${(down / N).toFixed(1)} fall)`;
 };
+if (VISIT) {
+  const wayIn = ARGS[3];
+  const rooms = ARGS[4].split(',').map((r) => `${wayIn.split('/')[0]}/${r}`);
+  const { dungeons } = game;
+  const TEAMS = { 1: Object.keys(WEAPON).map((c) => [c]), 2: [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['scout', 'mage']],
+    3: [['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'mage', 'scout']], 4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'rogue', 'scout', 'mage']] };
+  // What the test characters keep up before each fight (as ready() does).
+  const refresh = (p) => { if (p.cls === 'mage') p.player.effects.armour = 50; if (p.cls === 'priest') p.player.effects.bless = 6; if (p.cls === 'rogue') p.ch.weaponPoison = { kind: 'venom' }; };
+  const rested = (p, boss) => { const max = pools(p.ch); return p.ch.hits >= (boss ? 0.98 : 0.8) * max.hits && (!max.power || p.ch.power >= (boss ? 0.98 : 0.6) * max.power) && !p.ch.poison; };
+  let where = {}; // deaths by room
+  const once = (team) => {
+    combat.corpses.clear();
+    if (dungeons.claims.size) dungeons.reset(wayIn);
+    dungeons.visits.clear();
+    for (const p of Object.values(people)) { p.player.fight = null; p.ch.room = 'proving-ground/rat-pit'; }
+    YARD = wayIn;
+    for (const p of team) { ready(p, null); p.player.lastCommand = Infinity; }
+    let deaths = 0; let seconds = 0; let bosses = 0;
+    const dies = game.death.dies.bind(game.death);
+    game.death.dies = (...a) => { deaths += 1; const at = a[0].character.room.split('/')[1]; where[at] = (where[at] || 0) + 1; return dies(...a); };
+    game.command(team[0].player, 'enter');
+    try {
+      for (const room of rooms) {
+        const boss = Object.values(combat.templates).some((x) => x.lair === room);
+        const foes = () => combat.monstersIn(room).filter((m) => m.dungeon);
+        while (foes().length) {
+          if (deaths >= 3 * team.length) return { done: false, deaths, seconds, bosses };
+          let wait = 0;
+          YARD = rooms[0];
+          for (const p of team) p.ch.room = rooms[0];
+          while (!team.every((p) => rested(p, boss)) && wait++ < 900) { game.tick(4); seconds += 4; }
+          YARD = room;
+          for (const p of team) refresh(p);
+          for (const p of team) { p.ch.room = room; combat.onEnter(p.player); }
+          let rounds = 0;
+          while (rounds++ < 300 && foes().length && team.some((p) => p.ch.room === room)) {
+            for (const p of team) {
+              if (p.ch.room !== room) continue;
+              p.player.lastCommand = Infinity;
+              if (!combat.inFight(p.player)) { const m = foes()[0]; if (m) { game.command(p.player, `${p.cls === 'mage' ? 'cast frost' : 'kill'} ${m.keywords[0]}`); if (p.cls === 'mage' && p.player.fight) p.player.fight.simFrost = true; continue; } } // (a mage opens with a spell, not by walking up)
+              play(p, team);
+            }
+            game.tick(4); seconds += 4;
+          }
+        }
+        if (boss) bosses += 1;
+      }
+      return { done: true, deaths, seconds, bosses };
+    } finally { game.death.dies = dies; }
+  };
+  for (const size of ARGS[5] ? [Number(ARGS[5])] : [1, 2, 3, 4]) {
+    for (const t of TEAMS[size]) {
+      const team = t.map(person);
+      let done = 0, clean = 0, deaths = 0, seconds = 0;
+      const n = Number(ARGS[0]);
+      where = {};
+      for (let i = 0; i < n; i++) { const r = once(team); if (r.done) { done++; seconds += r.seconds; if (!r.deaths) clean++; } deaths += r.deaths; }
+      console.log(`${t.join(' + ').padEnd(40)} finished ${((100 * done) / n).toFixed(0).padStart(3)}%, without a death ${((100 * clean) / n).toFixed(0).padStart(3)}%, ${(deaths / n).toFixed(1)} deaths a visit, ${done ? (seconds / done / 60).toFixed(0) : '-'} minutes; deaths a visit: ${rooms.map((r) => r.split('/')[1]).filter((r) => where[r]).map((r) => `${r} ${(where[r] / n).toFixed(2)}`).join(', ')}`);
+    }
+  }
+  fs.rmSync(dataDir, { recursive: true, force: true });
+  process.exit(0);
+}
+if (DUNGEON) {
+  const foes = String(ARGS[3]).split(',').map((spec) => {
+    const [, k, lv, x, d] = /^([not])(\d+)(?:x([\d.]+))?(?:d([\d.]+))?$/.exec(spec);
+    const kind = { n: 'named', o: 'ordinary', t: 'tough' }[k];
+    const base = require('../server/combat-rules').monsterStats(Number(lv), kind);
+    combat.templates[`sim/${spec}`] = { ...combat.templates['sim/foe'], id: `sim/${spec}`, name: `a ${spec}`, keywords: [spec], level: Number(lv), kind, simDamage: Number(d || 1), ...(x ? { hits: Math.round(base.hits * Number(x)) } : {}) };
+    return spec;
+  });
+  const spawn = combat.spawn.bind(combat);
+  combat.spawn = (id, ...rest) => { const m = spawn(id, ...rest); const d = combat.templates[id].simDamage || 1; m.min = Math.floor(m.min * d); m.max = Math.floor(m.max * d); return m; };
+  const TEAMS = { 1: Object.keys(WEAPON).map((c) => [c]),
+    2: [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['holy warrior', 'rogue'], ['scout', 'mage'], ['warrior', 'scout']],
+    3: [['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'rogue', 'scout'], ['warrior', 'mage', 'scout']],
+    4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'warrior', 'scout', 'rogue'], ['warrior', 'scout', 'mage', 'priest'], ['rogue', 'rogue', 'scout', 'mage'].filter((c, i, a) => a.indexOf(c) === i).concat('holy warrior')] };
+  for (const size of ARGS[4] ? [Number(ARGS[4])] : [1, 2, 3, 4]) {
+    Object.assign(spent, { rounds: 0, fights: 0 });
+    const got = TEAMS[size].map((t) => `${t.map((c) => c.split(' ').map((w) => w[0]).join('')).join('+')} ${line(t, foes, null).trim()}`);
+    console.log(`level ${L}, ${size} v ${foes.join(',')}: ${got.join('; ')}; ${(spent.rounds / spent.fights).toFixed(0)} rounds`);
+  }
+  fs.rmSync(dataDir, { recursive: true, force: true });
+  process.exit(0);
+}
 console.log(`Group fights on the game's own code: ${N} a line, seed ${SEED}. Win % without -> with the skill.`);
 if (process.argv.includes('--check')) { // each class alone against one even foe, to compare with sim/northern-sea.js
   for (const cls of Object.keys(WEAPON)) {

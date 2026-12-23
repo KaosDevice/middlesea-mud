@@ -863,3 +863,14 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   ending (`quest-script.js`). New in `server/quests.js`: a person's "movesTo"
   and "doneNothing". Claude's additions while building are listed in notes 7.15.
   Tests in `test/last-door.test.js`.
+- **The hill fort, the level 25 dungeon** (22 December 2026,
+  `design/hill-fort-draft.md`, notes 7.17, the user: "Build it", "Build the
+  fort"): the rules all three dungeons share are in `server/dungeon.js` (one
+  group of 1 to 4 at a time, monsters fitted to how many go in, reset 5
+  minutes after the last leaves, an hour between visits, death brings you back
+  to the way in with your gear). Area files gained "dungeon:", "each:",
+  "lair:", "fits:" and "bars:". The fort is `areas/hill-fort.txt`: 12 rooms and
+  the Fort Path outside, Tovik, Yeva and her bear, Grell, and Grell's gold ring.
+  Olen is in `quest-script.js` ("goneOnceDead"). `sim/group-skills.js
+  --dungeon` measures single fights and `--visit` whole visits. Tests in
+  `test/dungeon-rules.test.js` and `test/hill-fort.test.js`.

@@ -29,6 +29,7 @@ function validate(script, world) {
     if (!p.name || !Array.isArray(p.keywords) || !p.keywords.length) errors.push(`Person "${id}" needs a name and keywords.`);
     if (!rooms[p.room]) errors.push(`Person "${id}" stands in "${p.room}", which isn't a room.`);
     if (p.onlyFor && !(script.quests || {})[p.onlyFor]) errors.push(`Person "${id}" is only there for quest "${p.onlyFor}", which doesn't exist.`);
+    if (p.goneOnceDead && !(monsters[p.goneOnceDead] || {}).lair) errors.push(`Person "${id}" leaves once "${p.goneOnceDead}" is dead, which isn't a dungeon's monster.`);
     if (p.onlySteps && !p.onlyFor) errors.push(`Person "${id}" has "onlySteps" without "onlyFor".`);
     if (p.onlyAfter && !(script.quests || {})[p.onlyAfter]) errors.push(`Person "${id}" is only there after quest "${p.onlyAfter}", which doesn't exist.`);
     if (p.movesTo && (!rooms[p.movesTo.room] || !(script.quests || {})[p.movesTo.quest])) errors.push(`Person "${id}": "movesTo" needs a room and a quest that exist.`);
@@ -99,11 +100,13 @@ class Quests {
   // on that quest (Dusa, waiting below the Serpent Stones), and with
   // "onlySteps" for its first steps only (the herder, until freed); with
   // "onlyAfter", once they've finished it (Issa, back at her post). With
+  // "goneOnceDead" they leave a dungeon once that monster is dead (Olen); with
   // "movesTo" they stand somewhere else after that quest (Anezka).
   peopleIn(roomId, ch = null) {
     const roomOf = (p) => (p.movesTo && ch && this.state(ch).done[p.movesTo.quest] ? p.movesTo.room : p.room);
     return Object.entries(this.script.people)
       .filter(([, p]) => roomOf(p) === roomId)
+      .filter(([, p]) => !p.goneOnceDead || !this.game.dungeons.fallen(roomId, p.goneOnceDead))
       .filter(([, p]) => !p.onlyFor || (ch && this.state(ch).active[p.onlyFor]))
       .filter(([, p]) => !p.onlySteps || (ch && this.state(ch).active[p.onlyFor].step < p.onlySteps))
       .filter(([, p]) => !p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]));

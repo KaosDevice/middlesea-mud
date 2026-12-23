@@ -127,6 +127,11 @@ class Death {
     // Where a priest's Call back can bring you back to (call-back.js).
     ch.lastDeath = { room: where, at: this.now() };
 
+    // In a dungeon you come back at the way in with everything you carried
+    // (notes 5.6), with the same penalty and a quarter of your Hits.
+    const wayIn = game.dungeons && game.dungeons.doorFor(where);
+    if (wayIn) return this.diesInDungeon(player, wayIn);
+
     // What you carry, coins included, stays on your corpse. Carrying
     // nothing leaves no corpse (it would only lie there for ever).
     game.inventory.setUp(ch);
@@ -157,6 +162,23 @@ class Death {
       'For the next 30 minutes you earn half experience.',
     ].join('\n'));
     game.moveTo(player, null, null, menhir, atMenhir ? `${ch.name} stumbles away from the menhir, gasping.` : `${ch.name} arrives, gasping.`);
+    game.prompt(player);
+  }
+
+  diesInDungeon(player, wayIn) {
+    const game = this.game;
+    const ch = player.character;
+    const { name } = game.rooms[wayIn].dungeon;
+    ch.hits = Math.ceil(pools(ch).hits / 4);
+    player.regen.hits = 0;
+    ch.penaltyUntil = this.now() + PENALTY_MS;
+    player.send([
+      'You have died.',
+      `You wake outside ${name}, gasping, with a quarter of your Hits.`,
+      'You still have everything you carried. You can go back in: type "enter". Once nobody has been inside for 5 minutes, it starts afresh.',
+      'For the next 30 minutes you earn half experience.',
+    ].join('\n'));
+    game.moveTo(player, null, null, wayIn, `${ch.name} stumbles out of ${name}, gasping.`);
     game.prompt(player);
   }
 

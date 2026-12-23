@@ -23,6 +23,7 @@ const UNIQUE = [
   'border/gate-eaters-cleaver', 'border/pantry-key', 'border/patient-bow', 'border/ruus-post-belt', 'border/second-tongue', 'border/sorais-brush-case',
   'deep-ice/grushas-goggles', 'deep-ice/overseers-rod', 'deep-ice/runas-rope-belt', 'deep-ice/tholes-black-staff',
   'fallen-coast/brass-lens', 'fallen-coast/coral-trident', 'fallen-coast/storm-blade', 'fallen-coast/tooth-necklace',
+  'hill-fort/grells-ring',
   'last-door/first-singers-mace', 'last-door/hammer-from-the-songs', 'last-door/matejs-lucky-pick', 'last-door/skippers-ring', 'last-door/stewards-staff', 'last-door/zofkas-shawl',
   'near-tundra/ivory-charm', 'near-tundra/spirit-post-charm',
   'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',

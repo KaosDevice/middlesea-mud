@@ -1,0 +1,281 @@
+# The hill fort: the level 25 dungeon, for one to four players.
+# Claude's draft, approved by the user on 22 December 2026
+# (design/hill-fort-draft.md). The way in is east from the tribe lands'
+# Windward Slope. The Fort Path is outside the dungeon and always quiet:
+# anyone who dies inside comes back there. Its rules are in server/dungeon.js.
+# Olen, in the Storehouse, is in server/quest-script.js.
+
+area: hill-fort
+name: The hill fort
+
+# ---------- Outside ----------
+
+room: fort-path
+name: The Fort Path
+light: sunlit
+terrain: wild
+dungeon: in | level 23 | the hill fort
+exits: in=the-gate, west=tribe-lands/windward-slope
+description:
+  A steep track climbs between boulders to an old stone wall on the
+  mountain's shoulder. New logs patch the places where the wall has
+  fallen, and the gate is new as well. Sledge tracks go in under it.
+  From up here you can see the whole of the pass road.
+
+# ---------- The lower fort ----------
+
+room: the-gate
+name: The Gate
+light: normal
+terrain: indoors
+exits: out=fort-path, north=guardroom
+description:
+  A passage through the thickness of the wall, wide enough for one
+  sledge. A log bar as long as a boat can be dropped across the far end.
+  Somebody has nailed up a board with the tolls painted on it, and
+  crossed them out twice to write in higher ones.
+
+room: guardroom
+name: The Guardroom
+light: normal
+terrain: indoors
+each: hired-guard | levels 22-24
+exits: south=the-gate, north=lower-yard
+description:
+  A low stone room with an iron stove in the middle and wet boots set
+  round it to dry. There are dice and a heap of copper bits on the
+  table. The coats on the pegs are good ones, and no two are from the
+  same tailor.
+
+room: lower-yard
+name: The Lower Yard
+light: sunlit
+terrain: wild
+each: robber | levels 22-24
+exits: south=guardroom, west=sledge-shed, east=cookhouse
+description:
+  Trodden snow inside the old wall, cut up by sledge runners. Broken
+  crates are stacked for firewood, with the marks of a dozen traders
+  still on the boards. A shed stands open to the west, and smoke comes
+  from a chimney on the east side.
+
+room: sledge-shed
+name: The Sledge Shed
+light: normal
+terrain: indoors
+each: robber | levels 22-24
+exits: east=lower-yard, north=dog-pens
+description:
+  Stolen sledges stand in rows under a turf roof. Some have been scraped
+  bare and are waiting for a new coat of paint, so that they can be sold
+  back to the people they were taken from. Barking comes from the north.
+
+room: cookhouse
+name: The Cookhouse
+light: normal
+terrain: indoors
+rest: campsite
+exits: west=lower-yard, south=storehouse
+description:
+  A big pot of reindeer stew hangs over the fire, and it hasn't burned
+  yet. The cook has gone out through the window and left an apron on the
+  sill. It's warm, there are benches, and nobody else seems to be coming.
+
+room: storehouse
+name: The Storehouse
+light: normal
+terrain: indoors
+exits: north=cookhouse
+description:
+  Furs, iron bars and walrus ivory, sorted and stacked to the rafters,
+  each pile with a tag saying what it should fetch. Grell keeps better
+  books than most honest traders. A straw bed has been made up on the
+  floor by the door.
+
+# ---------- The upper fort ----------
+
+room: dog-pens
+name: The Dog Pens
+light: normal
+terrain: wild
+each: sled-dog | levels 22-24
+exits: south=sledge-shed, east=bear-yard
+description:
+  Wicker pens with their gates tied open, deep in clean straw. Every pen
+  has a name burned into the post: Button, Old Tom, Duchess, Biter. A row
+  of small harnesses hangs under the eaves, newly greased.
+
+room: bear-yard
+name: The Bear Yard
+light: sunlit
+terrain: wild
+exits: west=dog-pens, north=upper-yard
+description:
+  A round yard with a thick post in the middle, a chain on the post, and
+  a circle trodden bare as far as the chain will reach. Gnawed bones have
+  been raked into a tidy heap. Steps go up to the north.
+
+room: upper-yard
+name: The Upper Yard
+light: sunlit
+terrain: wild
+each: hired-guard | levels 22-24
+exits: south=bear-yard, west=bunk-hall, east=wall-walk, north=grells-hall
+description:
+  The oldest part of the fort, with its own well and a woodpile taller
+  than you are. The camp that built it carved gulls and reindeer along
+  the lintel of the hall to the north. Doors stand west and east.
+
+room: bunk-hall
+name: The Bunk Hall
+light: normal
+terrain: indoors
+each: robber | levels 22-24
+exits: east=upper-yard
+description:
+  Bunks run along both walls, with shirts and stockings drying on lines
+  between them. A list by the door shows whose turn it is to fetch
+  water. Most of the names on it have been scratched out and changed
+  for somebody else's.
+
+room: wall-walk
+name: The Wall Walk
+light: sunlit
+terrain: wild
+each: lookout | levels 22-24
+exits: west=upper-yard
+description:
+  A plank walk along the top of the old wall, out in the wind. The pass
+  road lies below like a dropped rope, and a sledge on it could be seen
+  an hour before it got here. There's a brazier, and a stool with a
+  cushion.
+
+room: grells-hall
+name: Grell's Hall
+light: normal
+terrain: indoors
+exits: south=upper-yard
+description:
+  A long hall with a good fire and a long table, where the takings are
+  shared out. The chair at the far end is an ordinary one. Behind it is
+  an iron strongbox, and on the wall a sledge guard's old coat, patched
+  at both elbows.
+
+# ---------- The people of the fort ----------
+
+monster: robber
+name: a robber
+level: 23
+attacks: weapon
+keywords: robber
+loot: tribe-lands/elk-hide 20%, tribe-lands/walrus-tusk 15%
+description:
+  A sledge driver once, by the boots. The hand axe on the belt has been
+  used on more than firewood.
+
+monster: hired-guard
+name: a hired guard
+level: 23
+flags: aggressive
+attacks: weapon
+keywords: guard, hired
+loot: tribe-lands/elk-hide 20%, tribe-lands/walrus-tusk 15%
+description:
+  A caravan guard in a dented helmet, paid by Grell now instead of by the
+  traders, and paid better.
+
+monster: sled-dog
+name: a sled dog
+level: 23
+flags: aggressive, fast, animal
+keywords: dog, sled
+description:
+  A big gray dog with one ear bitten short. It was bred to pull a sledge
+  all day, and it takes strangers personally.
+
+monster: lookout
+name: a lookout
+level: 23
+attacks: weapon
+keywords: lookout
+loot: tribe-lands/elk-hide 20%, tribe-lands/walrus-tusk 15%
+description:
+  Wrapped in two coats against the wind, with a short spear and a horn to
+  blow if a sledge comes. The lookout was watching the road, not the yard.
+
+monster: tovik
+name: Tovik
+level: 24
+kind: named
+attacks: weapon
+keywords: tovik, captain, gate
+lair: the-gate
+fits: hits 45% 100% 175% 275% | damage 70% 100% 100% 100%
+bars: north | Tovik steps across the passage. "Nobody goes by. That's the whole job."
+greets: Tovik looks up from the bar. "No sledge, no toll. No toll, no business here. Go home."
+description:
+  The gate captain, broad and tired-looking, with a long iron-shod staff
+  and a guard's whistle on a cord. Tovik and Grell guarded sledges
+  together for years. Tovik still owes Grell for a bad winter, and has
+  been paying it off at this gate ever since.
+
+monster: yeva
+name: Yeva
+level: 24
+kind: named
+attacks: weapon
+keywords: yeva, beast-keeper, keeper
+lair: bear-yard
+fits: hits 30% 60% 130% 200% | damage 60% 100% 100% 100%
+bars: north | Yeva puts herself between you and the steps. "Not that way," she says. "Not past me."
+greets: Yeva is waiting at the foot of the steps with a goad in her hand. "You came through my dogs," she says. "I heard it."
+description:
+  A small, weathered woman in a coat covered with dog hair, a goad in one
+  hand. She drove the best team on the pass until her dogs bit a trader
+  and she was told to drown them. Grell gave the dogs a roof.
+
+monster: yevas-bear
+name: Yeva's bear
+level: 24
+flags: animal
+keywords: bear
+lair: bear-yard
+fits: levels 18 22 24 24 | kinds ordinary ordinary ordinary tough
+description:
+  A brown bear with a red wool collar. The chain on the post isn't
+  fastened to it.
+
+monster: grell
+name: Grell
+level: 25
+kind: named
+attacks: weapon
+keywords: grell, chief, robber-chief
+lair: grells-hall
+fits: hits 45% 100% 170% 300% | damage 70% 90% 100% 100%
+loot: grells-ring 50%
+mastercrafted: sure
+greets: Grell closes the account book and gets up. "Eleven years I walked beside those sledges, and they docked my pay for the boots I wore out. So I won't be saying sorry."
+dies: Down in the storehouse somebody shouts, "Is that Grell finished? Then I'm off home!"
+description:
+  The robber chief, lean and gray, in a plain wool shirt with the sleeves
+  rolled up and a heavy axe within reach. There is one gold ring, and
+  no other show of money. Grell shares out every load to the last bit,
+  which is why the others stay.
+
+# ---------- Items ----------
+
+item: grells-ring
+name: Grell's gold ring
+kind: armour
+slot: finger
+armour: 0
+level: 25
+quality: rare
+unique: yes
+bonus: hea +3
+value: 13 towers
+keywords: ring, gold, grell
+description:
+  A broad gold ring, the first thing Grell ever bought with the money
+  from a stolen load. It has been worn for work, and it's scratched.

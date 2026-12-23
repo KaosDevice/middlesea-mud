@@ -1275,6 +1275,8 @@ Interview started 24 November 2026.
   rather than hand-built. They are fresh each time you enter, with themes
   that suit the region, and final bosses and so on can rotate. Not in the
   first version; they come later.
+  (Replaced for the three dungeons of 7.17: "Static dungeons are fine", 22
+  December 2026.)
 - **Gear:** stays where you fell; you have to run back for it. (Refined
   before build step 6, in 5.1: what you carry stays on your corpse; what
   you wear comes with you.)
@@ -3222,3 +3224,48 @@ The user played the start zone and reported, in their words:
   steps of a quest (the chained herder, who is now set free).
 - Tests: `test/plot-fixes.test.js` looks at every room that changes, before and
   after its quest.
+
+### 7.17 Dungeons and the white dragon (22 December 2026)
+
+The user asked for three dungeons and a dragon: "25 - a 12 room one with 2
+minibosses and a big boss; 50 -18 rooms, 3 minibosses, a big boss with a
+henchman; 75- 20 rooms, 3 minibosses, a lieutenant, and a big bad boss. also
+for the post 100s I want a lair and a white dragon out there."
+
+Settled by the user:
+
+- **Players:** "a max of 4 players with scaled encounters inside".
+- **Story:** "while the dungeons can reference the greater story outside, they
+  should be pretty self contained and not be necessary to anything exterior to
+  the dungeon."
+- **Maps:** "Static dungeons are fine."
+- **No demons** in any of them. Zerech belongs to the blood-cult only (7.16).
+- **Level 25:** picked "Robbers' hill fort (Recommended)": a gang in an old
+  fort in the tribe lands, robbing the sledge trade. The gate captain, the
+  beast-keeper, the robber chief.
+- **Level 50:** picked "Black Keep ship (Recommended)": the slaver ship *Ruin*,
+  frozen into the ice, with crew quarters dug round her. The slave-master, the
+  gunner and the ship's beast; the captain, with the first mate as henchman.
+- **Level 75:** picked "Exiled giant's keep (Recommended)": a giant thrown out
+  by the other giants, who takes in anyone dangerous. Three hired champions, a
+  loyal daughter as lieutenant, the exile.
+- **The white dragon:** "100 level characters can fight it, it exists to give
+  characters that have hit level 100 something to do." The level cap stays 100.
+- **The sewer dungeon** comes "another time after all this".
+
+**Level 25 is approved** (`design/hill-fort-draft.md`; the user: "Build it", 22
+December 2026), with its three recommendations: one player alone can finish it;
+an hour between visits for each character; the fort was built by one of the
+camps in an old war between them.
+
+- **Half A, the rules all three share, is built:** `server/dungeon.js`; in area
+  files "dungeon:", "each:", "lair:" and "fits:" (explained at the top of
+  `server/areas.js`); tests in `test/dungeon-rules.test.js`.
+- **Half B, the fort itself, is built** (the user: "Build the fort"):
+  `areas/hill-fort.txt`, east from the Windward Slope; Olen in
+  `quest-script.js`; "help dungeons"; tests in `test/hill-fort.test.js`. What
+  Claude added while building, and the measured whole visits, are in the draft,
+  sections 4 and 5.
+
+Open, for the dragon: where the lair is, why she's there, and whether the fight
+fits the number of players.

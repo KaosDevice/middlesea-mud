@@ -83,6 +83,7 @@ class CallBack {
     const died = fch.lastDeath;
     if (!died || this.now() - died.at >= DIED_WITHIN_MS) return player.send(`${fch.name} hasn't died in the last 10 minutes.`);
     if (died.room !== ch.room) return player.send(`You have to stand where ${fch.name} fell.`);
+    if (!game.dungeons.mayBeIn(friend, ch.room)) return player.send(`${fch.name} isn't one of those who came in with you.`);
     if (game.combat.inFight(friend)) return player.send(`${fch.name} is in a fight, and can't hear you.`);
     if (this.open(player.calling)) return player.send(`You are still waiting for ${player.calling.to.character.name} to answer.`);
     if (this.open(friend.called)) return player.send(`${friend.called.by.character.name} is already calling ${fch.name}.`);
@@ -109,6 +110,7 @@ class CallBack {
       if (offer.by.calling === offer) offer.by.calling = null;
       return player.send(`${offer.by.character.name} has stopped calling.`);
     }
+    if (!game.dungeons.mayBeIn(player, offer.room)) return player.send('You can\'t get back in there now.');
     if (game.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away first.');
     const { by } = offer;
     player.called = by.calling = null;

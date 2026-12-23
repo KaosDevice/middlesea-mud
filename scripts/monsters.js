@@ -92,6 +92,17 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       }
     }
   }
+  // In a dungeon (design/hill-fort-draft.md): put in at each visit, to fit the players.
+  for (const [id, m] of Object.entries(world.monsters)) {
+    if (!m.lair) continue;
+    const f = m.fits || {};
+    const four = (list, unit = '') => list.map((x) => `${x}${unit}`).join('/');
+    const fits = [f.hits && `Hits ${four(f.hits, '%')}`, f.damage && `damage ${four(f.damage, '%')}`, f.levels && `level ${four(f.levels)}`, f.kinds && four(f.kinds)].filter(Boolean);
+    (where[id] = where[id] || []).push(`${world.rooms[m.lair].name}, once a visit${fits.length ? `; for 1/2/3/4 players: ${fits.join(', ')}${f.hits ? ' (coins and experience follow its Hits)' : ''}` : ''}`);
+  }
+  for (const r of Object.values(world.rooms)) {
+    if (r.each) for (const id of r.each.monsters) (where[id] = where[id] || []).push(`${r.name}, one for each player, levels ${r.each.min}-${r.each.max}`);
+  }
   const ids = Object.keys(world.monsters).sort((a, b) => {
     const A = world.monsters[a]; const B = world.monsters[b];
     return A.area.localeCompare(B.area) || A.level - B.level || a.localeCompare(b);

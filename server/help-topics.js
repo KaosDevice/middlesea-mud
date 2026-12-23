@@ -271,7 +271,7 @@ module.exports = [
         '**The near tundra** (levels 10 to 15): "travel tundra" from the Old Watchtower, out along the western road.',
         '**The Fallen Coast** (levels about 10 to 18): southwest from the Serpent Stones, out along the western road. Creatures come and go from the sea along its shore, and the cliff top is patrolled, so watch the sky and the heath. The lighthouse on its headland is barred to anyone under level 16, and what\'s inside changes every time.',
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
-        '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west.',
+        '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west. The robbers\' hill fort there is a dungeon for one to four players ("help dungeons").',
         '**The beast wastes** (levels 30 to 40): east of the city, over the wall. From West Square go east along Harbour Road and Net-Menders\' Street to the Foot of the East Wall, climb up, and the guards lower you on a rope ("say rope" at the bottom to come back). Or walk through the old mines\' Beast Tunnel. Beastmen there fight in war bands of two or three.',
         '**The northern sea** (levels 40 to 50): "travel sea" from the Sledge Camp, at the north end of the tribe lands. Halka Long-Track\'s dog sled takes you out onto the sea ice. Black Keep slavers there fight in bands, and the bay on the far shore is no place to go alone.',
         '**The deep ice** (levels 50 to 60): "travel ice" from the northern sea\'s Sled Landing, or walk north from the Last Cairn. Follow the singing. There\'s more than one way down, and one of them is quieter. Leave the court west of the great gate alone unless you have friends with you.',
@@ -282,6 +282,19 @@ module.exports = [
       ],
       'Each region has a campsite to rest at and a menhir, never in the same place.',
       'New regions and hidden paths open all the time, so keep your eyes peeled and revisit old areas now and then.',
+    ],
+  },
+  {
+    id: 'dungeons',
+    title: 'Dungeons',
+    words: ['dungeon', 'party', 'fort'],
+    text: [
+      'A dungeon is a place for one to four players, and it\'s yours alone until you\'ve finished. What\'s inside is made to fit how many of you go in: one player can finish it, and a group meets more and tougher foes and earns more from the bosses.',
+      'Meet at the way in. "enter" takes in everyone of the right level standing there, up to four. "enter Anna, Bram" chooses who goes with you, and "enter alone" leaves the others outside.',
+      'Many of those inside wait until you hit one, so gather first. Then everything in the room fights, spread over the players who are there. Some attack as soon as they see you. What you kill stays dead until you\'ve finished.',
+      'If you die inside, you wake at the way in with everything you carried, and earn half experience for 30 minutes as usual. You can walk straight back in, and out and in again to rest. Once none of you has been inside for 5 minutes, the visit is over. If you all stand about for 15 minutes without typing anything, you\'re put outside.',
+      'You can go in afresh an hour after you last did.',
+      ['**The hill fort** (level 23 and up, made for 25): east from the Windward Slope, in the tribe lands. Robbers hold it, and take what they like from the sledges on the pass.'],
     ],
   },
   {

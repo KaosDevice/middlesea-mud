@@ -62,11 +62,12 @@ room: windward-slope
 name: The Windward Slope
 light: sunlit
 terrain: wild
-exits: west=shoulder-pass, north=bear-gorge
+exits: west=shoulder-pass, north=bear-gorge, east=hill-fort/fort-path
 description:
   A bare slope where the wind never stops, scouring the snow down to the
   rock. Tracks of something big and pale circle the slope, and a few are
-  fresh.
+  fresh. Sledge tracks turn off the pass road here and climb away east,
+  up to an old fort on the mountain's shoulder.
 
 # ---------- The middle land (levels 21-26) ----------
 

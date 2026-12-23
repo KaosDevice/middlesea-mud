@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-205 monsters in 15 areas.
+213 monsters in 16 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -141,6 +141,19 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a young wolf | `grey/young-wolf` | 3 | weak | 14 | 2-6 | 11 / 10 | animal (no coins) | The Campfire | none | none | 30 | - |
 | the gatekeeper | `grey/gatekeeper` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot), fights with a weapon | The Edge of the Wilds | none | none | 40 | - |
 | a shape in the fog | `grey/shape` | 4 | ordinary | 32 | 3-7 | 12 / 11 | gives up instead of dying (no corpse, no loot), a spirit (nothing to hurt) | The Fog's Edge | none | none | 40 | - |
+
+## The hill fort (`areas/hill-fort.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a hired guard | `hill-fort/hired-guard` | 23 | ordinary | 108 | 12-21 | 31 / 30 | attacks on sight, fights with a weapon | The Guardroom, one for each player, levels 22-24, The Upper Yard, one for each player, levels 22-24 | an elk hide 20%, a walrus tusk 15% | 2 silver moons, 3 copper bits to 6 silver moons, 9 copper bits | 230 | - |
+| a lookout | `hill-fort/lookout` | 23 | ordinary | 108 | 12-21 | 31 / 30 | waits to be attacked, fights with a weapon | The Wall Walk, one for each player, levels 22-24 | an elk hide 20%, a walrus tusk 15% | 2 silver moons, 3 copper bits to 6 silver moons, 9 copper bits | 230 | - |
+| a robber | `hill-fort/robber` | 23 | ordinary | 108 | 12-21 | 31 / 30 | waits to be attacked, fights with a weapon | The Lower Yard, one for each player, levels 22-24, The Sledge Shed, one for each player, levels 22-24, The Bunk Hall, one for each player, levels 22-24 | an elk hide 20%, a walrus tusk 15% | 2 silver moons, 3 copper bits to 6 silver moons, 9 copper bits | 230 | - |
+| a sled dog | `hill-fort/sled-dog` | 23 | ordinary | 108 | 12-21 | 31 / 30 | attacks on sight, fast, animal (no coins) | The Dog Pens, one for each player, levels 22-24 | none | none | 230 | - |
+| Tovik | `hill-fort/tovik` | 24 | named | 336 | 19-33 | 32 / 31 | waits to be attacked, fights with a weapon | The Gate, once a visit; for 1/2/3/4 players: Hits 45%/100%/175%/275%, damage 70%/100%/100%/100% (coins and experience follow its Hits) | none | 1 gold tower, 2 silver moons to 3 gold towers, 6 silver moons | 1200 | - |
+| Yeva | `hill-fort/yeva` | 24 | named | 336 | 19-33 | 32 / 31 | waits to be attacked, fights with a weapon | The Bear Yard, once a visit; for 1/2/3/4 players: Hits 30%/60%/130%/200%, damage 60%/100%/100%/100% (coins and experience follow its Hits) | none | 1 gold tower, 2 silver moons to 3 gold towers, 6 silver moons | 1200 | - |
+| Yeva's bear | `hill-fort/yevas-bear` | 24 | ordinary | 112 | 13-22 | 32 / 31 | animal (no coins) | The Bear Yard, once a visit; for 1/2/3/4 players: level 18/22/24/24, ordinary/ordinary/ordinary/tough | none | none | 240 | - |
+| Grell | `hill-fort/grell` | 25 | named | 348 | 19-33 | 33 / 32 | waits to be attacked, fights with a weapon | Grell's Hall, once a visit; for 1/2/3/4 players: Hits 45%/100%/170%/300%, damage 70%/90%/100%/100% (coins and experience follow its Hits) | always a mastercrafted item of its tier, Grell's gold ring 50% | 1 gold tower, 2 silver moons, 5 copper bits to 3 gold towers, 7 silver moons, 5 copper bits | 1250 | - |
 
 ## Behind the Last Door (`areas/last-door.txt`)
 
@@ -394,6 +407,14 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a young wolf** (`grey/young-wolf`): A gangly young wolf circling the campfire, hungry and too curious for its own good.
 - **the gatekeeper** (`grey/gatekeeper`): A gatekeeper in a grey cloak, hood up, with a slate on their knee and a staff across their lap. Nobody gets past without being asked something.
 - **a shape in the fog** (`grey/shape`): Something tall and grey that is only half there, standing in the path where the fog begins.
+- **a hired guard** (`hill-fort/hired-guard`): A caravan guard in a dented helmet, paid by Grell now instead of by the traders, and paid better.
+- **a lookout** (`hill-fort/lookout`): Wrapped in two coats against the wind, with a short spear and a horn to blow if a sledge comes. The lookout was watching the road, not the yard.
+- **a robber** (`hill-fort/robber`): A sledge driver once, by the boots. The hand axe on the belt has been used on more than firewood.
+- **a sled dog** (`hill-fort/sled-dog`): A big gray dog with one ear bitten short. It was bred to pull a sledge all day, and it takes strangers personally.
+- **Tovik** (`hill-fort/tovik`): The gate captain, broad and tired-looking, with a long iron-shod staff and a guard's whistle on a cord. Tovik and Grell guarded sledges together for years. Tovik still owes Grell for a bad winter, and has been paying it off at this gate ever since.
+- **Yeva** (`hill-fort/yeva`): A small, weathered woman in a coat covered with dog hair, a goad in one hand. She drove the best team on the pass until her dogs bit a trader and she was told to drown them. Grell gave the dogs a roof.
+- **Yeva's bear** (`hill-fort/yevas-bear`): A brown bear with a red wool collar. The chain on the post isn't fastened to it.
+- **Grell** (`hill-fort/grell`): The robber chief, lean and gray, in a plain wool shirt with the sleeves rolled up and a heavy axe within reach. There is one gold ring, and no other show of money. Grell shares out every load to the last bit, which is why the others stay.
 - **a copied gate guard** (`last-door/copied-gate-guard`): A helmet, a spear and a cough. "Who goes there?" it says, and doesn't wait to hear.
 - **a cult catcher** (`last-door/cult-catcher`): A Serpent with a net over one shoulder and cork on its scales to keep it quiet. It brings back people who try to leave.
 - **a copied footpad** (`last-door/copied-footpad`): A man in a hood, with nothing in the hood. "Your money or your life," he says. He doesn't know what money is.
