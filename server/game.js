@@ -498,7 +498,7 @@ class Game {
       ...(ch.slow ? { slowed: ch.slow.rounds } : {}), // slow: rounds left
       ...(this.usePoison.coated(player) ? { venomCoat: true } : {}), // your weapon is coated
       ...(player.effects && player.effects.haste > 0 ? { hasted: player.effects.haste } : {}), // haste: rounds left
-      exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d)) : [],
+      exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d) || this.dungeons.wayOut(player, d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
     };
@@ -842,7 +842,7 @@ class Game {
 
   look(player) {
     const room = this.rooms[player.character.room];
-    const exits = DIRECTIONS.filter((d) => room.exits[d]).map(exitWord);
+    const exits = DIRECTIONS.filter((d) => room.exits[d] || this.dungeons.wayOut(player, d)).map(exitWord);
     if (!this.canSee(player)) {
       const dark = [`It is pitch dark. You can feel your way: exits ${exits.length ? exits.join(', ') : 'none'}.`];
       if (this.combat.monstersIn(player.character.room).length) dark.push('Something moves in the dark.');
@@ -899,6 +899,7 @@ class Game {
     const rope = this.rooms[from].rope;
     if (!this.rooms[from].exits[dir] && rope && rope.dir === dir) return this.rope(player);
     if (!this.rooms[from].exits[dir]) {
+      if (this.dungeons.leave(player, dir)) return undefined;
       const lying = this.zone.blocked(player, dir);
       return player.send(lying || 'You can\'t go that way.');
     }

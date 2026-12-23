@@ -68,6 +68,7 @@ class Stealth {
       : game.zone.blocked(player, dir) || (game.quests && game.quests.blocked(player, dir))
         || (game.lighthouse && game.lighthouse.blocked(player, dir))
         || (game.dungeons && game.dungeons.blocked(player, dir)) || game.passShut(player, dir);
+    if (!game.rooms[from].exits[dir] && game.dungeons && game.dungeons.leave(player, dir)) return undefined;
     if (!game.rooms[from].exits[dir]) return player.send(blocked || 'You can\'t go that way.');
     if (blocked) return player.send(blocked);
     game.zone.beforeMove(player, from, game.rooms[from].exits[dir]);

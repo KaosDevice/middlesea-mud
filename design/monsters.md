@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-229 monsters in 19 areas.
+233 monsters in 20 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -298,6 +298,15 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Ghezhk | `ruin/gunner` | 49 | named | 636 | 37-60 | 57 / 56 | waits to be attacked, fights with a weapon | The Gun Deck, once a visit; for 1/2/3/4 players: Hits 31%/66%/110%/189%, damage 85%/125%/145%/160% (coins and experience follow its Hits) | none | 2 gold towers, 4 silver moons, 5 copper bits to 7 gold towers, 3 silver moons, 5 copper bits | 2450 | - |
 | Captain Uzhda Krazhul | `ruin/captain` | 50 | named | 648 | 39-61 | 58 / 57 | waits to be attacked, fights with a weapon | The Great Cabin, once a visit; for 1/2/3/4 players: Hits 27%/65%/110%/160%, damage 75%/125%/130%/135% (coins and experience follow its Hits) | always a mastercrafted item of its tier, Krazhul's silver call 50% | 2 gold towers, 5 silver moons to 7 gold towers, 5 silver moons | 2500 | - |
 
+## The smugglers' den (`areas/sewer.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a smuggler | `sewer/smuggler` | 14 | ordinary | 72 | 8-14 | 22 / 21 | waits to be attacked, fights with a weapon | The Long Drain, one for each player, levels 13-15 (for a group of level 15; one more for each level above, to 20), The Boat Landing, one for each player, levels 13-15 (for a group of level 15; one more for each level above, to 20) | a dwarf-made pair of leather boots 4%, a dwarf-made pair of leather gloves 4%, a healing draught 8% | 1 silver moon, 4 copper bits to 4 silver moons, 2 copper bits | 140 | - |
+| a sneak thief | `sewer/sneak-thief` | 14 | ordinary | 72 | 8-14 | 22 / 21 | attacks on sight, fights with a weapon | The Dry Store, one for each player, levels 13-15 (for a group of level 15; one more for each level above, to 20), The Pelt Room, one for each player, levels 13-15 (for a group of level 15; one more for each level above, to 20) | a dwarf-made leather jerkin 4%, a dwarf-made pair of leather breeches 4%, a dwarf-made leather cap 4%, a dwarf-made bow 4% | 1 silver moon, 4 copper bits to 4 silver moons, 2 copper bits | 140 | - |
+| Button | `sewer/button` | 15 | ordinary | 76 | 8-15 | 23 / 22 | animal (no coins) | Krupa's Den, once a visit; for 1/2/3/4 players: Hits 30%/50%/60%/90%, damage 71%/81%/88%/83%, level 10/14/15/15, ordinary/ordinary/ordinary/tough (coins and experience follow its Hits) (for a group of level 15; one more for each level above, to 20) | none | none | 150 | - |
+| Havel Krupa | `sewer/krupa` | 16 | named | 240 | 13-24 | 24 / 23 | waits to be attacked, fights with a weapon | Krupa's Den, once a visit; for 1/2/3/4 players: Hits 28%/60%/120%/184%, damage 71%/97%/106%/100% (coins and experience follow its Hits) (for a group of level 15; one more for each level above, to 20) | always a mastercrafted item of its tier, the powder thief's bow 30%, the drain-walker's boots 35%, Krupa's marten hood 35% | 8 silver moons to 2 gold towers, 4 silver moons | 800 | - |
+
 ## The tribe lands (`areas/tribe-lands.txt`)
 
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
@@ -544,6 +553,10 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **Bolzhug** (`ruin/walrus`): A bull walrus the size of a cart, with brass caps on his tusks. The crew raised him from a calf and named him Barrel, in Abyssal. He hauls their boats and their anchor cable. He knows everyone who's allowed here, and you aren't one of them.
 - **Ghezhk** (`ruin/gunner`): The gunner, small and quick, with burn scars to the elbow and a brass rammer in both hands. Ghezhk was hired at double pay, and hasn't seen any of it since the ice closed.
 - **Captain Uzhda Krazhul** (`ruin/captain`): A square, gray-haired woman in a plain black coat, with a silver call on a chain and a cutlass worn thin with sharpening. She borrowed the money for this ship, and she talks about the people below as cargo, because that's how the loan is written.
+- **a smuggler** (`sewer/smuggler`): A boatman in a tarred coat and soft shoes, with a boathook in both hands. There's lampblack on the buttons.
+- **a sneak thief** (`sewer/sneak-thief`): Small, quick and dressed in gray, with a warehouse key on a string and a long knife. The boots are new, and still have the tag on.
+- **Button** (`sewer/button`): A wolverine as big as a sheepdog, dark brown and very well fed. Krupa found her in one of his own traps when she was small enough to carry in a mitten. She bites everybody but him.
+- **Havel Krupa** (`sewer/krupa`): A long, stooped man in a marten-fur hood, with a trapper's scarred hands. He's quiet on his feet and in no hurry.
 - **a tusked walrus** (`tribe-lands/walrus`): A huge brown walrus, wrinkled and scarred, propped on its flippers on the shingle. Its long tusks are yellow and chipped.
 - **a great elk** (`tribe-lands/great-elk`): An elk taller than a horse, with antlers spread wide as a sledge, pawing the snow for grazing.
 - **a frost wolf** (`tribe-lands/frost-wolf`): A long, pale wolf with rime frozen in its fur and eyes like chips of ice. It has your scent.

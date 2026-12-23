@@ -3323,3 +3323,19 @@ it's over. Settled by the user before that:
   they live beside the Empire, while Ghorrak keeps his; Dov and Eyla keep theirs
   because they aren't Black Keep people.
 - Sections above this one, and the older drafts, still use the old names.
+
+### 7.19 The smugglers' den, the sewer dungeon (23 December 2026)
+
+- **The user:** "the sewer dungeon should be for levels 15-20, 6 rooms, and
+  basically be a thief and smugglers den. One boss who maybe has some sort of
+  attack animal with him. There should be stuff for scouts here equipment-wise."
+  The draft (`design/sewer-draft.md`) was approved with its three
+  recommendations ("Build it"):
+  1. The den matches the group's average level, rounded up, from 15 to 20. One
+     fixed strength was won about 5% of the time at 17 and 90% at 20.
+  2. A back way out: once Krupa is dead, a ladder to the menhir outside the west
+     gate, out only.
+  3. Krupa's gang steals the city's powder, which is why Taras Icebreak's kegs
+     often come up short.
+- **Claude's choices, for the user to change:** Havel Krupa, a fur trapper turned
+  thief; Button, his wolverine; the three rare pieces for scouts.

@@ -62,7 +62,9 @@ packages.
   players of level 100, are built as well. None of the four has been played by a
   person. Kethis
   and the three dungeons' bosses are tuned to the win rates the user agreed
-  (notes 7.17). Next is the sewer dungeon, when the user asks for it.
+  (notes 7.17). The sewer dungeon, the smugglers' den for
+  levels 15 to 20 (`design/sewer-draft.md`), is built as well, and not yet played
+  by a person.
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
@@ -96,9 +98,7 @@ packages.
   with the escort), then 4 (slimes), each with its own draft. Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
   by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
-  for the docks, held for later: a sewer dungeon behind the outlet's
-  grate, with ways up and down into the city and maybe a secret one
-  under the walls outside the city to the west; more from the Ice
+  for the docks, held for later: more from the Ice
   Devil's Horn and its barkeep. The world's current counts are printed
   by `npm run check-areas`.
 

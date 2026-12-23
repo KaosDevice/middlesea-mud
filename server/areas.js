@@ -32,7 +32,14 @@
 //   dungeon: in | level 23 | <name>               (optional: that exit leads into a dungeon for one to
 //                                                  four players, called e.g. "the hill fort";
 //                                                  server/dungeon.js, design/hill-fort-draft.md).
-//                                                  "| up to 10" at the end lets that many in
+//                                                  "| up to 10" at the end lets that many in;
+//                                                  "| matches 15-20" raises everything inside to
+//                                                  the group's average level: write its monsters
+//                                                  for the lowest (design/sewer-draft.md)
+//   wayout: up | west-square/menhir | krupa | <words> | <words>
+//                                                 (optional, rooms inside a dungeon: a way out, never
+//                                                  in, once that monster is dead. The first words are
+//                                                  for trying it too soon, the second for "look" after)
 //   pass: east | level 100 | <words>              (optional: only players of that level or more get
 //                                                  through that exit; the words are what the others
 //                                                  see; design/dragon-draft.md)
@@ -264,7 +271,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, writing: null, questDone: [], trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null, door: null, pass: null, dungeon: null, each: null,
+        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null, door: null, pass: null, dungeon: null, each: null, wayout: null,
       };
       rooms.push(room);
       monster = null;
@@ -722,9 +729,15 @@ function parseArea(text, file) {
       }
       case 'dungeon': {
         // "dungeon: in | level 23 | the hill fort" (design/hill-fort-draft.md).
-        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*([^|]+?)(?:\s*\|\s*up to (\d+))?$/.exec(value);
-        if (!d || !DIRECTIONS.includes(d[1]) || (d[4] && Number(d[4]) < 1)) err(n, 'Write a dungeon like "dungeon: in | level 23 | the hill fort" (and "| up to 10", for more than four players).');
-        else room.dungeon = { dir: d[1], level: Number(d[2]), name: d[3], ...(d[4] ? { most: Number(d[4]) } : {}), line: n };
+        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*([^|]+?)(?:\s*\|\s*up to (\d+))?(?:\s*\|\s*matches (\d+)\s*-\s*(\d+))?$/.exec(value);
+        if (!d || !DIRECTIONS.includes(d[1]) || (d[4] && Number(d[4]) < 1)) err(n, 'Write a dungeon like "dungeon: in | level 23 | the hill fort" (and "| up to 10", for more than four players, or "| matches 15-20", to fit the group\'s level).');
+        else room.dungeon = { dir: d[1], level: Number(d[2]), name: d[3], ...(d[4] ? { most: Number(d[4]) } : {}), ...(d[5] ? { matches: { min: Number(d[5]), max: Number(d[6]) } } : {}), line: n };
+        break;
+      }
+      case 'wayout': {
+        const o = value.split('|').map((x) => x.trim());
+        if (o.length !== 5 || !DIRECTIONS.includes(o[0]) || o.some((x) => !x)) err(n, 'Write a way out like "wayout: up | west-square/menhir | krupa | Krupa is in front of the ladder. | The ladder is clear."');
+        else room.wayout = { dir: o[0], to: o[1], after: o[2], shut: o[3], open: o[4], line: n };
         break;
       }
       case 'each': {
@@ -904,8 +917,9 @@ function buildWorld(files, startRoom) {
         wanders: null, // resolved below, once monsters are known: { monsters, min, max }
         door: null, // resolved below: { dir, level, look, adventures }
         pass: null, // resolved below: { dir, level, text }
-        dungeon: null, // resolved below: { dir, level, name, most }
+        dungeon: null, // resolved below: { dir, level, name, most, matches }
         each: null, // resolved below: { monsters, min, max }
+        wayout: null, // resolved below: { dir, to, after, shut, open }
         trainer: r.trainer,
         floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
@@ -1198,16 +1212,17 @@ function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles })
   for (const p of areas) {
     for (const r of p.rooms) {
       if (!r.dungeon) continue;
-      const { dir, level, name, most, line } = r.dungeon;
+      const { dir, level, name, most, matches, line } = r.dungeon;
       const id = `${p.area.id}/${r.id}`;
       const room = rooms[id];
       if (!room.exits[dir]) { problem(p, line, `The dungeon in "${r.id}" is on the way ${dir}, but there is no exit that way.`); continue; }
       if (level < 1 || level > LEVEL_CAP) { problem(p, line, `A dungeon's level must be from 1 to ${LEVEL_CAP}.`); continue; }
+      if (matches && (matches.min < 1 || matches.max > LEVEL_CAP || matches.min > matches.max)) { problem(p, line, `The levels a dungeon matches must run upward, from 1 to ${LEVEL_CAP}.`); continue; }
       const behind = roomsBehind(rooms, id, { dir });
       const leak = Object.values(rooms).find((o) => !behind.has(o.id) && o.id !== id && Object.values(o.exits).some((to) => behind.has(to)))
         || Object.entries(room.exits).map(([d, to]) => (d !== dir && behind.has(to) ? rooms[to] : null)).find(Boolean);
       if (leak) { problem(p, line, `The dungeon in "${r.id}" must have no other way in or out, but "${leak.id}" is joined to it.`); continue; }
-      room.dungeon = { dir, level, name, ...(most ? { most } : {}) };
+      room.dungeon = { dir, level, name, ...(most ? { most } : {}), ...(matches ? { matches } : {}) };
       for (const b of behind) { inside.add(b); mostIn.set(b, most || 4); }
     }
     for (const r of p.rooms) {
@@ -1221,6 +1236,18 @@ function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles })
   }
   for (const p of areas) {
     const full = fullIn(p);
+    for (const r of p.rooms) {
+      if (!r.wayout) continue;
+      const { line, ...out } = r.wayout;
+      const room = rooms[full(r.id)];
+      out.to = full(out.to);
+      out.after = full(out.after);
+      if (!inside.has(room.id)) problem(p, line, `"wayout:" is only for rooms inside a dungeon, and "${r.id}" isn't in one.`);
+      else if (room.exits[out.dir]) problem(p, line, `"${r.id}" has an ordinary exit ${out.dir} already.`);
+      else if (!rooms[out.to] || inside.has(out.to)) problem(p, line, `The way out of "${r.id}" must lead to a room outside the dungeon, and "${out.to}" isn't one.`);
+      else if (!monsters[out.after]) problem(p, line, `"${out.after}", in the way out of "${r.id}", isn't a monster.`);
+      else room.wayout = out;
+    }
     for (const r of p.rooms) {
       if (!r.each) continue;
       const ids = r.each.monsters.map(full);

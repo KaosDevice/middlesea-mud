@@ -93,15 +93,19 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     }
   }
   // In a dungeon (design/hill-fort-draft.md): put in at each visit, to fit the players.
+  const climbs = (area) => { // a dungeon that matches the group's level
+    const door = Object.values(world.rooms).find((r) => r.area === area && r.dungeon && r.dungeon.matches);
+    return door ? ` (for a group of level ${door.dungeon.matches.min}; one more for each level above, to ${door.dungeon.matches.max})` : '';
+  };
   for (const [id, m] of Object.entries(world.monsters)) {
     if (!m.lair) continue;
     const f = m.fits || {};
     const four = (list, unit = '') => list.map((x) => `${x}${unit}`).join('/');
     const fits = [f.hits && `Hits ${four(f.hits, '%')}`, f.damage && `damage ${four(f.damage, '%')}`, f.levels && `level ${four(f.levels)}`, f.kinds && four(f.kinds)].filter(Boolean);
-    (where[id] = where[id] || []).push(`${world.rooms[m.lair].name}, once a visit${fits.length ? `; for 1/2/3/4 players: ${fits.join(', ')}${f.hits ? ' (coins and experience follow its Hits)' : ''}` : ''}`);
+    (where[id] = where[id] || []).push(`${world.rooms[m.lair].name}, once a visit${fits.length ? `; for 1/2/3/4 players: ${fits.join(', ')}${f.hits ? ' (coins and experience follow its Hits)' : ''}` : ''}${climbs(m.area)}`);
   }
   for (const r of Object.values(world.rooms)) {
-    if (r.each) for (const id of r.each.monsters) (where[id] = where[id] || []).push(`${r.name}, one for each player, levels ${r.each.min}-${r.each.max}`);
+    if (r.each) for (const id of r.each.monsters) (where[id] = where[id] || []).push(`${r.name}, one for each player, levels ${r.each.min}-${r.each.max}${climbs(r.area)}`);
   }
   const ids = Object.keys(world.monsters).sort((a, b) => {
     const A = world.monsters[a]; const B = world.monsters[b];

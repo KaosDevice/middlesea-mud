@@ -267,7 +267,7 @@ module.exports = [
       'Where to go, by level:',
       [
         '**The western road** (levels 5 to 10): west from the menhir outside the West Gate. The militia\'s Captain Vorta, at the gate, has work.',
-        '**The docks** (levels 5 to 10): from West Square go east along Harbour Road to Net-Menders\' Street, then north to Dockside. Brakka Ironfin, the barkeep of the Ice Devil\'s Horn, has work; ice crabs are under the docks.',
+        '**The docks** (levels 5 to 10): from West Square go east along Harbour Road to Net-Menders\' Street, then north to Dockside. Brakka Ironfin, the barkeep of the Ice Devil\'s Horn, has work; ice crabs are under the docks. A smugglers\' den in the sewer there is a dungeon for levels 15 to 20 ("help dungeons").',
         '**The near tundra** (levels 10 to 15): "travel tundra" from the Old Watchtower, out along the western road.',
         '**The Fallen Coast** (levels about 10 to 18): southwest from the Serpent Stones, out along the western road. Creatures come and go from the sea along its shore, and the cliff top is patrolled, so watch the sky and the heath. The lighthouse on its headland is barred to anyone under level 16, and what\'s inside changes every time.',
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
@@ -288,14 +288,15 @@ module.exports = [
   {
     id: 'dungeons',
     title: 'Dungeons',
-    words: ['dungeon', 'party', 'fort'],
+    words: ['dungeon', 'party', 'fort', 'sewer', 'smugglers'],
     text: [
       'A dungeon is a place for one to four players (ten, in the dragon\'s lair), and it\'s yours alone until you\'ve finished. What\'s inside is made to fit how many of you go in: one player can finish it, and a group meets more and tougher foes and earns more from the bosses.',
       'Meet at the way in. "enter" takes in everyone of the right level standing there, up to as many as it takes. "enter Anna, Bram" chooses who goes with you, and "enter alone" leaves the others outside.',
       'Many of those inside wait until you hit one, so gather first. Then everything in the room fights, spread over the players who are there. Some attack as soon as they see you. What you kill stays dead until you\'ve finished.',
       'If you die inside, you wake at the way in with everything you carried, and earn half experience for 30 minutes as usual. You can walk straight back in, and out and in again to rest. But if you fall or flee while others are fighting a boss, you can\'t go back to it until that fight is over. Bosses are meant to beat you sometimes. If everyone goes down, the boss heals, and you can all try again. Once none of you has been inside for 5 minutes, the visit is over. If you all stand about for 15 minutes without typing anything, you\'re put outside.',
       'You can go in afresh an hour after you last did.',
-      ['**The hill fort** (level 23 and up, made for 25): east from the Windward Slope, in the tribe lands. Robbers hold it, and take what they like from the sledges on the pass.',
+      ['**The smugglers\' den** (level 15 and up, made for 15 to 20): "enter" from By the Sewer Outlet, under the docks, and again at the grate. A gang robs the warehouses and takes the goods out by boat. This one matches your group\'s level.',
+        '**The hill fort** (level 23 and up, made for 25): east from the Windward Slope, in the tribe lands. Robbers hold it, and take what they like from the sledges on the pass.',
         '**The Ruin** (level 48 and up, made for 50): east from the Pressure Ridge, in the northern sea. A Black Keep slave ship, frozen in, with her crew camped beside her on the ice.',
         '**Shut-Gate Keep** (level 73 and up, made for 75): south from the Stone Landing, on the Giant\'s Rampart. A giant the other giants threw out lives there, with everybody he has hired.',
         '**Kethis\'s lair** (level 100, for one to ten players): "enter" from the Saddle, on the North Pass. A white dragon has lived there since the Serpent Empire, and there\'s nobody else in it. Her breath hits everyone who is fighting her, and each time it does, you can\'t be healed as high as before until the fight ends. She\'s harder than the other bosses, so expect to lose to her sometimes. When she\'s beaten she gives up and flies off, and everyone who fought her gets one thing from her heap that they don\'t have yet: "loot" takes yours.'],

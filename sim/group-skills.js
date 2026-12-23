@@ -36,6 +36,7 @@
 //   --boss <fights> <seed> <level> <way in> <room> <size>: one try at the boss in that
 //     room of a dungeon, as built, for a team of 1 to 10 (design/dragon-draft.md):
 //     --boss 200 1 100 north-pass/saddle high-shelf 10
+//     (any level: they wear the newest plain gear they can use)
 //     (--back: the fallen walk back into the fight, while others keep it going)
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -69,6 +70,7 @@ const L = DUNGEON ? Number(ARGS[2] || 25) : HUNDRED ? 100 : NINETY ? 90 : EIGHTY
 const SKY_MULT = process.argv.find((a) => a.startsWith('--sky-mult='));
 if (SKY_MULT) require('../server/combat-rules').SKYFALL_MULT = Number(SKY_MULT.slice(11));
 let HOLY_GOD = 'praxas';
+const GT = Math.floor(L / 5) * 5; // the newest plain gear they can use
 const simPlayer = (cls) => builtPlayer(cls, L); // (before the growth past 40)
 let YARD = 'proving-ground/yard'; // where the fight is (moves with --visit)
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-sim-'));
@@ -111,10 +113,10 @@ function ready(p, without) {
   const c = CLASSES[p.cls];
   const god = c.god ? (L > 50 && p.cls === 'priest' ? 'ilomadar' : HOLY_GOD) : null;
   const eq = {};
-  for (const s of ['chest', 'legs', 'head', 'hands', 'feet']) eq[s] = { t: `gear/t${L}-${WEIGHT[p.cls]}-${s}` };
+  for (const s of ['chest', 'legs', 'head', 'hands', 'feet']) eq[s] = { t: `gear/t${GT}-${WEIGHT[p.cls]}-${s}` };
   const w = WEAPON[p.cls];
-  eq[w[0] === 'bow' ? 'ranged' : 'main'] = { t: `gear/t${L}-${w[0]}` };
-  if (w[1]) eq.off = { t: `gear/t${L}-${w[1]}` };
+  eq[w[0] === 'bow' ? 'ranged' : 'main'] = { t: `gear/t${GT}-${w[0]}` };
+  if (w[1]) eq.off = { t: `gear/t${GT}-${w[1]}` };
   if (WEIGHT[p.cls] === 'heavy') eq.off = { t: 'common/kite-shield' };
   if (p.cls === 'priest') eq.off = { t: 'common/buckler' };
   Object.assign(p.ch, {

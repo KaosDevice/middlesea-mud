@@ -1,0 +1,189 @@
+# The smugglers' den: the dungeon for levels 15 to 20, one to four players.
+# Claude's draft, approved by the user on 23 December 2026
+# (design/sewer-draft.md). The levels here are for a group of level 15: they
+# go up with the group, to 20. The way in is through the grate By the Sewer
+# Outlet. The Sawn Grate is outside the dungeon and always
+# quiet: anyone who dies inside comes back there. A ladder leads out of the
+# den to the menhir outside the west gate, once Krupa is dead. Its rules are
+# in server/dungeon.js.
+
+area: sewer
+name: The smugglers' den
+
+room: sawn-grate
+name: The Sawn Grate
+light: dim
+terrain: city
+dungeon: in | level 15 | the smugglers' den | matches 15-20
+exits: in=long-drain, out=west-square/sewer-outlet
+description:
+  Two bars of the grate have been sawn through at the bottom, and hung
+  back in place on hooks so that nobody would notice from a boat. Behind
+  them is a dry step, out of the wet. The hooks have been greased.
+
+room: long-drain
+name: The Long Drain
+light: dim
+terrain: indoors
+each: smuggler | levels 13-15
+exits: out=sawn-grate, north=boat-landing
+description:
+  A round brick tunnel with a ledge down one side and the city's dirty
+  water running fast beside it. The ledge has been swept. Every so often
+  there's a candle stub on a nail, and rope has been strung along the wall
+  for carrying things in the dark.
+
+room: boat-landing
+name: The Boat Landing
+light: normal
+terrain: indoors
+each: smuggler | levels 13-15
+exits: south=long-drain, west=dry-ledge, north=dry-store
+description:
+  Four drains meet here in a pool wide enough to turn a boat around in.
+  Two flat black boats are tied up, low enough to go out under the wharf
+  at night. Planks have been laid for loading, and there's a lantern on a
+  pole, with a tin shade to keep the light off the water.
+
+room: dry-ledge
+name: The Dry Ledge
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=boat-landing
+description:
+  A high ledge where the water never reaches. There are six bedrolls, an
+  iron stove with its pipe pushed up a crack, and a pan of fried herring
+  gone cold. Whoever sleeps here has all gone to see what the noise is.
+
+room: dry-store
+name: The Dry Store
+light: dim
+terrain: indoors
+each: sneak-thief | levels 13-15
+exits: south=boat-landing, west=pelt-room
+description:
+  A long vault with a planked floor. Bales of hides and bolts of cloth
+  still have the warehouse tags on them. The small kegs along the far wall
+  are chalked with a crown mark, and there isn't a candle or a lamp
+  anywhere near them.
+
+room: pelt-room
+name: The Pelt Room
+light: normal
+terrain: indoors
+each: sneak-thief | levels 13-15
+exits: east=dry-store, north=krupas-den
+description:
+  Fox and marten skins are stretched on boards along the walls, cleaner
+  work than you'd expect down here. Iron traps hang in a row, oiled, with
+  the chains wrapped. There's a pen in the corner made of ship's timber.
+  Something has chewed its way out through the side, and nobody has
+  bothered to mend it.
+
+room: krupas-den
+name: Krupa's Den
+light: normal
+terrain: indoors
+exits: south=pelt-room
+wayout: up | west-square/menhir | krupa | There's a ladder behind the bed, but Krupa is between you and it. | A ladder behind the bed goes up a brick shaft towards fresh air.
+description:
+  An old pump room, with a stove, a rug and a good bed. A bow hangs by the
+  door where it can be reached. On the table are a pair of scales, a box
+  of coin and a plate with a whole fish on it, and the fish isn't for
+  Krupa.
+
+monster: smuggler
+name: a smuggler
+level: 14
+attacks: weapon
+keywords: smuggler
+loot: gear/t15-light-feet 4%, gear/t15-light-hands 4%, common/healing-draught 8%
+description:
+  A boatman in a tarred coat and soft shoes, with a boathook in both hands.
+  There's lampblack on the buttons.
+
+monster: sneak-thief
+name: a sneak thief
+level: 14
+flags: aggressive
+attacks: weapon
+keywords: thief, sneak
+loot: gear/t15-light-chest 4%, gear/t15-light-legs 4%, gear/t15-light-head 4%, gear/t15-bow 4%
+description:
+  Small, quick and dressed in gray, with a warehouse key on a string and a
+  long knife. The boots are new, and still have the tag on.
+
+monster: krupa
+name: Havel Krupa
+level: 16
+kind: named
+attacks: weapon
+keywords: havel, krupa, trapper, smuggler
+lair: krupas-den
+fits: hits 28% 60% 120% 184% | damage 71% 97% 106% 100%
+shuts: The door is wedged from inside, and something is snuffling along the bottom of it. "She's got your smell now," says Krupa. "I'd stay out there."
+loot: powder-bow 30%, drain-boots 35%, marten-hood 35%
+mastercrafted: sure
+greets: Krupa puts down his fork. "Forty pelts a winter, and the dock paid me in herring," he says. "The first keg paid better. Up, Button."
+description:
+  A long, stooped man in a marten-fur hood, with a trapper's scarred
+  hands. He's quiet on his feet and in no hurry.
+
+monster: button
+name: Button
+level: 15
+flags: animal
+keywords: button, wolverine
+lair: krupas-den
+fits: hits 30% 50% 60% 90% | damage 71% 81% 88% 83% | levels 10 14 15 15 | kinds ordinary ordinary ordinary tough
+description:
+  A wolverine as big as a sheepdog, dark brown and very well fed. Krupa
+  found her in one of his own traps when she was small enough to carry in
+  a mitten. She bites everybody but him.
+
+item: powder-bow
+name: the powder thief's bow
+kind: weapon
+weapon: bow
+level: 15
+quality: rare
+unique: yes
+effect: fire
+value: 20 towers
+keywords: bow, powder, thief
+description:
+  A short, dark bow with a tin cup of stolen powder fixed below the grip.
+  Dip the arrow, touch it to the slow match, and shoot quickly.
+
+item: drain-boots
+name: the drain-walker's boots
+kind: armour
+slot: feet
+weight: light
+armour: 1
+level: 15
+quality: rare
+unique: yes
+bonus: dex +2
+value: 10 towers
+keywords: boots, drain, walker
+description:
+  Soft sealskin boots, stitched with the seams inside. They keep the wet
+  out, and they don't make a sound on brick.
+
+item: marten-hood
+name: Krupa's marten hood
+kind: armour
+slot: head
+weight: light
+armour: 2
+level: 15
+quality: rare
+unique: yes
+bonus: hea +2
+value: 10 towers
+keywords: hood, marten, krupa
+description:
+  A trapper's hood lined with marten fur. There's a burr or two in it
+  still from the tundra, and a good many bite marks from one wolverine.

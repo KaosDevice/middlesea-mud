@@ -904,3 +904,11 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   is over (`combat.js`, `leftFight` and `shutOut`). The three dungeons' bosses
   hit harder and have "shuts:" too, tuned to the same targets. Tests in
   `test/dragon.test.js`.
+- **The smugglers' den, the sewer dungeon (23 December 2026)**
+  (`design/sewer-draft.md`, notes 7.19): `areas/sewer.txt`, seven rooms, in
+  through the grate By the Sewer Outlet. New in area files: "| matches 15-20" on
+  a "dungeon:" line (`dungeons.levelFor`; levels in the file are for the lowest)
+  and "wayout:" (`dungeons.wayOut`, `dungeons.leave`; the ladder to the menhir,
+  open once Krupa is dead). Three rare scout items. `sim/group-skills.js` now
+  takes any level, in the newest plain gear for it. Tests in
+  `test/sewer.test.js`.

@@ -67,7 +67,7 @@ test('the rooms: Dockside north of Net-Menders\' Street, the Horn west, the crab
   both('dockside', 'down', 'under-docks', 'up');
   both('under-docks', 'east', 'under-wharf', 'west');
   both('under-wharf', 'east', 'sewer-outlet', 'west');
-  assert.deepEqual(Object.keys(rooms[W('sewer-outlet')].exits), ['west'], 'the grate is not an exit yet');
+  assert.deepEqual(Object.keys(rooms[W('sewer-outlet')].exits).sort(), ['in', 'west'], 'and in through the grate, to the smugglers\' den');
   for (const id of ['under-docks', 'under-wharf', 'sewer-outlet']) assert.equal(rooms[W(id)].light, 'dim', `${id} is dim`);
   assert.ok(!rooms[W('ice-devils-horn')].rest, 'the Horn is not a resting place');
   const count = (room, t) => w.game.combat.monstersIn(W(room)).filter((m) => m.template === t).length;

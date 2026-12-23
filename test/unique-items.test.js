@@ -33,6 +33,7 @@ const UNIQUE = [
   'old-mines/engineers-gloves', 'old-mines/foremans-ring', 'old-mines/war-cleaver',
   'rampart/breakers-maul', 'rampart/grandmothers-ring', 'rampart/oskels-rag', 'rampart/skarns-knife',
   'ruin/captains-call',
+  'sewer/drain-boots', 'sewer/marten-hood', 'sewer/powder-bow',
   'tribe-lands/bone-amulet', 'tribe-lands/bone-maul', 'tribe-lands/fur-cloak',
   'west-square/crab-shell-charm',
 ];

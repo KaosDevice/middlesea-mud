@@ -12,6 +12,11 @@
 //   types nothing for 15 minutes, outside a fight, is put out.
 // - Its monsters are made when they go in, to fit how many went in ("each:"
 //   rooms and "lair:" monsters with "fits:"), and don't come back.
+// - One that "matches 15-20" also fits their level: its monsters are written
+//   for the lowest, and go up by one for each level of the group's average
+//   (rounded up) above that. A higher group finds the highest.
+// - A "wayout:" is a way out and never in, open once its monster is dead
+//   (the smugglers' ladder; design/sewer-draft.md).
 // - An hour between fresh visits, for each character.
 // - Die inside and you come back at the way in with everything you carried,
 //   and the usual experience penalty (notes 5.6; death.js).
@@ -21,7 +26,7 @@
 // never wait; invisible GMs claim nothing. The lighthouse (lighthouse.js)
 // has its own, older rules.
 const { isReady } = require('./characters');
-const { roomsBehind } = require('./areas');
+const { roomsBehind, leavesWord } = require('./areas');
 
 const MOST = 4; // players in one dungeon, unless it says otherwise
 const EMPTY = 5 * 60; // seconds with nobody inside, then it resets
@@ -171,7 +176,9 @@ class Dungeons {
 
   // Start a visit: who, how many, and the monsters to fit them.
   start(doorId, names) {
-    const claim = { names: new Set(names.map((n) => n.toLowerCase())), size: Math.min(this.game.rooms[doorId].dungeon.most || MOST, names.length), emptySince: this.combat.now, dead: new Set() };
+    const { most, matches } = this.game.rooms[doorId].dungeon;
+    const up = matches ? this.levelFor(names, matches) - matches.min : 0;
+    const claim = { names: new Set(names.map((n) => n.toLowerCase())), size: Math.min(most || MOST, names.length), emptySince: this.combat.now, dead: new Set() };
     this.claims.set(doorId, claim);
     for (const n of claim.names) this.visits.set(`${doorId}|${n}`, this.now());
     const inside = this.inside(doorId);
@@ -182,7 +189,7 @@ class Dungeons {
       if (!t.lair || !inside.has(t.lair)) continue;
       const f = t.fits || {};
       this.combat.spawn(t.id, t.lair, null, {
-        tag, level: f.levels ? f.levels[at] : t.level, kind: f.kinds ? f.kinds[at] : t.kind,
+        tag, level: (f.levels ? f.levels[at] : t.level) + up, kind: f.kinds ? f.kinds[at] : t.kind,
         hitsPct: f.hits ? f.hits[at] : 100, damagePct: f.damage ? f.damage[at] : 100,
       });
     }
@@ -191,10 +198,39 @@ class Dungeons {
       if (!each) continue;
       for (let i = 0; i < claim.size; i++) {
         const kind = each.monsters[this.rng.range(0, each.monsters.length - 1)];
-        this.combat.spawn(kind, id, null, { tag, level: this.rng.range(each.min, each.max) });
+        this.combat.spawn(kind, id, null, { tag, level: this.rng.range(each.min, each.max) + up });
       }
     }
     return claim;
+  }
+
+  // The level a dungeon that "matches" is made for: the group's average,
+  // rounded up, kept to what it matches.
+  levelFor(names, { min, max }) {
+    const levels = names.map((n) => this.game.players.get(n.toLowerCase())).filter(Boolean).map((p) => p.character.level || 1);
+    if (!levels.length) return min;
+    return Math.max(min, Math.min(max, Math.ceil(levels.reduce((a, b) => a + b, 0) / levels.length)));
+  }
+
+  // The way out of this room ("wayout:") if it's open to them now, or null.
+  wayOut(player, dir = null) {
+    const { wayout } = this.game.rooms[player.character.room] || {};
+    if (!wayout || (dir && wayout.dir !== dir)) return null;
+    return this.gm(player) || this.fallen(player.character.room, wayout.after) ? wayout : null;
+  }
+
+  // Trying a way out. Returns true if there is one that way, open or not.
+  leave(player, dir) {
+    const { game } = this;
+    const { wayout } = game.rooms[player.character.room];
+    if (!wayout || wayout.dir !== dir) return false;
+    if (game.combat.inFight(player)) player.send('You\'re fighting! Use "flee" to get away.');
+    else if (!this.wayOut(player, dir)) player.send(wayout.shut);
+    else {
+      game.stealth.reveal(player, 'You step out of hiding.');
+      game.moveTo(player, dir, `${player.character.name} ${leavesWord(dir)}.`, wayout.to);
+    }
+    return true;
   }
 
   // The others in the room that fight alongside this one.
@@ -240,10 +276,12 @@ class Dungeons {
   // A line for "look" at the way in.
   describeRoom(player, roomId) {
     const d = (this.game.rooms[roomId] || {}).dungeon;
+    const out = this.wayOut(player);
+    if (out) return [`${out.open} (Type "${out.dir}" to leave that way. You can't come back in by it.)`];
     if (!d) return [];
     if (this.member(player, roomId)) return [`You can still go back into ${d.name}: type "enter".`];
     if (this.claims.has(roomId)) return [`Others are in ${d.name} now.`];
-    return [`This is the way into ${d.name}, for 1 to ${d.most || MOST} players of level ${d.level} or more. Type "enter" to go in with everyone here, "enter <name>, <name>" to choose who, or "enter alone".`];
+    return [`This is the way into ${d.name}, for 1 to ${d.most || MOST} players of level ${d.level} or more.${d.matches ? ` What's inside matches your group's level, from ${d.matches.min} to ${d.matches.max}.` : ''} Type "enter" to go in with everyone here, "enter <name>, <name>" to choose who, or "enter alone".`];
   }
 
   // The visitors who are inside now.
