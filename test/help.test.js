@@ -32,10 +32,10 @@ function world({ gm = false, at = 'west-square/west-square' } = {}) {
   return { ...made, player, ch, say };
 }
 
-test('the 18 approved topics, in order, each with words to find it by', () => {
+test('the approved topics, in order, each with words to find it by', () => {
   // "Using skills and spells" added 27 November 2026; "The map" 28 November.
   assert.deepEqual(H.TOPICS.map((t) => t.title), [
-    'Starting out', 'Looking and moving', 'The map', 'Talking, people and quests', 'Fighting', 'Classes and gods',
+    'Starting out', 'Looking and moving', 'The map', 'Talking, people and quests', 'Groups and chat', 'Fighting', 'Classes and gods',
     'Using skills and spells', 'Ancestries and languages', 'Stats and raises', 'Death and menhirs', 'Poison', 'Burning', 'Paralysis and slow', 'Healing and resting', 'Darkness and lights',
     'Gear', 'Money and shops', 'Barter', 'Travel and the regions', 'Dungeons', 'Hiding and sneaking',
   ]);

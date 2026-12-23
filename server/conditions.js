@@ -30,6 +30,7 @@ const FROZEN_OK = new Set([
   'l', 'look', 'say', 'who', 'map', 'appeal', 'score', 'language', 'languages', 'prompt', 'numbers',
   'i', 'inv', 'inventory', 'eq', 'equipment', 'con', 'consider', 'exa', 'examine', 'skills',
   'j', 'journal', 'quests', 'talk', 'ask', 'list', 'trade', 'value', 'help', 'gm', 'quit',
+  't', 'tell', 'r', 'reply', 'group', 'gt', 'chat', 'ignore',
 ]);
 
 class Conditions {

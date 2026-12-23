@@ -33,7 +33,7 @@ module.exports = [
     title: 'Looking and moving',
     words: ['look', 'move', 'exits'],
     text: [
-      '"look" shows the room you\'re in: what it\'s like, the ways out, who and what is here. Walk with north, east, south, west, up and down, or n, e, s, w, u, d. Some places also have diagonal ways: northeast, northwest, southeast and southwest, or ne, nw, se, sw. Where there is a door into a building, "enter" (or "in") goes inside and "exit" (or "out", "leave") comes back out.',
+      '"look" shows the room you\'re in: what it\'s like, the ways out, who and what is here. Walk with north, east, south, west, up and down, or n, e, s, w, u, d. Some places also have diagonal ways: northeast, northwest, southeast and southwest, or ne, nw, se, sw. Where there is a door into a building, "enter" (or "in") goes inside and "exit" (or "out", "leave") comes back out. In a group, "leave" leaves the group instead.',
       'Some rooms say "From here you can travel: ...". That\'s a journey to another part of the world (see Travel and the regions).',
       'The box beside the text is your map, and "map" prints it (see The map).',
       '"examine <thing>" (or "exa") looks closely at an item or a monster. "who" shows who else is in the world.',
@@ -68,7 +68,7 @@ module.exports = [
     title: 'Talking, people and quests',
     words: ['talk', 'quests', 'journal', 'say'],
     text: [
-      '"say <words>", or just \'<words>, speaks to everyone in the room. Each character speaks Common and at least one other language; "language" lists yours, and "language <name>" switches to it.',
+      '"say <words>", or just \'<words>, speaks to everyone in the room. To reach somebody elsewhere, see Groups and chat. Each character speaks Common and at least one other language; "language" lists yours, and "language <name>" switches to it.',
       'Some people have work for you. "talk <name>" to hear what they offer, then "accept" (or "accept 2" when there\'s a list). Your journal keeps track: "journal", "j" or "quests" shows what you\'ve taken on, what to do next and where, and how far along you are. When a job is done, go back and "talk" to the person who gave it to collect your reward.',
       'Daily patrols can be done again 24 hours after you hand them in. Story quests are done once. "abandon <quest>" drops one.',
       'There will also be chain or story quests, with one part of the tale leading to the next as you look for answers.',
@@ -76,9 +76,34 @@ module.exports = [
     ],
   },
   {
+    id: 'groups',
+    title: 'Groups and chat',
+    words: ['group', 'tell', 'reply', 'chat', 'ignore', 'follow'],
+    text: [
+      '**Talking to people elsewhere.** These work anywhere, even in the dark or in a fight, and don\'t give you away if you\'re hidden. Everyone understands them, whatever languages they know.',
+      [
+        '"tell Anna hello" (or "t") speaks to Anna alone. "reply hello" (or "r hello") answers whoever last sent you a tell.',
+        '"chat hello" speaks to everybody playing. It\'s a good way to find people for a dungeon. "chat off" stops you seeing it, and "chat on" brings it back.',
+        '"ignore Bram" stops tells, chat and invitations from Bram, who isn\'t told. Type it again to undo it. "ignore" alone lists who you\'re ignoring.',
+      ],
+      'Tells and group talk aren\'t saved, and GMs can\'t look them up. If somebody is bothering you, use "appeal" to tell a GM.',
+      '**Groups.** Up to ten of you can be in a group.',
+      [
+        '"group Anna" asks Anna to join you, wherever she is. The answer is "group yes" or "group no", within two minutes.',
+        '"group" shows who\'s in it, how they\'re doing and where they are. The box under your map shows the same.',
+        '"group say hello" (or "gt hello") speaks to your group.',
+        '"leave" leaves the group. If you\'re inside a dungeon you stay there, and can finish it.',
+        'The leader can use "group remove Bram" and "group leader Anna".',
+      ],
+      'If you lose your connection, your place is kept for ten minutes.',
+      'When you go into a dungeon or the lighthouse, your group goes in with you and nobody else does. A group doesn\'t change what you earn: a kill is still shared by those who fought (see Fighting).',
+      '**Following.** "follow Anna" walks you wherever Anna walks, as long as Anna is in your group and in the same room. "follow" alone stops it. So does walking off by yourself, a fight, or losing sight of Anna.',
+    ],
+  },
+  {
     id: 'fighting',
     title: 'Fighting',
-    words: ['fight', 'combat', 'kill', 'flee', 'share', 'sharing', 'group'],
+    words: ['fight', 'combat', 'kill', 'flee', 'share', 'sharing'],
     text: [
       '"consider <monster>" (or "con") tells you how dangerous it is. "kill <monster>" (or "k") starts a fight. After that you attack every round on your own; you can add moves and spells as you go (see Classes and gods).',
       'Fights have three distances: far, close and melee. Hand weapons work in melee; bows and guns reach further. Guns hit hard but fire every other round, and need shot and powder.',
@@ -291,7 +316,7 @@ module.exports = [
     words: ['dungeon', 'party', 'fort', 'sewer', 'smugglers'],
     text: [
       'A dungeon is a place for one to four players (ten, in the dragon\'s lair), and it\'s yours alone until you\'ve finished. What\'s inside is made to fit how many of you go in: one player can finish it, and a group meets more and tougher foes and earns more from the bosses.',
-      'Meet at the way in. "enter" takes in everyone of the right level standing there, up to as many as it takes. "enter Anna, Bram" chooses who goes with you, and "enter alone" leaves the others outside.',
+      'Meet at the way in. "enter" takes in everyone of the right level standing there, up to as many as it takes. If you\'re in a group, it takes in only those of your group who are there (see Groups and chat). "enter Anna, Bram" chooses who goes with you, and "enter alone" leaves the others outside.',
       'Many of those inside wait until you hit one, so gather first. Then everything in the room fights, spread over the players who are there. Some attack as soon as they see you. What you kill stays dead until you\'ve finished.',
       'If you die inside, you wake at the way in with everything you carried, and earn half experience for 30 minutes as usual. You can walk straight back in, and out and in again to rest. But if you fall or flee while others are fighting a boss, you can\'t go back to it until that fight is over. Bosses are meant to beat you sometimes. If everyone goes down, the boss heals, and you can all try again. Once none of you has been inside for 5 minutes, the visit is over. If you all stand about for 15 minutes without typing anything, you\'re put outside.',
       'You can go in afresh an hour after you last did.',

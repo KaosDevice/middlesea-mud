@@ -31,6 +31,7 @@ const { Lighthouse } = require('./lighthouse');
 const { Dungeons } = require('./dungeon');
 const { Gm } = require('./gm');
 const { Giving } = require('./giving');
+const { Groups, clean } = require('./groups');
 const { YARD } = require('./zone-script');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
@@ -64,7 +65,7 @@ const SHORT_COMMANDS = [
   'remove', 'get', 'take', 'drop', 'loot', 'recover', 'cast', 'use', 'skills', 'learn', 'stand',
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
-  'roll', 'apply', 'rest', 'sleep', 'return',
+  'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -110,8 +111,15 @@ const HELP = [
   'look (l): look around the room you are in.',
   'north, east, south, west, up, down (n, e, s, w, u, d): walk that way.',
   'northeast, northwest, southeast, southwest (ne, nw, se, sw): walk that way, where there is one.',
-  'enter (or in), exit (or out, leave): go into a building, or back out, where there is a door.',
+  'enter (or in), exit (or out, leave): go into a building, or back out, where there is a door. (In a group, leave means leave the group.)',
   'say <words>, or \'<words>: speak to everyone in the room.',
+  'tell <name> <words> (t): speak to one player, wherever they are. reply <words> (r): answer the last one who did.',
+  'chat <words>: speak to everybody playing. chat off, chat on: stop or start seeing it.',
+  'ignore <name>: no more tells, chat or invitations from them; again to undo it. ignore: who you\'re ignoring.',
+  'group <name>: ask somebody to join your group. group yes, group no: answer. group: who\'s in it.',
+  'group say <words> (or gt <words>): speak to your group. leave (or group leave): leave it.',
+  'group remove <name>, group leader <name>: for the leader: take somebody out, or hand it over.',
+  'follow <name>: walk where one of your group walks. follow: stop.',
   'language: list your languages. language <name>: speak that one.',
   'score: your character, stats and pools.',
   'kill <monster> (k, or attack): start a fight. Your basic attack then happens every round.',
@@ -216,6 +224,7 @@ class Game {
     this.raises = new Raises(this);
     this.stealth = new Stealth(this);
     this.giving = new Giving(this);
+    this.groups = new Groups(this); // groups, tells and chat (design/groups-draft.md)
     this.npcs = new Npcs(this);
     // The map (step 10): a person is a quest giver, trainer, healer or the grey zone's mentors.
     this.map = new GameMap(this, (id) => {
@@ -292,6 +301,7 @@ class Game {
     this.players.set(key, player);
     this.save(player);
     if (!old) this.toRoom(character.room, `${character.name} appears.`, player);
+    this.groups.back(player);
     send(`Welcome to Iron Torvah, ${character.name}. Type "help" for commands.`);
     if (zoneLines.length) send(zoneLines.join('\n'));
     for (const line of looseLines) send(line);
@@ -324,13 +334,15 @@ class Game {
     }
   }
 
-  leave(player) {
+  // quit: they typed "quit", rather than the connection dropping.
+  leave(player, { quit = false } = {}) {
     const key = player.character.name.toLowerCase();
     if (this.players.get(key) !== player) return; // already replaced or gone
     this.combat.disengage(player);
     this.players.delete(key);
     this.save(player);
     this.toRoom(player.character.room, `${player.character.name} fades away.`, player);
+    this.groups.gone(player, quit);
   }
 
   // Autosave: the character lives inside its account's save file.
@@ -429,6 +441,7 @@ class Game {
         this.save(player);
       }
     }
+    this.groups.tick();
   }
 
   inRoom(roomId, except) {
@@ -501,6 +514,7 @@ class Game {
       exits: room ? DIRECTIONS.filter((d) => room.exits[d] || (room.rope && room.rope.dir === d) || this.dungeons.wayOut(player, d)) : [],
       map: this.map.box(player), // the map box (step 10)
       gear: this.inventory.gearList(ch), // the gear list under the map
+      ...this.groups.status(player), // the Group box, or an invitation
     };
   }
 
@@ -546,6 +560,8 @@ class Game {
     const rest = space === -1 ? '' : text.slice(space + 1).trim();
 
     const dir = DIR_ALIASES[verb] || (DIRECTIONS.includes(verb) ? verb : null);
+    // In a group, "leave" leaves it; otherwise it's a way out of a building.
+    if (verb === 'leave' && this.groups.of(player)) return this.groups.leave(player);
     // Paralyzed: only talking, looking and checking things (conditions half A).
     if (this.conditions.frozen(player.character) && !this.frozenMayUse(verb)) return player.send('You can\'t move! You\'re paralyzed.');
     if (dir) return this.move(player, dir, rest);
@@ -572,6 +588,14 @@ class Game {
         return this.inventory.examine(player, thing);
       }
       case 'say': return this.say(player, rest);
+      case 't':
+      case 'tell': return this.groups.tell(player, rest);
+      case 'r':
+      case 'reply': return this.groups.reply(player, rest);
+      case 'chat': return this.groups.chat(player, rest);
+      case 'ignore': return this.groups.ignore(player, rest);
+      case 'group': return this.groups.command(player, rest);
+      case 'gt': return this.groups.say(player, rest);
       case 'search': return this.search(player);
       case 'who': return this.who(player);
       case 'map': return player.send(this.map.text(player));
@@ -621,7 +645,8 @@ class Game {
       case 'journal':
       case 'quests': return this.quests.journal(player);
       case 'abandon': return this.quests.abandon(player, rest);
-      case 'follow': return this.zone.follow(player, rest);
+      // A mentor in the grey zone; one of your group outside it.
+      case 'follow': return this.groups.inZone(player) ? this.zone.follow(player, rest) : this.groups.follow(player, rest);
       case 'hide': return this.stealth.hide(player);
       case 'sneak': {
         // "sneak <direction>" moves hidden; a plain "sneak" solves grey-zone
@@ -666,7 +691,7 @@ class Game {
       case 'travel': return this.travel(player, rest);
       case 'quit':
         player.send('Farewell. Your place is saved.');
-        this.leave(player);
+        this.leave(player, { quit: true });
         return player.close();
       default: break;
     }
@@ -894,7 +919,15 @@ class Game {
   }
 
   // words: what was typed after the direction ("enter Anna, Bram", at a dungeon).
-  move(player, dir, words = '') {
+  // led: they're following somebody (groups.js), not walking by themselves.
+  move(player, dir, words = '', led = false) {
+    const from = player.character.room;
+    const result = this.step(player, dir, words);
+    if (player.character.room !== from) this.groups.walked(player, from, dir, led);
+    return result;
+  }
+
+  step(player, dir, words) {
     const from = player.character.room;
     const rope = this.rooms[from].rope;
     if (!this.rooms[from].exits[dir] && rope && rope.dir === dir) return this.rope(player);
@@ -1029,7 +1062,7 @@ class Game {
   // Speech in the speaker's current language. Listeners who know it read
   // it; others see gibberish. Common is shown without a language name.
   say(player, words) {
-    const said = String(words || '').trim();
+    const said = clean(words);
     if (!said) return player.send('Say what?');
     this.stealth.reveal(player, 'Speaking gives you away. You are no longer hidden.');
     const lang = player.character.speaking || 'common';
@@ -1206,6 +1239,7 @@ class Game {
       // (the user's picks, "Like you left").
       const fighting = this.combat.inFight(player);
       if (fighting) this.combat.disengage(player);
+      if (this.groups.of(player)) this.groups.leave(player);
       this.toRoom(ch.room, `${ch.name} vanishes.`, player); // said while still seen
       ch.gmInvisible = true;
       this.save(player);

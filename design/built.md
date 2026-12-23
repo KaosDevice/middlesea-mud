@@ -917,3 +917,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   only, with no "lair:") and "shuts:". `combat.js`: `fitsFight`, `setStrength` and
   `joinsFight`; `sharing.js` counts healers. `sim/group-skills.js --named` measures
   one, and `--aim=70` finds its strength. Tests in `test/boss-odds.test.js`.
+- **Groups and chat (23 December 2026)** (`design/groups-draft.md`, notes 7.21):
+  `server/groups.js` holds tell, reply, chat, ignore, groups (in memory only),
+  following and the Group box's data. `game.move` is now `step` plus
+  `groups.walked`, which moves followers. `dungeon.js` and `lighthouse.js` ask
+  `groups.goesWith` who goes in. "say" has a 300-character limit and drops color
+  codes. Tests in `test/groups.test.js`.

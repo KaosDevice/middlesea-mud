@@ -66,7 +66,7 @@ packages.
   which now get stronger as players join the fight (`design/boss-odds-draft.md`,
   notes 7.20). The sewer dungeon, the smugglers' den for
   levels 15 to 20 (`design/sewer-draft.md`), is built as well, and not yet played
-  by a person.
+  by a person. So are groups, tells and chat (`design/groups-draft.md`, notes 7.21).
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that

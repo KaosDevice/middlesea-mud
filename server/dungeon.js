@@ -148,9 +148,10 @@ class Dungeons {
       }
       if (others.length > most - 1) { player.send(`At most ${most} of you can go in, you included.`); return true; }
     } else {
-      others = game.inRoom(here, player).filter((p) => this.ready(p, here));
+      // Your group, if you have one; otherwise everyone here.
+      others = game.inRoom(here, player).filter((p) => this.ready(p, here) && game.groups.goesWith(player, p));
       if (others.length > most - 1) {
-        player.send(`There are more than ${most} of you here, and at most ${most} can go in. Say who goes with you: "enter <name>, <name>", or "enter alone".`);
+        player.send(`There are more than ${most} of ${game.groups.of(player) ? 'your group' : 'you'} here, and at most ${most} can go in. Say who goes with you: "enter <name>, <name>", or "enter alone".`);
         return true;
       }
     }
@@ -281,7 +282,7 @@ class Dungeons {
     if (!d) return [];
     if (this.member(player, roomId)) return [`You can still go back into ${d.name}: type "enter".`];
     if (this.claims.has(roomId)) return [`Others are in ${d.name} now.`];
-    return [`This is the way into ${d.name}, for 1 to ${d.most || MOST} players of level ${d.level} or more.${d.matches ? ` What's inside matches your group's level, from ${d.matches.min} to ${d.matches.max}.` : ''} Type "enter" to go in with everyone here, "enter <name>, <name>" to choose who, or "enter alone".`];
+    return [`This is the way into ${d.name}, for 1 to ${d.most || MOST} players of level ${d.level} or more.${d.matches ? ` What's inside matches your group's level, from ${d.matches.min} to ${d.matches.max}.` : ''} Type "enter" to go in with ${this.game.groups.of(player) ? 'those of your group who are here' : 'everyone here'}, "enter <name>, <name>" to choose who, or "enter alone".`];
   }
 
   // The visitors who are inside now.

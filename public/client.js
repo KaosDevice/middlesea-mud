@@ -211,7 +211,7 @@
   // coloured spans; the text itself is always set as plain text.
   // npc: NPC names, sky blue; item: things you can use, bold bright white
   // (the user's picks, 27 November 2026).
-  const COLOURS = ['grey', 'green', 'white', 'yellow', 'orange', 'red', 'npc', 'item']; // orange: burning (the user's wish, 29 Nov 2026)
+  const COLOURS = ['grey', 'green', 'white', 'yellow', 'orange', 'red', 'npc', 'item', 'tell', 'group', 'chat']; // orange: burning (the user's wish, 29 Nov 2026)
   function print(text) {
     const out = $('output');
     const block = make('pre', undefined, text.startsWith('[') && text.endsWith(']') ? 'prompt' : undefined);
@@ -269,6 +269,58 @@
     }
     showMap(s.map);
     showGear(s.gear);
+    showGroup(s.group, s.groupInvite);
+  }
+
+  // ---------- The Group box under the map (design/groups-draft.md) ----------
+  // Who's in your group, their Hits, and their room if it isn't yours. A
+  // click on a name starts a tell. Or an invitation, with Yes and No.
+  // Redrawn only when it changes, like the gear list.
+  let lastGroup = '';
+  function showGroup(group, invite) {
+    const box = $('group-box');
+    const key = JSON.stringify([group, invite]);
+    box.hidden = !group && !invite;
+    if (key === lastGroup) return;
+    lastGroup = key;
+    const list = $('group-list');
+    list.textContent = '';
+    $('group-title').textContent = group ? `Group (${group.length})` : 'Group';
+    if (invite && !group) {
+      const li = make('li');
+      li.appendChild(make('div', `${invite} asks you to join their group.`));
+      for (const [label, word] of [['Yes', 'group yes'], ['No', 'group no']]) {
+        const b = make('button', label, 'answer');
+        b.type = 'button';
+        b.addEventListener('click', () => { sendCommand(word); $('command').focus(); });
+        li.appendChild(b);
+      }
+      list.appendChild(li);
+    }
+    for (const m of group || []) {
+      const li = make('li');
+      const line = make('div', undefined, 'group-line');
+      const name = m.you ? make('span', 'You', 'group-name') : make('button', m.name, 'group-name');
+      if (!m.you) {
+        name.type = 'button';
+        name.title = `Send ${m.name} a tell`;
+        name.addEventListener('click', () => { $('command').value = `tell ${m.name} `; $('command').focus(); });
+      }
+      line.appendChild(name);
+      line.appendChild(make('span', m.leader ? 'leader' : '', 'group-note'));
+      line.appendChild(make('span', m.lost ? '' : `${m.hits}/${m.maxHits}`, 'group-hits'));
+      li.appendChild(line);
+      if (!m.lost) {
+        const bar = make('div', undefined, 'bar');
+        bar.setAttribute('aria-hidden', 'true');
+        const fill = make('div', undefined, 'fill');
+        fill.style.width = `${Math.max(0, Math.min(100, (100 * m.hits) / m.maxHits))}%`;
+        bar.appendChild(fill);
+        li.appendChild(bar);
+      }
+      if (m.lost || !m.here) li.appendChild(make('div', m.lost ? 'lost their connection' : m.room, 'group-room'));
+      list.appendChild(li);
+    }
   }
 
   // ---------- The gear list under the map ----------
@@ -397,6 +449,8 @@
     $('map-box').hidden = true;
     $('gear-box').hidden = true;
     lastGear = '';
+    $('group-box').hidden = true;
+    lastGroup = '';
     show('game-screen');
     const url = `/api/stream?token=${encodeURIComponent(token)}&character=${encodeURIComponent(name)}`;
     const mine = new EventSource(url);

@@ -114,12 +114,13 @@ class Lighthouse {
       && (this.gm(p) || (p.character.level || 1) >= doorRoom.door.level);
   }
 
-  // The first one through: everyone of the level here goes in together.
+  // The first one through: everyone of the level here goes in together
+  // (only their group, if they have one).
   claim(player, dir) {
     const game = this.game;
     const here = player.character.room;
     const room = game.rooms[here];
-    const others = game.inRoom(here, player).filter((p) => this.joins(p, room));
+    const others = game.inRoom(here, player).filter((p) => this.joins(p, room) && game.groups.goesWith(player, p));
     const left = game.inRoom(here, player).filter((p) => !others.includes(p));
     const name = player.character.name;
     const claim = this.start(here, [player, ...others].map((p) => p.character.name));
@@ -197,7 +198,7 @@ class Lighthouse {
     const here = player.character.room;
     const room = game.rooms[here];
     const claim = this.claims.get(here);
-    const others = game.inRoom(here, player).filter((p) => this.joins(p, room));
+    const others = game.inRoom(here, player).filter((p) => this.joins(p, room) && game.groups.goesWith(player, p));
     const left = game.inRoom(here, player).filter((p) => !others.includes(p));
     const name = player.character.name;
     claim.rotten = false;

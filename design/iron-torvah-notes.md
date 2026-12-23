@@ -3352,3 +3352,20 @@ it's over. Settled by the user before that:
 - **Claude's choices, for the user to change:** which bosses count as lesser;
   healers count as joining; what a boss pays doesn't change; and if you fall or
   flee you can't go back until the fight is over, as in the dungeons.
+
+### 7.21 Groups and chat (23 December 2026)
+
+- **The user** picked "Groups and chat" from five suggested improvements, added
+  "you'll also need a 'leave' command to leave a group", then "Build it", which
+  accepts the draft's three recommendations: chat reaches everybody playing (with
+  "chat off"); tells and group talk stay private from GMs, and nothing is saved;
+  and "enter" takes only your group when you have one. The lighthouse does the
+  same, which replaces "Whoever is in the room" for people in a group.
+- **Built** (`server/groups.js`, `design/groups-draft.md`): tell, reply, chat,
+  ignore, groups of up to ten, following, and the Group box on the page.
+- **Claude's choices, for the user to change:** "leave" means "out" only when
+  you're not in a group; "quit" gives up your place at once, while a dropped
+  connection keeps it for ten minutes; a GM who turns invisible leaves their
+  group; an ignored player isn't told; ignoring somebody doesn't hide what they
+  say to a group you're both in.
+- **Doesn't change:** experience, coins, loot and fights.
