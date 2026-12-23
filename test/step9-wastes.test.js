@@ -88,10 +88,10 @@ test('down the east wall on the rope, and "say rope" to be hauled back up', () =
   assert.equal(w.ch.room, 'west-square/east-wall');
 });
 
-test('through the Beast Tunnel: the crawl hole, the Clawed Run, the Tunnel Mouth', () => {
+test('through the Beast Tunnel: the way in, the Clawed Run, the Tunnel Mouth', () => {
   const w = world({ at: 'old-mines/beast-tunnel', empty: true });
   w.ch.inventory.push({ t: 'common/lantern' });
-  assert.match(w.say('look'), /dug a crawl hole through it from the far side/);
+  assert.match(w.say('look'), /A raw tunnel running east into the dark/);
   assert.match(w.say('east'), /The Clawed Run/);
   assert.match(w.say('up'), /The Tunnel Mouth/);
 });
@@ -180,7 +180,7 @@ test('Clear the Wall Foot and Wreckers, played through (war bands)', () => {
   w.killOne(BW('hyena-skulker'));
   assert.match(w.killOne(BW('hyena-skulker')), /Clear the Wall Foot: done/);
   w.ch.room = 'west-square/east-wall';
-  assert.match(w.say('talk dorn'), /keep them off the wall for a day[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 220 experience\./);
+  assert.match(w.say('talk dorn'), /keep the way clear for a day[\s\S]*You are paid 5 silver moons\.[\s\S]*You gain 220 experience\./);
   w.ch.room = BW('gulls-promise');
   w.say('talk rusk');
   w.say('accept 1');

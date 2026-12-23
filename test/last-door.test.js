@@ -306,12 +306,12 @@ test('Everybody Home from start to finish: Anezka, the crew, the hall, Hessik, t
   goTo('herring-girl'); w.say('read log');
   goTo('guest-hall'); w.say('sneak');
   goTo('stewards-house');
-  assert.match(w.say('pray'), /it goes past the Listener, and it has heard you/);
+  assert.match(w.say('pray'), /the Listener has heard them going/);
   goTo('listeners-room');
-  assert.match(w.say('talk listener'), /I can hear shoes[\s\S]*Jan Stanek died of it[\s\S]*I heard plates\. I made plates[\s\S]*"No," says a woman behind you\. It's Lenka[\s\S]*I don't think I wanted to hear it[\s\S]*Go back to Jarek Holub/);
+  assert.match(w.say('talk listener'), /I can hear shoes[\s\S]*Jan Stanek died of it[\s\S]*I heard plates\. I made plates[\s\S]*I started the old wheel[\s\S]*"No," says a man behind you\. It's Jarek's mate[\s\S]*I don't think I wanted to hear it[\s\S]*Go back to Jarek Holub/);
   goTo('doorway');
   assert.doesNotMatch(w.say('look'), /Anezka/);
-  assert.match(w.say('talk jarek'), /drops them down the Drain[\s\S]*You are paid 44 gold towers\.\nYou receive the skipper's ring \(rare\)\.[\s\S]*You gain 25200 experience\./);
+  assert.match(w.say('talk jarek'), /to drop in the sea[\s\S]*You are paid 44 gold towers\.\nYou receive the skipper's ring \(rare\)\.[\s\S]*You gain 25200 experience\./);
   w.say('wear ring');
   assert.equal(w.ch.equipment.finger1.t, P('skippers-ring'));
   // What changes afterward.

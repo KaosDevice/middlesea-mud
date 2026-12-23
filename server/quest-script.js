@@ -7,7 +7,9 @@
 // people: who can be talked to ("talk <name>"). Each stands in one room.
 //   name, keywords, room, here (shown with "look"), greet (said before an
 //   offer), nothing (said when there's no work). onlyFor: a quest id; the
-//   person is only there for characters on that quest. onlyAfter: a quest id;
+//   person is only there for characters on that quest. onlySteps: with
+//   onlyFor, only for its first so many steps (the chained herder, until
+//   you free them). onlyAfter: a quest id;
 //   only there for characters who have finished it (Issa). hereDone: { quest,
 //   text }: shown instead of "here" once you've finished that quest;
 //   doneGreet, doneDescription and doneNothing work the same way.
@@ -42,6 +44,8 @@
 
 // Halka Long-Track runs the sled to the sea ice.
 const HALKA = 'Halka doesn\'t look up from the harness. "I run to the sea ice and back. Say \'travel sea\' when you\'re ready. The hunters out there are my mother\'s people, and some of them are missing. And mind yourself. Out there the bears are the easy part."';
+
+const HALKA_DONE = 'Halka looks up from the harness. "I run to the sea ice and back. Say \'travel sea\' when you\'re ready. The hunters out there are my mother\'s people, and they\'re all home. You ride free. And mind yourself. Out there the bears are the easy part."';
 
 module.exports = {
   people: {
@@ -144,6 +148,7 @@ module.exports = {
       here: 'Engineer Radka Icebreak of the blast engineers\' guild sits on a crate, sorting fuses by length.',
       description: 'A neat, careful dwarf of the blast engineers\' guild, eyebrows singed short, fingers quick and steady. Radka sorts fuses by length and never once looks at the lamp.',
       greet: 'Radka Icebreak glances up without stopping. "Careful hands? I need careful hands."',
+      doneNothing: { quest: 'the-long-song', text: '"Nothing needs blowing up or fixing today," says Radka Icebreak. "If you see my sister, tell her I know about the long fuse. I counted them."' },
       nothing: '"Nothing needs blowing up or fixing today," says Radka Icebreak. "Come back tomorrow."',
     },
     // ---------- The tribe lands (step 9; approved 26 November 2026) ----------
@@ -154,6 +159,7 @@ module.exports = {
       here: 'Elder Mirka Grey-Gull sits by the fire with a net across both knees, mending it without looking.',
       description: 'An old woman of the shore tribe, weathered as driftwood, with a net across both knees and hands that mend it without needing her eyes. Mirka watches the sea while she works.',
       greet: 'Mirka Grey-Gull looks up from the net. "A traveller from the city. Sit. The fishers always need a strong back."',
+      doneNothing: { quest: 'the-walkers', text: '"Nothing today," says Mirka Grey-Gull. "Bera walked in with a wool hat on, wanting supper. I hear we have you to thank."' },
       nothing: '"Nothing today," says Mirka Grey-Gull. "The sea is quiet, and so are we."',
     },
     // Brannoc Many-Knots, the trader at the Crossing Camp, is a barter shop
@@ -183,7 +189,8 @@ module.exports = {
       room: 'beast-wastes/gulls-promise',
       here: 'Mate Pavel Rusk is here, watching the beach through a crack in the hull.',
       description: 'A thin, sunburned sailor in a salt-stained coat, one arm in a sling made of sailcloth. He keeps a boat hook across his knees and watches the beach through a crack in the hull.',
-      greet: 'Rusk looks round. "The tide threw us up here three weeks ago. I\'m the last. The rest went into the hills, or into the beastmen. The current runs in a circle round the whole Middle Sea, you know. Everything that\'s lost out there ends up on this shore sooner or later. Us too."',
+      greet: 'Rusk looks round. "The tide threw us up here three weeks ago. I\'m the last. The rest went into the hills, or into the beastmen. I know there\'s a rope up the wall. I\'m not going home without the captain\'s chest. The current runs in a circle round the whole Middle Sea, you know. Everything that\'s lost out there ends up on this shore sooner or later. Us too."',
+      doneGreet: { quest: 'captains-chest', text: 'Rusk looks round, with one hand on the captain\'s chest. "I\'m for the rope, as soon as this arm\'s mended. There are families waiting on their pay."' },
       nothing: '"Nothing today," says Rusk. "Sit by the fire a while, if you like."',
     },
     // ---------- The northern sea (levels 40 to 50; approved 15 December 2026, design/northern-sea-draft.md) ----------
@@ -196,6 +203,7 @@ module.exports = {
       description: 'A lean, wind-burned woman in sealskin, with frost scars across both cheeks. She checks each dog\'s paws before she looks at you.',
       greet: HALKA,
       nothing: HALKA,
+      doneNothing: { quest: 'the-taken', text: HALKA_DONE },
     },
     sanna: {
       name: 'Sanna Seal-Caller',
@@ -213,6 +221,7 @@ module.exports = {
       keywords: ['dov', 'marrek', 'carpenter'],
       room: 'northern-sea/echo-gallery',
       here: 'Dov Marrek is here, sitting with his back to the ice and his hands over his ears.',
+      hereDone: { quest: 'the-long-song', text: 'Dov Marrek is here, sitting with his back to the ice and his hands in his lap.' },
       description: 'A thin man in a ship\'s carpenter\'s apron, with wool stuffed in his ears. There\'s a pale ring on his wrist where a shackle used to be.',
       greet: 'Dov puts a finger to his lips. "Keep your voice down. I was the Sorrow\'s carpenter. I never chose to be. I ran when I saw what they were digging at."',
       nothing: '"Nothing today," Dov whispers. "Go softly. Sound carries in here."',
@@ -227,6 +236,8 @@ module.exports = {
       description: 'A young hunter with Sanna\'s eyes and a rope round her waist. The other end is tied to a spike in the ice, so that she can\'t walk off in her sleep.',
       doneDescription: { quest: 'the-walkers', text: 'A young hunter with Sanna\'s eyes and a wool hat pulled down hard over her ears. There\'s a spike in the ice beside her, with nothing tied to it.' },
       greet: 'Runa pulls the wool out of one ear. "Put wool in your ears when you sleep. I mean it. I\'m Sanna\'s daughter. I follow the ones who walk, and I bring back who I can."',
+      doneGreet: { quest: 'the-long-song', text: 'Runa pulls the wool out of one ear, and remembers she doesn\'t have to. "It\'s stopped. I\'m Sanna\'s daughter. I\'m looking for the ones who walked and haven\'t got home yet."' },
+      doneNothing: { quest: 'the-long-song', text: '"Nothing today," says Runa. "I slept all night. I\'d forgotten you could."' },
       nothing: '"Nothing today," says Runa. "If you can\'t hear yourself think, go and stand by the black stone. I don\'t know why it works."',
     },
     grusha: {
@@ -244,6 +255,7 @@ module.exports = {
       keywords: ['herder', 'captive', 'chained'],
       room: 'near-tundra/abandoned-camp',
       onlyFor: 'stolen-post',
+      onlySteps: 1,
       here: 'A herder sits chained to a stake by the fire, head down.',
       description: 'A young herder, thin and cold, chained by one ankle to a stake beside the cultists\' fire. Red paint has been daubed on the herder\'s forehead, and the herder keeps trying to rub it off.',
       greet: 'The herder looks up at you, afraid to hope.',
@@ -289,7 +301,7 @@ module.exports = {
       here: 'Ilse Varga is here, with her back against the last tent.',
       description: 'A thin woman with cropped gray hair and a Black Keep coat worn inside out. She has wool in her ears and candle wax over the wool.',
       greet: 'Ilse Varga watches your mouth. "Say it slowly," she says. "I was their surgeon. I sewed collars on people, and I told myself somebody worse would do it if I didn\'t. Ten of us walked into that wall of robes, one after another, smiling. I\'d put wax in."',
-      doneGreet: { quest: 'what-they-dig', text: 'Ilse Varga watches your mouth. "It hasn\'t knocked again," she says. "I put my hand on the floor, most nights, to make sure."' },
+      doneGreet: { quest: 'what-they-dig', text: 'Ilse Varga watches your mouth. "It hasn\'t moved much since," she says. "I put my hand on the floor, most nights, to make sure."' },
       nothing: '"Nothing today," says Ilse. "Eat something. Sleep up at the warden\'s fire, not here. The beds are free, but I wouldn\'t."',
     },
 
@@ -623,7 +635,7 @@ module.exports = {
       title: 'The Stolen Post',
       level: 13,
       offer: 'Kesh stands by the empty hole in the frozen ground. "Our ancestor post. Every family that winters here has carved a mark on it, for longer than anyone remembers. Two nights ago the blood-cultists who squat in the old camp to the south-west dug it up and carried it off. If they do what I think they mean to do with it, no family will come here again. Find it. Bring it home."',
-      accept: '"The old camp is past the hollow, south and west of here. Be careful: they are not all mad, and the mad ones are worse."',
+      accept: '"The old camp is past the hollow, south and west of here. Be careful: they are not all mad, and the mad ones are worse." Kesh teaches you the words the camp says over its dead. "The post knows them, if it comes to that."',
       steps: [
         {
           type: 'task',
@@ -635,7 +647,7 @@ module.exports = {
           talk: 'You whisper to the chained herder, who whispers back: "The ruin. They took it to the ruin, west, below the stones."',
           pray: 'You pray, and a cold wind blows the fire\'s smoke west, towards the old ruin, and holds it there.',
           study: { read: ['marks', 'mark', 'stones', 'signs'], shows: 'Daubed marks', text: 'The daubed marks are the cult\'s road signs: west, to the Serpent ruin, and down.' },
-          done: '(They took it to the Serpent ruin.)',
+          done: '(They took it to the Serpent ruin. You work the herder\'s chain loose from the stake, and the herder runs for the Winter Camp.)',
         },
         {
           type: 'task',
@@ -650,7 +662,7 @@ module.exports = {
           done: '(You have the ancestor post. It is heavy, and carved with a hundred marks.)',
         },
       ],
-      handIn: 'Kesh runs a hand over the marks, sets the post back in its hole and stamps the earth down round it. "Every family will hear of this. Take this: it was carved from the old post\'s heartwood, the last time it was mended."',
+      handIn: 'Kesh runs a hand over the marks, sets the post back in its hole and stamps the earth down round it. The herder you freed is asleep by the fire. "Every family will hear of this. Take this: it was carved from the old post\'s heartwood, the last time it was mended."',
       reward: { coins: 600, xp: 1200, items: ['near-tundra/spirit-post-charm'] },
     },
 
@@ -685,8 +697,8 @@ module.exports = {
       giver: 'radka',
       title: 'The Drowned Gallery',
       level: 20,
-      offer: '"The old pump in the middle galleries has stopped, and the flooded gallery is rising. Another week and it\'ll be into the fungus beds the harvesters still use. Find out why the pump\'s dead, and get it going."',
-      accept: '"The sluice first, then the pump. And take a light."',
+      offer: '"The old pump in the middle galleries has stopped, and the flooded gallery is rising. If it gets up the shaft it\'ll be into the upper workings, and we\'ve people in there. Find out why the pump\'s dead, and get it going."',
+      accept: '"The sluice first, then the pump. If it sulks, swear at it and kick it twice. And take a light."',
       steps: [
         {
           type: 'task',
@@ -710,7 +722,7 @@ module.exports = {
           done: '(The pump is working again.)',
         },
       ],
-      handIn: '"You got it going? Then the beds are safe, and so are the harvesters." Radka hands you a pair of gloves. "Proper engineer\'s gloves. Steady hands."',
+      handIn: '"You got it going? Then the upper workings will stay dry." Radka hands you a pair of gloves. "Proper engineer\'s gloves. Steady hands."',
       reward: { coins: 900, xp: 2700, items: ['old-mines/engineers-gloves'] },
     },
     'noises-below': {
@@ -718,7 +730,7 @@ module.exports = {
       title: 'The Noises Below',
       level: 24,
       offer: '"Something\'s digging, down in the deep workings we closed forty years ago. Not ours. The guild won\'t send miners down until we know what it is. Go down, find it, and stop it."',
-      accept: '"Take a light. Take two."',
+      accept: '"Take a light. Take two." Bogdan hands you a blasting charge. "And this, in case there\'s a hole wants closing."',
       steps: [
         {
           type: 'task',
@@ -779,7 +791,7 @@ module.exports = {
       giver: 'mirka',
       title: 'The Silent Drum',
       level: 23,
-      offer: '"Our spirit drum went north with old Bera\'s sledge at the first snow, to be sung over at the Sledge Camp. Bera never got there. Without the drum, our dead go unsung. The sledge track runs along the shore past the whale bones. Find out what happened."',
+      offer: '"Our spirit drum went with old Bera\'s sledge at the first snow, to be sung over at the Sledge Camp in the north. Bera meant to stop at the whale bones first, to cut bone for new runners. The sledge never got to the camp. Without the drum, our dead go unsung. Find out what happened."',
       accept: '"Go carefully. The bones are full of webs now."',
       steps: [
         {
@@ -791,7 +803,7 @@ module.exports = {
           sneak: 'You creep under the ribs while the spiders sit still, cut the drum free of the web and slip away.',
           pray: 'You pray, and the cold eases for a moment. The spiders draw back into the bones, and you lift the drum free.',
           study: { read: ['signs', 'sign', 'runner', 'sledge'], shows: 'Signs', text: 'Bera scratched a warning: the spiders hate smoke. You light a fire of driftwood, and they scuttle off into the dark between the ribs.' },
-          done: '(You have the spirit drum. Bera\'s sledge was wrecked here; of Bera there is no sign.)',
+          done: '(You have the spirit drum. Bera\'s sledge was wrecked here; Bera isn\'t here. One line of footprints goes off north, over the ice.)',
         },
       ],
       handIn: 'Mirka takes the drum and taps it once. "It still has its voice." A long pause. "Bera always said the ice in the north was singing louder this year. We laughed." Mirka hands you an amulet of carved bone. "For carrying our voice home."',
@@ -820,10 +832,10 @@ module.exports = {
           room: 'tribe-lands/skull-ring',
           journal: 'Break the Skull Ring (east of the Burnt Camp through the Ash Fields, north to the Red Cairns, then west across the High Moor).',
           hint: 'A ring of skulls on poles faces north round a fire pit. The blood-cult warlord stands in the middle, a bone maul across the shoulders, chanting. The fire pit is ringed with painted stones. You could fight, sneak, pray, or read the stones.',
-          fight: { monster: 'tribe-lands/warlord' },
-          sneak: 'While the warlord chants, you cut the skull poles one by one. When the last falls, the cultists see their ring broken and scatter, and the warlord goes with them, howling.',
-          pray: 'You pray aloud over the chanting. The fire in the pit gutters out, and the cultists flee from the dark ring.',
-          study: { read: ['stones', 'stone', 'painted', 'pit'], shows: 'painted stones', text: 'The stones name the thing the cult prays to. You say its name backwards, as the old tales say to, and the fire dies. The cultists run.' },
+          fight: { monster: 'tribe-lands/warlord', text: 'The same words are painted on every stone round the pit: "Zerech, lord of old bones."' },
+          sneak: 'While the warlord chants, you cut the skull poles one by one. When the last falls, the cultists see their ring broken and scatter, and the warlord goes with them, howling to Zerech, lord of old bones.',
+          pray: 'You pray aloud over the chanting. "Zerech," the warlord is calling, "lord of old bones." The fire in the pit gutters out, and the cultists flee from the dark ring.',
+          study: { read: ['stones', 'stone', 'painted', 'pit'], shows: 'painted stones', text: 'The stones name the thing the cult prays to: the demon lord Zerech, lord of old bones. You say the name backwards, as the old tales say to, and the fire dies. The cultists run.' },
           done: '(The Skull Ring is broken.)',
         },
       ],
@@ -837,12 +849,12 @@ module.exports = {
       title: 'Clear the Wall Foot',
       daily: true,
       level: 32,
-      offer: '"Two hyena-heads at the hanging trees pick off anyone we lower. Kill them both."',
+      offer: '"Two hyena-heads at the hanging trees pick off anyone who gets that far. Kill them both."',
       accept: '"East through the twisted wood. They giggle before they jump."',
       steps: [
         { type: 'kill', monster: 'beast-wastes/hyena-skulker', count: 2, journal: 'Kill the 2 hyena-headed skulkers at the Hanging Trees (east of the Twisted Wood and the Thornwood, below the east wall).' },
       ],
-      handIn: '"Good. That\'ll keep them off the wall for a day."',
+      handIn: '"Good. That\'ll keep the way clear for a day."',
       reward: { coins: 50, xp: 220 },
     },
     wreckers: {
@@ -877,14 +889,14 @@ module.exports = {
           done: '(You have the captain\'s chest.)',
         },
       ],
-      handIn: 'Rusk opens the chest with one hand and sits looking at the papers a long time. "She\'d want the pay to go to the families. I\'ll see it does, if I ever get home." Rusk gives you a heavy silver ring. "The captain\'s. She\'d want it used."',
+      handIn: 'Rusk opens the chest with one hand and sits looking at the papers a long time. "She\'d want the pay to go to the families. I\'ll take it up the wall to them myself, as soon as this arm\'s mended." Rusk gives you a heavy silver ring. "The captain\'s. She\'d want it used."',
       reward: { coins: 1700, xp: 7450, items: ['beast-wastes/captains-ring'] },
     },
     'red-jaw': {
       giver: 'dorn',
       title: 'The Red Jaw',
       level: 39,
-      offer: '"Bogdan\'s lot brought the roof down on that tunnel under the mines. Now the beastmen are digging again from the other side. Find where it comes out, find out who dug it and what they pray to, and stop whatever they\'re planning."',
+      offer: '"The beastmen have a tunnel into the old mines. Bring the roof down on it, and they only dig it out again from the other side. Find where it comes out, find out who dug it and what they pray to, and stop whatever they\'re planning."',
       accept: '"The tunnel should come out in the hills to the north-east. Go carefully."',
       steps: [
         {
@@ -903,9 +915,9 @@ module.exports = {
           room: 'beast-wastes/altar-of-hunger',
           journal: 'Find out what the Red Jaw pray to: the Altar of the Hunger, at the top of the Serpent Steps (east of the Bear Den).',
           hint: 'A Serpent altar, its carvings chiseled away and mouths painted over them. A hound of the Hunger lies across the steps. Words are scratched into the altar in Abyssal and bad Tennic. You could fight, sneak, pray, or read the words.',
-          fight: { monster: 'beast-wastes/hound' },
-          sneak: 'The hound is eyeless; you move with the wind and it never smells you. You copy the words scratched in the altar.',
-          pray: 'You pray aloud. The hound shudders, steaming, and sinks into the stones until it is gone.',
+          fight: { monster: 'beast-wastes/hound', text: 'The words are on the altar behind it: "Vorrhak, the Hunger. At the long night, under the wall and over it."' },
+          sneak: 'The hound is eyeless; you move with the wind and it never smells you. You copy the words scratched in the altar: "Vorrhak, the Hunger. At the long night, under the wall and over it."',
+          pray: 'You pray aloud. The hound shudders, steaming, and sinks into the stones until it is gone. The words on the altar are left: "Vorrhak, the Hunger. At the long night, under the wall and over it."',
           study: { read: ['words', 'word', 'altar', 'scratches'], shows: 'Words', text: 'Most of it is Abyssal, but the Tennic is plain enough: "Vorrhak, the Hunger. At the long night, under the wall and over it."' },
           done: '(The Red Jaw serve Vorrhak, the Hunger. Something happens at midwinter, under the wall and over it. Their war camp is north of here.)',
         },
@@ -914,9 +926,9 @@ module.exports = {
           room: 'beast-wastes/chiefs-tent',
           journal: 'Stop the Red Jaw\'s plan: their war-chief\'s tent, through the Red Jaw Gate (north of the Altar) and across the War Camp.',
           hint: 'Ghorrak Torvah-Bane sits on a pile of hides by a map scratched on a hide: the city, the east wall and the tunnel. A brazier burns beside the map. You could fight, sneak, pray, or read the map.',
-          fight: { monster: 'beast-wastes/ghorrak' },
-          sneak: 'While Ghorrak shouts at his captains, you slip the hide map off its pegs and into the brazier. It is ash before anyone looks.',
-          pray: 'You pray. The brazier flares up white, and the map catches. The beastmen howl that Vorrhak has turned his face from them.',
+          fight: { monster: 'beast-wastes/ghorrak', text: 'The map shows all of it: at midwinter, one war band through the tunnel and the rest at the east wall. You put it in the brazier.' },
+          sneak: 'While Ghorrak shouts at his captains, you read the hide map: at midwinter, one war band through the tunnel and the rest at the east wall. Then you slip it off its pegs and into the brazier. It is ash before anyone looks.',
+          pray: 'You pray. The brazier flares up white, and by its light you see the plan: at midwinter, one war band through the tunnel and the rest at the east wall. Then the map catches. The beastmen howl that Vorrhak has turned his face from them.',
           study: { read: ['map', 'hide', 'hide map'], shows: 'map', text: 'You read the plan: at midwinter one war band through the tunnel into the lower city, the rest at the east wall to draw the guards. You tear the map from its pegs and run.' },
           done: '(You know the Red Jaw\'s plan, and they\'ve lost their map.)',
         },
@@ -969,7 +981,7 @@ module.exports = {
           done: '(The hunters are free and on their way home.)',
         },
       ],
-      handIn: 'Sanna counts them in under her breath. She gets to nine, and sits down. Then she takes a carved seal from round her neck and puts it round yours. "It was my daughter\'s. She says you should have it."',
+      handIn: 'Sanna counts them in under her breath. She gets to nine, and sits down. Then she takes a carved seal from round her neck and puts it round yours. "It was my daughter\'s. She\'d want you to have it."',
       reward: { coins: 2100, xp: 11700, items: ['northern-sea/seal-callers-charm'] },
     },
     'the-overseers': {
@@ -1008,11 +1020,11 @@ module.exports = {
           room: 'northern-sea/black-chapel',
           journal: 'Find out who sent the captain: the Black Chapel, off the Deck of the Sorrow (the ship is north of the Slaver Picket).',
           hint: 'A hexer mutters before a black altar. Orders from the Black Keep are nailed to it. You could fight him, sneak in, pray, or read the orders.',
-          fight: { monster: 'northern-sea/hexer' },
+          fight: { monster: 'northern-sea/hexer', text: 'The orders are still on their nail. The Wrack\'s people have gone on ahead. This ship is to dig, and hold the road.' },
           sneak: 'You wait until his eyes roll back, then lift the orders off their nail.',
-          pray: 'You pray out loud, over him. He stops in the middle of a word and can\'t find it again. He runs out holding his throat.',
-          study: { read: ['orders', 'order', 'altar'], shows: 'Orders', text: 'Half is Abyssal. The rest says: "Follow the song. Mark the place. Touch nothing, and tell no one, until we come."' },
-          done: '(The Black Keep knows about the singing. They\'ve told the captain to find the place and wait.)',
+          pray: 'You pray out loud, over him. He stops in the middle of a word and can\'t find it again. He runs out holding his throat, and leaves you with the orders.',
+          study: { read: ['orders', 'order', 'altar'], shows: 'Orders', text: 'Half is Abyssal. The rest says: "The Wrack\'s people have gone ahead to the song. Dig out the markers, hold the road behind them, and send them your slaves. What they find there is not your business."' },
+          done: '(The Black Keep knows about the singing. Another crew has gone ahead to it, and they haven\'t told the captain what it is.)',
         },
         {
           type: 'task',
@@ -1026,7 +1038,7 @@ module.exports = {
           done: '(You have the chart. Whatever it is lies due north of the last cairn, in the deep ice.)',
         },
       ],
-      handIn: 'Dov looks at the empty circle for a long time. "She doesn\'t know either," he says. "That\'s worse, isn\'t it?" He unpicks the hem of his apron and takes out a ring. "It was payment. I don\'t want it."',
+      handIn: 'Dov looks at the empty circle for a long time. "She doesn\'t know either," he says. "They\'ve sent the others on, and they haven\'t told her what to. That\'s worse, isn\'t it?" He unpicks the hem of his apron and takes out a ring. "It was payment. I don\'t want it."',
       reward: { coins: 2300, xp: 12500, items: ['northern-sea/carpenters-ring'] },
     },
 
@@ -1036,7 +1048,7 @@ module.exports = {
       title: 'Cut the Traces',
       daily: true,
       level: 53,
-      offer: '"The Keep pick up walkers on their sledges. Two of them are loading now, north of the herd. Kill them both."',
+      offer: '"The Keep carry people off on their sledges. Two of them are loading now, north of the herd. Kill them both."',
       accept: '"They can\'t hear you. They\'ve got wool in, the same as us."',
       steps: [
         { type: 'kill', monster: 'deep-ice/sledger', count: 2, journal: 'Kill the 2 Black Keep sledgers at the Sledge Park (north of the Frozen Herd).' },
@@ -1048,7 +1060,7 @@ module.exports = {
       giver: 'runa',
       title: 'The Walkers',
       level: 56,
-      offer: '"Eleven people walked past here in one night, all in step. I tied down the one I could catch. Find where the rest went."',
+      offer: '"Eleven people walked past here in one night, all in step. I caught the last one and sat on him till he woke up. He\'s gone home. Find where the rest went."',
       accept: '"Follow the line. Don\'t walk in time with it."',
       steps: [
         {
@@ -1073,7 +1085,7 @@ module.exports = {
           done: '(The walkers are awake, and on their way back to Runa.)',
         },
       ],
-      handIn: 'Runa hands out hats with wool sewn into them until she runs out, and gives the child her own. Then she unties the rope from her waist. "I don\'t need this tonight. It held me. It\'ll hold you."',
+      handIn: 'Runa hands out hats with wool sewn into them until she runs out, and gives the child her own. One of the ten, an old sledge driver called Bera, wants to know if anybody found the drum. Then Runa unties the rope from her waist. "I don\'t need this tonight. It held me. It\'ll hold you."',
       reward: { coins: 2400, xp: 14300, items: ['deep-ice/runas-rope-belt'] },
     },
     'the-choir': {
@@ -1094,7 +1106,7 @@ module.exports = {
       title: 'The Long Song',
       level: 59,
       offer: '"That engine calls people. The old man from the Wrack wants to call cities. I can stop it, but I need to know how it starts."',
-      accept: '"Begin with the choir. They\'ve been writing it all down."',
+      accept: '"Begin with the choir. They\'ve been writing it all down." She gives you a charge. "That\'s for the big wheel, if it comes to it."',
       steps: [
         {
           type: 'task',
@@ -1112,11 +1124,11 @@ module.exports = {
           room: 'deep-ice/map-room',
           journal: 'Find out how far the song can reach: the Map Room, east of the Engine Gate. The gate is north of the Long March, which is west of the Choir Room.',
           hint: 'Varn Thole kneels on the map, writing. Small lights are lit on the floor round him. You could fight him, sneak in, pray, or read the map.',
-          fight: { monster: 'deep-ice/varn-thole' },
-          sneak: 'He\'s talking to himself, very politely, about Iron Torvah. You take the notebook out of his coat while he measures it.',
-          pray: 'You pray. All the lights on the floor go out but one, the one you\'re standing on. Thole bows to you, and leaves the room.',
-          study: { read: ['map', 'floor', 'lights', 'light'], shows: 'map', text: 'There\'s a light for every place the song can reach. The reindeer camps. The hunters\' camp. One is just starting to glow, on the coast, where a mountain meets the sea. It\'s Iron Torvah.' },
-          done: '(The song will soon be strong enough to reach Iron Torvah.)',
+          fight: { monster: 'deep-ice/varn-thole', text: 'There\'s a light on the map for every place the song can reach. One of the faint ones is Iron Torvah.' },
+          sneak: 'He\'s talking to himself, very politely, about Iron Torvah. You take the notebook out of his coat while he measures it. "Iron Torvah," it says. "Faint, since the spring."',
+          pray: 'You pray. All the lights on the floor go out but one, the one you\'re standing on. It\'s Iron Torvah. Thole bows to you, and leaves the room.',
+          study: { read: ['map', 'floor', 'lights', 'light'], shows: 'map', text: 'There\'s a light for every place the song can reach. The reindeer camps. The hunters\' camp. There\'s a faint one on the coast, where a mountain meets the sea. It\'s Iron Torvah.' },
+          done: '(The song already reaches Iron Torvah. It\'s faint there, and only a few people have walked. If the engine gets any louder, it\'ll be a good many more.)',
         },
         {
           type: 'task',
@@ -1127,10 +1139,10 @@ module.exports = {
           sneak: 'You ride the great wheel round, flat on your back, and drop Grusha\'s charge where the pin goes in.',
           pray: 'You pray with both hands on the great wheel. It\'s a while before you notice that it\'s you who\'s moving, and not the wheel.',
           study: { read: ['plates', 'plate', 'brass plates', 'rim', 'wheel'], shows: 'plates', text: 'Wake, walk, kneel, work, sleep. You put your shoulder to the great wheel and turn it to the last plate.' },
-          done: '(The engine slows. The song drops to a hum.)',
+          done: '(The engine slows. The song drops to a hum. In the pens next door, people let go of the chain and look round.)',
         },
       ],
-      handIn: 'Grusha takes the wool out of one ear, and then the other. "It isn\'t dead," she says. "Listen. It\'s breathing. But it\'s asleep, and they\'ll be years finding that pin." She unbuckles her lucky goggles. "Saved my eyes twice. Not the eyebrows."',
+      handIn: 'Grusha takes the wool out of one ear, and then the other. "It isn\'t dead," she says. "Listen. It\'s breathing. But it\'s asleep, and they\'ll be years finding that pin. The people in the pens woke up when it stopped. I\'ve sent them home by the old roof, with all the food I had." She unbuckles her lucky goggles. "Saved my eyes twice. Not the eyebrows."',
       reward: { coins: 2600, xp: 15000, items: ['deep-ice/grushas-goggles'] },
     },
 
@@ -1199,7 +1211,7 @@ module.exports = {
       title: 'What They Dig',
       level: 69,
       offer: '"They wake people up and walk them down here, and then you hear picks. I want to know what they\'re digging for, and I want it stopped. I know how that sounds, from me."',
-      accept: '"Start at the school. They teach everybody the same lesson."',
+      accept: '"Start at the school. They teach everybody the same lesson." She gives you a length of fuse. "They\'ve got our powder. You\'ll want this when you find it."',
       steps: [
         {
           type: 'task',
@@ -1216,12 +1228,12 @@ module.exports = {
           type: 'task',
           room: 'below/robing-room',
           journal: 'Find out how far they\'ve got: the Robing Room, east of the Last Door. The Last Door is north of the Lightless Garden.',
-          hint: 'The Speaker is dressing for something. A roll of days hangs by the door with most of them crossed off. You could fight it, sneak in, pray, or read the roll.',
-          fight: { monster: 'below/speaker' },
-          sneak: 'You put on a red robe and stand in the row with the others. The Speaker counts you, twice, and gets a different number.',
-          pray: 'You pray. The Speaker answers you, in your own voice, half a word ahead. You stop. It can\'t. It\'s still praying when you leave.',
-          study: { read: ['roll', 'roll of days', 'days', 'day'], shows: 'roll of days', text: 'Every day is crossed off but two. Beside the last one, in a small neat hand, it says: "Open. Bring lamps. It has never seen us."' },
-          done: '(They\'ll be through in two days.)',
+          hint: 'The Speaker is dressing for something. A work roll hangs by the door. You could fight it, sneak in, pray, or read the roll.',
+          fight: { monster: 'below/speaker', text: 'The work roll is behind it. The last line says there\'s air coming through from the other side.' },
+          sneak: 'You put on a red robe and stand in the row with the others. The Speaker tells you all that there\'s air coming through, and that it won\'t be long.',
+          pray: 'You pray. The Speaker answers you, in your own voice, half a word ahead. You stop. It can\'t. It\'s still praying when you leave, and giving thanks for the air that\'s coming through the wall.',
+          study: { read: ['roll', 'work roll', 'work'], shows: 'work roll', text: 'It\'s a list of shifts at the dig. Beside the last one, in a small neat hand, it says: "Air coming through. When it opens, bring lamps. It has never seen us."' },
+          done: '(They\'re nearly through.)',
         },
         {
           type: 'task',
@@ -1232,10 +1244,10 @@ module.exports = {
           sneak: 'You crawl in behind the kegs and set the fuse in the dark by feel. The picks never miss a stroke.',
           pray: 'You pray. The diggers put their picks down and go home, in step. The prop you were leaning on begins to creak.',
           study: { read: ['label', 'kegs', 'keg'], shows: 'label', text: 'In Ilse\'s writing: "Wet. Do not use." The diggers can\'t read it. You look underneath, where the dry ones are.' },
-          done: '(The tunnel is down. On the far side of it, something stops. Then it knocks, once.)',
+          done: '(The tunnel is down. On the far side of the wall something very big stops moving, to listen.)',
         },
       ],
-      handIn: 'Ilse watches your mouth the whole way through. At the knock she shuts her eyes. "It\'s polite," she says. "I hadn\'t expected it to be polite." She gives you a compass. "Ours. It stopped pointing north the day we came in. You\'ll want to know which way that is."',
+      handIn: 'Ilse watches your mouth the whole way through. When you get to the thing behind the wall, she shuts her eyes. "So there is something," she says. "I\'d hoped they\'d made it up." She gives you a compass. "Ours. It stopped pointing north the day we came in. You\'ll want to know which way that is."',
       reward: { coins: 3100, xp: 17600, items: ['below/downward-compass'] },
     },
 
@@ -1304,7 +1316,7 @@ module.exports = {
       title: 'Small Collars',
       level: 79,
       offer: '"They\'re not wicked. They\'re frightened, and they\'ve got very good at it. Find out what they heard, and what they\'re making, and where they\'re taking it. I know some of it. I want somebody else to know it too."',
-      accept: '"Start with the stone. Put your hand on it. Then you\'ll know why nobody up there sleeps."',
+      accept: '"Start with the stone. Put your hand on it. Then you\'ll know why nobody up there sleeps." He gives you a sack. "Bring me some of what they\'re making."',
       steps: [
         {
           type: 'task',
@@ -1313,14 +1325,14 @@ module.exports = {
           hint: 'An old giant with no ears sits with his feet flat on the floor. One great block runs back into the mountain. Dates are scratched on it. You could fight him, sneak in, pray, or read the dates.',
           fight: { monster: 'rampart/deaf-sentry' },
           sneak: 'You take your boots off. He lifts one foot, and puts it down again. You lay your hand on the stone, and it\'s humming, and you know the tune.',
-          pray: 'You pray with your hand on the stone. The old giant watches your lips. He holds up one finger, and knocks on the floor with it, once. Then he looks at the door for a long time.',
-          study: { read: ['dates', 'date', 'record'], shows: 'dates', text: 'Somebody has kept a record. "The song. The song. The song, louder." It goes on like that for a year. The last line is in a different hand. It says: "No song. One knock."' },
+          pray: 'You pray with your hand on the stone. The old giant watches your lips. He points north, and hums you a bit of a tune, very badly. Then he looks at the door for a long time.',
+          study: { read: ['dates', 'date', 'record'], shows: 'dates', text: 'Somebody has kept a record. "The song. The song. The song, louder." It goes on like that from the spring. The last line is in a different hand. It says: "That\'s the tyrants\' engine. My grandmother knew the tune."' },
           done: '(They felt it here too. They think the tyrants are coming back.)',
         },
         {
           type: 'task',
           room: 'rampart/new-forge',
-          journal: 'Find out what they\'re making: the New Forge, up the Long Stair from the Listening Stone, then east. Oskel gave you a sack, to bring some of it away in.',
+          journal: 'Find out what they\'re making: the New Forge, up the Long Stair from the Listening Stone, then east. Bring some of it away in Oskel\'s sack.',
           hint: 'A smith feeds old brass collars into a furnace. Spearheads cool in rows. There\'s a box by her foot with a label on it. You could fight her, sneak in, pray, or read the label.',
           fight: { monster: 'rampart/unbowed-smith' },
           sneak: 'You wait until she turns to the furnace, and lift the lid. They\'re collars. New ones. They\'d be a ring for a giant. They\'d fit you.',
@@ -1407,7 +1419,7 @@ module.exports = {
       title: 'The Night Round',
       daily: true,
       level: 86,
-      offer: '"One of the coats up at the Eleventh has started doing sentry duty. By itself. It nearly had my ear off. I\'ve got a fire to light in there."',
+      offer: '"One of the coats up at the Eleventh has started doing sentry duty. By itself. It nearly had my ear off, and I\'ve got to get past it to do my round."',
       accept: '"Say \'friend\'. It won\'t help, but it\'s only polite. It\'s one of ours."',
       steps: [
         { type: 'kill', monster: 'border/coat-on-a-pole', count: 1, journal: 'Kill the coat on a pole at the Eleventh Fire (east of the Powder House, which is south of the Wall Road).' },
@@ -1471,11 +1483,11 @@ module.exports = {
           room: 'border/copying-room',
           journal: 'Find out how the lie began: the Copying Room, north of the Ninth Fire.',
           hint: 'A thin black thing hangs over the desk, licking a pen. Copies of one letter are stacked to the window. You could fight it, sneak in, pray, or read the letters.',
-          fight: { monster: 'border/ink-drinker', text: 'It comes apart into words. They\'re all "well".' },
-          sneak: 'You take the first letter from the bottom of the stack while it\'s busy with the last one. The first is blotted. She\'d been crying. The last is perfect.',
-          pray: 'You pray. The thing covers its ears. It brings up a long string of ink, and then another, and goes out of the window a good deal thinner.',
+          fight: { monster: 'border/ink-drinker', text: 'It comes apart into words. They\'re all "well". On the first letter in the stack, somebody has written in the margin, in a general\'s hand: "Only until it\'s mended."' },
+          sneak: 'You take the first letter from the bottom of the stack while it\'s busy with the last one. The first is blotted. She\'d been crying. There\'s a note in the margin, in a general\'s hand: "Only until it\'s mended." The last is perfect.',
+          pray: 'You pray. The thing covers its ears. It brings up a long string of ink, and then another, and goes out of the window a good deal thinner. The first letter was under it. There\'s a note in the margin, in a general\'s hand: "Only until it\'s mended."',
           study: { read: ['letters', 'letter', 'copies'], shows: 'letters', text: '"All is well," says the first one, and all the rest. On the first, somebody has written in the margin, in a general\'s hand: "Only until it\'s mended."' },
-          done: '(It was only going to be for one night.)',
+          done: '(It was only going to be until the forts were mended. Nobody mended them.)',
         },
         {
           type: 'task',
@@ -1568,7 +1580,7 @@ module.exports = {
       title: 'A Place at the Table',
       after: 'the-night-shift',
       level: 97,
-      offer: '"The skipper\'s men have seen them. They\'re alive, they\'re in a house, and they won\'t come out. They\'ve been asked, through the door. Lenka said, \'There\'s nothing to go back to.\' What has somebody told that girl?"',
+      offer: '"Matej and the lads have seen them. They\'re alive, they\'re in a house, and they won\'t come out. They\'ve been asked, through the door. Lenka said, \'There\'s nothing to go back to.\' What has somebody told that girl?"',
       accept: '"Find out what they\'ve been told. And if they won\'t believe you, ask Radek who broke the blue jug. He\'s always let me blame the cat. And here, take Ana her mitten."',
       steps: [
         {
@@ -1576,8 +1588,8 @@ module.exports = {
           room: 'last-door/temple',
           journal: 'Look for Radek at the Temple, east of the Forge.',
           hint: 'A robe with nobody in it is singing. A real man stands beside it, singing the low part with his eyes shut. The order of service is on the wall. You could fight the singer, sneak in, pray, or read the order of service.',
-          fight: { monster: 'last-door/copied-singer', text: 'The man opens his eyes. "You shouldn\'t have done that," he says. "They\'ll be angry with Lenka." He hurries off home before you can stop him.' },
-          sneak: 'You stand next to him and hum. "Is it true?" he says, without moving his lips. "About the city?" You ask him what about the city. He looks at you, and then a housekeeper comes to take him home.',
+          fight: { monster: 'last-door/copied-singer', text: 'The man opens his eyes. "You shouldn\'t have done that," he says. "They\'ll be angry with Lenka. And where else would we go? It all burned. My mother was in it." He hurries off home before you can stop him.' },
+          sneak: 'You stand next to him and hum. "Is it true?" he says, without moving his lips. "About the city?" You ask him what about the city. "That it burned," he says, "and my mother in it." Then a housekeeper comes to take him home.',
           pray: 'You pray, and he joins in. He knows all the words. "We light one for my mother," he says afterward. "She\'d have been in the house when it burned."',
           study: { read: ['order of service', 'service', 'order'], shows: 'order of service', text: 'It ends with a prayer for the people of Iron Torvah, "who died in the fire".' },
           done: '(Radek thinks Iron Torvah burned down, and that his mother\'s dead.)',
@@ -1587,10 +1599,10 @@ module.exports = {
           room: 'last-door/market',
           journal: 'Look for Lenka at the Market. The quiet way is east from the Temple to the Little House, and then south.',
           hint: 'A thing that\'s mostly elbows is shouting prices at a tired young woman with an empty basket. Letters are stuck on a spike on its stall. You could fight it, sneak past, pray, or read the letters.',
-          fight: { monster: 'last-door/copied-haggler', text: 'The young woman has gone. She\'s left her basket, and there\'s a letter in it, to Zofka. It says they\'re all sorry they weren\'t there.' },
+          fight: { monster: 'last-door/copied-haggler', text: 'The young woman has gone. She\'s left her basket, and there\'s a letter in it, to Zofka. It says they\'re all sorry they weren\'t there for the fire, and that a man in a hood came and told them about it.' },
           sneak: 'You get to her side of the stall. "We were told about the fire," Lenka says. "A man came in from outside. He\'d seen it." You ask what he looked like. She thinks about it. "He had a hood," she says.',
-          pray: 'You pray, and the haggler lets go of her sleeve. Lenka is staring at your boots. There\'s harbor mud on them. "Where did you get that?" she says.',
-          study: { read: ['letters', 'letter'], shows: 'Letters', text: 'They\'re from Lenka, to her sisters and to Zofka, and none of them has been sent. The Steward has written on the top one: "Let her go on writing. It keeps her calm."' },
+          pray: 'You pray, and the haggler lets go of her sleeve. Lenka is staring at your boots. There\'s harbor mud on them. "Where did you get that?" she says. "The man in the hood said the harbor had burned."',
+          study: { read: ['letters', 'letter'], shows: 'Letters', text: 'They\'re from Lenka, to her sisters and to Zofka, and none of them has been sent. The Steward has written on the top one: "The copy in the hood did very well. Let her go on writing. It keeps her calm."' },
           done: '(The cult had a copy play a survivor. Lenka is starting to wonder.)',
         },
         {
@@ -1620,7 +1632,7 @@ module.exports = {
           type: 'talk',
           person: 'anezka',
           journal: 'Talk to Anezka Kolar in the Sick House: east along the Back Lane from the Inn.',
-          done: '"Room for all of them?" says Anezka. "You\'re sure? Then this is what I need. I need hands to carry, and that\'s the skipper\'s own crew, they\'re hauling ropes on that silly boat. I need the Guest Hall unbolted. And I need Hessik out of the way, because he\'ll have the catchers on us before we reach the gate."',
+          done: '"Room for all of them?" says Anezka. "You\'re sure? Hessik\'s lot had the warden\'s keys off him while he slept, in the spring, and walked us all in. Then he woke up and locked the Door again, and that shut them in with us. Their friends outside have been digging ever since. So, this is what I need. I need hands to carry, and that\'s the skipper\'s own crew, they\'re hauling ropes on that silly boat. I need the Guest Hall unbolted. And I need Hessik out of the way, because he\'ll have the catchers on us before we reach the gate."',
         },
         {
           type: 'task',
@@ -1653,7 +1665,7 @@ module.exports = {
           sneak: 'You lock his door from the outside, and then the shutters. It takes him some time to notice. You hear him try the handle, and then try it again.',
           pray: 'You pray. Hessik waits politely for you to finish. Then he sees the sailors behind you, and whose coat he\'s wearing. He takes it off without being asked, and they shut him in his own cellar.',
           study: { read: ['report'], shows: 'report', text: '"The guests are content and ask for nothing." You read it out loud at the window, with the whole Guest Hall going by outside. They have a good deal to say about it. Hessik leaves by the back, and he doesn\'t stop at the catchers to give any orders.' },
-          done: '(Nobody\'s giving the cult orders now. The way out\'s clear, except that it goes past the Listener, and it has heard you.)',
+          done: '(Nobody\'s giving the cult orders now. The way out\'s clear. But the Listener has heard them going, and somebody ought to talk to it.)',
         },
         {
           type: 'talk',
@@ -1662,13 +1674,13 @@ module.exports = {
           done: [
             '"They\'re leaving," says the Listener. "I can hear shoes. Hessik said they were happy."',
             'You tell it that Hessik lied. You tell it they were hungry, and locked in, and that Jan Stanek died of it.',
-            'It doesn\'t say anything for a while. "I didn\'t know they ate," it says. "I heard plates. I made plates." Then it says, "I\'d like them to stay."',
-            '"No," says a woman behind you. It\'s Lenka. She\'s brought the children out this way because it\'s the shortest. "We\'re going home. You should have asked us, and we\'d have said no then, too."',
-            'The great ear turns and follows her all the way out. It could lie down across the way, and it doesn\'t. "I should have asked," it says. "I don\'t think I wanted to hear it."',
+            'It doesn\'t say anything for a while. "I didn\'t know they ate," it says. "I heard plates. I made plates." Then it says, "I started the old wheel, the one that sings. I\'d listened to you all for so long, and I thought some of you might come. I\'d like them to stay."',
+            '"No," says a man behind you. It\'s Jarek\'s mate, come to see what\'s keeping you, with a sick boy on his back. "We\'re going home. You should have asked us, and we\'d have said no then, too."',
+            'The great ear turns and follows him all the way out. It could get up and go after them, and it doesn\'t. "I should have asked," it says. "I don\'t think I wanted to hear it."',
           ].join('\n'),
         },
       ],
-      handIn: 'They come through the Doorway in twos and threes, the sick on blankets with a sailor at each corner. Jarek shakes hands with his crew one at a time. The mate doesn\'t let go of his. "You look terrible," the mate says. "Tea," says Jarek. When the last of them is through, Tessik and Issa push the Door shut between them, and he turns the lock. He takes the ring of keys, pulls one off it, and gives the rest to Issa, who goes and drops them down the Drain. "One," he says, "for the cult is still in there and somebody must hunt it. You I will let through. Nobody else, and nobody out." Jarek gives you his ring. "I used to swear by it," he says. "Better you have it than I start again."',
+      handIn: 'They come through the Doorway in twos and threes, the sick on blankets with a sailor at each corner. Jarek shakes hands with his crew one at a time. The mate doesn\'t let go of his. "You look terrible," the mate says. "Tea," says Jarek. When the last of them is in, Tessik takes the ring of keys off his belt, pulls the master key from it, and gives the rest to Jarek to drop in the sea. "Somewhere deep," he says. "I keep one, for the cult is still in there and somebody must hunt it. You I will let through. The sick go home as they mend, and after the last sled, nobody else." Jarek gives you his ring. "I used to swear by it," he says. "Better you have it than I start again."',
       reward: { coins: 4400, xp: 25200, items: ['last-door/skippers-ring'] },
     },
     'closing-time': {
@@ -1676,7 +1688,7 @@ module.exports = {
       title: 'Closing Time',
       daily: true,
       level: 96,
-      offer: '"Listen to that. It\'s the drunk out in the lane. It isn\'t even a person, it\'s a coat that sings. I\'ve people in here who need to sleep to live."',
+      offer: '"It\'s the drunk in the Back Lane again. It isn\'t even a person, it\'s a coat that sings, and it carries all over the city. I\'ve people here who need to sleep to live."',
       accept: '"Shut it up, however you like."',
       steps: [
         { type: 'kill', monster: 'last-door/copied-drunk', count: 1, journal: 'Kill the copied drunk in the Back Lane (west of the Sick House, east of the Inn).' },

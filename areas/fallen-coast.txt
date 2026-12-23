@@ -387,8 +387,9 @@ text: lamp-room
 detail: lamp-room | logbook, book, log, pages
   Most of the pages are blotted, but the last lines are clear, in a hand
   that shakes: "Storm from the northwest. Lit the low light. A
-  two-master, the Grey Heron, coming in fast. Good pickings tomorrow."
-  Below that, smeared: "They are on the stair."
+  two-master, the Grey Heron, coming in fast." Under that: "Good pickings.
+  Two days hauling. Figurehead, chests, rope." Below that, smeared: "They
+  are on the stair."
 text: lighthouse-cellar
   Black seawater stands knee-deep in the cellar. In it, in rows, stand
   the drowned crew of a ship: a dozen sailors, silent and swaying, all

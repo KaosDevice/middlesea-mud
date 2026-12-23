@@ -3190,3 +3190,35 @@ The user played the start zone and reported, in their words:
     and scout 9 / 7%; warrior, mage and scout 97 / 76%; the other threes
     96-100%. The King is easier for a group with a mage, because he's weak to
     lightning, which is what mages mostly cast.
+
+### 7.16 Plot review (22 December 2026)
+
+- The user asked for a review of every plot, for "unnecessary countdowns, weird
+  plot holes, or things that just don't make a lot of sense narratively", and
+  picked "All definite ones" of the 27 found. The matters of taste were left
+  alone. Where these differ from the approved drafts, this is newer.
+- **The tribe lands' blood-cult serves the demon lord Zerech, lord of old bones**
+  (the user's answer, 22 December 2026). Every way through the Skull Ring gives
+  the name.
+- **The answers Claude picked, for the user to see or change:**
+  - **The Listener started the engine,** because it hoped people would come. It
+    says so at the end. It doesn't knock any more, below or on the Rampart.
+  - **How people got behind the Last Door:** the cult took the keys off Tessik
+    while he slept, in the spring, and walked them in. Then he locked it again,
+    which shut that half of the cult in. The other half has been digging since.
+    Anezka tells you.
+  - **The ending:** Tessik locks the Door for good after the last sled. He keeps
+    a master key, and Jarek drops the rest in the sea. Issa isn't in the scene,
+    because you may not have freed her.
+  - **The song has reached Iron Torvah since the spring,** faintly.
+  - **The Black Keep** sent the Wrack's people ahead to the engine. Captain Vane
+    is to dig and hold the road, and hasn't been told what they're after.
+  - **Bera** (the silent drum) is one of the ten walkers, and gets home.
+  - **Rusk** won't leave without the captain's chest, and then waits for his arm.
+  - **The people in the Work Pens** go home when the engine stops.
+- **After a quest:** fifteen more rooms change when their story is over, and
+  Halka, Runa, Radka, Rusk and Mirka have something new to say.
+- **Small engine piece:** "onlySteps" lets a person be there for only the first
+  steps of a quest (the chained herder, who is now set free).
+- Tests: `test/plot-fixes.test.js` looks at every room that changes, before and
+  after its quest.

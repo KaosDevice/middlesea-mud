@@ -23,6 +23,7 @@ name: The White Plain
 light: sunlit
 terrain: wild
 exits: south=northern-sea/last-cairn, west=windbreak, north=frozen-herd
+questdone: the-long-song | The song comes up through your boots: one low note that bends, and waits, and starts again. | The song has stopped. If you stand still you can just feel a hum in your boots.
 description:
   Flat white ice runs to every horizon, with nothing on it to tell you how
   far you've come. The song comes up through your boots: one low note that
@@ -31,8 +32,8 @@ description:
 journey: sea
 to: northern-sea/sled-landing
 description:
-  You walk south with your back to the song until you meet dog tracks, and
-  then the dogs. The driver doesn't ask what you saw. You run two days over
+  You walk south, with your back to the deep ice, until you meet dog tracks,
+  and then the dogs. The driver doesn't ask what you saw. You run two days over
   the ice, wide of the black ship, to the red flag at the landing.
 
 room: windbreak
@@ -41,6 +42,7 @@ light: normal
 terrain: wild
 rest: campsite
 exits: east=white-plain
+questdone: the-long-song | Wool and old sealskins are hung up on every side, to keep out the sound more than the wind. It's the one place out here where you can hear yourself think. | Wool and old sealskins are hung up on every side. They were put there to keep out the sound, and they do very well for the wind.
 description:
   A half circle of ice blocks stands round a seal-oil lamp. Wool and old
   sealskins are hung up on every side, to keep out the sound more than the
@@ -81,6 +83,7 @@ name: The Worm's Hole
 light: dim
 terrain: indoors
 exits: south=blue-crevasse
+questdone: the-long-song | The song is louder in here, and some of it isn't coming from below. | Something is still humming in here, and it isn't the engine.
 description:
   A smooth round tunnel goes into the ice, warm and wet. Meltwater runs
   down the walls in rings. The song is louder in here, and some of it isn't
@@ -92,6 +95,7 @@ light: normal
 terrain: wild
 menhir: yes
 exits: south=walking-line, east=sledge-park, north=fallen-roof
+questdone: the-long-song | Beside it you can't hear the song at all. | Beside it you can't even feel the hum in the ice.
 description:
   A standing stone, black and bare, sticks up out of the ice like a tooth.
   Beside it you can't hear the song at all. The line of footprints breaks
@@ -211,6 +215,7 @@ name: The Long March
 light: dim
 terrain: indoors
 exits: south=hall-of-collars, west=cistern, east=choir-room, north=engine-gate
+questdone: the-long-song | The floor shakes a little, in time with the song. | The floor has stopped shaking.
 description:
   This was the slaves' road to the engine. So many feet have gone along it
   that there's a groove in the stone, as deep as your knee. The floor
@@ -274,10 +279,11 @@ name: The Work Pens
 light: dim
 terrain: indoors
 exits: west=engine-hall
+questdone: the-long-song | People in furs and rags haul on a chain as thick as a tree, all in time, with their eyes open. They don't look round. There are more pens behind this one, and they're empty. | A chain as thick as a tree lies slack along the floor. The people who hauled on it have gone home, and left the gate open. There are more pens behind this one, and they're empty too.
 description:
   People in furs and rags haul on a chain as thick as a tree, all in time,
   with their eyes open. They don't look round. There are more pens behind
-  this one, and they're empty, so far.
+  this one, and they're empty.
 
 room: throat
 name: The Throat
@@ -325,8 +331,8 @@ resists: frost
 keywords: wyrm, worm, white
 spawn: worms-hole
 description:
-  A blind white worm as long as a street. It hums, in tune with the song,
-  and doesn't seem to know that it's doing it.
+  A blind white worm as long as a street. It hums the song to itself, and
+  doesn't seem to know that it's doing it.
 
 monster: sledger
 name: a Black Keep sledger

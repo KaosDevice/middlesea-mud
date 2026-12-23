@@ -179,7 +179,7 @@ const WAYS = [
   ['the-taken', 0, 'empty-camp', 'read drag marks', /west into the blue caves/, /They don't last long in the diggings/, /Snow blows up in a sheet/],
   ['the-taken', 1, 'slave-diggings', 'read work tally', /Shift's up!/, /cut the rope/, /Every lamp in the pit goes out/],
   ['the-singing', 0, 'green-stair', 'read carvings', /every carved head faces the same way/, /only when it ticks/, /only a statue/],
-  ['the-singing', 1, 'black-chapel', 'read orders', /Touch nothing, and tell no one/, /lift the orders/, /holding his throat/],
+  ['the-singing', 1, 'black-chapel', 'read orders', /The Wrack's people have gone ahead/, /lift the orders/, /holding his throat/],
   ['the-singing', 2, 'captains-cabin', 'read sea chart', /only a small empty circle/, /through the stern window/, /groans from end to end/],
 ];
 for (const [quest, step, room, read, study, sneak, pray] of WAYS) {

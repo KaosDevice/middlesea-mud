@@ -328,7 +328,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a mask-maker** (`below/mask-maker`): A very old Serpent with a chisel held in its coils. It tilts its head at you, and starts on a new piece of wood.
 - **a cult teacher** (`below/cult-teacher`): A Serpent in a clean red robe. It speaks slowly and kindly, the way people talk to a dog.
 - **a garden walker** (`below/garden-walker`): A tall white fungus that has got up. It isn't angry. It leans over you as if you were the sun.
-- **a brass door-warden** (`below/door-warden`): A brass figure with a lizard's head, the lizard folk's own work. It stands in front of the Last Door and lets nobody near it, friend or not.
+- **a brass door-warden** (`below/door-warden`): A brass figure with a lizard's head, the lizard folk's own work. It stands in front of the Last Door and lets nobody near it, friend or not, unless there's a warden with them.
 - **a hollow sailor** (`below/hollow-sailor`): A drowned-looking man in a Black Keep coat, with his head on one side, listening. Nothing behind his eyes moves.
 - **the Coiled Saint** (`below/coiled-saint`): The oldest of them, and the first that was changed: a hundred feet of white coils with a small, wise, human face.
 - **a rat-headed gnawer** (`border/gnawer`): A hunched beastman with a rat's head and an Imperial helmet on back to front. It's eating the gate.
@@ -353,7 +353,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a Black Guard of the Wrack** (`deep-ice/black-guard`): A tall soldier in black plate with a wreck painted on the shield. They don't talk, even to each other.
 - **a Black Keep sledger** (`deep-ice/sledger`): A big sailor in a harness, with wool in his ears and an ice axe in each hand.
 - **a Black Keep collar-wright** (`deep-ice/collar-wright`): A smith in a leather apron with a brass collar over one arm. He looks at your neck first.
-- **a white wyrm** (`deep-ice/white-wyrm`): A blind white worm as long as a street. It hums, in tune with the song, and doesn't seem to know that it's doing it.
+- **a white wyrm** (`deep-ice/white-wyrm`): A blind white worm as long as a street. It hums the song to itself, and doesn't seem to know that it's doing it.
 - **a Black Keep driver** (`deep-ice/driver`): A heavy sailor with a whip he doesn't need. The people on the chain never look round.
 - **a snow lion** (`deep-ice/snow-lion`): A white lion with ice in its mane, walking up and down in front of the frozen herd as if it owned them.
 - **a cistern serpent** (`deep-ice/cistern-serpent`): Only the head is out of the water: a snake's head the size of a cart, green brass and real scales together.

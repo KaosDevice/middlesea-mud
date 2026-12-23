@@ -174,6 +174,7 @@ name: The Echo Gallery
 light: dim
 terrain: indoors
 exits: south=blue-mouth, north=green-stair, east=slave-diggings
+questdone: the-long-song | The singing is loud enough here to feel in your teeth: one low note that bends, and waits, and starts again. It comes through the ice from the north. | The singing has stopped. It's quiet enough to hear the ice creak.
 description:
   A long hall of clear ice. The singing is loud enough here to feel in your
   teeth: one low note that bends, and waits, and starts again. It comes
@@ -289,6 +290,7 @@ name: The Last Cairn
 light: sunlit
 terrain: wild
 exits: south=far-shore, north=deep-ice/white-plain
+questdone: the-long-song | Far off in it something glints, and the singing comes from there. | Far off in it something glints. There used to be singing from there, and now there isn't.
 description:
   A hunters' cairn stands here, at the end of everything they know. North
   of it there is only the deep ice. Far off in it something glints, and the

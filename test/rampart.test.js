@@ -187,7 +187,7 @@ test('both dailies, played through', () => {
 const WAYS = [
   ['the-shepherds-count', 0, 'hand-wall', 'read handprints', /Every thumb points up the hill/, /eight new hands in clay/, /pushes you gently to the right/, 1],
   ['the-shepherds-count', 1, 'fold', 'read tally board', /The guards hadn't known/, /on their hands and knees/, /goes out through it first/, 3],
-  ['small-collars', 0, 'listening-stone', 'read dates', /One knock\./, /you know the tune/, /knocks on the floor with it, once/, 1],
+  ['small-collars', 0, 'listening-stone', 'read dates', /the tyrants' engine/, /you know the tune/, /hums you a bit of a tune/, 1],
   ['small-collars', 1, 'new-forge', 'read label', /for their own good/, /They'd fit you/, /only until it's safe/, 1],
   ['small-collars', 2, 'stone-table', 'read orders', /The bread is Iron Torvah/, /a small collar on every pebble/, /can't get it off/, 1],
 ];

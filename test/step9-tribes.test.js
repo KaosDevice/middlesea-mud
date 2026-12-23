@@ -193,7 +193,7 @@ test('The Burnt Camp: the hand-marks, then the Skull Ring; every way through, th
   assert.match(at(0, TL('burnt-camp')).say('sneak'), /follow the hand-marks north/);
   assert.match(at(0, TL('burnt-camp')).say('pray'), /the red marks stand out plainly/);
   assert.match(at(0, TL('burnt-camp')).killOne(TL('cult-raider')), /warlord is at the Skull Ring/);
-  assert.match(at(1, TL('skull-ring')).say('read stones'), /say its name backwards[\s\S]*\(The Skull Ring is broken\.\)/);
+  assert.match(at(1, TL('skull-ring')).say('read stones'), /Zerech, lord of old bones\. You say the name backwards[\s\S]*\(The Skull Ring is broken\.\)/);
   assert.match(at(1, TL('skull-ring')).say('sneak'), /cut the skull poles/);
   assert.match(at(1, TL('skull-ring')).say('pray'), /The fire in the pit gutters out/);
   assert.match(at(1, TL('skull-ring')).killOne(TL('warlord')), /The Burnt Camp: done/);

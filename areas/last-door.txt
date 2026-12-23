@@ -21,6 +21,7 @@ light: normal
 terrain: indoors
 rest: campsite
 exits: north=quiet-fields, east=west-road, south=stream
+questdone: everybody-home | The families of the missing have put their tents up in it, with their backs to the locked side. | The families have found the people they came for, and half the tents are down. The rest belong to the ones who are still too sick to travel.
 description:
   The frame of the Last Door is as deep as a street. The families of the
   missing have put their tents up in it, with their backs to the locked

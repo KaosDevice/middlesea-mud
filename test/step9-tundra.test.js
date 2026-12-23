@@ -150,7 +150,7 @@ test('The Stolen Post: the herder only during the quest; talk, then read; the ra
   const look = w.say('look');
   assert.match(look, /A herder sits chained to a stake/);
   assert.match(look, /Daubed marks on the stones point west\./);
-  assert.match(w.say('say Where did they take it?'), /They took it to the ruin, west, below the stones\.[\s\S]*\(They took it to the Serpent ruin\.\)/);
+  assert.match(w.say('say Where did they take it?'), /They took it to the ruin, west, below the stones\.[\s\S]*\(They took it to the Serpent ruin\./);
   w.ch.room = 'near-tundra/sunken-hall';
   assert.match(w.say('read rite'), /You read the rite aloud, backwards[\s\S]*You have the ancestor post[\s\S]*The Stolen Post: done/);
   w.ch.room = 'near-tundra/winter-camp';
@@ -168,7 +168,7 @@ test('The Stolen Post, other ways: sneak, pray, or fight at each step', () => {
   assert.match(at(0, 'near-tundra/abandoned-camp').say('sneak'), /You creep close enough to hear them/);
   assert.match(at(0, 'near-tundra/abandoned-camp').say('pray'), /a cold wind blows the fire's smoke west/);
   assert.match(at(0, 'near-tundra/abandoned-camp').say('read marks'), /the cult's road signs/);
-  assert.match(at(0, 'near-tundra/abandoned-camp').killOne('near-tundra/blood-cultist'), /\(They took it to the Serpent ruin\.\)/);
+  assert.match(at(0, 'near-tundra/abandoned-camp').killOne('near-tundra/blood-cultist'), /\(They took it to the Serpent ruin\./);
   assert.match(at(1, 'near-tundra/sunken-hall').say('sneak'), /you lift the post off the altar/);
   assert.match(at(1, 'near-tundra/sunken-hall').say('pray'), /The blood on it dries and flakes away/);
   assert.match(at(1, 'near-tundra/sunken-hall').say('say I speak for the dead.'), /the post is only wood again/);

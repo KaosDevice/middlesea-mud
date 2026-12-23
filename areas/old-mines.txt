@@ -127,6 +127,7 @@ name: The Pump Room
 light: dark
 terrain: mine
 exits: west=shaft-foot, north=flooded-gallery
+questdone: drowned-gallery | cold and silent. | thumping steadily up and down.
 description:
   An old steam pump fills the room, all pipes, valves and a great iron
   beam, cold and silent. Notes are chalked on the wall beside the
@@ -137,6 +138,7 @@ name: The Flooded Gallery
 light: dark
 terrain: mine
 exits: south=pump-room, west=collapsed-gallery
+questdone: drowned-gallery | Black water to the knee and rising, pouring through an old sluice gate that stands open. | The old sluice gate is shut. There's still black water on the floor, but it's going down.
 description:
   Black water to the knee and rising, pouring through an old sluice gate
   that stands open. A brass plaque is fixed beside the gate.
@@ -194,6 +196,7 @@ name: The Breach
 light: dark
 terrain: mine
 exits: south=old-face, east=beast-tunnel
+questdone: noises-below | A rough new tunnel breaks into the old workings from the east, its walls clawed rather than cut. An old survey map is nailed to a prop. | The roof has come down where the beastmen broke in from the east. Something has already clawed a gap through the top of the heap, wide enough to crawl through.
 description:
   A rough new tunnel breaks into the old workings from the east, its
   walls clawed rather than cut. An old survey map is nailed to a prop.
@@ -203,11 +206,11 @@ name: The Beast Tunnel
 light: dark
 terrain: tunnel
 exits: west=breach, east=beast-wastes/clawed-run
+questdone: noises-below | Claw marks are fresh on the stones. | After a few yards it is choked with rubble, but someone has dug a crawl hole through it from the far side. Claw marks are fresh on the stones.
 description:
   A raw tunnel running east into the dark, clawed through the rock.
-  After a few yards it is choked with rubble, but someone has dug a crawl
-  hole through it from the far side. Claw marks are fresh on the stones.
-  The air coming through smells of blood and smoke.
+  Claw marks are fresh on the stones. The air coming through smells of
+  blood and smoke.
 
 # ---------- Monsters (approved: nothing hunts in the upper workings) ----------
 

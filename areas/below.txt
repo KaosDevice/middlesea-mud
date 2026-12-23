@@ -225,8 +225,9 @@ terrain: indoors
 exits: south=lightless-garden, west=dig, east=robing-room, north=edge
 description:
   This is the thickest door of all, with a lock for every key on the
-  wardens' pegs. It's shut. It's also warm, and the dust in front of it
-  lies in rings.
+  wardens' pegs, and one more in the middle for the key that turns them
+  all. It's shut. It's also warm, and the dust in front of it lies in
+  rings.
 
 room: robing-room
 name: The Robing Room
@@ -425,7 +426,8 @@ keywords: warden, door-warden, brass
 spawn: last-door
 description:
   A brass figure with a lizard's head, the lizard folk's own work. It
-  stands in front of the Last Door and lets nobody near it, friend or not.
+  stands in front of the Last Door and lets nobody near it, friend or not,
+  unless there's a warden with them.
 
 monster: digger
 name: a digger

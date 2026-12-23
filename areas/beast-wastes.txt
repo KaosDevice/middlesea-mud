@@ -276,6 +276,7 @@ name: The Chief's Tent
 light: dim
 terrain: indoors
 exits: west=war-camp
+questdone: red-jaw | and a map scratched on a hide is pegged to the tent pole. | and there are pegs in the tent pole with nothing on them.
 description:
   The biggest tent in the camp, hung with skulls and stolen banners. A
   brazier burns beside a pile of hides, and a map scratched on a hide is

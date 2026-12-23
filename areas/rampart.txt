@@ -7,7 +7,7 @@
 # Low Door or the Stone Landing. Pairs are 9 levels below the room, threes 14
 # below. By the Bend, the Wind Gallery and the Long Stair, 19 of the 25 rooms
 # can be reached without meeting a band. What the wall was for is never said.
-# Two signs of the Last Door, and no more: the knock in the Listening Stone,
+# Two signs of the Last Door, and no more: the song in the Listening Stone,
 # and the dust on the great drum.
 
 area: rampart

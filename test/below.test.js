@@ -193,7 +193,7 @@ const WAYS = [
   ['the-shut-door', 0, 'scratched-door', 'read scratches', /a palm with four claws/, /like somebody holding an arm/, /two clawed feet, walking/, 1],
   ['the-shut-door', 1, 'hall-of-hands', 'read price list', /They unchain her and give her to you/, /She holds out her wrist/, /every glove on the wall makes a fist/, 2],
   ['what-they-dig', 0, 'teaching-room', 'read slate', /There are five pictures/, /back bench/, /goes on wiping/, 1],
-  ['what-they-dig', 1, 'robing-room', 'read roll', /It has never seen us\./, /gets a different number/, /half a word ahead/, 1],
+  ['what-they-dig', 1, 'robing-room', 'read roll', /It has never seen us\./, /there.s air coming through/, /half a word ahead/, 1],
   ['what-they-dig', 2, 'dig', 'read label', /Wet\. Do not use\./, /The picks never miss a stroke/, /go home, in step/, 2],
 ];
 for (const [quest, step, room, read, study, sneak, pray, kills] of WAYS) {
@@ -246,7 +246,7 @@ test('handing in What They Dig: the compass, the fallen tunnel and the quiet Edg
   assert.ok(Object.values(w.ch.equipment).some((i) => i.t === B('downward-compass')));
   assert.match(w.see(B('edge')), /They've stopped moving/);
   assert.match(w.see(B('dig')), /a heap of broken stone/);
-  assert.match(w.say('talk ilse'), /It hasn't knocked again/);
+  assert.match(w.say('talk ilse'), /It hasn't moved much since/);
 });
 
 test('players are told how to get there', () => {
