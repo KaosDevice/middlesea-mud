@@ -19,12 +19,15 @@ packages.
   1. **High-level balance.** Built with the user's picks (`design/high-level-draft.md`,
      notes 7.34). Kethis was lowered to match for five or more players. Still weak: holy warriors at 90. Still
      strong: priests, and mages from 95.
-  2. **More to do past level 40:** short side stories with an unusual item at the end. The
-     lighthouse's cultists and slimes, already agreed, would be a warm-up.
+  2. **More to do past level 40:** six short side stories with an unusual item at the end.
+     Drafted and all questions answered, nothing built (`design/side-stories-draft.md`,
+     section 12; notes 7.35). Next: build The Good Tent (42) and The Trial Run (52) when the
+     user says so, then stop. The user picked these before the lighthouse, so its cultists
+     and slimes, already agreed, come after.
   3. **The user plays the four boss moves** with test characters and says whether 8 seconds
      and the warnings feel right. The other dungeon bosses' moves wait for that.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
-  No Drive backup was made on 23 December after these commits; offer one.
+  A Drive backup was made and checked on 23 December, at commit `b7a0a70`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
   step, the near tundra (10-15), darkness with the old mines (15-25), the
   tribe lands (20-30, with barter) and the beast wastes (30-40, with war

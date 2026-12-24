@@ -3530,3 +3530,29 @@ it's over. Settled by the user before that:
   times its first strength).
 - **Kethis** came out too hard for five or more players. The user: "Lower his Hits". Down
   1 to 4% for those groups, and back on target (section 8 of the draft).
+
+### 7.35 Side stories past level 40 (23 December 2026), answered, not built
+
+- Claude suggested this, as one of three things to do next: "short side stories with an
+  unusual item at the end".
+- Facts Claude found: the stories that exist from 40 to 100 all sit in the second half of
+  their region (46, 48, 49; 56, 59; 66, 69; 76, 79, 80; 85, 88, 89; 94, 97, 99), so the
+  first few levels of each region have only patrols. Every story reward so far is a plain
+  stat bonus. Of the lighthouse's four adventures, the cultists and the slimes are agreed
+  but not drafted, and they're for about levels 16 to 20.
+- **The user's picks:** "Six (Recommended)", which is one near the start of each ten levels,
+  built two at a time; "A mix" for the items, mostly useful ones with one or two small fight
+  tricks for the weak classes; "Side stories first (Recommended)", with the lighthouse's
+  cultists and slimes next; and "Existing places plus a few rooms (Recommended)", one to
+  three new rooms a story.
+- The draft is `design/side-stories-draft.md`. Every story, name, line and item in it is
+  Claude's proposal, and nothing is built.
+- **The user on the first version:** "that door thing makes zero sense, go back over those and
+  check for coherency and quality." So the level 82 story, The Blue Door, was thrown out and
+  replaced with The Smith's Hammer, and the other five were checked against the map and
+  tightened. The items and their strengths are unchanged, except that the door-board became
+  Sumi's arm guard, with the same trick.
+- **The user's answers:** keep all six; the dwarf history fits; count the first four "for half"
+  toward standing (5 points each); the arm guard is "fine as it is", bosses included; half pay;
+  the tent and whistle once an hour; the bell sets a foe back one step. All in the draft's section 12.
+- The user asked for questions as click-through choices.
