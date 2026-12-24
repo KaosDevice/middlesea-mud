@@ -63,3 +63,17 @@ test('the level gap: 3% a level a monster is above you, nothing for one below', 
   assert.equal(R.levelGap(13, 10), 9);
   assert.equal(R.levelGap(15, 10), 15);
 });
+
+test('past level 50 each level above you counts for more (design/high-level-draft.md)', () => {
+  assert.deepEqual([50, 60, 70, 80, 90, 100].map((L) => R.levelGap(L + 5, L)), [15, 21, 27, 33, 39, 45]);
+  assert.equal(R.levelGap(53, 50), 9);
+  assert.equal(R.levelGap(103, 100), 27);
+  for (const L of [60, 100]) { assert.equal(R.levelGap(L, L), 0); assert.equal(R.levelGap(L - 9, L), 0); }
+});
+
+test('holy warriors: +1 Hit a level and +1 weapon damage every 5 levels, from 40 to 80', () => {
+  const levels = [40, 41, 45, 60, 80, 81, 100];
+  assert.deepEqual(levels.map((L) => R.classExtraHits('holy warrior', L)), [6, 7, 11, 26, 46, 46, 46]);
+  assert.deepEqual(levels.map((L) => R.holyWeaponDamage('holy warrior', L)), [2, 2, 3, 6, 10, 10, 10]);
+  assert.deepEqual([R.classExtraHits('priest', 100), R.holyWeaponDamage('priest', 100)], [8, 2]);
+});

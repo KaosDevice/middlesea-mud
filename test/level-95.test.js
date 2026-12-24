@@ -212,7 +212,7 @@ test('Skyfall: full fire damage to every foe, near or far, weak and proof alike;
   assert.equal(took(p1), took(p2), 'the others take as much as the first');
   assert.ok(took(dry) >= 2 * took(p1));
   const roll = R.spellAtLevel(12, 30, a.ch.level).min + R.statBonus(effectiveStats(a.ch).int);
-  assert.equal(took(p1), Math.floor(roll * R.MAGE_SPELL_MULT * 2) - w.combat.armourOf(p1), 'doubled, before the armor');
+  assert.equal(took(p1), Math.floor(roll * R.MAGE_SPELL_MULT * 1.5) - w.combat.armourOf(p1), 'half as much again, before the armor');
   assert.equal(took(wet), 0);
   assert.equal(took(stranger), 0);
   assert.ok(a.ch.power <= 41);

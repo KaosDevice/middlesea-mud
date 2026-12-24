@@ -247,18 +247,16 @@ test('Deep cut: three times the damage from hiding, not double', () => {
   assert.deepEqual([open2, open3], [2 * plain2, 3 * plain2]);
 });
 
-test('Arcane focus: +15% at 45, +5% every 10 levels after', () => {
-  assert.deepEqual([45, 54, 55, 65, 95].map(R.arcaneFocus), [1.15, 1.15, 1.2, 1.25, 1.4]);
-  const took = (skills) => {
-    const w = world(['Ana', 'mage', skills]);
+test('Arcane focus: +15%, the same at every level', () => {
+  const took = (skills, level = 45) => {
+    const w = world(['Ana', 'mage', skills, { level }]);
     const m = w.foe();
     m.armourRed = 0;
     w.fight(m, w.people[0]);
     w.game.skills.spellDamage(w.people[0].player, m, 100, 100, null, 'Test');
     return 900 - m.hits;
   };
-  const base = took([]);
-  assert.equal(took(['arcane-focus']), Math.floor(base * 1.15));
+  for (const level of [45, 95]) assert.equal(took(['arcane-focus'], level), Math.floor(took([], level) * 1.15));
 });
 
 test('tiers 45 and 50: drops carry +4 to a stat, and the smithy sells the gear', () => {

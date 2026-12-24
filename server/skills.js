@@ -1060,7 +1060,7 @@ class Skills {
       const sm = R.mageSpellSmooth(ch.level);
       roll += sm.whole + (sm.chance > 0 && this.rng.pct(sm.chance) ? 1 : 0);
     }
-    const focus = (ch.skills || []).includes('arcane-focus') ? R.arcaneFocus(ch.level) : 1;
+    const focus = (ch.skills || []).includes('arcane-focus') ? R.ARCANE_FOCUS : 1;
     const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult) - this.combat.armourOf(m));
     m.hits -= dmg;
     this.combat.sharing.hurt(m, player, dmg);

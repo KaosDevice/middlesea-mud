@@ -14,13 +14,11 @@ packages.
 ## Where we are right now
 
 - **What's next (23 December 2026).** Claude suggested five improvements. Three are built
-  and pushed: test characters with the daily saves copy, boss moves (after lowering all the
+  and pushed, and the fourth, high-level balance, is built (item 1): test characters with the daily saves copy, boss moves (after lowering all the
   bosses' Hits), and the login and scrolling fixes. The user hasn't picked between these:
-  1. **High-level balance.** Solo fights get too easy past 40. Average wins against a
-     monster 3 levels above (goal about 65%): 67% at level 40, 73% at 60, 80% at 80, 92% at
-     100. Against one 5 above (goal under 20%): 24, 36, 50 and 70%. Mages stand out, with
-     90% against 5 above at level 100. Claude's idea, not agreed: monsters grow a little
-     faster past 40, then trim mages, then check the bosses again. Nothing is drafted.
+  1. **High-level balance.** Built with the user's picks (`design/high-level-draft.md`,
+     notes 7.34). Kethis was lowered to match for five or more players. Still weak: holy warriors at 90. Still
+     strong: priests, and mages from 95.
   2. **More to do past level 40:** short side stories with an unusual item at the end. The
      lighthouse's cultists and slimes, already agreed, would be a warm-up.
   3. **The user plays the four boss moves** with test characters and says whether 8 seconds
@@ -224,6 +222,7 @@ there too.
 - Ready-made test characters, "gm remake" and the daily copy of the saves (`test/test-characters.test.js`, `test/save-backups.test.js`)
 - Boss moves, "dodge" and "brace" (`test/boss-moves.test.js`)
 - Slowing password guessing, and scrolling back while text arrives (`test/login-limits.test.js`)
+- High-level balance: the level gap past 50, Arcane focus, Skyfall, holy warriors (`test/class-balance.test.js`)
 
 ## Known gaps and open items
 
@@ -511,7 +510,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,116
+- `test/`: one file per step or piece (named in its index line above), 1,118
   tests in 108 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`

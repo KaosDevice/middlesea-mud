@@ -1052,7 +1052,7 @@ class Combat {
     const dark = this.game.canSee && !this.game.canSee(player) ? -20 : 0;
     // Numbing poison (poison half B): -20% to hit while it lasts.
     const numb = this.game.poison ? this.game.poison.toHitMod(ch) : 0;
-    // Level gap (the class balance): -3% a level the monster is above you.
+    // Level gap (the class balance): -3% a level the monster is above you, more past 50.
     let mod = (opening ? 20 : 0) + (opts.mod || 0) + (e.bless > 0 ? 10 : 0) + (opts.offhand ? -20 : 0) + dark + numb
       - R.levelGap(m.level, ch.level);
     if (w.place === 'ranged' && band === 2) mod += 10;
@@ -1250,7 +1250,7 @@ class Combat {
     // (Mage Armour's -10%: the mage fix, 28 November 2026).
     const mod = (e.evade > 0 ? -10 : 0) + (me.trick > 0 ? -10 : 0) + (me.rebuke > 0 ? -10 : 0) + (me.chill > 0 ? -20 : 0)
       + (e.armour > 0 ? -R.MAGE_ARMOUR_DODGE : 0)
-      + R.levelGap(m.level, ch.level); // level gap (the class balance): +3% a level it is above you
+      + R.levelGap(m.level, ch.level); // level gap (the class balance): +3% a level it is above you, more past 50
     if (!this.rng.pct(R.hitChance(m.attack, defence, mod))) {
       player.send(`${name} misses you.`);
       this.monsterCriticalMiss(m, player);

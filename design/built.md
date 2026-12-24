@@ -964,3 +964,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   game up. Numbers are at its top. The scrolling is `following` and `toBottom` in
   `public/client.js`. Tests in `test/login-limits.test.js`; the scrolling was checked in the
   browser only.
+- **High-level balance (23 December 2026)** (`design/high-level-draft.md`, notes 7.34):
+  `levelGap`, `holyGrowth`, `ARCANE_FOCUS` and `SKYFALL_MULT` in
+  `server/combat-rules.js`. Measure solo fights with `node sim/group-skills.js --dungeon
+  500 1 100 o103 1 --worn=6` (level 100 against one 3 above), not `sim/past-40.js`, whose
+  characters have stats the game doesn't allow. Tests in `test/class-balance.test.js`.

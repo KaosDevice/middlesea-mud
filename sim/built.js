@@ -5,7 +5,7 @@
 // as it is now uses these helpers.
 //
 // Rules (from server/combat-rules.js, shared with the game):
-//   gear adds at most +2 Dexterity; the 3% level gap; extra Hits for
+//   gear adds at most +2 Dexterity; the 3% level gap (more past 50); extra Hits for
 //   rogues, priests and holy warriors; priests' and holy warriors' weapon
 //   damage; mage spells x1.1 with dice growing every level.
 // The test characters' play (tactics, not rules), as in the measurements:
@@ -40,7 +40,7 @@ const venom = (L, diff) => ({
 // Fight options for sim/fight-skills.js: the level gap and the class's
 // tune, plus the test character's play. `diff` = monster level - yours.
 function builtOpts(cls, L, diff, base = {}) {
-  const o = { ...base, gap: CR.LEVEL_GAP_PCT };
+  const o = { ...base, gap: CR.levelGapPct(L) };
   const tune = { ...(base.tune || {}) };
   if (cls === 'mage') Object.assign(tune, { blink: false, spellSmooth: true, spellMult: CR.MAGE_SPELL_MULT });
   if (cls === 'priest') Object.assign(tune, { smiteReserve: 9999, holyDmg: CR.holyWeaponDamage('priest', L) });

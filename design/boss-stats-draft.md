@@ -72,6 +72,9 @@ Those who fight beside a boss came down by the same share: Dhorg, Yeva's bear, B
 
 ### Kethis
 
+(His Hits for five to ten players came down again the same day, after the mages were
+trimmed: `high-level-draft.md`, section 8.)
+
 | Players | Hits before | Hits now | Won |
 | --- | --- | --- | --- |
 | 1 | 92% | 63% | 33% |

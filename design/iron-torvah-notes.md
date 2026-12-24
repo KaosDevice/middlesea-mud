@@ -3518,3 +3518,15 @@ it's over. Settled by the user before that:
 - **For the hosting step:** everybody behind a tunnel or proxy would look like one address,
   so the limits need its real-address header then. There's still no limit on new accounts,
   and passwords aren't encrypted on the network.
+
+### 7.34 High-level balance (23 December 2026), built
+
+- **The user:** "draft the high-level balance", then, asked the draft's three questions:
+  "1 0.12 2 agreed 3 let's go 1.5 then".
+- **Built** (`design/high-level-draft.md`): past level 50, each level a monster is above
+  you counts for more, up to 9% at 100. Holy warriors gain +1 Hit a level and +1 weapon
+  damage every five levels, from 40 to 80.
+- **Replaces:** Arcane focus's growth (it stays at 15%), and the doubled Skyfall (now 1.5
+  times its first strength).
+- **Kethis** came out too hard for five or more players. The user: "Lower his Hits". Down
+  1 to 4% for those groups, and back on target (section 8 of the draft).

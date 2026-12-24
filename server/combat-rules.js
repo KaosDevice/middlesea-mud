@@ -98,24 +98,32 @@ const THUNDERCLAP_MULT = 2;
 //   each level it is above you.
 const GEAR_DEX_CAP = 2;
 const LEVEL_GAP_PCT = 3;
+// Past level 50 each of those levels counts for more, 0.12% more with every
+// level of yours: 4.2% at 60, 9% at 100 (the user's pick, 23 December 2026,
+// design/high-level-draft.md). Monsters at your level or below don't change.
+const LEVEL_GAP_GROWS = { from: 50, by: 0.12 };
+const levelGapPct = (yourLevel) => LEVEL_GAP_PCT + LEVEL_GAP_GROWS.by * Math.max(0, (yourLevel || 1) - LEVEL_GAP_GROWS.from);
 function levelGap(monsterLevel, yourLevel) {
-  return LEVEL_GAP_PCT * Math.max(0, (monsterLevel || 1) - (yourLevel || 1));
+  return Math.round(levelGapPct(yourLevel) * Math.max(0, (monsterLevel || 1) - (yourLevel || 1)));
 }
 // Extra Hits by class (design/rogue-hits-draft.md, priest-fix-draft.md,
 // holy-warrior-fix-draft.md): rogues get your level up to 15, then 3/4 less
 // a level, none from 35; priests +8 and holy warriors +6, growing in by 15.
+// Holy warriors also get +1 a level from 40 to 80, and +1 weapon damage every
+// 5 levels (the user's pick, 23 December 2026, design/high-level-draft.md).
+const holyGrowth = (level) => Math.min(40, Math.max(0, (level || 1) - 40));
 function classExtraHits(className, level) {
   const L = level || 1;
   if (className === 'rogue') return L <= 15 ? L : Math.max(0, Math.floor(15 - (3 * (L - 15)) / 4));
   if (className === 'priest') return Math.min(8, Math.floor((8 * L) / 15));
-  if (className === 'holy warrior') return Math.min(6, Math.floor((6 * L) / 15));
+  if (className === 'holy warrior') return Math.min(6, Math.floor((6 * L) / 15)) + holyGrowth(L);
   return 0;
 }
 // Extra damage on every weapon blow: priests +2; holy warriors +1 below
-// level 15, +2 from 15. Added before Heavy blow multiplies the damage.
+// level 15, +2 from 15, and up to +8 more by 80. Added before Heavy blow multiplies the damage.
 function holyWeaponDamage(className, level) {
   if (className === 'priest') return 2;
-  if (className === 'holy warrior') return (level || 1) < 15 ? 1 : 2;
+  if (className === 'holy warrior') return ((level || 1) < 15 ? 1 : 2) + Math.floor(holyGrowth(level) / 5);
   return 0;
 }
 // Mage spell dice grow a little every level: 0.3 extra on average for each
@@ -278,8 +286,9 @@ const renewalHeals = (spi) => 4 + Math.floor(statBonus(spi) / 2);
 // Deep cut: a strike from hiding does three times the damage, not double.
 const OPENING_MULT = 2;
 const DEEP_CUT_MULT = 3;
-// Arcane focus: spells do 15% more, and 5% more every 10 levels after 45.
-const arcaneFocus = (level) => 1 + (15 + 5 * Math.max(0, Math.floor(((level || 1) - 45) / 10))) / 100;
+// Arcane focus: spells do 15% more. (It grew by 5% every 10 levels until 23
+// December 2026, design/high-level-draft.md.)
+const ARCANE_FOCUS = 1.15;
 // The level 55 skills (design/deep-ice-draft.md, section 8).
 // Second wind: once a fight, this share of your Hits back.
 const SECOND_WIND = 0.25;
@@ -317,9 +326,10 @@ const DEEP_FROST = { mult: 2, rounds: 2 };
 // Banish: double against the undead (the user: "Yes, both changes", 15
 // December 2026), and a hit can't spoil it (skills.js).
 const BANISH_UNDEAD = 2;
-// Skyfall: its dice are doubled too, before the target's armor (the user:
-// "make skyfall stronger", 15 December 2026).
-const SKYFALL_MULT = 2;
+// Skyfall: half as much again, before the target's armor (the user: "make
+// skyfall stronger", 15 December 2026, which doubled it; then "let's go 1.5",
+// 23 December 2026, design/high-level-draft.md).
+const SKYFALL_MULT = 1.5;
 // The level 85 skills (design/border-draft.md, section 8).
 // Battle rhythm: the chance, once a round, of one more main-hand blow.
 const RHYTHM_PCT = 20;
@@ -359,11 +369,11 @@ module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
   CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave, HASTE, HOLD,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
-  UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
+  UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGapPct, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, restSpeed, LEVEL_CAP, coinsFor,
-  weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, arcaneFocus, HUGE,
+  weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, ARCANE_FOCUS, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,
   SUNDER, RIPOSTE_PCT, RAPID_FIRE_PCT, DEEP_FROST, BANISH_UNDEAD, SKYFALL_MULT,

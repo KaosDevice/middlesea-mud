@@ -122,7 +122,7 @@ weak: fire
 resists: frost
 keywords: kethis, dragon, white
 lair: high-shelf
-fits: hits 63% 182% 283% 485% 644% 866% 1050% 1292% 1412% 1597% | damage 105% 95% 100% 105% 110% 115% 120% 125% 130% 135%
+fits: hits 63% 182% 283% 485% 628% 850% 1013% 1262% 1384% 1576% | damage 105% 95% 100% 105% 110% 115% 120% 125% 130% 135%
 breathes: every 4 rounds | 50% | frostbite 15% | Kethis breathes out, and the frost goes over everyone in front of her.
 shuts: Kethis puts one wing across the way up. "You've had your turn," says Kethis.
 hoard: the heap of green gold
