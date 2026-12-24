@@ -62,7 +62,7 @@ class FightPanel {
         look: look(m),
         word: LOOKS[look(m)],
         marks: [
-          m.stunned && 'stunned', e.held > 0 && 'held', e.slowed && 'slowed', (e.pinned > 0 || e.frost > 0) && 'pinned',
+          m.warned && 'getting ready', m.stunned && 'stunned', e.held > 0 && 'held', e.slowed && 'slowed', (e.pinned > 0 || e.frost > 0) && 'pinned',
           e.venom && 'poisoned', e.burn && 'burning', e.sunder > 0 && 'armor split',
         ].filter(Boolean),
       };
@@ -274,16 +274,18 @@ class FightPanel {
     const foes = this.foes(player);
     const drink = foes.length ? this.drink(player) : null;
     const flee = foes.length ? this.fleeWhy(player) : null;
+    const answers = foes.length ? this.game.bossMoves.buttons(player) : null; // Dodge and Brace
     return {
       ...(foes.length ? { foes, flee: flee ? { why: flee } : {} } : {}),
       ...(drink ? { drink } : {}),
+      ...(answers ? { answers } : {}),
       ...(skills.length ? { skills } : {}),
       ...(friends.length ? { helping: friends } : {}),
     };
   }
 
-  key({ foes, flee, drink, skills, helping }) {
-    return JSON.stringify([foes, flee, drink, skills, helping]);
+  key({ foes, flee, drink, answers, skills, helping }) {
+    return JSON.stringify([foes, flee, drink, answers, skills, helping]);
   }
 
   // Once a second: friends hurt your foes, and time passes, between your

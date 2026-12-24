@@ -51,6 +51,7 @@
 //     mastercrafted drops in each tier (12 is what the game gives someone alone;
 //     design/boss-gear-draft.md); --by=130: bosses with 130% of their Hits;
 //     --find=70: the share of their Hits at which teams win 70% on average
+//     --answers=50: how often they answer a boss's move (design/boss-moves-draft.md)
 //     (--back: the fallen walk back into the fight, while others keep it going)
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -140,6 +141,10 @@ const { foundGear, statsAt } = require('../server/test-characters');
 // only what raises give. builtPlayer's also hold a guess at the bonuses from gear,
 // so with real gear on top they'd count it twice (design/boss-stats-draft.md).
 const REAL = PRIZES || process.argv.some((a) => a.startsWith('--worn='));
+// How often players answer a boss's move ("dodge", "brace"): --answers=50, or
+// every time. Its own dice, so nothing else shifts.
+const ANSWERS = pct('answers');
+const answerDice = makeRng(SEED + 2);
 function kit(p, plainGear) {
   const list = (kits[p.cls] = kits[p.cls] || []);
   if (list.length >= 60) return list[rng.range(0, 59)];
@@ -198,6 +203,11 @@ function play(p, team) {
   const f = p.player.fight;
   if (!f || p.ch.room !== YARD) return;
   const say = (cmd) => game.command(p.player, cmd);
+  const boss = game.bossMoves.coming(p.player);
+  if (boss && p.answeredTo !== boss.warned) { // once for each warning
+    p.answeredTo = boss.warned;
+    if (answerDice.pct(ANSWERS)) say(combat.templates[boss.template].move.answer);
+  }
   const up = team.filter((o) => o.player.fight && o.ch.room === YARD);
   const hit = up.filter((o) => [...o.player.fight.foes.keys()].some((m) => m.target === o.player));
   const worst = [...up].sort((a, b) => share(a) - share(b))[0];

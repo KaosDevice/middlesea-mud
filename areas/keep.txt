@@ -361,6 +361,10 @@ attacks: weapon
 keywords: vigmar, shut-gate, giant
 lair: high-room
 fits: hits 44% 112% 157% 296% | damage 85% 115% 155% 160%
+move: brace | 25% | down
+warns: Vigmar takes the hammer in both hands and lifts it as high as the roof lets him.
+lands: The hammer hits the floor, and the floor throws you down.
+missed: You bend your knees and ride it out. Vigmar takes a moment to straighten his.
 shuts: Vigmar has pulled his chair across the top of the stair. "I've finished with you," he says.
 prizes: 50% | vigmars-gate-key = mage, chair-blanket = priest/holy warrior
 mastercrafted: sure

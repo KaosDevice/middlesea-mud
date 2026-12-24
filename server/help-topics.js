@@ -120,7 +120,7 @@ module.exports = [
   {
     id: 'fighting',
     title: 'Fighting',
-    words: ['fight', 'combat', 'kill', 'flee', 'share', 'sharing'],
+    words: ['fight', 'combat', 'kill', 'flee', 'share', 'sharing', 'dodge', 'brace'],
     text: [
       '"consider <monster>" (or "con") tells you how dangerous it is. "kill <monster>" (or "k") starts a fight. After that you attack every round on your own; you can add moves and spells as you go (see Classes and gods).',
       'The Foes box under your map shows who you\'re fighting, how hurt each one looks, how far away it is and who it\'s attacking. Click one to turn on it. Each has a number, so you can also type "kill 2" or "bash 2". "fight" prints the same list.',
@@ -128,6 +128,7 @@ module.exports = [
       'Fights have three distances: far, close and melee. Hand weapons work in melee; bows and guns reach further. Guns hit hard but fire every other round, and need shot and powder.',
       'Some monsters attack on sight. Most wait for you to start something.',
       'When several players hurt the same monster, the kill is shared. Two of you get 75% of the experience each, three get 60%, four or more 50%. If it is worth less to the highest-level player who helped, everyone gets that lower rate. The coins are split, and each item is set aside for one of you, taking turns: "loot" takes your part. After 2 minutes, anything left is free to anyone. You must be in the room, and alive, when it dies. Healing counts as helping: Mend a player who is fighting and you share that kill too.',
+      '**Boss moves.** The last boss in each dungeon for four has a move of its own. You see it getting ready, in yellow, and have 8 seconds to answer. "dodge" gets you out of the way of something aimed at you. "brace" keeps you on your feet when something is about to hit the whole room. The right answer always works. Either one uses your next turn, and you can change your mind until the move comes. Stunning or holding the boss after the warning stops it too.',
       '"flee" tries to run out a random exit. It works better with good Dexterity and when you\'re not in melee. Some hunters follow you.',
       'Now and then a blow is a critical hit and does half as much damage again; good Dexterity makes yours more likely, and monsters land them too, a little less often.',
       'A bad miss is a critical miss: you lose your next turn, and once in a while your weapon flies out of your hand and lands at your feet. You fight with your fists until you pick it up with "get" (in a fight that uses your turn). Monsters fumble too: they stumble, drop their weapons, or hurt themselves.',

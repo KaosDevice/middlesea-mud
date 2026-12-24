@@ -257,6 +257,10 @@ attacks: weapon
 keywords: grell, chief, robber-chief
 lair: grells-hall
 fits: hits 31% 77% 151% 218% | damage 90% 120% 120% 130%
+move: brace | 25% | down
+warns: Grell gets a shoulder under the end of the long table.
+lands: The table comes down the hall on its side and takes your legs away.
+missed: You set your feet and stop your end of the table with both hands.
 shuts: Somebody has pushed the long table up against the door. "You've been," says Grell, from behind it.
 prizes: 50% | grells-book = mage, grells-ring
 mastercrafted: sure

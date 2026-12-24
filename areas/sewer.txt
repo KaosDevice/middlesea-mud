@@ -122,6 +122,10 @@ attacks: weapon
 keywords: havel, krupa, trapper, smuggler
 lair: krupas-den
 fits: hits 27% 61% 107% 155% | damage 71% 97% 106% 100%
+move: dodge | 50% | down
+warns: Krupa hooks a loop of wire off his belt, and looks at {your} feet.
+lands: The loop goes tight round {your} ankle, and Krupa pulls.
+missed: You step out of the loop as it closes. Krupa winds it back in.
 shuts: The door is wedged from inside, and something is snuffling along the bottom of it. "She's got your smell now," says Krupa. "I'd stay out there."
 loot: powder-bow 30%, drain-boots 35%, marten-hood 35%
 mastercrafted: sure

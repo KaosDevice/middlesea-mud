@@ -320,7 +320,7 @@
     wasFighting = Boolean(s.foes);
     const names = s.helping || [];
     if (!names.includes(helping)) helping = null;
-    const key = JSON.stringify([s.skills, names, helping, s.foes ? [s.flee, s.drink] : null]);
+    const key = JSON.stringify([s.skills, names, helping, s.foes ? [s.flee, s.drink, s.answers] : null]);
     if (key === lastSkills) return;
     lastSkills = key;
     const row = $('st-skills');
@@ -354,6 +354,12 @@
     if (s.foes) {
       add('Flee', 'flee', { title: 'Try to run out a random exit.', why: s.flee && s.flee.why, cls: 'flee' });
       if (s.drink) add(`Drink (${s.drink.count})`, s.drink.type, { title: `Drink a ${s.drink.name}. It costs your attack this round.`, why: s.drink.why });
+      for (const a of s.answers || []) {
+        add(a.type === 'dodge' ? 'Dodge' : 'Brace', a.type, {
+          title: `${a.type === 'dodge' ? 'Get out of the way of something aimed at you.' : 'Keep your feet when something hits everybody.'} It uses your next turn.`,
+          why: a.why, lit: a.lit,
+        });
+      }
     }
     const who = $('st-helping');
     who.textContent = '';

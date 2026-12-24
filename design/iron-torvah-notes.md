@@ -3490,3 +3490,13 @@ it's over. Settled by the user before that:
 - **Built** (`design/boss-stats-draft.md`): the simulator uses the stats the game allows,
   and all 36 bosses have fewer Hits, by about 15-45%. Same targets, same damage.
 - **Replaces** the Hits in 7.24.
+
+### 7.32 Boss moves (23 December 2026), built
+
+- **The user:** "draft the boss moves", the second of five suggested improvements.
+- **Draft:** `design/boss-moves-draft.md`. The last boss of each of the four dungeons gets
+  one move, with a warning two rounds before and an answer, "dodge" or "brace".
+- **The user:** "Build it", asked with all three recommendations: the warning shows only
+  what the boss does, with no hint of the answer; 8 seconds; these four bosses first.
+- **Built:** section 9 of the draft has the code, the small choices and the measured odds.
+- **Later:** moves for the other bosses, once the user has played these.

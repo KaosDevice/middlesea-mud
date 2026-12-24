@@ -105,6 +105,17 @@
 //                                                  each player it fights makes a Will roll or
 //                                                  cowers and loses that turn; elves +10%;
 //                                                  design/lighthouse-undead-draft.md)
+//   move: dodge | 50% | down                      (optional; every sixth round it does this instead of
+//                                                  attacking, 8 seconds after a warning. "dodge" is
+//                                                  for one aimed at whoever it's fighting, "brace"
+//                                                  for one that hits everybody fighting it; the share
+//                                                  of a full-strength blow; "| down" also costs you
+//                                                  your next turn; design/boss-moves-draft.md)
+//   warns: / lands: / missed: <words>             (all three needed with "move:"; what you see as it
+//                                                  gets ready, if it hits you, and if you answered
+//                                                  right. {you} and {your} are the one it's after)
+//   together: <monster> | <words>                 (optional, with "move:"; it can't do it without that
+//                                                  one, and tries once more after they're dead: the words)
 //   hits: <number>                               (optional; its Hits, instead of what its level and
 //                                                  kind give; design/last-door-draft.md, section 5)
 //   dies: <words>                                 (optional; what the room sees after it dies, or gives up)
@@ -415,7 +426,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, shuts: null, hoard: null, gives: [], prizes: null, dies: null, rival: null, lair: null, fits: null, bars: null, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, move: null, warns: null, lands: null, missed: null, together: null, shuts: null, hoard: null, gives: [], prizes: null, dies: null, rival: null, lair: null, fits: null, bars: null, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -531,6 +542,21 @@ function parseArea(text, file) {
           const rv = /^([a-z0-9/-]+)\s*\|\s*(\S.*)$/.exec(value);
           if (!rv) err(n, 'Rival must be a monster, then what shows on this one while it is dead: "rival: yaghra | His guards have gone."');
           else monster.rival = { id: rv[1], gone: rv[2], line: n };
+          break;
+        }
+        case 'move': {
+          const mv = /^(dodge|brace)\s*\|\s*(\d+)%(?:\s*\|\s*(down))?$/.exec(value);
+          if (!mv || Number(mv[2]) < 1) err(n, 'Write "move: dodge | 50%" or "move: brace | 25% | down".');
+          else monster.move = { answer: mv[1], pct: Number(mv[2]), down: Boolean(mv[3]), line: n };
+          break;
+        }
+        case 'warns': monster.warns = value; break;
+        case 'lands': monster.lands = value; break;
+        case 'missed': monster.missed = value; break;
+        case 'together': {
+          const tg = /^([a-z0-9/-]+)\s*\|\s*(\S.*)$/.exec(value);
+          if (!tg) err(n, 'Together must be a monster, then what happens once it is dead: "together: mate | She calls, and nobody comes."');
+          else monster.together = { mate: tg[1], gone: tg[2], line: n };
           break;
         }
         case 'wails': {
@@ -1068,7 +1094,7 @@ function buildWorld(files, startRoom) {
         id, area: p.area.id, name: m.name, level: m.level, hits: m.hits, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         patrol: null, // resolved below: { rooms, every }
         lair: null, fits: null, bars: null, // resolved below: a room id; { hits, damage, levels, kinds }
-        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, shuts: m.shuts, hoard: m.hoard, gives, prizes, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
+        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, move: null, shuts: m.shuts, hoard: m.hoard, gives, prizes, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };
@@ -1276,6 +1302,17 @@ function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles })
     }
     for (const m of p.monsters) {
       const t = monsters[full(m.id)];
+      const words = [m.warns, m.lands, m.missed];
+      if (m.move) {
+        if (words.some((x) => !x)) problem(p, m.move.line, `Monster "${m.id}" has "move:", so it needs "warns:", "lands:" and "missed:" too.`);
+        else if (m.together && !monsters[full(m.together.mate)]) problem(p, m.together.line, `"${m.together.mate}", in "together:" for "${m.id}", isn't a monster.`);
+        else {
+          t.move = {
+            answer: m.move.answer, pct: m.move.pct, down: m.move.down, warns: m.warns, lands: m.lands, missed: m.missed,
+            together: m.together ? { mate: full(m.together.mate), gone: m.together.gone } : null,
+          };
+        }
+      } else if (words.some(Boolean) || m.together) problem(p, m.line, `Monster "${m.id}" has words for a move, so it needs "move:" too.`);
       if (m.fits && !m.lair && (m.fits.levels || m.fits.kinds || !m.fits.hits || m.fits.hits.length !== 4)) problem(p, m.fits.line, `Monster "${m.id}" has no "lair:", so its "fits:" takes only hits and damage, four values each.`);
       if (m.fits && !m.lair && m.spawns.some((s) => s.band || s.mixed || s.count > 1)) problem(p, m.fits.line, `Monster "${m.id}" has "fits:", so it must be the only one of its kind.`);
       if (m.lair) {

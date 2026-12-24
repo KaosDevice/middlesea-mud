@@ -306,6 +306,11 @@ attacks: weapon
 keywords: krazhul, uzhda, captain
 lair: great-cabin
 fits: hits 24% 60% 103% 146% | damage 75% 125% 130% 135%
+move: dodge | 75%
+warns: Captain Krazhul puts the silver call to her lips and looks at {you}. Dhorg looks at {you} as well.
+lands: They come at {you} from both sides at once.
+missed: You get out from between them, and they nearly walk into each other.
+together: mate | Captain Krazhul blows the silver call, and nobody comes. She looks at Dhorg on the floor, and puts it away.
 shuts: The cabin door is held shut from inside. "I've heard what you had to say," says Captain Krazhul.
 prizes: 50% | krazhuls-loan = mage, captains-call = warrior/rogue/scout/holy warrior
 mastercrafted: sure

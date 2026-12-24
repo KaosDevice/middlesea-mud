@@ -85,6 +85,9 @@ packages.
   once a day.
   **All 36 bosses have fewer Hits** (`design/boss-stats-draft.md`, notes 7.31): the
   simulator had counted gear twice. Use its numbers, not `boss-gear-draft.md`'s.
+  **The four last dungeon bosses each have a move** you answer with "dodge" or "brace"
+  (`design/boss-moves-draft.md`, notes 7.32). Not yet played by the user; the other
+  bosses can have one once they have been.
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
@@ -203,6 +206,7 @@ there too.
 - The North Pass and the white dragon, level 100 (`test/dragon.test.js`)
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 - Ready-made test characters, "gm remake" and the daily copy of the saves (`test/test-characters.test.js`, `test/save-backups.test.js`)
+- Boss moves, "dodge" and "brace" (`test/boss-moves.test.js`)
 
 ## Known gaps and open items
 

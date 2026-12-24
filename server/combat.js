@@ -705,6 +705,8 @@ class Combat {
     const hasted = Boolean(player.effects && player.effects.haste > 0);
     const evened = hasted && Boolean(ch.slow);
     const cowers = this.wail(player);
+    const answered = f.spent; // "dodge" or "brace" (boss-moves.js)
+    f.spent = false;
     this.breath(player);
     if (!player.fight) return; // the breath dropped them
     if (this.game.conditions && this.game.conditions.turnLost(player, { ignoreSlow: evened })) {
@@ -714,6 +716,8 @@ class Combat {
     } else if (f.stunned) {
       f.stunned = false;
       player.send('You struggle back to your feet.');
+    } else if (answered) {
+      // this round's turn went on the answer; a move that's waiting stays ready
     } else if (f.skipNext) {
       f.skipNext = false;
     } else if (f.lose > 0) { // a critical miss last round
@@ -737,6 +741,7 @@ class Combat {
     for (const [m, band] of [...f.foes.entries()]) {
       if (!player.fight) break; // the player fell
       if (m.target !== player || !this.monsters.has(m)) continue;
+      if (m.moved) { m.moved = false; continue; } // its move was its attack (boss-moves.js)
       if (m.effects && m.effects.held > 0) { // a priest's hold or a scout's snare: it can't move or attack
         player.send(`${fightName(m, true)} strains against the ${m.effects.heldBy || 'hold'}.`);
         continue;
@@ -770,6 +775,7 @@ class Combat {
       if (m.flags.includes('harmless')) continue; // practice dummies never hit back
       if (m.stunned) { // Shield bash, or a lightning weapon
         m.stunned = false;
+        m.reeledAt = this.now;
         player.send(`${fightName(m, true)} is still reeling.`);
         continue;
       }
@@ -1541,6 +1547,7 @@ class Combat {
 
   tick(seconds) {
     this.now += seconds;
+    if (this.game.bossMoves) this.game.bossMoves.tick();
     for (const player of [...this.game.players.values()]) {
       if (!this.inFight(player)) continue;
       player.fight.roundIn -= seconds;

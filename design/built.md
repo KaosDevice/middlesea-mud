@@ -953,3 +953,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   notes 7.31): `sim/group-skills.js` with `--worn` or `--prizes` takes its stats from
   `statsAt` in `server/test-characters.js`, so gear isn't counted twice. The first
   number in every boss's "fits:" came down. Tune bosses with `sim/tune-bosses.js`.
+- **Boss moves (23 December 2026)** (`design/boss-moves-draft.md`, notes 7.32):
+  `server/boss-moves.js`; "dodge", "brace" and their buttons; `move:` lines for Krupa,
+  Grell, Krazhul and Vigmar. The clock is on the boss and ticks before the players'
+  rounds; damage uses the fumble dice, so the fight's own dice don't shift. The simulator
+  answers with `--answers=<percent>`, every time if left out. Tests in
+  `test/boss-moves.test.js`.

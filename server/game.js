@@ -32,6 +32,7 @@ const { Lighthouse } = require('./lighthouse');
 const { Dungeons } = require('./dungeon');
 const { Gm } = require('./gm');
 const { TestCharacters } = require('./test-characters');
+const { BossMoves } = require('./boss-moves');
 const { Giving } = require('./giving');
 const { Groups, clean } = require('./groups');
 const { FightPanel } = require('./fight-panel');
@@ -69,6 +70,7 @@ const SHORT_COMMANDS = [
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
   'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight', 'standing',
+  'dodge', 'brace',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -130,6 +132,7 @@ const HELP = [
   'fight: who you\'re fighting, how hurt they look and how far away. Each has a number: kill 2, bash 2, cast firebolt 2.',
   'consider <monster> (con): how dangerous is it?',
   'flee: try to run out a random exit.',
+  'dodge: get out of the way of a boss\'s move aimed at you. brace: keep your feet when one hits everybody. (help dodge)',
   'numbers on / numbers off: show damage figures in fights.',
   'inventory (i): what you carry, and your coins.',
   'equipment (eq): what you wear and hold.',
@@ -243,6 +246,7 @@ class Game {
     // The GM screen's game side and players' appeals (step 10).
     this.gmScreen = new Gm(this, accounts.store, clock);
     this.testCharacters = new TestCharacters(this); // design/test-characters-draft.md
+    this.bossMoves = new BossMoves(this); // design/boss-moves-draft.md
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -626,6 +630,8 @@ class Game {
       case 'consider': return this.combat.consider(player, rest);
       case 'fight': return rest ? this.combat.kill(player, rest) : this.panel.text(player);
       case 'flee': return this.combat.flee(player);
+      case 'dodge':
+      case 'brace': return this.bossMoves.answer(player, verb);
       case 'numbers': return this.setNumbers(player, rest);
       case 'i':
       case 'inv':
