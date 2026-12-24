@@ -1,6 +1,6 @@
 # Iron Torvah MUD: handoff
 
-Updated 30 November 2026, so the next chat can pick up
+Updated 23 December 2026, so the next chat can pick up
 cleanly. Read this first, then the files it points to.
 
 ## The project
@@ -13,6 +13,20 @@ packages.
 
 ## Where we are right now
 
+- **What's next (23 December 2026).** Claude suggested five improvements. Three are built
+  and pushed: test characters with the daily saves copy, boss moves (after lowering all the
+  bosses' Hits), and the login and scrolling fixes. The user hasn't picked between these:
+  1. **High-level balance.** Solo fights get too easy past 40. Average wins against a
+     monster 3 levels above (goal about 65%): 67% at level 40, 73% at 60, 80% at 80, 92% at
+     100. Against one 5 above (goal under 20%): 24, 36, 50 and 70%. Mages stand out, with
+     90% against 5 above at level 100. Claude's idea, not agreed: monsters grow a little
+     faster past 40, then trim mages, then check the bosses again. Nothing is drafted.
+  2. **More to do past level 40:** short side stories with an unusual item at the end. The
+     lighthouse's cultists and slimes, already agreed, would be a warm-up.
+  3. **The user plays the four boss moves** with test characters and says whether 8 seconds
+     and the warnings feel right. The other dungeon bosses' moves wait for that.
+  Also known: the keep is hard for teams without a priest (18-20% of visits finished).
+  No Drive backup was made on 23 December after these commits; offer one.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
   step, the near tundra (10-15), darkness with the old mines (15-25), the
   tribe lands (20-30, with barter) and the beast wastes (30-40, with war
@@ -497,8 +511,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 904
-  tests in 86 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,116
+  tests in 108 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
@@ -521,7 +535,8 @@ there too.
     60 to 70, `node sim/border.js` levels 80 to 90, `node sim/last-door.js`
     levels 90 to 100 (all use
     `sim/past-40.js`); `node sim/group-skills.js` plays group fights on the
-    game's own code (Challenge, Guard, Grandmother Maw; `--80`, `--90` and
+    game's own code (Challenge, Guard, Grandmother Maw; `--boss` for one boss, with
+    `--worn=6` for found gear and `--answers=50` for how often a boss move is answered; `--80`, `--90` and
     `--100` for the skills and bosses of those levels).
   - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
     measures hiding; `node sim/effects.js` measures weapon effects;
