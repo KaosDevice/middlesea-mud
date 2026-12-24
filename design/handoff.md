@@ -38,8 +38,10 @@ packages.
   removals. The two removals and two improvements are built, the second being risk in the
   quests' sneak, pray, read and talk (`design/quest-risk-draft.md`, notes 7.39). The
   class balance at the top is built too (`design/top-balance-draft.md`, notes 7.40).
-  Kethis is easier for five players (58%, target 48), and stays so ("Leave five alone"). Not picked
-  yet: playing what's built, and movement keys.
+  Kethis is easier for five players (58%, target 48), and stays so ("Leave five alone"). Priests
+  now count only half their gear's Spirit for Defence
+  (`design/priest-defence-draft.md`, notes 7.41). Not picked yet: playing what's built, and
+  movement keys.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
   A Drive backup was made and checked on 24 December, at commit `148f83e`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
@@ -530,7 +532,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,210
+- `test/`: one file per step or piece (named in its index line above), 1,212
   tests in 115 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
@@ -542,7 +544,8 @@ there too.
     (the tuned numbers) unless combat numbers are deliberately changed.
   - `node sim/run.js --precast --skills` (full class skills, holy
     warriors, the four fixes, the mage fix, and the class balance as
-    built via `sim/built.js`) gives **bbc65eda2884**; with `--before`
+    built via `sim/built.js`) gives **fa3e1aec4762** (bbc65eda2884
+    until priests' Defence changed, notes 7.41); with `--before`
     (the same run before the class balance) **f19072e1237b**.
   - `node sim/all-classes.js` every class on the base with and without
     its fix (section 31); `sim/built.js` is the game as built for the

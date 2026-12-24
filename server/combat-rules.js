@@ -119,6 +119,17 @@ const growsIn = (level, from, to, most) => Math.round(most * Math.min(1, Math.ma
 // Holy warriors missed the most: +6 Attack, growing in from 80 to 90 (the
 // user's pick, 24 December 2026, design/top-balance-draft.md).
 const classAttack = (className, level) => (className === 'holy warrior' ? growsIn(level, 80, 90, 6) : 0);
+// What Spirit adds to Defence. Priests: only half the Spirit from gear counts
+// here, rounded down, or bosses hardly ever hit them late on (the user's picks,
+// "Half" and "At every level", 24 December 2026, design/priest-defence-draft.md).
+// Holy warriors: all of it. own: without gear; geared: with it.
+const PRIEST_GEAR_SPIRIT = 0.5;
+function spiritDefence(className, own, geared) {
+  if (className !== 'priest' && className !== 'holy warrior') return 0;
+  const gear = geared - own;
+  const spi = className === 'priest' && gear > 0 ? own + Math.floor(gear * PRIEST_GEAR_SPIRIT) : geared;
+  return Math.max(0, statBonus(spi));
+}
 // Extra Hits by class (design/rogue-hits-draft.md, priest-fix-draft.md,
 // holy-warrior-fix-draft.md): rogues get your level up to 15, then 3/4 less
 // a level, none from 35; priests +8 and holy warriors +6, growing in by 15.
@@ -393,7 +404,7 @@ module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
   CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave, HASTE, HOLD,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
-  UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGapPct, levelGap, spellGapLeft, classAttack, classExtraHits, holyWeaponDamage, mageSpellSmooth,
+  UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGapPct, levelGap, spellGapLeft, classAttack, spiritDefence, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, questWayChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, restSpeed, LEVEL_CAP, coinsFor,

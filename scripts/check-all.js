@@ -12,7 +12,7 @@ const path = require('path');
 
 const FINGERPRINTS = {
   precast: '77a0b5d6b593',        // node sim/run.js --precast
-  skills: 'bbc65eda2884',         // node sim/run.js --precast --skills (the class balance, 30 Nov 2026; was f19072e1237b)
+  skills: 'fa3e1aec4762',         // node sim/run.js --precast --skills (priests' Defence, 24 Dec 2026; was bbc65eda2884)
   before: 'f19072e1237b',         // node sim/run.js --precast --skills --before (the skills run before the class balance)
 };
 

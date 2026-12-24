@@ -283,6 +283,7 @@ module.exports = [
       'Every item has a level, and you can\'t use gear above your level. Better gear comes every 5 levels. Quality runs from shoddy, through good and mastercrafted, to rare and unique. Shops sell good gear; better comes from monsters and quests. Mastercrafted and better armour and jewellery can add to your stats, and rare weapons can carry fire, frost or lightning, which some monsters fear and others shrug off.',
       'A few named items are **unique**: you can only have one of each, and it is yours alone. It can\'t be sold, dropped or given away. "examine" tells you which they are. To be rid of one, "discard <item>" destroys it for good (it asks first).',
       'Each class wears its own weight of armour or lighter: heavy for warriors and holy warriors, medium for priests, light for rogues and scouts, and cloth for mages. Priests and holy warriors use their god\'s weapons.',
+      'Spirit makes priests and holy warriors harder to hit. For a priest, only half the Spirit on their gear counts for that. All of it counts for healing, spells and Power.',
     ],
   },
   {

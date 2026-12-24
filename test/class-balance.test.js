@@ -113,3 +113,29 @@ test('holy warriors: +6 Attack growing in from 80 to 90; nobody else', () => {
 test('Judgment does half as much damage again', () => {
   assert.equal(R.JUDGMENT.mult, 1.5);
 });
+
+// The user's picks, "Half" and "At every level" (design/priest-defence-draft.md).
+test('priests: half the Spirit from gear counts for Defence, rounded down, at every level', () => {
+  const d = R.spiritDefence;
+  assert.equal(d('priest', 14, 14), 2, 'no gear: as before');
+  assert.equal(d('priest', 14, 18), 3, '14 and half of 4');
+  assert.equal(d('priest', 14, 17), 2, 'half of 3 is 1');
+  assert.equal(d('priest', 25, 68), 18, 'it was 29');
+  assert.equal(d('priest', 5, 5), 0, 'never less than nothing');
+  assert.equal(d('priest', 14, 12), 1, 'gear that takes Spirit away counts in full');
+  assert.equal(d('holy warrior', 25, 38), 14, 'holy warriors: all of it');
+  for (const cls of ['warrior', 'rogue', 'scout', 'mage', undefined]) assert.equal(d(cls, 25, 60), 0);
+});
+
+test('in the game: a priest\'s gear counts half for Defence, and in full for Power', () => {
+  const m = made();
+  Object.assign(m.ch, { className: 'priest', caster: 'divine', level: 40, stats: { ...m.ch.stats, spi: 16 }, equipment: {} });
+  const defence = () => m.game.combat.defenceValue(m.ch);
+  const [bare, power] = [defence(), pools(m.ch).power];
+  m.ch.equipment = { neck: { t: 'gear/t40-amulet', q: 'mastercrafted', b: { spi: 8 } } };
+  assert.equal(effectiveStats(m.ch).spi, 24);
+  assert.equal(defence(), bare + 2, 'not 4');
+  assert.equal(pools(m.ch).power, power + 8);
+  m.ch.className = 'holy warrior';
+  assert.equal(defence(), bare + 4);
+});

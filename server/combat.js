@@ -935,11 +935,11 @@ class Combat {
   }
 
   // Defence: Dexterity, weapon skill, half your level and a shield;
-  // priests and holy warriors add their Spirit bonus.
+  // priests and holy warriors add their Spirit bonus (a priest's gear counts half).
   defenceValue(ch) {
-    let d = effectiveStats(ch).dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2) + this.game.inventory.shieldBonus(ch);
-    if (ch.className === 'priest' || ch.className === 'holy warrior') d += Math.max(0, R.statBonus(effectiveStats(ch).spi));
-    return d;
+    const s = effectiveStats(ch);
+    return s.dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2) + this.game.inventory.shieldBonus(ch)
+      + R.spiritDefence(ch.className, (ch.stats && ch.stats.spi) || 0, s.spi);
   }
 
   // Your basic attack for the round, with any moves readied for it (Heavy

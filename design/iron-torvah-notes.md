@@ -3678,7 +3678,21 @@ it's over. Settled by the user before that:
 - **Kethis** has 3 to 5% more Hits for six to ten players.
 - **Kethis against five players** is won 58% of the time (target 48). The user: "Leave five
   alone".
-- **Seen, not changed:** priests win 80 to 95% alone against five of the top bosses, where
-  the others win 0 to 46%.
+- **Seen:** priests win 80 to 95% alone against five of the top bosses, where the others win
+  0 to 46%. (Changed the same day: 7.41.)
 - **Not measured:** real players, Ilomadar's and Krakatal's holy warriors, plain shop gear,
   and groups of ordinary monsters.
+
+### 7.41 Priests' Defence (24 December 2026), built
+
+- **The user's picks:** "Priests against bosses", then "Half", "At every level" and "Build it
+  (Recommended)". Claude had recommended two thirds, fading in from level 40 to 60. The
+  numbers are in `design/priest-defence-draft.md`.
+- **Why:** gear's Spirit added to a priest's Defence without limit, so at 100 bosses landed
+  only 6 to 7% of their blows, and priests beat them alone 78 to 94% of the time.
+- **The rule:** for a priest's Defence, half the Spirit from gear counts, rounded down. Healing,
+  spells and Power still use all of it. Holy warriors are unchanged.
+- **Now** they win 37 to 70% alone against the same five bosses. No boss needed new Hits.
+- **The class skills fingerprint** is now fa3e1aec4762 (it was bbc65eda2884).
+- **Not measured:** real players, plain shop gear, whole dungeon visits, and priests of Praxas
+  and Krakatal past level 50.

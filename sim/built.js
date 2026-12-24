@@ -5,7 +5,7 @@
 // as it is now uses these helpers.
 //
 // Rules (from server/combat-rules.js, shared with the game):
-//   gear adds at most +2 Dexterity; the 3% level gap (more past 50); extra Hits for
+//   gear adds at most +2 Dexterity; half a priest's gear Spirit counts for Defence; the 3% level gap (more past 50); extra Hits for
 //   rogues, priests and holy warriors; priests' and holy warriors' weapon
 //   damage; mage spells x1.1 with dice growing every level.
 // The test characters' play (tactics, not rules), as in the measurements:
@@ -25,6 +25,10 @@ function builtPlayer(cls, L, extra = {}) {
     p.s = { ...p.s, dex: p.s.dex - cut };
     p.attack -= cut;
     p.defence -= cut;
+  }
+  if (cls === 'priest') { // only half the Spirit from gear counts for Defence
+    const g = extra.gearStats ?? (Math.max(0, Math.floor((L - 5) / 5)) * (L >= 10 ? 1 : 0));
+    p.defence += CR.spiritDefence('priest', p.s.spi - g, p.s.spi) - Math.max(0, CR.statBonus(p.s.spi));
   }
   const realCls = cls === 'warrior-arquebus' ? 'warrior' : cls;
   p.maxHits += CR.classExtraHits(realCls, L);
