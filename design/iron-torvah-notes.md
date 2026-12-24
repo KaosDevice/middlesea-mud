@@ -3597,3 +3597,19 @@ it's over. Settled by the user before that:
   - The Shrine Grove and the Quiet Fields now mention what can be heard next door.
   - The numbers as built are in the draft's section 13. Told that the arm guard now helps more
     on bosses than the draft said, the user: "yeah it's good."
+
+### 7.36 More of the docks (23 December 2026), built
+
+- The user: "work on the next area draft". No next area was on the plan, so Claude asked. The
+  user picked "The docks (Recommended)" over the hidden city and a level 35 to 40 dungeon.
+- **The user's picks:** the story "Both, linked" (the last ships before the ice as everyday
+  work, and the horn's story once); the ice devil "A sea beast (Recommended)"; levels "8 to 12
+  (Recommended)"; size "About 8 rooms (Recommended)".
+- The draft is `design/docks-draft.md`. Every name, line, foe and item in it is Claude's
+  proposal, except Vesna Morak, the Gull's Rest and Sea Square, which were approved in
+  November 2026.
+- **The user's answers to the draft:** Morak killed the ice devil and Brakka never owned up,
+  "Keep it (Recommended)"; the ship "Stuck till spring (Recommended)"; the ice devil "Level 13
+  (Recommended)"; the Gull's Rest a place to rest, "Yes (Recommended)". Then: "Build it".
+- **Built** the same day. The ice devil came out harder than the draft's numbers (52 to 91%
+  alone at level 12), and the draft's section 10 has those and Claude's small calls.

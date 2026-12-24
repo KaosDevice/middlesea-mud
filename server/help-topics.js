@@ -256,7 +256,7 @@ module.exports = [
     title: 'Healing and resting',
     words: ['healing', 'heal', 'rest', 'potions'],
     text: [
-      'There is nothing to type to rest: just wait. Hits, Stamina and Power come back by themselves over time (a Hit about every 8 seconds), three times as fast at an inn (the Pig and Shield, on West Square) or a campsite (each region has one). Hurt badly, go to one before your next fight.',
+      'There is nothing to type to rest: just wait. Hits, Stamina and Power come back by themselves over time (a Hit about every 8 seconds), three times as fast at an inn (the Pig and Shield on West Square, or the Gull\'s Rest by the docks) or a campsite (each region has one). Hurt badly, go to one before your next fight.',
       'Past level 40 you recover faster with each level: twice as fast at 60, and four times at 100. "rest" tells you how fast it is for you.',
       'At the Temple of Ilomadar, "heal" restores your Hits for a copper bit a Hit. Healing draughts (Milena Kos\'s apothecary) and the tribes\' healing remedies heal 10 Hits: "drink <potion>". In a fight, drinking costs you your attack that round. Priests (and holy warriors from level 25) can also heal: "cast mend" for yourself, "cast mend <name>" for another player here.',
       'With a tent of your own you can make a resting place almost anywhere outdoors: "pitch tent". A woman who sews them lives at the Hunters\' Camp, on the northern sea.',
@@ -315,7 +315,7 @@ module.exports = [
       'Where to go, by level:',
       [
         '**The western road** (levels 5 to 10): west from the menhir outside the West Gate. The militia\'s Captain Vorta, at the gate, has work.',
-        '**The docks** (levels 5 to 10): from West Square go east along Harbour Road to Net-Menders\' Street, then north to Dockside. Brakka Ironfin, the barkeep of the Ice Devil\'s Horn, has work; ice crabs are under the docks. A smugglers\' den in the sewer there is a dungeon for levels 15 to 20 ("help dungeons").',
+        '**The docks** (levels 5 to 12): from West Square go east along Harbour Road to Net-Menders\' Street, then north to Dockside. Brakka Ironfin, the barkeep of the Ice Devil\'s Horn, has work; ice crabs are under the docks. East of Dockside is Sea Square, with the sailors\' inn, the Gull\'s Rest, where you mend as fast as at the Pig and Shield. The breakwater runs north from there, out to a grain ship stuck in the ice. A smugglers\' den in the sewer there is a dungeon for levels 15 to 20 ("help dungeons").',
         '**The near tundra** (levels 10 to 15): "travel tundra" from the Old Watchtower, out along the western road.',
         '**The Fallen Coast** (levels about 10 to 18): southwest from the Serpent Stones, out along the western road. Creatures come and go from the sea along its shore, and the cliff top is patrolled, so watch the sky and the heath. The lighthouse on its headland is barred to anyone under level 16, and what\'s inside changes every time. Sometimes there\'s somebody in the cellar to bring home ("help escort").',
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',

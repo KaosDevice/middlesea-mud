@@ -675,6 +675,13 @@ the end of section 3).
   - **Tests** `test/lighthouse-slimes.test.js`. `sim/group-skills.js` counts any piece as
     the slime still standing.
 
+- **More of the docks (23 December 2026)** (`design/docks-draft.md`, section 10; notes 7.36).
+  Eight rooms east of Dockside in `areas/west-square.txt`: Sea Square, the Gull's Rest (`rest:
+  inn`), the breakwater, the drift ice and the Sure Thing. Bull seals (8), sack thieves (10),
+  the ice devil (13). Brakka's "What Brakka Won't Say" (after the crabs), Petr's "Off the Path",
+  Captain Marrow's "Short Sacks", and Morak's harpoon line. No new rules.
+  - **Tests** `test/docks.test.js`.
+
 - **Unique items** (15 December 2026; `design/sharing-draft.md`, section 2;
   notes 7.9): `unique: yes` on an item in an area file, on all 16 named
   items. One to a character, wherever it is (pack, worn, corpse, trainer,

@@ -98,8 +98,10 @@ test('Brakka\'s story: 3 crabs, then the big one; 250 bits, 450 experience and t
   assert.match(talk, /Crabs Under the Docks/);
   assert.match(w.say('accept'), /Down the ladders on Dockside/);
   w.say('east');
-  // Petr has nothing before the story is done.
-  assert.match(w.say('talk petr'), /Busy," says Petr Solny/);
+  // Petr has no crab work before the story is done (only the seals, test/docks.test.js).
+  const early = w.say('talk petr');
+  assert.match(early, /Off the Path/);
+  assert.doesNotMatch(early, /Clear the Nets/);
   w.say('down');
   w.killOne(CRAB);
   w.say('east');
@@ -123,8 +125,10 @@ test('Brakka\'s story: 3 crabs, then the big one; 250 bits, 450 experience and t
   assert.equal(w.ch.coins, coins + 250);
   assert.equal(w.ch.xp, xp + 450);
   assert.ok(w.ch.inventory.some((i) => i.t === 'west-square/crab-shell-charm'), 'the crab-shell charm');
-  // Done once: Brakka has nothing more.
-  assert.match(w.say('talk brakka'), /Sit down, warm up, buy something/);
+  // Done once: what Brakka has next is the ice devil (test/docks.test.js).
+  const next = w.say('talk brakka');
+  assert.match(next, /What Brakka Won't Say/);
+  assert.doesNotMatch(next, /Crabs Under the Docks/);
 });
 
 test('Petr\'s daily after the story: 3 crabs, 50 bits and 100 experience, then a day\'s wait', () => {
@@ -133,9 +137,9 @@ test('Petr\'s daily after the story: 3 crabs, 50 bits and 100 experience, then a
   assert.doesNotMatch(w.say('talk petr'), /Clear the Nets/);
   w.game.quests.state(w.ch).done['docks-crabs'] = new Date().toISOString();
   const talk = w.say('talk petr');
-  assert.match(talk, /Clear the Nets: a daily patrol, suggested level 7/);
+  assert.match(talk, /1\. Clear the Nets \(a daily patrol, suggested level 7\)/);
   assert.doesNotMatch(talk, /up to level/, 'no level limit');
-  w.say('accept');
+  w.say('accept 1');
   w.say('down'); w.killOne(CRAB);
   w.say('east'); w.killOne(CRAB); w.killOne(CRAB);
   w.say('west'); w.say('up');
@@ -146,10 +150,10 @@ test('Petr\'s daily after the story: 3 crabs, 50 bits and 100 experience, then a
   assert.equal(w.ch.coins, coins + 50);
   assert.equal(w.ch.xp, xp + 100);
   assert.match(hand, /take this patrol again in a day/);
-  assert.match(w.say('talk petr'), /Busy/);
+  assert.doesNotMatch(w.say('talk petr'), /Clear the Nets/);
 });
 
 test('the help travel topic names the docks', () => {
   const w = world(9);
-  assert.match(w.say('help travel'), /The docks\*?\*? \(levels 5 to 10\): from West Square go east along Harbour Road to Net-Menders' Street, then north to Dockside/);
+  assert.match(w.say('help travel'), /The docks\*?\*? \(levels 5 to 12\): from West Square go east along Harbour Road to Net-Menders' Street, then north to Dockside/);
 });

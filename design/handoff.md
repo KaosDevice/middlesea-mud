@@ -27,6 +27,9 @@ packages.
      somebody to walk home, are built too (`design/lighthouse-cultists-draft.md`, section 9).
      Its slimes, the fourth and last
      adventure, are built as well (`design/lighthouse-slimes-draft.md`, section 9).
+     **More of the docks** (`design/docks-draft.md`, section 10; notes 7.36) is built too, for
+     levels 8 to 12. The user picked it over the hidden city and a level 35 to 40 dungeon,
+     which are both still open. Nothing else is drafted.
   3. **The user plays the four boss moves** with test characters and says whether 8 seconds
      and the warnings feel right. The other dungeon bosses' moves wait for that.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
@@ -140,9 +143,9 @@ packages.
   Claude; not yet played by the user. Next: adventure 2 (the cultists,
   with the escort), then 4 (slimes), each with its own draft. Before that (30 November): the class balance, then
   Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
-  by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next ideas
-  for the docks, held for later: more from the Ice
-  Devil's Horn and its barkeep. The world's current counts are printed
+  by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next idea
+  for the docks, more from the Ice Devil's Horn and its barkeep, is
+  built (`design/docks-draft.md`). The world's current counts are printed
   by `npm run check-areas`.
 
 ## What's built (index)
@@ -516,8 +519,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,166
-  tests in 111 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,173
+  tests in 112 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

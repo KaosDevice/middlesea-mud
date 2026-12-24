@@ -26,7 +26,7 @@ const DISCOUNT = { friend: 10, trusted: 5 };
 const GROUPS = {
   city: {
     name: 'Iron Torvah', thinks: 'Iron Torvah thinks',
-    people: ['vorta', 'danek', 'dorn', 'harg', 'karl', 'brakka', 'petr', 'bogdan', 'radka', 'grusha', 'rusk', 'taras', 'dorotka'],
+    people: ['vorta', 'danek', 'dorn', 'harg', 'karl', 'brakka', 'petr', 'morak', 'bogdan', 'radka', 'grusha', 'rusk', 'taras', 'dorotka'],
     // Vesna, in her back cellar, answers to nobody.
     shops: ['west-square/ivas-goods', 'west-square/broznez-smithy', 'west-square/pell-tailor', 'west-square/icebreak-powder', 'west-square/kos-apothecary'],
     foes: ['sewer/krupa'],

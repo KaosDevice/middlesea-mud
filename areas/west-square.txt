@@ -375,14 +375,14 @@ room: dockside
 name: Dockside
 light: sunlit
 terrain: city
-exits: south=net-menders-street, west=ice-devils-horn, down=under-docks
+exits: south=net-menders-street, west=ice-devils-horn, east=sea-square, down=under-docks
 description:
   A cobbled road along the top of the quay, with stone warehouses on the
   landward side, their wide doors open on barrels of salt fish and bales
   of hides. Below the quay the fishing boats knock together on the cold
   water of the harbor. Tarred ladders lead down between the pilings. To
   the west, a lantern hangs over the door of a tavern; Net-Menders'
-  Street runs south. A squat ship with iron on its bows is tied up at the
+  Street runs south, and the quay widens into a square to the east. A squat ship with iron on its bows is tied up at the
   end of the quay.
 journey: rampart
 to: rampart/stone-landing
@@ -444,6 +444,129 @@ description:
   tunnel, though two of the bars don't quite reach the bottom. The stink is terrible, and the rocks around the outlet are
   piled with cracked shells, ripped netting and a fisher's lost boot.
 
+# ---------- Sea Square, the breakwater and the last ship (23 December 2026) ----------
+# design/docks-draft.md, approved ("Build it"). East of Dockside. The Gull's
+# Rest and its keeper, Vesna Morak, are from the approved cast. The ship
+# stays stuck in the ice for everybody, before and after the story, so the
+# descriptions are written to be true either way.
+room: sea-square
+name: Sea Square
+light: sunlit
+terrain: city
+exits: west=dockside, east=gulls-rest, north=breakwater
+sign: The signpost reads: "THE GULL'S REST, east. Beds. Wipe your boots. BREAKWATER, north. Mind the seals."
+description:
+  A cobbled square, open to the harbor on one side. Handcarts stand in a
+  row along the front while the porters argue about whose turn it is to
+  go out on the ice. To the east is an inn with a clean step. A long
+  stone breakwater runs out to the north.
+
+room: gulls-rest
+name: The Gull's Rest
+light: normal
+terrain: indoors
+rest: inn
+exits: west=sea-square
+description:
+  The sailors' inn, with low beams and a very clean floor. A shelf runs
+  round the room, full of things people left here and never came back
+  for: a boot, a fiddle, a birdcage. Each one has a name on a tag.
+
+room: breakwater
+name: The Breakwater
+light: sunlit
+terrain: wild
+exits: south=sea-square, north=breakwater-end
+description:
+  A long wall of fitted stone, with the harbor on one side and drift ice
+  on the other. Somebody has chipped a path along the top and strewn it
+  with ash. It's wide enough for a sledge, if nothing is lying on it.
+
+room: breakwater-end
+name: Breakwater End
+light: sunlit
+terrain: wild
+exits: south=breakwater, north=sledge-track
+description:
+  The wall stops at a post with a lamp on it. A ramp of planks goes down
+  to the ice on the north side. The ash stops here as well.
+
+room: sledge-track
+name: The Sledge Track
+light: sunlit
+terrain: wild
+exits: south=breakwater-end, east=rough-ice
+description:
+  Runner marks go out across the ice between two lines of sticks, and
+  turn east towards a ship's mast. There's wheat in the ruts, and the
+  gulls have found it.
+
+room: rough-ice
+name: The Rough Ice
+light: sunlit
+terrain: wild
+exits: west=sledge-track, east=sure-thing
+description:
+  Slabs of ice as big as doors, shoved up on end by the drift. The track
+  winds between them to the side of a ship. There are plenty of places
+  to hide a sledge, and somebody has.
+
+room: sure-thing
+name: The Sure Thing
+light: sunlit
+terrain: wild
+exits: west=rough-ice, down=breathing-hole
+description:
+  A fat trading ship leaning to one side, held by the ice up to her
+  rail. Sacks of wheat are piled on the deck. When the ice shifts, all
+  the pots ring in the galley. On the far side a ladder goes down to
+  the ice.
+
+room: breathing-hole
+name: The Breathing Hole
+light: sunlit
+terrain: wild
+exits: up=sure-thing
+description:
+  A stretch of black water along the ship's side, kept open by whatever
+  keeps coming up in it. The ice is thick by the hull. Further out the
+  edge is wet, and slopes the wrong way.
+
+monster: bull-seal
+name: a bull seal
+level: 8
+flags: animal
+resists: frost
+keywords: seal, bull
+spawn: breakwater, breakwater-end x2
+description:
+  A gray seal the size of a cow, lying across the path. It has looked
+  at you, and it isn't going to move.
+
+monster: sack-thief
+name: a sack thief
+level: 10
+attacks: weapon
+keywords: thief, sack
+loot: stolen-wheat 75%
+spawn: sledge-track, rough-ice x2
+description:
+  Somebody in two coats, dragging a sledge with a sack of wheat on it.
+  The price of bread has gone up, and here's a whole ship of it.
+
+# The user's pick: "Level 13 (Recommended)", ordinary. Just an animal.
+monster: ice-devil
+name: the ice devil
+level: 13
+flags: aggressive, animal
+resists: frost
+keywords: devil, ice, whale
+spawn: breathing-hole
+description:
+  A pale, scarred whale as long as a fishing boat, with one twisted
+  horn. It has come up to breathe, and you're standing where it wants
+  to do it.
+
 monster: ice-crab
 name: an ice crab
 level: 7
@@ -485,6 +608,33 @@ keywords: charm, crab, shell
 description:
   A disk of blue-white shell from the big hungry ice crab, drilled and
   hung on a cord. It's always cold to the touch.
+
+# From the sack thieves, for Captain Marrow's daily, "Short Sacks".
+item: stolen-wheat
+name: a stolen sack of wheat
+kind: thing
+value: 4 bits
+keywords: sack, wheat, stolen
+description:
+  A sack of Empire wheat with a ship's mark on it, and drag marks down
+  one side. Captain Marrow of the Sure Thing signed for it.
+
+# Brakka's reward for "What Brakka Won't Say" (design/docks-draft.md).
+item: harpoon-line
+name: Morak's harpoon line
+kind: armour
+slot: waist
+weight: cloth
+armour: 0
+level: 12
+quality: rare
+unique: yes
+bonus: hea +2
+value: 4 towers
+keywords: line, harpoon, belt, morak
+description:
+  A few yards of tarred line, plaited flat and buckled. Morak says it
+  held the last one, so it'll hold your trousers.
 
 # Captain Vorta's gift to a friend of the city (design/factions-draft.md).
 item: gate-belt

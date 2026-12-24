@@ -129,6 +129,31 @@ module.exports = {
       trusted: '"The dockers speak well of you," says Brakka Ironfin. "They don\'t speak well of each other."',
       friend: 'Brakka Ironfin sets a cup in front of you. "You don\'t pay for the first one. Don\'t tell the table by the door, they\'ve been trying for years."',
       nothing: '"Sit down, warm up, buy something," says Brakka Ironfin. "The horn? An ice devil\'s. No, I won\'t say who killed it."',
+      doneNothing: { quest: 'what-brakka-wont-say', text: '"The horn? Morak killed it," says Brakka Ironfin. "I rowed. I rowed very well."' },
+    },
+    // Vesna Morak, of the approved cast. "Morak" to everybody, because the
+    // poison seller behind Lida's shop is another Vesna.
+    morak: {
+      name: 'Morak',
+      keywords: ['morak', 'vesna', 'innkeeper', 'keeper'],
+      room: 'west-square/gulls-rest',
+      here: 'Morak, who keeps the inn, is here, wiping down a table.',
+      description: 'A tall human woman with a gray braid and one shoulder bigger than the other. She wipes a table as if it had said something. Her name is Vesna Morak, but there\'s another Vesna in the city, and she got tired of the mix-ups.',
+      greet: 'Morak looks at your boots first, and then at you.',
+      trusted: '"You wiped them," says Morak. "I noticed."',
+      friend: 'Morak puts a bowl down in front of you before you\'ve asked. "It\'s fish," she says. "It\'s always fish."',
+      nothing: '"Boots," says Morak. "Off, or wiped. You can choose."',
+      doneNothing: { quest: 'what-brakka-wont-say', text: '"I told Brakka to keep it," says Morak. "It\'s an ugly thing. I only wanted it said."' },
+    },
+    marrow: {
+      name: 'Captain Dilly Marrow',
+      keywords: ['marrow', 'dilly', 'captain'],
+      room: 'west-square/sure-thing',
+      here: 'Captain Dilly Marrow is here, sitting on a sack of wheat.',
+      description: 'A round halfling in a very good hat, with her arms folded. The Sure Thing is hers, out of Freeport with wheat from the Empire. She was in a hurry to get in before the weather, and she has had time to think about the breakwater.',
+      greet: 'Captain Marrow looks up from under her hat.',
+      nothing: '"I know," says Captain Marrow. "Everybody\'s told me. Go round, they said. I know."',
+      doneNothing: { quest: 'what-brakka-wont-say', text: '"There\'s bread in the city with my name on it," says Captain Marrow. "Not really. I did ask."' },
     },
     petr: {
       name: 'Petr Solny',
@@ -911,6 +936,57 @@ module.exports = {
       ],
       handIn: '"Three. Good." Petr Solny writes it in the ledger and counts out the coins.',
       reward: { coins: 50, xp: 100 },
+    },
+
+    // ---------- Sea Square and the last ship (23 December 2026) ----------
+    // design/docks-draft.md ("Build it"). The story comes after the crabs;
+    // the two dailies are open to anybody.
+    'what-brakka-wont-say': {
+      giver: 'brakka',
+      title: 'What Brakka Won\'t Say',
+      level: 12,
+      after: 'docks-crabs',
+      offer: '"There\'s an ice devil out by the breakwater, and a grain ship stuck next to it. They\'ve all been in here looking at that horn, and then at me." Brakka drops to a mutter. "I can\'t do it. Go to the Gull\'s Rest and ask Morak how it\'s done. She\'ll know why I sent you."',
+      accept: '"East to the square, and east again. Wipe your boots."',
+      steps: [
+        {
+          type: 'talk', person: 'morak', journal: 'Ask Morak how to kill an ice devil. She keeps the Gull\'s Rest, east of Sea Square.',
+          done: '"Did Brakka tell you who killed the last one?" says Morak. She waits. "No. Well, it was me. Brakka rowed." She puts the cloth down. "You can\'t chase it off. There\'s ice all round it, and it needs that hole. So stand on the ship\'s side, where the ice is thick, and hit it when it comes up. And talk to the captain first. It\'s her hull."',
+        },
+        {
+          type: 'talk', person: 'marrow', journal: 'Talk to Captain Marrow on the Sure Thing: north from Sea Square along the breakwater, then over the ice to the east.',
+          done: '"It isn\'t after us," says Captain Marrow. "It wants to breathe, and I\'ve parked on its nose. But it\'s cracked two planks, and there are people asleep behind them. Go down the ladder on that side. Please."',
+        },
+        { type: 'kill', monster: 'west-square/ice-devil', count: 1, journal: 'Kill the ice devil at the Breathing Hole, down the ladder from the Sure Thing.' },
+      ],
+      handIn: 'Brakka hears you out, and then hits the bar with a jug until the tavern goes quiet. "Morak killed it," says Brakka, and points up at the horn. "I was rowing. I should have said so years ago." Nobody says anything. Then a fisher by the stove says, "So who\'s been buying Morak\'s drinks?" and three of them get up and go to find out. Brakka reaches under the bar. "She sent this over for you. She said you\'d be back."',
+      reward: { coins: 550, xp: 1000, items: ['west-square/harpoon-line'] },
+    },
+    'off-the-path': {
+      giver: 'petr',
+      title: 'Off the Path',
+      daily: true,
+      level: 8,
+      offer: '"There are seals on the breakwater, and the sledges can\'t get by. I\'ve asked them to move," says Petr Solny. "I\'ve asked them in writing. Clear three of them off and I\'ll pay you for it."',
+      accept: '"East to the square, then north. They bite."',
+      steps: [
+        { type: 'kill', monster: 'west-square/bull-seal', count: 3, journal: 'Kill 3 bull seals on the breakwater, north of Sea Square.' },
+      ],
+      handIn: 'Petr Solny crosses something out in the ledger. "They\'ll be back tomorrow," he says. "So will I."',
+      reward: { coins: 60, xp: 150 },
+    },
+    'short-sacks': {
+      giver: 'marrow',
+      title: 'Short Sacks',
+      daily: true,
+      level: 10,
+      offer: '"People keep walking off with my wheat. They bring their own sledges," says Captain Marrow. "I signed for every one of those sacks. I\'d like to be wrong about something else for once. Get me three of them back."',
+      accept: '"They hide in the rough ice. You came past them."',
+      steps: [
+        { type: 'bring', item: 'west-square/stolen-wheat', count: 3, journal: 'Bring Captain Marrow 3 stolen sacks of wheat from the thieves on the ice, west of the Sure Thing.' },
+      ],
+      handIn: 'Captain Marrow has the sacks put back on the pile, and sits down on one. "That\'s better," she says. "That\'s nearly the right amount."',
+      reward: { coins: 100, xp: 300 },
     },
 
     // ---------- Fire Master Harg's story ----------

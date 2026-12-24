@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-253 monsters in 20 areas.
+256 monsters in 20 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -365,7 +365,10 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a giant rat | `west-square/cellar-rat` | 7 | ordinary | 44 | 4-9 | 15 / 14 | animal (no coins) | The Inn Cellar, The Root Cellar x2 | none | none | 70 | Rats in the Cellar |
 | an ice crab | `west-square/ice-crab` | 7 | ordinary | 44 | 4-9 | 15 / 14 | animal (no coins), resists frost | Under the Docks, Under the Wharf x2 | none | none | 70 | Crabs Under the Docks, Clear the Nets |
+| a bull seal | `west-square/bull-seal` | 8 | ordinary | 48 | 5-10 | 16 / 15 | animal (no coins), resists frost | The Breakwater, Breakwater End x2 | none | none | 80 | Off the Path |
 | the big hungry ice crab | `west-square/big-ice-crab` | 10 | ordinary | 56 | 6-11 | 18 / 17 | attacks on sight, animal (no coins), resists frost | By the Sewer Outlet | none | none | 100 | Crabs Under the Docks |
+| a sack thief | `west-square/sack-thief` | 10 | ordinary | 56 | 6-11 | 18 / 17 | waits to be attacked, fights with a weapon | The Sledge Track, The Rough Ice x2 | a stolen sack of wheat 75% | 1 silver moon to 3 silver moons | 100 | - |
+| the ice devil | `west-square/ice-devil` | 13 | ordinary | 68 | 7-13 | 21 / 20 | attacks on sight, animal (no coins), resists frost | The Breathing Hole | none | none | 130 | What Brakka Won't Say |
 
 ## Descriptions
 
@@ -621,4 +624,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a cinder-wight** (`west-road/cinder-wight`): A crouching shape of grey ash and frost, the size of a man, that smells of cold smoke. Where it touches the altar, the stone is rimed with ice.
 - **a giant rat** (`west-square/cellar-rat`): A rat as big as a cat, its whiskers stained red with beet juice. It sits up on its haunches and stares at you as if you were the intruder.
 - **an ice crab** (`west-square/ice-crab`): A crab as wide as a shield, its blue-white shell coated in a crust of ice. It picks at a torn net with one claw and watches you with the other raised.
+- **a bull seal** (`west-square/bull-seal`): A gray seal the size of a cow, lying across the path. It has looked at you, and it isn't going to move.
 - **the big hungry ice crab** (`west-square/big-ice-crab`): An ice crab the size of a rowboat, its shell thick with ice and old fishhooks. One claw is far bigger than the other, and it clacks it open and shut as it comes for you.
+- **a sack thief** (`west-square/sack-thief`): Somebody in two coats, dragging a sledge with a sack of wheat on it. The price of bread has gone up, and here's a whole ship of it.
+- **the ice devil** (`west-square/ice-devil`): A pale, scarred whale as long as a fishing boat, with one twisted horn. It has come up to breathe, and you're standing where it wants to do it.
