@@ -350,6 +350,121 @@ description:
   hung with strings of teeth and tiny bones. It sways over the flat
   stone, croaking a slow chant in a language of bubbles and clicks.
 
+# ---------- The lighthouse, adventure 2: the cast-outs ----------
+# Exiles from the tundra camps who feed the sea to bring the fish (approved
+# 23 December 2026, design/lighthouse-cultists-draft.md). Two a floor, levels
+# 16-18, at most one that attacks on sight; Hetman Jorunn (named 17) waits in
+# the lamp room; in the cellar Aslak (named 17) fights alone, and once he's
+# down somebody can be freed and taken home (server/escort.js).
+
+adventure: cast-outs
+door: lighthouse-headland
+outside: Its iron-bound door is shut. | Its iron-bound door is ajar, and smoke leaks from the cracks in the wall.
+look:
+  The door is off its bar. Somebody has swept the step, and split cod hang
+  from a line across the frame.
+text: lighthouse-ground
+  People live here. Hide beds are laid round the wall, each with its boots
+  beside it, and a pot of fish is keeping warm on the hearth. A cart
+  harness and a militia cloak lie in a heap with other people's things.
+  The stair winds up the wall. The trap door in the floor has been
+  scrubbed.
+text: lighthouse-middle
+  Fish hang from every beam, split and drying, so thick that you have to
+  push through them. More are stacked against the wall like firewood, and
+  the ones at the bottom have gone bad. The wind moans through the crack
+  in the wall. The stair goes up and down.
+text: lamp-room
+  A tent of sealskins is pegged up inside the broken lamp frame, out of
+  the wind. A chair has been carried up here and set at the edge, facing
+  the road instead of the sea. You can see who's coming a long way off.
+  The stair goes down.
+text: lighthouse-cellar
+  A stone gutter runs across the floor and out through the cliff, and you
+  can hear the sea at the far end of it. Buckets stand along the wall,
+  nested, clean. There is a flat stone beside the gutter with straps on
+  it. There's no lamp down here, and it is completely dark.
+monsters: lighthouse-ground | 2 of cast-out-axe-hand, sled-dog, cast-out-spear, cast-out-netter | levels 16-18
+monsters: lighthouse-middle | 2 of cast-out-axe-hand, sled-dog, cast-out-spear, cast-out-netter | levels 16-18
+monsters: lamp-room | hetman-jorunn
+monsters: lighthouse-cellar | aslak
+captive: lighthouse-cellar
+
+monster: cast-out-axe-hand
+name: a cast-out axe-hand
+level: 16
+flags: aggressive
+attacks: weapon
+keywords: axe-hand, axe, cast-out
+loot: bone-hook 30%
+description:
+  Broad, windburned and well fed, in a coat cut for somebody taller. The
+  axe is for wood, and it's sharp.
+
+monster: sled-dog
+name: a half-wild sled dog
+level: 16
+flags: aggressive, animal
+keywords: dog, sled, half-wild
+loot: dog-collar 30%
+description:
+  One of the team that pulled them here. Nobody has harnessed it since,
+  and it has got used to being fed by hand.
+
+monster: cast-out-spear
+name: a cast-out spear-carrier
+level: 16
+attacks: weapon
+keywords: spear-carrier, spear, cast-out, hunter
+loot: bone-hook 30%
+description:
+  A hunter with a seal spear, and a camp's beads cut off one side of the
+  braid. The hunter looks at your boots before your face.
+
+monster: cast-out-netter
+name: a cast-out netter
+level: 16
+attacks: weapon
+keywords: netter, cast-out
+loot: bone-hook 30%
+description:
+  Somebody who mends nets, by the hands. There's a gutting knife in one of
+  them. The netter doesn't seem surprised to see you.
+
+monster: hetman-jorunn
+name: Hetman Jorunn
+level: 17
+kind: named
+fits: hits 42% 49% 106% 168% | damage 100% 140% 140% 140%
+shuts: Jorunn has the flensing blade across the opening, and the reach of it keeps you out.
+attacks: weapon
+keywords: hetman, jorunn
+mastercrafted: sure
+loot: jorunns-arm-ring 100%, jorunns-cloak 5%
+greets: Jorunn gets up out of the chair. "They sent somebody," she says. "They didn't when it was us."
+dies: Jorunn sits down in the chair again, and the blade slides off her knees.
+description:
+  A tall woman in a sealskin cloak, with a flensing blade on a long pole
+  across her knees. She has the look of somebody who hasn't been argued
+  with for three winters.
+
+monster: aslak
+name: Aslak
+level: 17
+kind: named
+fits: hits 40% 60% 118% 197% | damage 100% 140% 140% 140%
+shuts: Buckets are rolling all round the foot of the ladder, and there's nowhere to put your feet.
+attacks: spirit
+keywords: aslak, priest
+mastercrafted: sure
+loot: aslaks-ladle 100%, aslaks-knife 5%
+greets: "Mind the buckets," says Aslak.
+dies: Aslak goes down across the gutter and takes a stack of buckets with him.
+description:
+  A small old man with his sleeves rolled up, red to the elbows. His back
+  is bent sideways, so he looks at you round his own shoulder. He's
+  humming.
+
 # ---------- The lighthouse, adventure 3: the drowned ship ----------
 # The keeper lit a false light and wrecked the Grey Heron; its crew came
 # back for him (approved 4 December 2026, design/lighthouse-undead-draft.md,
@@ -527,7 +642,72 @@ description:
   A gray-brown flight feather as long as your leg, its quill as thick as
   a thumb. Fletchers and hat-makers pay well for these.
 
+item: bone-hook
+name: a carved bone hook
+kind: thing
+value: 2 moons
+keywords: hook, bone, carved
+description:
+  A fish hook cut from seal bone, with a tiny face at the bend. The camps
+  carve them for their children. A collector in the city pays for these.
+
+item: dog-collar
+name: a sled dog's collar
+kind: thing
+value: 2 moons
+keywords: collar, dog
+description:
+  Braided hide with a bone toggle, chewed through on one side. Good
+  braiding, and worth something to anybody who keeps dogs.
+
+item: jorunns-arm-ring
+name: Jorunn's silver arm ring
+kind: thing
+value: 4 moons
+keywords: ring, arm, silver
+description:
+  A heavy twist of silver, worn high on the arm by whoever leads a camp.
+  The camp's beads have been picked off it.
+
+item: aslaks-ladle
+name: Aslak's long ladle
+kind: thing
+value: 4 moons
+keywords: ladle, long
+description:
+  Good dark wood, as long as your arm, stained to a line halfway up the
+  handle. Any shop will take it, if you don't say what it was for.
+
 # ---------- The lighthouse bosses' rare items (5% each) ----------
+
+item: jorunns-cloak
+name: Jorunn's sealskin cloak
+kind: armour
+slot: back
+weight: cloth
+level: 20
+quality: rare
+unique: yes
+bonus: dex +2
+value: 12 towers
+keywords: cloak, sealskin
+description:
+  Six skins sewn so well that you can't find the seams. It hangs close,
+  sheds water, and doesn't make a sound when you move.
+
+item: aslaks-knife
+name: Aslak's gutting knife
+kind: weapon
+weapon: dagger
+level: 20
+quality: rare
+unique: yes
+effect: frost
+value: 25 towers
+keywords: knife, gutting, dagger
+description:
+  Thin from sharpening. It has been rinsed in the sea gutter so often that
+  it never warms up.
 
 item: coral-trident
 name: the black coral trident

@@ -209,6 +209,7 @@ class Quests {
     const person = this.script.people[pid];
     const st = this.state(ch);
     const { standing } = this.game;
+    if (pid === 'vorta' && this.game.escort) this.game.escort.news(player);
     // Someone who is part of a task answers for it (Stevko and Jasko).
     if (person.answers && this.tasksHere(ch, ch.room).some(({ id }) => id === person.answers) && this.task(player, 'talk')) return true;
     this.checkBring(player);
@@ -504,9 +505,11 @@ class Quests {
     const st = this.state(ch);
     const lines = [];
     const active = Object.keys(st.active).filter((id) => this.quest(id));
-    if (!active.length) lines.push('Your journal is empty. Quest givers will have work for you.');
+    const home = this.game.escort ? this.game.escort.journal(player) : [];
+    if (home.length && !active.length) lines.push('Your journal:', ...home);
+    else if (!active.length) lines.push('Your journal is empty. Quest givers will have work for you.');
     else {
-      lines.push('Your journal:');
+      lines.push('Your journal:', ...home);
       for (const id of active) {
         const q = this.quest(id);
         const s = this.current(ch, id);

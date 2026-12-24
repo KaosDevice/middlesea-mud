@@ -317,7 +317,7 @@ module.exports = [
         '**The western road** (levels 5 to 10): west from the menhir outside the West Gate. The militia\'s Captain Vorta, at the gate, has work.',
         '**The docks** (levels 5 to 10): from West Square go east along Harbour Road to Net-Menders\' Street, then north to Dockside. Brakka Ironfin, the barkeep of the Ice Devil\'s Horn, has work; ice crabs are under the docks. A smugglers\' den in the sewer there is a dungeon for levels 15 to 20 ("help dungeons").',
         '**The near tundra** (levels 10 to 15): "travel tundra" from the Old Watchtower, out along the western road.',
-        '**The Fallen Coast** (levels about 10 to 18): southwest from the Serpent Stones, out along the western road. Creatures come and go from the sea along its shore, and the cliff top is patrolled, so watch the sky and the heath. The lighthouse on its headland is barred to anyone under level 16, and what\'s inside changes every time.',
+        '**The Fallen Coast** (levels about 10 to 18): southwest from the Serpent Stones, out along the western road. Creatures come and go from the sea along its shore, and the cliff top is patrolled, so watch the sky and the heath. The lighthouse on its headland is barred to anyone under level 16, and what\'s inside changes every time. Sometimes there\'s somebody in the cellar to bring home ("help escort").',
         '**The old mines** (levels 15 to 25): north from West Square through Trainers\' Row, at the top of Gate Lane: the Old Adit. Bring a light.',
         '**The tribe lands** (levels 20 to 30): "travel tribes" from the near tundra\'s Tundra\'s Edge, round the mountains to the west. The robbers\' hill fort there is a dungeon for one to four players ("help dungeons").',
         '**The beast wastes** (levels 30 to 40): east of the city, over the wall. From West Square go east along Harbour Road and Net-Menders\' Street to the Foot of the East Wall, climb up, and the guards lower you on a rope ("say rope" at the bottom to come back). Or walk through the old mines\' Beast Tunnel. Beastmen there fight in war bands of two or three.',
@@ -350,6 +350,22 @@ module.exports = [
         '**The Ruin** (level 48 and up, made for 50): east from the Pressure Ridge, in the northern sea. A Black Keep slave ship, frozen in, with her crew camped beside her on the ice.',
         '**Shut-Gate Keep** (level 73 and up, made for 75): south from the Stone Landing, on the Giant\'s Rampart. A giant the other giants threw out lives there, with everybody he has hired.',
         '**Kethis\'s lair** (level 100, for one to ten players): "enter" from the Saddle, on the North Pass. A white dragon has lived there since the Serpent Empire, and there\'s nobody else in it. Her breath hits everyone who is fighting her, and each time it does, you can\'t be healed as high as before until the fight ends. She\'s harder than the other bosses, so expect to lose to her sometimes. When she\'s beaten she gives up and flies off, and everyone who fought her gets one thing from her heap that they don\'t have yet: "loot" takes yours.'],
+    ],
+  },
+  {
+    id: 'escort',
+    title: 'Bringing somebody home',
+    words: ['escort', 'rescue', 'free', 'untie', 'captive', 'stay', 'come'],
+    text: [
+      'Now and then you\'ll find somebody tied up in the lighthouse on the Fallen Coast. Deal with whoever is standing over them, then "free" them by name, and walk them to the West Gate. You can\'t see the buckles without a light.',
+      [
+        'They walk when you walk, and run when you run. They won\'t sneak, and they won\'t go underground or on a journey.',
+        '"stay" tells them to wait out of sight for up to ten minutes, so you can clear the way. Nothing finds them. "come" brings them along again. Add the name if there\'s more than one.',
+        'They have 60 Hits and don\'t fight. What you\'re fighting sometimes goes for them instead of you. "cast mend" and their name heals them, "guard" and their name takes half of each blow, and "challenge" keeps your foes off them for a while.',
+        '"look" and their name shows how they are. So does your journal.',
+      ],
+      'At the gate, Captain Vorta pays everybody who went into the lighthouse together and is there with them: 700 experience and 2 gold towers each, every time.',
+      'It\'s over if they\'re killed, or if you die and nobody else from your group is there to take them on. If you leave the game, they wait ten minutes.',
     ],
   },
   {

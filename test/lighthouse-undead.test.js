@@ -160,7 +160,7 @@ test('the door breaks: everyone 16+ goes in, the claim is theirs, the ground flo
 test('a clawed one on the ground floor is the one that attacks; the other waits as on the shore', () => {
   const w = world();
   // Roll the drowned ship, then a drowned sailor (clawed) and a deckhand.
-  w.tower.ranges.push(1, 0, 0, 16, 16);
+  w.tower.ranges.push(2, 0, 0, 16, 16);
   const ana = w.join('Ana', 'Ana');
   ana.say('enter');
   ana.say('bash door');

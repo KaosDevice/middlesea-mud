@@ -120,8 +120,10 @@ class Skills {
     if (id === 'cleanse') return this.cleanse(player, targetWord); // aimed at players, not monsters
     if (id === 'haste') return this.haste(player, targetWord); // on you or another player
     if (ON_FRIENDS.includes(id) && targetWord) { // Mend and Blessing, on you or another player
-      const friend = this.cleanseTarget(player, targetWord);
+      const friend = this.cleanseTarget(player, targetWord)
+        || (id === 'mend' && this.game.escort && this.game.escort.find(player, targetWord)); // somebody you're taking home
       if (!friend) return player.send(`You don't see "${targetWord}" here.`);
+      if (friend.captive) return this.onCaptive(player, friend);
       if (friend !== player) return this.onFriend(player, friend, id);
       targetWord = '';
     }
@@ -238,6 +240,18 @@ class Skills {
     return this.game.save(player);
   }
 
+  // The same for somebody you're taking home (escort.js): Mend only.
+  onCaptive(player, c) {
+    const ch = player.character;
+    const skill = SKILLS.mend;
+    if (!this.canPay(ch, skill)) return player.send(this.short(ch, skill));
+    if (!this.game.escort.hurt(c)) return player.send(`${c.name} isn't hurt.`);
+    if (this.combat.inFight(player)) return this.ready(player, player.fight, 'mend', null, false, c);
+    this.pay(ch, skill);
+    if (!this.misfired(player, skill)) this.friendLands(player, c, 'mend');
+    return this.game.save(player);
+  }
+
   // ---------- Challenge and Guard (the level 45 skills, 15 December 2026) ----------
   // A "friend" is anyone fighting the same monster as you.
 
@@ -255,7 +269,9 @@ class Skills {
     if (!combat.inFight(player)) return player.send('You aren\'t fighting anyone.');
     const f = player.fight;
     const friends = this.friendsOf(player);
-    const foes = combat.monstersIn(ch.room).filter((m) => friends.includes(m.target));
+    // Somebody you're taking home is a friend too: your own foes leave them alone.
+    const captive = this.game.escort && this.game.escort.beside(player);
+    const foes = combat.monstersIn(ch.room).filter((m) => friends.includes(m.target) || (captive && m.target === player && !m.challenge));
     if (!foes.length) return player.send('Nothing here is attacking a friend of yours.');
     if (f.stunned) return player.send('You have no time for that this round. Wait for the next one.');
     if (f.challengedRound === f.rounds) return player.send('You have already shouted your challenge this round.');
@@ -273,6 +289,7 @@ class Skills {
       combat.engage(player, m, 1);
       m.target = player;
       m.challenge = { by: player, back, rounds: R.CHALLENGE.rounds };
+      if (back === player) { player.send(`${combat.name(m, true)} leaves ${captive.name} alone, and comes for you.`); continue; }
       player.send(`${combat.name(m, true)} turns on you!`);
       back.send(`${combat.name(m, true)} turns away from you, towards ${ch.name}.`);
     }
@@ -284,6 +301,7 @@ class Skills {
   challengeEnds(player, m) {
     const { back } = m.challenge;
     m.challenge = null;
+    if (back === player) return; // it was only kept off somebody you're taking home
     if (!this.isHere(player, back) || !back.fight || !back.fight.foes.has(m) || back.character.hits < 0) return;
     m.target = back;
     player.send(`${this.combat.name(m, true)} turns back to ${back.character.name}.`);
@@ -296,6 +314,11 @@ class Skills {
     const skill = SKILLS.guard;
     if (!word) return player.send('Guard whom? ("guard <name>")');
     const friend = this.cleanseTarget(player, word);
+    if (!friend && this.game.escort && this.game.escort.guard(player, word, () => {
+      if (!this.canPay(ch, skill)) { player.send(this.short(ch, skill)); return false; }
+      this.pay(ch, skill);
+      return true;
+    })) return undefined; // somebody you're taking home
     if (!friend) return player.send(`You don't see "${word}" here.`);
     if (friend === player) return player.send('You can\'t guard yourself.');
     if (!this.friendsOf(player).includes(friend)) return player.send(`You and ${friend.character.name} aren't fighting the same foe.`);
@@ -643,10 +666,12 @@ class Skills {
 
   // Still in the world, and in the same room?
   isHere(player, friend) {
+    if (friend.captive) return this.game.escort.isHere(player, friend);
     return this.game.players.get(friend.character.name.toLowerCase()) === friend && friend.character.room === player.character.room;
   }
 
   friendLands(player, friend, id) {
+    if (friend.captive) return this.game.escort.mended(player, friend, this.mendRoll(player.character));
     const name = friend.character.name;
     if (id === 'mend') {
       const healed = this.heal(friend, player.character);
@@ -840,12 +865,17 @@ class Skills {
     return 3 + Math.floor((ch.level || 1) / 5);
   }
 
+  // What a Mend by this caster heals.
+  mendRoll(by) {
+    const s = R.spellAtLevel(4, 8, by.level || 1);
+    return this.rng.range(s.min, s.max) + R.statBonus(effectiveStats(by).spi);
+  }
+
   // by: the caster, whose level and Spirit count.
   heal(player, by = player.character) {
     const ch = player.character;
-    const s = R.spellAtLevel(4, 8, by.level || 1);
     const before = ch.hits;
-    ch.hits = Math.max(before, Math.min(this.mostHits(player), before + this.rng.range(s.min, s.max) + R.statBonus(effectiveStats(by).spi)));
+    ch.hits = Math.max(before, Math.min(this.mostHits(player), before + this.mendRoll(by)));
     if (player.fight && ch.hits > 0) player.fight.atZero = false;
     return ch.hits - before;
   }

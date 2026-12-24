@@ -37,7 +37,7 @@ test('the approved topics, in order, each with words to find it by', () => {
   assert.deepEqual(H.TOPICS.map((t) => t.title), [
     'Starting out', 'Looking and moving', 'The map', 'Talking, people and quests', 'Standing', 'Groups and chat', 'Fighting', 'Classes and gods',
     'Using skills and spells', 'Ancestries and languages', 'Stats and raises', 'Death and menhirs', 'Poison', 'Burning', 'Paralysis and slow', 'Healing and resting', 'Darkness and lights',
-    'Gear', 'Money and shops', 'Barter', 'Travel and the regions', 'Dungeons', 'Hiding and sneaking',
+    'Gear', 'Money and shops', 'Barter', 'Travel and the regions', 'Dungeons', 'Bringing somebody home', 'Hiding and sneaking',
   ]);
   for (const t of H.TOPICS) assert.ok(t.words.length >= 2 && t.text.length >= 1, t.id);
 });

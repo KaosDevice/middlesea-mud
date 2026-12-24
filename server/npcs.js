@@ -12,6 +12,7 @@ const S = require('./zone-script');
 const SHOP_TALK = require('./shop-talk');
 const { CLASSES } = require('./class-data');
 const { people: QUEST_PEOPLE } = require('./quest-script');
+const { NAMES: CAPTIVES } = require('./escort');
 
 // Marks a stretch of text that must not be colored (room descriptions).
 const PLAIN_START = '\u0001';
@@ -61,7 +62,7 @@ class Npcs {
     // Longest forms first, so "Captain Tyrus Vorta" wins over "Tyrus".
     // Not before "'s" or "' " ("Hammerfall's Yard", "Ivas' Goods", "the
     // quartermaster's stores"): those name places, not people.
-    const forms = [...new Set(this.all.flatMap((n) => nameForms(n.name)))].sort((a, b) => b.length - a.length);
+    const forms = [...new Set([...this.all.flatMap((n) => nameForms(n.name)), ...CAPTIVES])].sort((a, b) => b.length - a.length);
     // Nor a first name when the rest of a place's name follows ("Taras" in
     // "Taras Icebreak's Powder Shop").
     this.pattern = new RegExp(`(?<![\\w-])((?:[Tt]he )?(?:${forms.map(escape).join('|')}))(?![\\w-])(?!['’](?:s\\b|\\s|$))(?!\\s[A-Z][\\w-]*['’](?:s\\b|\\s|$))`, 'g');

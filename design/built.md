@@ -653,6 +653,17 @@ the end of section 3).
   - **Tests** `test/lighthouse-undead.test.js`; `test/lighthouse.test.js`
     now expects two adventures and picks adventure 1 with its dice.
 
+- **The lighthouse, adventure 2: the cast-outs, and the walk home (23 December 2026)**
+  (`design/lighthouse-cultists-draft.md`, section 9; notes 6.5). "adventure: cast-outs" in
+  `areas/fallen-coast.txt` (between the other two, whose tests roll the lowest and highest).
+  An adventure's new `captive: <room>` line puts one person there to free.
+  - `server/escort.js` (`game.escort`) keeps them, in memory only. Hooks: `lighthouse.start`
+    and `reset`; `game.moveTo` (they walk with you), `leave`, `look`, "free", "stay", "come",
+    "talk"; `combat.monsterAttacks` (whose blow it is); Mend, Guard and Challenge in
+    `skills.js`; `death.dies`; Vorta's news and the journal in `quests.js`. It has its own
+    dice (`captives` in `createServer`), so scripted fights don't shift.
+  - **Tests** `test/lighthouse-cultists.test.js`. `node sim/escort.js` is the walk's model.
+
 - **Unique items** (15 December 2026; `design/sharing-draft.md`, section 2;
   notes 7.9): `unique: yes` on an item in an area file, on all 16 named
   items. One to a character, wherever it is (pack, worn, corpse, trainer,

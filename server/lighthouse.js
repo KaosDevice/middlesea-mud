@@ -153,6 +153,8 @@ class Lighthouse {
     const claim = { adventure, names: new Set(rotten ? [] : names.map((n) => n.toLowerCase())), at: this.combat.now, warned: false, rotten };
     this.claims.set(doorRoomId, claim);
     if (adventure && !rotten) this.spawnAll(doorRoomId, adventure);
+    // Somebody to free and take home (adventure 2, the cast-outs).
+    if (adventure && adventure.captive) this.game.escort.start(doorRoomId, adventure.captive, claim.names);
     return claim;
   }
 
@@ -331,6 +333,7 @@ class Lighthouse {
       if (moved) game.accounts.save(account);
     }
     this.claims.delete(doorRoomId);
+    this.game.escort.reset(doorRoomId, inside);
     for (const p of this.playersInside(doorRoomId)) {
       p.send(SHUDDER);
       game.moveTo(p, null, null, doorRoomId);

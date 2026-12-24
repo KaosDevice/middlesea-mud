@@ -48,7 +48,7 @@ test('every named monster outside the dungeons fits the fight, and gets tougher 
   const { monsters, errors } = loadWorld(AREAS);
   assert.deepEqual(errors, []);
   const named = Object.values(monsters).filter((m) => m.kind === 'named' && !m.lair);
-  assert.equal(named.length, 22);
+  assert.equal(named.length, 24);
   for (const m of named) {
     assert.ok(m.fits, m.id);
     assert.ok(m.shuts, m.id);

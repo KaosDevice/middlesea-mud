@@ -1903,6 +1903,11 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       first is seen by the room ("Ana puts a shoulder to the door, but it
       won't give."); a venom coat goes back on the blade at the first blow
       on an undead foe, so it is off for the rest of that fight.
+    - **Adventure 2, the cast-outs (23 December 2026).** The user: "Commit then work on the
+      next area draft". Claude's draft: `design/lighthouse-cultists-draft.md`. The user's
+      picks: the priest "Alone (Recommended)"; the captives "Names change (Recommended)";
+      the walk "60 Hits (Recommended)"; the reward "Every time (Recommended)". Then: "Build
+      it". Built the same day; Claude's small calls are in the draft's section 9.
     - The user: "Yes, build half B" (4 December 2026). Half B built, not
       committed: the keeper's wail (`wails: every 3 rounds`), the crew
       folding (`dies:`), "look logbook" (`detail:`), the help line (also

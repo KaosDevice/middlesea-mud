@@ -1250,6 +1250,8 @@ class Combat {
   }
 
   monsterAttacks(m, player) {
+    // Somebody you're taking home may be the one it goes for (escort.js).
+    if (this.game.escort && this.game.escort.takesBlow(player, m)) return undefined;
     const ch = player.character;
     const f = player.fight;
     const name = fightName(m, true);

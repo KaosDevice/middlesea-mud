@@ -29,6 +29,7 @@ const { GameMap } = require('./map');
 const { Wander } = require('./wander');
 const { Patrol } = require('./patrol');
 const { Lighthouse } = require('./lighthouse');
+const { Escort } = require('./escort');
 const { Dungeons } = require('./dungeon');
 const { Gm } = require('./gm');
 const { TestCharacters } = require('./test-characters');
@@ -72,7 +73,7 @@ const SHORT_COMMANDS = [
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
   'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight', 'standing',
-  'dodge', 'brace', 'pitch', 'blow', 'listen',
+  'dodge', 'brace', 'pitch', 'blow', 'listen', 'free', 'untie', 'stay', 'come',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -170,6 +171,7 @@ const HELP = [
   'travel <place>: some rooms start a journey to another region (look tells you where you can go). The journey is instant and free. travel on its own lists the places from here.',
   'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands; the tribe lands\' Sledge Camp to the northern sea; the northern sea\'s Sled Landing to the deep ice; the deep ice\'s Tally House to the halls below the engine; the city\'s Dockside, by ship, to the Giant\'s Rampart; the east wall, by pony, to the Empire\'s border; Dockside, by boat and sled, or the Wardens\' Post below the engine, to what\'s behind the Last Door. The beast wastes are walked into: down the east wall on the guards\' rope, or through the old mines\' Beast Tunnel. You can also walk on to the border from their Eastward Lookout.',
   'say rope: at the east wall, have the guards lower you down, or haul you back up.',
+  'free <someone>: undo somebody\'s bonds, once nothing stands in the way. stay, come: tell them to wait, or to walk with you again. (help escort)',
   'search: search wreckage (on the beast wastes\' shore, and on the northern sea) for coins and gear, once an hour in each place.',
   'pitch tent: if you have Aila\'s small tent, make a resting place out in the wilds for ten minutes, once an hour.',
   'blow whistle [camp or windbreak]: if you have Osku\'s whistle, be fetched to a camp from anywhere outdoors on the northern sea or the deep ice, once an hour.',
@@ -203,7 +205,7 @@ class Game {
   constructor({
     accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT,
     rng = makeRng(Date.now() >>> 0), fumbles = makeRng((Date.now() + 1) >>> 0), clock = () => new Date(),
-    wanders = makeRng((Date.now() + 2) >>> 0), tower = makeRng((Date.now() + 3) >>> 0),
+    wanders = makeRng((Date.now() + 2) >>> 0), tower = makeRng((Date.now() + 3) >>> 0), captives = makeRng((Date.now() + 4) >>> 0),
   }) {
     this.accounts = accounts;
     this.rooms = rooms;
@@ -224,6 +226,8 @@ class Game {
     this.patrol = new Patrol(this);
     // The lighthouse's door and claims (design/lighthouse-draft.md), with its own dice.
     this.lighthouse = new Lighthouse(this, tower);
+    // Whoever is freed there, on the walk home (design/lighthouse-cultists-draft.md).
+    this.escort = new Escort(this, captives);
     // Dungeons for one to four players (design/hill-fort-draft.md).
     this.dungeons = new Dungeons(this, tower);
     this.death = new Death(this);
@@ -364,6 +368,7 @@ class Game {
     this.players.delete(key);
     this.save(player);
     this.toRoom(player.character.room, `${player.character.name} fades away.`, player);
+    this.escort.left(player);
     this.groups.gone(player, quit);
   }
 
@@ -380,6 +385,7 @@ class Game {
     this.wander.tick();
     this.patrol.tick();
     this.lighthouse.tick();
+    this.escort.tick(seconds);
     this.dungeons.tick();
     this.ropeTick();
     this.travelGear.tick();
@@ -613,6 +619,8 @@ class Game {
         if (door) return player.send(door);
         const detail = this.lighthouse.lookDetail(player, thing);
         if (detail) return player.send(detail);
+        const captive = this.escort.describe(player, thing);
+        if (captive) return player.send(captive);
         return this.inventory.examine(player, thing);
       }
       case 'say': return this.say(player, rest);
@@ -673,8 +681,12 @@ class Game {
       case 'stand': return this.zone.stand(player);
       case 'talk': {
         const who = rest.replace(/^to\s+/i, '');
-        return this.quests.talk(player, who) || this.shops.talk(player, who) || this.classes.talk(player, who) || this.zone.talk(player, who);
+        return this.escort.talk(player, who) || this.quests.talk(player, who) || this.shops.talk(player, who) || this.classes.talk(player, who) || this.zone.talk(player, who);
       }
+      case 'free':
+      case 'untie': return this.escort.free(player, rest);
+      case 'stay': return this.escort.stay(player, rest);
+      case 'come': return this.escort.come(player, rest);
       case 'accept': return this.quests.accept(player, rest);
       case 'j':
       case 'journal':
@@ -714,6 +726,7 @@ class Game {
         if (!this.canSee(player)) return player.send('It\'s too dark to see anything. You need a light.');
         if (this.lighthouse.lookDoor(player, rest)) return player.send(this.lighthouse.lookDoor(player, rest));
         if (this.lighthouse.lookDetail(player, rest)) return player.send(this.lighthouse.lookDetail(player, rest));
+        if (this.escort.describe(player, rest)) return player.send(this.escort.describe(player, rest));
         return this.inventory.examine(player, rest);
       case 'list':
       case 'trade': return this.shops.list(player, rest);
@@ -913,7 +926,7 @@ class Game {
     if (!this.canSee(player)) {
       const dark = [`It is pitch dark. You can feel your way: exits ${exits.length ? exits.join(', ') : 'none'}.`];
       if (this.combat.monstersIn(player.character.room).length) dark.push('Something moves in the dark.');
-      if (this.inRoom(player.character.room, player).some((p) => !this.unseen(p))) dark.push('You hear someone breathing nearby.');
+      if (this.inRoom(player.character.room, player).some((p) => !this.unseen(p)) || this.escort.here(player.character.room).length) dark.push('You hear someone breathing nearby.');
       dark.push('(You need a light to see here: a lantern or a torch.)');
       return player.send(dark.join('\n'));
     }
@@ -950,6 +963,7 @@ class Game {
     lines.push(...this.quests.describeRoom(player, player.character.room));
     lines.push(...this.standing.describeRoom(player, player.character.room));
     lines.push(...this.travelGear.describeRoom(player.character.room));
+    lines.push(...this.escort.describeRoom(player, player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     if (player.hidden) lines.push('You are hidden.');
     if (this.invisible(player)) lines.push('You are invisible (GM).');
@@ -1022,6 +1036,7 @@ class Game {
     const to = toRoom || this.rooms[from].exits[dir];
     if (leaveMessage && !quiet) this.toRoom(from, leaveMessage, player);
     player.character.room = to;
+    this.escort.moved(player, from, to, dir, quiet);
     player.shopMenu = null; // a shopkeeper's menu closes when you leave
     this.save(player);
     if (quiet) {

@@ -199,6 +199,7 @@
 //     Indented lines.
 //   detail: <room> | <word>, <word>   (something to look at in that room while it runs,
 //     Indented lines.                 "look <word>"; not an item, it can't be taken)
+//   captive: <room>          (somebody to free there, and take home; server/escort.js)
 //   monsters: <room> | 2 of <monster>, <monster> | levels 16-18
 //                            (that many, each picked at random, at most one that
 //                             attacks on sight, each its own level in that range)
@@ -682,6 +683,11 @@ function parseArea(text, file) {
           }
           break;
         }
+        case 'captive':
+          // Somebody to free in that room and take home (server/escort.js).
+          if (!value) err(n, 'A captive needs the room they are in: "captive: lighthouse-cellar".');
+          else adventure.captive = { room: value, line: n };
+          break;
         default: err(n, `Unknown field "${field}:" for an adventure.`);
       }
       return undefined;
@@ -1178,7 +1184,8 @@ function buildWorld(files, startRoom) {
         errors.push({ file, line, msg: `Adventure "${a.id}": ${what} "${x}" isn't a room behind the door of "${a.door}".` });
         return true;
       };
-      const out = { id: a.id, look: a.look.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '), texts: {}, details: [], monsters: [], outside: null, rotten: null };
+      const out = { id: a.id, look: a.look.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '), texts: {}, details: [], monsters: [], outside: null, rotten: null, captive: null };
+      if (a.captive && !bad(a.captive.room, a.captive.line, 'the captive in')) out.captive = full(a.captive.room);
       for (const d of a.details) {
         if (bad(d.room, d.line, 'the detail in')) continue;
         if (!d.lines.length) { errors.push({ file, line: d.line, msg: `Adventure "${a.id}": the detail in "${d.room}" has no indented lines.` }); continue; }

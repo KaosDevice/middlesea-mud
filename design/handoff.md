@@ -23,8 +23,9 @@ packages.
      Drafted, with all questions answered (`design/side-stories-draft.md`, section 12; notes
      7.35). All six are built: The Good Tent (42), The Trial Run (52), The Good Plates (62),
      Half the Water (72), The Smith's Hammer (82) and What the Carter Said (92). The user
-     hasn't said yet how they play. Next is the lighthouse: its cultists, then its slimes,
-     both agreed but not drafted.
+     hasn't said yet how they play. The lighthouse's cultists, with
+     somebody to walk home, are built too (`design/lighthouse-cultists-draft.md`, section 9).
+     Next are its slimes, agreed but not drafted.
   3. **The user plays the four boss moves** with test characters and says whether 8 seconds
      and the warnings feel right. The other dungeon bosses' moves wait for that.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
@@ -510,12 +511,12 @@ there too.
   `fallen-coast.txt` (13 rooms southwest of the Serpent Stones, levels
   about 10 to 18, with the broken lighthouse; scaled ones wandering the
   shore and two patrols on the cliff top; the lighthouse's door at level
-  16, with adventure 1 and adventure 3 behind it),
+  16, with adventures 1, 2 and 3 behind it),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,141
-  tests in 108 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,155
+  tests in 110 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
