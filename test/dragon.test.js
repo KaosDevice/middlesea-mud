@@ -91,8 +91,8 @@ test('ten can go in together, and not eleven; she is made to fit', () => {
   team[10].ch.room = P('green-road');
   team[0].say('enter');
   assert.ok(team.slice(0, 10).every((p) => p.ch.room === P('ice-stair')));
-  assert.equal(w.kethis().maxHits, Math.round(1248 * 15.76));
-  const PCT = [63, 182, 283, 485, 628, 850, 1013, 1262, 1384, 1576];
+  assert.equal(w.kethis().maxHits, Math.round(1248 * 16.55));
+  const PCT = [63, 182, 283, 485, 628, 876, 1043, 1300, 1426, 1655];
   const { fits } = w.game.combat.templates[P('kethis')];
   assert.deepEqual(fits.hits, PCT);
   assert.equal(fits.damage.length, 10);

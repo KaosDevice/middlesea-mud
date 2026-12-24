@@ -235,7 +235,7 @@ test('Skyfall: spoiled, it\'s still used up; with Quicken it lands at once', () 
   assert.ok(m.hits < 2000);
 });
 
-test('Judgment: can\'t miss, double damage, and the foe loses its next attack; once a fight', () => {
+test('Judgment: can\'t miss, half as much damage again, and the foe loses its next attack; once a fight', () => {
   const w = world(['Ana', 'holy warrior', ['judgment'], { god: 'praxas', equipment: { main: { t: 'gear/t95-sword' } } }]);
   const [a] = w.people;
   const m = w.foe({ attack: 900, min: 10, max: 10 });
@@ -249,7 +249,7 @@ test('Judgment: can\'t miss, double damage, and the foe loses its next attack; o
   w.say(a, 'cast judgment');
   const said = round(w, a);
   assert.match(said, /\(Judgment\).*reels from the judgment.*still reeling/s);
-  assert.equal(was - m.hits, 2 * usual);
+  assert.equal(was - m.hits, 1.5 * usual);
   assert.equal(a.ch.hits, a.max);
   assert.equal(a.ch.power, 45);
   assert.match(round(w, a), /You miss.*rat \w+ you/s);

@@ -226,7 +226,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 
 | Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Kethis | `north-pass/kethis` | 100 | named | 1248 | 76-118 | 108 / 107 | gives up instead of dying (no corpse, no loot), weak to fire, resists frost | The High Shelf, once a visit; for 1/2/3/4 players: Hits 63%/182%/283%/485%/628%/850%/1013%/1262%/1384%/1576%, damage 105%/95%/100%/105%/110%/115%/120%/125%/130%/135% (coins and experience follow its Hits) | none | none | 5000 | - |
+| Kethis | `north-pass/kethis` | 100 | named | 1248 | 76-118 | 108 / 107 | gives up instead of dying (no corpse, no loot), weak to fire, resists frost | The High Shelf, once a visit; for 1/2/3/4 players: Hits 63%/182%/283%/485%/628%/876%/1043%/1300%/1426%/1655%, damage 105%/95%/100%/105%/110%/115%/120%/125%/130%/135% (coins and experience follow its Hits) | none | none | 5000 | - |
 
 ## The northern sea (`areas/northern-sea.txt`)
 

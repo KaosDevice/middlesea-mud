@@ -1091,7 +1091,9 @@ class Skills {
       roll += sm.whole + (sm.chance > 0 && this.rng.pct(sm.chance) ? 1 : 0);
     }
     const focus = (ch.skills || []).includes('arcane-focus') ? R.ARCANE_FOCUS : 1;
-    const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult) - this.combat.armourOf(m));
+    // A mage's spells do less to a monster above them, past level 50.
+    const gap = ch.className === 'mage' ? R.spellGapLeft(m.level, ch.level) : 1;
+    const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult * gap) - this.combat.armourOf(m));
     if (el === 'fire' && this.game.slimes) this.game.slimes.seared(m);
     m.hits -= dmg;
     this.combat.sharing.hurt(m, player, dmg);

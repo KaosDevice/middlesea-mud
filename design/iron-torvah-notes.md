@@ -3663,3 +3663,22 @@ it's over. Settled by the user before that:
 - **Known gap:** abandoning a story and taking it again forgets the 10 minutes, though it
   means going back to the giver and starting over.
 - **Not measured:** groups, and real players.
+
+### 7.40 Class balance at the top (24 December 2026), built
+
+- **The user's picks:** "Class balance at the top (Recommended)", then "2.1% less a level
+  (Recommended)", "+6 Attack, trim Judgment (Recommended)", "Up to +8 damage (Recommended)"
+  and "Build it (Recommended)". The numbers and the reasons are in
+  `design/top-balance-draft.md`.
+- **Mages:** spells never miss, so past level 50 they do less to a monster above you: 0.4% a
+  level at 60, up to 2.1% at 100. Skyfall is unchanged.
+- **Holy warriors:** +6 Attack, growing in from 80 to 90. Judgment does half as much again,
+  not double.
+- **Scouts:** Steady hand does up to 8 more, growing in from 70 to 100.
+- **Kethis** has 3 to 5% more Hits for six to ten players.
+- **Kethis against five players** is won 58% of the time (target 48). The user: "Leave five
+  alone".
+- **Seen, not changed:** priests win 80 to 95% alone against five of the top bosses, where
+  the others win 0 to 46%.
+- **Not measured:** real players, Ilomadar's and Krakatal's holy warriors, plain shop gear,
+  and groups of ordinary monsters.

@@ -77,3 +77,39 @@ test('holy warriors: +1 Hit a level and +1 weapon damage every 5 levels, from 40
   assert.deepEqual(levels.map((L) => R.holyWeaponDamage('holy warrior', L)), [2, 2, 3, 6, 10, 10, 10]);
   assert.deepEqual([R.classExtraHits('priest', 100), R.holyWeaponDamage('priest', 100)], [8, 2]);
 });
+
+// The user's picks, 24 December 2026 (design/top-balance-draft.md).
+test('a mage\'s spells do less to monsters above them, past level 50', () => {
+  const cut = (L, up) => Math.round(1000 * (1 - R.spellGapLeft(L + up, L))) / 10;
+  assert.deepEqual([50, 60, 70, 80, 90, 100].map((L) => cut(L, 5)), [0, 2.1, 4.2, 6.3, 8.4, 10.5]);
+  assert.deepEqual([cut(100, 3), cut(100, 0), cut(100, -9), cut(20, 5)], [6.3, 0, 0, 0]);
+  assert.equal(R.spellGapLeft(400, 100), 0, 'never below nothing');
+});
+
+test('the spell cut is the mage\'s alone, and reaches the damage', () => {
+  const m = made();
+  const hurt = (className, up) => {
+    Object.assign(m.ch, { className, level: 100, skills: [] });
+    const foe = { name: 'a post', level: 100 + up, hits: 1e6, maxHits: 1e6, armourRed: 0, flags: [], weak: [], resists: [], effects: {} };
+    m.game.combat.rng = { pct: () => false, range: (lo, hi) => hi };
+    m.game.skills.spellDamage({ character: m.ch, send: () => {}, effects: {} }, foe, 100, 100, null, 'test', 10);
+    return 1e6 - foe.hits;
+  };
+  assert.ok(Math.abs(hurt('mage', 5) / hurt('mage', 0) - 0.895) < 0.002);
+  assert.equal(hurt('mage', -5), hurt('mage', 0));
+  assert.equal(hurt('priest', 5), hurt('priest', 0));
+});
+
+test('holy warriors: +6 Attack growing in from 80 to 90; nobody else', () => {
+  assert.deepEqual([15, 80, 85, 90, 100].map((L) => R.classAttack('holy warrior', L)), [0, 0, 3, 6, 6]);
+  for (const cls of ['warrior', 'priest', 'rogue', 'scout', 'mage', undefined]) assert.equal(R.classAttack(cls, 100), 0);
+  const m = made();
+  Object.assign(m.ch, { className: 'warrior', level: 95 });
+  const plain = m.game.combat.attackValue(m.ch);
+  m.ch.className = 'holy warrior';
+  assert.equal(m.game.combat.attackValue(m.ch), plain + 6);
+});
+
+test('Judgment does half as much damage again', () => {
+  assert.equal(R.JUDGMENT.mult, 1.5);
+});

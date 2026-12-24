@@ -1031,3 +1031,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   as `quests.active[id].shut`. It has its own dice, `luck` in `createServer`: a test that
   passes `rng` always succeeds unless it passes `luck` too, and a test with neither should
   pass `ALWAYS` (`server/rng.js`). Tests in `test/quest-risk.test.js`.
+- **Class balance at the top (24 December 2026)** (`design/top-balance-draft.md`, notes
+  7.40): `spellGapLeft`, `classAttack`, `steadyHand` and `JUDGMENT` in
+  `server/combat-rules.js`, used in `spellDamage` (`server/skills.js`) and `attackValue`
+  (`server/combat.js`). Kethis's Hits for six or more in `areas/north-pass.txt`. Tests in
+  `test/class-balance.test.js`.

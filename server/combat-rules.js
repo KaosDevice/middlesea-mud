@@ -106,6 +106,19 @@ const levelGapPct = (yourLevel) => LEVEL_GAP_PCT + LEVEL_GAP_GROWS.by * Math.max
 function levelGap(monsterLevel, yourLevel) {
   return Math.round(levelGapPct(yourLevel) * Math.max(0, (monsterLevel || 1) - (yourLevel || 1)));
 }
+// Spells never miss, so a mage's do less to a monster above you instead: 0.35 of
+// what the gap has grown by past 50, which is 2.1% a level at 100 (the user's
+// pick, 24 December 2026, design/top-balance-draft.md). Returns what's left, 0 to 1.
+const SPELL_GAP_SHARE = 0.35;
+function spellGapLeft(monsterLevel, yourLevel) {
+  const above = Math.max(0, (monsterLevel || 1) - (yourLevel || 1));
+  return Math.max(0, 1 - (SPELL_GAP_SHARE * (levelGapPct(yourLevel) - LEVEL_GAP_PCT) * above) / 100);
+}
+// How far a change that grows in between two levels has come, in whole points.
+const growsIn = (level, from, to, most) => Math.round(most * Math.min(1, Math.max(0, ((level || 1) - from) / (to - from))));
+// Holy warriors missed the most: +6 Attack, growing in from 80 to 90 (the
+// user's pick, 24 December 2026, design/top-balance-draft.md).
+const classAttack = (className, level) => (className === 'holy warrior' ? growsIn(level, 80, 90, 6) : 0);
 // Extra Hits by class (design/rogue-hits-draft.md, priest-fix-draft.md,
 // holy-warrior-fix-draft.md): rogues get your level up to 15, then 3/4 less
 // a level, none from 35; priests +8 and holy warriors +6, growing in by 15.
@@ -300,8 +313,10 @@ const ARCANE_FOCUS = 1.15;
 // The level 55 skills (design/deep-ice-draft.md, section 8).
 // Second wind: once a fight, this share of your Hits back.
 const SECOND_WIND = 0.25;
-// Steady hand: ranged attacks do 3 more, and 1 more every 10 levels after 55.
-const steadyHand = (level) => 3 + Math.max(0, Math.floor(((level || 1) - 55) / 10));
+// Steady hand: ranged attacks do 3 more, 1 more every 10 levels after 55, and up
+// to 8 more again from 70 to 100 (the user's pick, 24 December 2026,
+// design/top-balance-draft.md).
+const steadyHand = (level) => 3 + Math.max(0, Math.floor(((level || 1) - 55) / 10)) + growsIn(level, 70, 100, 8);
 // Chain lightning: the share of its damage that reaches up to two others.
 const CHAIN = { share: 0.5, others: 2 };
 // The gods' second gifts. Bear the wound: the most it takes off a friend
@@ -359,8 +374,9 @@ const LAST_STAND = { rounds: 3 };
 // Finishing blow: this many times the damage to a foe under this share of its Hits.
 const FINISHING = { mult: 2, under: 0.25 };
 // Judgment (once a fight): the next blow can't miss, does this many times its
-// damage and costs the foe its next attack.
-const JUDGMENT = { mult: 2 };
+// damage and costs the foe its next attack. It did double until 24 December
+// 2026, when holy warriors got more Attack (design/top-balance-draft.md).
+const JUDGMENT = { mult: 1.5 };
 // A "huge" monster (the group fights): twice the Hits, and twice the pay.
 const HUGE = 2;
 
@@ -377,7 +393,7 @@ module.exports = {
   clamp, statBonus, hitChance, critChance, willChance, spoilChance,
   CRIT_MISS_PCT, FUMBLE_PCT, MISFIRE_PCT, MONSTER_CRIT_PCT, SELF_INJURY, VENOM, NUMBING, CURE_FEE_BITS, BURNING, burnMax, PARALYSIS, SLOW, PLAYER_VENOM, monsterSave, HASTE, HOLD,
   MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT, THUNDERCLAP_MULT,
-  UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGapPct, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
+  UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGapPct, levelGap, spellGapLeft, classAttack, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
   fleeChance, questWayChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, restSpeed, LEVEL_CAP, coinsFor,

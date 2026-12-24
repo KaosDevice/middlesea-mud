@@ -123,7 +123,7 @@ module.exports = [
     title: 'Fighting',
     words: ['fight', 'combat', 'kill', 'flee', 'share', 'sharing', 'dodge', 'brace'],
     text: [
-      '"consider <monster>" (or "con") tells you how dangerous it is. A monster above your level is harder to hit, and hits you more often; past level 50, each level it is above you counts for more. "kill <monster>" (or "k") starts a fight. After that you attack every round on your own; you can add moves and spells as you go (see Classes and gods).',
+      '"consider <monster>" (or "con") tells you how dangerous it is. A monster above your level is harder to hit, and hits you more often; past level 50, each level it is above you counts for more, and a mage\'s spells do a little less to it. "kill <monster>" (or "k") starts a fight. After that you attack every round on your own; you can add moves and spells as you go (see Classes and gods).',
       'The Foes box under your map shows who you\'re fighting, how hurt each one looks, how far away it is and who it\'s attacking. Click one to turn on it. Each has a number, so you can also type "kill 2" or "bash 2". "fight" prints the same list.',
       'The skill buttons sit above the exits, each with its cost. A grey one won\'t work just now: hold the mouse over it to see why. A lit one is ready for your next turn, or still working. If you can heal or help others, the Help row picks which of your group it\'s for. "Drink" drinks a healing draught, which costs you your attack that round.',
       'Fights have three distances: far, close and melee. Hand weapons work in melee; bows and guns reach further. Guns hit hard but fire every other round, and need shot and powder.',

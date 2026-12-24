@@ -931,7 +931,7 @@ class Combat {
   }
 
   attackValue(ch) {
-    return effectiveStats(ch).dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2);
+    return effectiveStats(ch).dex + this.weaponSkill(ch) + Math.floor((ch.level || 1) / 2) + R.classAttack(ch.className, ch.level);
   }
 
   // Defence: Dexterity, weapon skill, half your level and a shield;

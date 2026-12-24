@@ -139,7 +139,7 @@ test('Vanish with Haste: striking on the second turn gives you away', () => {
 });
 
 test('Steady hand: +3 with a bow at 55, +4 at 65, nothing with a sword', () => {
-  assert.deepEqual([55, 64, 65, 95].map(R.steadyHand), [3, 3, 4, 7]);
+  assert.deepEqual([55, 64, 65, 70, 85, 95, 100].map(R.steadyHand), [3, 3, 4, 4, 10, 14, 15]);
   const took = (skills, place) => {
     const w = world(['Ana', 'scout', skills, { equipment: { main: { t: 'gear/t55-sword' }, ranged: { t: 'gear/t55-bow' } } }]);
     const [a] = w.people;

@@ -36,10 +36,12 @@ packages.
      and the warnings feel right. The other dungeon bosses' moves wait for that.
   **Claude's review (24 December 2026, notes 7.38)** suggested five improvements and two
   removals. The two removals and two improvements are built, the second being risk in the
-  quests' sneak, pray, read and talk (`design/quest-risk-draft.md`, notes 7.39). Not picked
-  yet: playing what's built, movement keys, and the class balance at the top.
+  quests' sneak, pray, read and talk (`design/quest-risk-draft.md`, notes 7.39). The
+  class balance at the top is built too (`design/top-balance-draft.md`, notes 7.40).
+  Kethis is easier for five players (58%, target 48), and stays so ("Leave five alone"). Not picked
+  yet: playing what's built, and movement keys.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
-  A Drive backup was made and checked on 23 December, at commit `20d87a5`.
+  A Drive backup was made and checked on 24 December, at commit `148f83e`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
   step, the near tundra (10-15), darkness with the old mines (15-25), the
   tribe lands (20-30, with barter) and the beast wastes (30-40, with war
@@ -240,6 +242,7 @@ there too.
 - High-level balance: the level gap past 50, Arcane focus, Skyfall, holy warriors (`test/class-balance.test.js`)
 - A lighter page, and faults kept apart (`test/status-changes.test.js`, `test/tick-safety.test.js`)
 - Risk in the quests' other ways (`test/quest-risk.test.js`)
+- Class balance at the top, levels 70 to 100 (`test/class-balance.test.js`)
 
 ## Known gaps and open items
 
@@ -527,7 +530,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,206
+- `test/`: one file per step or piece (named in its index line above), 1,210
   tests in 115 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
