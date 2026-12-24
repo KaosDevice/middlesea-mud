@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-239 monsters in 20 areas.
+241 monsters in 20 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -72,6 +72,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a boar-headed shield-breaker | `border/shield-breaker` | 78 | ordinary | 328 | 40-62 | 86 / 85 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to fire, fights with a weapon | The Killing Ground x2 war band (room level 87) | none | 7 silver moons, 8 copper bits to 2 gold towers, 3 silver moons, 4 copper bits | 780 | - |
 | a crocodile-headed butcher | `border/butcher` | 80 | ordinary | 336 | 41-64 | 88 / 87 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to frost, fights with a weapon | The Larder x2 war band (room level 89) | none | 8 silver moons to 2 gold towers, 4 silver moons | 800 | - |
 | a paddy heron | `border/paddy-heron` | 82 | ordinary | 344 | 42-65 | 90 / 89 | animal (no coins), weak to lightning | The Drowned Paddies | none | none | 820 | Off My Rice |
+| a boar-headed shield-maker | `border/shield-maker` | 82 | ordinary | 344 | 42-65 | 90 / 89 | waits to be attacked, weak to fire, fights with a weapon | The Forge Yard | none | 8 silver moons, 2 copper bits to 2 gold towers, 4 silver moons, 6 copper bits | 820 | The Smith's Hammer |
 | a siege-beast | `border/siege-beast` | 82 | tough | 688 | 52-81 | 90 / 89 | animal (no coins), weak to lightning | The Siege Yard | none | none | 1640 | Two Tents |
 | Ozh-Rin Two-Tongues | `border/ozrek` | 83 | named | 1044 | 63-99 | 91 / 90 | waits to be attacked, weak to fire, fights with a weapon, fits the fight: with 1/2/3/4 players, Hits 61%/66%/135%/299% and damage 100%/140%/140%/140% of what's shown (coins and experience don't change) | The Ground Between | Ozh-Rin's second tongue 50% | 4 gold towers, 1 silver moon, 5 copper bits to 12 gold towers, 4 silver moons, 5 copper bits | 4150 | Two Tents |
 | a shrine-sitter | `border/shrine-sitter` | 83 | ordinary | 348 | 42-66 | 91 / 90 | waits to be attacked | The Shrine Grove | none | 8 silver moons, 3 copper bits to 2 gold towers, 4 silver moons, 9 copper bits | 830 | - |
@@ -182,6 +183,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a growling bear | `last-door/growling-bear` | 88 | tough | 736 | 56-87 | 96 / 95 | animal (no coins), weak to fire | The Bear Wood | none | none | 1760 | - |
 | a cult warden | `last-door/cult-warden` | 90 | ordinary | 376 | 46-71 | 98 / 97 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), weak to frost, fights with a weapon | The Guest Hall x2 war band (room level 99) | none | 9 silver moons to 2 gold towers, 7 silver moons | 900 | Everybody Home |
 | Hessik the Steward | `last-door/hessik` | 90 | named | 1128 | 69-106 | 98 / 97 | waits to be attacked, weak to frost, fights with a weapon, fits the fight: with 1/2/3/4 players, Hits 70%/77%/152%/324% and damage 100%/140%/140%/140% of what's shown (coins and experience don't change) | The Steward's House | the steward's staff 50% | 4 gold towers, 5 silver moons to 13 gold towers, 5 silver moons | 4500 | Everybody Home |
+| a copied horse | `last-door/copied-horse` | 92 | ordinary | 384 | 47-73 | 100 / 99 | animal (no coins) | The Turning Place | none | none | 920 | What the Carter Said |
 | a herring gull | `last-door/herring-gull` | 92 | tough | 768 | 58-91 | 100 / 99 | animal (no coins), weak to fire | The Herring Girl | none | none | 1840 | Everybody Home |
 | a wrong wolf | `last-door/wrong-wolf` | 92 | ordinary | 384 | 47-73 | 100 / 99 | animal (no coins), weak to fire | The Quiet Fields | none | none | 920 | Wrong Wolves |
 | a copied foreman | `last-door/copied-foreman` | 93 | ordinary | 388 | 47-73 | 101 / 100 | waits to be attacked, weak to lightning, fights with a weapon | The Mine Mouth | none | 9 silver moons, 3 copper bits to 2 gold towers, 7 silver moons, 9 copper bits | 930 | The Night Shift |
@@ -399,6 +401,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a boar-headed shield-breaker** (`border/shield-breaker`): A beastman with a boar's head and a hammer made from a fence post. He's come to see whether the coats bleed.
 - **a crocodile-headed butcher** (`border/butcher`): A wide beastman with a crocodile's head and a leather apron. It has labels.
 - **a paddy heron** (`border/paddy-heron`): A gray heron twice your height, standing on one leg. It has learned that soldiers fall over in mud.
+- **a boar-headed shield-maker** (`border/shield-maker`): A beastman with a boar's head and a mouthful of nails. He holds each door up against his arm to see how it hangs, and he's quite particular.
 - **a siege-beast** (`border/siege-beast`): Something between an ox and a hill, with a tower strapped to its back. Nobody has fed it. It's started on the tower.
 - **Ozh-Rin Two-Tongues** (`border/ozrek`): A weasel-headed beastman on a stool, in half of one general's coat and half of another's. He carries every message between the two camps, and improves them.
 - **a shrine-sitter** (`border/shrine-sitter`): A small demon in a stone house meant for a small god. It has put its feet up. It has been getting the god's rice. "Ozh," it tells you, with its mouth full. That's Abyssal for "mine."
@@ -479,6 +482,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a growling bear** (`last-door/growling-bear`): A great brown heap that growls all the time, breathing in and breathing out. It has claws. People do mention the claws.
 - **a cult warden** (`last-door/cult-warden`): A Serpent in a clean gray robe, with a club. It calls the prisoners "guests" and looks at the beds, not at them.
 - **Hessik the Steward** (`last-door/hessik`): A sleek old Serpent in a good wool coat that belonged to a sailor. He has had a long and comfortable life, and he plans to go on having it.
+- **a copied horse** (`last-door/copied-horse`): Four hooves, a jingling harness and a great deal of breath. Somebody has listened to a horse very carefully. There's a kind of gray shape holding it all together, and it leans into the collar as if there were a cart.
 - **a herring gull** (`last-door/herring-gull`): A gull the size of a rowboat, with a voice to match. It wants your lunch. They always sounded as if they were bigger.
 - **a wrong wolf** (`last-door/wrong-wolf`): The howl is right. The rest is a guess. It's the size of a cow, and it has hooves.
 - **a copied foreman** (`last-door/copied-foreman`): A stout figure with a hard hat and a mouth. It shouts the things foremen shout, whether or not anybody is working.

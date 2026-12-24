@@ -3531,7 +3531,7 @@ it's over. Settled by the user before that:
 - **Kethis** came out too hard for five or more players. The user: "Lower his Hits". Down
   1 to 4% for those groups, and back on target (section 8 of the draft).
 
-### 7.35 Side stories past level 40 (23 December 2026), the first four built
+### 7.35 Side stories past level 40 (23 December 2026), all six built
 
 - Claude suggested this, as one of three things to do next: "short side stories with an
   unusual item at the end".
@@ -3574,3 +3574,16 @@ it's over. Settled by the user before that:
   - The New Pond is west of the High Terraces, and Orvar's house is beside it.
   - The Cold Kitchens' description now mentions a low door and the sound of scrubbing.
   - Dorotka and Signe have a line for someone the city or the giants trust, and one for a friend.
+- **"Build the last two side stories":** The Smith's Hammer (82) and What the Carter Said (92)
+  are built with the draft's words. Small choices Claude made while building, for the user to change:
+  - The arm guard stops ordinary blows only, which is what was measured: not a boss's big move,
+    a dragon's breath, venom or fire. It's hammered straight as soon as the fight ends.
+  - The bell works for any class with a bow or a loaded gun. The user: "equipped", so one in
+    your pack doesn't count. Only scouts were measured.
+  - Sumi says where Hanjo goes in the mornings before she offers the work, so that players know
+    where to look for him. He waits at the Way-House until you've talked to her.
+  - "follow the sound" works on the West Road, and does the same as "sneak".
+  - The copied horse counts as an animal, like the wrong wolf.
+  - The Shrine Grove and the Quiet Fields now mention what can be heard next door.
+  - The numbers as built are in the draft's section 13. Told that the arm guard now helps more
+    on bosses than the draft said, the user: "yeah it's good."

@@ -771,6 +771,10 @@ class Combat {
           continue;
         }
         const next = Math.max(0, band - m.speed);
+        if (next === 0 && this.game.fightGear && this.game.fightGear.turnsRound(player, fightName(m))) { // the mare's bell
+          f.foes.set(m, 1);
+          continue;
+        }
         f.foes.set(m, next);
         player.send(next === 0 ? `${fightName(m, true)} closes to melee with you.` : `${fightName(m, true)} closes in.`);
         if (next === 0 && this.game.skills) this.game.skills.springSnare(player, m);
@@ -1280,6 +1284,7 @@ class Combat {
     if (this.game.skills) dmg = this.game.skills.guarded(player, dmg); // a holy warrior's Guard
     if (f.ward && this.game.skills) dmg = this.game.skills.soaks(player, dmg, name); // a mage's Ward
     if (dmg <= 0) return undefined; // all of it soaked
+    if (this.game.fightGear && this.game.fightGear.takesBlow(player, dmg, name)) return undefined; // Sumi's arm guard
     if (f.reloadingNow) f.reloadSpoiled = true; // any hit spoils a reload
     const max = pools(ch).hits;
     if (this.game.skills) this.game.skills.maybeSpoil(player); // a hit may spoil a spell

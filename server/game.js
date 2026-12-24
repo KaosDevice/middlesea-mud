@@ -36,6 +36,7 @@ const { BossMoves } = require('./boss-moves');
 const { Giving } = require('./giving');
 const { Groups, clean } = require('./groups');
 const { FightPanel } = require('./fight-panel');
+const { FightGear } = require('./fight-gear');
 const { TravelGear } = require('./travel-gear');
 const { YARD } = require('./zone-script');
 
@@ -252,6 +253,7 @@ class Game {
     this.gmScreen = new Gm(this, accounts.store, clock);
     this.testCharacters = new TestCharacters(this); // design/test-characters-draft.md
     this.bossMoves = new BossMoves(this); // design/boss-moves-draft.md
+    this.fightGear = new FightGear(this); // Sumi's arm guard and the mare's bell (design/side-stories-draft.md)
     this.travelGear = new TravelGear(this); // Aila's tent, Osku's whistle and Tessik's glass (design/side-stories-draft.md)
   }
 
@@ -381,6 +383,7 @@ class Game {
     this.dungeons.tick();
     this.ropeTick();
     this.travelGear.tick();
+    this.fightGear.tick();
     this.inventory.tick();
     // Items lying in rooms ("floor:") come back when areas refill.
     this.sinceRestock += seconds;
@@ -678,7 +681,7 @@ class Game {
       case 'quests': return this.quests.journal(player);
       case 'abandon': return this.quests.abandon(player, rest);
       // A mentor in the grey zone; one of your group outside it.
-      case 'follow': return this.groups.inZone(player) ? this.zone.follow(player, rest) : this.groups.follow(player, rest);
+      case 'follow': return this.quests.follow(player, rest) || (this.groups.inZone(player) ? this.zone.follow(player, rest) : this.groups.follow(player, rest));
       case 'hide': return this.stealth.hide(player);
       case 'sneak': {
         // "sneak <direction>" moves hidden; a plain "sneak" solves grey-zone

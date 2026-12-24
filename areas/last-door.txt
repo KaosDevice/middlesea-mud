@@ -6,8 +6,8 @@
 # goes home. The room called the Last Door, below the engine, stays shut.
 # The Doorway is the campsite; the Root is the menhir, three rooms away, and
 # nothing lives there. Nothing that attacks on sight is in, or next to,
-# either of them. Pairs are 9 levels below the room, threes 14 below. 20 of
-# the 25 rooms can be reached without meeting a band.
+# either of them. Pairs are 9 levels below the room, threes 14 below. 21 of
+# the 26 rooms can be reached without meeting a band.
 # The copy only has what makes a noise: no heat, no cold, no smells.
 
 area: last-door
@@ -39,12 +39,25 @@ room: quiet-fields
 name: The Quiet Fields
 light: dim
 terrain: wild
-exits: east=bear-wood, south=doorway
+exits: north=turning-place, east=bear-wood, south=doorway
+questdone: what-the-carter-said | Now and then a cart goes by you to the north, by the sound of it. | It's a good deal quieter to the north than it was.
 description:
   White fields run off into the dark on both sides of a row of lamps. The
   snow crunches when you step on it, and it isn't cold. There are no
   tracks in it, because tracks don't make a noise. Yours fill in behind
-  you.
+  you. Now and then a cart goes by you to the north, by the sound of it.
+
+# What the Carter Said (design/side-stories-draft.md).
+room: turning-place
+name: The Turning Place
+light: dim
+terrain: wild
+exits: south=quiet-fields
+questdone: what-the-carter-said | You can hear wheels bumping along in them. | You can't hear any wheels.
+description:
+  The lamps stop a little way short of here. This is the only part of the
+  fields with a mark on it: cart ruts, worn deep, because ruts do make a
+  noise. You can hear wheels bumping along in them.
 
 room: bear-wood
 name: The Bear Wood
@@ -73,6 +86,7 @@ name: The West Road
 light: normal
 terrain: wild
 exits: north=bear-wood, east=west-gate, south=snowfield, west=doorway
+questdone: what-the-carter-said | You can hear a cart on it, wheels and harness and a man talking to his horse. The sound goes right past you. There isn't a cart. | Nothing goes along it, and there's nobody to be heard but you.
 description:
   A road with cart ruts in it runs east to a city wall. You can hear a
   cart on it, wheels and harness and a man talking to his horse. The sound
@@ -308,6 +322,18 @@ spawn: quiet-fields
 description:
   The howl is right. The rest is a guess. It's the size of a cow, and it
   has hooves.
+
+# It only fights if you do (What the Carter Said).
+monster: copied-horse
+name: a copied horse
+level: 92
+flags: animal
+keywords: horse, copied, mare
+spawn: turning-place
+description:
+  Four hooves, a jingling harness and a great deal of breath. Somebody has
+  listened to a horse very carefully. There's a kind of gray shape holding
+  it all together, and it leans into the collar as if there were a cart.
 
 monster: growling-bear
 name: a growling bear
@@ -603,3 +629,22 @@ keywords: ring, skipper
 description:
   A plain iron ring, worn thin at the back where he turns it with his
   thumb. A herring is scratched on the inside.
+
+# Vilem's thanks for "What the Carter Said" (design/side-stories-draft.md).
+# What it does in a fight is in server/fight-gear.js.
+item: mares-bell
+name: the mare's bell
+kind: armour
+slot: trinket
+armour: 0
+level: 90
+quality: rare
+unique: yes
+bonus: hea +8
+value: 45 towers
+keywords: bell, mare
+description:
+  A round brass harness bell. When you shake it, it sounds as if it's on
+  the other side of the room. While you have a bow or a loaded gun
+  equipped, it turns one foe round for you each fight: the first to reach
+  you has to close in again.

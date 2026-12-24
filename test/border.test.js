@@ -57,10 +57,10 @@ function reach(rooms, from, avoid = []) {
   return dist;
 }
 
-test('the map: 25 rooms, every way has a way back, and the approved links', () => {
+test('the map: 26 rooms (one for The Smith\'s Hammer), every way has a way back, and the approved links', () => {
   const { rooms } = world().game;
   const ids = Object.keys(rooms).filter((id) => id.startsWith('border/'));
-  assert.equal(ids.length, 25);
+  assert.equal(ids.length, 26);
   const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
   const links = new Set();
   for (const id of ids) {
@@ -69,7 +69,7 @@ test('the map: 25 rooms, every way has a way back, and the approved links', () =
       links.add([id, to].map((x) => x.replace('border/', '')).sort().join(' '));
     }
   }
-  const want = ['granary way-house', 'granary shrine-grove', 'grass-sea way-house', 'granary milestones', 'burnt-village shrine-grove', 'grass-sea milestones',
+  const want = ['granary way-house', 'granary shrine-grove', 'forge-yard shrine-grove', 'grass-sea way-house', 'granary milestones', 'burnt-village shrine-grove', 'grass-sea milestones',
     'burnt-village milestones', 'drowned-paddies milestones', 'burnt-village leaning-stone', 'drowned-paddies leaning-stone', 'beast-wastes/eastward-lookout grass-sea',
     'ninth-fire shrine-grove', 'burnt-village wall-road', 'copying-room pony-lines', 'pantry-door pony-lines', 'copying-room ninth-fire', 'pony-lines wall-road',
     'pantry-door tenth-fire', 'ninth-fire wall-road', 'tenth-fire wall-road', 'killing-ground ninth-fire', 'powder-house wall-road', 'eleventh-fire tenth-fire',
@@ -85,7 +85,9 @@ test('the map draws every path on one floor straight', () => {
   const STEP = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
   for (const [id, [x, y, z]] of Object.entries(pos)) {
     for (const [dir, to] of Object.entries(rooms[id].exits)) {
-      if (STEP[dir] && pos[to]) assert.deepEqual(pos[to], [x + STEP[dir][0], y + STEP[dir][1], z], `${id} ${dir}`);
+      // Straight, though not always one step: the Forge Yard would land on the
+      // Siege Yard, so the map widens there (server/map.js).
+      if (STEP[dir] && pos[to]) assert.deepEqual([Math.sign(pos[to][0] - x), Math.sign(pos[to][1] - y), pos[to][2]], [...STEP[dir], z], `${id} ${dir}`);
     }
   }
 });
@@ -105,7 +107,7 @@ test('getting there: "travel border" from the east wall, at any level, "travel w
   assert.match(f.say('west'), /The Eastward Lookout/);
 });
 
-test('campsite and menhir four rooms apart; no attackers in or next to the safe rooms; 20 rooms without a band', () => {
+test('campsite and menhir four rooms apart; no attackers in or next to the safe rooms; 21 rooms without a band', () => {
   const w = world();
   const { rooms } = w.game;
   assert.equal(rooms[P('way-house')].rest, 'campsite');
@@ -113,29 +115,30 @@ test('campsite and menhir four rooms apart; no attackers in or next to the safe 
   assert.equal(w.combat.monstersIn(P('leaning-stone')).length, 0);
   const dist = reach(rooms, P('way-house'));
   assert.equal(dist[P('leaning-stone')], 4);
-  assert.equal(Object.keys(dist).length, 25, 'every room can be walked to');
+  assert.equal(Object.keys(dist).length, 26, 'every room can be walked to');
   for (const room of [P('way-house'), P('grass-sea')]) {
     for (const r of [room, ...Object.values(rooms[room].exits)]) assert.ok(!w.combat.monstersIn(r).some((m) => m.flags.includes('aggressive')), r);
   }
   const bands = [...new Set(w.combat.slots.filter((s) => s.group && s.group.band && s.room.startsWith('border/')).map((s) => s.room))];
   const quiet = reach(rooms, P('grass-sea'), bands);
-  assert.equal(Object.keys(quiet).length, 20);
+  assert.equal(Object.keys(quiet).length, 21);
   for (const q of ['nobody-rode-out', 'two-tents', 'all-is-well']) {
     for (const s of S.quests[q].steps) if (s.room !== P('tenth-fire')) assert.ok(s.room in quiet, s.room);
   }
 });
 
-test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
+test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
     'granary-worm': [78, 'tough', '', 'fire', ''], 'paddy-heron': [82, 'ordinary', '', 'lightning', ''], reaver: [75, 'ordinary', 'sight', 'fire', ''],
+    'shield-maker': [82, 'ordinary', '', 'fire', ''], // The Smith's Hammer (design/side-stories-draft.md)
     'shrine-sitter': [83, 'ordinary', '', '', ''], 'ink-drinker': [84, 'ordinary', '', 'fire', ''], gnawer: [72, 'ordinary', 'sight', 'fire', ''],
     'door-sergeant': [85, 'ordinary', 'sight', '', ''], 'cellar-centipede': [85, 'ordinary', '', 'frost', ''], 'coat-on-a-pole': [86, 'ordinary', '', 'fire', 'frost'],
     'shield-breaker': [78, 'ordinary', 'sight', 'fire', ''], 'picket-owl': [87, 'ordinary', '', 'fire', ''], 'tent-guard': [74, 'ordinary', 'sight', 'fire', ''],
     'siege-beast': [82, 'tough', '', 'lightning', ''], 'fire-tender': [88, 'ordinary', 'sight', '', 'fire'], butcher: [80, 'ordinary', 'sight', 'frost', ''],
     ozrek: [83, 'named', '', 'fire', ''], khorvun: [90, 'named', '', 'frost', ''], yaghra: [90, 'named', '', 'fire', ''],
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith('border/')).length, 18);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith('border/')).length, 19);
   for (const [id, row] of Object.entries(want)) {
     const t = T[P(id)];
     assert.deepEqual([t.level, t.kind, t.flags.includes('aggressive') ? 'sight' : '', (t.weak || []).join(), (t.resists || []).join()], row, id);

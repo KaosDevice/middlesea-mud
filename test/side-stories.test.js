@@ -2,6 +2,8 @@
 // design/side-stories-draft.md). The first pair: The Good Tent (42) and The
 // Trial Run (52), with Aila's tent and Osku's whistle. The second: The Good
 // Plates (62) and Half the Water (72), with Tessik's glass and Signe's mitten.
+// The third: The Smith's Hammer (82) and What the Carter Said (92), with
+// Sumi's arm guard and the mare's bell.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -10,6 +12,8 @@ const path = require('path');
 const { createServer } = require('../server/index');
 const S = require('../server/quest-script');
 const { TENT, WHISTLE, GLASS } = require('../server/travel-gear');
+const { GUARD, BELL } = require('../server/fight-gear');
+const { pools } = require('../server/characters');
 
 const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
 const plain = (t) => t.replace(/\{[a-z]+\}|\{\/\}/g, '');
@@ -17,6 +21,8 @@ const NS = (id) => `northern-sea/${id}`;
 const DI = (id) => `deep-ice/${id}`;
 const B = (id) => `below/${id}`;
 const P = (id) => `rampart/${id}`;
+const E = (id) => `border/${id}`;
+const D = (id) => `last-door/${id}`;
 const MITTEN = P('signes-mitten');
 const MIN = 60 * 1000;
 
@@ -60,7 +66,7 @@ function world({ level = 45, at = NS('hunters-camp'), empty = true, items = [] }
     return a.seen.join('\n');
   };
   const pass = (ms) => { time.now += ms; a.seen.length = 0; made.game.tick(1); return a.seen.join('\n'); };
-  return { ...made, ...a, combat, join, kill, pass };
+  return { ...made, ...a, combat, dice, join, kill, pass };
 }
 
 test('The Good Tent, played through', () => {
@@ -124,12 +130,13 @@ test('The Trial Run, played through', () => {
   assert.match(w.say('look'), /telling Halka what she's doing wrong/);
 });
 
-test('all four monsters: read, sneak, pray or fight, and they never start it', () => {
+test('all six monsters: read, sneak, pray or fight, and they never start it', () => {
   for (const [quest, step, room, read] of [['the-good-tent', 0, NS('drying-racks'), 'read note'], ['the-trial-run', 1, DI('flagged-way'), 'read flag'],
-    ['the-good-plates', 0, B('scullery'), 'read marks'], ['half-the-water', 0, P('new-pond'), 'read board']]) {
+    ['the-good-plates', 0, B('scullery'), 'read marks'], ['half-the-water', 0, P('new-pond'), 'read board'],
+    ['the-smiths-hammer', 0, E('forge-yard'), 'read board'], ['what-the-carter-said', 1, D('turning-place'), 'read order']]) {
     const s = S.quests[quest].steps[step];
     const at = (empty) => {
-      const w = world({ level: 72, at: room, empty });
+      const w = world({ level: 92, at: room, empty });
       w.ch.quests = { active: { [quest]: { step, n: 0 } }, done: {} };
       return w;
     };
@@ -355,4 +362,171 @@ test('the mitten: a unique bag for 20 things, and only the four biggest bags cou
   // A pack that's full can still take it in.
   w.ch.inventory = Array.from({ length: 10 }, () => ({ t: 'common/dagger' }));
   assert.equal(inventory.fits(w.ch, [{ t: MITTEN }]), true);
+});
+
+test('The Smith\'s Hammer, played through, with the village\'s beastmen about', () => {
+  const w = world({ level: 82, at: E('way-house'), empty: false });
+  assert.match(w.say('look'), /Sumi Rell is here, with a stack of Benka's pots/);
+  assert.match(w.say('talk sumi'), /sweeps the steps[\s\S]*The beastmen got them\. Hanjo saw[\s\S]*The Smith's Hammer: a story quest, suggested level 82/);
+  assert.match(w.say('accept'), /East of the shrine trees/);
+  for (const d of ['east', 'east', 'east']) w.say(d);
+  assert.equal(w.ch.room, E('forge-yard'));
+  assert.match(w.say('look'), /Bent nails[\s\S]*hitting the nail with a rock/);
+  assert.match(w.say('read board'), /Beastmen don't fold[\s\S]*he wouldn't be using a rock[\s\S]*sweeping steps in the Burnt Village/);
+  w.say('west');
+  assert.ok(w.combat.monstersIn(E('burnt-village')).some((m) => m.flags.includes('aggressive')), 'reavers in the village');
+  assert.match(w.say('south'), /Hanjo is here, sweeping somebody's front step/);
+  assert.equal(w.combat.inFight(w.player), false, 'they hold off');
+  assert.match(w.say('talk hanjo'), /They're down the well[\s\S]*done\. Go back to Sumi Rell/);
+  assert.equal(w.combat.inFight(w.player), false);
+  assert.doesNotMatch(w.say('look'), /Hanjo/);
+  for (const d of ['north', 'west', 'west']) w.say(d);
+  assert.match(w.say('look'), /Hanjo is here, standing by the door/);
+  assert.match(w.say('talk hanjo'), /You'd better talk to her/);
+  assert.match(w.say('talk sumi'), /You let me wash pots[\s\S]*You are paid 18 gold towers\.\nYou receive Sumi's arm guard \(rare\)\.[\s\S]*You gain 10450 experience\./);
+  assert.doesNotMatch(w.say('look'), /Sumi|Hanjo/);
+  for (const d of ['east', 'east']) w.say(d);
+  assert.match(w.say('east'), /Somebody has swept the ground/);
+  w.say('west');
+  assert.match(w.say('up'), /Sumi Rell is here, mending a helmet[\s\S]*Hanjo is here, working a pair of bellows/);
+  assert.match(w.say('talk sumi'), /He's no good at the bellows/);
+  assert.match(w.say('talk sumi'), /If it's bent, leave it on the pile/);
+  assert.match(w.say('talk hanjo'), /I still go down and do the steps/);
+});
+
+test('What the Carter Said, played through', () => {
+  const w = world({ level: 92, at: D('doorway') });
+  assert.match(w.say('talk vilem'), /sell up and keep bees[\s\S]*What the Carter Said: a story quest, suggested level 92/);
+  assert.match(w.say('accept'), /It must turn somewhere/);
+  assert.match(w.say('east'), /You can hear a cart on it[\s\S]*scratched a message/);
+  assert.match(w.say('follow the sound'), /the blue teapot[\s\S]*Stop the cart at the Turning Place/);
+  for (const d of ['west', 'north']) w.say(d);
+  assert.match(w.say('north'), /The Turning Place[\s\S]*wheels bumping along[\s\S]*A copied horse is walking round it/);
+  assert.match(w.say('read order'), /"Stand," you say\. It stands[\s\S]*Go back to Vilem Hrubec/);
+  assert.match(w.say('south'), /by the sound of it/);
+  w.say('south');
+  assert.match(w.say('talk vilem'), /I can't stand him either[\s\S]*You are paid 20 gold towers\.\nYou receive the mare's bell \(rare\)\.[\s\S]*You gain 11750 experience\./);
+  assert.match(w.say('look'), /Vilem Hrubec is here, unloading bread[\s\S]*Dana Hrubec is here/);
+  assert.match(w.say('talk dana'), /I put the teapot out on the shelf/);
+  assert.match(w.say('talk dana'), /He's stacking it wrong/);
+  assert.match(w.say('talk vilem'), /over the tannery/);
+  assert.match(w.say('east'), /Nothing goes along it/);
+  for (const d of ['west', 'north']) w.say(d);
+  assert.match(w.say('look'), /quieter to the north/);
+  assert.match(w.say('north'), /You can't hear any wheels/);
+});
+
+test('"follow" does what "sneak" does on the West Road, and nothing new anywhere else', () => {
+  for (const cmd of ['follow', 'follow cart', 'sneak']) {
+    const w = world({ level: 92, at: D('doorway') });
+    w.say('talk vilem'); w.say('accept'); w.say('east');
+    assert.match(w.say(cmd), /the blue teapot/, cmd);
+  }
+  const w = world({ level: 92, at: D('doorway') });
+  w.say('talk vilem'); w.say('accept');
+  w.ch.room = D('west-road');
+  assert.doesNotMatch(w.say('follow Bea'), /teapot/);
+  w.ch.room = D('doorway');
+  assert.doesNotMatch(w.say('follow sound'), /teapot/);
+});
+
+// A foe beside the player, and one ordinary blow from it that gets dmg through.
+function fighting(w, equipment, band = 0) {
+  Object.assign(w.ch, { className: 'warrior', equipment, inventory: [] });
+  Object.assign(w.ch, pools(w.ch));
+  w.combat.spawn(E('shield-maker'), w.ch.room);
+  const m = w.combat.monstersIn(w.ch.room).slice(-1)[0];
+  w.combat.engage(w.player, m, band);
+  const blow = (left) => { // a blow that would leave them at so many Hits
+    const armour = Math.floor(w.game.inventory.armourTotal(w.ch) / 4);
+    w.dice.pcts.push(true); w.dice.ranges.push(w.ch.hits - left + armour);
+    w.seen.length = 0;
+    w.combat.monsterAttacks(m, w.player);
+    w.dice.pcts.length = 0; w.dice.ranges.length = 0;
+    return w.seen.join('\n');
+  };
+  return { m, blow };
+}
+const HEAVY = { t: 'gear/t80-heavy-chest' };
+
+test('the arm guard: one bad blow a fight, with a heavy chest piece', () => {
+  const w = world({ level: 82, at: E('forge-yard') });
+  const { m, blow } = fighting(w, { chest: HEAVY, wrists: { t: GUARD } });
+  const max = pools(w.ch).hits;
+  const third = Math.ceil(max / 3);
+  assert.doesNotMatch(blow(third), /arm guard/, 'a third left is not under a third');
+  assert.equal(w.ch.hits, third);
+  w.ch.hits = max;
+  assert.match(blow(third - 1), /shield-maker's blow lands on Sumi's arm guard and bends it\. It does nothing to you/);
+  assert.equal(w.ch.hits, max);
+  assert.doesNotMatch(blow(third - 1), /arm guard/, 'once');
+  assert.equal(w.ch.hits, third - 1);
+  assert.doesNotMatch(w.pass(0), /straight again/, 'not while you fight');
+  w.combat.disengage(w.player);
+  assert.match(w.pass(0), /You hammer Sumi's arm guard straight again/);
+  assert.doesNotMatch(w.pass(0), /straight again/);
+  // The next fight, it's good for another, even a killing blow.
+  w.ch.hits = max;
+  w.combat.engage(w.player, m, 0);
+  assert.match(blow(-50), /bends it/);
+  assert.equal(w.ch.hits, max);
+});
+
+test('the arm guard does nothing without a heavy chest piece, or off the arm, or against a boss\'s move', () => {
+  for (const equipment of [{ wrists: { t: GUARD } }, { chest: { t: 'gear/t80-medium-chest' }, wrists: { t: GUARD } }, { chest: HEAVY }]) {
+    const w = world({ level: 82, at: E('forge-yard') });
+    const { blow } = fighting(w, equipment);
+    assert.doesNotMatch(blow(5), /arm guard/);
+    assert.equal(w.ch.hits, 5);
+  }
+  const w = world({ level: 82, at: E('forge-yard') });
+  const { m } = fighting(w, { chest: HEAVY, wrists: { t: GUARD } });
+  w.ch.hits = Math.floor(pools(w.ch).hits / 3); // anything more is under a third
+  const before = w.ch.hits;
+  w.combat.fumbles = { range: () => 5, pct: () => false };
+  w.game.bossMoves.hit(w.player, m, { pct: 100, lands: 'It lands on {you}.', answer: 'brace' }, null);
+  assert.equal(w.ch.hits, before - 5);
+  assert.ok(!w.player.fight.guardBent);
+});
+
+test('the bell: the first foe to reach you is set back one step, with something to shoot', () => {
+  const arrive = (equipment, inventory = []) => {
+    const w = world({ level: 92, at: E('forge-yard') });
+    const { m } = fighting(w, equipment, 1);
+    w.ch.inventory = inventory;
+    w.seen.length = 0;
+    w.combat.round(w.player);
+    return { w, m, out: w.seen.join('\n') };
+  };
+  const BOW = { t: 'gear/t90-bow' };
+  const { w, m, out } = arrive({ ranged: BOW, trinket2: { t: BELL } });
+  assert.match(out, /The mare's bell rings, somewhere behind the boar-headed shield-maker\. It turns round to look, and has to come at you again/);
+  assert.doesNotMatch(out, /closes to melee/);
+  assert.equal(w.player.fight.foes.get(m), 1);
+  w.seen.length = 0;
+  w.combat.round(w.player);
+  assert.match(w.seen.join('\n'), /closes to melee/, 'once a fight');
+  // A bow or a loaded gun has to be equipped, not just carried.
+  const POUCH = Object.values(w.game.inventory.templates).find((t) => t.kind === 'ammo').id;
+  assert.match(arrive({ ranged: { t: 'gear/t90-pistol' }, trinket1: { t: BELL } }, [{ t: POUCH, n: 20 }]).out, /bell rings/);
+  assert.doesNotMatch(arrive({ main: { t: 'gear/t90-sword' }, trinket1: { t: BELL } }, [BOW]).out, /bell rings/);
+  assert.doesNotMatch(arrive({ ranged: BOW }, [{ t: BELL }]).out, /bell rings/, 'the bell too');
+  // Nothing to shoot with, or no bell.
+  for (const eq of [{ main: { t: 'gear/t90-sword' }, trinket1: { t: BELL } }, { ranged: BOW }, { ranged: { t: 'gear/t90-pistol' }, trinket1: { t: BELL } }]) {
+    assert.doesNotMatch(arrive(eq).out, /bell rings/);
+  }
+});
+
+test('both can be worn by any class, and say what they do', () => {
+  const w = world({ level: 92, at: D('doorway'), items: [GUARD, BELL] });
+  w.ch.className = 'mage';
+  w.say('wear arm guard'); w.say('wear bell');
+  assert.equal(w.ch.equipment.wrists.t, GUARD);
+  assert.equal(w.ch.equipment.trinket1.t, BELL);
+  const T = w.game.inventory.templates;
+  assert.deepEqual([T[GUARD].bonus, T[GUARD].level, T[GUARD].unique], [{ hea: 7 }, 80, true]);
+  assert.deepEqual([T[BELL].bonus, T[BELL].level, T[BELL].unique], [{ hea: 8 }, 90, true]);
+  assert.match(w.say('examine bell'), /turns one foe round/);
+  assert.match(w.say('examine arm guard'), /one bad\s+blow/);
+  assert.match(w.say('help fighting'), /works once a fight, all by itself/);
 });

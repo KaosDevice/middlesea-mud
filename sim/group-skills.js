@@ -51,6 +51,8 @@
 //     mastercrafted drops in each tier (12 is what the game gives someone alone;
 //     design/boss-gear-draft.md); --by=130: bosses with 130% of their Hits;
 //     --find=70: the share of their Hits at which teams win 70% on average
+//     --story-gear: warriors and holy warriors wear Sumi's arm guard, scouts the
+//     mare's bell (design/side-stories-draft.md); works with any of them
 //     --answers=50: how often they answer a boss's move (design/boss-moves-draft.md)
 //     (--back: the fallen walk back into the fight, while others keep it going)
 //
@@ -85,6 +87,7 @@ const PRIZES = (process.argv.find((a) => a.startsWith('--prizes=')) || '').slice
 const WORN = Number((process.argv.find((a) => a.startsWith('--worn=')) || '').slice(7));
 const PIECES = (process.argv.find((a) => a.startsWith('--pieces=')) || '').slice(9);
 const pct = (what) => Number((process.argv.find((a) => a.startsWith(`--${what}=`)) || '=100').split('=')[1]);
+const STORY = process.argv.includes('--story-gear');
 const BY = pct('by');
 const FIND = process.argv.some((a) => a.startsWith('--find=')) ? pct('find') : 0;
 const DUNGEON = VISIT || BOSS || NAMED || process.argv.includes('--dungeon');
@@ -162,6 +165,9 @@ function ready(p, without) {
   if (w[1]) eq.off = { t: `gear/t${GT}-${w[1]}` };
   if (WEIGHT[p.cls] === 'heavy') eq.off = { t: 'common/kite-shield' };
   if (p.cls === 'priest') eq.off = { t: 'common/buckler' };
+  p.storyGear = null; // --story-gear: Sumi's arm guard and the mare's bell, on whoever they're for
+  if (STORY && WEIGHT[p.cls] === 'heavy' && L >= 80) p.storyGear = ['wrists', { t: 'border/sumis-arm-guard' }];
+  if (STORY && p.cls === 'scout' && L >= 90) p.storyGear = ['trinket1', { t: 'last-door/mares-bell' }];
   if (PRIZES) {
     const spare = []; // --pieces=mastercrafted: as many mastercrafted ones instead
     for (const [id, m] of Object.entries(combat.templates)) {
@@ -184,6 +190,7 @@ function ready(p, without) {
   }
   p.ch.className = p.cls;
   if (WORN) Object.assign(eq, kit(p, eq));
+  if (p.storyGear) eq[p.storyGear[0]] = p.storyGear[1];
   Object.assign(p.ch, {
     room: YARD, level: L, className: p.cls, caster: c.caster, god, equipment: eq, inventory: [], stats: { ...(REAL ? statsAt(p.cls, L).stats : builtPlayer(p.cls, L).s) },
     skills: game.classes.skillsFor(p.cls, god).filter((s) => s.level <= L).map((s) => s.id).filter((id) => id !== without), poison: null, slow: null, paralysis: null,

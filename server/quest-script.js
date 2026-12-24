@@ -52,6 +52,7 @@
 //       count (how many to kill; 1 if left out) and text (said when it's done) },
 //       sneak: text, talk: text, pray: text, study: { read: [words], text } }
 //       solved the grey zone's ways: kill, sneak, say, pray or read.
+//       follow: [words] (optional): "follow <word>" does what "sneak" does.
 //       blocks: { dir, text } (optional) stops you going that way while
 //       the task is the step you're on.
 // After the last step, you return to the giver and "talk" to hand in.
@@ -641,6 +642,55 @@ module.exports = {
       greet: '"It wants salt," says Tamo. "You tell her. She hits me."',
       nothing: '"It wants salt," says Tamo. "You tell her. She hits me. I put a bowl out for the Sergeant, most nights. I know. I just put it out."',
     },
+    sumi: {
+      name: 'Sumi Rell',
+      keywords: ['sumi', 'rell', 'smith'],
+      room: 'border/way-house',
+      movesTo: { quest: 'the-smiths-hammer', room: 'border/ninth-fire' },
+      here: 'Sumi Rell is here, with a stack of Benka\'s pots in front of her.',
+      hereDone: { quest: 'the-smiths-hammer', text: 'Sumi Rell is here, mending a helmet.' },
+      description: 'A broad-shouldered woman with old burns up both arms and dishwater to the elbows. She looks at the pots as if they\'d said something.',
+      doneDescription: { quest: 'the-smiths-hammer', text: 'A broad-shouldered woman with old burns up both arms, and one or two new ones. There\'s a hammer in her belt, and a row of helmets in front of her with the dents marked in chalk.' },
+      greet: '"If it\'s my husband you want, he\'s gone down to the village," says Sumi. "He goes at first light, when the beastmen are asleep, and sweeps the steps. There\'s nobody living there. I\'ve told him that."',
+      doneGreet: { quest: 'the-smiths-hammer', text: '"Hold this," says Sumi, and gives you one end of a strap.' },
+      onceAfter: { quest: 'the-smiths-hammer', text: '"He\'s no good at the bellows," says Sumi. "He keeps stopping to look at the ridge. I\'ve told him he can sweep."' },
+      nothing: '"Pass me that cloth," says Sumi. "No, the other one. That one\'s worse than the pot."',
+      doneNothing: { quest: 'the-smiths-hammer', text: '"If it\'s bent, leave it on the pile," says Sumi. "If it\'s only dirty, there\'s a bucket."' },
+    },
+    'hanjo-village': {
+      name: 'Hanjo',
+      keywords: ['hanjo', 'husband'],
+      room: 'border/burnt-village',
+      onlyFor: 'the-smiths-hammer',
+      fromStep: 1,
+      onlySteps: 2,
+      answers: 'the-smiths-hammer',
+      here: 'Hanjo is here, sweeping somebody\'s front step. (Type "talk hanjo".)',
+      description: 'A thin man with a broom. His sleeves are rolled up very neatly, and he keeps looking over at the well.',
+      greet: 'Hanjo goes on sweeping.',
+      nothing: 'Hanjo goes on sweeping.',
+    },
+    'hanjo-inn': {
+      name: 'Hanjo',
+      keywords: ['hanjo', 'husband'],
+      room: 'border/way-house',
+      onlyFor: 'the-smiths-hammer',
+      fromStep: 2,
+      here: 'Hanjo is here, standing by the door with his hat in his hands.',
+      description: 'A thin man without his broom. His sleeves are wet to the shoulder from the well rope, and he hasn\'t sat down.',
+      greet: '"I\'ve told her," says Hanjo.',
+      nothing: '"I\'ve told her," says Hanjo. "You\'d better talk to her. She might answer you."',
+    },
+    hanjo: {
+      name: 'Hanjo',
+      keywords: ['hanjo', 'husband'],
+      room: 'border/ninth-fire',
+      onlyAfter: 'the-smiths-hammer',
+      here: 'Hanjo is here, working a pair of bellows and looking at the ridge.',
+      description: 'A thin man with soot up to his neatly rolled sleeves. He\'s brought his broom.',
+      greet: '"Mind the sparks," says Hanjo.',
+      nothing: '"It\'s not so bad up here," says Hanjo. "It is, but she\'s here. I still go down and do the steps."',
+    },
     ruu: {
       name: 'Ruu',
       keywords: ['ruu', 'rider', 'hare'],
@@ -717,6 +767,30 @@ module.exports = {
       greet: '"I brought the families for nothing," says Jarek. "I\'d bring them every week. I was supposed to be on watch."',
       nothing: '"I brought the families for nothing," says Jarek. "I\'d bring them every week. My crew walked off over the ice one night. I was supposed to be on watch, and I was drunk."',
       doneNothing: { quest: 'everybody-home', text: '"There\'s a few too sick for a sled yet," says Jarek. "We\'ll take them as Anezka says they\'re ready. I\'ve got the late watch. I asked for it."' },
+    },
+    vilem: {
+      name: 'Vilem Hrubec',
+      keywords: ['vilem', 'hrubec', 'carter'],
+      room: 'last-door/doorway',
+      here: 'Vilem Hrubec is here with a sled full of bread, not looking at anybody.',
+      hereDone: { quest: 'what-the-carter-said', text: 'Vilem Hrubec is here, unloading bread the way he likes to do it.' },
+      description: 'A heavy human man in a carter\'s coat, with flour on his shoulders and a kind face. It\'s red all the way up to his hat.',
+      doneDescription: { quest: 'what-the-carter-said', text: 'A heavy human man in a carter\'s coat, with flour on his shoulders and a kind face. He looks as if he\'s been sleeping better.' },
+      greet: '"There\'s bread," says Vilem. He says it very quietly.',
+      doneGreet: { quest: 'what-the-carter-said', text: '"There\'s bread," says Vilem. "Take a loaf. Take two. She\'s counted them, but take two."' },
+      nothing: '"There\'s bread," says Vilem. "I\'m not saying anything else out loud down here."',
+      doneNothing: { quest: 'what-the-carter-said', text: '"Her brother\'s found a room over the tannery," says Vilem. "I helped him carry his things. I\'d have carried them twice as far."' },
+    },
+    dana: {
+      name: 'Dana Hrubec',
+      keywords: ['dana', 'hrubec', 'wife'],
+      room: 'last-door/doorway',
+      onlyAfter: 'what-the-carter-said',
+      here: 'Dana Hrubec is here, telling Vilem that the bread goes the other way up.',
+      description: 'A small, quick human woman with a pencil behind her ear and an account book in her apron. She has flour on her as well, in the shape of a large hand.',
+      greet: '"He\'s stacking it wrong," says Dana.',
+      onceAfter: { quest: 'what-the-carter-said', text: '"I put the teapot out on the shelf," says Dana. "There didn\'t seem any point, after that."' },
+      nothing: '"He\'s stacking it wrong," says Dana. "He\'s always stacked it wrong. It\'s never once fallen over, and I can\'t explain it."',
     },
     anezka: {
       name: 'Anezka Kolar',
@@ -1955,6 +2029,40 @@ module.exports = {
     },
 
     // ---------- The Empire's border (levels 80 to 90; approved 15 December 2026) ----------
+    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    'the-smiths-hammer': {
+      giver: 'sumi',
+      title: 'The Smith\'s Hammer',
+      side: true,
+      level: 82,
+      offer: '"I\'m a smith," says Sumi. She holds up a pot, and it isn\'t clean. "They\'re up there on that ridge with their armor tied on with string, and I\'m doing this. I had a hammer and two pairs of tongs from my father. The beastmen got them. Hanjo saw. They\'ve put a smith of their own in my forge, so that\'s where they\'ll be."',
+      accept: '"East of the shrine trees," says Sumi. "It\'s out there because of the sparks. Hanjo shut it up, the night we left. I\'d gone ahead with his mother."',
+      steps: [
+        {
+          type: 'task',
+          room: 'border/forge-yard',
+          journal: 'Look for Sumi\'s tools in the Forge Yard: east of the Shrine Grove, which is east of the Granary.',
+          hint: 'Village doors are stacked against a small stone forge. A boar-headed shield-maker is nailing a strap to one of them, and he\'s hitting the nail with a rock. Behind him there\'s a board on the wall with pegs in it, and some writing. You could fight him, sneak in, pray, or read the board.',
+          fight: { monster: 'border/shield-maker', text: 'You look in every corner of the forge. There\'s no hammer, and there are no tongs. There\'s only the rock.' },
+          sneak: 'You go in by the coal hatch and look in every corner. There\'s no hammer, and there are no tongs. You come out again blacker than you went in.',
+          pray: 'You pray. He hits his thumb. He throws the rock over the wall and goes off to find a better one, and you have the place to yourself. There\'s no hammer here, and there are no tongs.',
+          study: {
+            read: ['board', 'pegs', 'writing'],
+            shows: 'board',
+            text: 'It\'s Sumi\'s, with a name under every peg: "hammer", "big tongs", "small tongs". The pegs are empty, and there\'s a clean cloth folded over the last one. Beastmen don\'t fold.',
+          },
+          done: '(If the shield-maker had her hammer, he wouldn\'t be using a rock.)',
+        },
+        {
+          type: 'task',
+          room: 'border/burnt-village',
+          journal: 'Ask Hanjo about the tools. He was the last one out of the forge, and he\'s sweeping steps in the Burnt Village, south of the Shrine Grove.',
+          talk: 'Hanjo is sweeping somebody\'s front step. You tell him about the rock. He goes on sweeping for a bit. "They\'re down the well," he says. "In a bag, on a rope. I greased them first." He leans the broom on the wall. "Her brother went up to the Tenth Fire, and the Tenth\'s gone dark. If she\'s got no hammer, she stays here and washes pots." He pulls up the rope himself, and it takes him some time. "I\'ll carry it," he says. "I\'d better be the one who tells her."',
+        },
+      ],
+      handIn: 'He has told her. She isn\'t speaking to him. She has the hammer in one hand, and she\'s tapping things with it: the table, the kettle, the bench. "You let me wash pots," she says in the end. "I know," says Hanjo. "All that time." "I know." She\'s going up to the Ninth Fire in the morning. He asks if she\'ll need anybody to work the bellows. She thinks about it for longer than he\'d like, and says she supposes so. That night she uses Benka\'s fire to make you a guard for your arm. "It hooks onto a breastplate, a proper heavy one," she says. "It\'ll take one bad knock for you. Then it\'s bent, and you\'ll have to hammer it straight before it\'s good for another."',
+      reward: { coins: 1800, xp: 10450, items: ['border/sumis-arm-guard'] },
+    },
     'off-my-rice': {
       giver: 'benka',
       title: 'Off My Rice',
@@ -2115,6 +2223,49 @@ module.exports = {
     },
 
     // ---------- Behind the Last Door (levels 90 to 100; approved 15 December 2026) ----------
+    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    'what-the-carter-said': {
+      giver: 'vilem',
+      title: 'What the Carter Said',
+      side: true,
+      level: 92,
+      offer: '"That\'s me," says Vilem. He\'s gone very red. "On the road out there. It\'s got my voice, it\'s got the mare, it\'s got every word I\'ve said to her for ten years. About the money. About my wife\'s brother. I said I\'d like to sell up and keep bees." He looks round the tents. "They can all hear it. They\'ve been very kind. And Dana\'s coming down on the next sled."',
+      accept: '"It goes round and round," says Vilem. "It must turn somewhere. Find out where, and shut it up. I\'d do it, only I can\'t stand there and listen."',
+      steps: [
+        {
+          type: 'task',
+          room: 'last-door/west-road',
+          journal: 'Find out which way the cart goes: the West Road, east of the Doorway.',
+          hint: 'The cart goes by again, wheels and harness and all, and nothing\'s there. Somebody has scratched a message on a lamp post. You could follow the sound, pray, or read the message.',
+          follow: ['sound', 'cart', 'wheels', 'voice'],
+          sneak: 'You walk beside the wheels. "She thinks I don\'t know about the blue teapot," says Vilem\'s voice, quite close to your ear. It turns off north, over the fields.',
+          pray: 'You pray for a bit of quiet. The road goes still, and you can hear the cart a long way off, coming round again from the north.',
+          study: {
+            read: ['message', 'post'],
+            shows: 'message',
+            text: '"To the gentleman with the horse. We don\'t listen on purpose. It goes north over the fields and comes back at supper. We hope you get your bees."',
+          },
+          done: '(The cart turns round somewhere to the north, past the Quiet Fields.)',
+        },
+        {
+          type: 'task',
+          room: 'last-door/turning-place',
+          journal: 'Stop the cart at the Turning Place: north of the Quiet Fields, which are north of the Doorway.',
+          hint: 'The ruts go round in a ring here and head back the way they came. A copied horse is walking round it. It\'s four hooves, a jingling harness and a great deal of breath, with not much in between. The cult has nailed an order to a post. You could fight it, sneak up, pray, or read the order.',
+          fight: { monster: 'last-door/copied-horse', text: 'The harness jingles once more, and that\'s the end of the cart as well.' },
+          sneak: 'You walk along behind it and undo the buckles. The harness falls off. It was mostly harness. The hooves go on a little way by themselves, and stop.',
+          pray: 'You pray. The horse stops to listen. It has never been spoken to by anybody who wasn\'t complaining. It lies down, and Vilem\'s voice says, "Good girl," and that\'s the last of it.',
+          study: {
+            read: ['order', 'post'],
+            shows: 'order',
+            text: '"The cart will go round until it is told to stand." It\'s the Steward\'s writing. "Stand," you say. It stands.',
+          },
+          done: '(The cart has stopped. You can tell Vilem that nobody will hear it now.)',
+        },
+      ],
+      handIn: 'Dana came on the early sled. She\'s sitting on a flour sack, and she\'s heard all of it. "Ten years," she says. "I do the accounts, you great lump. I know about the money. I didn\'t know you minded about my brother. I can\'t stand him either." They\'re not selling up. There isn\'t the money, and she doesn\'t like bees. But her brother can find his own lodgings, and from now on Vilem\'s to do his grumbling at home. He takes a bell off the mare\'s collar. "She won\'t wear it now," he says. "It\'s been down here too long. You ring it here, and it sounds over there. She keeps turning round to look."',
+      reward: { coins: 2000, xp: 11750, items: ['last-door/mares-bell'] },
+    },
     // The three stories come in order ("after"): the last brings everybody together.
     'wrong-wolves': {
       giver: 'marta',

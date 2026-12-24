@@ -1,6 +1,6 @@
 # Side stories past level 40
 
-**Status: 23 December 2026. The questions are answered (section 12). The first four, up to Half the Water (72), are built. The last two aren't.** The user picked: six stories, one
+**Status: 23 December 2026. The questions are answered (section 12). All six are built.** The user picked: six stories, one
 near the start of each ten levels; "a mix" for the items; side stories before the
 lighthouse; and existing places plus a few new rooms. Everything else here is Claude's
 proposal, for the user to change, including every name and spoken line.
@@ -584,4 +584,25 @@ Picked from choices, in the user's order:
 7. **The bell:** "One step back".
 8. **The other five stories:** "Keep all five". Names and lines can still change before each pair is built.
 
-**Next, when the user says to build:** The Smith's Hammer and What the Carter Said.
+## 13. Measured again, as built (23 December 2026)
+
+In the game itself, with the items worn (so the arm guard and the bell each take the place of
+what was on the wrist or the trinket). Share of fights won, without the item and then with it;
+1,000 fights each, two runs with different dice.
+
+| Alone, against a foe 3 above | Warrior, arm guard | Holy warrior, arm guard | Scout, bell |
+| --- | --- | --- | --- |
+| 80 | 46 to 59, 43 to 59 | 49 to 59, 43 to 59 | (no bell yet) |
+| 85 | 51 to 63, 52 to 61 | 36 to 47, 35 to 44 | (no bell yet) |
+| 90 | 49 to 61, 48 to 59 | 25 to 32, 24 to 38 | 47 to 61, 48 to 61 |
+| 95 | 61 to 74, 59 to 73 | 70 to 76, 71 to 76 | 48 to 59, 48 to 56 |
+| 100 | 62 to 70, 64 to 72 | 72 to 72, 72 to 75 | 36 to 55, 40 to 51 |
+
+- Against an even foe everyone still wins 97% or more, and against one 5 above, 20% or less.
+- Bosses (400 fights a team): Khorvun alone, warrior 30 to 45, holy warrior 33 to 39; teams of
+  2, 3 and 4, 69 to 75, 70 to 82, 71 to 81. Kethis alone, warrior 37 to 52, holy warrior 57 to
+  74; a team of 4, 44 to 54; teams of 10 (200 fights), 48 to 66.
+- Classes with neither item moved by up to 6 points by chance.
+- The one clear difference from section 9: the biggest gain for a team of 10 against Kethis was
+  5 points there and is 18 here. That's only three teams of 200 fights, so it's a rough number.
+- To run it again: `sim/group-skills.js` with `--story-gear`.

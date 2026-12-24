@@ -7,7 +7,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { createServer } = require('../server/index');
-const { quests } = require('../server/quest-script');
+const { quests, people } = require('../server/quest-script');
 
 const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-test-'));
 const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
@@ -35,11 +35,11 @@ const rooms = (() => {
     .filter(({ s }) => s.type === 'task' && slots.some((x) => x.room === s.room && templates[x.template].flags.includes('aggressive')));
 })();
 
-test('twenty quest rooms have attackers on sight', () => {
+test('twenty-one quest rooms have attackers on sight', () => {
   assert.deepEqual(rooms.map(({ s }) => s.room).sort(), [
     'beast-wastes/altar-of-hunger', 'beast-wastes/outer-wreck', 'beast-wastes/tunnel-mouth',
     'below/dig', 'below/hall-of-hands', 'below/teaching-room',
-    'border/pantry-door', 'border/tenth-fire', 'border/twelfth-fire',
+    'border/burnt-village', 'border/pantry-door', 'border/tenth-fire', 'border/twelfth-fire',
     'deep-ice/choir-room', 'deep-ice/engine-hall', 'deep-ice/hall-of-collars',
     'last-door/guest-hall', 'last-door/market',
     'northern-sea/black-chapel', 'northern-sea/empty-camp', 'northern-sea/slave-diggings', 'old-mines/claw-gallery', 'rampart/fold', 'rampart/long-stair']);
@@ -49,7 +49,10 @@ for (const { id, step, s } of rooms) {
   test(`${s.room}: held off on that step, attacked otherwise`, () => {
     const onStep = (n) => ({ active: { [id]: { step: n, n: 0 } }, done: {} });
     const ways = [s.sneak && 'sneak', s.pray && 'pray', s.study && `read ${s.study.read[0]}`].filter(Boolean);
-    assert.ok(ways.length >= 2);
+    // A task that's only somebody to talk to (Hanjo, in The Smith's Hammer).
+    const who = Object.values(people).find((p) => p.answers === id && p.room === s.room);
+    if (s.talk && who) ways.push(`talk ${who.keywords[0]}`);
+    else assert.ok(ways.length >= 2);
     for (const cmd of ways) {
       const w = world();
       const ana = w.join('Ana');

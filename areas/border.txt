@@ -7,7 +7,7 @@
 # The Way-House is the campsite; the Leaning Stone is the menhir, four rooms
 # away, and nothing lives there. Nothing that attacks on sight is in, or next
 # to, the Way-House or the Grass Sea. Pairs are 9 levels below the room,
-# threes 14 below. 20 of the 25 rooms can be reached without meeting a band.
+# threes 14 below. 21 of the 26 rooms can be reached without meeting a band.
 # One sign of the Last Door, and no more: the picket that watches the ice.
 
 area: border
@@ -88,11 +88,24 @@ room: shrine-grove
 name: The Shrine Grove
 light: sunlit
 terrain: wild
-exits: south=burnt-village, west=granary, up=ninth-fire
+exits: east=forge-yard, south=burnt-village, west=granary, up=ninth-fire
 description:
   Small stone houses for small gods stand about under the trees, each with
   a bowl outside its door. One of the bowls is full, and it isn't rice.
-  Behind the last of them a goat path goes up toward the nearest fort.
+  Behind the last of them a goat path goes up toward the nearest fort. To
+  the east, out past the trees, somebody is hammering.
+
+# The Smith's Hammer (design/side-stories-draft.md).
+room: forge-yard
+name: The Forge Yard
+light: sunlit
+terrain: wild
+exits: west=shrine-grove
+questdone: the-smiths-hammer | Bent nails and chips of painted wood are lying all over the ground. | Somebody has swept the ground, and wiped down the row of empty pegs on the back wall.
+description:
+  A smith's yard with a low wall round it, well away from the trees because
+  of the sparks. The forge is open at the front, where it used to have a
+  door. Bent nails and chips of painted wood are lying all over the ground.
 
 room: leaning-stone
 name: The Leaning Stone
@@ -334,6 +347,18 @@ description:
   A small demon in a stone house meant for a small god. It has put its
   feet up. It has been getting the god's rice. "Ozh," it tells you, with its
   mouth full. That's Abyssal for "mine."
+
+# It only fights if you do (The Smith's Hammer).
+monster: shield-maker
+name: a boar-headed shield-maker
+level: 82
+attacks: weapon
+weak: fire
+keywords: maker, shield-maker, boar-headed, boar, beastman
+spawn: forge-yard
+description:
+  A beastman with a boar's head and a mouthful of nails. He holds each door
+  up against his arm to see how it hangs, and he's quite particular.
 
 monster: ink-drinker
 name: an ink-drinker
@@ -606,3 +631,23 @@ description:
   A slim black case with three writing brushes in it, all worn down to the
   wood. The lid is scratched on the inside, where nobody would look: the
   date, and then the truth, in very small letters.
+
+# Sumi's thanks for "The Smith's Hammer" (design/side-stories-draft.md).
+# What it does in a fight is in server/fight-gear.js.
+item: sumis-arm-guard
+name: Sumi's arm guard
+kind: armour
+slot: wrists
+weight: cloth
+armour: 0
+level: 80
+quality: rare
+unique: yes
+bonus: hea +7
+value: 40 towers
+keywords: guard, arm guard, sumi
+description:
+  A plain steel guard for the forearm, with two hooks that fit over the
+  edge of a heavy breastplate. While you're wearing one, it takes one bad
+  blow for you each fight: the first that would leave you under a third of
+  your Hits. It won't stop a boss's big move.

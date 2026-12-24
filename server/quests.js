@@ -127,6 +127,14 @@ class Quests {
       .filter(([, p]) => !p.notChoice || !ch || !this.game.standing.pending(ch, p.notChoice));
   }
 
+  // "follow the sound": a sneak by another name, for a task with "follow".
+  // False if there's nothing here to follow.
+  follow(player, rest) {
+    const word = String(rest || '').trim().toLowerCase().split(/\s+/).pop();
+    const { character: ch } = player;
+    return this.tasksHere(ch, ch.room).some(({ step }) => step.follow && (!word || step.follow.includes(word))) && this.task(player, 'sneak');
+  }
+
   // The step you're on in a quest, or null once it's time to go back.
   current(ch, id) {
     const q = this.quest(id);

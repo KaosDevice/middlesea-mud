@@ -63,10 +63,10 @@ function reach(rooms, from, avoid = []) {
   return dist;
 }
 
-test('the map: 25 rooms, every way has a way back, and the approved links', () => {
+test('the map: 26 rooms (one for What the Carter Said), every way has a way back, and the approved links', () => {
   const { rooms } = world().game;
   const ids = Object.keys(rooms).filter((id) => id.startsWith(AREA));
-  assert.equal(ids.length, 25);
+  assert.equal(ids.length, 26);
   const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', southeast: 'northwest', northwest: 'southeast' };
   const links = new Set();
   for (const id of ids) {
@@ -82,7 +82,7 @@ test('the map: 25 rooms, every way has a way back, and the approved links', () =
     ['stream', 'snowfield', 'mine-mouth', 'inn', 'back-lane', 'sick-house', 'herring-girl', 'kings-hall'],
   ];
   const want = rows.flatMap((r) => r.slice(1).map((x, i) => [r[i], x]));
-  want.push(['quiet-fields', 'doorway'], ['bear-wood', 'west-road'], ['doorway', 'stream'], ['west-road', 'snowfield'], ['west-gate', 'mine-mouth'],
+  want.push(['quiet-fields', 'turning-place'], ['quiet-fields', 'doorway'], ['bear-wood', 'west-road'], ['doorway', 'stream'], ['west-road', 'snowfield'], ['west-gate', 'mine-mouth'],
     ['forge', 'west-square'], ['temple', 'long-street'], ['little-house', 'market'], ['west-square', 'inn'],
     ['choir-loft', 'dockside'], ['stewards-house', 'guest-hall'], ['stewards-house', 'listeners-room'], ['dockside', 'herring-girl'], ['guest-hall', 'kings-hall']);
   assert.deepEqual([...links].sort(), want.map((l) => l.sort().join(' ')).sort());
@@ -115,7 +115,7 @@ test('getting there: "travel door" from Dockside or the Wardens\' Post, at any l
   assert.equal(rooms['below/last-door'].journeys.length, 0);
 });
 
-test('campsite and menhir apart; no attackers in or next to them; 20 rooms without a band, and every quest room but one', () => {
+test('campsite and menhir apart; no attackers in or next to them; 21 rooms without a band, and every quest room but one', () => {
   const w = world();
   const { rooms } = w.game;
   assert.equal(rooms[P('doorway')].rest, 'campsite');
@@ -123,13 +123,13 @@ test('campsite and menhir apart; no attackers in or next to them; 20 rooms witho
   assert.equal(w.combat.monstersIn(P('root')).length, 0);
   const dist = reach(rooms, P('doorway'));
   assert.equal(dist[P('root')], 3);
-  assert.equal(Object.keys(dist).length, 25, 'every room can be walked to');
+  assert.equal(Object.keys(dist).length, 26, 'every room can be walked to');
   for (const room of [P('doorway'), P('root')]) {
     for (const r of [room, ...Object.values(rooms[room].exits)]) assert.ok(!w.combat.monstersIn(r).some((m) => m.flags.includes('aggressive')), r);
   }
   const bands = [...new Set(w.combat.slots.filter((s) => s.group && s.group.band && s.room.startsWith(AREA)).map((s) => s.room))];
   const quiet = reach(rooms, P('doorway'), bands);
-  assert.equal(Object.keys(quiet).length, 20);
+  assert.equal(Object.keys(quiet).length, 21);
   for (const [id, q] of Object.entries(S.quests)) {
     if (!S.people[q.giver].room.startsWith(AREA)) continue;
     for (const s of q.steps) {
@@ -139,9 +139,10 @@ test('campsite and menhir apart; no attackers in or next to them; 20 rooms witho
   }
 });
 
-test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
+test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
+    'copied-horse': [92, 'ordinary', '', '', ''], // What the Carter Said (design/side-stories-draft.md)
     'wrong-wolf': [92, 'ordinary', '', 'fire', ''], 'growling-bear': [88, 'tough', '', 'fire', ''], 'copied-footpad': [85, 'ordinary', 'sight', 'lightning', ''],
     'copied-foreman': [93, 'ordinary', '', 'lightning', ''], 'copied-gate-guard': [82, 'ordinary', 'sight', 'lightning', ''], 'copied-smith': [94, 'ordinary', '', '', 'fire'],
     'copied-singer': [96, 'ordinary', '', 'lightning', ''], 'copied-innkeeper': [95, 'ordinary', '', 'fire', ''], 'copied-drunk': [96, 'ordinary', '', 'fire', ''],
@@ -149,13 +150,13 @@ test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
     'cult-catcher': [84, 'ordinary', 'sight', 'frost', ''], 'herring-gull': [92, 'tough', '', 'fire', ''], 'cult-warden': [90, 'ordinary', 'sight', 'frost', ''],
     hessik: [90, 'named', '', 'frost', ''], 'song-king': [100, 'named', '', 'lightning', ''], sessarine: [100, 'named', '', 'frost', ''],
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith(AREA)).length, 18);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith(AREA)).length, 19);
   for (const [id, row] of Object.entries(want)) {
     const t = T[P(id)];
     assert.deepEqual([t.level, t.kind, t.flags.includes('aggressive') ? 'sight' : '', (t.weak || []).join(), (t.resists || []).join()], row, id);
   }
   const having = (flag) => Object.keys(want).filter((id) => T[P(id)].flags.includes(flag));
-  assert.deepEqual(having('animal'), ['wrong-wolf', 'growling-bear', 'herring-gull']);
+  assert.deepEqual(having('animal'), ['copied-horse', 'wrong-wolf', 'growling-bear', 'herring-gull']);
   assert.deepEqual(having('huge'), ['song-king', 'sessarine']);
 });
 
