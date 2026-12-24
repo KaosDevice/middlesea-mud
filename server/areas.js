@@ -35,11 +35,22 @@
 //                                                  "| up to 10" at the end lets that many in;
 //                                                  "| matches 15-20" raises everything inside to
 //                                                  the group's average level: write its monsters
-//                                                  for the lowest (design/sewer-draft.md)
+//                                                  for the lowest (design/sewer-draft.md).
+//                                                  "| matches 35-40, eases 4%": its bosses have
+//                                                  that share fewer Hits for each level past the
+//                                                  last new tier of gear (36 to 39), since the
+//                                                  players' gear stands still (design/park-draft.md)
 //   wayout: up | west-square/menhir | krupa | <words> | <words>
 //                                                 (optional, rooms inside a dungeon: a way out, never
 //                                                  in, once that monster is dead. The first words are
 //                                                  for trying it too soon, the second for "look" after)
+//   pen: <guard> | <its mother> | <words> x5     (optional, rooms inside a dungeon: a young animal in
+//                                                  a pen. Once the guard is dead, "open pen" lets it
+//                                                  out and its mother leaves wherever she is. The
+//                                                  words are for trying it too soon; for "look"
+//                                                  while it's there; for whoever opens it; for
+//                                                  everybody inside; and for "look" once it's gone;
+//                                                  design/park-draft.md)
 //   pass: east | level 100 | <words>              (optional: only players of that level or more get
 //                                                  through that exit; the words are what the others
 //                                                  see; design/dragon-draft.md)
@@ -301,7 +312,7 @@ function parseArea(text, file) {
       if (!ID_RE.test(value)) return err(n, `Room id "${value}" must be lower-case letters, numbers and hyphens.`);
       room = {
         id: value, line: n, name: null, light: 'normal', terrain: 'city', rest: null, menhir: false, healer: null, sign: null, writing: null, questDone: [], trainer: null, floor: [], floorLine: 0, exits: {}, exitLines: {}, description: [],
-        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null, door: null, pass: null, dungeon: null, each: null, wayout: null,
+        shop: null, barter: false, buysNothing: false, sells: [], likes: [], dislikes: [], refuses: [], shopLine: 0, journeys: [], rope: null, ropeLine: 0, search: null, wanders: null, door: null, pass: null, dungeon: null, each: null, wayout: null, pen: null,
       };
       rooms.push(room);
       monster = null;
@@ -789,15 +800,21 @@ function parseArea(text, file) {
       }
       case 'dungeon': {
         // "dungeon: in | level 23 | the hill fort" (design/hill-fort-draft.md).
-        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*([^|]+?)(?:\s*\|\s*up to (\d+))?(?:\s*\|\s*matches (\d+)\s*-\s*(\d+))?$/.exec(value);
+        const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*([^|]+?)(?:\s*\|\s*up to (\d+))?(?:\s*\|\s*matches (\d+)\s*-\s*(\d+)(?:\s*,\s*eases (\d+)%)?)?$/.exec(value);
         if (!d || !DIRECTIONS.includes(d[1]) || (d[4] && Number(d[4]) < 1)) err(n, 'Write a dungeon like "dungeon: in | level 23 | the hill fort" (and "| up to 10", for more than four players, or "| matches 15-20", to fit the group\'s level).');
-        else room.dungeon = { dir: d[1], level: Number(d[2]), name: d[3], ...(d[4] ? { most: Number(d[4]) } : {}), ...(d[5] ? { matches: { min: Number(d[5]), max: Number(d[6]) } } : {}), line: n };
+        else room.dungeon = { dir: d[1], level: Number(d[2]), name: d[3], ...(d[4] ? { most: Number(d[4]) } : {}), ...(d[5] ? { matches: { min: Number(d[5]), max: Number(d[6]), ...(d[7] ? { eases: Number(d[7]) } : {}) } } : {}), line: n };
         break;
       }
       case 'wayout': {
         const o = value.split('|').map((x) => x.trim());
         if (o.length !== 5 || !DIRECTIONS.includes(o[0]) || o.some((x) => !x)) err(n, 'Write a way out like "wayout: up | west-square/menhir | krupa | Krupa is in front of the ladder. | The ladder is clear."');
         else room.wayout = { dir: o[0], to: o[1], after: o[2], shut: o[3], open: o[4], line: n };
+        break;
+      }
+      case 'pen': {
+        const o = value.split('|').map((x) => x.trim());
+        if (o.length !== 7 || o.some((x) => !x)) err(n, 'Write a pen like "pen: tiger | mastodon | <too soon> | <the calf is here> | <you open it> | <everybody hears> | <the pen is empty>".');
+        else room.pen = { guard: o[0], mother: o[1], shut: o[2], here: o[3], opens: o[4], heard: o[5], empty: o[6], line: n };
         break;
       }
       case 'each': {
@@ -980,6 +997,7 @@ function buildWorld(files, startRoom) {
         dungeon: null, // resolved below: { dir, level, name, most, matches }
         each: null, // resolved below: { monsters, min, max }
         wayout: null, // resolved below: { dir, to, after, shut, open }
+        pen: null, // resolved below: { guard, mother, shut, here, opens, heard, empty }
         trainer: r.trainer,
         floor: [], // filled in below, once items are known
         shop: null, // filled in below, once items are known
@@ -1106,7 +1124,7 @@ function buildWorld(files, startRoom) {
       });
       const gives = oneEach(m.gives, 'gives');
       const prizes = m.prizes && { chance: m.prizes.chance, items: oneEach(m.prizes.items, 'has the prize') };
-      if (prizes && m.flags.includes('yields')) errors.push({ file: areaFiles.get(p.area.id), line: m.prizes.line, msg: `Monster "${m.id}" gives up instead of dying, so "prizes:" does nothing. Use "hoard:" and "gives:".` });
+      if (prizes && m.flags.includes('yields') && !m.hoard) errors.push({ file: areaFiles.get(p.area.id), line: m.prizes.line, msg: `Monster "${m.id}" gives up instead of dying, so "prizes:" needs "hoard:" too: what it leaves them in.` });
       if (m.hoard && !m.flags.includes('yields')) errors.push({ file: areaFiles.get(p.area.id), line: m.hoardLine, msg: `Monster "${m.id}" has "hoard:", so it needs the flag "yields".` });
       if (gives.length && !m.hoard) errors.push({ file: areaFiles.get(p.area.id), line: m.gives[0].line, msg: `Monster "${m.id}" has "gives:", so it needs "hoard:" too.` });
       monsters[id] = {
@@ -1311,6 +1329,16 @@ function resolveDungeons({ parsed, rooms, monsters, spawns, errors, areaFiles })
       else if (!rooms[out.to] || inside.has(out.to)) problem(p, line, `The way out of "${r.id}" must lead to a room outside the dungeon, and "${out.to}" isn't one.`);
       else if (!monsters[out.after]) problem(p, line, `"${out.after}", in the way out of "${r.id}", isn't a monster.`);
       else room.wayout = out;
+    }
+    for (const r of p.rooms) {
+      if (!r.pen) continue;
+      const { line, ...pen } = r.pen;
+      pen.guard = full(pen.guard);
+      pen.mother = full(pen.mother);
+      const missing = [pen.guard, pen.mother].find((id) => !monsters[id]);
+      if (!inside.has(full(r.id))) problem(p, line, `"pen:" is only for rooms inside a dungeon, and "${r.id}" isn't in one.`);
+      else if (missing) problem(p, line, `"${missing}", in the pen in "${r.id}", isn't a monster.`);
+      else rooms[full(r.id)].pen = pen;
     }
     for (const r of p.rooms) {
       if (!r.each) continue;

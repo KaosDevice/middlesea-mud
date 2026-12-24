@@ -3613,3 +3613,15 @@ it's over. Settled by the user before that:
   (Recommended)"; the Gull's Rest a place to rest, "Yes (Recommended)". Then: "Build it".
 - **Built** the same day. The ice devil came out harder than the draft's numbers (52 to 91%
   alone at level 12), and the draft's section 10 has those and Claude's small calls.
+
+### 7.37 The Prefect's Park, a dungeon for levels 35 to 40 (23 December 2026), built
+
+- The user asked "what's your idea for a level 35-40 dungeon?" Claude pitched a hunting lodge
+  with a "Margrave". The user: "he wouldn't be a margrave, the Empire has kind of a Song/Yuan
+  era China vibe, so the title and name would reflect that." So it became an imperial hunting
+  park with a prefect, and the World Bible now says "in the Song and Yuan eras".
+- **The user's picks:** "The calf (Recommended)", let out so that the mastodon leaves; "He
+  gives up (Recommended)"; prisoners "Freed at the end (Recommended)", with no quest; "15
+  rooms (Recommended)". Then: "Build it", with the draft's three recommendations.
+- The draft is `design/park-draft.md`; section 9 is what was built and measured. Every name,
+  line, foe and item in it is Claude's proposal.

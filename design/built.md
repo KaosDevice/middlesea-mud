@@ -1012,3 +1012,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   mare's bell are `server/fight-gear.js`, called from `combat.js`. A task's `follow:` words
   make "follow" do what "sneak" does. Measure both items with `sim/group-skills.js --story-gear`.
   Tests in `test/side-stories.test.js`.
+- **The Prefect's Park (23 December 2026)** (`design/park-draft.md`, notes 7.37):
+  `areas/park.txt`, north from the Mastodon Ground; Tuuli and Jarmo in
+  `server/quest-script.js`. New in area files: "pen:" ("open pen", in `server/dungeon.js`)
+  and "eases 3%" after "matches". A boss that gives up can now leave "prizes:" and
+  "mastercrafted: sure" in its "hoard:" (`leaveHoard` in `server/combat.js`). Tests in
+  `test/park.test.js`.

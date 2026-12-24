@@ -179,6 +179,7 @@ class Dungeons {
   start(doorId, names) {
     const { most, matches } = this.game.rooms[doorId].dungeon;
     const up = matches ? this.levelFor(names, matches) - matches.min : 0;
+    const ease = 1 - (((matches && matches.eases) || 0) * ((matches ? matches.min + up : 0) % 5)) / 100;
     const claim = { names: new Set(names.map((n) => n.toLowerCase())), size: Math.min(most || MOST, names.length), emptySince: this.combat.now, dead: new Set() };
     this.claims.set(doorId, claim);
     for (const n of claim.names) this.visits.set(`${doorId}|${n}`, this.now());
@@ -191,7 +192,7 @@ class Dungeons {
       const f = t.fits || {};
       this.combat.spawn(t.id, t.lair, null, {
         tag, level: (f.levels ? f.levels[at] : t.level) + up, kind: f.kinds ? f.kinds[at] : t.kind,
-        hitsPct: f.hits ? f.hits[at] : 100, damagePct: f.damage ? f.damage[at] : 100,
+        hitsPct: (f.hits ? f.hits[at] : 100) * ease, damagePct: f.damage ? f.damage[at] : 100,
       });
     }
     for (const id of inside) {
@@ -260,8 +261,44 @@ class Dungeons {
   // Has this one been killed in the visit going on in this room's dungeon?
   // (Olen goes home once Grell is dead.)
   fallen(roomId, template) {
-    const claim = this.claims.get(this.doorFor(roomId));
+    // At the way in too: Tuuli goes home once Prefect Shu is beaten.
+    const claim = this.claims.get(this.doorFor(roomId) || roomId);
     return Boolean(claim && claim.dead.has(template));
+  }
+
+  // ---------- A pen ("pen:"; the mastodon's calf, design/park-draft.md) ----------
+
+  // Has it been let out, or has its mother come for it herself?
+  penEmpty(roomId) {
+    const { pen } = this.game.rooms[roomId];
+    const claim = this.claims.get(this.doorFor(roomId));
+    return Boolean(claim && (claim.penOpen || claim.dead.has(pen.mother)));
+  }
+
+  // "open pen": the young one goes, and its mother leaves whatever she's doing.
+  openPen(player, rest) {
+    const { game } = this;
+    const { room } = player.character;
+    const { pen } = game.rooms[room];
+    const word = String(rest || '').trim().toLowerCase().replace(/^(the|a)\s+/, '');
+    if (!word) return player.send('Open what?');
+    if (!pen || !['pen', 'gate', 'calf', 'bar', 'calf pen', 'pen gate'].includes(word)) return player.send(`You can't open "${rest}".`);
+    if (this.combat.inFight(player)) return player.send('You\'re busy fighting!');
+    if (this.penEmpty(room)) return player.send(pen.empty);
+    const claim = this.claims.get(this.doorFor(room));
+    if (!claim) return player.send(pen.shut);
+    if (this.combat.monstersIn(room).some((m) => m.template === pen.guard)) return player.send(pen.shut);
+    game.stealth.reveal(player, 'You step out of hiding.');
+    claim.penOpen = true;
+    player.send(pen.opens);
+    game.toRoom(room, `${player.character.name} opens the pen.`, player);
+    for (const m of [...this.combat.monsters]) {
+      if (m.template !== pen.mother || m.dungeon !== this.doorFor(room)) continue;
+      this.combat.monsters.delete(m);
+      this.combat.leavesFights(m);
+    }
+    for (const p of game.players.values()) if (this.inside(this.doorFor(room)).has(p.character.room) && isReady(p.character)) p.send(pen.heard);
+    return undefined;
   }
 
   died(m) {
@@ -276,6 +313,8 @@ class Dungeons {
 
   // A line for "look" at the way in.
   describeRoom(player, roomId) {
+    const { pen } = this.game.rooms[roomId] || {};
+    if (pen) return [this.penEmpty(roomId) ? pen.empty : pen.here];
     const d = (this.game.rooms[roomId] || {}).dungeon;
     const out = this.wayOut(player);
     if (out) return [`${out.open} (Type "${out.dir}" to leave that way. You can't come back in by it.)`];

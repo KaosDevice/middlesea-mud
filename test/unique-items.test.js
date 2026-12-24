@@ -31,6 +31,7 @@ const UNIQUE = [
   'north-pass/icicle-staff', 'north-pass/road-ring', 'north-pass/shed-claw', 'north-pass/white-bow', 'north-pass/winters-edge',
   'northern-sea/ailas-tent', 'northern-sea/arvos-mittens', 'northern-sea/carpenters-ring', 'northern-sea/maws-tooth', 'northern-sea/seal-callers-charm', 'northern-sea/vanes-cutlass',
   'old-mines/engineers-gloves', 'old-mines/foremans-ring', 'old-mines/war-cleaver',
+  'park/long-sleeves', 'park/needle-case', 'park/office-seal', 'park/prefects-hat', 'park/scorched-apron', 'park/signed-release', 'park/spent-lance',
   'rampart/breakers-maul', 'rampart/copper-rivet', 'rampart/grandmothers-ring', 'rampart/grithas-thimble', 'rampart/oskels-rag', 'rampart/signes-mitten', 'rampart/skarns-knife',
   'ruin/barrel-strap', 'ruin/captains-call', 'ruin/gunners-gloves', 'ruin/gunners-rammer', 'ruin/krazhuls-loan', 'ruin/skorvugs-keys',
   'sewer/drain-boots', 'sewer/marten-hood', 'sewer/powder-bow',

@@ -262,9 +262,9 @@ test('the page: "getting ready", and both buttons, only with a boss that has a m
   assert.equal(s().answers, undefined);
 });
 
-test('four bosses have a move, and "help dodge" explains it', () => {
+test('five bosses have a move (Shu\'s is tested in park.test.js), and "help dodge" explains it', () => {
   const { monsters } = loadWorld(AREAS);
-  assert.deepEqual(Object.values(monsters).filter((m) => m.move).map((m) => m.id).sort(), Object.values(BOSS).map(([id]) => id).sort());
+  assert.deepEqual(Object.values(monsters).filter((m) => m.move).map((m) => m.id).sort(), [...Object.values(BOSS).map(([id]) => id), 'park/shu'].sort());
   for (const word of ['dodge', 'brace']) assert.match(String(helpText ? helpText(word) : world('grell').people[0].say(`help ${word}`)), /Boss moves/);
 });
 

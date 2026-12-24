@@ -85,8 +85,8 @@ test('every camp is a real place to rest, and suits the level', () => {
 
 test('dungeon doors: only the ones the level allows', () => {
   const w = world();
-  assert.deepEqual(w.tc.doors(48).map((d) => d.level), [15, 23, 48]);
-  assert.equal(w.tc.doors().length, 5);
+  assert.deepEqual(w.tc.doors(48).map((d) => d.level), [15, 23, 35, 48]);
+  assert.equal(w.tc.doors().length, 6);
   assert.throws(() => w.make({ level: 25, start: 'keep/inlet-path' }), /too high/);
   assert.throws(() => w.make({ level: 25, start: 'west-square/west-square' }), /too high/);
   const door = w.tc.doors(25)[1].id;

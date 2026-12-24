@@ -58,7 +58,7 @@ test('the numbers are as approved, and the fire imp is ready in the proving grou
   assert.deepEqual(imp.weak, ['frost']);
   assert.ok(!w.combat.slots.some((s) => s.template === IMP), 'GM spawn only');
   const burners = Object.values(w.combat.templates).filter((t) => t.burns).map((t) => t.id);
-  assert.deepEqual(burners, [IMP], 'no other monster burns yet');
+  assert.deepEqual(burners.sort(), ['park/hesh', IMP], 'only these burn: Sergeant Hesh has a fire lance');
 });
 
 test('a flame attack that lands sets you alight on the fumble dice; a new flame restarts it', () => {

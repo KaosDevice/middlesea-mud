@@ -37,6 +37,8 @@
 //     room of a dungeon, as built, for a team of 1 to 10 (design/dragon-draft.md):
 //     --boss 200 1 100 north-pass/saddle high-shelf 10
 //     (any level: they wear the newest plain gear they can use)
+//     --calf: with the Prefect's Park's pen opened first (design/park-draft.md); --visit
+//     opens it by itself if the calf's yard is one of the rooms
 //   --named <fights> <seed> <level> <monster> [size]: one try at a boss outside the
 //     dungeons, as built (design/boss-odds-draft.md): --named 300 1 38 beast-wastes/ghorrak
 //     ("<guard>,<boss>": the guard first, then the boss, with no rest between;
@@ -346,6 +348,7 @@ if (BOSS) {
       YARD = lair;
       for (const p of team) ready(p, null);
       game.dungeons.start(wayIn, team.map((p) => p.name));
+      if (process.argv.includes('--calf')) for (const r of Object.values(game.rooms)) if (r.pen) for (const m of [...combat.monsters]) if (m.template === r.pen.mother) combat.monsters.delete(m);
       const foes = combat.monstersIn(lair).filter((m) => m.dungeon);
       const left = () => foes.some((m) => combat.monsters.has(m));
       for (const p of team) { p.player.lastCommand = Infinity; for (const m of foes) combat.engage(p.player, m, 2); }
@@ -439,6 +442,7 @@ if (VISIT) {
           }
         }
         if (boss) bosses += 1;
+        if (game.rooms[room].pen) { team[0].ch.room = room; game.command(team[0].player, 'open pen'); }
       }
       return { done: true, deaths, seconds, bosses };
     } finally { game.death.dies = dies; }

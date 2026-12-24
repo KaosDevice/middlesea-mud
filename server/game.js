@@ -74,7 +74,7 @@ const SHORT_COMMANDS = [
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
   'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight', 'standing',
-  'dodge', 'brace', 'pitch', 'blow', 'listen', 'free', 'untie', 'stay', 'come', 'clean',
+  'dodge', 'brace', 'pitch', 'blow', 'listen', 'free', 'untie', 'stay', 'come', 'clean', 'open',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -636,6 +636,7 @@ class Game {
       case 'group': return this.groups.command(player, rest);
       case 'gt': return this.groups.say(player, rest);
       case 'search': return this.search(player);
+      case 'open': return this.dungeons.openPen(player, rest);
       case 'pitch': return this.travelGear.pitch(player, rest);
       case 'listen': return this.travelGear.listen(player, rest);
       case 'blow': return this.travelGear.blow(player, rest);

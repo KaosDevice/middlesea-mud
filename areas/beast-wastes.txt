@@ -232,11 +232,12 @@ room: mastodon-ground
 name: The Mastodon Ground
 light: sunlit
 terrain: wild
-exits: west=wolf-run, east=red-jaw-gate
+exits: west=wolf-run, east=red-jaw-gate, north=park/park-notice
 description:
   Churned snow and broken trees, where something huge has been feeding.
   Dung the size of a barrel lies steaming. To the east, smoke rises from
-  behind a wall of piled stones.
+  behind a wall of piled stones. To the north there's another wall, a red
+  one, with a roof on it.
 
 # ---------- The ruins and the war camp (levels 38-40) ----------
 

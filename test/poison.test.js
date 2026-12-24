@@ -54,7 +54,7 @@ test('the numbers and the world are as approved', () => {
   assert.equal(w.combat.templates['west-road/tundra-spider'].poison, 'venom');
   assert.equal(w.combat.templates['west-road/web-mother'].poison, 'venom');
   const poisonous = Object.values(w.combat.templates).filter((t) => t.poison).map((t) => `${t.id} ${t.poison}`).sort();
-  assert.deepEqual(poisonous, ['near-tundra/frost-web-spider numbing', 'tribe-lands/frost-spider numbing', 'west-road/tundra-spider venom', 'west-road/web-mother venom']);
+  assert.deepEqual(poisonous, ['near-tundra/frost-web-spider numbing', 'park/mingo numbing', 'tribe-lands/frost-spider numbing', 'west-road/tundra-spider venom', 'west-road/web-mother venom']);
   assert.deepEqual(R.NUMBING, { chance: 10, toHit: 20, rounds: 3 });
   const antidote = w.game.inventory.templates['common/antidote'];
   assert.equal(antidote.cures, 'poison');

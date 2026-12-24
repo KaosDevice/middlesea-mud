@@ -1,0 +1,468 @@
+# The Prefect's Park: the dungeon for levels 35 to 40, one to four players.
+# Claude's draft, approved by the user on 23 December 2026
+# (design/park-draft.md). The levels here are for a group of level 35: they
+# go up with the group, to 40. The way in is north from the beast wastes'
+# Mastodon Ground. The Park Notice is outside the dungeon and always quiet:
+# anyone who dies inside comes back there. Its rules are in server/dungeon.js.
+# Prefect Shu gives up instead of dying. Let the calf out of the Calf Yard
+# ("pen:") and the mastodon leaves him. Tuuli, at the notice, and Jarmo, in
+# the lockup, are in server/quest-script.js.
+
+area: park
+name: The Prefect's Park
+
+# ---------- Outside ----------
+
+room: park-notice
+name: The Park Notice
+light: sunlit
+terrain: wild
+dungeon: in | level 35 | the Prefect's Park | matches 35-40, eases 3%
+exits: in=gatehouse, south=beast-wastes/mastodon-ground
+description:
+  A long red wall runs across the badlands, with a tiled roof on top of it
+  to keep the snow off. In front of the gate is a painted board of rules.
+  The handwriting is very good, and it's in Tennic, which hardly anyone out
+  here can read.
+
+# ---------- The outer park ----------
+
+room: gatehouse
+name: The Gatehouse
+light: normal
+terrain: indoors
+each: park-guard | levels 33-34
+exits: out=park-notice, north=beaters-camp
+description:
+  A red gate under a tiled roof, with a bench, a brazier and a book to sign
+  in. A long stretch of the wall beside it has been scorched black. The
+  beastmen next door came over there once, and they haven't tried it again.
+
+room: beaters-camp
+name: The Beaters' Camp
+light: sunlit
+terrain: wild
+each: beater | levels 33-34
+exits: south=gatehouse, west=cook-tent, east=falcon-mews, north=cat-run
+description:
+  Neat brown tents stand in rows. Drums and wooden clappers hang from a
+  rail, for driving game toward whoever is hunting. The drum skins are
+  still tight and clean. Nobody has hunted here yet.
+
+room: cook-tent
+name: The Cook Tent
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=beaters-camp
+description:
+  A big iron pan hangs over the fire, and it's still hot. There's rice in
+  one tub, pickles in another, and a stack of bowls. The cook has gone to
+  see what the shouting is about.
+
+room: falcon-mews
+name: The Falcon Mews
+light: dim
+terrain: indoors
+each: falconer | levels 33-34
+exits: west=beaters-camp
+description:
+  Hooded birds sit along a padded rail, shifting from foot to foot. Each
+  one has its name on a silk tag. It's warmer in here than in the tents.
+
+room: cat-run
+name: The Cat Run
+light: sunlit
+terrain: wild
+exits: south=beaters-camp, north=raked-walk
+description:
+  A long strip of frozen grass between two walls, worn bare down the
+  middle. There's a post at each end where something has turned round, over
+  and over, for want of anywhere further to go.
+
+# ---------- The offices ----------
+
+room: raked-walk
+name: The Raked Walk
+light: sunlit
+terrain: wild
+each: park-guard | levels 33-34
+exits: south=cat-run, west=lockup, east=animal-pens, north=records-office
+description:
+  White gravel, raked in straight lines from wall to wall. A rake leans by
+  the gate, ready for whoever walks on it. Some small, bare trees have been
+  tied up in straw against the cold.
+
+room: lockup
+name: The Lockup
+light: normal
+terrain: indoors
+exits: east=raked-walk
+description:
+  A clean shed with bars down the middle and a stove on the side where the
+  prisoners are. There are blankets, and a bucket with a lid. A bill for
+  each prisoner's fine is nailed up where they can all see it.
+
+room: animal-pens
+name: The Animal Pens
+light: sunlit
+terrain: wild
+each: beater | levels 33-34
+exits: west=raked-walk, east=calf-yard
+description:
+  Deer, boar and one very bad-tempered goat stand in clean pens, with a
+  painted label on each. Every so often something in the next yard calls
+  out, high and long, like a badly blown horn.
+
+room: calf-yard
+name: The Calf Yard
+light: sunlit
+terrain: wild
+exits: west=animal-pens
+pen: tiger | mastodon | The tiger's chain goes right across the gate, and there's a tiger on it. | A mastodon calf stands in the pen, as tall as your chest and covered in red wool, calling for its mother. (Type "open pen" to let it out.) | You lift the bar and pull the gate open. The calf looks at it, looks at you, and goes through at a run. | Up at the pavilion, a fence goes down. A mastodon comes along the walk with a silk cloth sliding off her back, straight past everybody, and meets the calf halfway. They go out through the park wall together, and leave a hole in it. | The pen is empty, and there's a hole in the park wall the size of a mastodon.
+description:
+  A yard walled with whole tree trunks. An iron ring is set in a stone in
+  the middle, with a chain on it as thick as your wrist. The pen on the far
+  side is made of trunks too, and has a heavy bar across the gate.
+
+room: records-office
+name: The Records Office
+light: normal
+terrain: indoors
+exits: south=raked-walk, east=map-room, north=powder-court
+description:
+  Shelves of blue books go up to the roof, each one sewn by hand. They
+  record the weather, the deer, the state of the paths, and that no
+  visitors came. On the long desk are thread, paste, a stone for grinding
+  ink, and a drawer that's open a little way.
+
+room: map-room
+name: The Map Room
+light: normal
+terrain: indoors
+each: park-guard | levels 33-34
+exits: west=records-office
+description:
+  The whole district is painted on a sheet of silk that covers one wall. It
+  has villages on it, and rice fields, and a bridge. There's nothing at all
+  out here where the villages are supposed to be. The mountains are right.
+
+# ---------- The guest's side ----------
+
+room: powder-court
+name: The Powder Court
+light: normal
+terrain: wild
+exits: south=records-office, west=guest-house, north=lantern-steps
+description:
+  A square yard with a canvas roof over a stack of casks. Each cask has a
+  paper label that says it's fireworks, for the guest's welcome. Sand has
+  been put down everywhere, and there are buckets of it along the wall.
+
+room: guest-house
+name: The Guest House
+light: normal
+terrain: indoors
+rest: campsite
+exits: east=powder-court
+description:
+  Silk quilts are turned back on a wide bed, and the stove is lit. There's
+  fresh tea in the pot. Somebody makes it every morning, for a guest who
+  hasn't come, and pours it away every night.
+
+room: lantern-steps
+name: The Lantern Steps
+light: normal
+terrain: wild
+each: park-guard | levels 33-34
+exits: south=powder-court, north=hunting-pavilion
+description:
+  Wide wooden steps go up the hill between two rows of paper lanterns. All
+  of them are lit, in the middle of the day. The snow has been swept off
+  each step and piled neatly at the ends.
+
+room: hunting-pavilion
+name: The Hunting Pavilion
+light: normal
+terrain: indoors
+exits: south=lantern-steps
+description:
+  An open hall on red pillars, with a view over the whole park. A rack of
+  bows stands ready for the hunt, and none of them has been strung. There's
+  one good chair, with a cushion, and a card on the cushion that says who
+  it's being kept for. It doesn't give a name.
+
+# ---------- Monsters ----------
+
+monster: park-guard
+name: a park guard
+level: 34
+flags: aggressive
+attacks: weapon
+keywords: guard, park
+loot: gear/t35-medium-chest 4%, gear/t35-medium-legs 4%, gear/t35-spear 4%, common/healing-draught 8%
+description:
+  A guard in a padded coat sewn with iron plates, holding a long spear with
+  a red tassel. The coat is a good one. The boots have been mended with
+  string.
+
+monster: beater
+name: a beater
+level: 34
+attacks: weapon
+keywords: beater
+loot: gear/t35-light-hands 4%, gear/t35-light-feet 4%, common/healing-draught 8%
+description:
+  One of the people who drive the game: quilted jacket, felt hat, and a
+  heavy stick for hitting bushes. A wooden whistle hangs on a string.
+
+monster: falconer
+name: a falconer
+level: 34
+attacks: weapon
+keywords: falconer
+loot: gear/t35-light-chest 4%, gear/t35-light-head 4%, gear/t35-bow 4%
+description:
+  A falconer in a long blue coat, with one thick leather glove and a short
+  sword. The bird on the glove has its hood off.
+
+monster: renzu
+name: Renzu
+level: 35
+kind: named
+attacks: weapon
+keywords: renzu, keeper
+lair: cat-run
+fits: hits 20% 35% 65% 100% | damage 70% 110% 110% 110%
+shuts: One of the cats is lying across the gap in the wall, watching you. "Leave it till I've finished," Renzu calls.
+bars: north | One of the cats gets there before you do. "They like you to stay on this side," says Renzu.
+prizes: 35% | long-sleeves = rogue/scout
+greets: A woman with a feather on a stick stops running, and so do the two cats that were chasing it. "They told me open country," says Renzu. "I turned down a post with a garden for this." She puts the stick away. "Well. They need the exercise."
+description:
+  A tall, lean woman in long padded sleeves, clawed to ribbons below the
+  elbow. She keeps the hunting cats, and buys their meat out of her own
+  pay. She looks at them a good deal more than she looks at you.
+
+monster: cheetah
+name: a hunting cat
+level: 35
+flags: animal
+keywords: cat, cheetah, hunting, first
+lair: cat-run
+fits: hits 35% 60% 80% 100% | damage 60% 85% 95% 100% | levels 28 32 34 35
+description:
+  A cheetah, long-legged and spotted, in a red leather collar. It's bred
+  to run down deer, and there isn't room in here to get up to speed.
+
+monster: second-cheetah
+name: a second hunting cat
+level: 35
+flags: animal
+keywords: cat, cheetah, hunting, second
+lair: cat-run
+fits: hits 35% 60% 80% 100% | damage 60% 85% 95% 100% | levels 28 32 34 35
+description:
+  A cheetah like the other one, a little darker, in a blue leather collar.
+  It keeps looking at Renzu to see whether this is a game.
+
+monster: mingo
+name: Chief Clerk Mingo
+level: 35
+kind: named
+attacks: weapon
+poison: numbing
+keywords: mingo, clerk, chief
+lair: records-office
+fits: hits 26% 59% 122% 176% | damage 85% 120% 125% 130%
+shuts: The office door has a card hung on it. "Closed for the moment," says Mingo, from inside.
+bars: north | Mingo has pushed the desk across the door. "Not without a pass," he says. "I issue the passes."
+prizes: 35% | needle-case = mage, office-seal = priest/holy warrior
+greets: A small man with a civet's head looks up from a book he's sewing. "Name," says Mingo. "Business. Who let you in, and where they've gone." He looks at the gravel on the floor behind you, and takes a needle out of the drawer.
+description:
+  One of the Empire's animal-kin, waist high, with the sharp, striped face
+  of a civet, and ink on his cuffs. The needles are for sewing the records
+  into books. The jar next to them in the drawer is for the rats.
+
+monster: hesh
+name: Fire-Lance Sergeant Hesh
+level: 35
+kind: named
+attacks: weapon
+burns: yes
+keywords: hesh, sergeant, fire-lance
+lair: powder-court
+fits: hits 25% 57% 117% 171% | damage 85% 120% 125% 130%
+shuts: There's too much smoke in the yard to see your way in. "Stay out of it," Hesh shouts.
+bars: north | Hesh puts the fire lance across the steps. It's lit. "That's far enough," she says.
+prizes: 35% | spent-lance = warrior/holy warrior, scorched-apron = warrior/holy warrior
+greets: A soldier in a scorched apron steps in front of the casks. "They're fireworks," says Hesh, before you've asked. "It says so on the paper, and I signed the paper." She lights the end of her lance from the brazier.
+description:
+  A square, gray-haired soldier with no eyebrows. Her spear has a paper
+  tube tied on behind the point, packed with powder. She looks round at the
+  casks more often than she'd like you to notice.
+
+monster: tiger
+name: the guest's tiger
+level: 36
+kind: named
+flags: animal
+keywords: tiger
+lair: calf-yard
+fits: hits 21% 47% 101% 149% | damage 85% 120% 125% 130%
+shuts: The tiger is at the end of its chain, right behind the gate. You'd have to climb over it to get in.
+greets: A tiger gets up off the straw, and its chain slides after it. It has a card round its neck, with ribbon on it. It's a present for somebody.
+description:
+  A very big tiger on a very thick chain. The chain is long enough to reach
+  the gate of the pen, and too short to reach the calf. Somebody measured
+  that with care.
+
+monster: shu
+name: Prefect Daolen Shu
+level: 36
+kind: named
+flags: yields
+attacks: weapon
+keywords: shu, prefect, daolen
+lair: hunting-pavilion
+fits: hits 25% 61% 128% 180% | damage 85% 115% 115% 120%
+move: brace | 35% | down
+together: mastodon | Shu reaches up for the mastodon's ear, and there's no mastodon there.
+warns: Shu taps the mastodon behind the ear with his whip. She lowers her head and scrapes one foot along the floor.
+lands: The mastodon comes across the hall at everybody, and you go down under the edge of it.
+missed: You get your shoulder against a pillar, and she goes by. The pillar moves a little.
+shuts: A guard's rope has been tied across the steps, with a card on it. "One party at a time, please," Shu calls down.
+hoard: the Prefect's desk
+prizes: 50% | prefects-hat = mage/priest, signed-release
+mastercrafted: sure
+greets: "You haven't signed in," says Prefect Shu. He sounds more disappointed than angry. "There's a book at the gate. This is an imperial park, and it's kept for a guest. I can't have people walking about in it before he comes." He takes a riding whip down from its hook.
+dies: Shu puts the whip down, straightens his hat and gets out his brush. "I'll need your name, for the record," he says. "I'm releasing everybody. It has to be done properly." He writes it all out, stamps it and sends it down the hill. A minute later you hear the lockup doors, and Tuuli shouting at her brother.
+description:
+  A thin, upright man of about fifty in a red official's robe, and a black
+  gauze hat with a long stiff wing on each side. He was somebody in a
+  comfortable city, until he corrected the wrong person in front of
+  guests. The robe has been brushed today, and so has the floor.
+
+monster: mastodon
+name: the park's mastodon
+level: 35
+flags: animal, yields
+keywords: mastodon
+lair: hunting-pavilion
+fits: hits 56% 74% 48% 58% | damage 60% 85% 78% 80% | levels 28 32 34 35
+greets: A mastodon stands behind him with a silk cloth over her back. She isn't watching you. She's got her ears out toward the pens.
+dies: The mastodon has had enough. She backs out through the fence and goes off down the hill, calling, and something small calls back. You hear the pen break, and then the park wall.
+description:
+  A cow mastodon, taller than the gate, with a silk cloth on her back and
+  tassels on her tusks. Nobody has tamed her. She does what she's told
+  because they've got her calf.
+
+# ---------- Items ----------
+
+item: long-sleeves
+name: Renzu's long sleeves
+kind: armour
+slot: hands
+weight: light
+armour: 2
+level: 35
+quality: rare
+unique: yes
+bonus: hea +3, dex +1
+value: 19 towers
+keywords: sleeves, long, gloves, renzu
+description:
+  Padded leather gloves that go up past the elbow, clawed to ribbons on the
+  outside and still sound on the inside.
+
+item: needle-case
+name: Mingo's needle case
+kind: armour
+slot: trinket
+armour: 0
+level: 35
+quality: rare
+unique: yes
+bonus: int +3, wil +1
+value: 19 towers
+keywords: case, needle, needles, mingo
+description:
+  A flat bone case with a row of long needles in it, for sewing pages into
+  books. The poison has been washed off. Hold them by the other end anyway.
+
+item: office-seal
+name: the park office's seal
+kind: armour
+slot: neck
+armour: 0
+level: 35
+quality: rare
+unique: yes
+bonus: spi +3, hea +1
+value: 19 towers
+keywords: seal, office, park, stamp
+description:
+  A square of green stone on a cord, cut with the name of a district nobody
+  lives in. There's still red ink in the corners.
+
+item: spent-lance
+name: a spent fire lance
+kind: weapon
+weapon: spear
+level: 35
+quality: rare
+unique: yes
+effect: fire
+value: 40 towers
+keywords: lance, fire, spear, spent
+description:
+  A soldier's spear with a paper tube tied on behind the point, black at
+  the mouth. The sergeant said it was used up. It isn't.
+
+item: scorched-apron
+name: Hesh's scorched apron
+kind: armour
+slot: waist
+weight: heavy
+armour: 0
+level: 35
+quality: rare
+unique: yes
+bonus: str +3, hea +1
+value: 19 towers
+keywords: apron, scorched, hesh
+description:
+  A thick quilted apron with iron sewn into the hem, burned black all down
+  the front. The back is as good as new.
+
+item: prefects-hat
+name: the Prefect's hat
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 35
+quality: rare
+unique: yes
+bonus: int +3, hea +1
+value: 19 towers
+keywords: hat, prefect, gauze, shu
+description:
+  Black gauze over a stiff frame, with a long thin wing sticking out on
+  each side. It stops people whispering to each other in meetings. You'll
+  need to mind doorways.
+
+item: signed-release
+name: a signed release
+kind: armour
+slot: trinket
+armour: 0
+level: 35
+quality: rare
+unique: yes
+bonus: hea +3, wil +1
+value: 19 towers
+keywords: release, signed, paper
+description:
+  A sheet of good paper in a stiff sleeve. It says that you're free to go
+  wherever you like, and that nobody is to stop you. It's been stamped
+  twice.

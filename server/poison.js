@@ -44,8 +44,8 @@ class Poison {
     const again = Boolean(ch.poison && ch.poison.kind === kind);
     ch.poison = { kind, rounds: RULES[kind].rounds, from: the(m.name) };
     player.send(green(again
-      ? `${cap(the(m.name))}'s bite ${kind === 'venom' ? 'burns' : 'stings'}. Fresh ${WORDS[kind].name}! (${RULES[kind].rounds} rounds again.)`
-      : `${cap(the(m.name))}'s bite ${kind === 'venom' ? 'burns' : 'stings with cold'}. ${WORDS[kind].fresh}`));
+      ? `${cap(the(m.name))}'s ${t.attacks === 'weapon' ? 'jab' : 'bite'} ${kind === 'venom' ? 'burns' : 'stings'}. Fresh ${WORDS[kind].name}! (${RULES[kind].rounds} rounds again.)`
+      : `${cap(the(m.name))}'s ${t.attacks === 'weapon' ? 'jab' : 'bite'} ${kind === 'venom' ? 'burns' : 'stings with cold'}. ${WORDS[kind].fresh}`));
   }
 
   // Your weapon blows' to-hit change while numbed (combat.playerAttacks).

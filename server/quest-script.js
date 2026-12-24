@@ -60,6 +60,8 @@
 // Halka Long-Track runs the sled to the sea ice.
 const EYLA = 'Eyla keeps her voice down. "They took us off the shore, a boatload at a time. Skorvug Dhazh has the pens on the ice. He\'ll tell you how well he feeds us. The walrus only minds the crew. Ghezhk won\'t leave those guns, and wants paying. The captain\'s right at the back of the ship, and her brother with her. If you hit one you\'ll have both. I can walk these people home, but not while she\'s alive to send the boats after us."';
 const HALVAR = 'Halvar leans on his fork. "You\'ll have met Mugg. Drosa\'s next, on the sand, and then the little dwarf upstairs with the pick. Mind him. Asta\'s above that. She\'s a good girl, and she\'ll fight you, but she knows when to stop. And he\'s at the top, at his window, looking at the valley they put him out of. Three families came up to his gate in a bad winter, with their herds, and he kept it shut. Some of them died in the snow. He\'ll tell you there wasn\'t the hay. There was. I stacked it, and I\'d counted it twice. I told him so in the spring. He\'s hardly said a word to me since."';
+const TUULI = 'Tuuli has read the board, or looked at it. "It says we\'re trespassing," she says. "My grandmother hunted here. They took my brother Jarmo off this very path. Renzu has the cats, first thing past the tents. Then there\'s a clerk with needles, and you don\'t want to be stuck with one, and a sergeant who\'ll set fire to you if you go near her barrels. The Prefect\'s at the top, and he\'s got a mastodon. She\'s not his. They took her calf, and she walked in after it. If somebody let that calf out, she\'d be gone before he could get his hat straight."';
+const JARMO = 'Jarmo comes up to the bars. "The food\'s good, I\'ll give them that," he says. "He came down himself to say he was sorry about the fine, and then he wouldn\'t lower it. Listen. The calf\'s two yards along, past the deer. They\'ve got a tiger chained across the gate. Deal with that, and you can open the pen. Its mother won\'t stay up there with him a minute longer. I\'d do it myself, but, well." He pats the bars.';
 const OLEN = 'Olen pulls the blanket round his shoulders. "Forty sacks of meal I had on, and they fed me my own meal. Tovik has the gate. Sour, but never hit me. Yeva\'s up past the dogs, and that bear does what she says. Grell\'s in the top hall. Grell reckons somebody will pay to have me back. My brother won\'t, I can tell you that. I\'ll sit here till it\'s over, if it\'s all the same to you."';
 const HALKA = 'Halka doesn\'t look up from the harness. "I run to the sea ice and back. Say \'travel sea\' when you\'re ready. The hunters out there are my mother\'s people, and some of them are missing. And mind yourself. Out there the bears are the easy part."';
 
@@ -297,6 +299,28 @@ module.exports = {
       description: 'A lean, brown-faced woman of about fifty in a reindeer coat with the belt gone. She has given her blanket to somebody else.',
       greet: EYLA,
       nothing: EYLA,
+    },
+    // ---------- The Prefect's Park (the dungeon for levels 35 to 40; approved 23 December 2026, design/park-draft.md) ----------
+    // Neither gives quests. Both go home once Prefect Shu is beaten, until the next visit.
+    tuuli: {
+      name: 'Tuuli',
+      keywords: ['tuuli', 'hunter'],
+      room: 'park/park-notice',
+      goneOnceDead: 'park/shu',
+      here: 'Tuuli, a hunter from the camps, is walking up and down in front of the gate.',
+      description: 'A short, broad woman in a wolfskin coat, with a bow on her back and an empty sled behind her. The sled is her brother\'s. She keeps looking at the gate as if she might go through it by herself.',
+      greet: TUULI,
+      nothing: TUULI,
+    },
+    jarmo: {
+      name: 'Jarmo',
+      keywords: ['jarmo', 'prisoner', 'hunter'],
+      room: 'park/lockup',
+      goneOnceDead: 'park/shu',
+      here: 'Jarmo, Tuuli\'s brother, is at the bars, with the other hunters behind him round the stove.',
+      description: 'A young hunter with a frostbitten nose and a bowl of rice in his hand. He was going home with two hares when they arrested him. The hares are on the bill as well.',
+      greet: JARMO,
+      nothing: JARMO,
     },
     // ---------- The hill fort (the level 25 dungeon; approved 22 December 2026, design/hill-fort-draft.md) ----------
     // Olen gives no quests. He goes home once Grell is dead, until the next visit.

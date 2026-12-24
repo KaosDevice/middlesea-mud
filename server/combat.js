@@ -580,17 +580,22 @@ class Combat {
     return true;
   }
 
-  // A shaken monster leaves the room for 3 rounds, then may come back.
-  runOff(m) {
-    const room = m.room;
-    const target = m.target;
-    this.game.toRoom(room, `${cap(the(m.name))} flees in terror!`);
+  // Out of every fight it's in, alive (it ran, or it has gone).
+  leavesFights(m) {
     for (const p of this.game.players.values()) {
       if (!p.fight || !p.fight.foes.has(m)) continue;
       p.fight.foes.delete(m);
       if (p.fight.target === m) p.fight.target = null;
       if (!p.fight.foes.size) { p.fight = null; p.send('The fight is over.'); }
     }
+  }
+
+  // A shaken monster leaves the room for 3 rounds, then may come back.
+  runOff(m) {
+    const room = m.room;
+    const target = m.target;
+    this.game.toRoom(room, `${cap(the(m.name))} flees in terror!`);
+    this.leavesFights(m);
     m.target = null;
     m.challenge = null;
     m.away = { room, until: this.now + 3 * R.ROUND_SOLO, target };
@@ -1424,6 +1429,12 @@ class Combat {
       const pool = fits.length ? fits : lacks;
       if (pool.length) owners.set({ t: pool[this.rng.range(0, pool.length - 1)].item }, p);
     }
+    // Prefect Shu: what a dead boss would have dropped (design/park-draft.md).
+    if (t.sureMastercrafted) {
+      const next = this.sharing.turns(m, helpers);
+      this.mastercraftedDrop(m, killer, (item) => { const p = next(item); owners.set(item, p); return p; });
+    }
+    for (const [item, p] of this.prizesFor(t, helpers)) owners.set(item, p);
     const heap = { name: t.hoard, hoard: true, rotAt: this.now + CORPSE_ROT_SECONDS, coins, items: [...owners.keys()] };
     this.sharing.setAside(heap, helpers, killer, owners, CORPSE_ROT_SECONDS);
     this.corpses.set(m.room, [...(this.corpses.get(m.room) || []), heap]);
