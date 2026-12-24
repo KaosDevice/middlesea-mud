@@ -3,6 +3,7 @@
 // the simulator. Build step 4, half A.
 const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
+const traits = require('./traits');
 const { pools, isReady } = require('./characters');
 const { SKILLS } = require('./class-data');
 const { wayWord } = require('./areas');
@@ -161,6 +162,7 @@ class Combat {
       speed: t.flags.includes('fast') ? 2 : 1,
       room: roomId, target: null, slot, band: opts.band || null, patrol: Boolean(t.patrol),
     };
+    traits.shape(m, t); // a boss's strengths and weaknesses
     if (opts.hitsPct && opts.hitsPct !== 100) {
       m.hits = m.maxHits = Math.round((m.maxHits * opts.hitsPct) / 100);
       m.pays = opts.hitsPct / 100;
@@ -484,7 +486,8 @@ class Combat {
     // (under 60% of your Hits), a fair-or-harder fight gets a plain warning.
     const ch = player.character;
     const hurt = c !== 'grey' && c !== 'green' && ch.hits < 0.6 * pools(ch).hits ? ' You are hurt: rest before you fight it.' : '';
-    return `${cap(m.name)}: ${m.description}${shaken}\n${this.howHard(player, m)}${hurt}`;
+    const known = traits.words(this.templates[m.template]);
+    return `${cap(m.name)}: ${m.description}${shaken}\n${this.howHard(player, m)}${known ? ` ${known}` : ''}${hurt}`;
   }
 
   // How hard it would be for this player, in a sentence. Also what Tessik's
@@ -1082,9 +1085,12 @@ class Combat {
     const weaponWord = w.name ? `your ${w.name.replace(/^(a|an|the|some)\s+/i, '')}` : 'your fists';
     const withWhat = ` with ${weaponWord}${opts.offhand ? ' in your off hand' : ''}`;
     const movesUsed = () => ((opts.moves || []).length ? ` (${opts.moves.join(', ')})` : '');
+    const its = this.templates[m.template];
+    const kind = w.place === 'ranged' || w.firearm ? 'shots' : 'blows';
     const shot = w.firearm ? `Your shot from ${weaponWord}` : null;
     if (!opts.sure && !this.rng.pct(R.hitChance(attack, m.defence, mod))) {
       player.send(shot ? `${shot} misses ${fightName(m)}.${movesUsed()}` : `You miss ${fightName(m)}${withWhat}.${movesUsed()}`);
+      traits.notice(player, its, kind, false);
       if (f) this.criticalMiss(player, w, opts);
       return false;
     }
@@ -1098,7 +1104,7 @@ class Combat {
     const holy = R.holyWeaponDamage(ch.className, ch.level);
     const steady = w.place === 'ranged' && (ch.skills || []).includes('steady-hand') ? R.steadyHand(ch.level) : 0;
     let dmg = (this.rng.range(w.min, w.max) + bonus + close + skillDmg + holy + steady) * (!opening ? 1 : (ch.skills || []).includes('deep-cut') ? R.DEEP_CUT_MULT : R.OPENING_MULT);
-    dmg = Math.floor(dmg * (opts.mult || 1));
+    dmg = Math.floor(dmg * (opts.mult || 1) * traits.share(its, kind));
     // Critical blows: rogues get a dagger's extra chance (as in the
     // simulator); the off hand +5%; Precise strike +20%.
     const weaponCrit = (ch.className === 'rogue' && w.crit) ? w.crit : 0;
@@ -1121,6 +1127,7 @@ class Combat {
     const num = ch.numbers ? ` (${dmg})` : '';
     const how = w.firearm ? `${shot} ${verb === 'maul' ? 'tears into' : 'hits'} ${fightName(m)}${verb === 'hit' ? extra : ''}` : `You ${verb} ${fightName(m)}${extra}${withWhat}`;
     player.send(`${crit ? 'A critical blow! ' : ''}${how}.${movesUsed()}${num}`);
+    traits.notice(player, its, kind, true);
     if (w.effect && !opts.offhand && m.hits > 0) this.element(player, m, w);
     if (this.game.usePoison && m.hits > 0) this.game.usePoison.hit(player, m); // a venom-coated weapon
     if (m.hits <= 0) { this.monsterDies(m, player); return true; }
@@ -1287,7 +1294,8 @@ class Combat {
     if (e.stance > 0) reduce += 2;
     if (e.wall > 0) reduce += R.SHIELD_WALL.less;
     if (me.rebuke > 0) reduce += 2;
-    let raw = this.rng.range(m.min, m.max);
+    const deals = traits.blow(m, this.templates[m.template]);
+    let raw = this.rng.range(deals.min, deals.max);
     // Monster critical hits: 3%, half as much damage again (the user's pick).
     if (this.fumbles.pct(R.MONSTER_CRIT_PCT)) {
       raw = Math.floor(raw * 1.5);

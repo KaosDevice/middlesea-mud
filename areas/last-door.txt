@@ -493,52 +493,61 @@ monster: hessik
 name: Hessik the Steward
 level: 90
 kind: named
-fits: hits 70% 77% 152% 324% | damage 100% 140% 140% 140%
+fits: hits 84% 89% 182% 389% | damage 100% 140% 140% 140%
 shuts: Hessik has locked the door. "We're full," he says, through the letter slot.
 attacks: weapon
 weak: frost
+hurts: blows 120%
+called: Hessik
 keywords: hessik, steward, serpent
 loot: stewards-staff 50%
 spawn: stewards-house
 description:
   A sleek old Serpent in a good wool coat that belonged to a sailor. He has
-  had a long and comfortable life, and he plans to go on having it.
+  had a long and comfortable life, and he plans to go on having it. He
+  hasn't had to fight anybody in years.
 
 monster: song-king
 name: the King from the Songs
 level: 100
 kind: named
-fits: hits 36% 67% 115% 213% | damage 115% 140% 140% 140%
+fits: hits 39% 70% 136% 241% | damage 115% 140% 140% 140%
 shuts: The King has kicked the doors shut, and they're as big as the songs say. You can't move them.
 attacks: weapon
 flags: huge
 hits: 2912
 weak: lightning
+hurts: blows 120%, spells 70%
+called: the King
 keywords: king, borz, songs
 loot: hammer-from-the-songs 50%
 spawn: kings-hall
 description:
   King Borz, as the taverns sing him: as tall as a house, with an iron
   beard and a hammer that breaks mountains. You've met people who have met
-  the king. He's about your height.
+  the king. He's about your height. There's no song where a
+  wizard beats him.
 
 monster: sessarine
 name: Sessarine, the First Singer
 level: 100
 kind: named
-fits: hits 33% 54% 105% 192% | damage 115% 140% 140% 140%
+fits: hits 35% 60% 121% 227% | damage 115% 140% 140% 140%
 shuts: Sessarine has swept the benches down across the way in, and you can't climb them in time.
 attacks: weapon
 flags: huge
 hits: 2912
 weak: frost
+hurts: shots 150%, spells 70%
+called: Sessarine
 keywords: sessarine, singer, serpent
 loot: first-singers-mace 50%
 spawn: choir-loft
 description:
   An enormous Serpent, white with age. She led the choir that called the
   Listener. She has been singing to it ever since, and it has never once
-  told her it's a god.
+  told her it's a god. She fills most of the loft, and she hasn't stopped
+  humming.
 
 # ---------- Items ----------
 

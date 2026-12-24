@@ -19,6 +19,7 @@
 // being cast is fight.casting.
 const { effectiveStats } = require('./characters');
 const R = require('./combat-rules');
+const traits = require('./traits');
 const { SKILLS, GODS } = require('./class-data');
 const { pools, isReady } = require('./characters');
 
@@ -1083,6 +1084,7 @@ class Skills {
       player.send(`${cap(the(m.name))} shrugs off your ${name}.`);
       return;
     }
+    const its = this.combat.templates[m.template];
     const s = R.spellAtLevel(min, max, ch.level || 1);
     let roll = this.rng.range(s.min, s.max) + (stat ? R.statBonus(effectiveStats(ch)[stat]) : 0);
     // Mage spell dice grow a little every level (the class balance).
@@ -1093,11 +1095,12 @@ class Skills {
     const focus = (ch.skills || []).includes('arcane-focus') ? R.ARCANE_FOCUS : 1;
     // A mage's spells do less to a monster above them, past level 50.
     const gap = ch.className === 'mage' ? R.spellGapLeft(m.level, ch.level) : 1;
-    const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult * gap) - this.combat.armourOf(m));
+    const dmg = Math.max(1, Math.floor(roll * mult * traits.share(its, 'spells') * focus * elMult * gap) - this.combat.armourOf(m));
     if (el === 'fire' && this.game.slimes) this.game.slimes.seared(m);
     m.hits -= dmg;
     this.combat.sharing.hurt(m, player, dmg);
     player.send(`Your ${name} strikes ${this.combat.name(m)}.${elMult > 1 ? ` It is weak to ${el}!` : ''}${ch.numbers ? ` (${dmg})` : ''}`);
+    traits.notice(player, its, 'spells', true);
     if (m.hits <= 0) this.combat.monsterDies(m, player);
   }
 

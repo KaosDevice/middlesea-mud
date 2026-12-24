@@ -222,6 +222,7 @@
 //                             until the ones before it are dead)
 const fs = require('fs');
 const ITEMS = require('./items');
+const TRAITS = require('./traits');
 const { LEVEL_CAP } = require('./combat-rules');
 const { STATS, LANGUAGES } = require('./ancestries');
 const path = require('path');
@@ -441,7 +442,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, move: null, warns: null, lands: null, missed: null, together: null, shuts: null, hoard: null, gives: [], prizes: null, dies: null, rival: null, lair: null, fits: null, bars: null, splits: 0, acid: false, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], hurts: null, armour: null, swings: null, quick: false, called: null, attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, move: null, warns: null, lands: null, missed: null, together: null, shuts: null, hoard: null, gives: [], prizes: null, dies: null, rival: null, lair: null, fits: null, bars: null, splits: 0, acid: false, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -621,6 +622,27 @@ function parseArea(text, file) {
             else monster[field].push(e);
           }
           break;
+        // Strengths and weaknesses (traits.js, design/boss-traits-draft.md).
+        case 'hurts':
+          monster.hurts = {};
+          for (const part of value.split(',')) {
+            const h = part.trim().match(/^([a-z]+) (\d+)%$/);
+            if (!h || !TRAITS.KINDS.includes(h[1]) || Number(h[2]) < 1) err(n, 'Write hurts as how much of their damage blows, shots or spells do to it: "hurts: shots 130%, spells 70%".');
+            else monster.hurts[h[1]] = Number(h[2]);
+          }
+          break;
+        case 'armour':
+        case 'swings': {
+          const known = Object.keys(field === 'armour' ? TRAITS.ARMOUR : TRAITS.SWINGS);
+          if (!known.includes(value)) err(n, `A monster's ${field} must be one of: ${known.join(', ')}.`);
+          else monster[field] = value;
+          break;
+        }
+        case 'quick':
+          if (value !== 'yes') err(n, 'Write "quick: yes" (it is harder to hit).');
+          else monster.quick = true;
+          break;
+        case 'called': monster.called = value; break;
         case 'spawn':
           // e.g. "spawn: cellar x2, yard" - a room, and optionally how many.
           // "x2 mixed": each refill rolls one that attacks on sight, a
@@ -1132,6 +1154,7 @@ function buildWorld(files, startRoom) {
         patrol: null, // resolved below: { rooms, every }
         lair: null, fits: null, bars: null, // resolved below: a room id; { hits, damage, levels, kinds }
         arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, move: null, shuts: m.shuts, hoard: m.hoard, gives, prizes, dies: m.dies, sureMastercrafted: m.sureMastercrafted, splits: m.splits, acid: m.acid,
+        hurts: m.hurts, armour: m.armour, swings: m.swings, quick: m.quick, called: m.called,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

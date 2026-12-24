@@ -148,6 +148,11 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     const elements = [
       ...((m.weak || []).length ? [`weak to ${m.weak.join(' and ')}`] : []),
       ...((m.resists || []).length ? [`resists ${m.resists.join(' and ')}`] : []),
+      // Strengths and weaknesses (design/boss-traits-draft.md).
+      ...Object.entries(m.hurts || {}).map(([k, pct]) => `${k} do ${pct}% to it`),
+      ...(m.armour ? [m.armour === 'none' ? 'no armor' : 'thick armor (half as much again)'] : []),
+      ...(m.swings ? [m.swings === 'wild' ? 'wild swings (20% less likely to hit, 40% more damage)' : 'sure swings (20% more likely to hit, 25% less damage)'] : []),
+      ...(m.quick ? ['quick (30% harder to hit)'] : []),
       // What a critical miss does to it (design/critical-misses-draft.md);
       // tooth and claw (the default) isn't written out.
       ...(m.attacks === 'weapon' ? ['fights with a weapon'] : m.attacks === 'spirit' ? ['a spirit (nothing to hurt)'] : []),

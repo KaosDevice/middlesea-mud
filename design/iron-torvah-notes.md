@@ -3696,3 +3696,20 @@ it's over. Settled by the user before that:
 - **The class skills fingerprint** is now fa3e1aec4762 (it was bbc65eda2884).
 - **Not measured:** real players, plain shop gear, whole dungeon visits, and priests of Praxas
   and Krakatal past level 50.
+
+### 7.42 Strengths and weaknesses for the top bosses (24 December 2026), built
+
+- **The user's rule for balance:** "some bosses and creatures should be harder for some classes
+  and easier for others, that's just games in general. If they are all 100% equally balanced
+  for all classes it would be boring and un-strategic."
+- **The user's picks:** "All eight", ""consider" says it too", "Build it", and "Use them" for the
+  new lines. The traits, lines and numbers are in `design/boss-traits-draft.md`.
+- **What it does:** scouts win 42 to 47% alone against four of the eight, where their best was
+  24%. Each boss is as hard overall as before, by changing its Hits.
+- **A correction:** mages did not lack a good top boss. The simulator's test mage ignored element
+  weaknesses and never cast Slow. It does both now in the --dungeon, --visit, --boss and
+  --named runs (--old-mage for the old way), so `sim/tune-bosses.js` uses the better mage.
+- **Seen, not changed:** with that mage, teams beat these eight bosses 72 to 97% of the time,
+  where the targets are 70 or 85%. Other bosses weren't checked with it.
+- **Not measured:** real players, five or more players, priests of Praxas and Krakatal, guns, and
+  warriors who change weapons to suit the boss.

@@ -84,6 +84,7 @@ const HUNDRED = process.argv.includes('--100');
 const VISIT = process.argv.includes('--visit');
 const BOSS = process.argv.includes('--boss');
 const BACK = process.argv.includes('--back');
+const OLD_MAGE = process.argv.includes('--old-mage');
 const NAMED = process.argv.includes('--named');
 const PRIZES = (process.argv.find((a) => a.startsWith('--prizes=')) || '').slice(9);
 const WORN = Number((process.argv.find((a) => a.startsWith('--worn=')) || '').slice(7));
@@ -253,6 +254,22 @@ function play(p, team) {
     else if (hit[0] && !(hit[0].player.effects || {}).renew && need(hit[0]) < 0.9) say(`cast renewal ${hit[0].name}`);
   } else if (p.cls === 'mage') {
     spent.mageRounds++; if (p.ch.power < 4) spent.dry++;
+    // In the --dungeon, --visit, --boss and --named runs a mage uses what the foe is weak to,
+    // and tries Slow on a lone foe up to three times (design/boss-traits-draft.md, section 1;
+    // --old-mage: as it played before, Chain lightning at everything).
+    const say = (cmd) => {
+      const m = f.target;
+      if (DUNGEON && !OLD_MAGE && m) {
+        if (/^cast (chain|firebolt|frost|ward)/.test(cmd) && f.foes.size === 1 && !(m.effects && m.effects.slowed) && (f.simSlow || 0) < 3 && p.ch.power >= 3 && knows('slow')) {
+          f.simSlow = (f.simSlow || 0) + 1;
+          return game.command(p.player, 'cast slow');
+        }
+        const { weak = [] } = combat.templates[m.template] || {};
+        if (/^cast (chain|firebolt)/.test(cmd) && weak.includes('fire')) cmd = 'cast firebolt';
+        else if (/^cast (chain|firebolt)/.test(cmd) && weak.includes('frost')) cmd = 'cast dart';
+      }
+      return game.command(p.player, cmd);
+    };
     const pane = knows('ward') && p.ch.power >= 10 && hit.find((o) => share(o) < PLAY.wardAt && !o.player.fight.ward);
     if (pane) { say(pane === p ? 'cast ward' : `cast ward ${pane.name}`); return; }
     // Skyfall from far off, or made safe by Quicken (as sim/fight-skills.js).

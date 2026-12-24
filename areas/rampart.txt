@@ -504,31 +504,39 @@ monster: marshal-skarn
 name: Marshal Skarn
 level: 73
 kind: named
-fits: hits 59% 66% 136% 288% | damage 100% 140% 140% 140%
+fits: hits 87% 92% 194% 432% | damage 100% 140% 140% 140%
 shuts: Skarn has tipped a bench over in the way. "Excuse me," he says. "You've had your turn."
 attacks: weapon
+hurts: shots 130%
+armour: none
+called: Skarn
 keywords: skarn, marshal, giant
 loot: skarns-knife 50%
 spawn: stone-table
 description:
   A lean old giant with spectacles made from two ship's portholes, moving
-  pebbles about a table. He says "excuse me" before he picks up the knife.
+  pebbles about a table. He says "excuse me" before he picks up the knife. He
+  isn't wearing any armor.
 
 monster: ymra
 name: Ymra Never-Knelt
 level: 80
 kind: named
-fits: hits 28% 47% 93% 182% | damage 115% 140% 140% 140%
+fits: hits 26% 46% 91% 198% | damage 115% 140% 140% 140%
 shuts: Ymra has pushed a boulder onto the path with her foot. "Sit down," she says. "You've done enough."
 attacks: weapon
 flags: huge
+hurts: blows 120%
+armour: thick
+called: Ymra
 keywords: ymra, never-knelt, giant, giantess
 loot: breakers-maul 50%
 spawn: high-seat
 description:
   The tallest of them, white-haired, with a ring of old scar round her
   neck from a collar she wore for one day, as a child. She has never sat
-  in the chair. She says it makes your knees bend.
+  in the chair. She says it makes your knees bend. She wears iron plates
+  as thick as a door. They stop above the knee.
 
 # ---------- Items ----------
 

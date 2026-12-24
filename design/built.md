@@ -1039,3 +1039,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Priests' Defence (24 December 2026)** (`design/priest-defence-draft.md`, notes 7.41):
   `spiritDefence` in `server/combat-rules.js`, used in `defenceValue` (`server/combat.js`)
   and in the simulator's copy (`sim/built.js`). Tests in `test/class-balance.test.js`.
+- **Boss strengths and weaknesses (24 December 2026)** (`design/boss-traits-draft.md`, notes
+  7.42): `server/traits.js`, asked by `server/combat.js` and `server/skills.js`. Area file
+  lines for a monster: `hurts: shots 130%, spells 70%`, `armour: none` or `thick`, `swings: wild`
+  or `sure`, `quick: yes`, and `called:` for a short name. Tests in `test/boss-traits.test.js`.

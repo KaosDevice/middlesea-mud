@@ -40,8 +40,11 @@ packages.
   class balance at the top is built too (`design/top-balance-draft.md`, notes 7.40).
   Kethis is easier for five players (58%, target 48), and stays so ("Leave five alone"). Priests
   now count only half their gear's Spirit for Defence
-  (`design/priest-defence-draft.md`, notes 7.41). Not picked yet: playing what's built, and
-  movement keys.
+  (`design/priest-defence-draft.md`, notes 7.41). The eight
+  bosses of level 73 to 100 have strengths and weaknesses that suit different classes
+  (`design/boss-traits-draft.md`, notes 7.42). Uneven matchups are wanted: the user said equal
+  balance everywhere "would be boring and un-strategic". Not picked yet: playing what's built,
+  movement keys, and whether the bosses are too easy for teams with a good mage (7.42).
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
   A Drive backup was made and checked on 24 December, at commit `148f83e`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
@@ -532,8 +535,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,212
-  tests in 115 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,220
+  tests in 116 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it
