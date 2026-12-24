@@ -71,13 +71,14 @@ const SHORT_COMMANDS = [
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
   'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight', 'standing',
-  'dodge', 'brace', 'pitch', 'blow',
+  'dodge', 'brace', 'pitch', 'blow', 'listen',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
 // Short words that stay with the older command when a newer one shares
-// them: "app" is still appeal ("appl" is apply, Use Poison), and "stan" is stand.
-const KEEP_SHORT = { app: 'appeal', stan: 'stand' };
+// them: "app" is still appeal ("appl" is apply, Use Poison), "stan" is stand,
+// and "lis" is list.
+const KEEP_SHORT = { app: 'appeal', stan: 'stand', lis: 'list' };
 
 // The east wall's rope (the beast wastes, design/beast-wastes-draft.md).
 const ROPE_WAIT_SECONDS = 6;
@@ -171,6 +172,7 @@ const HELP = [
   'search: search wreckage (on the beast wastes\' shore, and on the northern sea) for coins and gear, once an hour in each place.',
   'pitch tent: if you have Aila\'s small tent, make a resting place out in the wilds for ten minutes, once an hour.',
   'blow whistle [camp or windbreak]: if you have Osku\'s whistle, be fetched to a camp from anywhere outdoors on the northern sea or the deep ice, once an hour.',
+  'listen <direction>: if you have Tessik\'s glass, hear which monsters are in the next room, and how hard they would be for you.',
   'map: a map of the rooms you have seen on this floor of the area you are in (@ is you). The web page also shows it in a box beside the text.',
   'appeal <what\'s wrong>: ask the GMs for help when you\'re stuck (a stuck corpse, a bug). appeal on its own shows yours and any answers.',
   'who: see who is in the world.',
@@ -250,7 +252,7 @@ class Game {
     this.gmScreen = new Gm(this, accounts.store, clock);
     this.testCharacters = new TestCharacters(this); // design/test-characters-draft.md
     this.bossMoves = new BossMoves(this); // design/boss-moves-draft.md
-    this.travelGear = new TravelGear(this); // Aila's tent and Osku's whistle (design/side-stories-draft.md)
+    this.travelGear = new TravelGear(this); // Aila's tent, Osku's whistle and Tessik's glass (design/side-stories-draft.md)
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -621,6 +623,7 @@ class Game {
       case 'gt': return this.groups.say(player, rest);
       case 'search': return this.search(player);
       case 'pitch': return this.travelGear.pitch(player, rest);
+      case 'listen': return this.travelGear.listen(player, rest);
       case 'blow': return this.travelGear.blow(player, rest);
       case 'who': return this.who(player);
       case 'map': return player.send(this.map.text(player));

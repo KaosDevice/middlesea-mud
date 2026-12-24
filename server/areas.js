@@ -887,7 +887,7 @@ function parseArea(text, file) {
     if (t.kind === 'potion' && !t.heals && !t.cures && !t.hastes) err(t.line, `Potion "${t.id}" needs a "heals:" number, "cures: poison" or "hastes: yes".`);
     if (t.hastes && t.kind !== 'potion') err(t.line, `Only potions can give haste ("${t.id}").`);
     if (t.cures && t.kind !== 'potion') err(t.line, `Only potions can cure ("${t.id}").`);
-    if (t.unique && (t.kind === 'ammo' || t.kind === 'bag' || t.trade)) err(t.line, `Ammunition, bags and trade goods can't be unique ("${t.id}").`);
+    if (t.unique && (t.kind === 'ammo' || t.trade)) err(t.line, `Ammunition and trade goods can't be unique ("${t.id}").`);
     if (t.coats && t.kind !== 'thing') err(t.line, `Only things can coat a weapon ("${t.id}").`);
     // The user's rules for better gear (25 November 2026): bonuses from
     // mastercrafted up; effects on rare and unique weapons, level 15 up.

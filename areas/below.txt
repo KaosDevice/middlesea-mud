@@ -63,11 +63,24 @@ room: cold-kitchens
 name: The Cold Kitchens
 light: dim
 terrain: indoors
-exits: west=scratched-door, north=lost-camp
+exits: west=scratched-door, north=lost-camp, east=scullery
 description:
   The ovens are big enough to walk into. Gray fat lies a hand deep on the
   floor, with a wide, smooth track worn through it. The hooks over the
-  tables are all empty.
+  tables are all empty. A low door in the east wall stands open, and
+  somebody behind it is scrubbing.
+
+# The Good Plates (design/side-stories-draft.md).
+room: scullery
+name: The Scullery
+light: dim
+terrain: indoors
+exits: west=cold-kitchens
+questdone: the-good-plates | Plates are stacked to the ceiling, very clean. | Plates are stacked along the walls, very clean, with gaps in the rows.
+description:
+  Plates are stacked to the ceiling, very clean. A long stone sink runs
+  down one side, dry, with a groove worn in the edge where an arm has
+  rested. There isn't a crumb anywhere.
 
 room: shed-gallery
 name: The Shed Gallery
@@ -302,6 +315,18 @@ spawn: shed-gallery
 description:
   A shed skin with nobody in it, standing up. It folds where it shouldn't
   when it turns.
+
+# It only fights if you do (The Good Plates).
+monster: brass-scullion
+name: a brass scullion
+level: 62
+weak: lightning
+keywords: scullion, brass
+spawn: scullery
+description:
+  A brass figure as high as your chest, with four arms and a cloth in each
+  hand. Its fingers have worn down to points. It holds every plate up to
+  the light before it puts it away, and there isn't any light.
 
 monster: larder-toad
 name: a larder toad
@@ -538,3 +563,18 @@ keywords: compass
 description:
   A brass ship's compass with the wreck of the Black Keep on the lid. Hold
   it any way you like, and the needle points at the floor.
+
+# Tessik's thanks for "The Good Plates" (design/side-stories-draft.md).
+# What it does is in server/travel-gear.js.
+item: tessiks-glass
+name: Tessik's glass
+kind: thing
+level: 60
+quality: rare
+unique: yes
+value: 30 towers
+keywords: glass, tessik, drinking
+description:
+  A heavy old drinking glass with a chip in the rim, just where an ear
+  would go. "listen north", or any other way out of a room, and you hear
+  what's on the other side.

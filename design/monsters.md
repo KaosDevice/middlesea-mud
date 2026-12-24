@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-237 monsters in 20 areas.
+239 monsters in 20 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -49,6 +49,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a digger | `below/digger` | 60 | ordinary | 256 | 31-49 | 68 / 67 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Dig x2 war band (room level 69) | none | 6 silver moons to 1 gold tower, 8 silver moons | 600 | What They Dig |
 | a pool mother | `below/pool-mother` | 61 | tough | 520 | 38-61 | 69 / 68 | waits to be attacked, weak to lightning | The Silted Pool | none | 1 gold tower, 2 silver moons, 2 copper bits to 3 gold towers, 6 silver moons, 6 copper bits | 1220 | - |
 | a turned guardian | `below/turned-guardian` | 61 | ordinary | 260 | 31-49 | 69 / 68 | waits to be attacked, resists fire | The Scratched Door | none | 6 silver moons, 1 copper bit to 1 gold tower, 8 silver moons, 3 copper bits | 610 | The Shut Door |
+| a brass scullion | `below/brass-scullion` | 62 | ordinary | 264 | 32-50 | 70 / 69 | waits to be attacked, weak to lightning | The Scullery | none | 6 silver moons, 2 copper bits to 1 gold tower, 8 silver moons, 6 copper bits | 620 | The Good Plates |
 | an empty skin | `below/empty-skin` | 62 | ordinary | 264 | 32-50 | 70 / 69 | waits to be attacked, weak to fire | The Shed Gallery | none | 6 silver moons, 2 copper bits to 1 gold tower, 8 silver moons, 6 copper bits | 620 | - |
 | a drain crawler | `below/drain-crawler` | 63 | ordinary | 268 | 32-51 | 71 / 70 | attacks on sight, animal (no coins), weak to fire | The Drain | none | none | 630 | - |
 | the Speaker | `below/speaker` | 63 | named | 804 | 48-76 | 71 / 70 | waits to be attacked, weak to frost, fits the fight: with 1/2/3/4 players, Hits 52%/59%/116%/226% and damage 100%/140%/140%/140% of what's shown (coins and experience don't change) | The Robing Room | the Speaker's fang 50% | 3 gold towers, 1 silver moon, 5 copper bits to 9 gold towers, 4 silver moons, 5 copper bits | 3150 | What They Dig |
@@ -279,6 +280,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | an Unbowed champion | `rampart/champion` | 70 | ordinary | 296 | 36-56 | 78 / 77 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Muster Ground x2 war band (room level 79) | none | 7 silver moons to 2 gold towers, 1 silver moon | 700 | - |
 | a terrace ram | `rampart/terrace-ram` | 71 | ordinary | 300 | 36-57 | 79 / 78 | animal (no coins) | The Goat Terraces | none | none | 710 | - |
 | a mortar worm | `rampart/mortar-worm` | 72 | ordinary | 304 | 37-58 | 80 / 79 | animal (no coins), weak to frost | The Fallen Section | none | none | 720 | - |
+| a mountain beaver | `rampart/mountain-beaver` | 72 | ordinary | 304 | 37-58 | 80 / 79 | animal (no coins) | The New Pond | none | none | 720 | Half the Water |
 | the pit cook | `rampart/pit-cook` | 72 | tough | 608 | 46-72 | 80 / 79 | waits to be attacked, resists fire, fights with a weapon | The Cook Pits | none | 1 gold tower, 4 silver moons, 4 copper bits to 4 gold towers, 3 silver moons, 2 copper bits | 1440 | The Big Pot |
 | Marshal Skarn | `rampart/marshal-skarn` | 73 | named | 924 | 55-87 | 81 / 80 | waits to be attacked, fights with a weapon, fits the fight: with 1/2/3/4 players, Hits 59%/66%/136%/288% and damage 100%/140%/140%/140% of what's shown (coins and experience don't change) | The Stone Table | Skarn's paring knife 50% | 3 gold towers, 6 silver moons, 5 copper bits to 10 gold towers, 9 silver moons, 5 copper bits | 3650 | Small Collars |
 | a yoked shade | `rampart/yoked-shade` | 73 | ordinary | 308 | 37-58 | 81 / 80 | attacks on sight, undead | The Yoke Field | none | 7 silver moons, 3 copper bits to 2 gold towers, 1 silver moon, 9 copper bits | 730 | - |
@@ -379,6 +381,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a digger** (`below/digger`): A Serpent with a pick wired to each shoulder. Its scales are worn off down one side from going through the gap.
 - **a pool mother** (`below/pool-mother`): Something broad and pale just under the water. The rings on the surface start where it breathes.
 - **a turned guardian** (`below/turned-guardian`): A basalt serpent with a stone sword, like the ones above. It stands with its back to you. It was put here to watch the other way.
+- **a brass scullion** (`below/brass-scullion`): A brass figure as high as your chest, with four arms and a cloth in each hand. Its fingers have worn down to points. It holds every plate up to the light before it puts it away, and there isn't any light.
 - **an empty skin** (`below/empty-skin`): A shed skin with nobody in it, standing up. It folds where it shouldn't when it turns.
 - **a drain crawler** (`below/drain-crawler`): Something long and flat with a great many legs. It fits the pipe exactly.
 - **the Speaker** (`below/speaker`): A tall Serpent with a gold mask tied over its face. The voice comes from lower down than the mouth.
@@ -544,6 +547,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **an Unbowed champion** (`rampart/champion`): A giant in armor beaten out of brass collars, hundreds of them, riveted edge to edge. All of them are open.
 - **a terrace ram** (`rampart/terrace-ram`): A ram as tall as a cottage door, with grass seed in its wool. It looks at you the way you'd look at a hen.
 - **a mortar worm** (`rampart/mortar-worm`): A gray worm as thick as a barrel. It eats the mortar out of old walls, and leaves the stones where they are, for now.
+- **a mountain beaver** (`rampart/mountain-beaver`): A beaver as big as an ox, with orange teeth as long as your forearm. It looks at the trees, and at the dam, and at you, and it's working out where you'd go.
 - **the pit cook** (`rampart/pit-cook`): A giant as broad as he is tall, with a ladle you could bathe in. He has nothing against you. He has a pot.
 - **Marshal Skarn** (`rampart/marshal-skarn`): A lean old giant with spectacles made from two ship's portholes, moving pebbles about a table. He says "excuse me" before he picks up the knife.
 - **a yoked shade** (`rampart/yoked-shade`): The shape of a giant, bent over, with a yoke across its back that isn't there either. It's still pulling. It thinks you're the one with the whip.

@@ -5,7 +5,7 @@
 # The Low Door is the campsite; the Bend is the menhir, four rooms away, and
 # nothing lives there. Nothing that attacks on sight is in, or next to, the
 # Low Door or the Stone Landing. Pairs are 9 levels below the room, threes 14
-# below. By the Bend, the Wind Gallery and the Long Stair, 19 of the 25 rooms
+# below. By the Bend, the Wind Gallery and the Long Stair, 21 of the 27 rooms
 # can be reached without meeting a band. What the wall was for is never said.
 # Two signs of the Last Door, and no more: the song in the Listening Stone,
 # and the dust on the great drum.
@@ -58,11 +58,34 @@ room: goat-terraces
 name: The Goat Terraces
 light: sunlit
 terrain: wild
-exits: north=bend, east=long-scree
+exits: north=bend, east=long-scree, west=high-terraces
 description:
   Steps of thin grass go up the mountainside, each held in by a neat
   little wall. Somebody has weeded them. They were made for goats, and
   going by the droppings, the goats are not little.
+
+# Half the Water (design/side-stories-draft.md): two rooms further up.
+room: high-terraces
+name: The High Terraces
+light: sunlit
+terrain: wild
+exits: east=goat-terraces, west=new-pond
+questdone: half-the-water | The grass is yellow, and the channel along the top wall is dry. | The grass is coming up green, and water runs along the top wall.
+description:
+  The terraces go on up the mountain, one above another, without a weed in
+  them. The grass is yellow, and the channel along the top wall is dry. A
+  hut as tall as a barn leans on the last wall, with a bench outside it.
+
+room: new-pond
+name: The New Pond
+light: sunlit
+terrain: wild
+exits: east=high-terraces
+questdone: half-the-water | A pond has filled the hollow up to the door of a giant's house, and the tops of some small trees stick out of it. | A low pond lies in the hollow, a good way short of the door of a giant's house, where two kids are tied up. One of them is eating the rope.
+description:
+  A pond has filled the hollow up to the door of a giant's house, and the
+  tops of some small trees stick out of it. Somebody has laid a stone dam
+  across the end, and cut every stone to fit.
 
 room: yoke-field
 name: The Yoke Field
@@ -298,6 +321,18 @@ spawn: goat-terraces
 description:
   A ram as tall as a cottage door, with grass seed in its wool. It looks
   at you the way you'd look at a hen.
+
+# It only fights if you do (Half the Water).
+monster: mountain-beaver
+name: a mountain beaver
+level: 72
+flags: animal
+keywords: beaver, mountain
+spawn: new-pond
+description:
+  A beaver as big as an ox, with orange teeth as long as your forearm. It
+  looks at the trees, and at the dam, and at you, and it's working out
+  where you'd go.
 
 monster: mortar-worm
 name: a mortar worm
@@ -593,3 +628,18 @@ keywords: rivet, copper, ring
 description:
   A rivet out of a giant's cooking pot, with a hole through it that fits
   your finger. It smells very slightly of onions.
+
+# Signe's thanks for "Half the Water" (design/side-stories-draft.md): the
+# biggest bag there is.
+item: signes-mitten
+name: Signe's mitten
+kind: bag
+capacity: 20
+level: 70
+quality: rare
+unique: yes
+value: 35 towers
+keywords: mitten, signe, bag
+description:
+  A giantess's left mitten in thick gray wool, darned at the thumb. You
+  wear it on your back, with a cord through the cuff.

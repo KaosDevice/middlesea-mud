@@ -10,7 +10,8 @@
 //   person is only there for characters on that quest. onlySteps: with
 //   onlyFor, only for its first so many steps (the chained herder, until
 //   you free them). onlyAfter: a quest id;
-//   only there for characters who have finished it (Issa). hereDone: { quest,
+//   only there for characters who have finished it (Issa). notAfter: a quest
+//   id; gone for good once you've finished it (Dorotka). hereDone: { quest,
 //   text }: shown instead of "here" once you've finished that quest;
 //   doneGreet, doneDescription and doneNothing work the same way.
 //   trusted, friend: how they greet someone their group trusts, or a
@@ -450,6 +451,43 @@ module.exports = {
       onceAfter: { quest: 'the-trial-run', text: '"He came to see us off this morning," says Inka. "He checked all the knots. He only did two of them again."' },
       nothing: '"I go out most days," says Inka. "Say \'travel ice\' and get on. And if you\'re stuck out there, blow the whistle."',
     },
+    dorotka: {
+      name: 'Dorotka Silvercoin',
+      keywords: ['dorotka', 'silvercoin', 'dealer'],
+      room: 'below/wardens-post',
+      notAfter: 'the-good-plates',
+      here: 'Dorotka Silvercoin is here, on a stool, with an empty crate between her feet.',
+      description: 'A stout dwarf woman in a black shawl and very good boots. She picks up her cup and looks at the bottom of it before she drinks.',
+      greet: 'Dorotka moves her crate to let you by.',
+      trusted: '"I\'ve heard about you at the market," says Dorotka. "I thought they were making it up."',
+      friend: '"You\'ll get the family price, if you\'re ever in the shop," says Dorotka. "It\'s the same price. But I\'ll feel bad about it."',
+      nothing: '"I\'ll wait here," says Dorotka. "The tea\'s good. Don\'t tell him I said so."',
+    },
+    signe: {
+      name: 'Signe Stone-Weeder',
+      keywords: ['signe', 'stone-weeder', 'giantess'],
+      room: 'rampart/high-terraces',
+      here: 'Signe Stone-Weeder is here on her knees, pulling weeds with two fingers.',
+      hereDone: { quest: 'half-the-water', text: 'Signe Stone-Weeder is here on her knees, weeding along the edge of the water.' },
+      description: 'An old giantess in a patched skirt, with a sack of weeds tied to her belt. Even kneeling, she\'s taller than you. Her hands are as brown as the stones.',
+      greet: 'Signe shifts her knee so that you can get past.',
+      onceAfter: { quest: 'half-the-water', text: '"I went up," says Signe. "I said I was sorry about the goat, and he said he should think so. Then we had a look at the dam. It\'s good work. I told him that."' },
+      trusted: '"You can walk on the grass," says Signe. "Not that bit."',
+      friend: '"I told the goats you were coming," says Signe. "They didn\'t care. I did."',
+      nothing: '"Nothing today," says Signe. "Pull a weed, if you\'re stopping. Not that one. That\'s a flower."',
+    },
+    orvar: {
+      name: 'Orvar',
+      keywords: ['orvar', 'giant'],
+      room: 'rampart/new-pond',
+      here: 'Orvar is here, sitting on his doorstep with wet sleeves.',
+      hereDone: { quest: 'half-the-water', text: 'Orvar is here, getting a kid out of his woodpile.' },
+      description: 'A big old giant with a white beard tucked into his belt to keep it dry. His sleeves are wet to the elbow, and one thumb has a rag round it.',
+      greet: 'Orvar looks at his feet.',
+      doneGreet: { quest: 'half-the-water', text: 'Orvar holds up the kid by way of a wave.' },
+      nothing: '"Mind the beaver," says Orvar. "It bites."',
+      doneNothing: { quest: 'half-the-water', text: '"She brought me two," says Orvar. "This one\'s a terror. She told me so first. I\'ll say that for her."' },
+    },
     dov: {
       name: 'Dov Marrek',
       keywords: ['dov', 'marrek', 'carpenter'],
@@ -519,6 +557,7 @@ module.exports = {
       description: 'An old lizard man in a cloak of faded green, with a ring of keys too big for any lock you\'ve seen. One of the hooks on his belt is empty.',
       doneDescription: { quest: 'everybody-home', text: 'An old lizard man in a cloak of faded green. There\'s one key on the big ring at his belt, and he has stopped putting his hand on it.' },
       greet: '"Sit," says Tessik. "There is tea. My people were never slaves here. We were asked to hold the keys. My family has sat in this chair since the doors were shut, and it is I who was asleep in it."',
+      onceAfter: { quest: 'the-good-plates', text: '"She sent me a plate with a ship on it," says Tessik. "It is the worst thing I own. I eat off it."' },
       doneGreet: { quest: 'the-shut-door', text: '"Sit," says Tessik. "There is tea, and there are two of us to make it. I have not slept since. Issa says that is not the lesson."' },
       nothing: '"Nothing today," says Tessik. "Beyond the digging there is a nest. She was their holy one. My mothers\' mothers could not kill her, and there were forty of them. Take friends, or leave her her skins."',
     },
@@ -1689,7 +1728,76 @@ module.exports = {
       reward: { coins: 3100, xp: 17600, items: ['below/downward-compass'] },
     },
 
+    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    'the-good-plates': {
+      giver: 'dorotka',
+      title: 'The Good Plates',
+      side: true,
+      level: 62,
+      offer: '"I\'ll be honest with you, because he won\'t let me be anything else," says Dorotka, and looks at Tessik. "I\'m not a scholar. I\'ve got a shop with a debt on it. There\'s a scullery behind the big kitchens, and there\'ll be plates in it, and people in the city will pay a silly price for a Serpent plate. He says nothing leaves without he\'s seen it. Fine. Fetch me something for him to see."',
+      accept: '"Past the scratched door and through the kitchens," says Tessik. "There is a toad. Leave it alone, and it will leave you alone. In the scullery there\'s a thing that washes. It has never been told to stop."',
+      steps: [
+        {
+          type: 'task',
+          room: 'below/scullery',
+          journal: 'Get some plates from the Scullery: east of the Cold Kitchens, which are east of the Scratched Door.',
+          hint: 'A brass scullion with four arms is washing a plate in a sink that ran dry long ago, and it has rubbed the pattern off. Some of the plates have a mark pressed into the bottom. You could fight it, sneak in, pray, or read the marks.',
+          fight: { monster: 'below/brass-scullion' },
+          sneak: 'You take the clean ones from the end of the row as it puts them down. It never looks to see where they go.',
+          pray: 'You pray. It stops with a plate in each hand. It puts them on the shelf, and folds its cloths, and stands in the corner with its face to the wall.',
+          study: {
+            read: ['marks', 'mark', 'plates', 'plate'],
+            shows: 'mark',
+            text: 'They\'re little pictures: a hammer, an icicle, a pick. Whoever made these signed them. You want one of each. You hand the scullion a plate it has already washed, and while it does that one again you fill your arms.',
+          },
+          done: '(You come away with an armful of plates. Some are marked, and some aren\'t.)',
+        },
+        {
+          type: 'talk',
+          person: 'tessik',
+          journal: 'Show the plates to Tessik, at the Wardens\' Post.',
+          done: 'Tessik turns over a marked plate and puts his thumb on the mark. "The Serpents did not sign their plates," he says. "Their slaves did, underneath, where nobody looked." Dorotka takes it from him. "That\'s a clan mark," she says. "They\'re over the doors, at home." She goes through the rest quickly, and stops at one with a coin on it, and looks at it for some time. "That\'s us," she says. Then she says, "Well, that\'s no good. I can\'t sell that."',
+        },
+      ],
+      handIn: 'They\'ve sorted the plates into two heaps by the time you\'ve had your tea. The marked ones are going home to the clan halls, for nothing. The others the Serpents stamped out by machine, and Tessik says she may sell those, and that they\'re ugly. "They are," says Dorotka. "Somebody\'ll love them. It won\'t clear the debt, but it\'ll pay the man until spring." She\'s keeping the plate with the coin on it. Tessik takes an old drinking glass down from the shelf and gives it to you. "For the carrying," he says. "Put it against a wall, and your ear against that. It is how my grandmother knew who was behind a door before she opened it." Dorotka shakes your hand, and then his, and goes to see about the basket.\n(Type "listen north", or any other way out, to hear what\'s in the next room.)',
+      reward: { coins: 1400, xp: 7900, items: ['below/tessiks-glass'] },
+    },
+
     // ---------- The Giant's Rampart (levels 70 to 80; approved 15 December 2026) ----------
+    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    'half-the-water': {
+      giver: 'signe',
+      title: 'Half the Water',
+      side: true,
+      level: 72,
+      offer: '"My grass is dying," says Signe. She\'s on her knees, pulling weeds with two fingers. "Orvar has stopped the stream. He\'s up there behind it, sulking. I\'d go up myself, only I\'d have to say something, and I don\'t know what. Go and ask him what he wants."',
+      accept: '"I did give them his goat," says Signe. "The Unbowed came for one in the spring, and I gave them the best on the hill. You\'d better know that. I knew whose it was."',
+      steps: [
+        {
+          type: 'task',
+          room: 'rampart/new-pond',
+          journal: 'See to the dam at the New Pond, west of the High Terraces.',
+          hint: 'Somebody has added a great many trees to the dam. A mountain beaver as big as an ox is sitting on top. A board is nailed to a post on the bank. You could fight it, sneak past, pray, or read the board.',
+          fight: { monster: 'rampart/mountain-beaver' },
+          sneak: 'You wait until it swims off for another tree, and pull out the branch that\'s holding up the rest. The trees go down the hill, and the beaver goes after them to start again.',
+          pray: 'You pray. It begins to rain hard, further up. The stream comes down brown, the trees go over the top all together, and the beaver goes with them, looking interested.',
+          study: {
+            read: ['board', 'sign', 'post'],
+            shows: 'board',
+            text: 'It says: "MY WATER. ORVAR." Underneath it says, smaller, "Not the beaver\'s. If anybody can shift the beaver I would be glad." There\'s a basket of apples under the post, for the purpose. You lay a trail of them downstream.',
+          },
+          done: '(The beaver is off the dam. Orvar has seen you.)',
+        },
+        {
+          type: 'talk',
+          person: 'orvar',
+          journal: 'Talk to Orvar at the New Pond.',
+          done: '"I only meant it for a week," says Orvar. "Then that thing moved in, and it bites, and I wasn\'t going to go down and say so." He wrings out a sleeve. "I raised that goat by hand. She never even told me. I was out looking for her for two days." He lifts one stone out of the dam, and the water starts to go. "There. That\'s half. She can have the rest when she\'s come up here and said sorry."',
+        },
+      ],
+      handIn: 'The water\'s coming down the terraces, not very much of it. Signe watches it go along the top wall. "Half," she says. "Well, that\'s fair. It was a very good goat." She picks out two kids to take up to him, and changes one of them for a better one. "One\'s got a bad temper," she says. "I\'d better tell him. I\'d better tell him all of it." She puts on her good shawl, and finds one mitten in the pocket. "I lost the other in the spring," she says. "One\'s no use to me. You could keep a week\'s shopping in that."\n(It\'s a bag. It works as soon as you carry it.)',
+      reward: { coins: 1600, xp: 9200, items: ['rampart/signes-mitten'] },
+    },
     'fewer-backs': {
       giver: 'gritha',
       title: 'Fewer Backs',

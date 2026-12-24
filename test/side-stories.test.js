@@ -1,6 +1,7 @@
-// Side stories past level 40, the first pair: The Good Tent (42) and The
-// Trial Run (52), with Aila's tent and Osku's whistle (approved by the user
-// on 23 December 2026, "Build them"; design/side-stories-draft.md).
+// Side stories past level 40 (approved by the user on 23 December 2026;
+// design/side-stories-draft.md). The first pair: The Good Tent (42) and The
+// Trial Run (52), with Aila's tent and Osku's whistle. The second: The Good
+// Plates (62) and Half the Water (72), with Tessik's glass and Signe's mitten.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -8,12 +9,15 @@ const os = require('os');
 const path = require('path');
 const { createServer } = require('../server/index');
 const S = require('../server/quest-script');
-const { TENT, WHISTLE } = require('../server/travel-gear');
+const { TENT, WHISTLE, GLASS } = require('../server/travel-gear');
 
 const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
 const plain = (t) => t.replace(/\{[a-z]+\}|\{\/\}/g, '');
 const NS = (id) => `northern-sea/${id}`;
 const DI = (id) => `deep-ice/${id}`;
+const B = (id) => `below/${id}`;
+const P = (id) => `rampart/${id}`;
+const MITTEN = P('signes-mitten');
 const MIN = 60 * 1000;
 
 function scripted() {
@@ -120,11 +124,12 @@ test('The Trial Run, played through', () => {
   assert.match(w.say('look'), /telling Halka what she's doing wrong/);
 });
 
-test('both monsters: read, sneak, pray or fight, and they never start it', () => {
-  for (const [quest, step, room, read] of [['the-good-tent', 0, NS('drying-racks'), 'read note'], ['the-trial-run', 1, DI('flagged-way'), 'read flag']]) {
+test('all four monsters: read, sneak, pray or fight, and they never start it', () => {
+  for (const [quest, step, room, read] of [['the-good-tent', 0, NS('drying-racks'), 'read note'], ['the-trial-run', 1, DI('flagged-way'), 'read flag'],
+    ['the-good-plates', 0, B('scullery'), 'read marks'], ['half-the-water', 0, P('new-pond'), 'read board']]) {
     const s = S.quests[quest].steps[step];
     const at = (empty) => {
-      const w = world({ level: 52, at: room, empty });
+      const w = world({ level: 72, at: room, empty });
       w.ch.quests = { active: { [quest]: { step, n: 0 } }, done: {} };
       return w;
     };
@@ -237,4 +242,117 @@ test('neither can be sold, dropped or given away, and the help pages say what th
   assert.match(w.say('examine whistle'), /"blow whistle"/);
   assert.match(w.say('help commands'), /pitch tent:[\s\S]*blow whistle/);
   assert.match(w.say('help healing'), /"pitch tent"/);
+});
+
+test('The Good Plates, played through', () => {
+  const w = world({ level: 62, at: B('wardens-post') });
+  assert.match(w.say('look'), /Dorotka Silvercoin is here, on a stool/);
+  assert.match(w.say('talk dorotka'), /silly price for a Serpent plate[\s\S]*The Good Plates: a story quest, suggested level 62/);
+  assert.match(w.say('accept'), /There is a toad/);
+  for (const d of ['east', 'north', 'east', 'east']) w.say(d);
+  assert.equal(w.ch.room, B('scullery'));
+  assert.match(w.say('look'), /stacked to the ceiling[\s\S]*A brass scullion with four arms is washing a plate/);
+  assert.match(w.say('read marks'), /a hammer, an icicle, a pick[\s\S]*armful of plates/);
+  for (const d of ['west', 'west', 'south', 'west']) w.say(d);
+  assert.match(w.say('talk tessik'), /That's us[\s\S]*Go back to Dorotka Silvercoin/);
+  assert.match(w.say('talk dorotka'), /pay the man until spring[\s\S]*You are paid 14 gold towers\.\nYou receive Tessik's glass \(rare\)\.[\s\S]*You gain 7900 experience\./);
+  // Afterward: Dorotka has gone home, and Tessik says one thing once.
+  assert.doesNotMatch(w.say('look'), /Dorotka/);
+  assert.match(w.say('talk tessik'), /a plate with a ship on it/);
+  assert.doesNotMatch(w.say('talk tessik'), /a plate with a ship on it/);
+  w.ch.room = B('scullery');
+  assert.match(w.say('look'), /with gaps in the rows/);
+  assert.equal(w.game.standing.points(w.ch, 'city'), 5, 'half, with the city');
+});
+
+test('Half the Water, played through', () => {
+  const w = world({ level: 72, at: P('high-terraces') });
+  assert.match(w.say('look'), /The grass is yellow[\s\S]*pulling weeds with two fingers/);
+  assert.match(w.say('talk signe'), /Orvar has stopped the stream[\s\S]*Half the Water: a story quest, suggested level 72/);
+  assert.match(w.say('accept'), /I knew whose it was/);
+  assert.match(w.say('west'), /The New Pond[\s\S]*Orvar is here, sitting on his doorstep[\s\S]*A mountain beaver as big as an ox is sitting on top/);
+  assert.match(w.say('read board'), /MY WATER\. ORVAR\.[\s\S]*Orvar has seen you/);
+  assert.match(w.say('talk orvar'), /That's half[\s\S]*Go back to Signe Stone-Weeder/);
+  w.say('east');
+  assert.match(w.say('talk signe'), /It was a very good goat[\s\S]*You are paid 16 gold towers\.\nYou receive Signe's mitten \(rare\)\.[\s\S]*You gain 9200 experience\./);
+  assert.match(w.say('look'), /coming up green[\s\S]*weeding along the edge of the water/);
+  assert.match(w.say('talk signe'), /he said he should think so/);
+  assert.match(w.say('talk signe'), /That's a flower/);
+  assert.match(w.say('west'), /two kids are tied up[\s\S]*getting a kid out of his woodpile/);
+  assert.match(w.say('talk orvar'), /This one's a terror/);
+  assert.equal(w.game.standing.points(w.ch, 'giants'), 5, 'half, with the giants');
+});
+
+test('the glass: what\'s next door, how hard it is, and what attacks on sight', () => {
+  const w = world({ level: 62, at: B('scratched-door'), items: [GLASS] });
+  assert.match(w.say('listen'), /Listen which way\?/);
+  assert.match(w.say('listen west'), /There's no way "west"/);
+  assert.match(w.say('listen east'), /listen east\.\nYou don't hear any monsters/);
+  w.combat.spawn(B('larder-toad'), B('cold-kitchens'));
+  w.combat.spawn(B('drain-crawler'), B('cold-kitchens'));
+  w.player.hidden = true;
+  const out = w.say('listen to the east');
+  // The same words as "consider".
+  w.ch.room = B('cold-kitchens');
+  const toad = w.say('consider toad').split('\n')[1].split(' You are hurt')[0];
+  w.ch.room = B('scratched-door');
+  assert.ok(out.includes(toad), out);
+  assert.doesNotMatch(out.split('\n').find((l) => /toad/i.test(l)), /on sight/);
+  assert.match(out, /drain crawler would be a fair fight\. It attacks on sight\./);
+  assert.equal(w.player.hidden, true, 'it doesn\'t give you away');
+  assert.match(w.say('listen e'), /toad/, 'as often as you like');
+  // The commands it shares letters with.
+  assert.match(w.say('lis'), /./);
+  assert.doesNotMatch(w.say('lis'), /Listen which way/);
+  assert.match(w.say('liste east'), /toad/);
+  w.combat.spawn(B('white-crab'), B('scratched-door'));
+  w.combat.engage(w.player, w.combat.monstersIn(B('scratched-door'))[0], 0);
+  assert.match(w.say('listen east'), /middle of a fight/);
+  w.ch.inventory = [];
+  w.combat.disengage(w.player);
+  assert.match(w.say('listen east'), /You'd need something to listen with/);
+});
+
+test('the glass says a war band once', () => {
+  const w = world({ level: 65, at: B('lost-camp'), empty: false, items: [GLASS] });
+  assert.match(w.say('listen north'), /stair-guard[^\n]*One of a war band of three\. It attacks on sight\. \(You hear 3 of them\.\)/i);
+});
+
+test('the glass and shut ways: a dungeon you aren\'t in, the lighthouse and the north pass', () => {
+  const w = world({ level: 62, items: [GLASS] });
+  const { rooms } = w.game;
+  const shut = Object.values(rooms).filter((r) => r.dungeon || r.door || r.pass);
+  assert.ok(shut.length >= 5);
+  for (const r of shut) {
+    const { dir } = r.dungeon || r.door || r.pass;
+    w.ch.room = r.id;
+    assert.match(w.say(`listen ${dir}`), /That way is shut to you/, r.id);
+  }
+  // Inside a dungeon it works.
+  const door = shut.find((r) => r.dungeon && r.dungeon.level <= 62);
+  w.ch.room = door.id;
+  w.say('enter alone');
+  assert.equal(w.game.dungeons.doorFor(w.ch.room), door.id, 'inside');
+  const inside = (id) => w.game.dungeons.doorFor(id) === door.id;
+  const ways = Object.values(rooms).filter((r) => inside(r.id))
+    .flatMap((r) => Object.entries(r.exits).filter(([, to]) => inside(to)).map(([d]) => [r.id, d]));
+  const answers = ways.map(([id, d]) => { w.ch.room = id; return w.say(`listen ${d}`); });
+  assert.ok(answers.some((a) => /You put your ear to the glass[\s\S]*(would be|is not worth)/.test(a)), answers.join('\n'));
+  // A foe that bars the way keeps the sound out too.
+  assert.ok(answers.some((a) => /shut to you/.test(a)));
+});
+
+test('the mitten: a unique bag for 20 things, and only the four biggest bags count', () => {
+  const w = world({ level: 72 });
+  const { inventory } = w.game;
+  w.ch.inventory = Array.from({ length: 4 }, () => ({ t: 'common/big-pack' }));
+  assert.equal(inventory.capacity(w.ch), 58);
+  w.ch.inventory.push({ t: MITTEN });
+  assert.equal(inventory.capacity(w.ch), 66, '8 more');
+  assert.match(w.say('inventory'), /Signe's mitten[^\n]*\(\+20 slots\)/);
+  assert.match(w.say('examine mitten'), /Lets you carry 20 more items/);
+  assert.match(w.say('drop mitten'), /yours alone/);
+  // A pack that's full can still take it in.
+  w.ch.inventory = Array.from({ length: 10 }, () => ({ t: 'common/dagger' }));
+  assert.equal(inventory.fits(w.ch, [{ t: MITTEN }]), true);
 });

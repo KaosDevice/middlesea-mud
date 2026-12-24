@@ -58,10 +58,10 @@ function reach(rooms, from, avoid = []) {
   return dist;
 }
 
-test('the map: 25 rooms, every way has a way back, and the approved links', () => {
+test('the map: 26 rooms (one for The Good Plates), every way has a way back, and the approved links', () => {
   const { rooms } = world().game;
   const ids = Object.keys(rooms).filter((id) => id.startsWith('below/'));
-  assert.equal(ids.length, 25);
+  assert.equal(ids.length, 26);
   const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
   const links = new Set();
   for (const id of ids) {
@@ -70,7 +70,7 @@ test('the map: 25 rooms, every way has a way back, and the approved links', () =
       if (to.startsWith('below/')) links.add([id, to].map((x) => x.slice(6)).sort().join(' '));
     }
   }
-  const want = ['open-door wardens-post', 'open-door scratched-door', 'cold-kitchens scratched-door', 'scratched-door shed-gallery', 'root shed-gallery',
+  const want = ['open-door wardens-post', 'open-door scratched-door', 'cold-kitchens scratched-door', 'cold-kitchens scullery', 'scratched-door shed-gallery', 'root shed-gallery',
     'lost-camp shed-gallery', 'shed-gallery sleepers-hall', 'cold-kitchens lost-camp', 'drain root', 'drain sleepers-hall', 'counting-stair sleepers-hall',
     'counting-stair lost-camp', 'drain drains-foot', 'counting-stair stairs-foot', 'drains-foot mask-makers-row', 'mask-makers-row stairs-foot',
     'drains-foot hall-of-hands', 'mask-makers-row quiet-street', 'stairs-foot teaching-room', 'hall-of-hands quiet-street', 'quiet-street teaching-room',
@@ -102,7 +102,7 @@ test('campsite and menhir four rooms apart; no attackers in or next to the safe 
   assert.equal(w.combat.monstersIn(B('root')).length, 0);
   const dist = reach(rooms, B('wardens-post'));
   assert.equal(dist[B('root')], 4);
-  assert.equal(Object.keys(dist).length, 25, 'every room can be walked to');
+  assert.equal(Object.keys(dist).length, 26, 'every room can be walked to');
   for (const room of [B('wardens-post'), B('open-door'), THROAT]) {
     const near = [room, ...(room === THROAT ? [] : Object.values(rooms[room].exits))];
     for (const r of near) assert.ok(!w.combat.monstersIn(r).some((m) => m.flags.includes('aggressive')), r);
@@ -112,17 +112,18 @@ test('campsite and menhir four rooms apart; no attackers in or next to the safe 
   for (const id of ['last-door', 'edge', 'robing-room', 'listening-cell']) assert.ok(B(id) in quiet, id);
 });
 
-test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
+test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
     'turned-guardian': [61, 'ordinary', '', '', 'fire'], 'empty-skin': [62, 'ordinary', '', 'fire', ''], 'larder-toad': [58, 'tough', '', 'frost', ''],
+    'brass-scullion': [62, 'ordinary', '', 'lightning', ''], // The Good Plates (design/side-stories-draft.md)
     'drain-crawler': [63, 'ordinary', 'sight', 'fire', ''], 'woken-sleeper': [54, 'ordinary', 'sight', 'frost', ''], 'stair-guard': [51, 'ordinary', 'sight', '', ''],
     'white-crab': [64, 'ordinary', '', '', ''], 'mask-maker': [65, 'ordinary', '', '', ''], 'hand-taker': [57, 'ordinary', 'sight', '', ''],
     'cult-teacher': [66, 'ordinary', 'sight', '', ''], 'pool-mother': [61, 'tough', '', 'lightning', ''], 'garden-walker': [67, 'ordinary', '', 'fire', ''],
     feaster: [54, 'ordinary', 'sight', '', ''], 'door-warden': [68, 'ordinary', '', 'lightning', 'fire'], digger: [60, 'ordinary', 'sight', '', ''],
     'hollow-sailor': [69, 'ordinary', 'sight', '', ''], speaker: [63, 'named', '', 'frost', ''], 'coiled-saint': [70, 'named', '', 'frost', ''],
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith('below/')).length, 18);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith('below/')).length, 19);
   for (const [id, row] of Object.entries(want)) {
     const t = T[B(id)];
     assert.deepEqual([t.level, t.kind, t.flags.includes('aggressive') ? 'sight' : '', (t.weak || []).join(), (t.resists || []).join()], row, id);

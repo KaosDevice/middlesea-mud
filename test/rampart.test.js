@@ -57,10 +57,10 @@ function reach(rooms, from, avoid = []) {
   return dist;
 }
 
-test('the map: 25 rooms, every way has a way back, and the approved links', () => {
+test('the map: 27 rooms (two for Half the Water), every way has a way back, and the approved links', () => {
   const { rooms } = world().game;
   const ids = Object.keys(rooms).filter((id) => id.startsWith('rampart/'));
-  assert.equal(ids.length, 25);
+  assert.equal(ids.length, 27);
   const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
   const links = new Set();
   for (const id of ids) {
@@ -70,7 +70,7 @@ test('the map: 25 rooms, every way has a way back, and the approved links', () =
       links.add([id, to].map((x) => x.slice(8)).sort().join(' '));
     }
   }
-  const want = ['low-door stone-landing', 'long-scree stone-landing', 'goat-terraces long-scree', 'long-scree yoke-field', 'fallen-section long-scree',
+  const want = ['low-door stone-landing', 'long-scree stone-landing', 'goat-terraces long-scree', 'goat-terraces high-terraces', 'high-terraces new-pond', 'long-scree yoke-field', 'fallen-section long-scree',
     'bend goat-terraces', 'bend fallen-section', 'drowned-quarry fallen-section', 'drowned-quarry yoke-field', 'bend wind-gallery', 'block-road drowned-quarry',
     'culvert wind-gallery', 'eagle-shelf wind-gallery', 'culvert hand-wall', 'eagle-shelf hand-wall', 'eagle-shelf listening-stone', 'foremans-tower hand-wall',
     'hand-wall inner-gate', 'block-road foremans-tower', 'fold foremans-tower', 'fold inner-gate', 'inner-gate listening-stone', 'listening-stone long-stair',
@@ -92,7 +92,7 @@ test('getting there: "travel rampart" from Dockside, at any level, and "travel d
   assert.equal(w.ch.room, DOCKS);
 });
 
-test('campsite and menhir four rooms apart; no attackers in or next to the safe rooms; 19 rooms without a band', () => {
+test('campsite and menhir four rooms apart; no attackers in or next to the safe rooms; 21 rooms without a band', () => {
   const w = world();
   const { rooms } = w.game;
   assert.equal(rooms[P('low-door')].rest, 'campsite');
@@ -100,34 +100,35 @@ test('campsite and menhir four rooms apart; no attackers in or next to the safe 
   assert.equal(w.combat.monstersIn(P('bend')).length, 0);
   const dist = reach(rooms, P('low-door'));
   assert.equal(dist[P('bend')], 4);
-  assert.equal(Object.keys(dist).length, 25, 'every room can be walked to');
+  assert.equal(Object.keys(dist).length, 27, 'every room can be walked to');
   for (const room of [P('low-door'), P('stone-landing')]) {
     for (const r of [room, ...Object.values(rooms[room].exits)]) assert.ok(!w.combat.monstersIn(r).some((m) => m.flags.includes('aggressive')), r);
   }
   const bands = [...new Set(w.combat.slots.filter((s) => s.group && s.group.band && s.room.startsWith('rampart/')).map((s) => s.room))];
   const quiet = reach(rooms, P('stone-landing'), bands);
-  assert.equal(Object.keys(quiet).length, 19);
+  assert.equal(Object.keys(quiet).length, 21);
   for (const id of ['hand-wall', 'listening-stone', 'new-forge', 'stone-table']) assert.ok(P(id) in quiet, id);
   assert.ok(Object.values(rooms[P('foremans-tower')].exits).includes(P('fold')) && P('foremans-tower') in quiet);
 });
 
-test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
+test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
     'terrace-ram': [71, 'ordinary', '', '', ''], 'mortar-worm': [72, 'ordinary', '', 'frost', ''], 'yoked-shade': [73, 'ordinary', 'sight', '', ''],
+    'mountain-beaver': [72, 'ordinary', '', '', ''], // Half the Water (design/side-stories-draft.md)
     'quarry-snail': [68, 'tough', '', 'lightning', ''], hauler: [65, 'ordinary', 'sight', '', ''], 'rime-bat': [74, 'ordinary', 'sight', 'fire', 'frost'],
     'wall-mender': [75, 'ordinary', '', '', 'fire'], 'brass-foreman': [76, 'ordinary', 'sight', 'lightning', 'fire'], 'deaf-sentry': [76, 'ordinary', '', '', ''],
     'fold-guard': [62, 'ordinary', 'sight', '', ''], 'gate-spear': [68, 'ordinary', 'sight', '', ''], 'war-hound': [77, 'ordinary', 'sight', '', ''],
     'drum-runner': [64, 'ordinary', 'sight', '', ''], 'unbowed-smith': [78, 'ordinary', '', 'frost', 'fire'], 'pit-cook': [72, 'tough', '', '', 'fire'],
     champion: [70, 'ordinary', 'sight', '', ''], 'marshal-skarn': [73, 'named', '', '', ''], ymra: [80, 'named', '', '', ''],
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith('rampart/')).length, 18);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith('rampart/')).length, 19);
   for (const [id, row] of Object.entries(want)) {
     const t = T[P(id)];
     assert.deepEqual([t.level, t.kind, t.flags.includes('aggressive') ? 'sight' : '', (t.weak || []).join(), (t.resists || []).join()], row, id);
   }
   const having = (flag) => Object.keys(want).filter((id) => T[P(id)].flags.includes(flag));
-  assert.deepEqual(having('animal'), ['terrace-ram', 'mortar-worm', 'quarry-snail', 'rime-bat', 'war-hound']);
+  assert.deepEqual(having('animal'), ['terrace-ram', 'mortar-worm', 'mountain-beaver', 'quarry-snail', 'rime-bat', 'war-hound']);
   assert.deepEqual(having('undead'), ['yoked-shade']);
 });
 

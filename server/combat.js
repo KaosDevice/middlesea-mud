@@ -478,15 +478,22 @@ class Combat {
     const { rival } = this.templates[m.template] || {};
     const shaken = rival && m.maxHits < this.fullHits(m) ? ` ${rival.gone}` : '';
     const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
-    const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
-    // One that fits the fight is never easy for its level, however many come.
-    const fitted = this.fitsFight(m) && (c === 'white' || c === 'yellow');
-    const party = !this.fitsFight(m) && m.flags.includes('huge') && c !== 'red' && (player.character.level || 1) - m.level <= R.CONSIDER_HUGE.within;
     // "Fair" is judged for a rested fighter. Said while you are badly hurt
     // (under 60% of your Hits), a fair-or-harder fight gets a plain warning.
     const ch = player.character;
     const hurt = c !== 'grey' && c !== 'green' && ch.hits < 0.6 * pools(ch).hits ? ' You are hurt: rest before you fight it.' : '';
-    return `${cap(m.name)}: ${m.description}${shaken}\n${danger(c, cap(the(m.name)))} ${fitted ? R.CONSIDER_FITS : party ? R.CONSIDER_HUGE.words : R.CONSIDER[c]}.${band}${hurt}`;
+    return `${cap(m.name)}: ${m.description}${shaken}\n${this.howHard(player, m)}${hurt}`;
+  }
+
+  // How hard it would be for this player, in a sentence. Also what Tessik's
+  // glass tells you (travel-gear.js).
+  howHard(player, m) {
+    const c = R.colourFor(player.character.level || 1, this.dangerLevel(m));
+    const band = m.band ? ` One of a war band of ${m.band.size === 2 ? 'two' : 'three'}.` : '';
+    // One that fits the fight is never easy for its level, however many come.
+    const fitted = this.fitsFight(m) && (c === 'white' || c === 'yellow');
+    const party = !this.fitsFight(m) && m.flags.includes('huge') && c !== 'red' && (player.character.level || 1) - m.level <= R.CONSIDER_HUGE.within;
+    return `${danger(c, cap(the(m.name)))} ${fitted ? R.CONSIDER_FITS : party ? R.CONSIDER_HUGE.words : R.CONSIDER[c]}.${band}`;
   }
 
   consider(player, word) {

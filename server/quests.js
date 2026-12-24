@@ -36,6 +36,7 @@ function validate(script, world) {
     if (p.answers && !(script.quests || {})[p.answers]) errors.push(`Person "${id}" answers for quest "${p.answers}", which doesn't exist.`);
     if (p.keeper && !(rooms[p.room] || {}).shop) errors.push(`Person "${id}" is a keeper, but "${p.room}" isn't a shop.`);
     if (p.onlyAfter && !(script.quests || {})[p.onlyAfter]) errors.push(`Person "${id}" is only there after quest "${p.onlyAfter}", which doesn't exist.`);
+    if (p.notAfter && !(script.quests || {})[p.notAfter]) errors.push(`Person "${id}" leaves after quest "${p.notAfter}", which doesn't exist.`);
     if (p.movesTo && (!rooms[p.movesTo.room] || !(script.quests || {})[p.movesTo.quest])) errors.push(`Person "${id}": "movesTo" needs a room and a quest that exist.`);
     for (const f of ['hereDone', 'doneGreet', 'doneDescription', 'doneNothing', 'onceAfter']) {
       if (p[f] && (!p[f].text || !(script.quests || {})[p[f].quest])) errors.push(`Person "${id}": "${f}" needs text and a quest that exists.`);
@@ -104,7 +105,8 @@ class Quests {
   // People in a room. Someone with "onlyFor" is only there for characters
   // on that quest (Dusa, waiting below the Serpent Stones), and with
   // "onlySteps" for its first steps only (the herder, until freed); with
-  // "onlyAfter", once they've finished it (Issa, back at her post). With
+  // "onlyAfter", once they've finished it (Issa, back at her post); with
+  // "notAfter", until they have (Dorotka, who goes home). With
   // "goneOnceDead" they leave a dungeon once that monster is dead (Olen); with
   // "movesTo" they stand somewhere else after that quest (Anezka). With
   // "onlyChoice" they're there while you have that choice to make, and with
@@ -120,6 +122,7 @@ class Quests {
       .filter(([, p]) => !p.fromStep || (ch && this.state(ch).active[p.onlyFor].step >= p.fromStep))
       .filter(([, p]) => !p.onlySteps || (ch && this.state(ch).active[p.onlyFor].step < p.onlySteps))
       .filter(([, p]) => !p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]))
+      .filter(([, p]) => !p.notAfter || !ch || !this.state(ch).done[p.notAfter])
       .filter(([, p]) => !p.onlyChoice || (ch && this.game.standing.pending(ch, p.onlyChoice)))
       .filter(([, p]) => !p.notChoice || !ch || !this.game.standing.pending(ch, p.notChoice));
   }

@@ -1,6 +1,6 @@
 # Side stories past level 40
 
-**Status: 23 December 2026. The questions are answered (section 12). The first two, The Good Tent and The Trial Run, are built. The other four aren't.** The user picked: six stories, one
+**Status: 23 December 2026. The questions are answered (section 12). The first four, up to Half the Water (72), are built. The last two aren't.** The user picked: six stories, one
 near the start of each ten levels; "a mix" for the items; side stories before the
 lighthouse; and existing places plus a few new rooms. Everything else here is Claude's
 proposal, for the user to change, including every name and spoken line.
@@ -584,4 +584,4 @@ Picked from choices, in the user's order:
 7. **The bell:** "One step back".
 8. **The other five stories:** "Keep all five". Names and lines can still change before each pair is built.
 
-**Next, when the user says to build:** The Good Tent and The Trial Run, then stop.
+**Next, when the user says to build:** The Smith's Hammer and What the Carter Said.

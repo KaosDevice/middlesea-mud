@@ -26,7 +26,7 @@ const DISCOUNT = { friend: 10, trusted: 5 };
 const GROUPS = {
   city: {
     name: 'Iron Torvah', thinks: 'Iron Torvah thinks',
-    people: ['vorta', 'danek', 'dorn', 'harg', 'karl', 'brakka', 'petr', 'bogdan', 'radka', 'grusha', 'rusk', 'taras'],
+    people: ['vorta', 'danek', 'dorn', 'harg', 'karl', 'brakka', 'petr', 'bogdan', 'radka', 'grusha', 'rusk', 'taras', 'dorotka'],
     // Vesna, in her back cellar, answers to nobody.
     shops: ['west-square/ivas-goods', 'west-square/broznez-smithy', 'west-square/pell-tailor', 'west-square/icebreak-powder', 'west-square/kos-apothecary'],
     foes: ['sewer/krupa'],
@@ -49,7 +49,7 @@ const GROUPS = {
   },
   giants: {
     name: 'The free giants', thinks: 'The free giants think',
-    people: ['gritha', 'oskel'],
+    people: ['gritha', 'oskel', 'signe'],
     shops: [],
     foes: ['rampart/ymra'],
     gift: {

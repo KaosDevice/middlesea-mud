@@ -3531,7 +3531,7 @@ it's over. Settled by the user before that:
 - **Kethis** came out too hard for five or more players. The user: "Lower his Hits". Down
   1 to 4% for those groups, and back on target (section 8 of the draft).
 
-### 7.35 Side stories past level 40 (23 December 2026), the first two built
+### 7.35 Side stories past level 40 (23 December 2026), the first four built
 
 - Claude suggested this, as one of three things to do next: "short side stories with an
   unusual item at the end".
@@ -3566,3 +3566,11 @@ it's over. Settled by the user before that:
   - Osku says he has borrowed some other dogs, because Inka has his team during the story.
   - Once Inka has the team, the words of "travel ice" change too.
   - The White Plain's description now mentions the line of red flags to the east.
+- **"Build the next two":** The Good Plates (62) and Half the Water (72) are built with the
+  draft's words. Small choices Claude made while building, for the user to change:
+  - The glass can't hear into a dungeon you haven't entered, or past a foe that bars the way.
+    It works past everything else, and doesn't bring you out of hiding.
+  - Several of the same monster are said once, with how many there are.
+  - The New Pond is west of the High Terraces, and Orvar's house is beside it.
+  - The Cold Kitchens' description now mentions a low door and the sound of scrubbing.
+  - Dorotka and Signe have a line for someone the city or the giants trust, and one for a friend.

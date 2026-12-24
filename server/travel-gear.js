@@ -1,6 +1,8 @@
-// Two rewards that make travel easier and do nothing in a fight, from the
-// side stories past level 40 (design/side-stories-draft.md; approved by the
-// user on 23 December 2026, "Build them"). Each works once an hour.
+// Rewards that make travel easier and do nothing in a fight, from the side
+// stories past level 40 (design/side-stories-draft.md; approved by the user
+// on 23 December 2026, "Build them"). The tent and the whistle work once an
+// hour each, and the glass as often as you like. (The fourth, Signe's
+// mitten, is a plain bag, and needs nothing here.)
 //
 // - Aila's small tent, "pitch tent": for ten minutes the room is as good as
 //   a campsite, for everyone there. It comes down when its owner leaves.
@@ -9,11 +11,15 @@
 // - Osku's whistle, "blow whistle": Inka's sled fetches you, and anyone in
 //   your group who is with you, to the Hunters' Camp or the Windbreak. Only
 //   outdoors on the northern sea or the deep ice, and not from a ship.
+// - Tessik's glass, "listen north": what monsters are in the next room, how
+//   hard each would be for you, and which attack on sight. Dungeons too, but
+//   not through a way that's shut to you. It doesn't make anything notice you.
 //
 // A pitched tent is in memory only (player.tent), so a restart takes it
 // down. When each was last used is saved: character.usedGear = { id: ms }.
 const TENT = 'northern-sea/ailas-tent';
 const WHISTLE = 'deep-ice/oskus-whistle';
+const GLASS = 'below/tessiks-glass';
 const TENT_MS = 10 * 60 * 1000;
 const BETWEEN_MS = 60 * 60 * 1000;
 
@@ -26,6 +32,8 @@ const CAMPS = [
 const WHICH = 'Type "blow whistle camp" for the Hunters\' Camp, or "blow whistle windbreak" for the Windbreak.';
 
 const minutes = (ms) => { const n = Math.ceil(ms / 60000); return `${n} minute${n === 1 ? '' : 's'}`; };
+
+const DIRS = { n: 'north', e: 'east', s: 'south', w: 'west', u: 'up', d: 'down', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest' };
 
 class TravelGear {
   constructor(game) {
@@ -135,6 +143,41 @@ class TravelGear {
     }
     return undefined;
   }
+
+  // ---------- The glass ----------
+
+  // Whether this player could walk through that exit now. Monsters in the
+  // way of a story don't count as a shut door: you can hear past those.
+  shutTo(player, dir) {
+    const { game } = this;
+    const here = player.character.room;
+    if (game.invisible(player)) return false;
+    return Boolean(game.zone.blocked(player, dir) || game.passShut(player, dir)
+      || game.dungeons.blocked(player, dir) || game.dungeons.barred(player, dir)
+      || (game.lighthouse.isDoor(here, dir) && !game.lighthouse.allowed(player, here)));
+  }
+
+  listen(player, rest) {
+    const { game } = this;
+    const ch = player.character;
+    const words = String(rest || '').trim().toLowerCase().split(/\s+/).filter((w) => w && !['to', 'at', 'the', 'through'].includes(w));
+    if (!this.has(ch, GLASS)) return player.send('You listen, and hear nothing you couldn\'t hear before. (You\'d need something to listen with.)');
+    if (game.combat.inFight(player)) return player.send('Not in the middle of a fight!');
+    if (!words.length) return player.send('Listen which way? Type "listen north", or any other way out of here.');
+    const dir = DIRS[words[0]] || words[0];
+    const wayout = game.dungeons.wayOut(player, dir);
+    const to = game.rooms[ch.room].exits[dir] || (wayout && wayout.to);
+    if (!to) return player.send(`There's no way "${words[0]}" to listen at.`);
+    if (!wayout && this.shutTo(player, dir)) return player.send('That way is shut to you, and you can\'t hear a thing through it.');
+    // Several of a kind are said once (a war band).
+    const heard = new Map();
+    for (const m of game.combat.monstersIn(to)) {
+      const line = `${game.combat.howHard(player, m)}${m.flags.includes('aggressive') ? ' It attacks on sight.' : ''}`;
+      heard.set(line, (heard.get(line) || 0) + 1);
+    }
+    const lines = [...heard].map(([line, n]) => `${line}${n > 1 ? ` (You hear ${n} of them.)` : ''}`);
+    return player.send([`You put your ear to the glass and listen ${dir}.`, ...(lines.length ? lines : ['You don\'t hear any monsters.'])].join('\n'));
+  }
 }
 
-module.exports = { TravelGear, TENT, WHISTLE, TENT_MS, BETWEEN_MS };
+module.exports = { TravelGear, TENT, WHISTLE, GLASS, TENT_MS, BETWEEN_MS };
