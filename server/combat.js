@@ -667,7 +667,7 @@ class Combat {
         m.out = null; // everyone may try again
         m.healedBy = null;
         m.hurtBy = null; // a new fight: who shares the kill starts again
-        if (m.effects) { m.effects.slowed = null; m.effects.held = 0; } // Slow and holds last the fight, no longer
+        if (m.effects) { m.effects.slowed = null; m.effects.slowOver = false; m.effects.held = 0; } // Slow and holds last the fight, no longer
       }
     }
     player.fight = null;

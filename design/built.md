@@ -1043,3 +1043,6 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   7.42): `server/traits.js`, asked by `server/combat.js` and `server/skills.js`. Area file
   lines for a monster: `hurts: shots 130%, spells 70%`, `armour: none` or `thick`, `swings: wild`
   or `sure`, `quick: yes`, and `called:` for a short name. Tests in `test/boss-traits.test.js`.
+- **Slow on bosses (24 December 2026)** (`design/boss-slow-draft.md`, notes 7.43): `BOSS_SLOW` in
+  `server/combat-rules.js`, counted at the end of a round in `server/skills.js`. Tests in
+  `test/level-65.test.js`.

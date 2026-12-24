@@ -260,7 +260,7 @@ function play(p, team) {
     const say = (cmd) => {
       const m = f.target;
       if (DUNGEON && !OLD_MAGE && m) {
-        if (/^cast (chain|firebolt|frost|ward)/.test(cmd) && f.foes.size === 1 && !(m.effects && m.effects.slowed) && (f.simSlow || 0) < 3 && p.ch.power >= 3 && knows('slow')) {
+        if (/^cast (chain|firebolt|frost|ward)/.test(cmd) && f.foes.size === 1 && !(m.effects && (m.effects.slowed || m.effects.slowOver)) && (f.simSlow || 0) < 3 && p.ch.power >= 3 && knows('slow')) {
           f.simSlow = (f.simSlow || 0) + 1;
           return game.command(p.player, 'cast slow');
         }

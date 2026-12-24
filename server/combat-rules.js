@@ -341,6 +341,10 @@ const oathStrike = (spi, undead) => Math.floor(2 * Math.max(0, statBonus(spi)) *
 // The level 65 skills (design/below-draft.md, section 8).
 // Shield wall: this much less from every blow, for you and each friend.
 const SHIELD_WALL = { less: 3, rounds: 4 };
+// A boss shakes off a mage's Slow after this many rounds with two or more people
+// fighting it, and it won't take again that fight (the user's pick, 24 December 2026,
+// design/boss-slow-draft.md). One on one it lasts the fight.
+const BOSS_SLOW = { rounds: 6 };
 // Hamstring: the target acts every other round, one try on each foe.
 const HAMSTRING = { rounds: 4 };
 // Snare: each foe that reaches you is held this long, once.
@@ -410,7 +414,7 @@ module.exports = {
   fleeChance, questWayChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, restSpeed, LEVEL_CAP, coinsFor,
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, ARCANE_FOCUS, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
-  SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,
+  SHIELD_WALL, HAMSTRING, BOSS_SLOW, SNARE, wardSoaks,
   SUNDER, RIPOSTE_PCT, RAPID_FIRE_PCT, DEEP_FROST, BANISH_UNDEAD, SKYFALL_MULT,
   RHYTHM_PCT, BLACK_VENOM, blackVenomSave, SANCTUARY, UNSHAKEN, RIVAL,
   LAST_STAND, FINISHING, JUDGMENT,

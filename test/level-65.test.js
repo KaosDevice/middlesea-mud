@@ -283,3 +283,43 @@ test('"look" at a huge monster says it takes a whole party, unless it\'s far abo
   m.level = 52; assert.match(w.say(a, 'look rat'), /not worth your time/);
   m.level = 65; m.flags = []; assert.match(w.say(a, 'look rat'), /fair fight/);
 });
+
+// The user's picks, "6 rounds, once a fight" for teams (design/boss-slow-draft.md).
+test('Slow on a boss: all fight for one, 6 rounds for two or more, and then never again', () => {
+  const w = world(['Ana', 'mage', ['slow']], ['Bob', 'warrior', []]);
+  const [a, b] = w.people;
+  const m = w.foe();
+  m.kind = 'named';
+  w.fight(m, a);
+  w.say(a, 'cast slow');
+  assert.match(round(w, a), /every other round for the rest of the fight/);
+  for (let i = 0; i < 9; i++) round(w, a);
+  assert.ok(m.effects.slowed, 'one on one it lasts');
+  w.fight(m, b);
+  m.target = a.player;
+  for (let i = 0; i < 5; i++) round(w, a);
+  assert.ok(m.effects.slowed, 'five rounds with two of them');
+  b.seen.length = 0;
+  assert.match(round(w, a), /shakes off the Slow\./);
+  assert.match(b.seen.join('\n'), /shakes off the Slow\./, 'both are told');
+  assert.equal(m.effects.slowed, null);
+  const { power } = a.ch;
+  w.say(a, 'cast slow');
+  assert.match(round(w, a), /won't work again in this fight/);
+  assert.equal(a.ch.power, power, 'and it costs nothing');
+  for (const p of [a, b]) w.combat.disengage(p.player);
+  assert.equal(m.effects.slowOver, false, 'a new fight starts again');
+});
+
+test('Slow on anything but a boss lasts the whole fight, however many are fighting it', () => {
+  const w = world(['Ana', 'mage', ['slow']], ['Bob', 'warrior', []]);
+  const [a, b] = w.people;
+  const m = w.foe();
+  w.fight(m, a);
+  w.fight(m, b);
+  m.target = a.player;
+  w.say(a, 'cast slow');
+  assert.match(round(w, a), /for the rest of the fight/);
+  for (let i = 0; i < 12; i++) round(w, a);
+  assert.ok(m.effects.slowed);
+});

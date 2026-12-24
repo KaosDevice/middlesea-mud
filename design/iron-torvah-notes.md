@@ -3713,3 +3713,17 @@ it's over. Settled by the user before that:
   where the targets are 70 or 85%. Other bosses weren't checked with it.
 - **Not measured:** real players, five or more players, priests of Praxas and Krakatal, guns, and
   warriors who change weapons to suit the boss.
+
+### 7.43 Slow on bosses (24 December 2026), built
+
+- **The user's picks:** "Bosses against good mages", then "6 rounds, once a fight", "Keep her Hits"
+  (Kethis) and "Build it". Claude had recommended 4 rounds, and more Hits for Kethis. The numbers
+  are in `design/boss-slow-draft.md`.
+- **Why:** Slow cost 3 Power and halved a boss's attacks for the whole fight, for everybody. Four
+  players won about 12 points more often than the targets; with no Slow, about 1.
+- **The rule:** with two or more people fighting it, a boss shakes Slow off after 6 rounds, and it
+  won't take twice in a fight. One on one it still lasts the fight. Ordinary monsters are as before.
+- **Now** three and four players win about 8 points over target.
+- **Kethis stays easy for good mages, on the user's word:** she is weak to fire, and five or more
+  players win 93 to 98% (targets 48 to 51%).
+- **Not measured:** real players, ordinary monsters with the better mage, and whole dungeon visits.

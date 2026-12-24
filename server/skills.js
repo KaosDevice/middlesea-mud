@@ -475,6 +475,16 @@ class Skills {
     player.send(`You cut low, and ${this.combat.name(m)} staggers. (Hamstring: it acts only every other round, ${R.HAMSTRING.rounds} rounds.)`);
   }
 
+  // Everyone fighting this monster.
+  fighting(m) {
+    return [...this.game.players.values()].filter((p) => p.fight && p.fight.foes.has(m));
+  }
+
+  // Why Slow won't take on a boss a second time.
+  slowOver(m) {
+    return `${cap(the(m.name))} has shaken off your Slow. It won't work again in this fight.`;
+  }
+
   // The level 75 skills (design/rampart-draft.md, section 8). A blow landed
   // with Sunder readied. It stays readied if this foe's armor is split already.
   sunder(player, m) {
@@ -970,6 +980,7 @@ class Skills {
         if (!t) return false;
         const me = this.monsterEffects(t);
         if (me.slowed && !me.slowed.rounds) { player.send(`${cap(the(t.name))} is already slowed.`); return false; }
+        if (me.slowOver) { player.send(this.slowOver(t)); return false; }
         this.pay(ch, skill);
         if (this.misfired(player, skill)) return true;
         if (combat.fumbles.pct(R.monsterSave(t.level, ch.level, t.kind === 'named'))) {
@@ -977,7 +988,8 @@ class Skills {
           return true;
         }
         me.slowed = { acts: false };
-        player.send(`${combat.name(t, true)} slows to a crawl! (It acts only every other round for the rest of the fight.)`);
+        if (t.kind === 'named') me.slowed.left = R.BOSS_SLOW.rounds;
+        player.send(`${combat.name(t, true)} slows to a crawl! (It acts only every other round ${t.kind === 'named' && this.fighting(t).length > 1 ? `for ${R.BOSS_SLOW.rounds} rounds` : 'for the rest of the fight'}.)`);
         return true;
       }
       case 'haste': {
@@ -1219,6 +1231,12 @@ class Skills {
         if (m.effects.slowed && m.effects.slowed.rounds && --m.effects.slowed.rounds <= 0) { // a Hamstring
           m.effects.slowed = null;
           if (this.combat.monsters.has(m)) player.send(`${this.combat.name(m, true)} finds its feet again.`);
+        }
+        // A boss with two or more people on it shakes off Slow; for one, the count waits.
+        if (m.effects.slowed && m.effects.slowed.left && this.fighting(m).length > 1 && --m.effects.slowed.left <= 0) {
+          m.effects.slowed = null;
+          m.effects.slowOver = true;
+          if (this.combat.monsters.has(m)) for (const p of this.fighting(m)) p.send(`${this.combat.name(m, true)} shakes off the Slow.`);
         }
         if (m.effects.mark && m.effects.mark.by === player && --m.effects.mark.rounds <= 0) m.effects.mark = null;
       }

@@ -172,6 +172,7 @@ class FightPanel {
     }
     if ((id === 'smite' || id === 'banish') && band > 1) return `${cap(the(t.name))} is too far away to ${id}.`;
     if (id === 'slow' && t && t.effects && t.effects.slowed && !t.effects.slowed.rounds) return `${cap(the(t.name))} is already slowed.`;
+    if (id === 'slow' && t && t.effects && t.effects.slowOver) return skills.slowOver(t);
     if (HOLDS.includes(id) && t) {
       if (band > 0) return `${cap(the(t.name))} is too far away to hold. (It has to be next to you.)`;
       if (f.holdUsed) return 'You have already used a hold in this fight.';
