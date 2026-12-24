@@ -204,6 +204,14 @@ function fleeChance(dex, inMelee) {
   return clamp(60 + 3 * (dex - 10) - 15 * inMelee + (inMelee === 0 ? 20 : 0), 5, 95);
 }
 
+// Sneaking, praying, reading or talking past a quest's foe (design/
+// quest-risk-draft.md, the user's picks, 24 December 2026). stat: your own,
+// without gear, or everyone's would reach 95% late on.
+function questWayChance(stat, yourLevel, foeLevel, foeKind, bonus = 0) {
+  const kind = foeKind === 'named' ? 20 : foeKind === 'tough' ? 10 : 0;
+  return clamp(50 + 3 * (stat - 10) - 5 * Math.max(0, foeLevel - yourLevel) - kind + bonus, 5, 95);
+}
+
 // Section 11: named and tough monsters.
 function monsterStats(level, kind, huge = false) {
   if (huge) {
@@ -372,7 +380,7 @@ module.exports = {
   UNDEAD_HOLY, GEAR_DEX_CAP, LEVEL_GAP_PCT, levelGapPct, levelGap, classExtraHits, holyWeaponDamage, mageSpellSmooth,
   WEAPONS, weaponAtLevel, spellAtLevel, monsterAtLevel,
   ROUND_SOLO, ROUND_GROUP, MAX_ATTACKERS, STAMINA_EVERY_ROUNDS, STAND_IN_WEAPON, UNARMED,
-  fleeChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, restSpeed, LEVEL_CAP, coinsFor,
+  fleeChance, questWayChance, monsterStats, colourFor, CONSIDER, CONSIDER_HUGE, CONSIDER_FITS, experienceFor, experienceToNext, restSpeed, LEVEL_CAP, coinsFor,
   weaponSkill, CHALLENGE, GUARD, PINNED, RENEWAL, renewalHeals, OPENING_MULT, DEEP_CUT_MULT, ARCANE_FOCUS, HUGE,
   SECOND_WIND, steadyHand, CHAIN, BEAR, FORGEFIRE, VERDICT, oathStrike,
   SHIELD_WALL, HAMSTRING, SNARE, wardSoaks,

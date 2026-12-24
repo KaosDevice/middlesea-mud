@@ -7,16 +7,29 @@
 // saved as character.quests:
 //   { active: { id: { step, n } }, done: { id: ISO time of hand-in } }
 // step is the index of the step you're on (steps.length = go back to the
-// giver); n counts kills for a kill step.
+// giver); n counts kills for a kill step; shut: { way: time }, when a way
+// past a task's foe last failed (design/quest-risk-draft.md).
 const R = require('./combat-rules');
 const { readable } = require('./npcs');
 const { formatMoney } = require('./items');
 const DEFAULT_SCRIPT = require('./quest-script');
 
 const { GROUPS } = require('./standing');
+const { ancestryBonus } = require('./stealth');
+const { ALWAYS } = require('./rng');
 
 const DAILY_MS = 24 * 60 * 60 * 1000;
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
+// The ways that can fail while the task's foe is there: the stat each uses,
+// its name in the odds, and what you read when it fails.
+const SHUT_MS = 10 * 60 * 1000; // as long as an area takes to refill
+const RISKY = {
+  sneak: { stat: 'dex', word: 'Sneaking', failed: (foe) => `You're nearly past when ${foe} looks around.` },
+  talk: { stat: 'wil', word: 'Talking', failed: (foe, Foe) => `${Foe} has heard enough.` },
+  pray: { stat: 'spi', word: 'Praying', failed: (foe) => `You pray. When you look up, ${foe} is coming at you.` },
+  study: { stat: 'int', word: 'Reading', failed: (foe) => `You're still reading when ${foe} sees you.` },
+};
+const oddsWord = (pct) => (pct >= 80 ? 'easy' : pct >= 60 ? 'fair' : pct >= 40 ? 'risky' : 'hard');
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -75,8 +88,10 @@ function validate(script, world) {
 }
 
 class Quests {
-  constructor(game, script = DEFAULT_SCRIPT) {
+  // luck: the dice for the ways that can fail, apart from the fight's dice.
+  constructor(game, script = DEFAULT_SCRIPT, luck = ALWAYS) {
     this.game = game;
+    this.luck = luck;
     this.script = script;
   }
 
@@ -155,8 +170,53 @@ class Quests {
   describeRoom(player, roomId) {
     const done = this.state(player.character).done;
     const lines = this.peopleIn(roomId, player.character).map(([, p]) => (p.hereDone && done[p.hereDone.quest] ? p.hereDone.text : p.here));
-    for (const { step } of this.tasksHere(player.character, roomId)) if (step.hint) lines.push(readable(step.hint, step.study && step.study.shows));
+    for (const { id, step } of this.tasksHere(player.character, roomId)) {
+      if (step.hint) lines.push(readable(step.hint, step.study && step.study.shows));
+      const odds = this.oddsLine(player, id, step);
+      if (odds) lines.push(odds);
+    }
     return lines;
+  }
+
+  // ---------- Ways that can fail (design/quest-risk-draft.md) ----------
+
+  // The task's foes that would come for you: alive, here, and not busy with
+  // somebody else. None (or an invisible GM), and nothing can fail.
+  foesOf(player, step) {
+    const { combat } = this.game;
+    if (!step.fight || this.game.invisible(player)) return [];
+    return combat.monstersIn(player.character.room).filter((m) => m.template === step.fight.monster && !m.target);
+  }
+
+  wayChance(player, way, foe) {
+    const ch = player.character;
+    const bonus = way === 'sneak' ? ancestryBonus(ch, this.game.rooms[ch.room]) : 0;
+    return R.questWayChance(ch.stats[RISKY[way].stat], ch.level || 1, this.game.combat.dangerLevel(foe), foe.kind, bonus);
+  }
+
+  // Milliseconds until a way that failed can be tried again; 0 if it can be now.
+  shutFor(ch, id, way) {
+    const { shut } = this.state(ch).active[id];
+    return shut && shut[way] ? Math.max(0, shut[way] + SHUT_MS - this.now()) : 0;
+  }
+
+  // "(Sneaking looks easy. Praying looks hard.)", or null with nothing to fear.
+  oddsLine(player, id, step) {
+    const [foe] = this.foesOf(player, step);
+    const ways = Object.keys(RISKY).filter((w) => step[w]);
+    if (!foe || !ways.length) return null;
+    return `(${ways.map((w) => (this.shutFor(player.character, id, w) ? `${RISKY[w].word} won't work again yet.` : `${RISKY[w].word} looks ${oddsWord(this.wayChance(player, w, foe))}.`)).join(' ')})`;
+  }
+
+  // It went wrong: that way is shut for a while, and the task's foes attack.
+  failWay(player, id, step, way, foes) {
+    const { combat, stealth } = this.game;
+    const a = this.state(player.character).active[id];
+    a.shut = { ...a.shut, [way]: this.now() };
+    player.send(RISKY[way].failed(combat.name(foes[0]), combat.name(foes[0], true)));
+    stealth.reveal(player);
+    for (const m of foes.slice(0, step.fight.count || 1)) if (!m.target) combat.ambush(player, m); // a band has joined already
+    this.game.save(player);
   }
 
   // A task that blocks a way ("blocks: { dir, text }") while it's the step
@@ -365,6 +425,7 @@ class Quests {
     if (s && s.done) player.send(s.done);
     a.step += 1;
     a.n = 0;
+    delete a.shut;
     const next = q.steps[a.step];
     if (next) player.send(`(${q.title}: ${next.journal})`);
     else player.send(`(${q.title}: done. Go back to ${this.script.people[q.giver].name}.)`);
@@ -420,15 +481,29 @@ class Quests {
   }
 
   // sneak, pray, read <word>, or speaking, where a quest task waits.
-  // Returns true if a task took it.
+  // Returns true if a task took it. With the task's foe there it can fail.
   task(player, approach, word = '') {
     const ch = player.character;
     if (this.game.combat.inFight(player)) return false;
     const w = String(word || '').trim().toLowerCase().replace(/^the\s+/, '');
     for (const { id, step } of this.tasksHere(ch, ch.room)) {
       if (!step[approach]) continue;
+      if (approach === 'study' && !step.study.read.includes(w)) continue;
+      const foes = this.foesOf(player, step);
+      if (foes.length) {
+        const left = this.shutFor(ch, id, approach);
+        if (left) {
+          if (approach === 'talk') continue; // just talking, then
+          const mins = Math.ceil(left / 60000);
+          player.send(`You've just tried that. Give it ${mins === 1 ? 'a minute' : `${mins} minutes`}, or find another way.`);
+          return true;
+        }
+        if (!this.luck.pct(this.wayChance(player, approach, foes[0]))) {
+          this.failWay(player, id, step, approach, foes);
+          return true;
+        }
+      }
       if (approach === 'study') {
-        if (!step.study.read.includes(w)) continue;
         player.send(step.study.text);
       } else player.send(step[approach]);
       // A fight earns its own experience from the kill; other ways earn

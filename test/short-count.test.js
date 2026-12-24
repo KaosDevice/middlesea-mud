@@ -7,6 +7,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { createServer } = require('../server/index');
+const { ALWAYS } = require('../server/rng');
 const SCRIPT = require('../server/quest-script');
 
 const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
@@ -17,7 +18,7 @@ const RUN = 'beast-wastes/clawed-run';
 const FRIEND = ['cold-altar', 'docks-crabs', 'drowned-gallery', 'noises-below', 'captains-chest'];
 
 function world({ at = SHOP, done = FRIEND, step = null } = {}) {
-  const made = createServer({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-test-')), log: () => {} });
+  const made = createServer({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-test-')), log: () => {}, luck: ALWAYS });
   const acc = made.accounts.register('Tester', 'secret1');
   made.accounts.createCharacter(acc, 'Ana');
   made.accounts.finishCharacter(acc, 'Ana', { ancestry: 'dwarf', spend: { ...EVEN } }); // dwarves see in the dark

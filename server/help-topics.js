@@ -73,6 +73,7 @@ module.exports = [
       'Daily patrols can be done again 24 hours after you hand them in. Story quests are done once. "abandon <quest>" drops one.',
       'There will also be chain or story quests, with one part of the tale leading to the next as you look for answers.',
       'Some quests can be solved in more than one way: fighting, sneaking past, saying the right thing, praying, or reading what\'s written there. Look around: the quest usually hints at what might work. While you have something like that to do in a room, monsters there that attack on sight leave you be until you start a fight.',
+      'When something is standing in your way, anything but fighting it can go wrong. "look" says how each way looks for you: easy (8 times in 10 or better), fair, risky or hard (under 4 in 10). Sneaking goes by your Dexterity, praying by Spirit, reading by Intellect and talking by Will, without your gear. If it goes wrong you\'re attacked, and that way won\'t work again for 10 minutes. You can fight, flee, or try another way.',
     ],
   },
   {

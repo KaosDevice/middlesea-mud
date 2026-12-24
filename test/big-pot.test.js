@@ -6,6 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { createServer } = require('../server/index');
+const { ALWAYS } = require('../server/rng');
 const SCRIPT = require('../server/quest-script');
 
 const EVEN = { str: 5, dex: 5, hea: 5, int: 5, spi: 5, wil: 5 };
@@ -16,7 +17,7 @@ const STAIR = 'rampart/long-stair';
 const BOTH = ['the-shepherds-count', 'small-collars'];
 
 function world({ at = DOOR, done = BOTH, step = null, patrols = 30 } = {}) {
-  const made = createServer({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-test-')), log: () => {} });
+  const made = createServer({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'iron-torvah-test-')), log: () => {}, luck: ALWAYS });
   const acc = made.accounts.register('Tester', 'secret1');
   made.accounts.createCharacter(acc, 'Ana');
   made.accounts.finishCharacter(acc, 'Ana', { ancestry: 'dwarf', spend: { ...EVEN } });

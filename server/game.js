@@ -208,6 +208,7 @@ class Game {
     accounts, rooms, startRoom, monsters = {}, spawns = [], items = {}, kit = config.KIT,
     rng = makeRng(Date.now() >>> 0), fumbles = makeRng((Date.now() + 1) >>> 0), clock = () => new Date(),
     wanders = makeRng((Date.now() + 2) >>> 0), tower = makeRng((Date.now() + 3) >>> 0), captives = makeRng((Date.now() + 4) >>> 0),
+    luck = makeRng((Date.now() + 5) >>> 0),
   }) {
     this.accounts = accounts;
     this.rooms = rooms;
@@ -240,7 +241,7 @@ class Game {
     this.slimes = new Slimes(this);
     this.usePoison = new UsePoison(this);
     this.zone = new Zone(this);
-    this.quests = new Quests(this);
+    this.quests = new Quests(this, undefined, luck);
     this.standing = new Standing(this); // what the city, the camps and the free giants think of you
     this.classes = new Classes(this);
     this.skills = new Skills(this);
@@ -382,100 +383,106 @@ class Game {
   }
 
   // Called once a second by the server (or by tests with any number of
-  // seconds). Handles regeneration.
-  tick(seconds) {
-    this.combat.tick(seconds);
-    this.wander.tick();
-    this.patrol.tick();
-    this.lighthouse.tick();
-    this.escort.tick(seconds);
-    this.dungeons.tick();
-    this.ropeTick();
-    this.travelGear.tick();
-    this.fightGear.tick();
-    this.inventory.tick();
+  // seconds). guard(what, run) runs one part: the server's catches an error
+  // and logs it, so a fault in one part (or for one player) doesn't stop the
+  // rest. Without a guard, an error is thrown, so tests see it.
+  tick(seconds, guard = (what, run) => run()) {
+    this.combat.tick(seconds, guard);
+    guard('wandering monsters', () => this.wander.tick());
+    guard('patrols', () => this.patrol.tick());
+    guard('the lighthouse', () => this.lighthouse.tick());
+    guard('escorts', () => this.escort.tick(seconds));
+    guard('dungeons', () => this.dungeons.tick());
+    guard('the rope', () => this.ropeTick());
+    guard('travel gear', () => this.travelGear.tick());
+    guard('fight gear', () => this.fightGear.tick());
+    guard('dropped items', () => this.inventory.tick());
     // Items lying in rooms ("floor:") come back when areas refill.
     this.sinceRestock += seconds;
     if (this.sinceRestock >= AREA_RESET_SECONDS) {
       this.sinceRestock = 0;
-      this.inventory.restock(this.rooms);
+      guard('restocking rooms', () => this.inventory.restock(this.rooms));
     }
-    for (const player of this.players.values()) {
-      const ch = player.character;
-      if (!isReady(ch)) continue;
-      if (this.combat.inFight(player)) continue; // only Stamina, per round, mid-fight
-      // Out of a fight, poison ticks every 6 seconds (a fight ticks it each round).
-      if (ch.poison) {
-        player.poisonClock = (player.poisonClock || 0) + seconds;
-        let died = false;
-        while (ch.poison && player.poisonClock >= R.ROUND_SOLO) {
-          player.poisonClock -= R.ROUND_SOLO;
-          if (this.poison.tick(player)) { died = true; break; }
-        }
-        if (!ch.poison) player.poisonClock = 0;
-        this.sendStatus(player);
-        if (died) continue;
-      } else player.poisonClock = 0;
-      // Burning ticks the same way (burning half B).
-      if (ch.burning) {
-        player.burnClock = (player.burnClock || 0) + seconds;
-        let died = false;
-        while (ch.burning && player.burnClock >= R.ROUND_SOLO) {
-          player.burnClock -= R.ROUND_SOLO;
-          if (this.burning.tick(player)) { died = true; break; }
-        }
-        if (!ch.burning) player.burnClock = 0;
-        this.sendStatus(player);
-        if (died) continue;
-      } else player.burnClock = 0;
-      // Paralysis and slow count down the same way (conditions half A).
-      if (this.conditions.ticking(ch)) {
-        player.condClock = (player.condClock || 0) + seconds;
-        while (this.conditions.ticking(ch) && player.condClock >= R.ROUND_SOLO) {
-          player.condClock -= R.ROUND_SOLO;
-          this.conditions.tick(player);
-        }
-        if (!this.conditions.ticking(ch)) player.condClock = 0;
-        this.sendStatus(player);
-      } else player.condClock = 0;
-      // Out of a fight, a round passes every 6 seconds for spells cast
-      // beforehand (Mage Armour, Blessing).
-      if (player.effects) {
-        player.effectClock = (player.effectClock || 0) + seconds;
-        const hasted = player.effects.haste > 0;
-        let ticked = false;
-        while (player.effectClock >= R.ROUND_SOLO) {
-          player.effectClock -= R.ROUND_SOLO;
-          this.skills.tickRound(player);
-          this.skills.tickLast(player);
-          ticked = true;
-        }
-        if (hasted && ticked) this.sendStatus(player); // the status bar's "Hasted (n)" counts down
+    for (const player of this.players.values()) guard('resting and conditions', () => this.restTick(player, seconds));
+    guard('groups', () => this.groups.tick());
+    guard('the fight panel', () => this.panel.tick());
+  }
+
+  // One player's second out of a fight: poison, burning and the other
+  // conditions, then Hits, Stamina and Power coming back.
+  restTick(player, seconds) {
+    const ch = player.character;
+    if (!isReady(ch)) return;
+    if (this.combat.inFight(player)) return; // only Stamina, per round, mid-fight
+    // Out of a fight, poison ticks every 6 seconds (a fight ticks it each round).
+    if (ch.poison) {
+      player.poisonClock = (player.poisonClock || 0) + seconds;
+      let died = false;
+      while (ch.poison && player.poisonClock >= R.ROUND_SOLO) {
+        player.poisonClock -= R.ROUND_SOLO;
+        if (this.poison.tick(player)) { died = true; break; }
       }
-      const max = pools(ch);
-      const room = this.rooms[ch.room];
-      const rate = (this.restsWell(room) ? REGEN.restMultiplier : 1) * R.restSpeed(ch.level);
-      let changed = false;
-      for (const [pool, every] of [['hits', REGEN.hitsEvery], ['stamina', REGEN.staminaEvery], ['power', REGEN.powerEvery]]) {
-        if (ch[pool] >= max[pool]) { player.regen[pool] = 0; continue; }
-        player.regen[pool] += (seconds * rate) / every;
-        const whole = Math.floor(player.regen[pool]);
-        if (whole > 0) {
-          player.regen[pool] -= whole;
-          ch[pool] = Math.min(max[pool], ch[pool] + whole);
-          changed = true;
-        }
+      if (!ch.poison) player.poisonClock = 0;
+      this.sendStatus(player);
+      if (died) return;
+    } else player.poisonClock = 0;
+    // Burning ticks the same way (burning half B).
+    if (ch.burning) {
+      player.burnClock = (player.burnClock || 0) + seconds;
+      let died = false;
+      while (ch.burning && player.burnClock >= R.ROUND_SOLO) {
+        player.burnClock -= R.ROUND_SOLO;
+        if (this.burning.tick(player)) { died = true; break; }
       }
-      player.sinceSave += seconds;
-      if (changed) { player.dirty = true; this.sendStatus(player); }
-      this.burnTorches(player, seconds);
-      if (player.dirty && player.sinceSave >= SAVE_EVERY_SECONDS) {
-        player.dirty = false;
-        this.save(player);
+      if (!ch.burning) player.burnClock = 0;
+      this.sendStatus(player);
+      if (died) return;
+    } else player.burnClock = 0;
+    // Paralysis and slow count down the same way (conditions half A).
+    if (this.conditions.ticking(ch)) {
+      player.condClock = (player.condClock || 0) + seconds;
+      while (this.conditions.ticking(ch) && player.condClock >= R.ROUND_SOLO) {
+        player.condClock -= R.ROUND_SOLO;
+        this.conditions.tick(player);
+      }
+      if (!this.conditions.ticking(ch)) player.condClock = 0;
+      this.sendStatus(player);
+    } else player.condClock = 0;
+    // Out of a fight, a round passes every 6 seconds for spells cast
+    // beforehand (Mage Armour, Blessing).
+    if (player.effects) {
+      player.effectClock = (player.effectClock || 0) + seconds;
+      const hasted = player.effects.haste > 0;
+      let ticked = false;
+      while (player.effectClock >= R.ROUND_SOLO) {
+        player.effectClock -= R.ROUND_SOLO;
+        this.skills.tickRound(player);
+        this.skills.tickLast(player);
+        ticked = true;
+      }
+      if (hasted && ticked) this.sendStatus(player); // the status bar's "Hasted (n)" counts down
+    }
+    const max = pools(ch);
+    const room = this.rooms[ch.room];
+    const rate = (this.restsWell(room) ? REGEN.restMultiplier : 1) * R.restSpeed(ch.level);
+    let changed = false;
+    for (const [pool, every] of [['hits', REGEN.hitsEvery], ['stamina', REGEN.staminaEvery], ['power', REGEN.powerEvery]]) {
+      if (ch[pool] >= max[pool]) { player.regen[pool] = 0; continue; }
+      player.regen[pool] += (seconds * rate) / every;
+      const whole = Math.floor(player.regen[pool]);
+      if (whole > 0) {
+        player.regen[pool] -= whole;
+        ch[pool] = Math.min(max[pool], ch[pool] + whole);
+        changed = true;
       }
     }
-    this.groups.tick();
-    this.panel.tick();
+    player.sinceSave += seconds;
+    if (changed) { player.dirty = true; this.sendStatus(player); }
+    this.burnTorches(player, seconds);
+    if (player.dirty && player.sinceSave >= SAVE_EVERY_SECONDS) {
+      player.dirty = false;
+      this.save(player);
+    }
   }
 
   inRoom(roomId, except) {

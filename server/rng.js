@@ -20,4 +20,8 @@ function makeRng(seed) {
 // critical misses or misfires unless they ask for them.
 const NEVER = { pct: () => false, range: (lo) => lo };
 
-module.exports = { makeRng, NEVER };
+// Dice that always come up: the same tests sneak, pray and read their way
+// through quests without a failure unless they ask for one.
+const ALWAYS = { pct: () => true, range: (lo) => lo };
+
+module.exports = { makeRng, NEVER, ALWAYS };

@@ -3625,3 +3625,41 @@ it's over. Settled by the user before that:
   rooms (Recommended)". Then: "Build it", with the draft's three recommendations.
 - The draft is `design/park-draft.md`; section 9 is what was built and measured. Every name,
   line, foe and item in it is Claude's proposal.
+
+### 7.38 A lighter page, and faults kept apart (24 December 2026), built
+
+- The user asked for "5 improvements" and "two things you would remove to improve
+  performance". Then: "Build those three", the two removals and the third improvement. The
+  other four are only suggestions so far: risk in the quests' sneak, pray and read; playing
+  what's built; movement keys; and the class balance at the top. The numbers below are
+  Claude's, and easy to change.
+- **Old text goes.** The page keeps its newest 1,000 messages. While you're scrolled up
+  reading, nothing goes until there are 5,000. Before, a new line took 9 ms with 5,000
+  messages on the page and 39 ms with 20,000.
+- **Only what changed is sent.** The map, the gear list and the skill buttons go to the page
+  when they change, not with every status update. Five minutes of resting at level 100 went
+  from 1.8 MB to 0.1 MB, and 300 walked rooms from 1.8 MB to 0.7 MB.
+- **A fault stays in its own part.** One error in, say, the patrols used to stop everything
+  after it in that second, so nobody healed. Now each part of the once-a-second tick, each
+  fight and each player's rest is kept apart, and each part's errors are logged on their own.
+- No game rule changed, and the three fingerprints are the same.
+
+### 7.39 Risk in the quests' other ways (24 December 2026), built
+
+- **The user's picks:** "Quest risk (Recommended)" as the next piece, then "Start at 50%
+  (Recommended)", "One line per way (Recommended)", "Yes, in words (Recommended)" and "Build
+  it (Recommended)". The details are Claude's, from the draft the user approved
+  (`design/quest-risk-draft.md`).
+- **The rule.** Sneaking, praying, reading or talking at a quest task with a foe is a roll:
+  50%, 3% for each point of your own Dexterity, Spirit, Intellect or Will over or under 10
+  (gear doesn't count), less 5% for each level the foe is above you, 10% if it's tough, 20%
+  if it's named, 5 to 95%. Sneaking adds the ancestry bonus for hiding.
+- **A failure** brings the foe down on you, and shuts that way for 10 minutes. The other ways
+  stay open. Beating the foe still does the task. The experience for success is unchanged.
+- **Nothing rolls** when the task has no foe, or its foe is dead or fighting somebody else.
+  The grey zone is unchanged.
+- **"look" gives the odds:** easy (80% and up), fair (60%), risky (40%), hard.
+- **At the quest's own level** a class's best way works 73 to 84% of the time.
+- **Known gap:** abandoning a story and taking it again forgets the 10 minutes, though it
+  means going back to the giver and starting over.
+- **Not measured:** groups, and real players.

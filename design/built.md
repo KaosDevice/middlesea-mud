@@ -1018,3 +1018,16 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   and "eases 3%" after "matches". A boss that gives up can now leave "prizes:" and
   "mastercrafted: sure" in its "hoard:" (`leaveHoard` in `server/combat.js`). Tests in
   `test/park.test.js`.
+- **A lighter page, and faults kept apart (24 December 2026)** (notes 7.38): `onlyChanged`
+  in `server/index.js` leaves the map, gear and skills out of a status update when they're
+  the same, naming them in `same`; `showStatus` in `public/client.js` puts them back, and
+  `dropOld` there keeps the newest 1,000 messages. `game.tick(seconds, guard)` runs each part
+  through the server's `safely`; without a guard (in tests) errors are still thrown. A new
+  part of the tick should go through `guard` too. Tests in `test/status-changes.test.js` and
+  `test/tick-safety.test.js`.
+- **Risk in the quests' other ways (24 December 2026)** (`design/quest-risk-draft.md`, notes
+  7.39): `questWayChance` in `server/combat-rules.js`; `foesOf`, `wayChance`, `shutFor`,
+  `oddsLine` and `failWay` in `server/quests.js`, used by `task()`. The failed way is saved
+  as `quests.active[id].shut`. It has its own dice, `luck` in `createServer`: a test that
+  passes `rng` always succeeds unless it passes `luck` too, and a test with neither should
+  pass `ALWAYS` (`server/rng.js`). Tests in `test/quest-risk.test.js`.

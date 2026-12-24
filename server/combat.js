@@ -1578,25 +1578,41 @@ class Combat {
 
   // ---------- Time ----------
 
-  tick(seconds) {
+  // guard: see game.tick. An error in one fight leaves the others going.
+  tick(seconds, guard = (what, run) => run()) {
     this.now += seconds;
-    if (this.game.slimes) this.game.slimes.tick();
-    if (this.game.bossMoves) this.game.bossMoves.tick();
-    for (const player of [...this.game.players.values()]) {
-      if (!this.inFight(player)) continue;
-      player.fight.roundIn -= seconds;
-      while (player.fight && player.fight.roundIn <= 0) {
+    if (this.game.slimes) guard('slimes', () => this.game.slimes.tick());
+    if (this.game.bossMoves) guard('boss moves', () => this.game.bossMoves.tick());
+    for (const player of [...this.game.players.values()]) guard('a fight', () => this.fightTick(player, seconds));
+    guard('monsters coming back', () => {
+      for (const m of [...this.monsters]) if (m.away && this.now >= m.away.until) this.returnFromAway(m);
+    });
+    guard('corpses', () => this.rotCorpses());
+    guard('refilling areas', () => this.refillAreas());
+  }
+
+  fightTick(player, seconds) {
+    if (!this.inFight(player)) return;
+    player.fight.roundIn -= seconds;
+    while (player.fight && player.fight.roundIn <= 0) {
+      try {
         this.round(player);
+      } finally { // even after an error, or the missed rounds would all come at once later
         if (player.fight) player.fight.roundIn += this.roundLength(player);
       }
     }
-    for (const m of [...this.monsters]) if (m.away && this.now >= m.away.until) this.returnFromAway(m);
+  }
+
+  rotCorpses() {
     for (const [room, list] of this.corpses) {
       const left = list.filter((c) => c.rotAt > this.now);
       for (const c of list) if (c.hoard && !left.includes(c)) this.game.toRoom(room, `There's nothing left of ${c.name}.`);
       if (list.some((c) => !c.hoard && !left.includes(c))) this.game.toRoom(room, 'A corpse rots away.');
       if (left.length) this.corpses.set(room, left); else this.corpses.delete(room);
     }
+  }
+
+  refillAreas() {
     for (const [area, at] of this.nextReset) {
       if (this.now < at) continue;
       this.nextReset.set(area, this.now + AREA_RESET_SECONDS);

@@ -1,6 +1,6 @@
 # Iron Torvah MUD: handoff
 
-Updated 23 December 2026, so the next chat can pick up
+Updated 24 December 2026, so the next chat can pick up
 cleanly. Read this first, then the files it points to.
 
 ## The project
@@ -34,6 +34,10 @@ packages.
      alone, and groups with a mage and no priest. Nothing else is drafted.
   3. **The user plays the four boss moves** with test characters and says whether 8 seconds
      and the warnings feel right. The other dungeon bosses' moves wait for that.
+  **Claude's review (24 December 2026, notes 7.38)** suggested five improvements and two
+  removals. The two removals and two improvements are built, the second being risk in the
+  quests' sneak, pray, read and talk (`design/quest-risk-draft.md`, notes 7.39). Not picked
+  yet: playing what's built, movement keys, and the class balance at the top.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
   A Drive backup was made and checked on 23 December, at commit `20d87a5`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
@@ -234,6 +238,8 @@ there too.
 - Boss moves, "dodge" and "brace" (`test/boss-moves.test.js`)
 - Slowing password guessing, and scrolling back while text arrives (`test/login-limits.test.js`)
 - High-level balance: the level gap past 50, Arcane focus, Skyfall, holy warriors (`test/class-balance.test.js`)
+- A lighter page, and faults kept apart (`test/status-changes.test.js`, `test/tick-safety.test.js`)
+- Risk in the quests' other ways (`test/quest-risk.test.js`)
 
 ## Known gaps and open items
 
@@ -521,8 +527,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,188
-  tests in 113 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,206
+  tests in 115 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

@@ -224,6 +224,17 @@
   // The box changes size as rows of buttons come and go below it.
   new ResizeObserver(() => { if (following) toBottom(); }).observe($('output'));
 
+  // Only the newest messages stay on the page: with thousands, each new line
+  // gets slow. While you're scrolled up reading, nothing goes (it would move
+  // the text under you), up to a much higher limit.
+  const KEEP = 1000;
+  const KEEP_READING = 5000;
+  function dropOld() {
+    const out = $('output');
+    const most = following ? KEEP : KEEP_READING;
+    while (out.childElementCount > most) out.firstElementChild.remove();
+  }
+
   // Game text may carry colour markers like {red}A wolf{/}. They become
   // coloured spans; the text itself is always set as plain text.
   // npc: NPC names, sky blue; item: things you can use, bold bright white
@@ -241,6 +252,7 @@
       if (part) (span || block).appendChild(document.createTextNode(part));
     }
     out.appendChild(block);
+    dropOld();
     if (following) toBottom(); else $('new-text').hidden = false;
   }
 
@@ -264,7 +276,12 @@
     return box;
   }
 
+  // The server leaves out the map, gear and skills when they haven't changed
+  // and names them in "same" (onlyChanged in server/index.js).
+  let big = {};
   function showStatus(s) {
+    for (const part of s.same || []) s[part] = big[part];
+    big = { map: s.map, gear: s.gear, skills: s.skills };
     $('status-bar').hidden = false;
     $('st-who').textContent = `${s.name}, level ${s.level}${s.className ? ` ${s.className}` : ''}${s.invisible ? ' (invisible, GM)' : ''}${s.poisoned ? ` · ${s.poisonWord || 'Poisoned'} (${s.poisoned})` : ''}${s.burning ? ` · Burning (${s.burning})` : ''}${s.paralyzed ? ` · Paralyzed (${s.paralyzed})` : ''}${s.slowed ? ` · Slowed (${s.slowed})` : ''}${s.venomCoat ? ' · Venom on weapon' : ''}${s.hasted ? ` · Hasted (${s.hasted})` : ''}`;
     $('st-room').textContent = s.room;
@@ -284,7 +301,7 @@
       b.dataset.command = dir;
       exits.appendChild(b);
     }
-    showMap(s.map);
+    if (!(s.same || []).includes('map')) showMap(s.map);
     showGear(s.gear);
     showGroup(s.group, s.groupInvite);
     showFoes(s.foes);
@@ -568,6 +585,7 @@
     $('output').textContent = '';
     toBottom();
     $('status-bar').hidden = true;
+    big = {};
     $('map-box').hidden = true;
     $('gear-box').hidden = true;
     lastGear = '';

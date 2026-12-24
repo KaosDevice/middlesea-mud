@@ -14,7 +14,7 @@ const { guideHtml } = require('./help');
 const { STATS, STAT_NAMES, LANGUAGES, ANCESTRIES } = require('./ancestries');
 const { isReady, BASE, POINTS, MIN, MAX_AT_CREATION } = require('./characters');
 const config = require('./config');
-const { NEVER } = require('./rng');
+const { NEVER, ALWAYS } = require('./rng');
 const { RoomEditor } = require('./room-editor');
 const { SaveBackups } = require('./save-backups');
 const { LoginLimits, waitWords } = require('./login-limits');
@@ -45,6 +45,25 @@ const PUBLIC_FILES = {
 };
 const MAX_BODY = 32 * 1024; // room descriptions from the GM screen can run long
 
+// The big parts of the status data (the map, the gear list and the skill
+// buttons) go to the page only when they've changed: they were 95% of it.
+// "same" names the ones left out, and the page keeps what it has. One of
+// these for each connection, so a new one always starts with everything.
+const BIG_PARTS = ['map', 'gear', 'skills'];
+function onlyChanged() {
+  const sent = {};
+  return (data) => {
+    const out = { ...data };
+    const same = [];
+    for (const part of BIG_PARTS) {
+      const now = JSON.stringify(data[part]);
+      if (now !== undefined && now === sent[part]) { delete out[part]; same.push(part); }
+      sent[part] = now;
+    }
+    return same.length ? { ...out, same } : out;
+  };
+}
+
 // fumbles: the dice for critical misses and misfires (their own stream, so
 // a test's scripted fight dice don't shift). A test that passes rng gets
 // none unless it passes fumbles too.
@@ -53,8 +72,9 @@ const MAX_BODY = 32 * 1024; // room descriptions from the GM screen can run long
 // tower: the dice for the lighthouse (server/lighthouse.js): the roll, which
 // monsters and their levels; a test that passes rng gets the lowest of each
 // unless it passes tower too. captives: the same, for somebody to take home
-// (server/escort.js).
-function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log, rng, fumbles, wanders, tower, captives, clock }) {
+// (server/escort.js). luck: whether sneaking, praying, reading or talking gets
+// past a quest's foe (server/quests.js); a test that passes rng always does.
+function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config.START_ROOM, log = console.log, rng, fumbles, wanders, tower, captives, luck, clock }) {
   const first = loadWorld(areasDir, startRoom);
   if (first.errors.length) {
     throw new Error(`The area files have problems, so the game can't start:\n${first.errors.map((e) => `  ${formatError(e)}`).join('\n')}`);
@@ -67,7 +87,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   if (missingKit.length) throw new Error(`The starting kit names items that don't exist: ${missingKit.join(', ')}.`);
   const accounts = new Accounts(new Store(dataDir), startRoom);
   const game = new Game({
-    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, items: first.items, kit, ...(rng ? { rng, fumbles: fumbles || NEVER } : {}), ...(fumbles ? { fumbles } : {}), ...(rng ? { wanders: wanders || NEVER } : {}), ...(wanders ? { wanders } : {}), ...(rng ? { tower: tower || NEVER } : {}), ...(tower ? { tower } : {}), ...(rng ? { captives: captives || NEVER } : {}), ...(captives ? { captives } : {}), ...(clock ? { clock } : {}),
+    accounts, rooms: first.rooms, startRoom, monsters: first.monsters, spawns: first.spawns, items: first.items, kit, ...(rng ? { rng, fumbles: fumbles || NEVER } : {}), ...(fumbles ? { fumbles } : {}), ...(rng ? { wanders: wanders || NEVER } : {}), ...(wanders ? { wanders } : {}), ...(rng ? { tower: tower || NEVER } : {}), ...(tower ? { tower } : {}), ...(rng ? { captives: captives || NEVER } : {}), ...(captives ? { captives } : {}), ...(rng ? { luck: luck || ALWAYS } : {}), ...(luck ? { luck } : {}), ...(clock ? { clock } : {}),
   });
 
   // Live reload: re-read every area file. If anything is wrong, keep the
@@ -107,13 +127,16 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   // Things that run on a timer have nobody to hand an error back to, so an
   // error there would stop the whole server. Instead: write it to the log
   // and carry on. The same error every second is written once, then once a
-  // minute with a count, so the log stays readable.
-  const lastError = { text: null, repeats: 0 };
+  // minute with a count, so the log stays readable. Each part of the game
+  // keeps its own count, so two faults at once don't fill the log.
+  const lastErrors = new Map(); // what -> { text, repeats }
   function safely(what, run) {
     try {
       run();
     } catch (err) {
       const text = `${what}: ${err && err.stack ? err.stack : err}`;
+      const lastError = lastErrors.get(what) || { text: null, repeats: 0 };
+      lastErrors.set(what, lastError);
       if (text === lastError.text) {
         lastError.repeats += 1;
         if (lastError.repeats % 60 === 0) log(`The same error again (${lastError.repeats} times now) in ${what}.`);
@@ -127,7 +150,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
 
   // Once a second: regeneration and anything else that runs on time.
   let ticker = null;
-  const tickOnce = () => safely('the game tick', () => game.tick(1));
+  const tickOnce = () => safely('the game tick', () => game.tick(1, safely));
   function startTicking() {
     ticker = setInterval(tickOnce, 1000);
   }
@@ -233,7 +256,8 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
       // "bye" first, so the page knows not to reconnect.
       const close = () => { if (!closed) { closed = true; res.end('event: bye\ndata: {}\n\n'); } };
       // The status bar's data goes as its own event type, so it never shows as text.
-      const status = (data) => { if (!closed) res.write(`event: status\ndata: ${JSON.stringify(data)}\n\n`); };
+      const changed = onlyChanged();
+      const status = (data) => { if (!closed) res.write(`event: status\ndata: ${JSON.stringify(changed(data))}\n\n`); };
       const player = game.enter(account, url.searchParams.get('character'), send, close, status);
       session.player = player;
       const ping = setInterval(() => res.write(': ping\n\n'), 25000);
@@ -381,4 +405,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createServer, listenOptions, lanAddresses };
+module.exports = { createServer, onlyChanged, listenOptions, lanAddresses };
