@@ -1,6 +1,6 @@
 // Levels 50 to 60, half B: the deep ice (approved by the user on 15
 // December 2026, design/deep-ice-draft.md): 25 rooms on the ice and in the
-// Serpent city under it; 18 monsters, with five bands and the First
+// Serpent city under it; 19 monsters, with five bands and the First
 // Overseer; and Runa Seal-Caller's and Grusha Icebreak's dailies and
 // stories.
 const test = require('node:test');
@@ -53,10 +53,10 @@ function world({ level = 56, at = DI('white-plain'), empty = false, fumbles } = 
   return { ...made, dice, player, ch, say, killOne, seen, combat };
 }
 
-test('the map: 25 rooms, and every way has a way back', () => {
+test('the map: 27 rooms (two for The Trial Run), and every way has a way back', () => {
   const rooms = world().game.rooms;
   const ids = Object.keys(rooms).filter((id) => id.startsWith('deep-ice/'));
-  assert.equal(ids.length, 25);
+  assert.equal(ids.length, 27);
   const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
   for (const id of ids) for (const [dir, to] of Object.entries(rooms[id].exits)) assert.equal(rooms[to].exits[OPP[dir]], id, `${id} ${dir}`);
 });
@@ -91,7 +91,7 @@ test('campsite and menhir four rooms apart; no attackers in or next to the safe 
   assert.equal(w.combat.monstersIn(DI('black-tooth')).length, 0);
   const dist = reach(rooms, DI('windbreak'));
   assert.equal(dist[DI('black-tooth')], 4);
-  assert.equal(Object.keys(dist).length, 25, 'every room can be walked to');
+  assert.equal(Object.keys(dist).length, 27, 'every room can be walked to');
   for (const room of [DI('windbreak'), DI('white-plain')]) {
     for (const r of [room, ...Object.values(rooms[room].exits)]) assert.ok(!w.combat.monstersIn(r).some((m) => m.flags.includes('aggressive')), r);
   }
@@ -100,10 +100,11 @@ test('campsite and menhir four rooms apart; no attackers in or next to the safe 
   assert.ok(DI('tally-house') in reach(rooms, DI('white-plain'), [...bands, DI('hall-of-collars')]), 'Grusha too');
 });
 
-test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
+test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const w = world();
   const T = w.combat.templates;
   const want = {
+    'musk-ox': [52, 'ordinary', '', '', 'frost'], // The Trial Run (design/side-stories-draft.md)
     'snow-lion': [51, 'ordinary', '', '', 'frost'], 'rime-troll': [52, 'ordinary', '', 'fire', 'frost'], 'white-wyrm': [48, 'tough', '', 'fire', 'frost'],
     sledger: [45, 'ordinary', 'sight', '', ''], soldier: [42, 'ordinary', 'sight', '', ''], 'brass-scuttler': [54, 'ordinary', 'sight', 'lightning', 'fire'],
     'pale-eel': [55, 'ordinary', '', '', ''], 'glass-serpent': [56, 'ordinary', '', '', 'fire,frost'], 'basalt-guardian': [56, 'ordinary', '', '', 'fire'],
@@ -111,12 +112,12 @@ test('the 18 monsters: levels, kinds, habits, weaknesses as approved', () => {
     'black-guard': [45, 'ordinary', 'sight', '', ''], 'brass-gatekeeper': [58, 'ordinary', '', 'lightning', 'fire'], 'varn-thole': [54, 'named', '', '', ''],
     'engine-tender': [59, 'ordinary', 'sight', 'lightning', 'fire'], driver: [51, 'ordinary', 'sight', '', ''], 'first-overseer': [60, 'named', '', '', 'fire'],
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith('deep-ice/')).length, 18);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith('deep-ice/')).length, 19);
   for (const [id, row] of Object.entries(want)) {
     const t = T[DI(id)];
     assert.deepEqual([t.level, t.kind, t.flags.includes('aggressive') ? 'sight' : '', (t.weak || []).join(), (t.resists || []).join()], row, id);
   }
-  assert.deepEqual(Object.keys(want).filter((id) => T[DI(id)].flags.includes('animal')), ['snow-lion', 'white-wyrm', 'pale-eel']);
+  assert.deepEqual(Object.keys(want).filter((id) => T[DI(id)].flags.includes('animal')), ['musk-ox', 'snow-lion', 'white-wyrm', 'pale-eel']);
 });
 
 test('five bands: pairs 8 below the room, threes 13 below', () => {

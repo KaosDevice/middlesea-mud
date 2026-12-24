@@ -994,7 +994,7 @@ function buildWorld(files, startRoom) {
     for (const r of p.rooms) {
       const room = rooms[`${p.area.id}/${r.id}`];
       for (const q of r.questDone) {
-        if (!room.description.includes(q.from)) errors.push({ file: areaFiles.get(p.area.id), line: q.line, msg: `The questdone words "${q.from}" aren't in the description of "${r.id}".` });
+        if (!room.description.includes(q.from) && !r.journeys.some((j) => j.description.join(' ').replace(/\s+/g, ' ').includes(q.from))) errors.push({ file: areaFiles.get(p.area.id), line: q.line, msg: `The questdone words "${q.from}" aren't in the description of "${r.id}", or in a journey from it.` });
       }
     }
   }

@@ -53,10 +53,10 @@ function world({ level = 46, at = NS('sled-landing'), empty = false, fumbles } =
   return { ...made, dice, player, ch, say, killOne, seen, combat };
 }
 
-test('the map: 25 rooms, and every way has a way back', () => {
+test('the map: 27 rooms (two for The Good Tent), and every way has a way back', () => {
   const rooms = world().game.rooms;
   const ids = Object.keys(rooms).filter((id) => id.startsWith('northern-sea/'));
-  assert.equal(ids.length, 25);
+  assert.equal(ids.length, 27);
   const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
   for (const id of ids) for (const [dir, to] of Object.entries(rooms[id].exits)) assert.equal(rooms[to].exits[OPP[dir]], id, `${id} ${dir}`);
 });
@@ -87,13 +87,13 @@ test('one campsite and one menhir, four rooms apart; no attackers in or next to 
     for (const to of Object.values(rooms[r].exits)) if (!(to in dist)) { dist[to] = dist[r] + 1; queue.push(to); }
   }
   assert.equal(dist[NS('black-skerry')], 4);
-  assert.equal(Object.keys(dist).filter((id) => id.startsWith('northern-sea/')).length, 25, 'every room can be walked to');
+  assert.equal(Object.keys(dist).filter((id) => id.startsWith('northern-sea/')).length, 27, 'every room can be walked to');
   for (const room of [NS('hunters-camp'), NS('sled-landing')]) {
     for (const r of [room, ...Object.values(rooms[room].exits)]) assert.ok(!w.combat.monstersIn(r).some((m) => m.flags.includes('aggressive')), r);
   }
 });
 
-test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
+test('the 20 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const w = world();
   const T = w.combat.templates;
   const want = {
@@ -103,9 +103,10 @@ test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
     'brass-sentinel': [47, 'ordinary', '', 'lightning', 'fire'], 'ice-worm': [43, 'tough', '', 'fire', 'frost'], sentry: [41, 'ordinary', 'sight', '', ''],
     'black-keep-sailor': [37, 'ordinary', 'sight', '', ''], 'hold-warden': [48, 'ordinary', 'sight', '', ''], hexer: [49, 'ordinary', 'sight', '', ''],
     vane: [45, 'named', '', '', ''], 'woolly-rhinoceros': [49, 'ordinary', '', '', 'frost'], 'grandmother-maw': [50, 'named', '', '', 'frost'],
+    'great-wolverine': [42, 'ordinary', '', '', 'frost'], // The Good Tent (design/side-stories-draft.md)
     'red-tracker': [47, 'ordinary', '', '', ''], // Washed Hands (design/washed-hands-draft.md)
   };
-  assert.equal(Object.keys(T).filter((id) => id.startsWith('northern-sea/')).length, 19);
+  assert.equal(Object.keys(T).filter((id) => id.startsWith('northern-sea/')).length, 20);
   for (const [id, row] of Object.entries(want)) {
     const t = T[NS(id)];
     assert.deepEqual([t.level, t.kind, t.flags.includes('aggressive') ? 'sight' : '', (t.weak || []).join(), (t.resists || []).join()], row, id);

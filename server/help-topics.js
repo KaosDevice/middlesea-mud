@@ -258,6 +258,7 @@ module.exports = [
       'There is nothing to type to rest: just wait. Hits, Stamina and Power come back by themselves over time (a Hit about every 8 seconds), three times as fast at an inn (the Pig and Shield, on West Square) or a campsite (each region has one). Hurt badly, go to one before your next fight.',
       'Past level 40 you recover faster with each level: twice as fast at 60, and four times at 100. "rest" tells you how fast it is for you.',
       'At the Temple of Ilomadar, "heal" restores your Hits for a copper bit a Hit. Healing draughts (Milena Kos\'s apothecary) and the tribes\' healing remedies heal 10 Hits: "drink <potion>". In a fight, drinking costs you your attack that round. Priests (and holy warriors from level 25) can also heal: "cast mend" for yourself, "cast mend <name>" for another player here.',
+      'With a tent of your own you can make a resting place almost anywhere outdoors: "pitch tent". A woman who sews them lives at the Hunters\' Camp, on the northern sea.',
       'Some places allow you to rest and heal more quickly, but you\'ll have to find out where on your own.',
     ],
   },

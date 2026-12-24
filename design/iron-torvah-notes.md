@@ -3531,7 +3531,7 @@ it's over. Settled by the user before that:
 - **Kethis** came out too hard for five or more players. The user: "Lower his Hits". Down
   1 to 4% for those groups, and back on target (section 8 of the draft).
 
-### 7.35 Side stories past level 40 (23 December 2026), answered, not built
+### 7.35 Side stories past level 40 (23 December 2026), the first two built
 
 - Claude suggested this, as one of three things to do next: "short side stories with an
   unusual item at the end".
@@ -3546,7 +3546,7 @@ it's over. Settled by the user before that:
   cultists and slimes next; and "Existing places plus a few rooms (Recommended)", one to
   three new rooms a story.
 - The draft is `design/side-stories-draft.md`. Every story, name, line and item in it is
-  Claude's proposal, and nothing is built.
+  Claude's proposal.
 - **The user on the first version:** "that door thing makes zero sense, go back over those and
   check for coherency and quality." So the level 82 story, The Blue Door, was thrown out and
   replaced with The Smith's Hammer, and the other five were checked against the map and
@@ -3556,3 +3556,13 @@ it's over. Settled by the user before that:
   toward standing (5 points each); the arm guard is "fine as it is", bosses included; half pay;
   the tent and whistle once an hour; the bell sets a foe back one step. All in the draft's section 12.
 - The user asked for questions as click-through choices.
+- **"Build them":** the first pair, The Good Tent (42) and The Trial Run (52), is built with the
+  draft's words. Small choices Claude made while building, for the user to change:
+  - The tent can't be pitched with a monster there, in a dungeon, beside a menhir, or where
+    there's already a place to rest. It comes down if its owner leaves the room, and it still
+    needs the full hour.
+  - The whistle takes everyone in your group who is in the room and not fighting. It doesn't
+    work on the ships, in the caves or in the city under the ice.
+  - Osku says he has borrowed some other dogs, because Inka has his team during the story.
+  - Once Inka has the team, the words of "travel ice" change too.
+  - The White Plain's description now mentions the line of red flags to the east.

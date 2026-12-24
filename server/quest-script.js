@@ -18,6 +18,8 @@
 //   standing.js; there only while you have it to make, or only when you don't.
 //   movesTo: { quest, room }: where they stand instead once you've
 //   finished that quest (Anezka).
+//   onceAfter: { quest, text }: said the first time you talk to them after
+//   that quest, and never again (Aila).
 //
 //   keeper: true for a shopkeeper who also gives quests; the shop does the
 //   talking (shop-talk.js), and nothing but name and room is needed here.
@@ -33,6 +35,8 @@
 //   after: a quest id; not offered until you have finished that quest
 //   (Petr's daily after Brakka's story, 30 November 2026).
 //   friends: a group in standing.js; only offered to its friends.
+//   side: true for a short side story, which counts for half in standing.js
+//   (the user's pick, 23 December 2026: "Count them for half").
 //   steps: done in order (see below). handIn: said when you hand it in.
 //   reward: { coins (copper bits), xp, items: [item ids] }.
 //
@@ -356,6 +360,95 @@ module.exports = {
       trusted: '"They told us about you down in the camps," says Sanna. "They said you eat what you\'re given and don\'t complain. That\'s good manners out here."',
       friend: '"I\'ve mended your blanket," says Sanna. "It wasn\'t your blanket before. It is now."',
       nothing: '"Nothing today," says Sanna. "If you go as far as the bay on the far shore, look at the ice before you stand on it. Grandmother Maw lives under it. She\'s older than our songs. Don\'t go to the bay alone."',
+    },
+    // ---------- Side stories past level 40 (design/side-stories-draft.md, approved 23 December 2026) ----------
+    aila: {
+      name: 'Aila Wide-Water',
+      keywords: ['aila', 'wide-water', 'sewer', 'tent-maker'],
+      room: 'northern-sea/hunters-camp',
+      here: 'Aila Wide-Water is here, frowning at a half-sewn tent.',
+      hereDone: { quest: 'the-good-tent', text: 'Aila Wide-Water is here, sewing a tent.' },
+      description: 'A broad-shouldered woman with a bone needle stuck through her collar and calluses on every finger. She has cut the same corner three times, and she isn\'t happy with any of them.',
+      doneDescription: { quest: 'the-good-tent', text: 'A broad-shouldered woman with a bone needle stuck through her collar and calluses on every finger. An old tent is spread out beside her, and she keeps reaching over to check something against it.' },
+      greet: 'Aila bites off a thread and looks up.',
+      onceAfter: { quest: 'the-good-tent', text: '"He asked if he could help with the sewing," says Aila. "I said he could hold things."' },
+      trusted: '"Sit where you like," says Aila. "Not on the hides."',
+      friend: '"Give me that coat," says Aila, and she has sewn up your sleeve before you\'ve got your arm out of it.',
+      nothing: '"Nothing today," says Aila. "If your tent leaks, bring it back. It won\'t leak."',
+    },
+    jorn: {
+      name: 'Jorn Wide-Water',
+      keywords: ['jorn', 'wide-water', 'husband'],
+      room: 'northern-sea/jorns-camp',
+      movesTo: { quest: 'the-good-tent', room: 'northern-sea/hunters-camp' },
+      here: 'Jorn Wide-Water is here, sitting on a stool by his fishing hole.',
+      hereDone: { quest: 'the-good-tent', text: 'Jorn Wide-Water is here, mending somebody\'s sledge.' },
+      description: 'A tall, stooping man with a neat beard and his collar turned in on one side. He looks up at every noise.',
+      greet: 'Jorn gets up quickly, sees who it is, and sits down again.',
+      nothing: '"Have a fish," says Jorn. "They\'re all right, if you cut round the teeth marks."',
+      doneNothing: { quest: 'the-good-tent', text: '"I sleep in with the dogs," says Jorn. "It\'s warm. You get used to being stood on."' },
+    },
+    osku: {
+      name: 'Osku Short-Rein',
+      keywords: ['osku', 'short-rein', 'driver'],
+      room: 'northern-sea/sled-landing',
+      movesTo: { quest: 'the-trial-run', room: 'tribe-lands/sledge-camp' },
+      here: 'Osku Short-Rein is here beside the third team, keeping his back to the north.',
+      hereDone: { quest: 'the-trial-run', text: 'Osku Short-Rein is here by the fire, telling Halka what she\'s doing wrong.' },
+      description: 'A small old man with a big mustache and a bone whistle round his neck. He has driven to the deep ice for longer than anybody, and he doesn\'t look at it if he can help it.',
+      doneDescription: { quest: 'the-trial-run', text: 'A small old man with a big mustache, as close to the fire as he can get. There\'s a pale line round his neck where a cord used to be.' },
+      greet: 'Osku nods to you without turning round.',
+      trusted: '"I\'ll give you the good blanket, if you\'re riding," says Osku. "Don\'t tell the others there\'s a good blanket."',
+      friend: '"You can hold the reins as far as the first ridge," says Osku. "I\'ve never said that to anybody I wasn\'t related to."',
+      nothing: '"Nothing today," says Osku. "Say \'travel ice\' if you\'re going. I\'d sooner you didn\'t."',
+      doneNothing: { quest: 'the-trial-run', text: '"Nothing today," says Osku. "I\'ve told Halka about that harness. She says it\'s been like that for ten years. Well, there you are."' },
+    },
+    // The same Inka in four places: before the run, at the end of the flags,
+    // waiting at home, and with a team of her own.
+    'inka-plain': {
+      name: 'Inka Short-Rein',
+      keywords: ['inka', 'short-rein', 'granddaughter'],
+      room: 'deep-ice/white-plain',
+      onlyFor: 'the-trial-run',
+      onlySteps: 1,
+      here: 'Inka Short-Rein is here with a team of dogs, going over their feet. (Type "talk inka".)',
+      description: 'A wiry young woman with Osku\'s nose. Every knot on her sled has been tied, looked at, and tied again.',
+      greet: 'Inka nods to you.',
+      nothing: 'Inka nods to you.',
+    },
+    'inka-store': {
+      name: 'Inka Short-Rein',
+      keywords: ['inka', 'short-rein', 'granddaughter'],
+      room: 'deep-ice/oil-store',
+      onlyFor: 'the-trial-run',
+      fromStep: 2,
+      onlySteps: 3,
+      here: 'Inka Short-Rein is here, kneeling in the snow with a dog\'s foot in her lap. (Type "talk inka".)',
+      description: 'A wiry young woman with Osku\'s nose. She\'s holding the dog\'s foot very gently, and she\'s using some words that Osku must have taught her.',
+      greet: 'Inka nods to you.',
+      nothing: 'Inka nods to you.',
+    },
+    'inka-home': {
+      name: 'Inka Short-Rein',
+      keywords: ['inka', 'short-rein', 'granddaughter'],
+      room: 'northern-sea/sled-landing',
+      onlyFor: 'the-trial-run',
+      fromStep: 3,
+      here: 'Inka Short-Rein is here, sitting on her sled next to a dog with a sock on.',
+      description: 'A wiry young woman with Osku\'s nose. She\'s looking at the dog, and not at anybody else.',
+      greet: 'Inka nods to you.',
+      nothing: '"I\'ve told him I didn\'t do it right," says Inka. "He hasn\'t said anything yet. You\'d better go and tell him the rest."',
+    },
+    inka: {
+      name: 'Inka Short-Rein',
+      keywords: ['inka', 'short-rein', 'driver', 'granddaughter'],
+      room: 'northern-sea/sled-landing',
+      onlyAfter: 'the-trial-run',
+      here: 'Inka Short-Rein is here with the third team, whistling.',
+      description: 'A wiry young woman with Osku\'s nose. She has the third team\'s harness over one shoulder, freshly oiled. One of the dogs is wearing a sock.',
+      greet: 'Inka waves.',
+      onceAfter: { quest: 'the-trial-run', text: '"He came to see us off this morning," says Inka. "He checked all the knots. He only did two of them again."' },
+      nothing: '"I go out most days," says Inka. "Say \'travel ice\' and get on. And if you\'re stuck out there, blow the whistle."',
     },
     dov: {
       name: 'Dov Marrek',
@@ -1158,6 +1251,40 @@ module.exports = {
       handIn: '"Then tonight we can hunt."',
       reward: { coins: 30, xp: 1850 },
     },
+    // ---------- Side stories past level 40 (design/side-stories-draft.md, approved 23 December 2026) ----------
+    'the-good-tent': {
+      giver: 'aila',
+      title: 'The Good Tent',
+      side: true,
+      level: 42,
+      offer: '"I\'ve left my husband," says Aila. "That part\'s done, you needn\'t look like that. But he has the good tent. My mother sewed it, and I cut all of mine to match. I can\'t get the corners right without it. I\'ve asked twice, and he sends back that I\'m welcome to come and see it. I\'m not going to come and see it. Would you just get it?"',
+      accept: '"He\'s west of the breathing holes," says Aila. "He\'ll offer you fish. Don\'t take the fish."',
+      steps: [
+        {
+          type: 'task',
+          room: 'northern-sea/drying-racks',
+          journal: 'Find Jorn\'s camp: past the Drying Racks, west of the Breathing Holes, which are west of the Shore Ice.',
+          hint: 'A great wolverine lies across the path with its paws on a cod. A note is tied to one of the racks. You could fight it, sneak past, pray, or read the note.',
+          fight: { monster: 'northern-sea/great-wolverine' },
+          sneak: 'You go round behind the racks. It hears you. It looks at you, and at the cod, and stays with the cod.',
+          pray: 'You pray. The wind goes round, and brings it the smell of the seal holes. It picks up the cod and trots off to see what else there is.',
+          study: {
+            read: ['note'],
+            shows: 'note',
+            text: 'It\'s from Jorn. "Aila. It likes the bottom rack. Throw it one and walk by. I would have come myself but it gets in the tent if I leave." You throw it one, and walk by.',
+          },
+          done: '(The way to Jorn\'s camp is clear.)',
+        },
+        {
+          type: 'talk',
+          person: 'jorn',
+          journal: 'Talk to Jorn at his camp, west of the Drying Racks.',
+          done: '"She didn\'t come, then," says Jorn. He looks behind you anyway. "I thought if I had the tent she\'d come and shout at me. You can talk to somebody who\'s shouting." He starts pulling up the pegs. "It\'s no good to me. It leaks when I put it up. It never leaked when she did. You go on. I\'ll bring it."',
+        },
+      ],
+      handIn: 'Jorn has come in behind you with the tent and the rest of his things on a sledge, and Sanna has put him in with the dogs. Aila shakes the tent out and goes over every seam. "It\'s sound," she says. She doesn\'t look at him, but she does tell him his collar\'s turned in. Then she gets out some hides she cut in the summer, and lays them against her mother\'s corners, and sews until supper. The small tent she ends up with is for you. "That\'s what it was for," she says. "Now I can work."\n(Type "pitch tent", out in the wilds, to rest as you would at a camp.)',
+      reward: { coins: 1000, xp: 5350, items: ['northern-sea/ailas-tent'] },
+    },
     // For friends of the camps (design/washed-hands-draft.md, approved by the
     // user on 23 December 2026, "Build it"). The choice at the end, where
     // Arvo lives, is in standing.js ('arvos-place').
@@ -1320,6 +1447,52 @@ module.exports = {
       ],
       handIn: '"Two fewer. And I\'ve got their dogs."',
       reward: { coins: 40, xp: 2250 },
+    },
+    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    'the-trial-run': {
+      giver: 'osku',
+      title: 'The Trial Run',
+      side: true,
+      level: 52,
+      offer: '"My granddaughter Inka wants the team," says Osku. "There\'s a winter\'s lamp oil stored out at the end of the flags. She\'s to fetch it in to the Windbreak today, all of it, and if she does it right I\'ll give her the team. I said so in front of people." He rubs his neck. "She\'ll tell me it went well. They always do. You go along, and tell me what she did."',
+      accept: '"Don\'t help her," says Osku. "Well. Don\'t let her die. She\'s gone on ahead with my dogs. I\'ve borrowed some others, so say \'travel ice\' and I\'ll run you out there."',
+      steps: [
+        {
+          type: 'talk',
+          person: 'inka-plain',
+          journal: 'Find Inka on the White Plain: "travel ice" from the Sled Landing.',
+          done: '"He\'s sent you to watch," says Inka. "It\'s all right. I\'d have sent somebody too." She\'s going over each dog\'s feet. "East, along the flags. There\'s a bull ox lies up on the trail some days, and the dogs won\'t pass it. If you\'d go ahead and see, I\'d call that watching."',
+        },
+        {
+          type: 'task',
+          room: 'deep-ice/flagged-way',
+          journal: 'Go ahead of Inka and clear the trail: the Flagged Way, east of the White Plain.',
+          hint: 'A bull musk ox stands across the trail, steaming. There\'s writing on the nearest flag. You could fight it, sneak past, pray, or read the flag.',
+          fight: { monster: 'deep-ice/musk-ox' },
+          sneak: 'You crawl up on its blind side and move the flags over, one after another, until the trail goes round it. The ox watches the last one go by.',
+          pray: 'You pray. The ox lets out a long breath, and lies down, and rolls. It ends up a good way off the trail, with its feet in the air, and seems happy there.',
+          study: {
+            read: ['flag', 'flags', 'writing'],
+            shows: 'flag',
+            text: 'It\'s Osku\'s writing, and it\'s old. "OX. SING." You feel foolish. You sing. The ox can\'t stand it, and goes.',
+          },
+          done: 'Inka\'s sled goes by you at a run, as soon as the trail is clear.',
+        },
+        {
+          type: 'talk',
+          person: 'inka-store',
+          journal: 'Catch up with Inka at the Oil Store, at the end of the Flagged Way.',
+          done: '"She\'s split a pad," says Inka. "She\'d run on it. She\'d run till it came off." She looks at the jars on the sled, and at the dog. "I can\'t carry her and all of it." She puts a sock on the foot, and lifts the dog onto the sled, and starts putting jars back in the pit. "So that\'s that. Will you take one to Runa, for tonight? I\'m going to walk them home."',
+        },
+        {
+          type: 'talk',
+          person: 'runa',
+          journal: 'Take a jar of lamp oil to Runa Seal-Caller, at the Windbreak, west of the White Plain.',
+          done: 'Runa fills the lamp from your jar. "Just the one?" she says. You tell her about the dog. "Osku lost a good one that way," she says. "Years ago. He never told anybody but my mother."',
+        },
+      ],
+      handIn: 'Inka is already home, and she\'s told him she failed. Osku listens to you all the way to the end. "I had a dog called Button," he says. "She split a pad, and I got the load in on time." He doesn\'t say anything else for a bit. Then he puts the harness in Inka\'s hands, and tells her that the rest of the oil can wait until the dog\'s better, and that she ties a bad knot. He takes the whistle from round his neck and gives it to you. "The dogs know that a day off," he says. "I shan\'t be going out there again. She will. If you\'re stuck, blow it, and she\'ll come and get you." Then he goes to see if Halka has room on her sled.\n(Type "blow whistle", out on the ice, to be taken to a camp.)',
+      reward: { coins: 1200, xp: 6650, items: ['deep-ice/oskus-whistle'] },
     },
     'the-walkers': {
       giver: 'runa',

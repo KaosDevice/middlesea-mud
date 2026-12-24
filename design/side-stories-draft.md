@@ -1,6 +1,6 @@
 # Side stories past level 40
 
-**Status: 23 December 2026. The questions are answered (section 12). Nothing is built.** The user picked: six stories, one
+**Status: 23 December 2026. The questions are answered (section 12). The first two, The Good Tent and The Trial Run, are built. The other four aren't.** The user picked: six stories, one
 near the start of each ten levels; "a mix" for the items; side stories before the
 lighthouse; and existing places plus a few new rooms. Everything else here is Claude's
 proposal, for the user to change, including every name and spoken line.

@@ -969,3 +969,10 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `server/combat-rules.js`. Measure solo fights with `node sim/group-skills.js --dungeon
   500 1 100 o103 1 --worn=6` (level 100 against one 3 above), not `sim/past-40.js`, whose
   characters have stats the game doesn't allow. Tests in `test/class-balance.test.js`.
+- **Side stories past 40, the first two (23 December 2026)** (`design/side-stories-draft.md`,
+  notes 7.35): `the-good-tent` and `the-trial-run` in `server/quest-script.js`, with two new
+  rooms each in `areas/northern-sea.txt` and `areas/deep-ice.txt`. "pitch tent" and "blow
+  whistle" are `server/travel-gear.js`; `game.restsWell(room)` says if a room is a place to
+  rest. New for any quest: `side: true` counts for half in `server/standing.js`; a person's
+  `onceAfter` is said once after a quest; `questdone:` words can also be in a journey's text.
+  Tests in `test/side-stories.test.js`.

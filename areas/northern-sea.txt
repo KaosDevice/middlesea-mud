@@ -21,6 +21,9 @@ name: The Sled Landing
 light: sunlit
 terrain: wild
 exits: west=hunters-camp, east=north-pass/lee-shore
+questdone: the-trial-run | and its driver keeps his back to the north. | and its driver is going over the dogs' feet.
+questdone: the-trial-run | The driver shakes his head, but he goes. | Inka says it's a good day for it, and you're off before you've sat down.
+questdone: the-trial-run | He won't stop the dogs. You step off while they're still moving. | She stops at the end to let you off, and gives the dogs a fish each.
 description:
   Flat ice below the last beach of the tundra. A red flag snaps on a pole
   frozen into the ice, and a second team of dogs waits beside it, ready to
@@ -67,11 +70,34 @@ room: breathing-holes
 name: The Breathing Holes
 light: sunlit
 terrain: wild
-exits: east=shore-ice, north=whale-road
+exits: east=shore-ice, north=whale-road, west=drying-racks
 description:
   Round holes, kept open by the seals, are scattered across the ice like
   wells. Most of them are rimmed with blood. The water in them rises and
   falls, as if the sea were asleep.
+
+# The Good Tent (design/side-stories-draft.md): two rooms west of the seal holes.
+room: drying-racks
+name: The Drying Racks
+light: sunlit
+terrain: wild
+exits: east=breathing-holes, west=jorns-camp
+questdone: the-good-tent | and it goes on to the west, toward a tent. | and it goes on to the west.
+description:
+  Racks of split fish stand on the ice in three rows, with their feet frozen
+  in. Half of the bottom row has been pulled down and chewed. A path has been
+  trodden through the middle, and it goes on to the west, toward a tent.
+
+room: jorns-camp
+name: Jorn's Camp
+light: sunlit
+terrain: wild
+exits: east=drying-racks
+questdone: the-good-tent | A sealskin tent stands by itself on the ice, pegged down not quite square. | There's a square of flat snow here, where a tent used to be.
+description:
+  A sealskin tent stands by itself on the ice, pegged down not quite square.
+  There's a fishing hole with a stool beside it, and a second stool, brushed
+  clean, that nobody has been sitting on.
 
 room: pressure-ridge
 name: The Pressure Ridge
@@ -312,6 +338,19 @@ spawn: breathing-holes
 description:
   A seal as long as a rowboat, with teeth like tent pegs. It doesn't move
   away from its hole.
+
+# It only fights if you do (The Good Tent).
+monster: great-wolverine
+name: a great wolverine
+level: 42
+flags: animal
+resists: frost
+keywords: wolverine, great
+spawn: drying-racks
+description:
+  A wolverine as big as a small bear, with fish scales all down its
+  front. It has eaten a good deal more than it can carry, and it's guarding
+  the rest.
 
 monster: ice-bear
 name: a white ice bear
@@ -600,3 +639,18 @@ keywords: mittens, arvo, gloves
 description:
   Sealskin mittens with the fur inside, sewn in small, even stitches. The
   fingers fold back and button down, to leave them free for a bowstring.
+
+# Aila's thanks for "The Good Tent" (design/side-stories-draft.md). What it
+# does is in server/travel-gear.js.
+item: ailas-tent
+name: Aila's small tent
+kind: thing
+level: 40
+quality: rare
+unique: yes
+value: 20 towers
+keywords: tent, aila, small
+description:
+  A sealskin tent rolled up as small as a loaf, with its pegs inside. The
+  corners are perfect. "pitch tent", out in the wilds, and for ten minutes
+  you rest as well there as at a camp. Then it needs an hour to dry.

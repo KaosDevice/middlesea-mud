@@ -36,6 +36,7 @@ const { BossMoves } = require('./boss-moves');
 const { Giving } = require('./giving');
 const { Groups, clean } = require('./groups');
 const { FightPanel } = require('./fight-panel');
+const { TravelGear } = require('./travel-gear');
 const { YARD } = require('./zone-script');
 
 // Moves typed as their own word ("heavy", "bash rat"); spells use "cast".
@@ -70,7 +71,7 @@ const SHORT_COMMANDS = [
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
   'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight', 'standing',
-  'dodge', 'brace',
+  'dodge', 'brace', 'pitch', 'blow',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -168,6 +169,8 @@ const HELP = [
   'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands; the tribe lands\' Sledge Camp to the northern sea; the northern sea\'s Sled Landing to the deep ice; the deep ice\'s Tally House to the halls below the engine; the city\'s Dockside, by ship, to the Giant\'s Rampart; the east wall, by pony, to the Empire\'s border; Dockside, by boat and sled, or the Wardens\' Post below the engine, to what\'s behind the Last Door. The beast wastes are walked into: down the east wall on the guards\' rope, or through the old mines\' Beast Tunnel. You can also walk on to the border from their Eastward Lookout.',
   'say rope: at the east wall, have the guards lower you down, or haul you back up.',
   'search: search wreckage (on the beast wastes\' shore, and on the northern sea) for coins and gear, once an hour in each place.',
+  'pitch tent: if you have Aila\'s small tent, make a resting place out in the wilds for ten minutes, once an hour.',
+  'blow whistle [camp or windbreak]: if you have Osku\'s whistle, be fetched to a camp from anywhere outdoors on the northern sea or the deep ice, once an hour.',
   'map: a map of the rooms you have seen on this floor of the area you are in (@ is you). The web page also shows it in a box beside the text.',
   'appeal <what\'s wrong>: ask the GMs for help when you\'re stuck (a stuck corpse, a bug). appeal on its own shows yours and any answers.',
   'who: see who is in the world.',
@@ -247,6 +250,7 @@ class Game {
     this.gmScreen = new Gm(this, accounts.store, clock);
     this.testCharacters = new TestCharacters(this); // design/test-characters-draft.md
     this.bossMoves = new BossMoves(this); // design/boss-moves-draft.md
+    this.travelGear = new TravelGear(this); // Aila's tent and Osku's whistle (design/side-stories-draft.md)
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -374,6 +378,7 @@ class Game {
     this.lighthouse.tick();
     this.dungeons.tick();
     this.ropeTick();
+    this.travelGear.tick();
     this.inventory.tick();
     // Items lying in rooms ("floor:") come back when areas refill.
     this.sinceRestock += seconds;
@@ -435,7 +440,7 @@ class Game {
       }
       const max = pools(ch);
       const room = this.rooms[ch.room];
-      const rate = (room && room.rest ? REGEN.restMultiplier : 1) * R.restSpeed(ch.level);
+      const rate = (this.restsWell(room) ? REGEN.restMultiplier : 1) * R.restSpeed(ch.level);
       let changed = false;
       for (const [pool, every] of [['hits', REGEN.hitsEvery], ['stamina', REGEN.staminaEvery], ['power', REGEN.powerEvery]]) {
         if (ch[pool] >= max[pool]) { player.regen[pool] = 0; continue; }
@@ -615,6 +620,8 @@ class Game {
       case 'group': return this.groups.command(player, rest);
       case 'gt': return this.groups.say(player, rest);
       case 'search': return this.search(player);
+      case 'pitch': return this.travelGear.pitch(player, rest);
+      case 'blow': return this.travelGear.blow(player, rest);
       case 'who': return this.who(player);
       case 'map': return player.send(this.map.text(player));
       case 'appeal': return this.gmScreen.appeal(player, rest);
@@ -760,7 +767,7 @@ class Game {
     if (this.combat.inFight(player)) return player.send('You\'re fighting! Use "flee" to get away first.');
     this.stealth.reveal(player, 'You step out of hiding.');
     const name = player.character.name;
-    player.send(j.text);
+    player.send(this.sinceQuests(player, room, j.text));
     return this.moveTo(player, null, `${name} sets off on a long journey.`, j.to, `${name} arrives from a long journey.`);
   }
 
@@ -887,6 +894,13 @@ class Game {
     }
   }
 
+  // A room's words, or a journey's from it, with the ones that change once
+  // you've finished a quest ("questdone:").
+  sinceQuests(player, room, text) {
+    const done = (player.character.quests && player.character.quests.done) || {};
+    return (room.questDone || []).reduce((t, q) => (done[q.quest] ? t.replace(q.from, q.to) : t), text);
+  }
+
   look(player) {
     const room = this.rooms[player.character.room];
     const exits = DIRECTIONS.filter((d) => room.exits[d] || this.dungeons.wayOut(player, d)).map(exitWord);
@@ -902,10 +916,7 @@ class Game {
     const others = this.inRoom(player.character.room, player).filter((p) => !this.unseen(p)).map((p) => p.character.name);
     // A room with a sign: the signpost in its description is something you can read.
     // Behind a claimed door, the adventure's words (design/lighthouse-draft.md).
-    let description = this.lighthouse.text(room.id) || room.description;
-    // Words that change once you've finished a quest ("questdone:").
-    const done = (player.character.quests && player.character.quests.done) || {};
-    for (const q of room.questDone || []) if (done[q.quest]) description = description.replace(q.from, q.to);
+    let description = this.sinceQuests(player, room, this.lighthouse.text(room.id) || room.description);
     if (room.sign) description = readable(description, ['signpost', 'sign']);
     if (room.writing) description = readable(description, room.writing.words);
     const lines = [room.name, plainText(description), `Exits: ${exits.length ? exits.join(', ') : 'none'}.`];
@@ -932,6 +943,7 @@ class Game {
     lines.push(...this.zone.describeRoom(player, player.character.room));
     lines.push(...this.quests.describeRoom(player, player.character.room));
     lines.push(...this.standing.describeRoom(player, player.character.room));
+    lines.push(...this.travelGear.describeRoom(player.character.room));
     if (others.length) lines.push(`Here: ${others.join(', ')}.`);
     if (player.hidden) lines.push('You are hidden.');
     if (this.invisible(player)) lines.push('You are invisible (GM).');
@@ -1155,12 +1167,17 @@ class Game {
     return player.send(lines.join('\n'));
   }
 
+  // An inn, a campsite, or a room where somebody has pitched a tent.
+  restsWell(room) {
+    return Boolean(room && (room.rest || this.travelGear.tentIn(room.id)));
+  }
+
   // "rest", "sit" and "sleep": there is nothing to do, you recover on your
   // own. Said so plainly (and where is quicker), instead of "Unknown command".
   restHint(player) {
     const seconds = Math.round(REGEN.hitsEvery / R.restSpeed(player.character.level));
     const room = this.rooms[player.character.room];
-    const here = room && room.rest
+    const here = this.restsWell(room)
       ? 'This is a place for resting: you recover three times as fast here.'
       : 'An inn or a campsite (each region has one) is three times as fast.';
     return player.send(`There is nothing to type: just wait, and your Hits, Stamina and Power come back by themselves (a Hit about every ${seconds} seconds). ${here}`);

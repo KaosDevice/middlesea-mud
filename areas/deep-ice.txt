@@ -22,13 +22,14 @@ room: white-plain
 name: The White Plain
 light: sunlit
 terrain: wild
-exits: south=northern-sea/last-cairn, west=windbreak, north=frozen-herd
+exits: south=northern-sea/last-cairn, west=windbreak, north=frozen-herd, east=flagged-way
 questdone: the-long-song | The song comes up through your boots: one low note that bends, and waits, and starts again. | The song has stopped. If you stand still you can just feel a hum in your boots.
 description:
   Flat white ice runs to every horizon, with nothing on it to tell you how
   far you've come. The song comes up through your boots: one low note that
   bends, and waits, and starts again. A wall of ice blocks stands to the
-  west, with a thread of smoke behind it.
+  west, with a thread of smoke behind it. The one thing to go
+  by is a line of red flags, running off to the east.
 journey: sea
 to: northern-sea/sled-landing
 description:
@@ -47,6 +48,27 @@ description:
   A half circle of ice blocks stands round a seal-oil lamp. Wool and old
   sealskins are hung up on every side, to keep out the sound more than the
   wind. It's the one place out here where you can hear yourself think.
+
+# The Trial Run (design/side-stories-draft.md): two rooms east of the plain.
+room: flagged-way
+name: The Flagged Way
+light: sunlit
+terrain: wild
+exits: west=white-plain, east=oil-store
+description:
+  Red flags on whalebone poles run off to the east, each one just in sight of
+  the last. Sled runners have worn two grooves in the ice beside them. Some
+  of the flags have writing on them, in the same large, cross hand.
+
+room: oil-store
+name: The Oil Store
+light: sunlit
+terrain: wild
+exits: west=flagged-way
+description:
+  The flags stop at a pole twice as tall as the others. At the foot of it a
+  pit has been cut in the ice, with a sealskin pegged over the top, and jars
+  of lamp oil stand in it in rows, packed round with snow.
 
 room: frozen-herd
 name: The Frozen Herd
@@ -310,6 +332,18 @@ description:
   A white lion with ice in its mane, walking up and down in front of the
   frozen herd as if it owned them.
 
+# It only fights if you do (The Trial Run).
+monster: musk-ox
+name: a bull musk ox
+level: 52
+flags: animal
+resists: frost
+keywords: ox, musk, bull
+spawn: flagged-way
+description:
+  A bull musk ox as big as a hay wagon, with hair down to the ice and horns
+  that meet in the middle. It isn't angry. It just isn't going to move.
+
 monster: rime-troll
 name: a rime troll
 level: 52
@@ -565,3 +599,18 @@ keywords: goggles
 description:
   Brass goggles with thick smoked glass, scorched on the outside and
   polished on the inside. They've saved somebody's eyes twice.
+
+# Osku's thanks for "The Trial Run" (design/side-stories-draft.md). What it
+# does is in server/travel-gear.js.
+item: oskus-whistle
+name: Osku's whistle
+kind: thing
+level: 50
+quality: rare
+unique: yes
+value: 25 towers
+keywords: whistle, osku
+description:
+  A bone whistle on a greasy cord, bitten nearly through at one end. You can't
+  hear it, but dogs can, a day off. "blow whistle", out on the ice, and Inka
+  comes with the sled and takes you to a camp. Then the dogs need an hour.

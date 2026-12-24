@@ -30,6 +30,8 @@ test('every room that changes after a quest shows the new words, and only then',
   const w = world('west-square/west-gate');
   for (const [id, room] of Object.entries(w.game.rooms)) {
     for (const q of room.questDone || []) {
+      // Words in a journey instead (Osku's team, test/side-stories.test.js).
+      if (room.journeys.some((j) => j.text.includes(q.from))) continue;
       w.ch.room = id;
       w.ch.quests = { active: {}, done: {} };
       const before = w.say('look');

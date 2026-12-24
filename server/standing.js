@@ -1,8 +1,8 @@
 // Standing: what the city, the camps and the free giants think of you.
 // Approved by the user on 23 December 2026 ("Build it";
 // design/factions-draft.md). Each group has a number that only goes up:
-// 10 for each of its stories you finish, 10 for a choice in its favor, 5
-// the first time you beat an enemy of its, and 1 for each patrol. It
+// 10 for each of its stories you finish (5 for a short side story, the
+// user's pick), 10 for a choice in its favor, 5 the first time you beat an enemy of its, and 1 for each patrol. It
 // changes greetings, city prices and Brannoc's, and a friend gets one gift.
 // Only favors for friends are kept from strangers (quests with "friends"),
 // and nothing here touches a fight.
@@ -13,7 +13,7 @@
 // true }, choices: { id: option }, gifts: { group: true }, told: { ... } }.
 const TALK = require('./shop-talk');
 
-const POINTS = { story: 10, choice: 10, foe: 5, patrol: 1 };
+const POINTS = { story: 10, side: 5, choice: 10, foe: 5, patrol: 1 };
 const RANKS = [
   { id: 'friend', at: 50, are: 'a friend' },
   { id: 'trusted', at: 25, are: 'trusted' },
@@ -38,7 +38,7 @@ const GROUPS = {
   },
   camps: {
     name: 'The camps', thinks: 'The camps think',
-    people: ['kesh', 'urza', 'mirka', 'toruk', 'halka', 'sanna', 'runa'],
+    people: ['kesh', 'urza', 'mirka', 'toruk', 'halka', 'sanna', 'runa', 'aila', 'osku'],
     shops: ['tribe-lands/crossing-camp'],
     foes: ['hill-fort/grell'],
     gift: {
@@ -185,12 +185,13 @@ class Standing {
   points(ch, group) {
     const st = this.state(ch);
     const { quests } = this.game;
-    const stories = Object.keys(quests.state(ch).done)
-      .filter((id) => { const q = quests.quest(id); return q && !q.daily && groupOf(q.giver) === group; }).length;
+    const stories = Object.keys(quests.state(ch).done).map((id) => quests.quest(id))
+      .filter((q) => q && !q.daily && groupOf(q.giver) === group)
+      .reduce((sum, q) => sum + (q.side ? POINTS.side : POINTS.story), 0);
     const foes = GROUPS[group].foes.filter((id) => st.foes[id]).length;
     const choices = Object.entries(st.choices)
       .filter(([id, n]) => CHOICES[id] && (CHOICES[id].options[n] || {}).group === group).length;
-    return stories * POINTS.story + choices * POINTS.choice + foes * POINTS.foe + (st.patrols[group] || 0) * POINTS.patrol;
+    return stories + choices * POINTS.choice + foes * POINTS.foe + (st.patrols[group] || 0) * POINTS.patrol;
   }
 
   rank(ch, group) {

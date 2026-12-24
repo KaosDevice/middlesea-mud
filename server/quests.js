@@ -37,7 +37,7 @@ function validate(script, world) {
     if (p.keeper && !(rooms[p.room] || {}).shop) errors.push(`Person "${id}" is a keeper, but "${p.room}" isn't a shop.`);
     if (p.onlyAfter && !(script.quests || {})[p.onlyAfter]) errors.push(`Person "${id}" is only there after quest "${p.onlyAfter}", which doesn't exist.`);
     if (p.movesTo && (!rooms[p.movesTo.room] || !(script.quests || {})[p.movesTo.quest])) errors.push(`Person "${id}": "movesTo" needs a room and a quest that exist.`);
-    for (const f of ['hereDone', 'doneGreet', 'doneDescription', 'doneNothing']) {
+    for (const f of ['hereDone', 'doneGreet', 'doneDescription', 'doneNothing', 'onceAfter']) {
       if (p[f] && (!p[f].text || !(script.quests || {})[p[f].quest])) errors.push(`Person "${id}": "${f}" needs text and a quest that exists.`);
     }
   }
@@ -213,6 +213,14 @@ class Quests {
     });
     if (talkSteps.length) { for (const id of talkSteps) this.advance(player, id); return true; }
     standing.news(player, { person: pid });
+    // "onceAfter": how things are with them since that quest, said once.
+    const once = person.onceAfter;
+    if (once && st.done[once.quest] && !(st.told || {})[pid]) {
+      st.told = { ...st.told, [pid]: true };
+      this.game.save(player);
+      player.send(once.text);
+      if (!this.available(ch, pid).length) return true;
+    }
     // How they greet someone they trust, or a friend (standing.js). It takes
     // the place of the plain greeting, and follows one a story has changed.
     const warm = standing.personGreeting(ch, pid);

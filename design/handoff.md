@@ -20,10 +20,11 @@ packages.
      notes 7.34). Kethis was lowered to match for five or more players. Still weak: holy warriors at 90. Still
      strong: priests, and mages from 95.
   2. **More to do past level 40:** six short side stories with an unusual item at the end.
-     Drafted and all questions answered, nothing built (`design/side-stories-draft.md`,
-     section 12; notes 7.35). Next: build The Good Tent (42) and The Trial Run (52) when the
-     user says so, then stop. The user picked these before the lighthouse, so its cultists
-     and slimes, already agreed, come after.
+     Drafted, with all questions answered (`design/side-stories-draft.md`, section 12; notes
+     7.35). The first two, The Good Tent (42) and The Trial Run (52), are built, with the tent
+     and the whistle. Next: the user tries them, then The Good Plates (62) and Half the Water
+     (72) when the user says so, then stop. The user picked these before the lighthouse, so
+     its cultists and slimes, already agreed, come after.
   3. **The user plays the four boss moves** with test characters and says whether 8 seconds
      and the warnings feel right. The other dungeon bosses' moves wait for that.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
@@ -513,7 +514,7 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,118
+- `test/`: one file per step or piece (named in its index line above), 1,127
   tests in 108 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`

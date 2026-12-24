@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-235 monsters in 20 areas.
+237 monsters in 20 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -95,6 +95,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a Black Keep driver | `deep-ice/driver` | 51 | ordinary | 220 | 26-42 | 59 / 58 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Work Pens x2 war band (room level 59) | none | 5 silver moons, 1 copper bit to 1 gold tower, 5 silver moons, 3 copper bits | 510 | - |
 | a snow lion | `deep-ice/snow-lion` | 51 | ordinary | 220 | 26-42 | 59 / 58 | animal (no coins), resists frost | The Frozen Herd | none | none | 510 | - |
 | a cistern serpent | `deep-ice/cistern-serpent` | 52 | tough | 448 | 33-53 | 60 / 59 | waits to be attacked, weak to lightning | The Cistern | none | 1 gold tower, 4 copper bits to 3 gold towers, 1 silver moon, 2 copper bits | 1040 | - |
+| a bull musk ox | `deep-ice/musk-ox` | 52 | ordinary | 224 | 27-43 | 60 / 59 | animal (no coins), resists frost | The Flagged Way | none | none | 520 | The Trial Run |
 | a rime troll | `deep-ice/rime-troll` | 52 | ordinary | 224 | 27-43 | 60 / 59 | waits to be attacked, weak to fire, resists frost | The Blue Crevasse | none | 5 silver moons, 2 copper bits to 1 gold tower, 5 silver moons, 6 copper bits | 520 | - |
 | a brass scuttler | `deep-ice/brass-scuttler` | 54 | ordinary | 232 | 28-44 | 62 / 61 | attacks on sight, weak to lightning, resists fire | The Fallen Roof | none | 5 silver moons, 4 copper bits to 1 gold tower, 6 silver moons, 2 copper bits | 540 | - |
 | Urzhan Dhol | `deep-ice/varn-thole` | 54 | named | 696 | 42-66 | 62 / 61 | waits to be attacked, fights with a weapon, fits the fight: with 1/2/3/4 players, Hits 45%/46%/104%/169% and damage 100%/140%/140%/140% of what's shown (coins and experience don't change) | The Map Room | Dhol's black staff 50% | 2 gold towers, 7 silver moons to 8 gold towers, 1 silver moon | 2700 | The Long Song |
@@ -223,6 +224,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | a Black Keep overseer | `northern-sea/overseer` | 40 | ordinary | 176 | 21-34 | 48 / 47 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Slave Diggings x2 war band (room level 47) | none | 4 silver moons to 1 gold tower, 2 silver moons | 400 | The Taken, The Overseers |
 | a long-toothed seal | `northern-sea/long-toothed-seal` | 41 | ordinary | 180 | 21-34 | 49 / 48 | animal (no coins), resists frost | The Breathing Holes | none | none | 410 | - |
 | a Black Keep sentry | `northern-sea/sentry` | 41 | ordinary | 180 | 21-34 | 49 / 48 | attacks on sight, fights in a war band (the band shares the coins and experience of one room-level monster), fights with a weapon | The Ship's Shadow x2 war band (room level 48) | none | 4 silver moons, 1 copper bit to 1 gold tower, 2 silver moons, 3 copper bits | 410 | - |
+| a great wolverine | `northern-sea/great-wolverine` | 42 | ordinary | 184 | 22-35 | 50 / 49 | animal (no coins), resists frost | The Drying Racks | none | none | 420 | The Good Tent |
 | a white ice bear | `northern-sea/ice-bear` | 42 | ordinary | 184 | 22-35 | 50 / 49 | animal (no coins), resists frost | The Pressure Ridge | none | none | 420 | - |
 | a tusked ice worm | `northern-sea/ice-worm` | 43 | tough | 376 | 27-45 | 51 / 50 | animal (no coins), weak to fire, resists frost | The Cold Pit | none | none | 860 | - |
 | a hunting orca | `northern-sea/orca` | 43 | ordinary | 188 | 22-36 | 51 / 50 | animal (no coins), resists frost | The Whale Road | none | none | 430 | - |
@@ -413,6 +415,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a Black Keep driver** (`deep-ice/driver`): A heavy sailor with a whip he doesn't need. The people on the chain never look round.
 - **a snow lion** (`deep-ice/snow-lion`): A white lion with ice in its mane, walking up and down in front of the frozen herd as if it owned them.
 - **a cistern serpent** (`deep-ice/cistern-serpent`): Only the head is out of the water: a snake's head the size of a cart, green brass and real scales together.
+- **a bull musk ox** (`deep-ice/musk-ox`): A bull musk ox as big as a hay wagon, with hair down to the ice and horns that meet in the middle. It isn't angry. It just isn't going to move.
 - **a rime troll** (`deep-ice/rime-troll`): A troll with a hide of blue ice, twice your height. It cracks when it moves, and the cracks close again.
 - **a brass scuttler** (`deep-ice/brass-scuttler`): A crab of green brass, as big as a dog, with a saw for one claw. It keeps the roof clear of ice, and of you.
 - **Urzhan Dhol** (`deep-ice/varn-thole`): A thin, tidy old man in a captain's coat, taking notes. His eyes are kind. Nothing else about him is.
@@ -501,6 +504,7 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **a Black Keep overseer** (`northern-sea/overseer`): A thick-armed sailor with a whip and a lamp, shouting "Mokh! Mokh!" at the diggers and not watching the dark behind.
 - **a long-toothed seal** (`northern-sea/long-toothed-seal`): A seal as long as a rowboat, with teeth like tent pegs. It doesn't move away from its hole.
 - **a Black Keep sentry** (`northern-sea/sentry`): A sailor in a black iron breastplate, stamping against the cold, a horn at the belt.
+- **a great wolverine** (`northern-sea/great-wolverine`): A wolverine as big as a small bear, with fish scales all down its front. It has eaten a good deal more than it can carry, and it's guarding the rest.
 - **a white ice bear** (`northern-sea/ice-bear`): A white bear, taller on its hind legs than a door. Old scars show pink through its fur.
 - **a tusked ice worm** (`northern-sea/ice-worm`): A pale worm as thick as a barrel, with two tusks for scraping ice. Meltwater steams off its sides.
 - **a hunting orca** (`northern-sea/orca`): A black and white whale sliding along the edge of the ice. It tips the floes to see what falls off.
