@@ -207,6 +207,23 @@
   });
 
   // ---------- Playing ----------
+  // New text keeps you at the bottom only if you're there. If you've scrolled
+  // up to read, it stays put and a "New text" button takes you down.
+  let following = true;
+  const atBottom = () => { const out = $('output'); return out.scrollHeight - out.clientHeight - out.scrollTop < 10; };
+  function toBottom() {
+    following = true;
+    $('new-text').hidden = true;
+    $('output').scrollTop = $('output').scrollHeight;
+  }
+  $('output').addEventListener('scroll', () => {
+    following = atBottom();
+    if (following) $('new-text').hidden = true;
+  });
+  $('new-text').addEventListener('click', () => { toBottom(); $('command').focus(); });
+  // The box changes size as rows of buttons come and go below it.
+  new ResizeObserver(() => { if (following) toBottom(); }).observe($('output'));
+
   // Game text may carry colour markers like {red}A wolf{/}. They become
   // coloured spans; the text itself is always set as plain text.
   // npc: NPC names, sky blue; item: things you can use, bold bright white
@@ -224,7 +241,7 @@
       if (part) (span || block).appendChild(document.createTextNode(part));
     }
     out.appendChild(block);
-    out.scrollTop = out.scrollHeight;
+    if (following) toBottom(); else $('new-text').hidden = false;
   }
 
   // ---------- The status bar (notes 7.6) ----------
@@ -549,6 +566,7 @@
 
   function play(name) {
     $('output').textContent = '';
+    toBottom();
     $('status-bar').hidden = true;
     $('map-box').hidden = true;
     $('gear-box').hidden = true;
@@ -627,6 +645,7 @@
   });
 
   async function sendCommand(text) {
+    toBottom(); // you'll want to see what it does
     print(`> ${text}`);
     try {
       await post('/api/command', { token, text });

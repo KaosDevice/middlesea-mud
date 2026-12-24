@@ -88,6 +88,8 @@ packages.
   **The four last dungeon bosses each have a move** you answer with "dodge" or "brace"
   (`design/boss-moves-draft.md`, notes 7.32). Not yet played by the user; the other
   bosses can have one once they have been.
+  **Wrong passwords now slow down, and the page stays put when you scroll back** (notes
+  7.33). Its last point lists what hosting for friends still needs.
   **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
   Monsters that
@@ -207,6 +209,7 @@ there too.
 - Attackers on sight hold off in your quest rooms (`test/quest-hold-off.test.js`)
 - Ready-made test characters, "gm remake" and the daily copy of the saves (`test/test-characters.test.js`, `test/save-backups.test.js`)
 - Boss moves, "dodge" and "brace" (`test/boss-moves.test.js`)
+- Slowing password guessing, and scrolling back while text arrives (`test/login-limits.test.js`)
 
 ## Known gaps and open items
 

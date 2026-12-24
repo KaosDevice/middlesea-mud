@@ -3500,3 +3500,21 @@ it's over. Settled by the user before that:
   what the boss does, with no hint of the answer; 8 seconds; these four bosses first.
 - **Built:** section 9 of the draft has the code, the small choices and the measured odds.
 - **Later:** moves for the other bosses, once the user has played these.
+
+### 7.33 Ready for friends: logins and scrolling (23 December 2026), built
+
+- **The user:** "Start on it", the last of the small ones in the five suggested
+  improvements. The numbers and choices below are Claude's, and easy to change.
+- **Logins:** after 5 wrong passwords in a row for a name, the next try waits 30 seconds,
+  then 1, 2, 4 and at most 5 minutes. The right password clears it, and so do 15 minutes
+  without a wrong one, or restarting the game. It counts each PC (address) separately, so
+  somebody guessing at a friend's name from another PC doesn't lock the friend out. 20
+  wrong ones from one PC over all names wait too.
+- **Measured before:** 25 wrong passwords a second, without limit, and the game stood
+  still for up to 0.8 seconds. After: 5 were checked and the rest refused at once.
+- **Scrolling:** new text moves the page down only if you're at the bottom. If you've
+  scrolled up it stays put, and a "New text" button takes you down. Sending a command, typed
+  or clicked, also takes you down.
+- **For the hosting step:** everybody behind a tunnel or proxy would look like one address,
+  so the limits need its real-address header then. There's still no limit on new accounts,
+  and passwords aren't encrypted on the network.

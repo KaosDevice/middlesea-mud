@@ -100,7 +100,10 @@
     <!-- Playing -->
     <section id="game-screen" hidden>
       <div id="game-main">
-        <div id="output" aria-live="polite"></div>
+        <div id="output-wrap">
+          <div id="output" aria-live="polite"></div>
+          <button type="button" id="new-text" hidden>New text &#9660;</button>
+        </div>
         <!-- The map box (step 10, design/map-draft.md): filled from the status data -->
         <div id="side-panel">
           <aside id="map-box" hidden aria-label="Map">

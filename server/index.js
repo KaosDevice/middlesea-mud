@@ -17,6 +17,7 @@ const config = require('./config');
 const { NEVER } = require('./rng');
 const { RoomEditor } = require('./room-editor');
 const { SaveBackups } = require('./save-backups');
+const { LoginLimits, waitWords } = require('./login-limits');
 
 // What the character set-up screens need to know.
 const SETUP_OPTIONS = {
@@ -129,6 +130,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
   function startTicking() {
     ticker = setInterval(tickOnce, 1000);
   }
+  const limits = new LoginLimits(clock ? () => clock().getTime() : undefined);
   const sessions = new Map(); // token -> { accountKey, player }
 
   const json = (res, status, body) => {
@@ -177,8 +179,15 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
 
     if (route === 'POST /api/login') {
       const { name, password } = await readBody(req);
+      const from = req.socket.remoteAddress;
+      const wait = limits.wait(from, name);
+      if (wait) return json(res, 429, { error: `Too many wrong passwords. Try again in ${waitWords(wait)}.` });
       const account = accounts.login(name, password);
-      if (!account) return json(res, 401, { error: 'Wrong login name or password.' });
+      if (!account) {
+        limits.wrong(from, name);
+        return json(res, 401, { error: 'Wrong login name or password.' });
+      }
+      limits.right(from, name);
       return json(res, 200, {
         token: newSession(account), account: account.name, characters: characterList(account), needSetup: needSetup(account), gm: Boolean(account.gm),
       });

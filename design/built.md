@@ -959,3 +959,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   rounds; damage uses the fumble dice, so the fight's own dice don't shift. The simulator
   answers with `--answers=<percent>`, every time if left out. Tests in
   `test/boss-moves.test.js`.
+- **Ready for friends (23 December 2026)** (notes 7.33): `server/login-limits.js` slows
+  password guessing, and refuses before checking the password, since each check holds the
+  game up. Numbers are at its top. The scrolling is `following` and `toBottom` in
+  `public/client.js`. Tests in `test/login-limits.test.js`; the scrolling was checked in the
+  browser only.
