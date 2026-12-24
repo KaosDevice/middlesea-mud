@@ -664,6 +664,17 @@ the end of section 3).
     dice (`captives` in `createServer`), so scripted fights don't shift.
   - **Tests** `test/lighthouse-cultists.test.js`. `node sim/escort.js` is the walk's model.
 
+- **The lighthouse, adventure 4: the slimes (23 December 2026)**
+  (`design/lighthouse-slimes-draft.md`, section 9; notes 6.5). "adventure: slimes" in
+  `areas/fallen-coast.txt`. The drowned ship stays last, because the tests roll it that way.
+  - `server/slimes.js` (`game.slimes`): `splits: once|twice` and `acid: yes` on a monster.
+    Hooks in `combat.js`: `tick` (splitting), `engage` (one piece means all of them),
+    `disengage` (they run back together), `monsterDies` (only the last piece pays), and
+    fire in `element`, Kindle and `skills.spellDamage`. The mark is `pit` on an item, shown
+    by `inventory.name`; "clean" and Ondra's line are in `slimes.js` too.
+  - **Tests** `test/lighthouse-slimes.test.js`. `sim/group-skills.js` counts any piece as
+    the slime still standing.
+
 - **Unique items** (15 December 2026; `design/sharing-draft.md`, section 2;
   notes 7.9): `unique: yes` on an item in an area file, on all 16 named
   items. One to a character, wherever it is (pack, worn, corpse, trainer,

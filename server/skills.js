@@ -1092,6 +1092,7 @@ class Skills {
     }
     const focus = (ch.skills || []).includes('arcane-focus') ? R.ARCANE_FOCUS : 1;
     const dmg = Math.max(1, Math.floor(roll * mult * focus * elMult) - this.combat.armourOf(m));
+    if (el === 'fire' && this.game.slimes) this.game.slimes.seared(m);
     m.hits -= dmg;
     this.combat.sharing.hurt(m, player, dmg);
     player.send(`Your ${name} strikes ${this.combat.name(m)}.${elMult > 1 ? ` It is weak to ${el}!` : ''}${ch.numbers ? ` (${dmg})` : ''}`);

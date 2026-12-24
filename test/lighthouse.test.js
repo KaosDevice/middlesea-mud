@@ -60,7 +60,7 @@ test('the area: a shut door on the Headland at level 16, the adventures behind i
   assert.match(head.description, /Its iron-bound door is shut\.$/);
   assert.equal(head.door.dir, 'in');
   assert.equal(head.door.level, 16);
-  assert.deepEqual(head.door.adventures.map((a) => a.id), ['overrun', 'cast-outs', 'drowned']);
+  assert.deepEqual(head.door.adventures.map((a) => a.id), ['overrun', 'cast-outs', 'slimes', 'drowned']);
   for (const a of head.door.adventures) assert.deepEqual(Object.keys(a.texts).sort(), [...INSIDE].sort());
   assert.deepEqual([...w.game.lighthouse.behind(HEAD)].sort(), [...INSIDE].sort());
   const t = (id) => w.game.combat.templates[F(id)];

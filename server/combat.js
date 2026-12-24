@@ -219,7 +219,7 @@ class Combat {
   // weaker until the fight is over. What it pays doesn't change.
   fitsFight(m) {
     const t = this.templates[m.template] || {};
-    return Boolean(t.fits) && !t.lair;
+    return Boolean(t.fits) && !t.lair && !m.brood; // (a slime in pieces grows no more)
   }
 
   // Its share of an ordinary boss's Hits or damage now. Past four players,
@@ -356,6 +356,8 @@ class Combat {
       this.game.toRoom(o.room, `${cap(the(o.name))} joins the fight!`);
       this.engage(player, o, band);
     }
+    // A slime in pieces: fighting one is fighting them all (slimes.js).
+    for (const o of monster.brood ? this.game.slimes.others(monster) : []) if (!f.foes.has(o)) this.engage(player, o, band);
     this.rouseDungeon(player, monster, band);
   }
 
@@ -645,6 +647,8 @@ class Combat {
       if (other) {
         m.target = other;
       } else {
+        if (!this.monsters.has(m)) continue; // it has run back into another piece
+        if (m.brood) this.game.slimes.unite(m);
         m.target = null;
         m.hits = m.maxHits;
         if (m.fitFor) { // and it's as strong as for one again
@@ -1103,6 +1107,7 @@ class Combat {
     // picks, 29 November 2026). Mark prey: +2 on your marked target.
     // Against the undead, x1.5 (adventure 3, the user's pick).
     if (e.kindle > 0) dmg += Math.floor(this.rng.range(1, 3) * this.elementMult(m, 'fire') * (m.flags.includes('undead') ? R.UNDEAD_HOLY : 1));
+    if (e.kindle > 0 && this.game.slimes) this.game.slimes.seared(m);
     if (m.effects && m.effects.mark && m.effects.mark.by === player) dmg += 2;
     dmg = Math.max(1, dmg - this.armourOf(m));
     m.hits -= dmg;
@@ -1213,6 +1218,7 @@ class Combat {
       player.send(`${cap(name)} shrugs off the ${el}.`);
     } else {
       const dmg = this.elementRoll(w) * mult;
+      if (el === 'fire' && this.game.slimes) this.game.slimes.seared(m);
       m.hits -= dmg;
       this.sharing.hurt(m, player, dmg);
       const num = ch.numbers ? ` (${dmg})` : '';
@@ -1325,6 +1331,7 @@ class Combat {
     if (ch.hits <= 0 && this.game.skills.stands(player)) player.send('It should have dropped you. You don\'t go down.');
     if (this.game.poison) this.game.poison.bitten(player, m); // a venomous bite may poison
     if (this.game.burning) this.game.burning.hit(player, m); // a flame attack may set you alight
+    if (this.game.slimes) this.game.slimes.hit(player, m); // its acid may mark your armour
     if (this.game.conditions) this.game.conditions.hit(player, m); // it may paralyse or slow you
     // A big blow: roll Will or lose your next round. Dwarves are Steady.
     if (dmg >= Math.ceil(max / 3)) {
@@ -1440,6 +1447,7 @@ class Combat {
   }
 
   monsterDies(m, killer) {
+    if (m.brood && this.game.slimes.pieceDies(m, killer)) return; // there are more pieces of it
     const room = m.room;
     const helpers = this.sharing.helpers(m, killer);
     const shared = helpers.length > 1;
@@ -1561,6 +1569,7 @@ class Combat {
 
   tick(seconds) {
     this.now += seconds;
+    if (this.game.slimes) this.game.slimes.tick();
     if (this.game.bossMoves) this.game.bossMoves.tick();
     for (const player of [...this.game.players.values()]) {
       if (!this.inFight(player)) continue;

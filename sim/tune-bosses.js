@@ -8,7 +8,7 @@
 const {spawn}=require('child_process');const [,,mode,par,filter,seed='1',fights='150',extra='']=process.argv;
 const {loadWorld}=require('../server/areas');const {monsters}=loadWorld(require('path').join(__dirname, '..', 'areas'));
 const way={'hill-fort':['fort-path',25],ruin:['ice-track',50],keep:['inlet-path',75],sewer:['sawn-grate',15],'north-pass':['saddle',100]};
-const last=/grell$|ruin\/captain|vigmar|krupa/,lesser=/dead-keeper|hetman-jorunn|expedition-leader|vane|varn-thole|speaker|skarn|ozrek|hessik/;
+const last=/grell$|ruin\/captain|vigmar|krupa/,lesser=/dead-keeper|hetman-jorunn|gull-catcher|expedition-leader|vane|varn-thole|speaker|skarn|ozrek|hessik/;
 const G = { 'fallen-coast/scaled-ritualist': 'fallen-coast/scaled-guard', 'fallen-coast/drowned-captain': 'fallen-coast/drowned-crewman' }; // fought first, no rest between
 // How often teams should win (design/boss-gear-draft.md).
 const jobs=[];for(const m of Object.values(monsters)){if(m.kind!=='named'||!m.fits||!new RegExp(filter).test(m.id))continue;

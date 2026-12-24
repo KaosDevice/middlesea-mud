@@ -22,7 +22,7 @@ const UNIQUE = [
   'below/downward-compass', 'below/saints-rib', 'below/speakers-fang', 'below/tessiks-glass', 'below/wardens-ring',
   'border/gate-eaters-cleaver', 'border/pantry-key', 'border/patient-bow', 'border/ruus-post-belt', 'border/second-tongue', 'border/sorais-brush-case', 'border/sumis-arm-guard',
   'deep-ice/grushas-goggles', 'deep-ice/oskus-whistle', 'deep-ice/overseers-rod', 'deep-ice/runas-rope-belt', 'deep-ice/tholes-black-staff',
-  'fallen-coast/aslaks-knife', 'fallen-coast/brass-lens', 'fallen-coast/coral-trident', 'fallen-coast/jorunns-cloak', 'fallen-coast/storm-blade', 'fallen-coast/tooth-necklace',
+  'fallen-coast/aslaks-knife', 'fallen-coast/brass-lens', 'fallen-coast/coral-trident', 'fallen-coast/jorunns-cloak', 'fallen-coast/keepers-poker', 'fallen-coast/lamp-glass-ring', 'fallen-coast/storm-blade', 'fallen-coast/tooth-necklace',
   'hill-fort/bar-gloves', 'hill-fort/dog-hair-coat', 'hill-fort/gate-staff', 'hill-fort/grells-book', 'hill-fort/grells-ring', 'hill-fort/red-scarf',
   'keep/chair-blanket', 'keep/climbing-leathers', 'keep/drosas-boots', 'keep/goat-bell', 'keep/vigmars-gate-key',
   'last-door/first-singers-mace', 'last-door/hammer-from-the-songs', 'last-door/mares-bell', 'last-door/matejs-lucky-pick', 'last-door/skippers-ring', 'last-door/stewards-staff', 'last-door/zofkas-shawl',

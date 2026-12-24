@@ -465,6 +465,130 @@ description:
   is bent sideways, so he looks at you round his own shoulder. He's
   humming.
 
+# ---------- The lighthouse, adventure 4: the slimes ----------
+# Something from the sea found the lamp oil in the cellar (approved 23
+# December 2026, design/lighthouse-slimes-draft.md; server/slimes.js). It
+# stands before the drowned ship, which the tests expect to be the last.
+
+adventure: slimes
+door: lighthouse-headland
+outside: Its iron-bound door is shut. | Its iron-bound door hangs half open, stringy with something wet.
+look:
+  The door was glued into its frame, and thick clear strings still stretch
+  across the gap. A sticky track runs out over the step and away across
+  the heath, and the grass under it is dead.
+text: lighthouse-ground
+  The floor shines. So do the walls, up to about the height of your waist.
+  The keeper's table has no legs any more, and the bunk is a frame and
+  some nails. Sheep's wool is stuck to the stone in handfuls. A stair
+  winds up the wall, and the trap door is propped open, with a well-worn
+  track running up out of it.
+text: lighthouse-middle
+  It's warm in here, and it smells like a bucket of bait left in the sun.
+  Clear strings hang from the beams and stretch when you brush past them.
+  Belt buckles, buttons and fish hooks lie along the foot of the wall
+  where they were dropped. The stair goes up and down.
+text: lamp-room
+  Gulls circle the broken roof, shouting, and now and then one drops down
+  for a closer look. The frame of the great lamp is full to the brim with
+  what looks like rainwater. White feathers are floating in it. The stair
+  goes down.
+text: lighthouse-cellar
+  The casks along the wall have been opened like nuts. Seawater runs in by
+  a crack at the foot of the wall, no wider than your hand. Your boots
+  stick, and come up with a noise. There's no lamp down here, and it is
+  completely dark.
+monsters: lighthouse-ground | 2 of creeping-slime, hanging-slime, bloated-slime, crusted-slime | levels 16-18
+monsters: lighthouse-middle | 2 of creeping-slime, hanging-slime, bloated-slime, crusted-slime | levels 16-18
+monsters: lamp-room | gull-catcher
+monsters: lighthouse-cellar | glut
+
+monster: creeping-slime
+name: a creeping slime
+level: 16
+flags: aggressive
+weak: fire
+loot: thin-button 30%
+acid: yes
+keywords: slime, creeping
+description:
+  A flat gray sheet of slime the size of a sail. It moves by letting go of
+  the floor behind and pouring itself on ahead.
+
+monster: hanging-slime
+name: a hanging slime
+level: 16
+flags: aggressive
+weak: fire
+loot: thin-button 30%
+acid: yes
+keywords: slime, hanging
+description:
+  It hangs off a beam by a stalk, as thick as your leg and dripping. Where
+  it drips, the stone fizzes.
+
+monster: bloated-slime
+name: a bloated slime
+level: 16
+splits: once
+weak: fire
+loot: thin-button 30%
+acid: yes
+keywords: slime, bloated
+description:
+  As big as a cow, and you can see through it. There's half a sheep in
+  there, and a boot, and they're both getting smaller.
+
+monster: crusted-slime
+name: a crusted slime
+level: 16
+splits: once
+weak: fire
+loot: thin-button 30%
+acid: yes
+keywords: slime, crusted
+description:
+  It has rolled in every shell on the beach and kept them. It clicks when
+  it moves. Something yellow leaks from between the shells.
+
+monster: gull-catcher
+name: the Gull-Catcher
+level: 17
+kind: named
+fits: hits 40% 47% 101% 175% | damage 100% 140% 140% 140%
+shuts: The Gull-Catcher has run down over the opening like a lid, and you can't get a hand through it.
+slows: yes
+mastercrafted: sure
+loot: lamp-glass 100%, lamp-glass-ring 5%
+greets: The water in the lamp stands up.
+dies: The Gull-Catcher slops out of the frame and down the outside of the tower, and the gulls go after it.
+acid: yes
+keywords: gull-catcher, slime, gull, catcher
+description:
+  It fills the lamp's frame and keeps very still, like a puddle. There are
+  six or seven gulls inside it at different depths. The top one is still
+  kicking, and the slime is letting it, because the noise brings the
+  others down to look.
+
+monster: glut
+name: the Glut
+level: 17
+kind: named
+fits: hits 33% 52% 108% 179% | damage 100% 140% 140% 140%
+shuts: The Glut has spread right round the foot of the ladder, and there's nowhere to step.
+splits: twice
+mastercrafted: sure
+loot: oil-tap 100%, keepers-poker 5%
+greets: The Glut leaves the one it was squeezing, and leans toward you.
+dies: The Glut goes flat. What it couldn't eat is left all over the floor: nails, buckles and a great many buttons.
+acid: yes
+keywords: glut, slime
+description:
+  It fills the end of the cellar from wall to wall, the color of old
+  dishwater, with a skin on it. Smaller slimes are lined up in front of
+  it, and it's going through them one at a time, squeezing. The last one
+  was empty. It eats that one.
+
 # ---------- The lighthouse, adventure 3: the drowned ship ----------
 # The keeper lit a false light and wrecked the Grey Heron; its crew came
 # back for him (approved 4 December 2026, design/lighthouse-undead-draft.md,
@@ -678,6 +802,33 @@ description:
   Good dark wood, as long as your arm, stained to a line halfway up the
   handle. Any shop will take it, if you don't say what it was for.
 
+item: thin-button
+name: a brass button, eaten thin
+kind: thing
+value: 2 moons
+keywords: button, brass
+description:
+  It was a coat button. There was an anchor on it, and you can still feel
+  where.
+
+item: lamp-glass
+name: a lump of lamp glass
+kind: thing
+value: 4 moons
+keywords: glass, lump, lamp
+description:
+  A piece of the great lamp's lens the size of a fist, with every edge
+  worn off it. It would have been sharp once.
+
+item: oil-tap
+name: a brass oil tap
+kind: thing
+value: 4 moons
+keywords: tap, brass, oil
+description:
+  The tap off one of the keeper's casks. It still turns. The cask it
+  belonged to has been eaten.
+
 # ---------- The lighthouse bosses' rare items (5% each) ----------
 
 item: jorunns-cloak
@@ -708,6 +859,35 @@ keywords: knife, gutting, dagger
 description:
   Thin from sharpening. It has been rinsed in the sea gutter so often that
   it never warms up.
+
+item: lamp-glass-ring
+name: the lamp-glass ring
+kind: armour
+slot: finger
+armour: 0
+level: 20
+quality: rare
+unique: yes
+bonus: int +2
+value: 12 towers
+keywords: ring, glass, lamp-glass
+description:
+  Cut from the great lamp's lens, or eaten from it. The inside is as
+  smooth as the outside.
+
+item: keepers-poker
+name: the keeper's poker
+kind: weapon
+weapon: mace
+level: 20
+quality: rare
+unique: yes
+effect: fire
+value: 25 towers
+keywords: poker, mace, keeper
+description:
+  A heavy iron poker that has lain in lamp oil for years. It catches at a
+  touch, and it doesn't burn down.
 
 item: coral-trident
 name: the black coral trident

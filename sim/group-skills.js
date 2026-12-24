@@ -290,8 +290,9 @@ function fightOnce(team, foes, without) {
   // The foes start on different players where there's more than one.
   team.forEach((p, i) => { for (let k = 0; k < ms.length; k++) combat.engage(p.player, ms[(i + k) % ms.length], /duo|trio/.test(foes[0]) || (NAMED && ms[0].flags.includes('aggressive')) ? 1 : 2); });
   for (const p of team) p.player.fight.roundIn = 4;
+  const standing = () => ms.some((m) => combat.monsters.has(m)) || combat.monstersIn(YARD).some((m) => (combat.templates[m.template] || {}).splits); // (any piece of a slime, or the whole of it again)
   let rounds = 0;
-  while (rounds++ < 2000 && ms.some((m) => combat.monsters.has(m)) && team.some((p) => p.player.fight)) {
+  while (rounds++ < 2000 && standing() && team.some((p) => p.player.fight)) {
     for (const p of team) play(p, team);
     combat.tick(4);
     if (NAMED && BACK) { // the fallen walk back in, three rounds later, as hurt as they woke
@@ -309,7 +310,7 @@ function fightOnce(team, foes, without) {
     }
   }
   spent.rounds += rounds; spent.fights++;
-  return { win: !ms.some((m) => combat.monsters.has(m)), fallen: team.filter((p) => p.ch.room !== YARD).length };
+  return { win: !standing(), fallen: team.filter((p) => p.ch.room !== YARD).length };
 }
 const line = (classes, foes, without) => {
   const team = classes.map(person);

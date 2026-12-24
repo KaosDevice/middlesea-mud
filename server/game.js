@@ -30,6 +30,7 @@ const { Wander } = require('./wander');
 const { Patrol } = require('./patrol');
 const { Lighthouse } = require('./lighthouse');
 const { Escort } = require('./escort');
+const { Slimes } = require('./slimes');
 const { Dungeons } = require('./dungeon');
 const { Gm } = require('./gm');
 const { TestCharacters } = require('./test-characters');
@@ -73,7 +74,7 @@ const SHORT_COMMANDS = [
   'talk', 'accept', 'journal', 'quests', 'follow', 'hide', 'sneak', 'pray', 'read', 'heal', 'drink',
   'quaff', 'examine', 'list', 'trade', 'ask', 'buy', 'value', 'help', 'travel', 'search', 'map', 'appeal',
   'roll', 'apply', 'rest', 'sleep', 'return', 'tell', 'reply', 'group', 'chat', 'ignore', 'fight', 'standing',
-  'dodge', 'brace', 'pitch', 'blow', 'listen', 'free', 'untie', 'stay', 'come',
+  'dodge', 'brace', 'pitch', 'blow', 'listen', 'free', 'untie', 'stay', 'come', 'clean',
 ];
 // Words that mean the same command, so "lan" isn't "language or languages?".
 const SAME_COMMAND = { languages: 'language' };
@@ -171,6 +172,7 @@ const HELP = [
   'travel <place>: some rooms start a journey to another region (look tells you where you can go). The journey is instant and free. travel on its own lists the places from here.',
   'Journeys so far: the Old Watchtower (west of the city) to the near tundra; the near tundra\'s Tundra\'s Edge on to the tribe lands; the tribe lands\' Sledge Camp to the northern sea; the northern sea\'s Sled Landing to the deep ice; the deep ice\'s Tally House to the halls below the engine; the city\'s Dockside, by ship, to the Giant\'s Rampart; the east wall, by pony, to the Empire\'s border; Dockside, by boat and sled, or the Wardens\' Post below the engine, to what\'s behind the Last Door. The beast wastes are walked into: down the east wall on the guards\' rope, or through the old mines\' Beast Tunnel. You can also walk on to the border from their Eastward Lookout.',
   'say rope: at the east wall, have the guards lower you down, or haul you back up.',
+  'clean <item>, clean all: have slime cleaned off your things, at the smithy on Harbour Road.',
   'free <someone>: undo somebody\'s bonds, once nothing stands in the way. stay, come: tell them to wait, or to walk with you again. (help escort)',
   'search: search wreckage (on the beast wastes\' shore, and on the northern sea) for coins and gear, once an hour in each place.',
   'pitch tent: if you have Aila\'s small tent, make a resting place out in the wilds for ten minutes, once an hour.',
@@ -235,6 +237,7 @@ class Game {
     this.poison = new Poison(this);
     this.burning = new Burning(this);
     this.conditions = new Conditions(this);
+    this.slimes = new Slimes(this);
     this.usePoison = new UsePoison(this);
     this.zone = new Zone(this);
     this.quests = new Quests(this);
@@ -732,6 +735,7 @@ class Game {
       case 'trade': return this.shops.list(player, rest);
       case 'ask': return this.standing.ask(player, rest) || this.shops.ask(player, rest);
       case 'buy': return this.shops.buy(player, rest);
+      case 'clean': return this.slimes.clean(player, rest);
       case 'sell': return this.shops.sell(player, rest);
       case 'value': return this.shops.value(player, rest);
       case 'help': return player.send(this.help(player, rest));
@@ -1095,7 +1099,7 @@ class Game {
     const ch = p.character;
     if (!isReady(ch)) return null;
     const what = `${ANCESTRIES[ch.ancestry].name.toLowerCase()}${ch.className ? ` ${ch.className}` : ''}`;
-    return `${ch.name}${titleOf(ch) ? `, ${titleOf(ch)}` : ''}: ${/^[aeiou]/.test(what) ? 'an' : 'a'} ${what}.`;
+    return `${ch.name}${titleOf(ch) ? `, ${titleOf(ch)}` : ''}: ${/^[aeiou]/.test(what) ? 'an' : 'a'} ${what}.${this.slimes.wearsPitted(ch) ? ' Slime has pitted some of the armor.' : ''}`;
   }
 
   // Changing level raises the maximum pools; current values rise with them.

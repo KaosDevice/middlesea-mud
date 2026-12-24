@@ -1908,6 +1908,11 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       picks: the priest "Alone (Recommended)"; the captives "Names change (Recommended)";
       the walk "60 Hits (Recommended)"; the reward "Every time (Recommended)". Then: "Build
       it". Built the same day; Claude's small calls are in the draft's section 9.
+    - **Adventure 4, the slimes (23 December 2026).** The user: "Draft the slimes". Claude's
+      draft: `design/lighthouse-slimes-draft.md`. The user's picks: the bosses "They know
+      (Recommended)"; fire on the bosses "Stops splitting (Recommended)"; the Glut "Twice,
+      up to four (Recommended)"; the acid "10%, 2 moons (Recommended)". Then: "Build it".
+      Built the same day; Claude's small calls are in the draft's section 9.
     - The user: "Yes, build half B" (4 December 2026). Half B built, not
       committed: the keeper's wail (`wails: every 3 rounds`), the crew
       folding (`dies:`), "look logbook" (`detail:`), the help line (also

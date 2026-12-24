@@ -25,7 +25,8 @@ packages.
      Half the Water (72), The Smith's Hammer (82) and What the Carter Said (92). The user
      hasn't said yet how they play. The lighthouse's cultists, with
      somebody to walk home, are built too (`design/lighthouse-cultists-draft.md`, section 9).
-     Next are its slimes, agreed but not drafted.
+     Its slimes, the fourth and last
+     adventure, are built as well (`design/lighthouse-slimes-draft.md`, section 9).
   3. **The user plays the four boss moves** with test characters and says whether 8 seconds
      and the warnings feel right. The other dungeon bosses' moves wait for that.
   Also known: the keep is hard for teams without a priest (18-20% of visits finished).
@@ -511,12 +512,12 @@ there too.
   `fallen-coast.txt` (13 rooms southwest of the Serpent Stones, levels
   about 10 to 18, with the broken lighthouse; scaled ones wandering the
   shore and two patrols on the cliff top; the lighthouse's door at level
-  16, with adventures 1, 2 and 3 behind it),
+  16, with its four adventures behind it),
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,155
-  tests in 110 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,166
+  tests in 111 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   (`node --test test/`). Plain `node --test` reports one more because it

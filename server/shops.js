@@ -158,6 +158,8 @@ class Shops {
     const lines = [standing.shopGreeting(player.character, room) || keeper.greet];
     keeper.topics.forEach((t, i) => lines.push(`  ${i + 1}. ${t.label}`));
     lines.push(`  ${keeper.topics.length + 1}. Trade`, '(Type "ask <number>", or "trade".)');
+    const slime = this.game.slimes && this.game.slimes.atSmithy(player);
+    if (slime) lines.push(slime);
     player.send(lines.join('\n'));
     quests.keeperWork(player);
     return true;

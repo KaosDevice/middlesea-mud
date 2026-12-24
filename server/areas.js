@@ -152,6 +152,9 @@
 //                                                  the fight (design/boss-odds-draft.md)
 //   bars: north | <words>                         (optional, with "lair:"; nobody walks or flees that way
 //                                                  while it stands, unless hidden; the words say why)
+//   splits: once | twice                          (optional; at half its Hits it pulls itself in two,
+//                                                  unless fire stops it; server/slimes.js)
+//   acid: yes                                     (optional; its blows may mark your armour, only the look)
 //   mastercrafted: sure                           (optional; it always drops a mastercrafted item
 //                                                  of its tier, the lighthouse's bosses)
 //   description:
@@ -427,7 +430,7 @@ function parseArea(text, file) {
     }
     if (field === 'monster') {
       if (!ID_RE.test(value)) return err(n, `Monster id "${value}" must be lower-case letters, numbers and hyphens.`);
-      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, move: null, warns: null, lands: null, missed: null, together: null, shuts: null, hoard: null, gives: [], prizes: null, dies: null, rival: null, lair: null, fits: null, bars: null, sureMastercrafted: false, keywords: [], description: [] };
+      monster = { id: value, line: n, name: null, level: null, hits: null, kind: 'ordinary', flags: [], spawns: [], loot: [], weak: [], resists: [], attacks: 'natural', poison: null, burns: false, paralyses: false, slows: false, xpUpTo: null, patrol: null, arrives: null, leaves: null, greets: null, joins: null, wails: null, breathes: null, move: null, warns: null, lands: null, missed: null, together: null, shuts: null, hoard: null, gives: [], prizes: null, dies: null, rival: null, lair: null, fits: null, bars: null, splits: 0, acid: false, sureMastercrafted: false, keywords: [], description: [] };
       monsters.push(monster);
       room = null;
       item = null;
@@ -586,6 +589,16 @@ function parseArea(text, file) {
           else monster.prizes = { chance: Number(pr[1]), items: itemsForClasses('prizes', pr[2], n), line: n };
           break;
         }
+        case 'splits': {
+          const times = { once: 1, twice: 2 }[value];
+          if (!times) err(n, 'Splits must be "once" or "twice".');
+          else monster.splits = times;
+          break;
+        }
+        case 'acid':
+          if (value !== 'yes' && value !== 'no') err(n, 'Acid must be "yes" or "no".');
+          else monster.acid = value === 'yes';
+          break;
         case 'mastercrafted':
           if (value !== 'sure') err(n, 'Write "mastercrafted: sure" (it always drops a mastercrafted item of its tier).');
           else monster.sureMastercrafted = true;
@@ -1100,7 +1113,7 @@ function buildWorld(files, startRoom) {
         id, area: p.area.id, name: m.name, level: m.level, hits: m.hits, kind: m.kind, flags: m.flags, loot, weak: m.weak, resists: m.resists, attacks: m.attacks, poison: m.poison, burns: m.burns, paralyses: m.paralyses, slows: m.slows, xpUpTo: m.xpUpTo,
         patrol: null, // resolved below: { rooms, every }
         lair: null, fits: null, bars: null, // resolved below: a room id; { hits, damage, levels, kinds }
-        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, move: null, shuts: m.shuts, hoard: m.hoard, gives, prizes, dies: m.dies, sureMastercrafted: m.sureMastercrafted,
+        arrives: m.arrives, leaves: m.leaves, greets: m.greets, joins: m.joins, wails: m.wails, breathes: m.breathes, move: null, shuts: m.shuts, hoard: m.hoard, gives, prizes, dies: m.dies, sureMastercrafted: m.sureMastercrafted, splits: m.splits, acid: m.acid,
         keywords: keywordsFor(m),
         description: m.description.join('\n').replace(/([^\n])\n(?=[^\n])/g, '$1 '),
       };

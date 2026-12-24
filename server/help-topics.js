@@ -334,6 +334,21 @@ module.exports = [
     ],
   },
   {
+    id: 'slimes',
+    title: 'Slimes',
+    words: ['slimes', 'slime', 'acid', 'pitted', 'clean', 'split'],
+    text: [
+      'Slimes from the sea sometimes get into the lighthouse on the Fallen Coast.',
+      [
+        '**Splitting:** the bigger kinds pull themselves in two when they\'re down to half their Hits. Each piece hits a little less hard than the whole one did, but there are two of them. The biggest can split twice. If you run and nobody else is fighting them, the pieces run back together.',
+        '**Fire:** a slime that\'s burning, or has just been hurt by fire, can\'t split. Most slimes also take double damage from fire. Firebolt, Kindle, Forgefire and fire weapons all count.',
+        '**Acid:** now and then a slime\'s blow leaves a piece of your armor or your shield slime-pitted. It only changes the look: it protects you as well as before, and sells for the same.',
+        'Ondra Broznez cleans it off, at the smithy on Harbour Road, for 2 silver moons a piece: "clean all", or "clean" and the name of the thing.',
+      ],
+      'All the pieces of a slime count as one kill, and the last one leaves what there is to take.',
+    ],
+  },
+  {
     id: 'dungeons',
     title: 'Dungeons',
     words: ['dungeon', 'party', 'fort', 'sewer', 'smugglers'],

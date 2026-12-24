@@ -56,7 +56,7 @@ class Inventory {
     if (!t) return 'a strange, broken thing';
     const q = I.qualityWord(t.quality);
     const count = t.kind === 'ammo' ? ` (${item.n || 0} shots)` : '';
-    return `${t.name}${q ? ` (${q})` : ''}${count}`;
+    return `${t.name}${q ? ` (${q})` : ''}${item.pit ? ' (slime-pitted)' : ''}${count}`;
   }
 
   // ---------- A character's things ----------
