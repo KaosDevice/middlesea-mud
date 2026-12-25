@@ -54,6 +54,8 @@ test('from Halka to the ice and home again, by talking and reading', () => {
   w.ch.room = RIDGE;
   assert.match(w.say('look'), /Arvo Far-Spear is here[\s\S]*trying to mend a boot/);
   assert.match(w.say('talk arvo'), /If you're from my brother[\s\S]*They took me in/);
+  assert.match(w.say('talk arvo'), /say you didn't find me/);
+  assert.match(w.say('ask 4'), /I can't get past her/);
   assert.match(w.say('talk arvo'), /by the signpost/);
   w.ch.room = SHORE;
   assert.match(w.say('read signpost'), /can't read Common[\s\S]*anything to eat at that camp/);
@@ -69,21 +71,21 @@ test('from Halka to the ice and home again, by talking and reading', () => {
 });
 
 test('every way through the two scenes works', () => {
-  for (const [room, step, ways] of [[RIDGE, 1, ['sneak', 'pray', 'read marks', 'say hello', 'talk arvo']], [SHORE, 2, ['sneak', 'pray', 'read signpost']]]) {
+  for (const [room, step, ways] of [[RIDGE, 1, ['sneak', 'pray', 'read marks', 'say hello', 'talk arvo']], [SHORE, 3, ['sneak', 'pray', 'read signpost']]]) {
     for (const way of ways) {
       const w = world({ at: room, step });
       w.say(way);
       assert.equal(w.ch.quests.active['washed-hands'].step, step + 1, way);
     }
   }
-  const w = world({ at: SHORE, step: 2 });
+  const w = world({ at: SHORE, step: 3 });
   w.game.combat.gmKill(w.player, [...w.game.combat.monsters].find((m) => m.template === 'northern-sea/red-tracker'));
-  assert.equal(w.ch.quests.active['washed-hands'].step, 3);
+  assert.equal(w.ch.quests.active['washed-hands'].step, 4);
 });
 
 test('Arvo is only at the ridge while you need him there', () => {
   const here = (step) => world({ at: RIDGE, step }).say('look').includes('Arvo');
-  assert.deepEqual([null, 0, 1, 2, 3, 4].map(here), [false, false, true, true, false, false]);
+  assert.deepEqual([null, 0, 1, 2, 3, 4, 5].map(here), [false, false, true, true, true, false, false]);
 });
 
 test('where Arvo lives: either answer, once, with no points, and it shows', () => {

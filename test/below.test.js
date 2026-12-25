@@ -192,7 +192,7 @@ test('both dailies, played through', () => {
 // Each story step, every way. "kills" is how many the fight takes.
 const WAYS = [
   ['the-shut-door', 0, 'scratched-door', 'read scratches', /a palm with four claws/, /like somebody holding an arm/, /two clawed feet, walking/, 1],
-  ['the-shut-door', 1, 'hall-of-hands', 'read price list', /They unchain her and give her to you/, /She holds out her wrist/, /every glove on the wall makes a fist/, 2],
+  ['the-shut-door', 2, 'hall-of-hands', 'read price list', /They unchain her and give her to you/, /She holds out her wrist/, /every glove on the wall makes a fist/, 2],
   ['what-they-dig', 0, 'teaching-room', 'read slate', /There are five pictures/, /back bench/, /goes on wiping/, 1],
   ['what-they-dig', 1, 'robing-room', 'read roll', /It has never seen us\./, /there.s air coming through/, /half a word ahead/, 1],
   ['what-they-dig', 2, 'dig', 'read label', /Wet\. Do not use\./, /The picks never miss a stroke/, /go home, in step/, 2],
@@ -227,7 +227,7 @@ test('handing in The Shut Door: the ring, Issa, the wedge and the empty hook', (
   assert.ok(!/Issa is here/.test(w.say('look')));
   assert.match(w.say('look issa'), /You don't see/);
   assert.match(w.see(B('open-door')), /It swings a little/);
-  w.ch.quests = { active: { 'the-shut-door': { step: 2, n: 0 } }, done: {} };
+  w.ch.quests = { active: { 'the-shut-door': { step: 3, n: 0 } }, done: {} };
   assert.match(w.say('talk tessik'), /wake me if you see me nodding[\s\S]*You are paid 29 gold towers\.\nYou receive the warden's ring \(rare\)\.[\s\S]*You gain 16800 experience\./);
   assert.match(w.say('look'), /Issa is here, in the other chair/);
   assert.match(w.say('look issa'), /A lizard woman/);

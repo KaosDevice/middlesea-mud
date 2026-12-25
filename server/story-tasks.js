@@ -7,9 +7,11 @@
 //     parts: [{ verbs, things, text, early, pray, spell, bash }]. "early" is
 //       said when it's tried too soon. pray: praying does it too. spell: a
 //       skill's id that does it when aimed at it, with "cast" said. bash: what a warrior
-//       reads who bashes it instead.
+//       reads who bashes it instead. wrong: [{ things, text }]: other things
+//       the same verb can be aimed at, with an answer each; "which" is said
+//       when it's aimed at nothing (the plates on the great wheel).
 //     notes: { read: [words], shows, text }. ask: { person, text }: somebody
-//       here who can tell you how.
+//       here who can tell you how (or several: person: [ids]).
 //   { type: 'trail', room, signs, lost, lostText }: follow signs to a room.
 //     signs: { room id: line }. lost: rooms that say lostText. Reaching
 //       "room" by any way ends it.
@@ -91,7 +93,9 @@ class StoryTasks {
   // A step has just begun: if it's here, say what there is to do.
   begin(player, step) {
     const ch = player.character;
-    if (HERE.includes(step.type) && step.room === ch.room) player.send(this.describeRoom(player).join('\n'));
+    if (!HERE.includes(step.type) || step.room !== ch.room) return;
+    const lines = this.describeRoom(player);
+    if (lines.length) player.send(lines.join('\n'));
   }
 
   journal(step, a) {
@@ -109,6 +113,15 @@ class StoryTasks {
       if (verb === 'read' && step.notes && has(step.notes.read, rest)) {
         if (!this.game.canSee(player)) return false; // the game says so
         player.send(step.notes.text);
+        return true;
+      }
+      const pick = step.parts.findIndex((p) => p.wrong && p.verbs.includes(verb));
+      if (pick >= 0 && !has(step.parts[pick].things, rest)) {
+        const p = step.parts[pick];
+        const other = p.wrong.find((x) => has(x.things, rest));
+        if (this.game.combat.inFight(player)) player.send('Not in the middle of a fight!');
+        else if (pick < (w.a.n || 0)) player.send('You\'ve already done that.');
+        else player.send(other ? other.text : p.which);
         return true;
       }
       const i = step.parts.findIndex((p) => (p.verbs.includes(verb) && (!rest || has(p.things, rest)))
@@ -161,12 +174,14 @@ class StoryTasks {
   talk(player, word) {
     const ch = player.character;
     const w = String(word || '').trim().toLowerCase();
-    if (!w) return false;
     for (const { step } of this.here(ch, 'work')) {
-      if (step.ask && this.quests.findPerson(ch.room, w, ch) === step.ask.person) { player.send(step.ask.text); return true; }
+      if (w && step.ask && [].concat(step.ask.person).includes(this.quests.findPerson(ch.room, w, ch))) { player.send(step.ask.text); return true; }
     }
     for (const { id, step, a } of this.here(ch, 'persuade')) {
-      const pid = Object.keys(step.people).find((x) => step.people[x].words.includes(w));
+      // "talk" on its own will do when there's only one of them.
+      const ids = Object.keys(step.people);
+      const pid = w ? ids.find((x) => step.people[x].words.includes(w)) || (w.length >= 3 && ids.find((x) => step.people[x].words.some((k) => k.startsWith(w))))
+        : ids.length === 1 && ids[0];
       if (!pid) continue;
       if (this.game.combat.inFight(player)) { player.send('Not in the middle of a fight!'); return true; }
       const p = step.people[pid];
@@ -210,9 +225,10 @@ function problems(s, { rooms, people }) {
     if (!s.hints || s.hints.length !== s.parts.length) out.push('work needs a hint for each part.');
     s.parts.forEach((p, i) => {
       if (!p.text || !(p.verbs || []).length || !(p.things || []).length || (i > 0 && !p.early)) out.push(`part ${i + 1} needs verbs, things, text and (after the first) "early".`);
+      if (p.wrong && !(p.which && p.wrong.every((x) => (x.things || []).length && x.text))) out.push(`part ${i + 1}: wrong choices need things and text, and a "which".`);
       if (p.spell && !(SKILLS[p.spell] && p.cast)) out.push(`part ${i + 1}: a spell needs a skill's id and "cast".`);
     });
-    if (s.ask && !people[s.ask.person]) out.push(`no person "${s.ask.person}".`);
+    for (const id of s.ask ? [].concat(s.ask.person) : []) if (!people[id]) out.push(`no person "${id}".`);
   } else if (s.type === 'trail') {
     for (const id of [...Object.keys(s.signs || {}), ...(s.lost || [])]) if (!rooms[id]) out.push(`no room "${id}".`);
     if (!Object.keys(s.signs || {}).length || !s.lost || !s.lostText) out.push('a trail needs signs, lost and lostText.');

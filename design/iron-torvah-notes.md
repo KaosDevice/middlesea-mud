@@ -3787,3 +3787,16 @@ it's over. Settled by the user before that:
   ways. The journal keeps the last one. Reaching the hall by any road will do.
 - **Talk them round:** The Good Tent (42) and A Place at the Table (97). You choose what to say.
 - Foes, odds, experience and rewards are the same, and so are the three fingerprints.
+
+### 7.48 Six more stories with the new tasks (24 December 2026), built
+
+- The user picked "More varied story tasks", then "Build all six". Every line of text is in
+  `design/story-tasks-2-draft.md`.
+- **Work it out:** The Short Count (36), where you set the charge, and The Long Song (59), where
+  you turn the great wheel to the word for "sleep" and get rid of its pin.
+- **Follow a trail:** The Shut Door (66), after Issa's footprints.
+- **Talk them round:** Washed Hands (48), Half the Water (72) and The Smith's Hammer (82).
+- Eleven stories have the new tasks now. The other 20 with tasks keep the old four ways on
+  purpose, so that the new ones stay a surprise. What the Carter Said and The Burnt Camp were
+  looked at as trails, and their routes have almost no choices.
+- Foes, odds, experience and rewards are the same, and so are the three fingerprints.

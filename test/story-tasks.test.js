@@ -1,6 +1,6 @@
 // The newer kinds of story step: working something out in order, following
-// a trail, and talking somebody round (design/story-tasks-draft.md, approved
-// 24 December 2026).
+// a trail, and talking somebody round (design/story-tasks-draft.md and
+// story-tasks-2-draft.md, 24 December 2026).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -274,6 +274,123 @@ test('not in the middle of a fight', () => {
   p.game.quests.tasks.command(p.player, 'prime', 'pump');
   assert.equal(p.saved().n, 0);
   p.player.fight = null;
+});
+
+// ---------- The second six (design/story-tasks-2-draft.md) ----------
+
+test('the kegs: in order, with the card and the boys to help, and a mage may light it', () => {
+  const right = ['stack kegs', 'move cart', 'lay fuse', 'light fuse'];
+  const sorry = { 'move cart': /I'm using that/, 'lay fuse': /The cart's in the way/, 'light fuse': /behind his back/ };
+  for (let n = 0; n < 4; n++) {
+    const w = world('short-count', 3);
+    for (const c of right.slice(0, n)) w.say(c);
+    for (const c of right.slice(n + 1)) assert.match(w.say(c), sorry[c], `${c} after ${n}`);
+    for (const c of right.slice(0, n)) assert.match(w.say(c), /already done that/);
+    assert.equal(w.saved().n, n);
+    const out = right.slice(n).map((c) => w.say(c)).join('\n');
+    assert.match(out, /takes you by the collar[\s\S]*Go back to Taras/);
+    assert.equal(w.at(), 4);
+  }
+  const w = world('short-count', 3, { className: 'mage', skills: ['firebolt'] });
+  for (const c of ['talk stevko', 'talk jasko']) assert.match(w.say(c), /There's a card that goes with them/);
+  assert.match(w.say('read card'), /Stack low[\s\S]*Clear the floor/);
+  assert.match(w.say('look'), /cast firebolt fuse/);
+  assert.match(w.say('cast firebolt fuse'), /behind his back/);
+  for (const c of right.slice(0, 3)) w.say(c);
+  assert.match(w.say('cast firebolt fuse'), /a very small firebolt[\s\S]*The roof comes down/);
+  const h = world('short-count', 3, { human: true });
+  assert.match(h.say('read card'), /too dark to read/);
+});
+
+test('the great wheel: each plate has its answer, then the pin', () => {
+  const w = world('the-long-song', 3);
+  assert.match(w.say('look'), /GRUZH is at the top/);
+  for (const [c, want] of [['turn wheel', /which plate/], ['turn', /which plate/], ['turn vashk', /lifts their head/], ['turn wheel to zhargh', /keep walking/],
+    ['turn dhulm', /So do you/], ['turn gruzh', /there already/], ['pull pin', /all that turning/], ['drop pin', /still in the wheel/]]) {
+    assert.match(w.say(c), want, c);
+    assert.equal(w.saved().n, 0, c);
+  }
+  assert.match(w.say('turn the wheel to ghom'), /comes round to the last plate/);
+  assert.match(w.say('turn vashk'), /already done that/);
+  assert.match(w.say('drop pin'), /still in the wheel/);
+  assert.match(w.say('pull pin'), /Grusha's charge/);
+  assert.match(w.say('drop pin'), /stop waiting[\s\S]*The song drops to a hum[\s\S]*Go back to Grusha/);
+  assert.match(world('the-long-song', 3).say('turn wheel to sleep'), /last plate/);
+  assert.match(world('the-long-song', 3).say('drop'), /still in the wheel/);
+});
+
+test('everybody learns the word for sleep in the choir room', () => {
+  for (const c of ['sneak', 'pray', 'read music']) assert.match(world('the-long-song', 0).say(c), /One of them is GHOM, "sleep"/);
+});
+
+test('Issa\'s tracks: round the Root, or through it', () => {
+  const B = (id) => `below/${id}`;
+  const w = world('the-shut-door', 0);
+  assert.match(w.say('read scratches'), /\(The Shut Door: Follow Issa's tracks north/);
+  assert.match(w.say('east'), /The Cold Kitchens[\s\S]*no clawed footprints here/);
+  w.say('west');
+  assert.match(w.say('north'), /well away from the west door/);
+  assert.match(w.say('east'), /The Lost Camp[\s\S]*no clawed footprints here/);
+  w.say('west');
+  assert.match(w.say('north'), /turn west between the shelves/);
+  assert.match(w.say('east'), /no clawed footprints here/);
+  w.say('west');
+  assert.match(w.say('west'), /four long scratches/);
+  assert.match(w.say('down'), /slid a long way north/);
+  assert.match(w.say('journal'), /at the Drain's Foot/);
+  assert.match(w.say('east'), /no clawed footprints here/);
+  w.say('west');
+  assert.match(w.say('north'), /Hall of Hands[\s\S]*Find Issa/);
+  assert.equal(w.at(), 2);
+  const r = world('the-shut-door', 1);
+  r.ch.room = B('shed-gallery');
+  assert.match(r.say('west'), /The Root[\s\S]*no clawed footprints here/);
+  assert.match(r.say('north'), /four long scratches/, 'the Root meets the tracks again');
+  r.ch.room = B('quiet-street');
+  r.say('west');
+  assert.equal(r.at(), 2);
+});
+
+test('Arvo, Orvar and Hanjo: only the right thing moves them, and "talk" alone will do', () => {
+  for (const [quest, step, right, greet, end] of [
+    ['washed-hands', 2, 4, /You can say you didn't find me/, /He can't think that/],
+    ['half-the-water', 1, 3, /sent you about the water/, /Me\?"[\s\S]*That's half[\s\S]*Go back to Signe/],
+    ['the-smiths-hammer', 1, 3, /Any luck\?/, /down the well[\s\S]*Go back to Sumi/],
+  ]) {
+    const w = world(quest, step, { level: 90 });
+    const name = Object.keys(S.quests[quest].steps[step].people)[0];
+    for (const c of ['talk', `talk ${name}`, `talk ${name.slice(0, 3)}`]) assert.match(w.say(c), greet, c);
+    for (const n of [1, 2, 3, 4].filter((x) => x !== right)) {
+      assert.match(w.say(`ask ${n}`), /says (Arvo|Orvar|Hanjo)/);
+      assert.equal(w.at(), step);
+    }
+    assert.match(w.say(`ask ${right}`), end);
+    assert.equal(w.at(), step + 1);
+  }
+});
+
+test('finding Arvo leads straight to talking, with no empty line', () => {
+  const w = world('washed-hands', 1);
+  w.say('pray');
+  assert.ok(!w.seen.includes(''), 'nothing blank is sent');
+  assert.match(w.seen.join('\n'), /They were looking for me\."\n\(Washed Hands: Talk Arvo into going home/);
+});
+
+test('nothing that attacks on sight does so while you work at the kegs, the wheel or Hanjo', () => {
+  for (const [quest, step] of [['short-count', 3], ['the-long-song', 3], ['the-smiths-hammer', 1], ['half-the-water', 1], ['washed-hands', 2]]) {
+    const w = world(quest, step, { empty: false, level: 40 });
+    const { room } = w.ch;
+    w.ch.room = 'west-square/west-square';
+    w.game.moveTo(w.player, null, 'x', room, 'y');
+    for (let i = 0; i < 5; i++) w.game.combat.tick(1);
+    assert.equal(Boolean(w.game.combat.inFight(w.player)), false, quest);
+  }
+});
+
+test('the rewards of the second six have not changed', () => {
+  const r = (id) => [S.quests[id].reward.coins, S.quests[id].reward.xp];
+  assert.deepEqual(['short-count', 'washed-hands', 'the-long-song', 'the-shut-door', 'half-the-water', 'the-smiths-hammer'].map(r),
+    [[1800, 8300], [2200, 12200], [2600, 15000], [2900, 16800], [1600, 9200], [1800, 10450]]);
 });
 
 test('the rewards of the five stories have not changed', () => {

@@ -1064,3 +1064,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `advance`, `onEnter`, `journal` and `validate`; `game.js` offers it each command after the
   directions, and `ask` first; `skills.use` offers it a spell with a target. `gone` on an older
   `task` step makes its foe leave (`goesAway` in `combat.js`). Tests in `test/story-tasks.test.js`.
+- **Six more stories with the new tasks (24 December 2026)** (`design/story-tasks-2-draft.md`,
+  notes 7.48): the words are in `quest-script.js`. A part of a `work` step can have `wrong`
+  choices and a `which` (the great wheel), and `ask.person` can be a list. Tests are in
+  `test/story-tasks.test.js`.

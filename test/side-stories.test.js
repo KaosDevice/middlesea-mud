@@ -280,7 +280,8 @@ test('Half the Water, played through', () => {
   assert.match(w.say('accept'), /I knew whose it was/);
   assert.match(w.say('west'), /The New Pond[\s\S]*Orvar is here, sitting on his doorstep[\s\S]*A mountain beaver as big as an ox is sitting on top/);
   assert.match(w.say('read board'), /MY WATER\. ORVAR\.[\s\S]*Orvar has seen you/);
-  assert.match(w.say('talk orvar'), /That's half[\s\S]*Go back to Signe Stone-Weeder/);
+  assert.match(w.say('talk orvar'), /She's sent you about the water/);
+  assert.match(w.say('ask 3'), /That's half[\s\S]*Go back to Signe Stone-Weeder/);
   w.say('east');
   assert.match(w.say('talk signe'), /It was a very good goat[\s\S]*You are paid 16 gold towers\.\nYou receive Signe's mitten \(rare\)\.[\s\S]*You gain 9200 experience\./);
   assert.match(w.say('look'), /coming up green[\s\S]*weeding along the edge of the water/);
@@ -378,7 +379,8 @@ test('The Smith\'s Hammer, played through, with the village\'s beastmen about', 
   assert.ok(w.combat.monstersIn(E('burnt-village')).some((m) => m.flags.includes('aggressive')), 'reavers in the village');
   assert.match(w.say('south'), /Hanjo is here, sweeping somebody's front step/);
   assert.equal(w.combat.inFight(w.player), false, 'they hold off');
-  assert.match(w.say('talk hanjo'), /They're down the well[\s\S]*done\. Go back to Sumi Rell/);
+  assert.match(w.say('talk hanjo'), /Any luck\?/);
+  assert.match(w.say('ask 3'), /They're down the well[\s\S]*done\. Go back to Sumi Rell/);
   assert.equal(w.combat.inFight(w.player), false);
   assert.doesNotMatch(w.say('look'), /Hanjo/);
   for (const d of ['north', 'west', 'west']) w.say(d);

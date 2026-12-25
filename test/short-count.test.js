@@ -71,8 +71,10 @@ test('from Bogdan to the tunnel and back to Taras, by talking and reading', () =
   assert.match(w.say('talk jasko'), /just through there/);
   w.ch.room = RUN;
   assert.match(w.say('look'), /ram-headed digger is widening[\s\S]*ram-headed digger is here/i);
-  assert.match(w.say('read card'), /Stack low[\s\S]*Come on!/);
-  assert.match(w.say('west'), /pulls you out of the hole[\s\S]*The roof comes down behind you[\s\S]*Go back to Taras Icebreak/);
+  assert.match(w.say('read card'), /goes home without his basket[\s\S]*Come and look at this/);
+  assert.match(w.say('west'), /as high as Jasko can reach/);
+  for (const c of ['stack kegs', 'move cart', 'lay fuse']) w.say(c);
+  assert.match(w.say('light fuse'), /takes you by the collar[\s\S]*The roof comes down behind you[\s\S]*Go back to Taras Icebreak/);
   assert.equal(w.ch.room, TUNNEL);
   assert.ok(!w.say('look').includes('Stevko'), 'they\'ve gone home');
   w.ch.room = SHOP;

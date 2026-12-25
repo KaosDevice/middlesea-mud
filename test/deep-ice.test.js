@@ -180,7 +180,7 @@ const WAYS = [
   ['the-walkers', 2, 'hall-of-collars', 'read fitting list', /Every collar in the hall falls open/, /They see the collars\. They run\./, /The child starts to cry/],
   ['the-long-song', 0, 'choir-room', 'read music', /It's a list of orders/, /when she breathes in/, /turns your whisper into a shout/],
   ['the-long-song', 1, 'map-room', 'read map', /It's Iron Torvah\./, /the notebook out of his coat/, /Dhol bows to you/],
-  ['the-long-song', 2, 'engine-hall', 'read plates', /Wake, walk, kneel, work, sleep\./, /ride the great wheel/, /it's you who's moving/],
+  ['the-long-song', 2, 'engine-hall', 'read plates', /At the last one it lies down/, /ride the great wheel/, /goes away down the row/],
 ];
 for (const [quest, step, room, read, study, sneak, pray] of WAYS) {
   test(`${S.quests[quest].title}, ${room}: read, sneak, pray or fight`, () => {
@@ -190,7 +190,7 @@ for (const [quest, step, room, read, study, sneak, pray] of WAYS) {
       return w;
     };
     const s = S.quests[quest].steps[step];
-    const done = s.done.slice(1, 30);
+    const done = (s.done || S.quests[quest].steps[step + 1].hints[0]).slice(1, 30); // the wheel is still to do
     for (const [cmd, want] of [[read, study], ['sneak', sneak], ['pray', pray]]) {
       const out = at().say(cmd);
       assert.match(out, want, cmd);
@@ -199,7 +199,6 @@ for (const [quest, step, room, read, study, sneak, pray] of WAYS) {
     if (!s.fight) return assert.equal(room, 'walking-line', 'nothing to fight there');
     const out = at(false).killOne(s.fight.monster);
     assert.ok(out.includes(done), 'the fight finishes it too');
-    if (room === 'engine-hall') assert.match(out, /You set Grusha's charge under the great wheel/);
     return undefined;
   });
 }
@@ -222,7 +221,7 @@ test('handing in the stories pays the approved rewards, and the places and peopl
   assert.match(w.say("look runa's belt"), /sealskin rope/);
   assert.match(see('engine-hall'), /Wheels within wheels, turning\./);
   w.ch.room = DI('tally-house');
-  w.ch.quests.active['the-long-song'] = { step: 3, n: 0 };
+  w.ch.quests.active['the-long-song'] = { step: 4, n: 0 };
   assert.match(w.say('talk grusha'), /Not the eyebrows\.[\s\S]*You are paid 26 gold towers\.\nYou receive Grusha's goggles \(rare\)\.[\s\S]*You gain 15000 experience\./);
   assert.match(see('engine-hall'), /standing still/);
   assert.match(see('throat'), /Only a hum comes out of it now/);
