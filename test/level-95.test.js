@@ -1,4 +1,4 @@
-// Levels 90 to 100, half A (design/last-door-draft.md, approved 15 December
+// Levels 90 to 100, half A (design/archive/last-door-draft.md, approved 15 December
 // 2026): the cap, tiers 95 and 100, the level 95 skills, the Warden title,
 // and a monster's own Hits.
 const test = require('node:test');

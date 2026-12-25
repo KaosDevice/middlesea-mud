@@ -1,4 +1,4 @@
-// Bosses outside the dungeons fit the fight (design/boss-odds-draft.md; the
+// Bosses outside the dungeons fit the fight (design/archive/boss-odds-draft.md; the
 // user's picks, 23 December 2026): "fits:" with no "lair:" makes one as strong
 // as the number of players in the fight.
 const test = require('node:test');

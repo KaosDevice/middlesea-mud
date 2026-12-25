@@ -1,5 +1,5 @@
 // Patrols on the Fallen Coast's cliff top (approved 3 December 2026,
-// design/cliff-patrols-draft.md; notes 6.5): the "patrol:" monster line and
+// design/archive/cliff-patrols-draft.md; notes 6.5): the "patrol:" monster line and
 // server/patrol.js. Three scaled scouts (a war band, level 8 each) start at
 // the Gully Edge going west; a tough level-15 sea roc starts on the
 // Lighthouse Headland going east; each moves one room every 15 minutes.

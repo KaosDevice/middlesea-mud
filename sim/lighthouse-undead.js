@@ -1,5 +1,5 @@
 // The lighthouse, adventure 3: the undead (draft, 4 December 2026;
-// design/lighthouse-undead-draft.md). Measures it before anything is built.
+// design/archive/lighthouse-undead-draft.md). Measures it before anything is built.
 // Read-only; changes no game numbers.
 // Usage: node sim/lighthouse-undead.js [fightsPerCell] [seed] [--holy=N] [--every=N]
 //

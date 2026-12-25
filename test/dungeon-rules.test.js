@@ -1,4 +1,4 @@
-// The shared dungeon rules (design/hill-fort-draft.md, section 4, approved 22
+// The shared dungeon rules (design/archive/hill-fort-draft.md, section 4, approved 22
 // December 2026; server/dungeon.js), on a small made-up dungeon: who goes in,
 // monsters that fit the number of players, the reset, idling, the hour
 // between visits, death, and what a boss pays.

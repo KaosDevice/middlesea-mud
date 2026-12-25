@@ -1,6 +1,6 @@
 // Talking to people elsewhere (tell, reply, group talk, chat), ignoring
 // somebody, groups of players, and following one of your group
-// (design/groups-draft.md, approved 23 December 2026).
+// (design/archive/groups-draft.md, approved 23 December 2026).
 //
 // Groups live in memory only: a restart ends them. A group changes who
 // "enter" takes into a dungeon or the lighthouse, and nothing about

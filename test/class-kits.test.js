@@ -1,5 +1,5 @@
 // Class kits from trainers (approved 27 November 2026,
-// design/class-kits-draft.md): joining puts a level-5 weapon, a full
+// design/archive/class-kits-draft.md): joining puts a level-5 weapon, a full
 // level-5 armour set of the class's weight and the class's shield on you;
 // old gear goes in your pack or stays with the trainer; characters who
 // joined before kits existed collect theirs by talking to their trainer;

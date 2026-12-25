@@ -1,4 +1,4 @@
-// Levels 80 to 90, half A (design/border-draft.md, approved 15 December
+// Levels 80 to 90, half A (design/archive/border-draft.md, approved 15 December
 // 2026): the cap, tiers 85 and 90, the level 85 skills, and rivals.
 const test = require('node:test');
 const assert = require('node:assert/strict');

@@ -1,4 +1,4 @@
-// Poison, half A (draft, design/poison-draft.md; the user's "Yes, measure
+// Poison, half A (draft, design/archive/poison-draft.md; the user's "Yes, measure
 // it", 29 November 2026): venom on the tundra spider and the web-mother
 // (both level 8). Measures how much tougher venom makes them, and how often
 // venom left over after a fight you won would kill you if you carried no

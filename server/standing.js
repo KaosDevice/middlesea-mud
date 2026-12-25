@@ -1,6 +1,6 @@
 // Standing: what the city, the camps and the free giants think of you.
 // Approved by the user on 23 December 2026 ("Build it";
-// design/factions-draft.md). Each group has a number that only goes up:
+// design/archive/factions-draft.md). Each group has a number that only goes up:
 // 10 for each of its stories you finish (5 for a short side story, the
 // user's pick), 10 for a choice in its favor, 5 the first time you beat an enemy of its, and 1 for each patrol. It
 // changes greetings, city prices and Brannoc's, and a friend gets one gift.
@@ -103,7 +103,7 @@ const CHOICES = {
       },
     ],
   },
-  // The Short Count (design/short-count-draft.md): what goes in Taras's book.
+  // The Short Count (design/archive/short-count-draft.md): what goes in Taras's book.
   // Neither is the right answer, so neither gives points.
   'the-book': {
     person: 'taras',
@@ -124,7 +124,7 @@ const CHOICES = {
       },
     ],
   },
-  // Overdue (design/airship-draft.md): what Petr tells the agent. No points.
+  // Overdue (design/archive/airship-draft.md): what Petr tells the agent. No points.
   'the-agent': {
     person: 'petr',
     quest: 'overdue',
@@ -144,7 +144,7 @@ const CHOICES = {
       },
     ],
   },
-  // Washed Hands (design/washed-hands-draft.md): where Arvo lives. No points.
+  // Washed Hands (design/archive/washed-hands-draft.md): where Arvo lives. No points.
   'arvos-place': {
     person: 'toruk',
     quest: 'washed-hands',
@@ -164,7 +164,7 @@ const CHOICES = {
       },
     ],
   },
-  // The Big Pot (design/big-pot-draft.md): what happens to it. No points.
+  // The Big Pot (design/archive/big-pot-draft.md): what happens to it. No points.
   'grithas-pot': {
     person: 'gritha',
     quest: 'big-pot',

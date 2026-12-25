@@ -1,5 +1,5 @@
 // Sharing a kill between the players who hurt the monster
-// (design/sharing-draft.md, section 4; approved 15 December 2026).
+// (design/archive/sharing-draft.md, section 4; approved 15 December 2026).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

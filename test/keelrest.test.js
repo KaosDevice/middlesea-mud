@@ -1,5 +1,5 @@
 // Keelrest, the whalers' island (levels 25 to 30), and Overdue, the story of
-// the late airship (design/airship-draft.md, approved 24 December 2026).
+// the late airship (design/archive/airship-draft.md, approved 24 December 2026).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

@@ -1,5 +1,5 @@
 // The Big Pot, the first quest for friends of the free giants (approved by
-// the user on 23 December 2026, "Build it"; design/big-pot-draft.md).
+// the user on 23 December 2026, "Build it"; design/archive/big-pot-draft.md).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

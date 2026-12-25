@@ -1,5 +1,5 @@
 // The mage fix (approved by the user on 28 November 2026,
-// design/mage-fix-draft.md): Mage Armour lasts 50 rounds (5 minutes) and
+// design/archive/mage-fix-draft.md): Mage Armour lasts 50 rounds (5 minutes) and
 // makes monsters 10% less likely to hit you; mage spells do a quarter
 // more damage; Thunderclap twice that again. Scripted dice, as in
 // step7d.test.js.
@@ -164,13 +164,13 @@ test('Smite (a priest\'s spell) is unchanged', () => {
 test('the spell list and "help skills" tell the new numbers', () => {
   assert.match(SKILLS['mage-armour'].effect, /10% less likely to hit you, for 50 rounds \(5 minutes\)/);
   assert.match(SKILLS.firebolt.effect, /a tenth more on top/);
-  assert.match(SKILLS['frost-grip'].effect, /^2-6 frost damage/); // "frost": design/burning-draft.md
+  assert.match(SKILLS['frost-grip'].effect, /^2-6 frost damage/); // "frost": design/archive/burning-draft.md
   assert.match(SKILLS.thunderclap.effect, /^4-13 damage to every foe/);
   const h = hero('mage');
   assert.match(h.say('help skills'), /Mage Armour lasts 5 minutes, so keep it up while you explore\./);
 });
 
-// Blink is an escape (the class balance, design/mage-balance-draft.md,
+// Blink is an escape (the class balance, design/archive/mage-balance-draft.md,
 // approved 30 November 2026): it flees at once, at the chance for having
 // nothing in melee. A failed Blink costs the Power and the round, but not
 // the next round as a failed flee does.

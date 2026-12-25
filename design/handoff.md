@@ -13,167 +13,32 @@ packages.
 
 ## Where we are right now
 
-- **What's next (23 December 2026).** Claude suggested five improvements. Three are built
-  and pushed, and the fourth, high-level balance, is built (item 1): test characters with the daily saves copy, boss moves (after lowering all the
-  bosses' Hits), and the login and scrolling fixes. The user hasn't picked between these:
-  1. **High-level balance.** Built with the user's picks (`design/high-level-draft.md`,
-     notes 7.34). Kethis was lowered to match for five or more players. Still weak: holy warriors at 90. Still
-     strong: priests, and mages from 95.
-  2. **More to do past level 40:** six short side stories with an unusual item at the end.
-     Drafted, with all questions answered (`design/side-stories-draft.md`, section 12; notes
-     7.35). All six are built: The Good Tent (42), The Trial Run (52), The Good Plates (62),
-     Half the Water (72), The Smith's Hammer (82) and What the Carter Said (92). The user
-     hasn't said yet how they play. The lighthouse's cultists, with
-     somebody to walk home, are built too (`design/lighthouse-cultists-draft.md`, section 9).
-     Its slimes, the fourth and last
-     adventure, are built as well (`design/lighthouse-slimes-draft.md`, section 9).
-     **More of the docks** (`design/docks-draft.md`, section 10; notes 7.36) is built too, for
-     levels 8 to 12. The user picked it over the hidden city, which is still open.
-     **The Prefect's Park,** a dungeon for levels 35 to 40, is built
-     (`design/park-draft.md`, section 9; notes 7.37). Weak there: a holy warrior or a mage
-     alone, and groups with a mage and no priest. Nothing else is drafted.
-  3. **The user plays the four boss moves** with test characters and says whether 8 seconds
-     and the warnings feel right. The other dungeon bosses' moves wait for that.
-  **Claude's review (24 December 2026, notes 7.38)** suggested five improvements and two
-  removals. The two removals and two improvements are built, the second being risk in the
-  quests' sneak, pray, read and talk (`design/quest-risk-draft.md`, notes 7.39). The
-  class balance at the top is built too (`design/top-balance-draft.md`, notes 7.40).
-  Kethis is easier for five players (58%, target 48), and stays so ("Leave five alone"). Priests
-  now count only half their gear's Spirit for Defence
-  (`design/priest-defence-draft.md`, notes 7.41). The eight
-  bosses of level 73 to 100 have strengths and weaknesses that suit different classes
-  (`design/boss-traits-draft.md`, notes 7.42). Uneven matchups are wanted: the user said equal
-  balance everywhere "would be boring and un-strategic". A mage's
-  Slow lasts 6 rounds on a boss that two or more people are fighting
-  (`design/boss-slow-draft.md`, notes 7.43). Teams with good mages still beat Kethis 93 to 98%
-  of the time from five players up, and she stays so ("Keep her Hits"). Not picked yet: playing
-  what's built. Movement keys (walking with the number pad) are dropped, so don't offer them again:
-  the user, 24 December, "it doesn't feel old school mud-accurate".
-  The keep without a priest turned out to be a bug in every group fight: yours didn't end when
-  a friend landed the killing blow, so once-a-fight skills stayed used. Fixed; four without a
-  priest now finish 82-86% of visits (`design/keep-no-priest-draft.md`, notes 7.44).
-  **Claude's second review (24 December 2026, notes 7.45)** suggested three improvements, two
-  removals and two additions. The two removals are built: walking no longer writes the save file
-  at every step, and the checks no longer waste time. The journal now says who near your
-  level has work (`design/journal-draft.md`, notes 7.46), and eleven stories have
-  new kinds of task (`design/story-tasks-draft.md` and `story-tasks-2-draft.md`, notes 7.47 and
-  7.48). The late airship has its story, on a new island for levels 25 to 30, Keelrest
-  (`design/airship-draft.md`, notes 7.49). Not picked: a private log of real fights, the hidden city
-  as a place to live, and stories of your deeds that spread and change.
-  A Drive backup was made and checked on 24 December, at commit `b3de8a7`.
-- **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
-  step, the near tundra (10-15), darkness with the old mines (15-25), the
-  tribe lands (20-30, with barter) and the beast wastes (30-40, with war
-  bands), all built. Each region started with questions saved to the
-  notes, a few multiple-choice questions, a draft document with
-  simulator results, the user's yes, then the build.
-- **Latest commit:** check `git log -1` (this file isn't updated for
-  every commit). The latest Drive backup is named by the one README in
-  the backup folder (see the routine below). Check `git status` at the
-  start of the next chat; if anything isn't committed or backed up, say
-  so before anything else.
-- **Step 10 (screens) is done:** the status bar (26 November), the map
-  (28 November, design/map-draft.md: a box beside the text and a "map"
-  command, rooms you've seen with light, one area and floor at a time)
-  and the GM screen (28 November, design/gm-screen-draft.md: /gm, watch,
-  broadcast, spawn/give/move, appeals).
-- **Rooms and areas, first part, is done** (28 November,
-  design/rooms-areas-draft.md): edit a room's name, description, exits
-  and settings, and make new rooms, from the GM screen. Still to come in
-  that module, when the user asks: new areas, monsters and items, and
-  shops, trainers and the rest of a room's fields.
-- **Latest (15 December 2026, notes 7.9):** `design/sharing-draft.md` is
-  approved and built: unique items, giving, shared kills, and healers
-  sharing in kills. Classes from 40 to 100
-  (`design/classes-to-100-draft.md`) are approved; Mend and Blessing on
-  friends are built. Levels 40 to 50 (`design/northern-sea-draft.md`,
-  notes 7.10) are approved, and both halves are built. **Levels 50 to 60
-  (`design/deep-ice-draft.md`, notes 7.11) are approved, with all five
-  recommendations, and both halves are built and pushed.** **Levels 60
-  to 70 (`design/below-draft.md`, notes 7.12) are approved, with all six
-  recommendations, and both halves are built.** **Levels 70 to 80 (`design/rampart-draft.md`, notes 7.13) are
-  approved, with all seven recommendations, and both halves are built (the cap is
-  80, notes 7.13).** **Levels 80 to 90 are
-  the Empire's border: `design/border-draft.md` (notes 7.14) is approved, with
-  all seven recommendations. Both halves are built (the cap is 90,
-  notes 7.14).**
-  **Levels 90 to 100 are behind the Last Door, the ending:
-  `design/last-door-draft.md` (notes 7.15) is approved, with all eight
-  recommendations. Both halves are built: the cap is 100, and the game can
-  be played from 1 to 100.**
-  **Dungeons (22 December 2026, notes 7.17):** the user asked for three, at
-  levels 25, 50 and 75, then a white dragon for level 100 characters, one at a
-  time. The first, the hill fort (`design/hill-fort-draft.md`), is built. So is
-  the second, the slave ship *Ruin* (`design/ruin-draft.md`). The third,
-  Shut-Gate Keep (`design/keep-draft.md`), is built too. The
-  white dragon and the North Pass (`design/dragon-draft.md`), for one to ten
-  players of level 100, are built as well. None of the four has been played by a
-  person. Kethis
-  and the three dungeons' bosses are tuned to the win rates the user agreed
-  (notes 7.17), and since 23 December so are the 22 bosses outside the dungeons,
-  which now get stronger as players join the fight (`design/boss-odds-draft.md`,
-  notes 7.20). The sewer dungeon, the smugglers' den for
-  levels 15 to 20 (`design/sewer-draft.md`), is built as well, and not yet played
-  by a person. So are groups, tells and chat (`design/groups-draft.md`, notes 7.21),
-  the fight panel (`design/fight-panel-draft.md`, notes 7.22),
-  and better dungeon loot (`design/dungeon-loot-draft.md`, notes 7.23).
-  All 36 bosses were then set for players in found gear, not plain gear
-  (`design/boss-gear-draft.md`, notes 7.24), and corrected in notes 7.31.
-  Rest speeds up past level 40, and the daily patrols there pay 5% of a level
-  (`design/leveling-draft.md`, notes 7.25). The city, the camps and the free giants
-  now remember what a player does for them (`design/factions-draft.md`,
-  `server/standing.js`, notes 7.26). The first quest for friends of the city, The
-  Short Count, is built (`design/short-count-draft.md`, notes 7.27), and so is the
-  first for friends of the camps, Washed Hands (`design/washed-hands-draft.md`,
-  notes 7.28). The free giants' first is The Big Pot (`design/big-pot-draft.md`,
-  notes 7.29).
-  **Ready-made test characters** (`design/test-characters-draft.md`, notes 7.30) are
-  built: a GM can make one of any class and level on the GM screen, so the regions,
-  dungeons and bosses can now be played by a person. The game also copies its saves
-  once a day.
-  **All 36 bosses have fewer Hits** (`design/boss-stats-draft.md`, notes 7.31): the
-  simulator had counted gear twice. Use its numbers, not `boss-gear-draft.md`'s.
-  **The four last dungeon bosses each have a move** you answer with "dodge" or "brace"
-  (`design/boss-moves-draft.md`, notes 7.32). Not yet played by the user; the other
-  bosses can have one once they have been.
-  **Wrong passwords now slow down, and the page stays put when you scroll back** (notes
-  7.33). Its last point lists what hosting for friends still needs.
-  **Before writing Black Keep people, demons, demon cults or beastmen, read
+- **The game can be played from level 1 to 100.** Every region and dungeon in the plan,
+  the stories, groups and the GM screen are built. The index below
+  lists each piece; `design/built.md` has the details and the notes have every decision.
+  Section 7 of the notes ends with the newest work.
+- **Latest work (24 December 2026):** Keelrest, an island for levels 25 to 30, and the
+  story of the late airship (notes 7.49). Then a clean-up: finished drafts moved to
+  `design/archive/`, and old experiments and finished history were removed. Anything
+  cut is in git at commit `bbde80b`.
+- **Nothing is half built.** Ideas suggested and not picked, so don't build them unasked:
+  the hidden city as a place to live, a private log of real fights, stories of your deeds
+  that spread and change, and moves for the other dungeon bosses (these wait for the user's
+  view of the first four: do 8 seconds and the warnings feel right?).
+- **Settled, so don't offer again:** movement keys (the user: "it doesn't feel old school
+  mud-accurate"); making every class equal everywhere (it "would be boring and
+  un-strategic"); making Kethis easier or harder ("Leave five alone", "Keep her Hits").
+- **On hold until the user says go:** the two ideas in `design/playtest-list.md`.
+- **At the start of a chat:** check `git log -1` and `git status`. If anything isn't
+  committed or backed up, say so before anything else. The latest Drive backup is named
+  by the one README in the backup folder (see the routine at the end).
+- **Before writing Black Keep people, demons, demon cults or beastmen, read
   `design/abyssal.md`** (names, words and who speaks what; notes 7.18).
-  Monsters that
-  attack on sight hold off from someone with a quest task in that room.
-  The area map is `design/world-map.html`; `node scripts/world-map.js`
-  redraws it after an area changes.
-- **The user is walking around the game and reporting what they find.**
-  Each report goes in `design/playtest-list.md`; nothing on it is
-  waiting except two ideas the user has said to hold (American spelling
-  for old text, wandering monsters).
-- **Latest work (3 December):** the Fallen Coast (`design/fallen-coast-draft.md`):
-  13 rooms southwest of the Serpent Stones for levels about 10 to 18,
-  with a broken lighthouse and new "enter"/"exit" exits; then its
-  monsters, **built and committed** (3 December 2026,
-  the user's "Commit"): wandering scaled ones on the shore
-  (`design/scaled-ones-draft.md`, `server/wander.js`) and two patrols on
-  the cliff top, three scaled scouts and a sea roc
-  (`design/cliff-patrols-draft.md`, `server/patrol.js`). Not yet played
-  by a person. **The lighthouse, piece 1, is built and committed (4 December 2026,
-  the user's "Commit")** (`design/lighthouse-draft.md`, `server/lighthouse.js`,
-  `test/lighthouse.test.js`): the door at 16, the 30-minute claim and
-  reset, adventure 1 (the scaled ones' expedition). Not yet played by a
-  person. Adventures 2-4 follow, each with its own draft, measuring and
-  yes, in the agreed order 3 (undead), 2 (cultists, with the escort),
-  4 (slimes) (notes 6.5, "The lighthouse adventures"; their open points
-  are listed there). **Adventure 3 (the undead) is built** (4 December
-  2026, `design/lighthouse-undead-draft.md`, `test/lighthouse-undead.test.js`;
-  each claim now rolls adventure 1 or 3): the rotten door, the undead
-  rules, the keeper's wail, the drowned crew. Checked in the browser by
-  Claude; not yet played by the user. Next: adventure 2 (the cultists,
-  with the escort), then 4 (slimes), each with its own draft. Before that (30 November): the class balance, then
-  Dockside and the ice crabs (`design/ice-crabs-draft.md`): five rooms
-  by the harbor, Brakka Ironfin's story and Petr Solny's daily. The user's next idea
-  for the docks, more from the Ice Devil's Horn and its barkeep, is
-  built (`design/docks-draft.md`). The world's current counts are printed
-  by `npm run check-areas`.
+- **Use the boss Hits in `design/archive/boss-stats-draft.md`**, not those in
+  `boss-gear-draft.md`: the simulator had counted gear twice (notes 7.31).
+- Monsters that attack on sight hold off from someone with a quest task in that room.
+- The area map is `design/world-map.html`; `node scripts/world-map.js` redraws it after an
+  area changes.
 
 ## What's built (index)
 
@@ -267,89 +132,14 @@ there too.
 
 ## Known gaps and open items
 
-- **Combat balance** (combat draft, sections 14 and 18-21): rogues at level
-  15 win only 80% of even fights; warriors and scouts beat tougher monsters
-  too often at high levels; mages are weak (worst at 35-40); priests dip
-  around level 25. Rogues and mages also come out weakest in every
-  region's measurements; after the mage fix, mages still win almost
-  none of their fights with named monsters (0-4%), or with tough
-  monsters at their level. Tuning was paused by the user; nothing has
-  been changed without the user's choice. **Restarted 30 November 2026
-  (combat draft section 24):** fresh baseline (mages now strong at
-  15-25), both gear kinds measured, the cause of the high-level gap
-  found (players' Attack and Defence grow about 1.4 a level, monsters'
-  1), and a "level gap" rule tried at 2-4% (it hits every class equally,
-  so it doesn't fit alone). The user paused there; nothing in the game
-  changed. **Cause found (combat draft section 25):** Dexterity growth
-  (+1 Attack and Defence a point, mostly from the gear assumption) carries
-  warriors', scouts' and rogues' late lead; armour, Heavy blow and weapon
-  growth matter much less. Balance aims at the tuned / six-mastercrafted
-  character (the user, 30 November), with the same goals at every level.
-  Trials so far (simulator only, all in section 25): Dex counts half,
-  monsters growing faster from 20, warrior and scout trims, and gear
-  adding at most +2 Dex. The Dex gear cap flattens the late climb best
-  without touching level 15, but drops priests' even fights. **Section
-  26:** the priests' dip at 25 is mostly the test priest Smiting until
-  it runs out of Power (Smite as built is worse than a weapon blow with
-  Divine Inspiration; only x1.5 damage makes it worth casting); a red
-  monster's step (+20 Hits, +5 Attack and Defence) shrinks with level,
-  so no class can meet "about 95 even, under 20 red" late on; the Dex
-  cap plus a level gap of about 3% puts warriors and scouts near every
-  goal, leaving rogues, priests and holy warriors weak on yellow and
-  mages strong at 15-25. **Class by class (the user, 30 November):**
-  base "Dex cap + gap 3%", rogues first. **Section 27:** rogues hit as
-  often as scouts but deal less a round; venom and hiding (left out of
-  the balance runs) each add about 10 on yellow; Evade as built costs
-  more than it gives; no single small lift reaches yellow 65 before 40
-  (+1 Hit every 2 levels comes closest). Part 5 (the user's pick, "New
-  play base, then lifts"): a rogue played with venom and without Evade
-  is about right from 35 with no rule change; levels 15-25 stay weak,
-  and every lift tried grows with level, so it overshoots at 35-40.
-  Part 6 (the user's pick, "Try early-only lifts"): +16 Hits at 15
-  fading to none by 35 lifts 15-25 to about the warriors' level and
-  leaves 35-40 untouched; a flat +8 does similar early but nudges 40.
-  Part 7: `design/rogue-hits-draft.md` (front-loaded Hits) is
-  approved, to be built only together with the Dex cap and gap once the
-  other classes are done (the user: "Approve, build with the base").
-  Priests were next (the user, 30 November: "priests").
-  **Section 28:** on the base, a priest that never Smites has no dip at
-  25 (even 88-95) but is short at every level; a flat +8 Hits fits every
-  goal but yellow; Smite as built is still a trap. Part 6 (the user's
-  pick, "Hits + Smite fix trials"): +8 Hits with +2 weapon damage comes
-  closest for all three gods; Smite x1.5 makes casting it worthwhile for
-  Ilomadar and Krakatal but overshoots for Praxas. Part 7: drafted in
-  `design/priest-fix-draft.md` (+8 Hits, +2 weapon damage, Smite help
-  line; Hits growing in to +8 by 15) is approved, to be built only
-  with the base once the other classes are done (the user: "Trim early,
-  then approve"). Holy warriors were next (the user, 30 November).
-  **Section 29:** on the base, holy warriors are a few points short on
-  even fights, with a dip at 35 when Blessing arrives, and well short
-  on yellow; red is fine. Blessing before the fight (a tactic; the new
-  simulator switch `hwBlessFirst`) helps Ilomadar and Krakatal at 35;
-  +2 damage does most of the work on yellow. Drafted in
-  `design/holy-warrior-fix-draft.md`: +6 Hits growing in by 15, +1
-  weapon damage below 15 and +2 from 15 (the user's picks "+6 Hits, +2
-  dmg, trim early" and "Grow in, +1 dmg below 15") is approved (the
-  user: "Approve"), to be built with the base once the other classes
-  are done. Mages were next (the user, 30 November).
-  **Section 30:** on the base, mages go up in steps (far too strong at
-  15, 20, 25, 30; near the goals the level before), the test mage wastes
-  turns on Blink from 35, and Blink doesn't help fleeing (tested in the
-  game: the monster closes again in the same round). Drafted in
-  `design/mage-balance-draft.md`: spell damage +10% instead of +25%,
-  spell dice growing every level, Blink as an escape (the user's picks
-  "Blink first, then smooth", "check it then draft", "Blink flees by
-  itself") is approved (the user: "Approve"), to be built with the
-  base. Every class has now been looked at.
-  **Section 31 (built, 30 November 2026):** all four fixes measured
-  together on the base (`sim/all-classes.js`: every class even 92-100,
-  yellow mostly 42-78, red under 20 to 35), then built with the base
-  (the user: "Yes, build it all"): gear adds at most +2 Dex, the 3%
-  level gap, the rogue, priest, holy warrior and mage fixes, Blink as an
-  escape. Still open: red at level 40 is 17-37 for every class (the
-  shrinking red step, a monster question); Krakatal priests a little
-  high; the two +3 Dex items (engineer's gloves, captain's ring) now
-  give +2; Blink as an escape not played by a person.
+- **Combat balance:** the class balance is built, for levels 1 to 70 (30 November 2026,
+  combat draft sections 24 to 31) and at the top (notes 7.34 and 7.40 to 7.44). Known
+  and left alone: holy warriors at 80 and warriors at 80 to 90 are a little weak alone, and
+  teams beat the top bosses more often than the targets (notes 7.42 and 7.43). Strong "red" monsters at
+  level 40 are won 17-37% of the time by every class (the goal was under 20). Change
+  nothing here without the user's choice (rule 11).
+- **The Prefect's Park** is hard for a holy warrior or a mage alone, and for groups with a
+  mage and no priest (notes 7.37).
 - **Gear:** how quickly mastercrafted drops really fill a character's
   slots hasn't been played by a person. (New characters' weak start was
   answered by the class kits.)
@@ -385,9 +175,9 @@ there too.
    the old mines, the tribe lands, the beast wastes
 10. Screens (map, bars, hotkeys; then the GM screen) - done: the status
     bar with exit and quick buttons (notes 7.6), the map
-    (design/map-draft.md) and the GM screen (design/gm-screen-draft.md).
+    (design/archive/map-draft.md) and the GM screen (design/archive/gm-screen-draft.md).
     Editing rooms from the GM screen is built
-    (design/rooms-areas-draft.md); new areas, monsters, items, shops and
+    (design/archive/rooms-areas-draft.md); new areas, monsters, items, shops and
     trainers from it come later, when the user asks
 
 11. Moving out (the Ubuntu machine, port forwarding, automatic backups)
@@ -444,11 +234,13 @@ there too.
     November 2026: "move built list"). No running test counts in
     entries (only the one in "Files"), no commit-by-commit history
     (that's `git log`), and no backup file names (see the backup
-    routine). When a later decision replaces an earlier one, add a
+    routine). Then move its draft to `design/archive/` and fix the
+    references. When a later decision replaces an earlier one, add a
     pointer next to the old one in the notes.
 15. **What the user reports from playing goes in
     `design/playtest-list.md`**, in the user's words, with its status
-    (waiting, fixed, committed). Move it to "Done" once committed.
+    (waiting, fixed). Take it off once it's committed; the notes and git
+    keep the history.
 16. **Shorter chats** (the user's picks, 30 November 2026: "Shorter
     chats", "Past ~200k tokens"). One feature, one half-build or one batch
     of playtest notes per chat. When the conversation passes about 200k
@@ -490,24 +282,21 @@ there too.
 - `design/monsters.md`: every monster (generated by `npm run monsters`).
 - `design/gear-draft.md`: the gear list as approved (tiers, weights, prices,
   shops, drops, measurements).
-- `design/near-tundra-draft.md`: the near tundra as approved.
-- `design/old-mines-draft.md`: darkness and the old mines as approved.
-- `design/tribe-lands-draft.md`: the tribe lands and barter as approved.
-- `design/player-help-draft.md`: the player help as approved.
-- `design/shopkeeper-talk-draft.md`: talking to shopkeepers as approved.
+- `design/archive/near-tundra-draft.md`: the near tundra as approved.
+- `design/archive/old-mines-draft.md`: darkness and the old mines as approved.
+- `design/archive/tribe-lands-draft.md`: the tribe lands and barter as approved.
+- `design/archive/player-help-draft.md`: the player help as approved.
+- `design/archive/shopkeeper-talk-draft.md`: talking to shopkeepers as approved.
 - `design/playtest-list.md`: what the user reports from playing, in their
   words, and what became of each.
-- `design/npc-descriptions-draft.md`: the NPC descriptions and colors as
+- `design/archive/npc-descriptions-draft.md`: the NPC descriptions and colors as
   approved, with the user's notes on them.
-- `design/quests-draft.md`: step 8 half B as approved (rooms, monsters,
+- `design/archive/quests-draft.md`: step 8 half B as approved (rooms, monsters,
   quest text, rewards, simulator results).
-- Every other `design/*-draft.md` is one approved piece, named in its
-  entry in `design/built.md`: class kits, critical misses, the beast wastes, the mage
-  fix, the map, the GM screen, rooms and areas, mixed pairs, diagonal
-  exits, the western-road additions, poison, burning, conditions
-  (monsters' paralysis and slow) and player conditions (Use Poison,
-  Slow, Haste, the holds). `design/world-bible-iron-torvah-draft.md` is
-  the approved Iron Torvah summary of the world bible.
+- `design/archive/`: the finished drafts, one per approved piece, each named in its
+  entry in `design/built.md`.
+- `design/world-bible-iron-torvah-draft.md`: the approved Iron Torvah summary of the
+  World Bible.
 - `server/`: the game. `index.js` web server; `game.js` commands;
   `combat.js` fights; `combat-rules.js` shared formulas (with the
   simulator); `inventory.js`, `items.js`, `shops.js`; `death.js` (corpses,
@@ -569,58 +358,24 @@ there too.
     built via `sim/built.js`) gives **fa3e1aec4762** (bbc65eda2884
     until priests' Defence changed, notes 7.41); with `--before`
     (the same run before the class balance) **f19072e1237b**.
-  - `node sim/all-classes.js` every class on the base with and without
-    its fix (section 31); `sim/built.js` is the game as built for the
-    simulator (its own defaults are the numbers before the balance).
-  - `node sim/mage-fixes.js` measures the mage fix against the numbers
-    before it; `node sim/beast-wastes.js` measures the beast wastes
-    (`--before-mage-fix` for the old mage); `node sim/northern-sea.js`
-    levels 40 to 50, `node sim/deep-ice.js` levels 50 to 60, `node sim/rampart.js` levels 70 to 80, `node sim/below.js` levels
-    60 to 70, `node sim/border.js` levels 80 to 90, `node sim/last-door.js`
-    levels 90 to 100 (all use
-    `sim/past-40.js`); `node sim/group-skills.js` plays group fights on the
-    game's own code (Challenge, Guard, Grandmother Maw; `--boss` for one boss, with
-    `--worn=6` for found gear and `--answers=50` for how often a boss move is answered; `--80`, `--90` and
-    `--100` for the skills and bosses of those levels).
-  - `node sim/tune-skills.js` tries skill fixes; `node sim/hide.js`
-    measures hiding; `node sim/effects.js` measures weapon effects;
-    `node sim/gear.js` and `gear-tables.js` the gear list; `near-tundra.js`
-    `old-mines.js` and `tribe-lands.js` the regions (the mines with a darkness option; the tribe lands with barter goods per hour);
-    `node sim/poison.js` measures venom on the level-8 spiders and
-    `node sim/poison-numbing.js` numbing on the frost spiders (the
-    simulator's poison option, off unless asked for); `node
-    sim/burning.js` fire weakness for Kindle and Firebolt and burning
-    attacks (options `fire` and `burn`, off unless asked for);
-    `node sim/conditions.js` paralysis, slow and haste (options
-    `paralyse`, `slow` and `haste`, off unless asked for);
-    `node sim/player-conditions.js` players' venom, Slow, Hold and Haste
-    (options `pPoison`, `pSlow`, `pHold`, off unless asked for);
-    `node sim/gear-classes.js` every class in three kinds of gear, with
-    the draft level-gap option `--gap=N` (off unless asked for);
-    `node sim/class-growth.js` no-dice breakdown of each class against
-    a monster N levels up; `node sim/growth-whatif.js` takes one source
-    of growth away at a time (Dex, armour, Heavy blow, weapon);
-    `node sim/priest-whatif.js` priests and holy warriors: where their
-    turns go, one lift at a time, Power kept back before Smiting, and
-    Smite cost and damage, the play base plus lifts, Hits and Smite trials, the package
-    from level 5, the early trim, then holy warriors blessing first
-    plus lifts and their early trim (`--part=1` to `10`, `--gap=N`);
-    `node sim/mage-whatif.js` mages on the base: where the fights go,
-    the Blink habit, smoothed and trimmed spell damage, the package from
-    level 5 (`--part=1` to `3`);
-    `node sim/rogue-whatif.js` rogues on the base (cap + gap 3%): where
-    the fights go, venom and hiding, tactics, small rule lifts, the new
-    play base plus lifts, early-only Hits, per-level Hits rules (`--part=1` to `7`);
-    `node sim/ice-crabs.js` the ice crabs and the big hungry ice crab;
-    `node sim/scaled-ones.js` and `node sim/cliff-patrols.js` the Fallen
-    Coast's wanderers and patrols; `node sim/lighthouse.js` the
-    lighthouse (`--v4` is the setting built); `node
-    sim/lighthouse-undead.js` adventure 3 (`--holy=N`, `--every=N`,
-    `--keeper=N`; the fight options `holy` and `fear`, off unless asked
-    for);
-    `node sim/half-b.js` measures the western road's
-    monsters and quest rewards; also `diagnose.js`, `xp-curve.js`,
-    `loot-money.js`, `pace.js`.
+  - `sim/built.js` is the game as built for the simulator (its own defaults are the
+    numbers before the balance). `node sim/all-classes.js` runs every class on it, with and
+    without its fix.
+  - **Regions:** `near-tundra.js`, `old-mines.js` (with a darkness option), `tribe-lands.js`
+    (with barter goods per hour), `beast-wastes.js`, `northern-sea.js` (40 to 50),
+    `deep-ice.js`, `below.js`, `rampart.js`, `border.js` and `last-door.js` (90 to 100). The
+    ones past level 40 share `past-40.js`. Smaller places: `ice-crabs.js`, `scaled-ones.js`,
+    `cliff-patrols.js`, `lighthouse.js` (`--v4` is the setting built),
+    `lighthouse-undead.js` (`--holy=N`, `--every=N`, `--keeper=N`) and `escort.js`.
+  - **Groups and bosses:** `node sim/group-skills.js` plays group fights on the game's own
+    code (`--boss` for one boss, with `--worn=6` for found gear and `--answers=50` for how
+    often a boss move is answered; `--80`, `--90` and `--100` for those levels' skills and
+    bosses). `tune-bosses.js` uses it.
+  - **Rules:** `poison.js`, `poison-numbing.js`, `burning.js`, `conditions.js`,
+    `player-conditions.js`, `gear.js`, `gear-tables.js` and `leveling.js`.
+  - Comments and older notes also name 21 one-off experiments (`mage-whatif.js`,
+    `tune-heavy.js` and others) removed on 24 December 2026. To see one:
+    `git show bbde80b:sim/<name>.js`.
 - `data/` (not in git): save files with password hashes; `shops.json`;
   `save-backups/`, a copy for each of the last 14 days (`npm.cmd run
   restore-saves` puts one back, with the game stopped).

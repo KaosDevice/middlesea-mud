@@ -1,4 +1,4 @@
-// Ready-made test characters for GMs (design/test-characters-draft.md,
+// Ready-made test characters for GMs (design/archive/test-characters-draft.md,
 // approved by the user on 23 December 2026, "Build it"): a character of any
 // class and level with its skills, stat raises and gear, made from the GM
 // screen, and changed while playing with "gm remake".

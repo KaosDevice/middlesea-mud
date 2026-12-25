@@ -1,5 +1,5 @@
 // Wandering scaled ones on the Fallen Coast's shore (approved 3 December
-// 2026, design/scaled-ones-draft.md; notes 6.5): the "wanders:" room line,
+// 2026, design/archive/scaled-ones-draft.md; notes 6.5): the "wanders:" room line,
 // server/wander.js and combat.spawn taking a level. The wanderers' dice are
 // scripted here (createServer's "wanders"), so every roll is known.
 const test = require('node:test');

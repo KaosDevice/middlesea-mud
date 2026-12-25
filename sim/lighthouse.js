@@ -1,4 +1,4 @@
-// The lighthouse, piece 1 (draft, 4 December 2026; design/lighthouse-draft.md): measures it before anything is built. Read-only; changes no game numbers. Usage: node sim/lighthouse.js [fightsPerCell] [seed]
+// The lighthouse, piece 1 (draft, 4 December 2026; design/archive/lighthouse-draft.md): measures it before anything is built. Read-only; changes no game numbers. Usage: node sim/lighthouse.js [fightsPerCell] [seed]
 //
 // Classes and setup as in sim/scaled-ones.js (builtPlayer / builtOpts from
 // sim/built.js, precast on). Named monsters are built with the server's own

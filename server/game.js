@@ -83,7 +83,7 @@ const SAME_COMMAND = { languages: 'language' };
 // and "lis" is list.
 const KEEP_SHORT = { app: 'appeal', stan: 'stand', lis: 'list' };
 
-// The east wall's rope (the beast wastes, design/beast-wastes-draft.md).
+// The east wall's rope (the beast wastes, design/archive/beast-wastes-draft.md).
 const ROPE_WAIT_SECONDS = 6;
 const ROPE_GRUMBLES = [
   '"Again? Fine. Grab hold."',
@@ -224,15 +224,15 @@ class Game {
     this.shops = new Shops(this, accounts.store, clock);
     this.combat = new Combat(this, rng, fumbles);
     this.combat.setWorld(monsters, spawns);
-    // Wandering monsters and patrols (design/scaled-ones-draft.md,
-    // design/cliff-patrols-draft.md). The wanderers roll their own dice.
+    // Wandering monsters and patrols (design/archive/scaled-ones-draft.md,
+    // design/archive/cliff-patrols-draft.md). The wanderers roll their own dice.
     this.wander = new Wander(this, wanders);
     this.patrol = new Patrol(this);
-    // The lighthouse's door and claims (design/lighthouse-draft.md), with its own dice.
+    // The lighthouse's door and claims (design/archive/lighthouse-draft.md), with its own dice.
     this.lighthouse = new Lighthouse(this, tower);
-    // Whoever is freed there, on the walk home (design/lighthouse-cultists-draft.md).
+    // Whoever is freed there, on the walk home (design/archive/lighthouse-cultists-draft.md).
     this.escort = new Escort(this, captives);
-    // Dungeons for one to four players (design/hill-fort-draft.md).
+    // Dungeons for one to four players (design/archive/hill-fort-draft.md).
     this.dungeons = new Dungeons(this, tower);
     this.death = new Death(this);
     this.healing = new Healing(this);
@@ -250,8 +250,8 @@ class Game {
     this.raises = new Raises(this);
     this.stealth = new Stealth(this);
     this.giving = new Giving(this);
-    this.groups = new Groups(this); // groups, tells and chat (design/groups-draft.md)
-    this.panel = new FightPanel(this); // the page's foes and skill buttons (design/fight-panel-draft.md)
+    this.groups = new Groups(this); // groups, tells and chat (design/archive/groups-draft.md)
+    this.panel = new FightPanel(this); // the page's foes and skill buttons (design/archive/fight-panel-draft.md)
     this.npcs = new Npcs(this);
     // The map (step 10): a person is a quest giver, trainer, healer or the grey zone's mentors.
     this.map = new GameMap(this, (id) => {
@@ -260,10 +260,10 @@ class Game {
     });
     // The GM screen's game side and players' appeals (step 10).
     this.gmScreen = new Gm(this, accounts.store, clock);
-    this.testCharacters = new TestCharacters(this); // design/test-characters-draft.md
-    this.bossMoves = new BossMoves(this); // design/boss-moves-draft.md
-    this.fightGear = new FightGear(this); // Sumi's arm guard and the mare's bell (design/side-stories-draft.md)
-    this.travelGear = new TravelGear(this); // Aila's tent, Osku's whistle and Tessik's glass (design/side-stories-draft.md)
+    this.testCharacters = new TestCharacters(this); // design/archive/test-characters-draft.md
+    this.bossMoves = new BossMoves(this); // design/archive/boss-moves-draft.md
+    this.fightGear = new FightGear(this); // Sumi's arm guard and the mare's bell (design/archive/side-stories-draft.md)
+    this.travelGear = new TravelGear(this); // Aila's tent, Osku's whistle and Tessik's glass (design/archive/side-stories-draft.md)
   }
 
   // "cast mage armour rat": the longest run of words naming one of your
@@ -965,7 +965,7 @@ class Game {
     // Hidden players and invisible GMs aren't seen by others.
     const others = this.inRoom(player.character.room, player).filter((p) => !this.unseen(p)).map((p) => p.character.name);
     // A room with a sign: the signpost in its description is something you can read.
-    // Behind a claimed door, the adventure's words (design/lighthouse-draft.md).
+    // Behind a claimed door, the adventure's words (design/archive/lighthouse-draft.md).
     let description = this.sinceQuests(player, room, this.lighthouse.text(room.id) || room.description);
     if (room.sign) description = readable(description, ['signpost', 'sign']);
     if (room.writing) description = readable(description, room.writing.words);
@@ -1109,7 +1109,7 @@ class Game {
     this.save(player);
   }
 
-  // Level 100 (design/last-door-draft.md, section 6): the title, a letter,
+  // Level 100 (design/archive/last-door-draft.md, section 6): the title, a letter,
   // and a line to everybody else playing.
   madeWarden(player) {
     const name = player.character.name;

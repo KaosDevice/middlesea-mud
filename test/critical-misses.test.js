@@ -1,5 +1,5 @@
 // Critical misses, dropped weapons, misfires and monster critical hits
-// (approved 27 November 2026, design/critical-misses-draft.md). The fight's
+// (approved 27 November 2026, design/archive/critical-misses-draft.md). The fight's
 // dice and the fumble dice are both scripted here.
 const test = require('node:test');
 const assert = require('node:assert/strict');

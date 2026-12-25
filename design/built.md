@@ -39,13 +39,13 @@ the end of section 3).
   checks the quests. Tests: `test/step8a.test.js` (practice quests in the
   proving ground).
 - **Step 8 half B is built** (so step 8 is done), as approved in
-  `design/quests-draft.md`: `areas/west-road.txt`, 11 rooms west of the
+  `design/archive/quests-draft.md`: `areas/west-road.txt`, 11 rooms west of the
   menhir (Tundra Road, the Wallside Shanties, Frost Fields, Old Waystation,
   Wolf Hollow, Cliff Path, Old Watchtower, Bandit Gully, Spider Scree,
   the Serpent Stones and the vault under them); 7 monsters, levels 4 to
   9, none attacking on sight (two at once win only 7-10% in the
   simulator). Since then: mixed pairs (some attack on sight), and three
-  dead-end rooms added 29 November (`design/west-road-additions-draft.md`:
+  dead-end rooms added 29 November (`design/archive/west-road-additions-draft.md`:
   the Ruined Signal Fire, the Wolf Den, the Thieves' Hideout, each with
   one attacker), so 14 rooms now. Vorta's daily patrols: The Shanty Watch, Burrowers in the
   Frost Fields, The Western Round (100 xp and 5/6/7 moons). Harg's story,
@@ -94,7 +94,7 @@ the end of section 3).
   below; `list all` shows everything you can use (the user's pick, after
   the smithy's list ran to about 80 lines at level 20).
 - **The near tundra is built** (step 9's first region, levels 10 to 15),
-  as approved in `design/near-tundra-draft.md` (mastodon at level 12):
+  as approved in `design/archive/near-tundra-draft.md` (mastodon at level 12):
   `areas/near-tundra.txt`, 15 rooms reached by `travel tundra` from the
   Old Watchtower (`travel city` back); the Winter Camp (campsite, Kesh)
   and the Grey Stone (menhir, nothing lives there) apart; 9 monsters,
@@ -114,7 +114,7 @@ the end of section 3).
   The grey zone's fog is dim now. Code: `game.canSee`, `roomIsLit`,
   `burnTorches`; item field `light:`. Torches only burn between fights.
 - **The old mines are built** (step 9's second region, levels 15 to 25),
-  as approved in `design/old-mines-draft.md`: `areas/old-mines.txt`, 20
+  as approved in `design/archive/old-mines-draft.md`: `areas/old-mines.txt`, 20
   rooms in three depths, up Gate Lane from the Old Adit (Bogdan Mardelve
   and Engineer Radka Icebreak); the Miners' Rest (campsite) and the Deep
   Stone (menhir) apart; 11 monsters (single hunters in the galleries,
@@ -126,7 +126,7 @@ the end of section 3).
   way to the beast wastes later. Measured: `node sim/old-mines.js`. Tests:
   `test/step9-dark.test.js`, `test/step9-mines.test.js`.
 - **The tribe lands are built** (step 9's third region, levels
-  20 to 30), as approved in `design/tribe-lands-draft.md` (notes, end of
+  20 to 30), as approved in `design/archive/tribe-lands-draft.md` (notes, end of
   section 3, "The tribe lands"):
   - **Half A, barter:** a shop with `barter: goods` takes trade goods
     (items with `trade: yes`) instead of coins; any trade good counts as
@@ -156,7 +156,7 @@ the end of section 3).
 - **Travel and barter hints** (the user: "All of them"): the
   room line names every journey; the Tundra's Edge and Kesh point to the
   tribe lands; help explains travel and barter.
-- **Player help** (notes 7.5; approved in `design/player-help-draft.md`):
+- **Player help** (notes 7.5; approved in `design/archive/player-help-draft.md`):
   `help` (or `?`, the user's addition) lists the topics (20 now), `help <topic>`
   (or `? <topic>`) shows one (found by its id or
   words, e.g. "help barter", "help dark"), `help commands` the full
@@ -168,7 +168,7 @@ the end of section 3).
   doesn't have. **When a region is built, add it to the "travel" topic
   and to the "Journeys so far" line in `help commands`.**
 - **Talking to shopkeepers** (notes, end of section 3, "Talking to
-  Brannoc"; approved in `design/shopkeeper-talk-draft.md`): every
+  Brannoc"; approved in `design/archive/shopkeeper-talk-draft.md`): every
   shopkeeper (Ivas, Ondra Broznez, Zora Pell, Taras Icebreak, Milena
   Kos, the quartermaster, Brannoc, and since 29 November Vesna) answers `talk <name>` (or `talk` in a
   shop) with a greeting and a numbered menu; `ask <number>` picks one
@@ -210,7 +210,7 @@ the end of section 3).
   again on logging in. Tests `test/start-zone-fixes.test.js` and
   `test/trainers.test.js`.
 - **NPC descriptions and colors** (notes 7.7; the draft and the user's
-  notes on it in `design/npc-descriptions-draft.md`, "approved"):
+  notes on it in `design/archive/npc-descriptions-draft.md`, "approved"):
   "look", "look at" and "examine" <name> describe every NPC (mentors,
   quest people, shopkeepers, trainers), found by the words "talk" uses.
   The descriptions live with each NPC's data (`description` in
@@ -239,7 +239,7 @@ the end of section 3).
   floor. The "Gear" help topic says so. Tests
   `test/dropped-items.test.js`.
 - **Class kits from trainers** (notes 7.7, "Gear for new characters";
-  approved in `design/class-kits-draft.md`): joining puts a level-5
+  approved in `design/archive/class-kits-draft.md`): joining puts a level-5
   weapon, a full level-5 armour set of the class's weight and the
   class's shield on you (`KITS` in `server/class-data.js`; `giveKit`,
   `returnHeld` in `server/classes.js`). Kit items are saved with
@@ -255,7 +255,7 @@ the end of section 3).
   add it to one of those two lists** (a test fails otherwise). Tests
   `test/short-commands.test.js`.
 - **Critical misses, misfires and monster critical hits** (notes 7.7;
-  approved in `design/critical-misses-draft.md`): 5% of misses lose your
+  approved in `design/archive/critical-misses-draft.md`): 5% of misses lose your
   next turn (`f.lose`), 1 in 10 of those knock your weapon to the floor
   (`criticalMiss` in `server/combat.js`; "get" puts it back in your hand
   and uses your turn in a fight); 2% of spells misfire (`misfired` in
@@ -268,7 +268,7 @@ the end of section 3).
   sim/crit-miss.js` (options in `sim/fight-skills.js`, off by default;
   fingerprints unchanged). Tests `test/critical-misses.test.js`.
 - **Mixed pairs on the western road** (notes 7.7; approved in
-  `design/west-road-mix-draft.md`): `spawn: <room> x2 mixed` in an area
+  `design/archive/west-road-mix-draft.md`): `spawn: <room> x2 mixed` in an area
   file; each refill rolls, at equal odds, one that attacks on sight, a
   waiting pair, or one of each (`fillGroup` in `server/combat.js`; the
   attacker gets its own `aggressive` flag, the template is untouched).
@@ -276,7 +276,7 @@ the end of section 3).
   `fumbles` dice, so `NEVER` always gives a waiting pair. Measured:
   `node sim/west-road-mix.js`. Tests `test/west-road-mix.test.js`.
 - **The beast wastes** (levels 30 to 40, `areas/beast-wastes.txt`,
-  `design/beast-wastes-draft.md`, approved; `node sim/beast-wastes.js`):
+  `design/archive/beast-wastes-draft.md`, approved; `node sim/beast-wastes.js`):
   25 rooms east of the city. In by the east wall (Net-Menders' Street
   east to the Foot of the East Wall, up, then "east": the guards lower
   you; "say rope" or "up" at the bottom hauls you back after 6 seconds;
@@ -290,14 +290,14 @@ the end of section 3).
   Promise, the campsite): two dailies, two stories (The Red Jaw is the
   beastmen's second chapter). Menhir: the Horned Stone. Tests
   `test/beast-wastes-rules.test.js`, `test/step9-wastes.test.js`.
-- **The mage fix** (`design/mage-fix-draft.md`): Mage Armour lasts 50
+- **The mage fix** (`design/archive/mage-fix-draft.md`): Mage Armour lasts 50
   rounds (5 minutes) and makes monsters 10% less likely to hit you; mage
   spells +25%; Thunderclap twice that again. Numbers in
   `server/combat-rules.js` (MAGE_ARMOUR_DODGE, MAGE_SPELL_MULT,
   THUNDERCLAP_MULT). Measured: `node sim/mage-fixes.js`. Tests
   `test/mage-fix.test.js`. Mages still lose to named monsters. (Spells
   +10% since the class balance, 30 November 2026.)
-- **The map** (step 10, `design/map-draft.md`): `server/map.js` lays each
+- **The map** (step 10, `design/archive/map-draft.md`): `server/map.js` lays each
   area out from its exits, one floor at a time, widening where two rooms
   would share a spot (no changes to rooms or rules). A room goes on a
   character's map (`ch.mapped`, saved) once seen with light. The status
@@ -305,7 +305,7 @@ the end of section 3).
   the text (`showMap` in `public/client.js`); "map" prints the whole
   floor in plain characters. Rooms also carry `areaName` for the title.
   Tests `test/map.test.js`.
-- **The GM screen** (step 10, `design/gm-screen-draft.md`): `/gm`
+- **The GM screen** (step 10, `design/archive/gm-screen-draft.md`): `/gm`
   (`public/gm.html`, `public/gm.js`), for accounts with `"gm": true` only;
   every `/api/gm/...` route checks (`gmAccount` in `server/index.js`).
   `server/gm.js` (`game.gmScreen`; not `game.gm`, which is the typed
@@ -315,7 +315,7 @@ the end of section 3).
   appeals ("appeal <words>", 3 open at most, answers delivered on
   coming in). Saved in `data/appeals.json` and `data/gm-log.json`. Tests
   `test/gm-screen.test.js`.
-- **Rooms and areas** (`design/rooms-areas-draft.md`): the Rooms section
+- **Rooms and areas** (`design/archive/rooms-areas-draft.md`): the Rooms section
   of `/gm`, `server/room-editor.js` (`editor` in `server/index.js`).
   Edits name, description, exits ("both ways") and light, terrain, rest,
   menhir, sign, search; makes new rooms. Each save is checked by the area
@@ -329,7 +329,7 @@ the end of section 3).
   text; with a language, non-speakers see what's in quotes garbled, as
   speech is). Used for the worn runes under the Serpent Stones (Dwarvish).
   A quest step's "read" still comes first. Tests `test/writing.test.js`.
-- **Diagonal exits** (29 November, `design/diagonal-exits-draft.md`):
+- **Diagonal exits** (29 November, `design/archive/diagonal-exits-draft.md`):
   northeast, northwest, southeast, southwest (ne, nw, se, sw). The list
   of directions and their opposites is `DIRECTIONS` and
   `OPPOSITE_DIRECTION` in `server/areas.js`; the map in `server/map.js`
@@ -351,7 +351,7 @@ the end of section 3).
   `server/quest-script.js`, no quests). Tests in `test/step4.test.js`,
   `test/step9-tundra.test.js`, `test/npcs.test.js`.
 - **Three western-road rooms** (29 November,
-  `design/west-road-additions-draft.md`): the Ruined Signal Fire
+  `design/archive/west-road-additions-draft.md`): the Ruined Signal Fire
   (southwest of the Cliff Path, a ravenous frost burrower, fangs every
   time, sell for 1c), the Wolf Den (north of Wolf Hollow, the wolf
   mother) and the Thieves' Hideout (north of the Wallside Shanties, the
@@ -376,7 +376,7 @@ the end of section 3).
   your "say" reaches no NPC (no say-tasks, no "say rope"). Tests
   `test/gm-commands.test.js`.
 - **Poison, half A: venom** (29 November; notes 6.5, "Poison";
-  `design/poison-draft.md`, approved; measured with `node sim/poison.js`):
+  `design/archive/poison-draft.md`, approved; measured with `node sim/poison.js`):
   a monster line `poison: venom` (the tundra spider and the web-mother);
   10% of its landed blows poison you, 1 Hit a round for 5 rounds (in a
   fight each round, out of one every 6 seconds), a new dose restarts the
@@ -398,7 +398,7 @@ the end of section 3).
   3 Power, on yourself or a player in the room, instant (in a fight it
   waits for your turn). Tests in `test/poison.test.js`.
 - **Fire and frost for spells, half A** (29 November; notes 6.5,
-  "Burning"; `design/burning-draft.md`, approved; measured with `node
+  "Burning"; `design/archive/burning-draft.md`, approved; measured with `node
   sim/burning.js`): Kindle's +1-3, Firebolt, Frost grip's damage and the
   new **Frost Dart** (mages, level 5, 3-8 frost + Intellect, long, 4
   Power) do double against `weak:` their element and nothing against
@@ -419,7 +419,7 @@ the end of section 3).
   imp** in the proving ground ("gm spawn fire-imp"; resists fire, weak
   to frost) is for testing. Tests `test/burning.test.js`.
 - **Paralysis and slow, half A** (29 November; notes 6.5, "Paralysis,
-  slow and haste"; `design/conditions-draft.md`, approved; measured with
+  slow and haste"; `design/archive/conditions-draft.md`, approved; measured with
   `node sim/conditions.js`): monster lines `paralyses: yes` and `slows:
   yes` (monsters only, to players). Paralysis: 10% of landed blows, a
   Will roll resists (dwarves Steady), frozen 2 rounds (lost turns; only
@@ -437,7 +437,7 @@ the end of section 3).
   `test/conditions.test.js`. (This draft's half B, haste, moved to the
   player-side draft and is built below.)
 - **Use Poison, players' venom** (29 November; notes 6.5;
-  `design/player-conditions-draft.md`, the first of three pieces;
+  `design/archive/player-conditions-draft.md`, the first of three pieces;
   measured with `node sim/player-conditions.js`): rogues learn **Use
   Poison** at 15, scouts at 25 (a "command" skill, verb `apply`). A pot
   of blade venom (`common/blade-venom`, item line `coats: venom`, 2
@@ -491,7 +491,7 @@ the end of section 3).
   Tests `test/cellar-rats.test.js`; the room-editor tests that used the
   inn's free "down" now use the Root Cellar's.
 - **The class balance** (30 November 2026; combat draft sections 24-31,
-  the drafts `design/rogue-hits-draft.md`, `priest-fix-draft.md`,
+  the drafts `design/archive/rogue-hits-draft.md`, `priest-fix-draft.md`,
   `holy-warrior-fix-draft.md`, `mage-balance-draft.md`): gear adds at
   most +2 Dexterity; a monster above you is 3% likelier to hit you and
   harder to hit for each level it's above you; rogues get front-loaded
@@ -505,7 +505,7 @@ the end of section 3).
   sim/all-classes.js`; `sim/built.js` is the game as built for the
   simulator. Tests `test/class-balance.test.js`, `test/mage-fix.test.js`.
 - **Dockside and the ice crabs** (30 November 2026; decisions in the
-  notes, 5.7, and `design/ice-crabs-draft.md`): Dockside north of
+  notes, 5.7, and `design/archive/ice-crabs-draft.md`): Dockside north of
   Net-Menders' Street, the Ice Devil's Horn west of it, then down to
   Under the Docks (1 ice crab), east to Under the Wharf (2) and By the
   Sewer Outlet (the big hungry ice crab), all in
@@ -520,7 +520,7 @@ the end of section 3).
   `test/ice-crabs.test.js`; `test/npcs.test.js` counts the two new
   people.
 - **The Fallen Coast, rooms** (3 December 2026; decisions in the notes,
-  6.5, and `design/fallen-coast-draft.md`): 13 rooms in
+  6.5, and `design/archive/fallen-coast-draft.md`): 13 rooms in
   `areas/fallen-coast.txt` for levels about 10 to 18, southwest from the
   Serpent Stones: the Broken Cliff, down to a shore of four rooms, up
   from the Boulder Strand to a cliff top of four rooms, and a broken
@@ -538,7 +538,7 @@ the end of section 3).
   directions (`diagonal-exits`, `map`, `step2`).
 - **The Fallen Coast's monsters: shore wanderers and cliff-top patrols**
   (3 December 2026; decisions in the notes, 6.5,
-  `design/scaled-ones-draft.md` and `design/cliff-patrols-draft.md`).
+  `design/archive/scaled-ones-draft.md` and `design/archive/cliff-patrols-draft.md`).
   Built together, as the user asked ("Yes, fresh chat").
   - **Wanderers:** a room's `wanders:` line (`server/areas.js`) and
     `server/wander.js`. The four shore rooms roll 25% when a player walks
@@ -576,7 +576,7 @@ the end of section 3).
     only the beast wastes' war bands.
 - **The lighthouse, piece 1: the door, the claim, the reset and adventure
   1** (4 December 2026; decisions in the notes, 6.5, "The lighthouse
-  adventures", and `design/lighthouse-draft.md`, measured with
+  adventures", and `design/archive/lighthouse-draft.md`, measured with
   `sim/lighthouse.js --v4`). Built in two halves, shown between them.
   - **The door and the claim:** a room's `door: in | level 16 | <look
     text>` line and `server/lighthouse.js`. Under 16: "The door is
@@ -617,7 +617,7 @@ the end of section 3).
     slow; `npm run monsters` lists where each tower monster appears and
     "always a mastercrafted item".
 - **The lighthouse, adventure 3: the undead (4 December 2026)**, the
-  drowned ship. Decisions: `design/lighthouse-undead-draft.md` (approved
+  drowned ship. Decisions: `design/archive/lighthouse-undead-draft.md` (approved
   with Claude's additions; keeper named 16, wail every 3rd round, holy
   x1.5) and notes 6.5, "Adventure 3, the undead". Measured with
   `node sim/lighthouse-undead.js` (the fight options `holy` and `fear` in
@@ -654,7 +654,7 @@ the end of section 3).
     now expects two adventures and picks adventure 1 with its dice.
 
 - **The lighthouse, adventure 2: the cast-outs, and the walk home (23 December 2026)**
-  (`design/lighthouse-cultists-draft.md`, section 9; notes 6.5). "adventure: cast-outs" in
+  (`design/archive/lighthouse-cultists-draft.md`, section 9; notes 6.5). "adventure: cast-outs" in
   `areas/fallen-coast.txt` (between the other two, whose tests roll the lowest and highest).
   An adventure's new `captive: <room>` line puts one person there to free.
   - `server/escort.js` (`game.escort`) keeps them, in memory only. Hooks: `lighthouse.start`
@@ -665,7 +665,7 @@ the end of section 3).
   - **Tests** `test/lighthouse-cultists.test.js`. `node sim/escort.js` is the walk's model.
 
 - **The lighthouse, adventure 4: the slimes (23 December 2026)**
-  (`design/lighthouse-slimes-draft.md`, section 9; notes 6.5). "adventure: slimes" in
+  (`design/archive/lighthouse-slimes-draft.md`, section 9; notes 6.5). "adventure: slimes" in
   `areas/fallen-coast.txt`. The drowned ship stays last, because the tests roll it that way.
   - `server/slimes.js` (`game.slimes`): `splits: once|twice` and `acid: yes` on a monster.
     Hooks in `combat.js`: `tick` (splitting), `engage` (one piece means all of them),
@@ -675,14 +675,14 @@ the end of section 3).
   - **Tests** `test/lighthouse-slimes.test.js`. `sim/group-skills.js` counts any piece as
     the slime still standing.
 
-- **More of the docks (23 December 2026)** (`design/docks-draft.md`, section 10; notes 7.36).
+- **More of the docks (23 December 2026)** (`design/archive/docks-draft.md`, section 10; notes 7.36).
   Eight rooms east of Dockside in `areas/west-square.txt`: Sea Square, the Gull's Rest (`rest:
   inn`), the breakwater, the drift ice and the Sure Thing. Bull seals (8), sack thieves (10),
   the ice devil (13). Brakka's "What Brakka Won't Say" (after the crabs), Petr's "Off the Path",
   Captain Marrow's "Short Sacks", and Morak's harpoon line. No new rules.
   - **Tests** `test/docks.test.js`.
 
-- **Unique items** (15 December 2026; `design/sharing-draft.md`, section 2;
+- **Unique items** (15 December 2026; `design/archive/sharing-draft.md`, section 2;
   notes 7.9): `unique: yes` on an item in an area file, on all 16 named
   items. One to a character, wherever it is (pack, worn, corpse, trainer,
   ground); can't be sold, dropped, bartered or given; "discard" destroys
@@ -693,7 +693,7 @@ the end of section 3).
   `shops.js`, `quests.js`, `gm.js`, `combat.js` and `classes.js`. Tests:
   `test/unique-items.test.js`.
 
-- **Giving** (15 December 2026; `design/sharing-draft.md`, section 3; notes
+- **Giving** (15 December 2026; `design/archive/sharing-draft.md`, section 3; notes
   7.9): "give <item> to <player>", "give 10 shot to <player>", "give 3
   moons to <player>". Same room, neither in a fight, from the pack, if it
   fits; at once, no "accept". Not unique items, kit items, in the dark or
@@ -702,7 +702,7 @@ the end of section 3).
   that you still have the goods. Code: `server/giving.js`, the hand-in
   check in `quests.js`. Tests: `test/giving.test.js`.
 
-- **Shared kills** (15 December 2026; `design/sharing-draft.md`, section 4;
+- **Shared kills** (15 December 2026; `design/archive/sharing-draft.md`, section 4;
   notes 7.9): everyone who damaged a monster (`m.hurtBy`) and is alive in
   the room when it dies shares it. Experience 100/75/60/50% each for
   1/2/3/4+ helpers, at the highest-level helper's rate if that's lower,
@@ -716,13 +716,13 @@ the end of section 3).
   `test/shared-kills.test.js`.
 
 - **Mend and Blessing on friends** (15 December 2026;
-  `design/classes-to-100-draft.md`, section 8; notes 7.9): "cast mend
+  `design/archive/classes-to-100-draft.md`, section 8; notes 7.9): "cast mend
   <name>", "cast blessing <name>", a player in the same room. The
   caster's level and Spirit count. In the caster's own fight it takes
   their round, as on themselves; from outside, one Mend a round on someone
   who is fighting (Claude's addition, so standing by isn't a free burst of
   healing). A Mend that gives Hits back to someone fighting makes the
-  healer a helper in those kills (`m.healedBy`; `design/sharing-draft.md`,
+  healer a helper in those kills (`m.healedBy`; `design/archive/sharing-draft.md`,
   section 7). Code: `onFriend` and `friendLands` in `skills.js`,
   `sharing.js`. Tests:
   `test/heal-friends.test.js`.
@@ -735,7 +735,7 @@ the end of section 3).
   pay), not used in the world yet. Claude's choices: Challenge and Guard
   don't use your round; one Challenge a round; one guarded friend at a
   time; Guard breaks rather than taking you below 1 Hit. Decisions in
-  `design/northern-sea-draft.md` and notes 7.10. Code: `combat-rules.js`,
+  `design/archive/northern-sea-draft.md` and notes 7.10. Code: `combat-rules.js`,
   `combat.js`, `skills.js`, `class-data.js`, `scripts/make-gear.js`.
   Measured with `sim/northern-sea.js` and `sim/group-skills.js` (group
   fights on the game's own code). Tests in `test/level-45.test.js`.
@@ -795,7 +795,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   speaking bring them out of hiding first, so those are seen (the user's
   pick, 30 November 2026; `game.toRoom`). Code: `server/raises.js`,
   `server/stealth.js`.
-- **Levels 50 to 60, half A** (15 December 2026; `design/deep-ice-draft.md`):
+- **Levels 50 to 60, half A** (15 December 2026; `design/archive/deep-ice-draft.md`):
   the cap is 60; gear tiers 55 (basalt-ground) and 60 (song-forged), with
   +5 on mastercrafted drops; the level 55 skills for 25 gold towers: Second
   wind (`wind`), Vanish, Steady hand, Chain lightning (`cast chain`), Oath
@@ -814,7 +814,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   when they're in the room (`server/inventory.js`). Claude's additions
   while building are listed in notes 7.11. Tests in
   `test/deep-ice.test.js`.
-- **Levels 60 to 70, half A** (15 December 2026, `design/below-draft.md`,
+- **Levels 60 to 70, half A** (15 December 2026, `design/archive/below-draft.md`,
   the user: "commit, then build half A"): the cap is 70; gear tiers 65
   (warden-cut) and 70 (hush-quenched), with +6 on mastercrafted drops; the
   level 65 skills for 33 gold towers: Shield wall (`wall`), Hamstring,
@@ -835,7 +835,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   Hall of Hands, the Dig), and a person can be `onlyAfter` a quest, there
   only for those who have finished it (Issa). Claude's additions while
   building are listed in notes 7.12. Tests in `test/below.test.js`.
-- **Levels 70 to 80, half A** (15 December 2026, `design/rampart-draft.md`,
+- **Levels 70 to 80, half A** (15 December 2026, `design/archive/rampart-draft.md`,
   notes 7.13): the level cap is 80; gear tiers 75 (wall-hammered) and 80
   (giant-wrought) in the shops and as drops with +7; the level 75 skills at
   the trainers for 42 gold towers: Sunder (`combat.armourOf` is the one
@@ -851,7 +851,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   Gritha's and Oskel's four quests (`quest-script.js`). Nothing new in the
   engine was needed. Claude's additions while building are listed in notes
   7.13. Tests in `test/rampart.test.js`.
-- **Levels 80 to 90, half A** (15 December 2026, `design/border-draft.md`,
+- **Levels 80 to 90, half A** (15 December 2026, `design/archive/border-draft.md`,
   notes 7.14): the level cap is 90; gear tiers 85 (watch-tempered) and 90
   (oath-lacquered) in the shops and as drops with +8; the level 85 skills at
   the trainers for 52 gold towers: Battle rhythm, Black venom
@@ -872,7 +872,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   drawn bent is also laid out one floor at a time, and the straighter of the
   two is used; only the border's map changes. Claude's additions while
   building are listed in notes 7.14. Tests in `test/border.test.js`.
-- **Levels 90 to 100, half A** (15 December 2026, `design/last-door-draft.md`,
+- **Levels 90 to 100, half A** (15 December 2026, `design/archive/last-door-draft.md`,
   notes 7.15): the level cap is 100; gear tiers 95 (true-cast) and 100
   (Torvah-made) in the shops and as drops with +9; the level 95 skills at the
   trainers for 63 gold towers: Last stand (`skills.stands`), Finishing blow,
@@ -893,7 +893,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   and "doneNothing". Claude's additions while building are listed in notes 7.15.
   Tests in `test/last-door.test.js`.
 - **The hill fort, the level 25 dungeon** (22 December 2026,
-  `design/hill-fort-draft.md`, notes 7.17, the user: "Build it", "Build the
+  `design/archive/hill-fort-draft.md`, notes 7.17, the user: "Build it", "Build the
   fort"): the rules all three dungeons share are in `server/dungeon.js` (one
   group of 1 to 4 at a time, monsters fitted to how many go in, reset 5
   minutes after the last leaves, an hour between visits, death brings you back
@@ -904,7 +904,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   --dungeon` measures single fights and `--visit` whole visits. Tests in
   `test/dungeon-rules.test.js` and `test/hill-fort.test.js`.
 - **The *Ruin*, the level 50 dungeon** (22 December 2026,
-  `design/ruin-draft.md`, notes 7.17, the user: "Build it"): `areas/ruin.txt`,
+  `design/archive/ruin-draft.md`, notes 7.17, the user: "Build it"): `areas/ruin.txt`,
   18 rooms and the Ice Track outside, on the hill fort's rules with nothing new
   in the engine: Skorvug Dhazh, Bolzhug and Ghezhk, who each bar the way, then
   Captain Uzhda Krazhul with her brother Dhorg, and Krazhul's silver call. Eyla is in
@@ -915,13 +915,13 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   beastmen, and Abyssal or Low Tennic in their writing and speech. Ids in the
   area files didn't change, except in the *Ruin*, which wasn't committed yet.
 - **Shut-Gate Keep, the level 75 dungeon** (22 December 2026,
-  `design/keep-draft.md`, notes 7.17): `areas/keep.txt`, 20 rooms and the Inlet
+  `design/archive/keep-draft.md`, notes 7.17): `areas/keep.txt`, 20 rooms and the Inlet
   Path outside. Mugg, Drosa, Radko and Asta each bar the way, then Vigmar
   Shut-Gate and his gate key. Asta gives up instead of dying: a monster that
   "yields" can now have a "dies:" line. Halvar is in `quest-script.js`. Tests in
   `test/keep.test.js`.
 - **The North Pass and the white dragon** (22 December 2026,
-  `design/dragon-draft.md`, notes 7.17): `areas/north-pass.txt`, a level 100
+  `design/archive/dragon-draft.md`, notes 7.17): `areas/north-pass.txt`, a level 100
   short cut from the Sled Landing to the Frozen Flats, with Kethis's lair above
   it for one to ten players, and ten unique items. New in area files: "up to 10"
   (`dungeon.js`), "pass:" (`game.js`, `passShut`), "breathes:", "hoard:" and
@@ -934,7 +934,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   hit harder and have "shuts:" too, tuned to the same targets. Tests in
   `test/dragon.test.js`.
 - **The smugglers' den, the sewer dungeon (23 December 2026)**
-  (`design/sewer-draft.md`, notes 7.19): `areas/sewer.txt`, seven rooms, in
+  (`design/archive/sewer-draft.md`, notes 7.19): `areas/sewer.txt`, seven rooms, in
   through the grate By the Sewer Outlet. New in area files: "| matches 15-20" on
   a "dungeon:" line (`dungeons.levelFor`; levels in the file are for the lowest)
   and "wayout:" (`dungeons.wayOut`, `dungeons.leave`; the ladder to the menhir,
@@ -942,47 +942,47 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   takes any level, in the newest plain gear for it. Tests in
   `test/sewer.test.js`.
 - **Bosses outside the dungeons fit the fight (23 December 2026)**
-  (`design/boss-odds-draft.md`, notes 7.20): all 22 have "fits:" (hits and damage
+  (`design/archive/boss-odds-draft.md`, notes 7.20): all 22 have "fits:" (hits and damage
   only, with no "lair:") and "shuts:". `combat.js`: `fitsFight`, `setStrength` and
   `joinsFight`; `sharing.js` counts healers. `sim/group-skills.js --named` measures
   one, and `--aim=70` finds its strength. Tests in `test/boss-odds.test.js`.
-- **Groups and chat (23 December 2026)** (`design/groups-draft.md`, notes 7.21):
+- **Groups and chat (23 December 2026)** (`design/archive/groups-draft.md`, notes 7.21):
   `server/groups.js` holds tell, reply, chat, ignore, groups (in memory only),
   following and the Group box's data. `game.move` is now `step` plus
   `groups.walked`, which moves followers. `dungeon.js` and `lighthouse.js` ask
   `groups.goesWith` who goes in. "say" has a 300-character limit and drops color
   codes. Tests in `test/groups.test.js`.
-- **The fight panel (23 December 2026)** (`design/fight-panel-draft.md`, notes 7.22):
+- **The fight panel (23 December 2026)** (`design/archive/fight-panel-draft.md`, notes 7.22):
   `server/fight-panel.js` only reads the game. Its `why` repeats the checks in
   `skills.js` and the others, so **a new skill, or a new reason to refuse one, needs
   a line there too**; the tests compare each reason with the command's own answer.
   `combat.numberFoe` gives out foe numbers. Tests in `test/fight-panel.test.js`.
-- **Dungeon loot (23 December 2026)** (`design/dungeon-loot-draft.md`, notes 7.23):
+- **Dungeon loot (23 December 2026)** (`design/archive/dungeon-loot-draft.md`, notes 7.23):
   "prizes: 35% | item = class/class, item" in an area file; `combat.prizesFor` rolls
   once for each helper. `sim/group-skills.js --prizes=keep` dresses the test
   characters in a dungeon's pieces, and `--pieces=mastercrafted` in as many
   mastercrafted ones. Tests in `test/dungeon-loot.test.js`.
-- **Bosses for good gear (23 December 2026)** (`design/boss-gear-draft.md`, notes
+- **Bosses for good gear (23 December 2026)** (`design/archive/boss-gear-draft.md`, notes
   7.24): the first number in each boss's "fits:" went up. `sim/group-skills.js
   --worn=6` dresses the test characters in what they'd have found, using the game's
   own drops, and `sim/tune-bosses.js` checks or tunes all 36 bosses at once.
   **Tune new bosses with it, not in plain gear.**
-- **Faster leveling past 40 (23 December 2026)** (`design/leveling-draft.md`, notes
+- **Faster leveling past 40 (23 December 2026)** (`design/archive/leveling-draft.md`, notes
   7.25): `R.restSpeed(level)` speeds up rest past 40; `quests.worth` pays the
   patrols past 40, and less to someone below their level. `sim/leveling.js` shows
   where a kill's time goes and tries other rules. Tests in `test/leveling.test.js`.
 - **Ready-made test characters and the daily saves copy (23 December 2026)**
-  (`design/test-characters-draft.md`, notes 7.30): `server/test-characters.js` makes,
+  (`design/archive/test-characters-draft.md`, notes 7.30): `server/test-characters.js` makes,
   remakes and deletes characters marked `test: true`, and refuses any other. Its
   `foundGear` is shared with `sim/group-skills.js`, so the order of its dice matters.
   `combat.mastercraftedItem` is the drop itself, split from the chance of one.
   `server/save-backups.js` runs only in the real server, not in tests' `createServer`.
   Tests in `test/test-characters.test.js` and `test/save-backups.test.js`.
-- **Bosses set with real stats (23 December 2026)** (`design/boss-stats-draft.md`,
+- **Bosses set with real stats (23 December 2026)** (`design/archive/boss-stats-draft.md`,
   notes 7.31): `sim/group-skills.js` with `--worn` or `--prizes` takes its stats from
   `statsAt` in `server/test-characters.js`, so gear isn't counted twice. The first
   number in every boss's "fits:" came down. Tune bosses with `sim/tune-bosses.js`.
-- **Boss moves (23 December 2026)** (`design/boss-moves-draft.md`, notes 7.32):
+- **Boss moves (23 December 2026)** (`design/archive/boss-moves-draft.md`, notes 7.32):
   `server/boss-moves.js`; "dodge", "brace" and their buttons; `move:` lines for Krupa,
   Grell, Krazhul and Vigmar. The clock is on the boss and ticks before the players'
   rounds; damage uses the fumble dice, so the fight's own dice don't shift. The simulator
@@ -993,12 +993,12 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   game up. Numbers are at its top. The scrolling is `following` and `toBottom` in
   `public/client.js`. Tests in `test/login-limits.test.js`; the scrolling was checked in the
   browser only.
-- **High-level balance (23 December 2026)** (`design/high-level-draft.md`, notes 7.34):
+- **High-level balance (23 December 2026)** (`design/archive/high-level-draft.md`, notes 7.34):
   `levelGap`, `holyGrowth`, `ARCANE_FOCUS` and `SKYFALL_MULT` in
   `server/combat-rules.js`. Measure solo fights with `node sim/group-skills.js --dungeon
   500 1 100 o103 1 --worn=6` (level 100 against one 3 above), not `sim/past-40.js`, whose
   characters have stats the game doesn't allow. Tests in `test/class-balance.test.js`.
-- **Side stories past 40, all six (23 December 2026)** (`design/side-stories-draft.md`,
+- **Side stories past 40, all six (23 December 2026)** (`design/archive/side-stories-draft.md`,
   notes 7.35): `the-good-tent` and `the-trial-run` in `server/quest-script.js`, with two new
   rooms each in `areas/northern-sea.txt` and `areas/deep-ice.txt`. "pitch tent" and "blow
   whistle" are `server/travel-gear.js`; `game.restsWell(room)` says if a room is a place to
@@ -1012,7 +1012,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   mare's bell are `server/fight-gear.js`, called from `combat.js`. A task's `follow:` words
   make "follow" do what "sneak" does. Measure both items with `sim/group-skills.js --story-gear`.
   Tests in `test/side-stories.test.js`.
-- **The Prefect's Park (23 December 2026)** (`design/park-draft.md`, notes 7.37):
+- **The Prefect's Park (23 December 2026)** (`design/archive/park-draft.md`, notes 7.37):
   `areas/park.txt`, north from the Mastodon Ground; Tuuli and Jarmo in
   `server/quest-script.js`. New in area files: "pen:" ("open pen", in `server/dungeon.js`)
   and "eases 3%" after "matches". A boss that gives up can now leave "prizes:" and
@@ -1025,28 +1025,28 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   through the server's `safely`; without a guard (in tests) errors are still thrown. A new
   part of the tick should go through `guard` too. Tests in `test/status-changes.test.js` and
   `test/tick-safety.test.js`.
-- **Risk in the quests' other ways (24 December 2026)** (`design/quest-risk-draft.md`, notes
+- **Risk in the quests' other ways (24 December 2026)** (`design/archive/quest-risk-draft.md`, notes
   7.39): `questWayChance` in `server/combat-rules.js`; `foesOf`, `wayChance`, `shutFor`,
   `oddsLine` and `failWay` in `server/quests.js`, used by `task()`. The failed way is saved
   as `quests.active[id].shut`. It has its own dice, `luck` in `createServer`: a test that
   passes `rng` always succeeds unless it passes `luck` too, and a test with neither should
   pass `ALWAYS` (`server/rng.js`). Tests in `test/quest-risk.test.js`.
-- **Class balance at the top (24 December 2026)** (`design/top-balance-draft.md`, notes
+- **Class balance at the top (24 December 2026)** (`design/archive/top-balance-draft.md`, notes
   7.40): `spellGapLeft`, `classAttack`, `steadyHand` and `JUDGMENT` in
   `server/combat-rules.js`, used in `spellDamage` (`server/skills.js`) and `attackValue`
   (`server/combat.js`). Kethis's Hits for six or more in `areas/north-pass.txt`. Tests in
   `test/class-balance.test.js`.
-- **Priests' Defence (24 December 2026)** (`design/priest-defence-draft.md`, notes 7.41):
+- **Priests' Defence (24 December 2026)** (`design/archive/priest-defence-draft.md`, notes 7.41):
   `spiritDefence` in `server/combat-rules.js`, used in `defenceValue` (`server/combat.js`)
   and in the simulator's copy (`sim/built.js`). Tests in `test/class-balance.test.js`.
-- **Boss strengths and weaknesses (24 December 2026)** (`design/boss-traits-draft.md`, notes
+- **Boss strengths and weaknesses (24 December 2026)** (`design/archive/boss-traits-draft.md`, notes
   7.42): `server/traits.js`, asked by `server/combat.js` and `server/skills.js`. Area file
   lines for a monster: `hurts: shots 130%, spells 70%`, `armour: none` or `thick`, `swings: wild`
   or `sure`, `quick: yes`, and `called:` for a short name. Tests in `test/boss-traits.test.js`.
-- **Slow on bosses (24 December 2026)** (`design/boss-slow-draft.md`, notes 7.43): `BOSS_SLOW` in
+- **Slow on bosses (24 December 2026)** (`design/archive/boss-slow-draft.md`, notes 7.43): `BOSS_SLOW` in
   `server/combat-rules.js`, counted at the end of a round in `server/skills.js`. Tests in
   `test/level-65.test.js`.
-- **Fights end for everyone (24 December 2026)** (`design/keep-no-priest-draft.md`, notes 7.44):
+- **Fights end for everyone (24 December 2026)** (`design/archive/keep-no-priest-draft.md`, notes 7.44):
   `fightTick` in `server/combat.js` ends a fight when a friend kills the last foe. Tests in
   `test/level-65.test.js`.
 - **Walking saves less, and quicker checks (24 December 2026)** (notes 7.45): `saveSoon` and
@@ -1054,21 +1054,21 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   sneaking, and every other move still saves at once. `scripts/run-tests.js` runs the tests with
   `scripts/quick-passwords.js` loaded; `scripts/check-all.js` runs its parts side by side. Tests
   in `test/walk-saves.test.js`; a test that reads the save file after a step must tick 5 seconds.
-- **The journal says who has work (24 December 2026)** (`design/journal-draft.md`, notes 7.46):
+- **The journal says who has work (24 December 2026)** (`design/archive/journal-draft.md`, notes 7.46):
   `server/work.js`, with the range, the number of lines, the hidden region and how each region is
   said at the top. `isThere` and `roomOf` in `server/quests.js` say where a person stands for a
   character; `peopleIn` uses them too. Tests in `test/journal-work.test.js`.
-- **New kinds of story task (24 December 2026)** (`design/story-tasks-draft.md`, notes 7.47):
+- **New kinds of story task (24 December 2026)** (`design/archive/story-tasks-draft.md`, notes 7.47):
   `server/story-tasks.js` has the step types `work`, `trail` and `persuade`, described at its top,
   and what the area checker looks for. `quests.js` calls it from `describeRoom`, `talk`,
   `advance`, `onEnter`, `journal` and `validate`; `game.js` offers it each command after the
   directions, and `ask` first; `skills.use` offers it a spell with a target. `gone` on an older
   `task` step makes its foe leave (`goesAway` in `combat.js`). Tests in `test/story-tasks.test.js`.
-- **Six more stories with the new tasks (24 December 2026)** (`design/story-tasks-2-draft.md`,
+- **Six more stories with the new tasks (24 December 2026)** (`design/archive/story-tasks-2-draft.md`,
   notes 7.48): the words are in `quest-script.js`. A part of a `work` step can have `wrong`
   choices and a `which` (the great wheel), and `ask.person` can be a list. Tests are in
   `test/story-tasks.test.js`.
-- **Keelrest and Overdue (24 December 2026)** (`design/airship-draft.md`, notes 7.49):
+- **Keelrest and Overdue (24 December 2026)** (`design/archive/airship-draft.md`, notes 7.49):
   `areas/keelrest.txt`; people, story and patrols in `quest-script.js`; the choice, `the-agent`, in
   `standing.js`. In a `work` step, parts can now share a verb (`wake water`, `wake fire`), and `pray`
   can be its own text. `advance` in `quests.js` shows a task's hint when a trail ends at it. Tests in

@@ -1,7 +1,7 @@
 # Behind the Last Door, levels 90 to 100: a copy of our world, built by an
 # animal that has only ever heard it, and the cult that keeps people there.
 # Claude's draft, approved by the user on 15 December 2026
-# (design/last-door-draft.md). Reached by "travel door" from Dockside, or
+# (design/archive/last-door-draft.md). Reached by "travel door" from Dockside, or
 # from the Wardens' Post below the engine; "travel docks" from the Doorway
 # goes home. The room called the Last Door, below the engine, stays shut.
 # The Doorway is the campsite; the Root is the menhir, three rooms away, and
@@ -47,7 +47,7 @@ description:
   tracks in it, because tracks don't make a noise. Yours fill in behind
   you. Now and then a cart goes by you to the north, by the sound of it.
 
-# What the Carter Said (design/side-stories-draft.md).
+# What the Carter Said (design/archive/side-stories-draft.md).
 room: turning-place
 name: The Turning Place
 light: dim
@@ -639,7 +639,7 @@ description:
   A plain iron ring, worn thin at the back where he turns it with his
   thumb. A herring is scratched on the inside.
 
-# Vilem's thanks for "What the Carter Said" (design/side-stories-draft.md).
+# Vilem's thanks for "What the Carter Said" (design/archive/side-stories-draft.md).
 # What it does in a fight is in server/fight-gear.js.
 item: mares-bell
 name: the mare's bell

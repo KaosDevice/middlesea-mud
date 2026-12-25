@@ -1,4 +1,4 @@
-// The deep ice, levels 50 to 60 (design/deep-ice-draft.md): measures its
+// The deep ice, levels 50 to 60 (design/archive/deep-ice-draft.md): measures its
 // monsters, bands, named ones, the group fight, the gear and the level 55
 // skills before anything is built.
 // Usage: node sim/deep-ice.js [part ...] [fightsPerLine]

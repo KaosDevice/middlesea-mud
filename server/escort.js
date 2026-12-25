@@ -1,5 +1,5 @@
 // Somebody to free and take home (the user's requests and picks, 4 and 23
-// December 2026; design/lighthouse-cultists-draft.md). First used by the
+// December 2026; design/archive/lighthouse-cultists-draft.md). First used by the
 // lighthouse's cast-outs: an adventure with a "captive:" line has one person
 // tied up in that room, rolled with the adventure: one of four trades, with
 // a name from a short list, so it isn't the same person every time.

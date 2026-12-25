@@ -1,6 +1,6 @@
 # The northern sea, levels 40 to 50: the sea ice, the ice caves, the
 # stranded slave ship Sorrow and the far shore. Claude's draft, approved by
-# the user on 15 December 2026 (design/northern-sea-draft.md). Reached by
+# the user on 15 December 2026 (design/archive/northern-sea-draft.md). Reached by
 # Halka Long-Track's dog sled: "travel sea" from the tribe lands' Sledge
 # Camp, and "travel tundra" back from the Sled Landing. The Hunters' Camp
 # is the campsite; the Black Skerry is the menhir, four rooms away, and
@@ -76,7 +76,7 @@ description:
   wells. Most of them are rimmed with blood. The water in them rises and
   falls, as if the sea were asleep.
 
-# The Good Tent (design/side-stories-draft.md): two rooms west of the seal holes.
+# The Good Tent (design/archive/side-stories-draft.md): two rooms west of the seal holes.
 room: drying-racks
 name: The Drying Racks
 light: sunlit
@@ -374,7 +374,7 @@ description:
   A black and white whale sliding along the edge of the ice. It tips the
   floes to see what falls off.
 
-# She only fights if you do (design/washed-hands-draft.md).
+# She only fights if you do (design/archive/washed-hands-draft.md).
 monster: red-tracker
 name: a red-handed tracker
 level: 47
@@ -623,7 +623,7 @@ description:
   A plain ring of dark gold, too heavy for its size. Serpents are cut round
   the inside, where the one who wears it can't see them.
 
-# Toruk's thanks for "Washed Hands" (design/washed-hands-draft.md).
+# Toruk's thanks for "Washed Hands" (design/archive/washed-hands-draft.md).
 item: arvos-mittens
 name: Arvo's mittens
 kind: armour
@@ -640,7 +640,7 @@ description:
   Sealskin mittens with the fur inside, sewn in small, even stitches. The
   fingers fold back and button down, to leave them free for a bowstring.
 
-# Aila's thanks for "The Good Tent" (design/side-stories-draft.md). What it
+# Aila's thanks for "The Good Tent" (design/archive/side-stories-draft.md). What it
 # does is in server/travel-gear.js.
 item: ailas-tent
 name: Aila's small tent

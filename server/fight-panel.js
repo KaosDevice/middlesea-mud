@@ -1,4 +1,4 @@
-// The fight panel (design/fight-panel-draft.md, approved 23 December 2026):
+// The fight panel (design/archive/fight-panel-draft.md, approved 23 December 2026):
 // what the web page shows of a fight (the Foes box, and a button for each
 // skill), and "fight", which prints the foes as text. It only reads the
 // game; every button types a command. The reasons a button is grey follow

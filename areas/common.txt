@@ -290,7 +290,7 @@ description:
   A stoppered clay vial of something green and bitter-smelling, sealed
   with a dab of wax and a halfling's thumbprint.
 
-# Poison, half A (design/poison-draft.md): sold at the apothecary.
+# Poison, half A (design/archive/poison-draft.md): sold at the apothecary.
 item: antidote
 name: a vial of antidote
 kind: potion
@@ -302,7 +302,7 @@ description:
   leaves and vinegar. A paper label reads "For bites and stings. Drink
   it all."
 
-# Haste (design/player-conditions-draft.md, the second piece): sold at the
+# Haste (design/archive/player-conditions-draft.md, the second piece): sold at the
 # apothecary, 10 moons (the user's pick).
 item: swiftness-draught
 name: a swiftness draught
@@ -315,7 +315,7 @@ description:
   sealed with red wax and a halfling's thumbprint. It smells of mint and
   lightning.
 
-# Players' poisons (design/player-conditions-draft.md): sold at Vesna's
+# Players' poisons (design/archive/player-conditions-draft.md): sold at Vesna's
 # stall, only to rogues and scouts who know Use Poison. "apply venom".
 item: blade-venom
 name: a pot of blade venom

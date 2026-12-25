@@ -1,5 +1,5 @@
 // Where the time goes when leveling alone, and what different fixes would do
-// (design/leveling-draft.md). Usage: node sim/leveling.js [fights] [seed]
+// (design/archive/leveling-draft.md). Usage: node sim/leveling.js [fights] [seed]
 //
 // A kill = fight rounds x 6 seconds + waiting for Hits and Power (or Stamina)
 // to come back, whichever takes longer + 30 seconds to find the next monster.

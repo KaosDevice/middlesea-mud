@@ -29,7 +29,7 @@ const SKILLS = {
   'quick-shot': { name: 'Quick shot', pool: 'stamina', amount: 5, verb: 'quickshot', timing: 'next', effect: 'A second bow shot this round. Once per fight.' },
   'mark-prey': { name: 'Mark prey', pool: 'stamina', amount: 4, verb: 'mark', timing: 'free', effect: 'Your attacks on the target do +2 damage for 5 rounds.' },
   firebolt: { name: 'Firebolt', pool: 'power', amount: 4, verb: 'firebolt', timing: 'long', effect: '3-8 fire damage plus your Intellect bonus, and a tenth more on top. Double against monsters weak to fire; nothing against those that resist it. Reaches far; takes the round to cast.' },
-  // The user's idea and picks, 29 November 2026 (design/burning-draft.md).
+  // The user's idea and picks, 29 November 2026 (design/archive/burning-draft.md).
   'frost-dart': { name: 'Frost Dart', pool: 'power', amount: 4, verb: 'dart', timing: 'long', effect: '3-8 frost damage plus your Intellect bonus, and a tenth more on top. Double against monsters weak to frost; nothing against those that resist it. Reaches far; takes the round to cast.' },
   'mage-armour': { name: 'Mage Armour', pool: 'power', amount: 5, verb: 'armour', timing: 'action', precast: true, effect: 'Blows against you are reduced by 3 (+1 per 5 levels), and monsters are 10% less likely to hit you, for 50 rounds (5 minutes). Instant; can be cast before a fight.' },
   'frost-grip': { name: 'Frost grip', pool: 'power', amount: 5, verb: 'frost', timing: 'action', effect: '2-6 frost damage (double against monsters weak to frost, none against those that resist it), and the target can\'t move closer for 2 rounds. Reaches far; instant.' },
@@ -39,49 +39,49 @@ const SKILLS = {
   blessing: { name: 'Blessing', pool: 'power', amount: 3, verb: 'blessing', timing: 'action', precast: true, effect: '+10% to hit for 5 rounds, on you or a player here: "cast blessing" or "cast blessing <name>". Instant; can be cast before a fight.' },
   'divine-inspiration': { name: 'Divine Inspiration', pool: 'power', amount: 5, verb: 'inspiration', timing: 'free', effect: 'One extra melee attack each round for 5 rounds. Doesn\'t use your round.' },
   smite: { name: 'Smite', pool: 'power', amount: 6, verb: 'smite', timing: 'long', effect: '4-10 damage plus your Spirit bonus. Reaches close; takes the round to cast. Costly: against a foe already at hand, a blow with Divine Inspiration usually does more. Best for a foe that\'s close but not yet at hand, or to finish one off.' },
-  // Poison half B (the user's picks, 29 November 2026; design/poison-draft.md).
+  // Poison half B (the user's picks, 29 November 2026; design/archive/poison-draft.md).
   cleanse: { name: 'Cleanse', pool: 'power', amount: 3, verb: 'cleanse', timing: 'action', effect: 'Ends poison (venom or numbing), paralysis and slow on you or a player here: "cast cleanse" or "cast cleanse <name>". Instant; works out of a fight too.' },
-  // Slow and Haste (design/player-conditions-draft.md, the second piece; the user's picks, 29 November 2026).
+  // Slow and Haste (design/archive/player-conditions-draft.md, the second piece; the user's picks, 29 November 2026).
   slow: { name: 'Slow', pool: 'power', amount: 3, verb: 'slow', timing: 'action', effect: 'Your target acts only every other round for the rest of the fight, unless it shrugs it off (stronger creatures more often). A boss with two or more people fighting it shakes it off after 6 rounds, and it won\'t work twice. Reaches far; instant.' },
   haste: { name: 'Haste', pool: 'power', amount: 8, verb: 'haste', timing: 'action', precast: true, effect: 'Two turns a round for 3 rounds, on you or a player here: "cast haste" or "cast haste <name>". A damage spell or Mend you cast is cast again on the second turn. Instant; can be cast before a fight. Haste and slow cancel each other out.' },
-  // The holds (design/player-conditions-draft.md, the third piece; the user's picks, 29 November 2026).
+  // The holds (design/archive/player-conditions-draft.md, the third piece; the user's picks, 29 November 2026).
   'hold-person': { name: 'Hold Person', pool: 'power', amount: 3, verb: 'hold', timing: 'action', effect: 'A person-like foe next to you (one that fights with a weapon) can\'t move or attack for 4 rounds, unless it shrugs it off (stronger foes more often). Once a fight; instant.' },
   'hold-monster': { name: 'Hold Monster', pool: 'power', amount: 3, verb: 'hold', timing: 'action', effect: 'Any foe next to you can\'t move or attack for 4 rounds, unless it shrugs it off (stronger foes more often). Once a fight; instant.' },
-  // Players' poisons (design/player-conditions-draft.md; the user's picks, 29 November 2026).
+  // Players' poisons (design/archive/player-conditions-draft.md; the user's picks, 29 November 2026).
   'use-poison': { name: 'Use Poison', pool: null, amount: 0, verb: 'apply', timing: 'command', effect: 'Coat your weapon with a dose of blade venom (sold only to those who know this, at Vesna\'s stall below Trainers\' Row): each blow that lands has a 50% chance to poison, for 1 to (2 + your level / 10) a round for 5 rounds, unless it shrugs it off. Out of a fight it lasts through your next fight; in one, it takes your attack and lasts that fight.' },
-  // The level 45 skills (design/northern-sea-draft.md, section 8; approved 15 December 2026).
+  // The level 45 skills (design/archive/northern-sea-draft.md, section 8; approved 15 December 2026).
   challenge: { name: 'Challenge', pool: 'stamina', amount: 4, verb: 'challenge', timing: 'free', effect: 'Every foe attacking a friend (anyone fighting the same monster as you) turns on you for 2 rounds, unless it shrugs it off. Doesn\'t use your round; one try a round.' },
   'deep-cut': { name: 'Deep cut', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'A strike from hiding does three times the damage, not double.' },
   'pinning-shot': { name: 'Pinning shot', pool: 'stamina', amount: 5, verb: 'pin', timing: 'next', effect: 'Your next ranged hit also stops the target moving closer for 2 rounds. Once a fight.' },
   'arcane-focus': { name: 'Arcane focus', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'Your spells do 15% more damage.' },
   renewal: { name: 'Renewal', pool: 'power', amount: 6, verb: 'renewal', timing: 'action', precast: true, effect: 'Heals 4 Hits plus half your Spirit bonus each round for 5 rounds, on you or a player here: "cast renewal" or "cast renewal <name>". Instant; can be cast before a fight.' },
   guard: { name: 'Guard', pool: 'stamina', amount: 4, verb: 'guard', timing: 'command', effect: 'For 5 rounds you take half of every blow that lands on one friend fighting the same monster: "guard <name>". Doesn\'t use your round. It never takes you below 1 Hit: the guard breaks instead.' },
-  // The level 55 skills (design/deep-ice-draft.md, section 8; approved 15 December 2026).
+  // The level 55 skills (design/archive/deep-ice-draft.md, section 8; approved 15 December 2026).
   'second-wind': { name: 'Second wind', pool: null, amount: 0, verb: 'wind', timing: 'action', effect: 'Get back a quarter of your Hits. Takes your round. Once a fight.' },
   vanish: { name: 'Vanish', pool: 'stamina', amount: 10, verb: 'vanish', timing: 'action', effect: 'Slip out of sight in the middle of a fight: nothing next to you can strike you this round, and your next blow is a strike from hiding. If a friend is fighting the same foes, they turn on your friend. Takes your round. Once a fight.' },
   'steady-hand': { name: 'Steady hand', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'Your ranged attacks do 3 more damage, 1 more every 10 levels after 55, and up to 8 more again between levels 70 and 100.' },
   'chain-lightning': { name: 'Chain lightning', pool: 'power', amount: 9, verb: 'chain', timing: 'long', effect: '5-12 lightning damage plus your Intellect bonus, and half as much to up to two other foes fighting you. Double against monsters weak to lightning; nothing against those that resist it. Costly: best against one strong foe in a short fight, as Firebolt goes further on the same Power and Thunderclap does more to a group. Reaches far; takes the round to cast.' },
   'oath-strike': { name: 'Oath strike', pool: 'power', amount: 6, verb: 'oath', timing: 'next', effect: 'Your next blow that lands also does your Spirit bonus twice over, and half as much again to the undead. A miss doesn\'t use it up.' },
-  // The level 65 skills (design/below-draft.md, section 8; approved 15 December 2026).
+  // The level 65 skills (design/archive/below-draft.md, section 8; approved 15 December 2026).
   'shield-wall': { name: 'Shield wall', pool: 'stamina', amount: 8, verb: 'wall', timing: 'free', effect: 'For 4 rounds, you and each friend fighting beside you take 3 less from every blow. Needs a shield. Doesn\'t use your round.' },
   hamstring: { name: 'Hamstring', pool: 'stamina', amount: 5, verb: 'hamstring', timing: 'next', effect: 'Your next melee hit also slows the target: it acts only every other round for 4 rounds, unless it shrugs it off. One try on each foe.' },
   snare: { name: 'Snare', pool: 'stamina', amount: 6, verb: 'snare', timing: 'command', effect: 'Set it before a fight, and it stays ready until a fight springs it. In that fight each foe that closes to melee with you is held for 3 rounds, once, unless it shrugs it off. It works when you are attacked on sight too.' },
   ward: { name: 'Ward', pool: 'power', amount: 10, verb: 'ward', timing: 'action', effect: 'Soaks the next damage from blows, up to half your level, on you or a player here who is fighting: "cast ward" or "cast ward <name>". Takes your round; it ends with the fight. Best against a crowd or for a friend: against one strong foe, a damage spell does more.' },
   'healing-circle': { name: 'Healing circle', pool: 'power', amount: 14, verb: 'circle', timing: 'long', effect: 'A Mend for you and everyone fighting beside you. Takes the round to cast.' },
-  // The level 75 skills (design/rampart-draft.md, section 8; approved 15 December 2026).
+  // The level 75 skills (design/archive/rampart-draft.md, section 8; approved 15 December 2026).
   sunder: { name: 'Sunder', pool: 'stamina', amount: 6, verb: 'sunder', timing: 'next', effect: 'Your next hit also halves the target\'s armor for 5 rounds, for everyone fighting it.' },
   riposte: { name: 'Riposte', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'When a blow in melee misses you, a 20% chance to strike back at once with your main weapon.' },
   'rapid-fire': { name: 'Rapid fire', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'When you shoot a bow, a 50% chance of a second arrow at another foe fighting you.' },
   'deep-frost': { name: 'Deep frost', pool: 'power', amount: 12, verb: 'deep', timing: 'long', effect: '8-22 frost damage to every foe fighting you (double against monsters weak to frost, none against those that resist it), and none of them can move closer for 2 rounds. Takes the round to cast. Without a weakness to frost, Thunderclap does about as much for less Power; this one also keeps them off.' },
   banish: { name: 'Banish', pool: 'power', amount: 10, verb: 'banish', timing: 'long', effect: '8-18 damage plus your Spirit bonus, doubled against the undead. Reaches close; takes the round to cast, but a hit can\'t spoil it. Costly: best against the undead. Against a living foe already at hand, blows with Divine Inspiration do about as well.' },
-  // The level 85 skills (design/border-draft.md, section 8; approved 15 December 2026).
+  // The level 85 skills (design/archive/border-draft.md, section 8; approved 15 December 2026).
   'battle-rhythm': { name: 'Battle rhythm', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'When you attack in melee, a 20% chance each round of one more blow with your main weapon.' },
   'black-venom': { name: 'Black venom', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'The venom you put on your weapon (Use Poison) does double damage, lasts 8 rounds instead of 5, and is shrugged off 10% less often.' },
   volley: { name: 'Volley', pool: 'stamina', amount: 10, verb: 'volley', timing: 'action', effect: 'One arrow at every foe fighting you, near or far. Needs a bow. Takes your round. Best against two foes or more.' },
   quicken: { name: 'Quicken', pool: 'power', amount: 8, verb: 'quicken', timing: 'free', effect: 'The next long spell you cast in this fight lands at once, before your foes can act, and can\'t be spoiled. The spell still takes your round, and its own Power. Once a fight.' },
   sanctuary: { name: 'Sanctuary', pool: 'power', amount: 12, verb: 'sanctuary', timing: 'action', effect: 'Nothing attacks you, or a player here who is fighting, for 2 rounds (this one and the next), or until they attack: "cast sanctuary" or "cast sanctuary <name>". Whoever is under it holds back their usual attack; a move or a spell at a foe, or "kill", ends it. Healing doesn\'t. Takes your round. Once a fight.' },
   unshaken: { name: 'Unshaken', pool: null, amount: 0, verb: null, timing: 'passive', effect: 'You and every friend fighting beside you get +15% on Will rolls: to stay on your feet, and against wails and paralysis.' },
-  // The level 95 skills (design/last-door-draft.md, section 8; approved 15 December 2026).
+  // The level 95 skills (design/archive/last-door-draft.md, section 8; approved 15 December 2026).
   'last-stand': { name: 'Last stand', pool: 'stamina', amount: 12, verb: 'last', timing: 'free', effect: 'For 3 rounds, nothing can take you below 1 Hit. Doesn\'t use your round. Once a fight.' },
   'finishing-blow': { name: 'Finishing blow', pool: 'stamina', amount: 10, verb: 'finish', timing: 'next', effect: 'Your next attack on a foe with under a quarter of its Hits left does double damage. It stays readied until there is one.' },
   heartseeker: { name: 'Heartseeker', pool: 'stamina', amount: 12, verb: 'heartseeker', timing: 'next', effect: 'Your next shot with a bow or a gun can\'t miss, and is a critical blow. Once a fight.' },
@@ -156,16 +156,16 @@ const GODS = {
 // Training prices in copper bits, by the level a skill is learned at.
 // Level 5 skills come free on joining. (1 gold tower = 100 bits.)
 // Level 30 (Haste, the only skill there): 900 bits, the user's pick, 29
-// November 2026. Level 45: 1,800 (design/northern-sea-draft.md).
-// Level 55: 2,500 (design/deep-ice-draft.md). Level 65: 3,300 (design/below-draft.md).
-// Level 75: 4,200 (design/rampart-draft.md). Level 85: 5,200 (design/border-draft.md).
-// Level 95: 6,300 (design/last-door-draft.md).
+// November 2026. Level 45: 1,800 (design/archive/northern-sea-draft.md).
+// Level 55: 2,500 (design/archive/deep-ice-draft.md). Level 65: 3,300 (design/archive/below-draft.md).
+// Level 75: 4,200 (design/archive/rampart-draft.md). Level 85: 5,200 (design/archive/border-draft.md).
+// Level 95: 6,300 (design/archive/last-door-draft.md).
 const PRICES = { 5: 0, 15: 200, 25: 600, 30: 900, 35: 1200, 45: 1800, 55: 2500, 65: 3300, 75: 4200, 85: 5200, 95: 6300 };
 
 const JOIN_LEVEL = 5;
 
 // The trainer's class kit, handed over on joining (approved 27 November
-// 2026, design/class-kits-draft.md): a level-5 "sturdy" weapon, a full
+// 2026, design/archive/class-kits-draft.md): a level-5 "sturdy" weapon, a full
 // level-5 armour set in the class's weight (chest, legs, head, hands,
 // feet) and a shield where the class uses one. Kit items are trainer's
 // issue: shops won't buy them (the user's pick). "line" is what the

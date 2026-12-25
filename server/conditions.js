@@ -1,4 +1,4 @@
-// Paralysis and slow (design/conditions-draft.md, half A; approved by the
+// Paralysis and slow (design/archive/conditions-draft.md, half A; approved by the
 // user, 29 November 2026). Only monsters do these, only to players
 // ("Monsters only").
 //

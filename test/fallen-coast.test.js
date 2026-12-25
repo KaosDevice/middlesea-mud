@@ -1,4 +1,4 @@
-// The Fallen Coast (the user, 3 December 2026; design/fallen-coast-draft.md,
+// The Fallen Coast (the user, 3 December 2026; design/archive/fallen-coast-draft.md,
 // "Yes, build it"): southwest from the Serpent Stones to the Broken Cliff,
 // down to a shore of four rooms, up from the Boulder Strand to a cliff top
 // of four rooms, and a broken lighthouse ("enter" from the headland; ground,

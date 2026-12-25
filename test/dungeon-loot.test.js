@@ -1,4 +1,4 @@
-// The dungeon bosses' own pieces ("prizes:"; design/dungeon-loot-draft.md,
+// The dungeon bosses' own pieces ("prizes:"; design/archive/dungeon-loot-draft.md,
 // approved 23 December 2026): everyone who shared the kill rolls for
 // themselves, and only gets a piece for their class that they don't have yet.
 const test = require('node:test');

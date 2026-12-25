@@ -4,7 +4,7 @@
 (with Claude's additions under rule 3 and the user's help wording). To be built
 together with the Dex gear cap and the 3% level gap (like the rogue,
 priest and holy warrior fixes). This changes numbers from the mage fix
-(`design/mage-fix-draft.md`, approved 28 November 2026): its +25% spell
+(`design/archive/mage-fix-draft.md`, approved 28 November 2026): its +25% spell
 damage becomes +10%.
 
 The user's picks (combat draft section 30): "mages next"; "Blink first,

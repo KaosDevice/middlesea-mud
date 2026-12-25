@@ -1,4 +1,4 @@
-// Levels 40 to 50, half A (design/northern-sea-draft.md, approved 15
+// Levels 40 to 50, half A (design/archive/northern-sea-draft.md, approved 15
 // December 2026): growth past 40, tiers 45 and 50, the level 45 skills and
 // "huge" monsters.
 const test = require('node:test');

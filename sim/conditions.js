@@ -1,4 +1,4 @@
-// Paralysis, slow and speed (draft, design/conditions-draft.md; the
+// Paralysis, slow and speed (draft, design/archive/conditions-draft.md; the
 // user's "Yes, draft all three", 29 November 2026). Measurements only; no
 // game numbers change.
 //

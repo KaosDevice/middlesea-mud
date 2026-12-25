@@ -1,6 +1,6 @@
 // Wandering monsters: creatures that come and go in a room with a
 // "wanders:" line (the user's request and picks, 3 December 2026; notes
-// 6.5, design/scaled-ones-draft.md). First used by the scaled ones on the
+// 6.5, design/archive/scaled-ones-draft.md). First used by the scaled ones on the
 // Fallen Coast's shore.
 //
 // - A room with nobody in it rolls nothing. When a player walks in, and

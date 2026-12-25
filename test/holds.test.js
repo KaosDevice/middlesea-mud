@@ -1,4 +1,4 @@
-// Hold Person and Hold Monster (design/player-conditions-draft.md, the
+// Hold Person and Hold Monster (design/archive/player-conditions-draft.md, the
 // third piece; the user's picks, 29 November 2026). The fight dice and the
 // fumble dice (misfires and the monster's save) are scripted here.
 const test = require('node:test');

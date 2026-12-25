@@ -1,4 +1,4 @@
-// The map (build step 10; design/map-draft.md, approved 28 November 2026).
+// The map (build step 10; design/archive/map-draft.md, approved 28 November 2026).
 // Each area is laid out from its exits, one floor at a time, widening where
 // two rooms would share a spot. Rooms go on your map once you've seen them
 // with light; the web page gets a box of about 7 by 5 rooms around you, and

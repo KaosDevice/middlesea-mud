@@ -308,7 +308,7 @@
     showSkills(s);
   }
 
-  // ---------- The fight panel (design/fight-panel-draft.md) ----------
+  // ---------- The fight panel (design/archive/fight-panel-draft.md) ----------
   // The Foes box: a click turns on that foe. Every part is redrawn only
   // when it changes, or a click could land on a button being replaced.
   let lastFoes = '';
@@ -410,7 +410,7 @@
     }
   }
 
-  // ---------- The Group box under the map (design/groups-draft.md) ----------
+  // ---------- The Group box under the map (design/archive/groups-draft.md) ----------
   // Who's in your group, their Hits, and their room if it isn't yours. A
   // click on a name starts a tell. Or an invitation, with Yes and No.
   // Redrawn only when it changes, like the gear list.
@@ -489,7 +489,7 @@
     }
   }
 
-  // ---------- The map box (step 10, design/map-draft.md) ----------
+  // ---------- The map box (step 10, design/archive/map-draft.md) ----------
   // About 7 by 5 rooms of your floor around you, drawn from the status
   // data's "map". Rooms you haven't seen show as a short line leading off.
   const SVG = 'http://www.w3.org/2000/svg';

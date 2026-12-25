@@ -1,4 +1,4 @@
-// Ready-made test characters (design/test-characters-draft.md, approved by
+// Ready-made test characters (design/archive/test-characters-draft.md, approved by
 // the user on 23 December 2026, "Build it").
 const test = require('node:test');
 const assert = require('node:assert/strict');

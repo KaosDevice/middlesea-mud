@@ -1,4 +1,4 @@
-// The map (build step 10; design/map-draft.md, approved 28 November 2026).
+// The map (build step 10; design/archive/map-draft.md, approved 28 November 2026).
 // Rooms have only exits, no map positions, so each area is laid out by
 // walking its exits: north is one step up the page, up and down change the
 // floor. When a room would land on a spot already taken, the map widens at
@@ -9,7 +9,7 @@
 // web page's box shows about 7 by 5 rooms of your floor around you; the
 // "map" command prints the whole floor you've mapped in plain characters.
 
-// A diagonal (29 November 2026, design/diagonal-exits-draft.md) is one step
+// A diagonal (29 November 2026, design/archive/diagonal-exits-draft.md) is one step
 // across and one up or down the page.
 const FLAT = {
   north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0],

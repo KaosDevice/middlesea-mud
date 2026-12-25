@@ -1,4 +1,4 @@
-// Poison (design/poison-draft.md; approved by the user, 29 November 2026).
+// Poison (design/archive/poison-draft.md; approved by the user, 29 November 2026).
 //
 // Half A, venom: a venomous monster's blow that lands poisons you 10% of
 // the time (R.VENOM, the user's "Mild"); venom takes 1 Hit a round for 5

@@ -1,4 +1,4 @@
-// The fight panel (design/fight-panel-draft.md, approved 23 December 2026):
+// The fight panel (design/archive/fight-panel-draft.md, approved 23 December 2026):
 // foe numbers, "fight", the Foes box's data, and the skill buttons: what
 // they type, when they're grey and why, and when they're lit.
 const test = require('node:test');

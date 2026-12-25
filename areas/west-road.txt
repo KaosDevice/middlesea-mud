@@ -1,6 +1,6 @@
 # The western road, beyond the menhir outside the West Gate: the patrol
 # area for levels 5 to 10 (build step 8, half B). Claude's draft, approved
-# by the user on 25 November 2026 (design/quests-draft.md). Bandits closer
+# by the user on 25 November 2026 (design/archive/quests-draft.md). Bandits closer
 # to town, beasts further out; the Serpent Stones for Fire Master Harg's
 # story. No menhir and no campsite out here.
 
@@ -136,7 +136,7 @@ description:
   ring of runes round its rim. The bowl is full of grey ash.
 
 # ---------- Three rooms added 29 November 2026 (the user's request;
-# design/west-road-additions-draft.md). Each a dead end with one monster
+# design/archive/west-road-additions-draft.md). Each a dead end with one monster
 # that attacks on sight. ----------
 
 room: signal-fire
@@ -171,7 +171,7 @@ description:
   a ladder to a lookout hole in the roof.
 
 # ---------- Monsters (all wait to be attacked, except the three single
-# attackers added 29 November 2026; see design/quests-draft.md) ----------
+# attackers added 29 November 2026; see design/archive/quests-draft.md) ----------
 
 monster: footpad
 name: a footpad

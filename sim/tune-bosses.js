@@ -1,5 +1,5 @@
 // Runs sim/group-skills.js for every boss that fits the fight, for each number of
-// players, several at a time (design/boss-gear-draft.md):
+// players, several at a time (design/archive/boss-gear-draft.md):
 //   node sim/tune-bosses.js check <at once> <which> [seed] [fights]
 //     how often teams win, with the target in brackets: check 8 "keep/" 1 150
 //   node sim/tune-bosses.js find <at once> <which> [seed] [fights]
@@ -11,7 +11,7 @@ const {loadWorld}=require('../server/areas');const {monsters}=loadWorld(require(
 const way={'hill-fort':['fort-path',25],ruin:['ice-track',50],keep:['inlet-path',75],sewer:['sawn-grate',15],park:['park-notice',35],'north-pass':['saddle',100]};
 const last=/grell$|ruin\/captain|vigmar|krupa/,lesser=/dead-keeper|hetman-jorunn|gull-catcher|expedition-leader|vane|varn-thole|speaker|skarn|ozrek|hessik/;
 const G = { 'fallen-coast/scaled-ritualist': 'fallen-coast/scaled-guard', 'fallen-coast/drowned-captain': 'fallen-coast/drowned-crewman' }; // fought first, no rest between
-// How often teams should win (design/boss-gear-draft.md).
+// How often teams should win (design/archive/boss-gear-draft.md).
 const jobs=[];for(const m of Object.values(monsters)){if(m.kind!=='named'||!m.fits||!new RegExp(filter).test(m.id))continue;
  const K=m.id==='north-pass/kethis';for(let s=1;s<=(K?10:4);s++){let args,goal;
   if(m.lair){const [w,L]=way[m.area];args=['--boss',fights,seed,LEVEL||L,`${m.area}/${w}`,m.lair.split('/').pop(),s];goal=m.id==='park/shu'?50:K?[30,47,46,46,48,48,48,48,48,51][s-1]:last.test(m.id)?70:/ruin|keep/.test(m.area)?90:85;}

@@ -4,7 +4,7 @@
 while planning a room "south west of the cliff path": "why can't we have
 diagonal exits?", then picked "Diagonals first (Recommended)": diagonal
 exits as their own piece, then the ruined signal fire southwest of the
-Cliff Path (design/west-road-additions-draft.md).
+Cliff Path (design/archive/west-road-additions-draft.md).
 
 Claude's plan, for the user to change. Open questions are asked in the
 question box; the picks go in section 4.

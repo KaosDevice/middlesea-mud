@@ -1,4 +1,4 @@
-// Strengths and weaknesses of bosses (design/boss-traits-draft.md, approved by
+// Strengths and weaknesses of bosses (design/archive/boss-traits-draft.md, approved by
 // the user on 24 December 2026: "All eight", with "consider" saying it too).
 // A monster's area file may say:
 //   hurts: shots 130%, spells 70%   how much each kind of attack does to it

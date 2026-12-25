@@ -1,4 +1,4 @@
-// Wandering scaled ones on the Fallen Coast shore (draft, 3 December 2026; design/scaled-ones-draft.md): measures them before anything is built. Read-only; changes no game numbers. Usage: node sim/scaled-ones.js [fightsPerCell] [seed] [--old]
+// Wandering scaled ones on the Fallen Coast shore (draft, 3 December 2026; design/archive/scaled-ones-draft.md): measures them before anything is built. Read-only; changes no game numbers. Usage: node sim/scaled-ones.js [fightsPerCell] [seed] [--old]
 //
 // Classes and setup as in sim/ice-crabs.js (builtPlayer / builtOpts from
 // sim/built.js, precast on). Monster level rule (the draft): base = player

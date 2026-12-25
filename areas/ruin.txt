@@ -1,6 +1,6 @@
 # The Ruin: the level 50 dungeon, for one to four players.
 # Claude's draft, approved by the user on 22 December 2026
-# (design/ruin-draft.md). The way in is east from the northern sea's Pressure
+# (design/archive/ruin-draft.md). The way in is east from the northern sea's Pressure
 # Ridge. The Ice Track is outside the dungeon and always quiet: anyone who
 # dies inside comes back there. Its rules are in server/dungeon.js.
 # Eyla, in the Hold, is in server/quest-script.js.

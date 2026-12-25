@@ -1,4 +1,4 @@
-// More of the docks (23 December 2026; design/docks-draft.md, "Build it"):
+// More of the docks (23 December 2026; design/archive/docks-draft.md, "Build it"):
 // Sea Square, the Gull's Rest (a place to rest), the breakwater and the
 // Sure Thing, a grain ship stuck in the drift ice. Brakka's second story,
 // once the crabs are done (Morak, Captain Marrow, the ice devil, and back;

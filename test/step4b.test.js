@@ -201,7 +201,7 @@ test('two players: both earn experience; when one flees or falls, it turns on th
   b.combat.sharing.hurt(beast, cyr.player, 5); // Cyr wounded it earlier
   b.dice.pcts.push(true, false); b.dice.ranges.push(3);
   b.combat.playerAttacks(dan.player, beast);
-  // Two who hurt it: 75% each (design/sharing-draft.md, 15 December 2026).
+  // Two who hurt it: 75% each (design/archive/sharing-draft.md, 15 December 2026).
   const xp = Math.round(R.experienceFor(1, beast) * 0.75);
   assert.match(cyr.text(), new RegExp(`You gain ${xp} experience`));
   assert.match(dan.text(), new RegExp(`You gain ${xp} experience`));

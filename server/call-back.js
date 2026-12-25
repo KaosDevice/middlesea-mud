@@ -1,5 +1,5 @@
-// Call back, the priests' level 95 spell (design/classes-to-100-draft.md;
-// changed and approved in design/last-door-draft.md, 15 December 2026).
+// Call back, the priests' level 95 spell (design/archive/classes-to-100-draft.md;
+// changed and approved in design/archive/last-door-draft.md, 15 December 2026).
 //
 // - "cast call back <name>": a player who died in the last 10 minutes is
 //   asked to come back. If they type "return", they stand where they fell,

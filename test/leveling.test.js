@@ -1,4 +1,4 @@
-// Faster leveling past 40 (design/leveling-draft.md): rest speeds up with each
+// Faster leveling past 40 (design/archive/leveling-draft.md): rest speeds up with each
 // level past 40, and the daily patrols there pay 5% of a level.
 const test = require('node:test');
 const assert = require('node:assert/strict');

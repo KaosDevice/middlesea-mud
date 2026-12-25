@@ -1,4 +1,4 @@
-// Below the engine, levels 60 to 70 (design/below-draft.md): measures its
+// Below the engine, levels 60 to 70 (design/archive/below-draft.md): measures its
 // monsters, bands, named ones, the group fight, the gear and the level 65
 // skills before anything is built.
 // Usage: node sim/below.js [part ...] [fightsPerLine]

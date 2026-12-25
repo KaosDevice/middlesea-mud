@@ -1,5 +1,5 @@
 // Player help (approved by the user on 26 November 2026,
-// design/player-help-draft.md): "help" lists the topics, "help <topic>"
+// design/archive/player-help-draft.md): "help" lists the topics, "help <topic>"
 // shows one, "help commands" the full list, "help gm" the GM commands;
 // /guide shows every topic on one page, from the same text.
 const test = require('node:test');

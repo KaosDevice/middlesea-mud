@@ -1,6 +1,6 @@
 // Player help: the topics shown by "help <topic>" in the game and on the
 // /guide page, from one text. Approved by the user on 26 November 2026
-// ("Approve, build it"; design/player-help-draft.md). Plain data, easy to
+// ("Approve, build it"; design/archive/player-help-draft.md). Plain data, easy to
 // edit: change the words here and both the game and the guide follow.
 //
 // Each topic: id, title, words (what "help <word>" finds it by) and text,
@@ -160,7 +160,7 @@ module.exports = [
   {
     // Added 27 November 2026: the user's "help needs a using skills and
     // spells section", with the short forms they asked for (draft in
-    // design/player-help-draft.md, section 5).
+    // design/archive/player-help-draft.md, section 5).
     id: 'skills',
     title: 'Using skills and spells',
     words: ['skills', 'spells', 'cast', 'moves', 'learn', 'spell', 'skill'],

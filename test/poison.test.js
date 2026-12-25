@@ -1,4 +1,4 @@
-// Poison, half A: venom (design/poison-draft.md; approved 29 November
+// Poison, half A: venom (design/archive/poison-draft.md; approved 29 November
 // 2026). The fight dice and the fumble dice (which roll the bite) are
 // both scripted here.
 const test = require('node:test');

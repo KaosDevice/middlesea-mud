@@ -1,5 +1,5 @@
 // Three new rooms on the western road (the user's request, 29 November
-// 2026; design/west-road-additions-draft.md, approved "Approve, build
+// 2026; design/archive/west-road-additions-draft.md, approved "Approve, build
 // them"): the Ruined Signal Fire southwest of the Cliff Path, the Wolf Den
 // north of Wolf Hollow and the Thieves' Hideout north of the Wallside
 // Shanties, each with one monster "1 level higher" than its kin that

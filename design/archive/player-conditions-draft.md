@@ -8,7 +8,7 @@ Measured with `node sim/player-conditions.js 2000`.
 
 ## What the user asked
 
-After half A of `design/conditions-draft.md` was built (monsters
+After half A of `design/archive/conditions-draft.md` was built (monsters
 paralysing and slowing players), the user wrote: "so here's my thoughts
 about this stuff for players - only scouts and rogues get poisons, they
 are sold via a vendor by the trainer, they'd need to have the Use Poison

@@ -1,5 +1,5 @@
 // NPC descriptions and colors (approved 27 November 2026; the text is in
-// design/npc-descriptions-draft.md): "look <name>" and "examine <name>"
+// design/archive/npc-descriptions-draft.md): "look <name>" and "examine <name>"
 // show every NPC's description; NPC names are sky blue, things you can
 // use bold bright white, dead monsters gray. Room descriptions stay plain.
 const test = require('node:test');

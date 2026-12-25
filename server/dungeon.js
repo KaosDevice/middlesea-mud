@@ -1,6 +1,6 @@
 // Dungeons for one to four players, or more where the area file says so
-// ("| up to 10", the dragon's lair; design/dragon-draft.md) (the user's request, 22 December 2026;
-// notes 7.17; design/hill-fort-draft.md, section 4, approved "Build it").
+// ("| up to 10", the dragon's lair; design/archive/dragon-draft.md) (the user's request, 22 December 2026;
+// notes 7.17; design/archive/hill-fort-draft.md, section 4, approved "Build it").
 // Any room with a "dungeon:" line is a way in; everything behind that exit
 // is the dungeon.
 //
@@ -16,7 +16,7 @@
 //   for the lowest, and go up by one for each level of the group's average
 //   (rounded up) above that. A higher group finds the highest.
 // - A "wayout:" is a way out and never in, open once its monster is dead
-//   (the smugglers' ladder; design/sewer-draft.md).
+//   (the smugglers' ladder; design/archive/sewer-draft.md).
 // - An hour between fresh visits, for each character.
 // - Die inside and you come back at the way in with everything you carried,
 //   and the usual experience penalty (notes 5.6; death.js).
@@ -266,7 +266,7 @@ class Dungeons {
     return Boolean(claim && claim.dead.has(template));
   }
 
-  // ---------- A pen ("pen:"; the mastodon's calf, design/park-draft.md) ----------
+  // ---------- A pen ("pen:"; the mastodon's calf, design/archive/park-draft.md) ----------
 
   // Has it been let out, or has its mother come for it herself?
   penEmpty(roomId) {

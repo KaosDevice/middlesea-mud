@@ -1,4 +1,4 @@
-// Giving things and coins to another player (design/sharing-draft.md,
+// Giving things and coins to another player (design/archive/sharing-draft.md,
 // section 3; approved 15 December 2026):
 //   give <item> to <player>       give 10 shot to <player>
 //   give 3 moons to <player>      give 2 towers 5 moons to <player>

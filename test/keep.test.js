@@ -1,4 +1,4 @@
-// Shut-Gate Keep, the level 75 dungeon (design/keep-draft.md, approved 22
+// Shut-Gate Keep, the level 75 dungeon (design/archive/keep-draft.md, approved 22
 // December 2026): its rooms, who is in them, the four who bar the way, Asta
 // giving up, Halvar, Vigmar and his key. The rules every dungeon shares are
 // tested in dungeon-rules.test.js.

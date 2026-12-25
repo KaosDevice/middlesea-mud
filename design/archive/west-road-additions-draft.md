@@ -104,6 +104,6 @@ slight one, especially for mages.
   pelt 50%; the ringleader coins as usual plus a dagger 25%.
 - **Where the signal fire goes:** the user asked "why can't we have
   diagonal exits?", then picked "Diagonals first (Recommended)";
-  diagonals are built (design/diagonal-exits-draft.md), so it goes
+  diagonals are built (design/archive/diagonal-exits-draft.md), so it goes
   **southwest** of the Cliff Path, as asked.
 - **The descriptions:** "Approve, build them (Recommended)".

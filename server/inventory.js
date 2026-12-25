@@ -111,7 +111,7 @@ class Inventory {
     return I.findBest(list, (i) => this.t(i), word);
   }
 
-  // ---------- Unique items (design/sharing-draft.md, section 2) ----------
+  // ---------- Unique items (design/archive/sharing-draft.md, section 2) ----------
   // "unique: yes" in an area file: one to a character, and theirs alone.
 
   isUnique(item) {

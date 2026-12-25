@@ -1,4 +1,4 @@
-// The GM screen's game side (build step 10; design/gm-screen-draft.md,
+// The GM screen's game side (build step 10; design/archive/gm-screen-draft.md,
 // approved 28 November 2026): watching who's online, broadcasting,
 // spawning, giving and moving, and players' appeals. Players see what
 // happens in the world, never a GM's name ("Seen as the world").
@@ -78,7 +78,7 @@ class Gm {
         idle: Math.max(0, Math.round((now - (p.lastCommand || now)) / 1000)),
       };
     }).sort((a, b) => a.name.localeCompare(b.name));
-    // Where each patrol is (design/cliff-patrols-draft.md, addition 5).
+    // Where each patrol is (design/archive/cliff-patrols-draft.md, addition 5).
     const patrols = this.game.patrol ? this.game.patrol.where().map((p) => ({
       name: p.name,
       where: p.room ? this.roomName(p.room) : '',

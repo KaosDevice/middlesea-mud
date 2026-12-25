@@ -1,5 +1,5 @@
 // Mend and Blessing on another player (the user's pick, 15 December 2026,
-// "Yes, from level 5"; design/classes-to-100-draft.md, section 8).
+// "Yes, from level 5"; design/archive/classes-to-100-draft.md, section 8).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

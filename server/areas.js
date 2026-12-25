@@ -24,22 +24,22 @@
 //   rope: <direction> <area>/<room>               (optional: the guards' rope, that way or "say rope")
 //   search: <level>                               (optional: wreckage to "search", worth a monster of that level)
 //   wanders: <monster>, <monster> | levels 10-18  (optional: wandering monsters come and go here,
-//                                                  server/wander.js, design/scaled-ones-draft.md)
+//                                                  server/wander.js, design/archive/scaled-ones-draft.md)
 //   door: in | level 16 | <what "look door" shows>  (optional: a door on that exit that only
 //                                                  players of that level or more can force, and
 //                                                  then claim what's behind it for a while;
-//                                                  server/lighthouse.js, design/lighthouse-draft.md)
+//                                                  server/lighthouse.js, design/archive/lighthouse-draft.md)
 //   dungeon: in | level 23 | <name>               (optional: that exit leads into a dungeon for one to
 //                                                  four players, called e.g. "the hill fort";
-//                                                  server/dungeon.js, design/hill-fort-draft.md).
+//                                                  server/dungeon.js, design/archive/hill-fort-draft.md).
 //                                                  "| up to 10" at the end lets that many in;
 //                                                  "| matches 15-20" raises everything inside to
 //                                                  the group's average level: write its monsters
-//                                                  for the lowest (design/sewer-draft.md).
+//                                                  for the lowest (design/archive/sewer-draft.md).
 //                                                  "| matches 35-40, eases 4%": its bosses have
 //                                                  that share fewer Hits for each level past the
 //                                                  last new tier of gear (36 to 39), since the
-//                                                  players' gear stands still (design/park-draft.md)
+//                                                  players' gear stands still (design/archive/park-draft.md)
 //   wayout: up | west-square/menhir | krupa | <words> | <words>
 //                                                 (optional, rooms inside a dungeon: a way out, never
 //                                                  in, once that monster is dead. The first words are
@@ -50,10 +50,10 @@
 //                                                  words are for trying it too soon; for "look"
 //                                                  while it's there; for whoever opens it; for
 //                                                  everybody inside; and for "look" once it's gone;
-//                                                  design/park-draft.md)
+//                                                  design/archive/park-draft.md)
 //   pass: east | level 100 | <words>              (optional: only players of that level or more get
 //                                                  through that exit; the words are what the others
-//                                                  see; design/dragon-draft.md)
+//                                                  see; design/archive/dragon-draft.md)
 //   each: <monster>, <monster> | levels 22-24     (optional, rooms inside a dungeon: one of these for
 //                                                  each player who went in, fighting together)
 //   floor: <item>, <area>/<item>                  (optional: items lying here, put back when taken)
@@ -81,7 +81,7 @@
 //   flags: aggressive, fast, hunter, gun-shy, animal, harmless, yields, undead  (optional;
 //                                                  undead: Hold and venom don't work on it,
 //                                                  priests' Smite and Kindle hurt it more,
-//                                                  design/lighthouse-undead-draft.md)
+//                                                  design/archive/lighthouse-undead-draft.md)
 //   keywords: rat, vermin                         (optional; default: words of the name)
 //   spawn: <room> x2, <room>, <room> x2 mixed     (optional; rooms it appears in;
 //                                                 "mixed": see the spawn field below;
@@ -90,16 +90,16 @@
 //   weak: fire, frost                             (optional; double damage from those weapon effects)
 //   resists: lightning                            (optional; no damage from those weapon effects)
 //   attacks: weapon | spirit                      (optional; default tooth and claw: what a
-//                                                  critical miss does, design/critical-misses-draft.md)
-//   poison: venom | numbing                       (optional; its bites may poison, design/poison-draft.md)
-//   burns: yes                                    (optional; its blows may set you alight, design/burning-draft.md)
-//   paralyses: yes                                (optional; its blows may freeze you, design/conditions-draft.md)
-//   slows: yes                                    (optional; its blows may slow you, design/conditions-draft.md)
+//                                                  critical miss does, design/archive/critical-misses-draft.md)
+//   poison: venom | numbing                       (optional; its bites may poison, design/archive/poison-draft.md)
+//   burns: yes                                    (optional; its blows may set you alight, design/archive/burning-draft.md)
+//   paralyses: yes                                (optional; its blows may freeze you, design/archive/conditions-draft.md)
+//   slows: yes                                    (optional; its blows may slow you, design/archive/conditions-draft.md)
 //   experience: up to level 10                    (optional; no kill experience for characters above that level)
 //   patrol: <room>, <room>, <room> | every 15 minutes  (optional; it walks these rooms back and
 //                                                  forth, starting at the first, which must be
 //                                                  its spawn room; server/patrol.js,
-//                                                  design/cliff-patrols-draft.md)
+//                                                  design/archive/cliff-patrols-draft.md)
 //   arrives: <one> | <more>                       (optional; what a room sees when it comes, or
 //   leaves: <one> | <more>                         goes: for one, and for a group. Words in
 //                                                  braces are filled in: {Name} "A scaled
@@ -115,25 +115,25 @@
 //   wails: every 3 rounds                         (optional; every that many rounds of a fight,
 //                                                  each player it fights makes a Will roll or
 //                                                  cowers and loses that turn; elves +10%;
-//                                                  design/lighthouse-undead-draft.md)
+//                                                  design/archive/lighthouse-undead-draft.md)
 //   move: dodge | 50% | down                      (optional; every sixth round it does this instead of
 //                                                  attacking, 8 seconds after a warning. "dodge" is
 //                                                  for one aimed at whoever it's fighting, "brace"
 //                                                  for one that hits everybody fighting it; the share
 //                                                  of a full-strength blow; "| down" also costs you
-//                                                  your next turn; design/boss-moves-draft.md)
+//                                                  your next turn; design/archive/boss-moves-draft.md)
 //   warns: / lands: / missed: <words>             (all three needed with "move:"; what you see as it
 //                                                  gets ready, if it hits you, and if you answered
 //                                                  right. {you} and {your} are the one it's after)
 //   together: <monster> | <words>                 (optional, with "move:"; it can't do it without that
 //                                                  one, and tries once more after they're dead: the words)
 //   hits: <number>                               (optional; its Hits, instead of what its level and
-//                                                  kind give; design/last-door-draft.md, section 5)
+//                                                  kind give; design/archive/last-door-draft.md, section 5)
 //   dies: <words>                                 (optional; what the room sees after it dies, or gives up)
 //   breathes: every 4 rounds | 50% | <words>      (optional; every that many rounds of a fight, its
 //                                                  breath hits each player it fights, for that share
 //                                                  of a full-strength blow, or half of that on a
-//                                                  Health roll; design/dragon-draft.md. With
+//                                                  Health roll; design/archive/dragon-draft.md. With
 //                                                  "| frostbite 15% |" before the words, each breath
 //                                                  also takes that share of your full Hits off the
 //                                                  most you can be healed to, until the fight ends)
@@ -147,10 +147,10 @@
 //   prizes: 35% | <item> = <class>/<class>, <item>  (optional; when it dies, everyone who shared the
 //                                                  kill has that chance of one of them, only from those
 //                                                  for their class that they don't have yet;
-//                                                  design/dungeon-loot-draft.md)
+//                                                  design/archive/dungeon-loot-draft.md)
 //   rival: <monster> | <words>                    (optional; while that monster is dead, this one
 //                                                  has a quarter fewer Hits, and looking at it
-//                                                  adds the words; design/border-draft.md)
+//                                                  adds the words; design/archive/border-draft.md)
 //   lair: <room>                                  (optional; it waits in this room of a dungeon, instead
 //                                                  of "spawn:", and is there once in each visit)
 //   fits: hits 45% 100% 175% 275% | damage 70% 100% 100% 100% | levels 18 22 24 24 | kinds ordinary
@@ -160,7 +160,7 @@
 //                                                  dungeon for up to 10, ten values in each part.
 //                                                  Without "lair:", for a boss outside the dungeons:
 //                                                  only hits and damage, and it grows as players join
-//                                                  the fight (design/boss-odds-draft.md)
+//                                                  the fight (design/archive/boss-odds-draft.md)
 //   bars: north | <words>                         (optional, with "lair:"; nobody walks or flees that way
 //                                                  while it stands, unless hidden; the words say why)
 //   splits: once | twice                          (optional; at half its Hits it pulls itself in two,
@@ -184,7 +184,7 @@
 //   heals: <number>         (potions only: Hits it restores when drunk)
 //   cures: poison           (potions only: drinking it ends poison; a potion needs heals: or cures:)
 //   hastes: yes             (potions only: drinking it gives Haste, two turns a round for 3 rounds)
-//   coats: venom            (things only: a dose for coating a weapon with "apply"; needs Use Poison, design/player-conditions-draft.md)
+//   coats: venom            (things only: a dose for coating a weapon with "apply"; needs Use Poison, design/archive/player-conditions-draft.md)
 //   nudges: fight | sneak | talk | pray | study   (grey zone: picking it up nudges the tally)
 //   bonus: str +1, hea +1   (stat bonuses while worn; mastercrafted, rare and unique only)
 //   weight: cloth | light | medium | heavy   (armour for the body; not jewellery)
@@ -194,7 +194,7 @@
 //   trade: yes              (a trade good: barter shops take it instead of coins)
 //   quality: shoddy | good | mastercrafted | rare | unique    (default good)
 //   unique: yes             (one to a character; can't be sold, given or dropped, only
-//                            discarded; not the same as the quality; design/sharing-draft.md)
+//                            discarded; not the same as the quality; design/archive/sharing-draft.md)
 //   value: 2 moons 5 bits   (what it's worth)
 //   keywords: sword, blade  (optional)
 //   description:
@@ -228,9 +228,9 @@ const { STATS, LANGUAGES } = require('./ancestries');
 const path = require('path');
 
 // In compass order, then up and down, then in and out. The diagonals: the
-// user's pick, 29 November 2026 (design/diagonal-exits-draft.md). In and
+// user's pick, 29 November 2026 (design/archive/diagonal-exits-draft.md). In and
 // out (typed "enter" and "exit"): the user's pick, 3 December 2026, for
-// going into a building (design/fallen-coast-draft.md).
+// going into a building (design/archive/fallen-coast-draft.md).
 const DIRECTIONS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down', 'in', 'out'];
 const OPPOSITE_DIRECTION = {
   north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up',
@@ -249,7 +249,7 @@ const LIGHT = ['sunlit', 'normal', 'dim', 'dark'];
 const TERRAIN = ['city', 'indoors', 'wild', 'mine', 'tunnel'];
 const REST = ['inn', 'campsite'];
 const MONSTER_KINDS = ['weak', 'ordinary', 'tough', 'named'];
-const POISON_KINDS = ['venom', 'numbing']; // design/poison-draft.md
+const POISON_KINDS = ['venom', 'numbing']; // design/archive/poison-draft.md
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study']; // the grey zone's five
 const CLASS_IDS = Object.keys(require('./class-data').CLASSES);
 // aggressive: attacks on sight. fast: closes two range bands a round.
@@ -534,7 +534,7 @@ function parseArea(text, file) {
         case 'patrol': {
           // "patrol: gully-edge, wind-top | every 15 minutes": it walks these
           // rooms back and forth (the user's request, 3 December 2026,
-          // design/cliff-patrols-draft.md). Run by server/patrol.js.
+          // design/archive/cliff-patrols-draft.md). Run by server/patrol.js.
           const pt = /^([^|]+)\|\s*every\s+(\d+)\s+minutes?$/.exec(value);
           const path = pt ? pt[1].split(',').map((x) => x.trim()).filter(Boolean) : [];
           if (!pt || path.length < 2 || Number(pt[2]) < 1) err(n, 'Patrol must be two rooms or more, then how often it moves: "patrol: gully-edge, wind-top | every 15 minutes".');
@@ -622,7 +622,7 @@ function parseArea(text, file) {
             else monster[field].push(e);
           }
           break;
-        // Strengths and weaknesses (traits.js, design/boss-traits-draft.md).
+        // Strengths and weaknesses (traits.js, design/archive/boss-traits-draft.md).
         case 'hurts':
           monster.hurts = {};
           for (const part of value.split(',')) {
@@ -647,10 +647,10 @@ function parseArea(text, file) {
           // e.g. "spawn: cellar x2, yard" - a room, and optionally how many.
           // "x2 mixed": each refill rolls one that attacks on sight, a
           // waiting pair, or one of each (approved 27 November 2026,
-          // design/west-road-mix-draft.md). Only for pairs.
+          // design/archive/west-road-mix-draft.md). Only for pairs.
           // "x2 band 32": a war band of 2 or 3 that fight together, built for
           // a level-32 room (approved 28 November 2026,
-          // design/beast-wastes-draft.md): they show that level's danger
+          // design/archive/beast-wastes-draft.md): they show that level's danger
           // color, share one such monster's experience and coins, join
           // each other's fights and come back together.
           for (const part of value.split(',').map((s) => s.trim()).filter(Boolean)) {
@@ -812,7 +812,7 @@ function parseArea(text, file) {
       case 'wanders': {
         // "wanders: scaled-crawler, scaled-raider | levels 10-18": creatures
         // that come and go here (the user's request, 3 December 2026,
-        // design/scaled-ones-draft.md). Run by server/wander.js.
+        // design/archive/scaled-ones-draft.md). Run by server/wander.js.
         const wd = /^([^|]+)\|\s*levels\s+(\d+)\s*-\s*(\d+)$/.exec(value);
         const kinds = wd ? wd[1].split(',').map((x) => x.trim()).filter(Boolean) : [];
         if (!wd || !kinds.length) err(n, 'Wanders must be monsters, then their levels: "wanders: scaled-crawler, scaled-raider | levels 10-18".');
@@ -821,7 +821,7 @@ function parseArea(text, file) {
         break;
       }
       case 'dungeon': {
-        // "dungeon: in | level 23 | the hill fort" (design/hill-fort-draft.md).
+        // "dungeon: in | level 23 | the hill fort" (design/archive/hill-fort-draft.md).
         const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*([^|]+?)(?:\s*\|\s*up to (\d+))?(?:\s*\|\s*matches (\d+)\s*-\s*(\d+)(?:\s*,\s*eases (\d+)%)?)?$/.exec(value);
         if (!d || !DIRECTIONS.includes(d[1]) || (d[4] && Number(d[4]) < 1)) err(n, 'Write a dungeon like "dungeon: in | level 23 | the hill fort" (and "| up to 10", for more than four players, or "| matches 15-20", to fit the group\'s level).');
         else room.dungeon = { dir: d[1], level: Number(d[2]), name: d[3], ...(d[4] ? { most: Number(d[4]) } : {}), ...(d[5] ? { matches: { min: Number(d[5]), max: Number(d[6]), ...(d[7] ? { eases: Number(d[7]) } : {}) } } : {}), line: n };
@@ -855,7 +855,7 @@ function parseArea(text, file) {
       }
       case 'door': {
         // "door: in | level 16 | A heavy door...": only players of that level
-        // or more can force it (design/lighthouse-draft.md).
+        // or more can force it (design/archive/lighthouse-draft.md).
         const d = /^([a-z]+)\s*\|\s*level\s+(\d+)\s*\|\s*(.+)$/.exec(value);
         if (!d || !DIRECTIONS.includes(d[1])) err(n, 'Write a door like "door: in | level 16 | A heavy door of oak."');
         else room.door = { dir: d[1], level: Number(d[2]), look: d[3], line: n };
@@ -1212,7 +1212,7 @@ function buildWorld(files, startRoom) {
     }
   }
   // Doors ("door:") and what may be behind them ("adventure:"), for
-  // server/lighthouse.js (design/lighthouse-draft.md).
+  // server/lighthouse.js (design/archive/lighthouse-draft.md).
   for (const p of parsed) {
     if (!p.area.id) continue;
     const file = areaFiles.get(p.area.id);

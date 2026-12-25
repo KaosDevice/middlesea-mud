@@ -10,7 +10,7 @@ the wail "Every 3rd round (Recommended)", holy "x1.5, as picked
 (Recommended)". Where the text below says "to pick", read those. The user's request and picks are in the notes (6.5, "The
 lighthouse adventures" and "Adventure 3, the undead"). Claude's additions
 (section 7) need the user's yes. Built on piece 1
-(`design/lighthouse-draft.md`, `server/lighthouse.js`): the door at 16,
+(`design/archive/lighthouse-draft.md`, `server/lighthouse.js`): the door at 16,
 the 30-minute claim, the warning at 28 and the reset all stay as they
 are.
 

@@ -2,7 +2,7 @@
 
 Claude's draft, 22 December 2026. **Approved the same day ("Build it"),** with
 the recommendations in section 8, and built (`areas/ruin.txt`). The second of the three dungeons. It
-uses the hill fort's rules (`design/hill-fort-draft.md`, section 4) unchanged.
+uses the hill fort's rules (`design/archive/hill-fort-draft.md`, section 4) unchanged.
 
 ## 1. What's already settled
 

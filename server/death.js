@@ -115,9 +115,9 @@ class Death {
     if (game.escort) game.escort.fell(player); // somebody they were taking home
     game.combat.leftFight(player);
     game.combat.disengage(player);
-    ch.poison = null; // dying clears poison (design/poison-draft.md)
-    ch.burning = null; // and puts out burning (design/burning-draft.md)
-    ch.paralysis = null; // and ends paralysis and slow (design/conditions-draft.md)
+    ch.poison = null; // dying clears poison (design/archive/poison-draft.md)
+    ch.burning = null; // and puts out burning (design/archive/burning-draft.md)
+    ch.paralysis = null; // and ends paralysis and slow (design/archive/conditions-draft.md)
     delete ch.paralysisSafe;
     ch.slow = null;
 

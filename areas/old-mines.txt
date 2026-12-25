@@ -1,6 +1,6 @@
 # The old mines: the second region of step 9, for levels 15 to 25, in
 # three depths. Claude's draft, approved by the user on 26 November 2026
-# (design/old-mines-draft.md). Entered from the Old Adit at the top of
+# (design/archive/old-mines-draft.md). Entered from the Old Adit at the top of
 # Gate Lane. Nearly every room is dark: bring a light (lanterns and
 # torches at Ivas' Goods), unless you're a dwarf. The Miners' Rest is the
 # campsite; the Deep Stone is the menhir, apart from it, and nothing

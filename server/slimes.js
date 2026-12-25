@@ -1,5 +1,5 @@
 // Slimes (the lighthouse, adventure 4; the user's picks, 4 and 23 December
-// 2026; design/lighthouse-slimes-draft.md). Two lines in an area file:
+// 2026; design/archive/lighthouse-slimes-draft.md). Two lines in an area file:
 //
 // - "splits: once" or "splits: twice": down to half its Hits, it pulls itself
 //   in two. Each piece has half of what was left and hits for 80% of what it

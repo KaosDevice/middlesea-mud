@@ -47,15 +47,15 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     if (area.id) { names[area.id] = area.name || area.id; fileOf[area.id] = file; }
   }
   const where = {};
-  const mixed = new Set(); // in a mixed pair somewhere (design/west-road-mix-draft.md)
-  const band = new Set(); // in a war band (design/beast-wastes-draft.md)
+  const mixed = new Set(); // in a mixed pair somewhere (design/archive/west-road-mix-draft.md)
+  const band = new Set(); // in a war band (design/archive/beast-wastes-draft.md)
   for (const s of world.spawns) {
     const room = world.rooms[s.room];
     (where[s.monster] = where[s.monster] || []).push(`${room ? room.name : s.room}${s.count > 1 ? ` x${s.count}` : ''}${s.mixed ? ' mixed' : ''}${s.band ? ` war band (room level ${s.band})` : ''}`);
     if (s.mixed) mixed.add(s.monster);
     if (s.band) band.add(s.monster);
   }
-  // Patrols (design/cliff-patrols-draft.md) and wanderers (design/scaled-ones-draft.md).
+  // Patrols (design/archive/cliff-patrols-draft.md) and wanderers (design/archive/scaled-ones-draft.md).
   for (const [id, m] of Object.entries(world.monsters)) {
     if (!m.patrol) continue;
     const ends = [m.patrol.rooms[0], m.patrol.rooms[m.patrol.rooms.length - 1]].map((r) => world.rooms[r].name);
@@ -69,7 +69,7 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
   for (const [id, w] of Object.entries(wanders)) {
     (where[id] = where[id] || []).push(`wanders in ${w.rooms.join(', ')} (its level set by the players there, ${w.min}-${w.max}; the level shown is for GMs' spawns)`);
   }
-  // Behind a door (design/lighthouse-draft.md): put in at each claim that rolls the adventure.
+  // Behind a door (design/archive/lighthouse-draft.md): put in at each claim that rolls the adventure.
   for (const door of Object.values(world.rooms)) {
     if (!door.door) continue;
     for (const a of door.door.adventures) {
@@ -92,7 +92,7 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
       }
     }
   }
-  // In a dungeon (design/hill-fort-draft.md): put in at each visit, to fit the players.
+  // In a dungeon (design/archive/hill-fort-draft.md): put in at each visit, to fit the players.
   const climbs = (area) => { // a dungeon that matches the group's level
     const door = Object.values(world.rooms).find((r) => r.area === area && r.dungeon && r.dungeon.matches);
     return door ? ` (for a group of level ${door.dungeon.matches.min}; one more for each level above, to ${door.dungeon.matches.max})` : '';
@@ -148,24 +148,24 @@ function buildMonsterDoc(files = readAreaFiles(AREAS_DIR)) {
     const elements = [
       ...((m.weak || []).length ? [`weak to ${m.weak.join(' and ')}`] : []),
       ...((m.resists || []).length ? [`resists ${m.resists.join(' and ')}`] : []),
-      // Strengths and weaknesses (design/boss-traits-draft.md).
+      // Strengths and weaknesses (design/archive/boss-traits-draft.md).
       ...Object.entries(m.hurts || {}).map(([k, pct]) => `${k} do ${pct}% to it`),
       ...(m.armour ? [m.armour === 'none' ? 'no armor' : 'thick armor (half as much again)'] : []),
       ...(m.swings ? [m.swings === 'wild' ? 'wild swings (20% less likely to hit, 40% more damage)' : 'sure swings (20% more likely to hit, 25% less damage)'] : []),
       ...(m.quick ? ['quick (30% harder to hit)'] : []),
-      // What a critical miss does to it (design/critical-misses-draft.md);
+      // What a critical miss does to it (design/archive/critical-misses-draft.md);
       // tooth and claw (the default) isn't written out.
       ...(m.attacks === 'weapon' ? ['fights with a weapon'] : m.attacks === 'spirit' ? ['a spirit (nothing to hurt)'] : []),
-      // Poison (design/poison-draft.md).
+      // Poison (design/archive/poison-draft.md).
       ...(m.poison === 'venom' ? ['venomous bite (10% of hits: 1 Hit a round for 5 rounds)'] : []),
       ...(m.poison === 'numbing' ? ['numbing bite (10% of hits: -20% to hit for 3 rounds)'] : []),
-      // Burning (design/burning-draft.md).
+      // Burning (design/archive/burning-draft.md).
       ...(m.burns ? [`flame attack (10% of hits: burns 1-${2 + Math.floor(m.level / 10)} a round for 3 rounds)`] : []),
-      // Paralysis and slow (design/conditions-draft.md).
+      // Paralysis and slow (design/archive/conditions-draft.md).
       ...(m.paralyses ? ['paralyses (10% of hits, Will resists: frozen 2 rounds)'] : []),
-      // Rivals (design/border-draft.md).
+      // Rivals (design/archive/border-draft.md).
       ...(m.rival ? [`a quarter fewer Hits while ${world.monsters[m.rival.id].name} is dead`] : []),
-      // Bosses outside the dungeons fit the fight (design/boss-odds-draft.md).
+      // Bosses outside the dungeons fit the fight (design/archive/boss-odds-draft.md).
       ...(m.fits && !m.lair ? [`fits the fight: with 1/2/3/4 players, Hits ${m.fits.hits.map((x) => `${x}%`).join('/')} and damage ${(m.fits.damage || [100, 100, 100, 100]).map((x) => `${x}%`).join('/')} of what's shown (coins and experience don't change)`] : []),
       ...(m.slows ? ['slows (10% of hits: every other round for 5 rounds)'] : []),
     ];

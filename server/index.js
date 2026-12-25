@@ -38,7 +38,7 @@ const PUBLIC_FILES = {
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/client.js': ['client.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
-  // The GM screen (step 10, design/gm-screen-draft.md). The page itself is
+  // The GM screen (step 10, design/archive/gm-screen-draft.md). The page itself is
   // harmless; its data and actions are for GM accounts only (gmAccount).
   '/gm': ['gm.html', 'text/html; charset=utf-8'],
   '/gm.js': ['gm.js', 'text/javascript; charset=utf-8'],
@@ -103,7 +103,7 @@ function createServer({ dataDir, areasDir = config.AREAS_DIR, startRoom = config
     return { ok: true, errors: [] };
   }
 
-  // Rooms and areas: editing rooms from the GM screen (design/rooms-areas-draft.md).
+  // Rooms and areas: editing rooms from the GM screen (design/archive/rooms-areas-draft.md).
   const editor = new RoomEditor({ areasDir, backupsDir: path.join(dataDir, 'area-backups'), reload: reloadAreas, game, ...(clock ? { clock } : {}) });
 
   // Watch the areas folder; editors often save in several bursts, so wait
@@ -393,7 +393,7 @@ if (require.main === module) {
   const { server, watchAreas, startTicking } = made;
   watchAreas();
   startTicking();
-  new SaveBackups(dataDir).start(); // a copy of the saves each day (design/test-characters-draft.md, section 7)
+  new SaveBackups(dataDir).start(); // a copy of the saves each day (design/archive/test-characters-draft.md, section 7)
   server.listen(port, host, () => {
     console.log(`Iron Torvah is running at http://localhost:${port}`);
     if (host === '127.0.0.1') return;

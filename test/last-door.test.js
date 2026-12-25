@@ -1,5 +1,5 @@
 // Levels 90 to 100, half B: behind the Last Door (approved by the user on 15
-// December 2026, design/last-door-draft.md): 25 rooms, 18 monsters with five
+// December 2026, design/archive/last-door-draft.md): 25 rooms, 18 monsters with five
 // bands, Hessik and the two group fights; the ways in from Dockside and the
 // Wardens' Post; and Marta's, Zofka's, Jarek's and Anezka's dailies and
 // stories, which end with the Listener.
@@ -142,7 +142,7 @@ test('campsite and menhir apart; no attackers in or next to them; 21 rooms witho
 test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
-    'copied-horse': [92, 'ordinary', '', '', ''], // What the Carter Said (design/side-stories-draft.md)
+    'copied-horse': [92, 'ordinary', '', '', ''], // What the Carter Said (design/archive/side-stories-draft.md)
     'wrong-wolf': [92, 'ordinary', '', 'fire', ''], 'growling-bear': [88, 'tough', '', 'fire', ''], 'copied-footpad': [85, 'ordinary', 'sight', 'lightning', ''],
     'copied-foreman': [93, 'ordinary', '', 'lightning', ''], 'copied-gate-guard': [82, 'ordinary', 'sight', 'lightning', ''], 'copied-smith': [94, 'ordinary', '', '', 'fire'],
     'copied-singer': [96, 'ordinary', '', 'lightning', ''], 'copied-innkeeper': [95, 'ordinary', '', 'fire', ''], 'copied-drunk': [96, 'ordinary', '', 'fire', ''],

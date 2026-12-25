@@ -1,4 +1,4 @@
-// Fire and frost for spells and Kindle (design/burning-draft.md, half A;
+// Fire and frost for spells and Kindle (design/archive/burning-draft.md, half A;
 // the user's picks, 29 November 2026): Kindle, Firebolt, Frost grip and the
 // new Frost Dart do double against a monster weak to their element and
 // nothing against one that resists it, as fire weapons already did.

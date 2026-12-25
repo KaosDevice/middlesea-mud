@@ -8,7 +8,7 @@
 //   { active: { id: { step, n } }, done: { id: ISO time of hand-in } }
 // step is the index of the step you're on (steps.length = go back to the
 // giver); n counts kills for a kill step; shut: { way: time }, when a way
-// past a task's foe last failed (design/quest-risk-draft.md). The newer kinds
+// past a task's foe last failed (design/archive/quest-risk-draft.md). The newer kinds
 // of step (work, trail, persuade) are in story-tasks.js.
 const R = require('./combat-rules');
 const { readable } = require('./npcs');
@@ -97,8 +97,8 @@ class Quests {
     this.game = game;
     this.luck = luck;
     this.script = script;
-    this.work = new Work(this); // who has work near your level (design/journal-draft.md)
-    this.tasks = new StoryTasks(this); // steps of the newer kinds (design/story-tasks-draft.md)
+    this.work = new Work(this); // who has work near your level (design/archive/journal-draft.md)
+    this.tasks = new StoryTasks(this); // steps of the newer kinds (design/archive/story-tasks-draft.md)
   }
 
   // Tests use their own practice quests.
@@ -192,7 +192,7 @@ class Quests {
     return lines;
   }
 
-  // ---------- Ways that can fail (design/quest-risk-draft.md) ----------
+  // ---------- Ways that can fail (design/archive/quest-risk-draft.md) ----------
 
   // The task's foes that would come for you: alive, here, and not busy with
   // somebody else. None (or an invisible GM), and nothing can fail.
@@ -258,7 +258,7 @@ class Quests {
       // won't be offered to pcs over level" 10). Once taken, it can be finished.
       .filter(([, q]) => !q.maxLevel || (ch.level || 1) <= q.maxLevel)
       // after: not offered until that quest is finished (Petr's daily after
-      // Brakka's story, design/ice-crabs-draft.md, 30 November 2026).
+      // Brakka's story, design/archive/ice-crabs-draft.md, 30 November 2026).
       .filter(([, q]) => !q.after || st.done[q.after])
       // friends: only for friends of that group (standing.js).
       .filter(([, q]) => !q.friends || this.game.standing.rank(ch, q.friends).id === 'friend')
@@ -341,7 +341,7 @@ class Quests {
     const ready = Object.keys(this.state(ch).active).find((id) => this.quest(id).giver === pid && !this.current(ch, id));
     if (!ready) return false;
     // You must still have what you were asked to bring (things can be
-    // given away; design/sharing-draft.md, section 3).
+    // given away; design/archive/sharing-draft.md, section 3).
     const short = this.quest(ready).steps.find((s) => s.type === 'bring' && this.holding(ch, s.item) < s.count);
     if (short) player.send(`${this.script.people[pid].name} looks over what you have. "That isn't all of it." (${this.quest(ready).title}: ${short.journal} You have ${this.holding(ch, short.item)} of ${short.count}.)`);
     else this.handIn(player, ready);
@@ -593,7 +593,7 @@ class Quests {
 
   // A reward's experience. The patrols past level 40 pay 5% of a level, once a
   // day: someone below the patrol's level, helped by stronger friends, gets the
-  // same share of their own level (design/leveling-draft.md).
+  // same share of their own level (design/archive/leveling-draft.md).
   worth(q, level) {
     const xp = q.reward.xp;
     if (!q.daily || q.level <= 40 || level >= q.level) return xp;

@@ -4,7 +4,7 @@ Claude's draft, 28 November 2026. **Approved by the user on 28 November
 2026 ("Approve, build later")**, with "One between them" for band pay and
 "Fix mages first": the weak-mage piece comes first, then this region is
 re-measured and built in two halves (rules, then region). **Built on 28
-November 2026**, after the mage fix (`design/mage-fix-draft.md`), as
+November 2026**, after the mage fix (`design/archive/mage-fix-draft.md`), as
 drafted. Small changes while building: the Grey Strand is "the Gray
 Strand" (American spelling); "say rope" hauls you up after 6 seconds;
 "read" takes "tide marks", "red jaw" and "hide map" as well as single

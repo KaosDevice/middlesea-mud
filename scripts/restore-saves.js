@@ -1,4 +1,4 @@
-// Puts back a daily copy of the saves (design/test-characters-draft.md,
+// Puts back a daily copy of the saves (design/archive/test-characters-draft.md,
 // section 7):
 //
 //   npm.cmd run restore-saves

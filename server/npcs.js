@@ -3,7 +3,7 @@
 // (zone-script.js, quest-script.js, shop-talk.js, class-data.js); this
 // finds who is here, so "look <name>" and "examine <name>" can show their
 // description (the user's request and approval, 27 November 2026; the
-// text is in design/npc-descriptions-draft.md).
+// text is in design/archive/npc-descriptions-draft.md).
 //
 // It also colors NPC names sky blue in what players read (the user's
 // pick, 27 November 2026), except inside room descriptions, which are

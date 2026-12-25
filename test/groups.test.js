@@ -1,4 +1,4 @@
-// Groups and chat (design/groups-draft.md, approved 23 December 2026):
+// Groups and chat (design/archive/groups-draft.md, approved 23 December 2026):
 // tell, reply, chat, ignore, groups, "leave", who goes into a dungeon or the
 // lighthouse, following, and the Group box's data.
 const test = require('node:test');

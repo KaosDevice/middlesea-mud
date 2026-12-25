@@ -1,4 +1,4 @@
-// "journal": who has work near your level, and where (design/journal-draft.md,
+// "journal": who has work near your level, and where (design/archive/journal-draft.md,
 // approved 24 December 2026). It shows by itself when you have no quests, and
 // any time with "journal work". Only work they would really offer you: it asks
 // the quests' own rules (available, isThere).

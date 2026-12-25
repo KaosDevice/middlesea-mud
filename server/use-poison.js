@@ -1,4 +1,4 @@
-// Use Poison: players' venom (design/player-conditions-draft.md, the first
+// Use Poison: players' venom (design/archive/player-conditions-draft.md, the first
 // piece; the user's picks, 29 November 2026).
 //
 // Rogues learn Use Poison at 15 and scouts at 25. With it, "apply venom"
@@ -15,7 +15,7 @@
 // 5 rounds; a new dose restarts it. A monster the venom kills counts as
 // your kill.
 // Black venom (rogues, level 85): double damage, 8 rounds, and monsters
-// save 10% less often (R.BLACK_VENOM, design/border-draft.md).
+// save 10% less often (R.BLACK_VENOM, design/archive/border-draft.md).
 // The catch and the save roll the fumble dice (as monsters' poison does);
 // the damage rolls the fight dice.
 const R = require('./combat-rules');

@@ -1,4 +1,4 @@
-// Diagonal exits (design/diagonal-exits-draft.md; the user's "Approve,
+// Diagonal exits (design/archive/diagonal-exits-draft.md; the user's "Approve,
 // build it", 29 November 2026): northeast, northwest, southeast and
 // southwest (ne, nw, se, sw), on the map and in the room editor. "nor"
 // still means north ("Still north"). Every test works on a copy of the

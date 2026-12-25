@@ -60,35 +60,35 @@ const NEW = {
   mage: (t, L) => ({ spellMult: t.spellMult * (1.15 + 0.05 * Math.floor((L - 45) / 10)) }),
   scout: () => ({ pin: true, pinMax: 1 }), priest: () => ({ renewAt: 0.6 }), rogue: () => ({ openMult: 3 }),
 };
-// Level 55 skills (design/deep-ice-draft.md), by class or class:god. The
+// Level 55 skills (design/archive/deep-ice-draft.md), by class or class:god. The
 // gods' gifts as drafted: they don't take the round. Bear the wound (Ilomadar)
 // needs a friend, so it isn't here.
 const NEW55 = {
   warrior: () => ({ secondWind: 0.25 }), rogue: () => ({ vanish: true }), scout: (t, L) => ({ steady: 3 + Math.floor((L - 55) / 10) }),
   mage: () => ({ chain: true }), 'priest:krakatal': () => ({ forgefire: true, giftFree: true }), 'priest:praxas': () => ({ verdict: 0.25, giftFree: true }), 'holy warrior': () => ({ oath: 2 }),
 };
-// Level 65 skills (design/below-draft.md). Holy warriors get their god's
+// Level 65 skills (design/archive/below-draft.md). Holy warriors get their god's
 // second gift. Hamstring and Snare are as drafted there, not as first
 // approved; the test mage Wards only against two or more. Ilomadar's gift, and the priests' Healing circle, need a friend.
 const NEW65 = {
   warrior: () => ({ wall: 3 }), rogue: (t, L, diff) => ({ ham: 4, hamTries: 1, hamSave: CR.monsterSave(L + diff, L) }), scout: (t, L, diff) => ({ snare: 3, snareAlways: true, snareAll: true, snareSave: CR.monsterSave(L + diff, L) }),
   mage: (t, L) => ({ ward: Math.floor(L / 2), wardSolo: false }), 'holy warrior:krakatal': () => ({ forgefire: true, giftFree: true }), 'holy warrior:praxas': () => ({ verdict: 0.25, giftFree: true }),
 };
-// Level 75 skills (design/rampart-draft.md). Rapid fire and Deep frost are
+// Level 75 skills (design/archive/rampart-draft.md). Rapid fire and Deep frost are
 // as drafted there, not as first approved. Priests'
 // Banish is cast only to open a fight.
 const NEW75 = {
   warrior: () => ({ sunder: 0.5 }), rogue: () => ({ riposte: 20 }), scout: () => ({ rapid: 50, rapidOther: true }), mage: () => ({ deep: true, deepMult: 2 }),
   priest: () => ({ banish: 1, banishOpen: true }), 'holy warrior': () => ({ hwInspire: true }),
 };
-// Level 85 skills (design/border-draft.md). Unshaken only counts for the
+// Level 85 skills (design/archive/border-draft.md). Unshaken only counts for the
 // holy warrior here, and Sanctuary for the priest. Black venom (in options())
 // does double damage, as drafted there, not as first approved.
 const NEW85 = {
   warrior: () => ({ rhythm: 20 }), rogue: () => ({ blackVenom: { rounds: 8, save: 10, mult: 2 } }), scout: () => ({ volley: true }), mage: () => ({ quicken: 'instant' }),
   priest: () => ({ sanct: 2 }), 'holy warrior': () => ({ unshaken: 15 }),
 };
-// Level 95 skills (design/last-door-draft.md). The priests' Call back brings
+// Level 95 skills (design/archive/last-door-draft.md). The priests' Call back brings
 // back the dead between fights, so it isn't here.
 const NEW95 = {
   warrior: () => ({ last: 3 }), rogue: () => ({ finish: 2 }), scout: () => ({ heart: 1 }), mage: () => ({ sky: 1 }), 'holy warrior': () => ({ judge: 2 }),

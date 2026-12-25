@@ -1,5 +1,5 @@
 // Sneaking, praying, reading or talking past a quest's foe can fail
-// (design/quest-risk-draft.md; the user's picks, 24 December 2026).
+// (design/archive/quest-risk-draft.md; the user's picks, 24 December 2026).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

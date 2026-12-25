@@ -1,5 +1,5 @@
 // Washed Hands, the first quest for friends of the camps (approved by the
-// user on 23 December 2026, "Build it"; design/washed-hands-draft.md).
+// user on 23 December 2026, "Build it"; design/archive/washed-hands-draft.md).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

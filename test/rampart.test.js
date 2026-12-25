@@ -1,5 +1,5 @@
 // Levels 70 to 80, half B: the Giant's Rampart (approved by the user on 15
-// December 2026, design/rampart-draft.md): 25 rooms, 18 monsters with five
+// December 2026, design/archive/rampart-draft.md): 25 rooms, 18 monsters with five
 // bands, Marshal Skarn and Ymra Never-Knelt; Captain Ruta's ship; and
 // Gritha's and Oskel's dailies and stories.
 const test = require('node:test');
@@ -115,7 +115,7 @@ test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
     'terrace-ram': [71, 'ordinary', '', '', ''], 'mortar-worm': [72, 'ordinary', '', 'frost', ''], 'yoked-shade': [73, 'ordinary', 'sight', '', ''],
-    'mountain-beaver': [72, 'ordinary', '', '', ''], // Half the Water (design/side-stories-draft.md)
+    'mountain-beaver': [72, 'ordinary', '', '', ''], // Half the Water (design/archive/side-stories-draft.md)
     'quarry-snail': [68, 'tough', '', 'lightning', ''], hauler: [65, 'ordinary', 'sight', '', ''], 'rime-bat': [74, 'ordinary', 'sight', 'fire', 'frost'],
     'wall-mender': [75, 'ordinary', '', '', 'fire'], 'brass-foreman': [76, 'ordinary', 'sight', 'lightning', 'fire'], 'deaf-sentry': [76, 'ordinary', '', '', ''],
     'fold-guard': [62, 'ordinary', 'sight', '', ''], 'gate-spear': [68, 'ordinary', 'sight', '', ''], 'war-hound': [77, 'ordinary', 'sight', '', ''],

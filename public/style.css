@@ -106,7 +106,7 @@ select {
 .c-red { color: #f07a6a; }
 .c-npc { color: #7ec8f0; }
 .c-item { color: #f2efe8; font-weight: bold; }
-/* Messages from other players (design/groups-draft.md) */
+/* Messages from other players (design/archive/groups-draft.md) */
 .c-tell { color: #e59ad0; }
 .c-group { color: #8fdcc8; }
 .c-chat { color: #c4b1f0; }
@@ -223,7 +223,7 @@ select {
 .pool.power .fill { background: #5a8fd0; }
 .status-buttons { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .status-label { color: #a9a49a; margin-right: 2px; }
-/* The skill buttons and the Help row (design/fight-panel-draft.md) */
+/* The skill buttons and the Help row (design/archive/fight-panel-draft.md) */
 .status-skills { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
 .status-skills[hidden] { display: none; }
 #status-bar .skill { min-height: 26px; padding: 2px 8px; font-size: 0.8rem; border: 1px solid transparent; }

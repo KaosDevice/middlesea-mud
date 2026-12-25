@@ -1,7 +1,7 @@
 # The deep ice, levels 50 to 60: the white plain north of the Last Cairn,
 # and the Serpent city frozen under it, whose great engine is waking up.
 # Claude's draft, approved by the user on 15 December 2026
-# (design/deep-ice-draft.md). Reached on foot north from the northern sea's
+# (design/archive/deep-ice-draft.md). Reached on foot north from the northern sea's
 # Last Cairn, or by sled: "travel ice" from the Sled Landing, and "travel
 # sea" back from the White Plain. The Windbreak is the campsite; the Black
 # Tooth is the menhir, four rooms away, and nothing lives there. Nothing
@@ -49,7 +49,7 @@ description:
   sealskins are hung up on every side, to keep out the sound more than the
   wind. It's the one place out here where you can hear yourself think.
 
-# The Trial Run (design/side-stories-draft.md): two rooms east of the plain.
+# The Trial Run (design/archive/side-stories-draft.md): two rooms east of the plain.
 room: flagged-way
 name: The Flagged Way
 light: sunlit
@@ -600,7 +600,7 @@ description:
   Brass goggles with thick smoked glass, scorched on the outside and
   polished on the inside. They've saved somebody's eyes twice.
 
-# Osku's thanks for "The Trial Run" (design/side-stories-draft.md). What it
+# Osku's thanks for "The Trial Run" (design/archive/side-stories-draft.md). What it
 # does is in server/travel-gear.js.
 item: oskus-whistle
 name: Osku's whistle

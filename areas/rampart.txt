@@ -1,6 +1,6 @@
 # The Giant's Rampart, levels 70 to 80: mountains with gigantic walls built
 # between them, held by the Unbowed. Claude's draft, approved by the user on
-# 15 December 2026 (design/rampart-draft.md). Reached by ship: "travel
+# 15 December 2026 (design/archive/rampart-draft.md). Reached by ship: "travel
 # rampart" from Dockside, and "travel docks" back from the Stone Landing.
 # The Low Door is the campsite; the Bend is the menhir, four rooms away, and
 # nothing lives there. Nothing that attacks on sight is in, or next to, the
@@ -64,7 +64,7 @@ description:
   little wall. Somebody has weeded them. They were made for goats, and
   going by the droppings, the goats are not little.
 
-# Half the Water (design/side-stories-draft.md): two rooms further up.
+# Half the Water (design/archive/side-stories-draft.md): two rooms further up.
 room: high-terraces
 name: The High Terraces
 light: sunlit
@@ -604,7 +604,7 @@ description:
   thick cloth, and big enough to make you a cloak down to the knees. It
   has been folded very small, and the creases won't come out.
 
-# Gritha's gift to a friend of the free giants (design/factions-draft.md).
+# Gritha's gift to a friend of the free giants (design/archive/factions-draft.md).
 item: grithas-thimble
 name: Gritha's thimble
 kind: armour
@@ -621,7 +621,7 @@ description:
   long as your arm. Nothing has ever come through it. You carry it on a
   strap, and it's useful for porridge.
 
-# Gritha's thanks for "The Big Pot" (design/big-pot-draft.md).
+# Gritha's thanks for "The Big Pot" (design/archive/big-pot-draft.md).
 item: copper-rivet
 name: a copper rivet
 kind: armour
@@ -637,7 +637,7 @@ description:
   A rivet out of a giant's cooking pot, with a hole through it that fits
   your finger. It smells very slightly of onions.
 
-# Signe's thanks for "Half the Water" (design/side-stories-draft.md): the
+# Signe's thanks for "Half the Water" (design/archive/side-stories-draft.md): the
 # biggest bag there is.
 item: signes-mitten
 name: Signe's mitten

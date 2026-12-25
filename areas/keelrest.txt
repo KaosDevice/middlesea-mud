@@ -1,7 +1,7 @@
 # Keelrest: a whalers' island south of the city, for levels 25 to 30.
 # The idea is the user's (the crew's late airship, hidden in a wooded valley
 # under green whale skins); the rest is Claude's draft, approved by the user
-# on 24 December 2026 (design/airship-draft.md). Reached by "travel keelrest"
+# on 24 December 2026 (design/archive/airship-draft.md). Reached by "travel keelrest"
 # from Dockside. The Winter Hall is the campsite. There's no menhir: whoever
 # dies here wakes outside the city's West Gate. The airship is never named in a
 # room's description, so each one is true before and after the story.

@@ -1,5 +1,5 @@
 // Levels 40 to 50, half B: the northern sea (approved by the user on 15
-// December 2026, design/northern-sea-draft.md): 25 rooms reached by Halka
+// December 2026, design/archive/northern-sea-draft.md): 25 rooms reached by Halka
 // Long-Track's dog sled; 18 monsters, with five bands and Grandmother Maw;
 // salvage in the Frozen Cog; and Sanna Seal-Caller's and Dov Marrek's
 // dailies and stories.
@@ -103,8 +103,8 @@ test('the 20 monsters: levels, kinds, habits, weaknesses as approved', () => {
     'brass-sentinel': [47, 'ordinary', '', 'lightning', 'fire'], 'ice-worm': [43, 'tough', '', 'fire', 'frost'], sentry: [41, 'ordinary', 'sight', '', ''],
     'black-keep-sailor': [37, 'ordinary', 'sight', '', ''], 'hold-warden': [48, 'ordinary', 'sight', '', ''], hexer: [49, 'ordinary', 'sight', '', ''],
     vane: [45, 'named', '', '', ''], 'woolly-rhinoceros': [49, 'ordinary', '', '', 'frost'], 'grandmother-maw': [50, 'named', '', '', 'frost'],
-    'great-wolverine': [42, 'ordinary', '', '', 'frost'], // The Good Tent (design/side-stories-draft.md)
-    'red-tracker': [47, 'ordinary', '', '', ''], // Washed Hands (design/washed-hands-draft.md)
+    'great-wolverine': [42, 'ordinary', '', '', 'frost'], // The Good Tent (design/archive/side-stories-draft.md)
+    'red-tracker': [47, 'ordinary', '', '', ''], // Washed Hands (design/archive/washed-hands-draft.md)
   };
   assert.equal(Object.keys(T).filter((id) => id.startsWith('northern-sea/')).length, 20);
   for (const [id, row] of Object.entries(want)) {

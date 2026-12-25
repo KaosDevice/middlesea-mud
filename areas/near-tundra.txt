@@ -1,6 +1,6 @@
 # The near tundra: the first region of step 9, for levels 10 to 15.
 # Claude's draft, approved by the user on 26 November 2026
-# (design/near-tundra-draft.md). Reached by "travel tundra" from the Old
+# (design/archive/near-tundra-draft.md). Reached by "travel tundra" from the Old
 # Watchtower. The Winter Camp is the campsite; the Grey Stone is the
 # menhir, apart from it, and nothing lives there (people and animals keep
 # clear of menhirs).
@@ -326,7 +326,7 @@ description:
   A charm cut from the enraged mastodon's broken tusk, yellow and
   heavy, bound with sinew.
 
-# Kesh's gift to a friend of the camps (design/factions-draft.md).
+# Kesh's gift to a friend of the camps (design/archive/factions-draft.md).
 item: camp-cord
 name: the cord of the camps
 kind: armour

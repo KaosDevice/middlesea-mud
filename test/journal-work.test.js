@@ -1,5 +1,5 @@
 // The journal says who has work near your level, and where
-// (design/journal-draft.md, approved 24 December 2026).
+// (design/archive/journal-draft.md, approved 24 December 2026).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

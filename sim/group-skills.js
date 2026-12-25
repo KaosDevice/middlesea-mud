@@ -5,7 +5,7 @@
 // monster between players, so this one plays the game itself.
 // Usage: node sim/group-skills.js [fightsPerLine] [seed] [--check]
 //   --check: each class alone, to compare with sim/northern-sea.js
-//   --60: level 60 against the First Overseer (design/deep-ice-draft.md),
+//   --60: level 60 against the First Overseer (design/archive/deep-ice-draft.md),
 //     with and without Bear the wound, Vanish and Chain lightning;
 //   --70: level 70 against the Coiled Saint and against bands (design/
 //     below-draft.md), with and without each level 65 skill
@@ -13,7 +13,7 @@
 //   --80: level 80 against Ymra Never-Knelt and against bands (design/
 //     rampart-draft.md), with and without each level 75 skill
 //     (--80 --play: how often a priest casts Banish)
-//   --90: level 90 against the two warlords (design/border-draft.md: the
+//   --90: level 90 against the two warlords (design/archive/border-draft.md: the
 //     first with all its Hits, the second with a quarter fewer) and against
 //     bands, with and without each level 85 skill
 //     (--90 --play: how badly hurt a friend is before Sanctuary)
@@ -23,7 +23,7 @@
 //     (--100 <fights> <seed> sky --sky-mult=2: when the mage casts Skyfall,
 //     with Skyfall at another strength; works with any --100 run)
 //   --dungeon <fights> <seed> <level> <foes> [team size]: any fight for one to
-//     four players, for the dungeons (design/hill-fort-draft.md). Foes are
+//     four players, for the dungeons (design/archive/hill-fort-draft.md). Foes are
 //     written n23 (named, level 23), o24 (ordinary), t22 (tough); x2 after it
 //     doubles its Hits, d1.5 its damage: n23x2d1.5,o20
 //   --visit <visits> <seed> <level> <way in> <room>,<room>,... [team size]: whole
@@ -34,28 +34,28 @@
 //     --visit 40 1 25 hill-fort/fort-path the-gate,guardroom,lower-yard,...
 //     --60 --play: different ways of playing Bear and Chain lightning
 //   --boss <fights> <seed> <level> <way in> <room> <size>: one try at the boss in that
-//     room of a dungeon, as built, for a team of 1 to 10 (design/dragon-draft.md):
+//     room of a dungeon, as built, for a team of 1 to 10 (design/archive/dragon-draft.md):
 //     --boss 200 1 100 north-pass/saddle high-shelf 10
 //     (any level: they wear the newest plain gear they can use)
-//     --calf: with the Prefect's Park's pen opened first (design/park-draft.md); --visit
+//     --calf: with the Prefect's Park's pen opened first (design/archive/park-draft.md); --visit
 //     opens it by itself if the calf's yard is one of the rooms
 //   --named <fights> <seed> <level> <monster> [size]: one try at a boss outside the
-//     dungeons, as built (design/boss-odds-draft.md): --named 300 1 38 beast-wastes/ghorrak
+//     dungeons, as built (design/archive/boss-odds-draft.md): --named 300 1 38 beast-wastes/ghorrak
 //     ("<guard>,<boss>": the guard first, then the boss, with no rest between;
 //     --hits=130 --damage=90: at other shares of its strength, for this size;
 //     --aim=70: find the Hits that make it won 70% of the time on average, at
 //     several damages, and how far apart the teams come out)
 //     --prizes=hill-fort: they also wear every piece that dungeon's bosses have for
-//     their class (design/dungeon-loot-draft.md); works with --boss and --named
+//     their class (design/archive/dungeon-loot-draft.md); works with --boss and --named
 //     (--pieces=main: without their second bonuses; --pieces=mastercrafted: as many
 //     mastercrafted ones instead)
 //     --worn=12: dressed in what they'd have found by that level, at that many
 //     mastercrafted drops in each tier (12 is what the game gives someone alone;
-//     design/boss-gear-draft.md); --by=130: bosses with 130% of their Hits;
+//     design/archive/boss-gear-draft.md); --by=130: bosses with 130% of their Hits;
 //     --find=70: the share of their Hits at which teams win 70% on average
 //     --story-gear: warriors and holy warriors wear Sumi's arm guard, scouts the
-//     mare's bell (design/side-stories-draft.md); works with any of them
-//     --answers=50: how often they answer a boss's move (design/boss-moves-draft.md)
+//     mare's bell (design/archive/side-stories-draft.md); works with any of them
+//     --answers=50: how often they answer a boss's move (design/archive/boss-moves-draft.md)
 //     (--back: the fallen walk back into the fight, while others keep it going)
 //
 // The test characters have the tuning's stats (sim/rules.js, with
@@ -145,7 +145,7 @@ const kits = {};
 const { foundGear, statsAt } = require('../server/test-characters');
 // In real gear (--worn, --worn=0 for plain shop gear, or --prizes), the stats are
 // only what raises give. builtPlayer's also hold a guess at the bonuses from gear,
-// so with real gear on top they'd count it twice (design/boss-stats-draft.md).
+// so with real gear on top they'd count it twice (design/archive/boss-stats-draft.md).
 const REAL = PRIZES || process.argv.some((a) => a.startsWith('--worn='));
 // How often players answer a boss's move ("dodge", "brace"): --answers=50, or
 // every time. Its own dice, so nothing else shifts.
@@ -255,7 +255,7 @@ function play(p, team) {
   } else if (p.cls === 'mage') {
     spent.mageRounds++; if (p.ch.power < 4) spent.dry++;
     // In the --dungeon, --visit, --boss and --named runs a mage uses what the foe is weak to,
-    // and tries Slow on a lone foe up to three times (design/boss-traits-draft.md, section 1;
+    // and tries Slow on a lone foe up to three times (design/archive/boss-traits-draft.md, section 1;
     // --old-mage: as it played before, Chain lightning at everything).
     const say = (cmd) => {
       const m = f.target;
@@ -407,7 +407,7 @@ if (VISIT) {
   const TEAMS = { 1: Object.keys(WEAPON).map((c) => [c]), 2: [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['scout', 'mage']],
     3: [['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'mage', 'scout']], 4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'rogue', 'scout', 'mage']] };
   // What the test characters keep up before each fight (as ready() does). They also pick up
-  // a weapon a fumble cost them, and set a new snare (design/keep-no-priest-draft.md).
+  // a weapon a fumble cost them, and set a new snare (design/archive/keep-no-priest-draft.md).
   const refresh = (p) => { p.ch.equipment = { ...p.worn }; p.ch.snareSet = p.ch.skills.includes('snare'); if (p.cls === 'mage') p.player.effects.armour = 50; if (p.cls === 'priest') p.player.effects.bless = 6; if (p.cls === 'rogue') p.ch.weaponPoison = { kind: 'venom' }; };
   const rested = (p, boss) => { const max = pools(p.ch); return p.ch.hits >= (boss ? 0.98 : 0.8) * max.hits && (!max.power || p.ch.power >= (boss ? 0.98 : 0.6) * max.power) && !p.ch.poison; };
   let where = {}; // deaths by room

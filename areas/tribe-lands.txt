@@ -1,6 +1,6 @@
 # The tribe lands: the third region of step 9, for levels 20 to 30.
 # Claude's draft, approved by the user on 26 November 2026
-# (design/tribe-lands-draft.md). Reached by "travel tribes" from the near
+# (design/archive/tribe-lands-draft.md). Reached by "travel tribes" from the near
 # tundra's Tundra's Edge. Four small camps, no tribe named. The Crossing
 # Camp is the campsite (and Brannoc's barter); the Weeping Stone is the
 # menhir, three rooms away, and nothing lives there. Nothing that attacks

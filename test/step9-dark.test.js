@@ -1,5 +1,5 @@
 // Step 9, darkness (approved by the user on 26 November 2026,
-// design/old-mines-draft.md, section 1): in a dark room without a light
+// design/archive/old-mines-draft.md, section 1): in a dark room without a light
 // you see only the exits, hear monsters, can't read or examine, and fight
 // at -20% to hit. A lantern never runs out; a torch burns 30 minutes in
 // the dark. One person's light lights the room for everyone; dwarves see

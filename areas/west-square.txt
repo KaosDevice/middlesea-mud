@@ -182,7 +182,7 @@ description:
   should, looks up from a vice without seeming surprised to see you. A
   low door in the west wall is propped open with a brick.
 
-# Players' poisons (design/player-conditions-draft.md; the user's "sold via
+# Players' poisons (design/archive/player-conditions-draft.md; the user's "sold via
 # a vendor by the trainer"). Claude's draft room and shopkeeper. Vesna
 # sells only to those who know Use Poison (server/shops.js).
 room: back-cellar
@@ -271,7 +271,7 @@ description:
   city's east wall. To the north it opens onto Dockside and the harbor.
 
 # The east wall (the beast wastes, approved 28 November 2026,
-# design/beast-wastes-draft.md). There is no gate: the guards lower you on
+# design/archive/beast-wastes-draft.md). There is no gate: the guards lower you on
 # a rope ("east" on the wall, or "say rope"), and haul you back up.
 
 room: east-wall-foot
@@ -364,7 +364,7 @@ description:
   draughts sold. Pelts and herbs bought."
 
 # ---------- Dockside and the ice crabs (the user, 30 November 2026) ----------
-# design/ice-crabs-draft.md, approved ("Yes, build it"). Dockside is north
+# design/archive/ice-crabs-draft.md, approved ("Yes, build it"). Dockside is north
 # of Net-Menders' Street; the Ice Devil's Horn west of it (Brakka Ironfin,
 # the story); Petr Solny on Dockside (the daily). Down to Under the Docks
 # (1 ice crab), east to Under the Wharf (2), east to By the Sewer Outlet
@@ -452,7 +452,7 @@ description:
   piled with cracked shells, ripped netting and a fisher's lost boot.
 
 # ---------- Sea Square, the breakwater and the last ship (23 December 2026) ----------
-# design/docks-draft.md, approved ("Build it"). East of Dockside. The Gull's
+# design/archive/docks-draft.md, approved ("Build it"). East of Dockside. The Gull's
 # Rest and its keeper, Vesna Morak, are from the approved cast. The ship
 # stays stuck in the ice for everybody, before and after the story, so the
 # descriptions are written to be true either way.
@@ -627,7 +627,7 @@ description:
   A sack of Empire wheat with a ship's mark on it, and drag marks down
   one side. Captain Marrow of the Sure Thing signed for it.
 
-# Brakka's reward for "What Brakka Won't Say" (design/docks-draft.md).
+# Brakka's reward for "What Brakka Won't Say" (design/archive/docks-draft.md).
 item: harpoon-line
 name: Morak's harpoon line
 kind: armour
@@ -644,7 +644,7 @@ description:
   A few yards of tarred line, plaited flat and buckled. Morak says it
   held the last one, so it'll hold your trousers.
 
-# Captain Vorta's gift to a friend of the city (design/factions-draft.md).
+# Captain Vorta's gift to a friend of the city (design/archive/factions-draft.md).
 item: gate-belt
 name: the gate guard's belt
 kind: armour
@@ -662,7 +662,7 @@ description:
   have been punched by several different people, none of them your size.
   There's room for one more.
 
-# Taras's thanks for "The Short Count" (design/short-count-draft.md).
+# Taras's thanks for "The Short Count" (design/archive/short-count-draft.md).
 item: blasting-whistle
 name: Taras's blasting whistle
 kind: armour

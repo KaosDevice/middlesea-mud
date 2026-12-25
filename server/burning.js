@@ -1,4 +1,4 @@
-// Burning (design/burning-draft.md, half B; approved by the user, 29
+// Burning (design/archive/burning-draft.md, half B; approved by the user, 29
 // November 2026). A monster with "burns: yes" sets you alight on 10% of
 // its blows that land (R.BURNING). You burn 1 to (2 + its level / 10) Hits
 // at the end of each round for 3 rounds, in a fight (each round) or out of

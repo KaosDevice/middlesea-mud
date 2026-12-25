@@ -1,5 +1,5 @@
 // Levels 60 to 70, half B: below the engine (approved by the user on 15
-// December 2026, design/below-draft.md): 25 rooms in the shut halls and the
+// December 2026, design/archive/below-draft.md): 25 rooms in the shut halls and the
 // cult's halls; 18 monsters, with five bands, the Speaker and the Coiled
 // Saint; and Tessik's and Izhra Vargh's dailies and stories.
 const test = require('node:test');
@@ -116,7 +116,7 @@ test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
     'turned-guardian': [61, 'ordinary', '', '', 'fire'], 'empty-skin': [62, 'ordinary', '', 'fire', ''], 'larder-toad': [58, 'tough', '', 'frost', ''],
-    'brass-scullion': [62, 'ordinary', '', 'lightning', ''], // The Good Plates (design/side-stories-draft.md)
+    'brass-scullion': [62, 'ordinary', '', 'lightning', ''], // The Good Plates (design/archive/side-stories-draft.md)
     'drain-crawler': [63, 'ordinary', 'sight', 'fire', ''], 'woken-sleeper': [54, 'ordinary', 'sight', 'frost', ''], 'stair-guard': [51, 'ordinary', 'sight', '', ''],
     'white-crab': [64, 'ordinary', '', '', ''], 'mask-maker': [65, 'ordinary', '', '', ''], 'hand-taker': [57, 'ordinary', 'sight', '', ''],
     'cult-teacher': [66, 'ordinary', 'sight', '', ''], 'pool-mother': [61, 'tough', '', 'lightning', ''], 'garden-walker': [67, 'ordinary', '', 'fire', ''],

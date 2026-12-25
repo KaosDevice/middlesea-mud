@@ -3,19 +3,19 @@
 // Buying costs an item's full value. Selling pays a quarter of it; a shop
 // pays 40% for what it likes and 10% for what it dislikes, and won't buy
 // what it refuses (the user's rule). People the city trusts pay a little
-// less and are paid a little more (standing.js, design/factions-draft.md).
+// less and are paid a little more (standing.js, design/archive/factions-draft.md).
 // Items with a stock ("x30" in the area file) run out and refill once a
 // day by the real calendar, saved in data/shops.json so the day is right
 // even after the server has been off.
 //
 // Barter shops ("barter: goods"; the tribe lands, approved by the user on
-// 26 November 2026, design/tribe-lands-draft.md) take trade goods instead
+// 26 November 2026, design/archive/tribe-lands-draft.md) take trade goods instead
 // of coins. Any trade good counts as one. A weapon or a chest piece costs
 // 5 goods (about an hour of hunting the region's animals), head and legs
 // 3, other armour 2, a potion 1. They don't buy anything for coins.
 //
 // Shopkeepers talk (approved 26 November 2026,
-// design/shopkeeper-talk-draft.md): "talk <name>" (or "talk" in a shop)
+// design/archive/shopkeeper-talk-draft.md): "talk <name>" (or "talk" in a shop)
 // gives a greeting and a numbered menu from shop-talk.js; "ask <number>"
 // picks from it; the last choice is Trade, the same as "list" (and
 // "trade" works at any shop). Talking never changes prices or stock.
@@ -233,7 +233,7 @@ class Shops {
     const entry = this.findForSale(shop, m[1], ch);
     if (!entry) return player.send(`${cap(shop.name)} doesn't sell "${m[1]}". Type "list" to see what it does.`);
     const t = inv.templates[entry.item];
-    // Poisons are sold only to those who know Use Poison (design/player-conditions-draft.md).
+    // Poisons are sold only to those who know Use Poison (design/archive/player-conditions-draft.md).
     if (t.coats && this.game.usePoison && !this.game.usePoison.knows(ch)) return player.send(`${cap(shop.name)} won't sell poison to someone who doesn't know how to use it. (Rogues learn Use Poison at 15, scouts at 25.)`);
     const second = inv.secondUnique(ch, { t: entry.item });
     if (second) return player.send(second);

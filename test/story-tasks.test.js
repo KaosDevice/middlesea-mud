@@ -1,5 +1,5 @@
 // The newer kinds of story step: working something out in order, following
-// a trail, and talking somebody round (design/story-tasks-draft.md and
+// a trail, and talking somebody round (design/archive/story-tasks-draft.md and
 // story-tasks-2-draft.md, 24 December 2026).
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -276,7 +276,7 @@ test('not in the middle of a fight', () => {
   p.player.fight = null;
 });
 
-// ---------- The second six (design/story-tasks-2-draft.md) ----------
+// ---------- The second six (design/archive/story-tasks-2-draft.md) ----------
 
 test('the kegs: in order, with the card and the boys to help, and a mage may light it', () => {
   const right = ['stack kegs', 'move cart', 'lay fuse', 'light fuse'];

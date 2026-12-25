@@ -1,4 +1,4 @@
-// A copy of the saves each day (design/test-characters-draft.md, section 7;
+// A copy of the saves each day (design/archive/test-characters-draft.md, section 7;
 // approved 23 December 2026): every account, the shops, the appeals and the GM
 // log, in data/save-backups/<day>/. The last 14 days are kept. They hold
 // password hashes, so like the rest of data/ they never go in git.

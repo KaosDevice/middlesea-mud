@@ -1,6 +1,6 @@
 # Below the engine, levels 60 to 70: the shut halls under the Throat, and
 # the Serpent cult's halls under those. Claude's draft, approved by the user
-# on 15 December 2026 (design/below-draft.md). Reached on foot down from the
+# on 15 December 2026 (design/archive/below-draft.md). Reached on foot down from the
 # deep ice's Throat, or by basket: "travel below" from the Tally House, and
 # "travel tally" back from the Wardens' Post. The Wardens' Post is the
 # campsite; the Root is the menhir, four rooms away, and nothing lives there.
@@ -70,7 +70,7 @@ description:
   tables are all empty. A low door in the east wall stands open, and
   somebody behind it is scrubbing.
 
-# The Good Plates (design/side-stories-draft.md).
+# The Good Plates (design/archive/side-stories-draft.md).
 room: scullery
 name: The Scullery
 light: dim
@@ -564,7 +564,7 @@ description:
   A brass ship's compass with the wreck of the Black Keep on the lid. Hold
   it any way you like, and the needle points at the floor.
 
-# Tessik's thanks for "The Good Plates" (design/side-stories-draft.md).
+# Tessik's thanks for "The Good Plates" (design/archive/side-stories-draft.md).
 # What it does is in server/travel-gear.js.
 item: tessiks-glass
 name: Tessik's glass

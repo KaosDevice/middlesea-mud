@@ -1,5 +1,5 @@
 // Ice crabs under the docks (the user, 30 November 2026;
-// design/ice-crabs-draft.md, "Yes, build it"): Dockside north of
+// design/archive/ice-crabs-draft.md, "Yes, build it"): Dockside north of
 // Net-Menders' Street, the Ice Devil's Horn west of it, then down to Under
 // the Docks (1 ice crab), east to Under the Wharf (2), east to By the
 // Sewer Outlet (the big hungry ice crab, ordinary level 10, attacks on

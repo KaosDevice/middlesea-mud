@@ -1,4 +1,4 @@
-// The Ruin, the level 50 dungeon (design/ruin-draft.md, approved 22 December
+// The Ruin, the level 50 dungeon (design/archive/ruin-draft.md, approved 22 December
 // 2026): its rooms, who is in them, the three who bar the way, the captain
 // and her brother, Eyla, and the captain's call. The rules every dungeon shares are
 // tested in dungeon-rules.test.js.

@@ -2,7 +2,7 @@
 
 Claude's draft, 23 December 2026. **Approved the same day** ("Build it"), with all three
 of section 8's recommendations, and built (`areas/park.txt`). Section 9 is what was built,
-with its measured numbers. It uses the hill fort's rules (`design/hill-fort-draft.md`, section 4) and, like the smugglers' den,
+with its measured numbers. It uses the hill fort's rules (`design/archive/hill-fort-draft.md`, section 4) and, like the smugglers' den,
 matches the group's level.
 
 ## 1. What's already settled

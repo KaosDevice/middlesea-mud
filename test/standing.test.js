@@ -1,5 +1,5 @@
 // Standing with the city, the camps and the free giants (approved by the
-// user on 23 December 2026, "Build it"; design/factions-draft.md): points
+// user on 23 December 2026, "Build it"; design/archive/factions-draft.md): points
 // that only go up, greetings, prices, one gift each and two choices.
 const test = require('node:test');
 const assert = require('node:assert/strict');

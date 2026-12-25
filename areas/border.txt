@@ -1,7 +1,7 @@
 # The Empire's border, levels 80 to 90: a line of twelve forts that light a
 # fire at night to say they still stand, and the horde that has broken it.
 # Claude's draft, approved by the user on 15 December 2026
-# (design/border-draft.md). Reached on foot, east from the beast wastes'
+# (design/archive/border-draft.md). Reached on foot, east from the beast wastes'
 # Eastward Lookout, or by pony: "travel border" from On the East Wall, and
 # "travel wall" back from the Grass Sea.
 # The Way-House is the campsite; the Leaning Stone is the menhir, four rooms
@@ -95,7 +95,7 @@ description:
   Behind the last of them a goat path goes up toward the nearest fort. To
   the east, out past the trees, somebody is hammering.
 
-# The Smith's Hammer (design/side-stories-draft.md).
+# The Smith's Hammer (design/archive/side-stories-draft.md).
 room: forge-yard
 name: The Forge Yard
 light: sunlit
@@ -640,7 +640,7 @@ description:
   wood. The lid is scratched on the inside, where nobody would look: the
   date, and then the truth, in very small letters.
 
-# Sumi's thanks for "The Smith's Hammer" (design/side-stories-draft.md).
+# Sumi's thanks for "The Smith's Hammer" (design/archive/side-stories-draft.md).
 # What it does in a fight is in server/fight-gear.js.
 item: sumis-arm-guard
 name: Sumi's arm guard

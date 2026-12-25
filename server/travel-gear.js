@@ -1,5 +1,5 @@
 // Rewards that make travel easier and do nothing in a fight, from the side
-// stories past level 40 (design/side-stories-draft.md; approved by the user
+// stories past level 40 (design/archive/side-stories-draft.md; approved by the user
 // on 23 December 2026, "Build them"). The tent and the whistle work once an
 // hour each, and the glass as often as you like. (The fourth, Signe's
 // mitten, is a plain bag, and needs nothing here.)

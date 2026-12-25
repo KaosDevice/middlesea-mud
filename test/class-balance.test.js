@@ -24,9 +24,9 @@ function made() {
 
 test('extra Hits by class, as in the drafts', () => {
   const at = (cls) => [5, 10, 15, 20, 25, 30, 35, 40].map((L) => R.classExtraHits(cls, L));
-  assert.deepEqual(at('rogue'), [5, 10, 15, 11, 7, 3, 0, 0], 'design/rogue-hits-draft.md');
-  assert.deepEqual(at('priest'), [2, 5, 8, 8, 8, 8, 8, 8], 'design/priest-fix-draft.md');
-  assert.deepEqual(at('holy warrior'), [2, 4, 6, 6, 6, 6, 6, 6], 'design/holy-warrior-fix-draft.md');
+  assert.deepEqual(at('rogue'), [5, 10, 15, 11, 7, 3, 0, 0], 'design/archive/rogue-hits-draft.md');
+  assert.deepEqual(at('priest'), [2, 5, 8, 8, 8, 8, 8, 8], 'design/archive/priest-fix-draft.md');
+  assert.deepEqual(at('holy warrior'), [2, 4, 6, 6, 6, 6, 6, 6], 'design/archive/holy-warrior-fix-draft.md');
   for (const cls of ['warrior', 'scout', 'mage', undefined]) assert.deepEqual(at(cls), [0, 0, 0, 0, 0, 0, 0, 0]);
 });
 
@@ -64,7 +64,7 @@ test('the level gap: 3% a level a monster is above you, nothing for one below', 
   assert.equal(R.levelGap(15, 10), 15);
 });
 
-test('past level 50 each level above you counts for more (design/high-level-draft.md)', () => {
+test('past level 50 each level above you counts for more (design/archive/high-level-draft.md)', () => {
   assert.deepEqual([50, 60, 70, 80, 90, 100].map((L) => R.levelGap(L + 5, L)), [15, 21, 27, 33, 39, 45]);
   assert.equal(R.levelGap(53, 50), 9);
   assert.equal(R.levelGap(103, 100), 27);
@@ -78,7 +78,7 @@ test('holy warriors: +1 Hit a level and +1 weapon damage every 5 levels, from 40
   assert.deepEqual([R.classExtraHits('priest', 100), R.holyWeaponDamage('priest', 100)], [8, 2]);
 });
 
-// The user's picks, 24 December 2026 (design/top-balance-draft.md).
+// The user's picks, 24 December 2026 (design/archive/top-balance-draft.md).
 test('a mage\'s spells do less to monsters above them, past level 50', () => {
   const cut = (L, up) => Math.round(1000 * (1 - R.spellGapLeft(L + up, L))) / 10;
   assert.deepEqual([50, 60, 70, 80, 90, 100].map((L) => cut(L, 5)), [0, 2.1, 4.2, 6.3, 8.4, 10.5]);
@@ -114,7 +114,7 @@ test('Judgment does half as much damage again', () => {
   assert.equal(R.JUDGMENT.mult, 1.5);
 });
 
-// The user's picks, "Half" and "At every level" (design/priest-defence-draft.md).
+// The user's picks, "Half" and "At every level" (design/archive/priest-defence-draft.md).
 test('priests: half the Spirit from gear counts for Defence, rounded down, at every level', () => {
   const d = R.spiritDefence;
   assert.equal(d('priest', 14, 14), 2, 'no gear: as before');

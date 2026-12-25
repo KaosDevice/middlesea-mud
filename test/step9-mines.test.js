@@ -1,5 +1,5 @@
 // Step 9, the old mines (approved by the user on 26 November 2026,
-// design/old-mines-draft.md): 20 rooms in three depths up Gate Lane, the
+// design/archive/old-mines-draft.md): 20 rooms in three depths up Gate Lane, the
 // 11 monsters, Bogdan Mardelve's and Engineer Radka Icebreak's dailies and
 // stories, and how darkness meets them.
 const test = require('node:test');

@@ -1,4 +1,4 @@
-// The GM screen (build step 10, design/gm-screen-draft.md). Watches the
+// The GM screen (build step 10, design/archive/gm-screen-draft.md). Watches the
 // world through /api/gm/stream (once a second) and sends actions to
 // /api/gm/... All text is shown as plain text, never HTML.
 (() => {
@@ -229,7 +229,7 @@
     }
   }
 
-  // ---------- Rooms and areas (design/rooms-areas-draft.md) ----------
+  // ---------- Rooms and areas (design/archive/rooms-areas-draft.md) ----------
   const DIRS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down', 'in', 'out'];
   let roomLists = null;
   let editing = null; // the room in the form
@@ -406,7 +406,7 @@
     act('/api/gm/move', { player: $('gm-move-player').value, room: $('gm-move-room').value });
   });
 
-  // ---------- Test characters (design/test-characters-draft.md) ----------
+  // ---------- Test characters (design/archive/test-characters-draft.md) ----------
 
   let tests = null;
   // What happened is said beside the box too: the page's top line may be

@@ -1,4 +1,4 @@
-// The north pass and the white dragon's lair (design/dragon-draft.md,
+// The north pass and the white dragon's lair (design/archive/dragon-draft.md,
 // approved 22 December 2026): the short cut for level 100, up to ten in the
 // lair, her breath, and what she leaves when she gives up.
 const test = require('node:test');

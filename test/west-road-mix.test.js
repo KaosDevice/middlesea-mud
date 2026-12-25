@@ -1,5 +1,5 @@
 // Mixed pairs on the western road (approved 27 November 2026,
-// design/west-road-mix-draft.md): each refill rolls one that attacks on
+// design/archive/west-road-mix-draft.md): each refill rolls one that attacks on
 // sight, a waiting pair, or one of each; nothing refills while one of the
 // pair is alive. The set-up dice are the fumble dice, scripted here.
 const test = require('node:test');

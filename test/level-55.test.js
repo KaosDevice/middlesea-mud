@@ -1,4 +1,4 @@
-// Levels 50 to 60, half A (design/deep-ice-draft.md, approved 15 December
+// Levels 50 to 60, half A (design/archive/deep-ice-draft.md, approved 15 December
 // 2026): the cap, tiers 55 and 60, and the level 55 skills.
 const test = require('node:test');
 const assert = require('node:assert/strict');

@@ -1,5 +1,5 @@
 // The beast wastes, half A: the rules (approved 28 November 2026,
-// design/beast-wastes-draft.md, section 9). War bands that fight
+// design/archive/beast-wastes-draft.md, section 9). War bands that fight
 // together, show the room's danger color and share one room-level
 // monster's pay; the east wall's rope ("say rope"); "search" in wrecks.
 const test = require('node:test');

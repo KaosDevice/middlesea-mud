@@ -353,7 +353,7 @@ class Skills {
     return dmg - share;
   }
 
-  // ---------- The level 55 skills (design/deep-ice-draft.md, section 8) ----------
+  // ---------- The level 55 skills (design/archive/deep-ice-draft.md, section 8) ----------
 
   // "cast bear <name>" (priests of Ilomadar): a friend's harm becomes yours,
   // and you lose only half of it. A free move, once a round.
@@ -441,7 +441,7 @@ class Skills {
     }
   }
 
-  // ---------- The level 65 skills (design/below-draft.md, section 8) ----------
+  // ---------- The level 65 skills (design/archive/below-draft.md, section 8) ----------
 
   // "wall": you and every friend fighting beside you now.
   shieldWall(player) {
@@ -486,7 +486,7 @@ class Skills {
     return `${cap(the(m.name))} has shaken off your Slow. It won't work again in this fight.`;
   }
 
-  // The level 75 skills (design/rampart-draft.md, section 8). A blow landed
+  // The level 75 skills (design/archive/rampart-draft.md, section 8). A blow landed
   // with Sunder readied. It stays readied if this foe's armor is split already.
   sunder(player, m) {
     const ch = player.character;
@@ -500,7 +500,7 @@ class Skills {
     player.send(`You split ${this.combat.name(m)}'s armor open. (Sunder: half its armor is gone, ${ROUNDS.sunder} rounds.)`);
   }
 
-  // ---------- The level 85 skills (design/border-draft.md, section 8) ----------
+  // ---------- The level 85 skills (design/archive/border-draft.md, section 8) ----------
 
   // Sanctuary on a player who is fighting. "waits": they hold back their
   // usual attack, so it isn't thrown away, until they choose to attack.
@@ -544,7 +544,7 @@ class Skills {
     return has(player) || this.friendsOf(player).some(has) ? R.UNSHAKEN : 0;
   }
 
-  // ---------- The level 95 skills (design/last-door-draft.md, section 8) ----------
+  // ---------- The level 95 skills (design/archive/last-door-draft.md, section 8) ----------
   // Call back is in call-back.js; Finishing blow, Heartseeker and Judgment
   // are in combat.attackRound.
 
@@ -663,7 +663,7 @@ class Skills {
   }
 
   // The most Hits healing can bring someone to: all of them, unless frostbite
-  // has set in during this fight (design/dragon-draft.md, section 5).
+  // has set in during this fight (design/archive/dragon-draft.md, section 5).
   mostHits(player) {
     const full = pools(player.character).hits;
     const bitten = (player.fight && player.fight.bitten) || 0;
@@ -928,7 +928,7 @@ class Skills {
         return true;
       }
       case 'blink': {
-        // Blink is an escape (the class balance, design/mage-balance-draft.md):
+        // Blink is an escape (the class balance, design/archive/mage-balance-draft.md):
         // it tries to flee at once, at the chance for having nothing in melee.
         this.pay(ch, skill);
         if (this.misfired(player, skill)) return true;
@@ -1088,7 +1088,7 @@ class Skills {
   // stat bonus and before the target's armor.
   // el: 'fire', 'frost' or 'lightning' (Firebolt, Frost Dart, Chain lightning, Deep frost): double
   // against a monster weak to it, nothing against one that resists it,
-  // as fire weapons (design/burning-draft.md, the user's picks, 29
+  // as fire weapons (design/archive/burning-draft.md, the user's picks, 29
   // November 2026).
   spellDamage(player, m, min, max, stat, name, mult = 1, el = null) {
     const ch = player.character;

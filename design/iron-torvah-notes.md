@@ -458,7 +458,7 @@ open here were settled region by region below):
     room attack on sight, never two together; one tough monster type;
     simulated first.
   - **Draft approved (26 November 2026):** "Approve, mastodon at 12",
-    to `design/near-tundra-draft.md`: 15 rooms, 9 monsters, Urza's two
+    to `design/archive/near-tundra-draft.md`: 15 rooms, 9 monsters, Urza's two
     hunts (in the city), Kesh's story "The Stolen Post", and Claude's 6
     additions, with the named mastodon at level 12 rather than 15 (at 15
     no single character could win), back an hour after it dies.
@@ -506,7 +506,7 @@ open here were settled region by region below):
     on sight; in the galleries, single hunters; in the deep workings
     beastmen attack on sight, still one at a time; simulated first.
   - **Draft approved (26 November 2026):** "Approve, build it", to
-    `design/old-mines-draft.md` as drafted (darkness everywhere; 20 rooms
+    `design/archive/old-mines-draft.md` as drafted (darkness everywhere; 20 rooms
     in three depths; 11 monsters, the war-leader named at level 21;
     Bogdan's and Radka Icebreak's dailies and stories; Claude's 10
     additions), built in two halves: darkness and lights first, then the
@@ -551,10 +551,10 @@ open here were settled region by region below):
     vaguely; no quests about it yet; beastmen not here.
   Left open for the draft (and settled by the approved draft below): who
   lives in the camps and whether any are named; how barter works.
-  - **Draft written (26 November 2026):** `design/tribe-lands-draft.md`,
+  - **Draft written (26 November 2026):** `design/archive/tribe-lands-draft.md`,
     measured with `node sim/tribe-lands.js`.
   - **Draft approved (26 November 2026):** "Approve, build it", to
-    `design/tribe-lands-draft.md` as drafted (20 rooms, 4 camps with no
+    `design/archive/tribe-lands-draft.md` as drafted (20 rooms, 4 camps with no
     tribe named, 12 monsters, the warlord named at level 26, barter with
     Brannoc Many-Knots, Mirka's and Toruk's dailies and stories, and
     Claude's 11 additions), built in two halves: barter first, then the
@@ -585,7 +585,7 @@ open here were settled region by region below):
     - **"trade":** "Yes, "trade" = "list"": at any shop, "trade" shows
       what it sells, the same as "list".
     - **Draft written (26 November 2026):**
-      `design/shopkeeper-talk-draft.md` (7 shopkeepers, their menus and
+      `design/archive/shopkeeper-talk-draft.md` (7 shopkeepers, their menus and
       lines, Claude's 8 additions).
     - **The user's correction to the draft (26 November 2026):** "too much
       reliance on airship, not everything comes in on it, there is plenty
@@ -594,7 +594,7 @@ open here were settled region by region below):
       held up by early ice and winter storms; the airship only mentioned
       in passing.
     - **Draft approved (26 November 2026):** "Approve, build it", to
-      `design/shopkeeper-talk-draft.md` as reworked, with Claude's 8
+      `design/archive/shopkeeper-talk-draft.md` as reworked, with Claude's 8
       additions.
 - **Still open, for the beast wastes' draft:** its quest givers and how
   many quests, how much more of the beastmen storyline, and which ways
@@ -657,7 +657,7 @@ open here were settled region by region below):
     a survivor hiding in one who gives quests.
   Left open for the draft: the named leader and the demon lord, the
   monsters and their numbers, where the menhir and campsite go.
-  - **Draft written (28 November 2026):** `design/beast-wastes-draft.md`,
+  - **Draft written (28 November 2026):** `design/archive/beast-wastes-draft.md`,
     measured with `node sim/beast-wastes.js`. It found that mages win
     almost no fights here under today's rules (draft section 8).
   - **The user's picks on the draft (28 November 2026):** mages: "Fix
@@ -1357,7 +1357,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   start its wait; new monsters use the existing level and kind rules,
   measured in the simulator first; "talk" works on quest givers anywhere.
 - **Half B draft approved (25 November 2026):** "Approve, build it", to
-  `design/quests-draft.md` as drafted: the 11 rooms west of the menhir,
+  `design/archive/quests-draft.md` as drafted: the 11 rooms west of the menhir,
   the 7 monsters (all waiting to be attacked), Vorta's three patrols (100
   experience and 5, 6 and 7 silver moons), Harg's story "The Cold Altar"
   (500 experience, 3 gold towers, a mail shirt), and Claude's five
@@ -1428,7 +1428,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
     barkeep gives the one-time story, Petr Solny, built now on Dockside,
     gives the daily).
   - Claude drafted the rooms, crabs, the barkeep, Petr, the quest text and
-    rewards in `design/ice-crabs-draft.md`, with simulator numbers
+    rewards in `design/archive/ice-crabs-draft.md`, with simulator numbers
     (`sim/ice-crabs.js`): the tough level 9 crab is won by almost nobody
     below level 10.
   - The user's picks after the measurements (30 November 2026): the big
@@ -1484,7 +1484,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
 
 ### 6.5 Anything else
 
-- **Poison (29 November 2026), built** (`design/poison-draft.md`).
+- **Poison (29 November 2026), built** (`design/archive/poison-draft.md`).
   The user's idea: "various types - a ticking damage kind that does X
   amount of damage over X turns, a disabling kind that causes a
   reduction to hit or damage over x time, one that drains X stamina or
@@ -1520,7 +1520,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   cleanse", "cast cleanse me" or "cast cleanse <player here>"; instant,
   uses your action in a fight, also out of one); "Build first, back up
   later". Half B built, so poison is done.
-- **Burning (29 November 2026), built** (`design/burning-draft.md`).
+- **Burning (29 November 2026), built** (`design/archive/burning-draft.md`).
   The user asked "do we have burning damage rules in place?" (Claude:
   only players burning monsters, with fire weapons and Kindle; "weak to
   fire" doesn't count for Kindle or Firebolt). Then: "make kindle and
@@ -1554,7 +1554,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   The user's message when it catches: "You're on fire! Maybe rolling
   will help!"
 - **Paralysis, slow and haste (29 November 2026), built**
-  (`design/conditions-draft.md`). The user asked "do we have paralysis
+  (`design/archive/conditions-draft.md`). The user asked "do we have paralysis
   rules?" (Claude: no; the nearest are being knocked down, lost turns,
   stunned monsters, Frost grip and numbing, all one round or less).
   Then: "I think paralysis would freeze you (no move/caast/flee) for X
@@ -1579,7 +1579,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   vendor by the trainer, they'd need to have the Use Poison skill to use
   them, Mages would have haste and slow spells slow first haste late,
   priests would get Paralyze (Hold Monster, Hold Person, ,etc)". After
-  Claude's thoughts: "Yes, draft it" (`design/player-conditions-draft.md`,
+  Claude's thoughts: "Yes, draft it" (`design/archive/player-conditions-draft.md`,
   measured with `sim/player-conditions.js`; haste folds into it).
   Picked: "Venom, 50% of hits (Recommended)"; saves "By level
   (Recommended)"; spells "As recommended (Recommended)" (Slow at 15,
@@ -1622,7 +1622,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   generation thing for this area to start working on that piece of our
   puzzle. So let's just generate the area first, and we'll go from
   there."
-  - Claude's draft: `design/fallen-coast-draft.md` (rooms only).
+  - Claude's draft: `design/archive/fallen-coast-draft.md` (rooms only).
   - Facts Claude found: "enter" and "exit" aren't exit words yet (the
     game knows the eight compass directions, up and down).
   - The user's picks (3 December 2026): the path leaves from "Serpent
@@ -1666,7 +1666,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       after (Recommended)"; when the room empties "They stay out their
       15 minutes (Recommended)"; treasure "Usual coins and gear, plus a
       trophy (Recommended)".
-    - Claude's draft: `design/scaled-ones-draft.md`. Of Claude's
+    - Claude's draft: `design/archive/scaled-ones-draft.md`. Of Claude's
       additions the user ticked all four (3 December 2026): "Groups a
       level lower each", "No rolls while they're there", "Invisible GMs
       roll nothing", "Mixed groups, names, lines, trophies". Then "Yes,
@@ -1704,7 +1704,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       (Recommended)"; when they meet "They ignore each other
       (Recommended)"; "Yes, always walking (Recommended)" when nobody is
       up there; "Yes, measure first (Recommended)".
-    - Claude's draft: `design/cliff-patrols-draft.md`. Measured 3
+    - Claude's draft: `design/archive/cliff-patrols-draft.md`. Measured 3
       December 2026 (draft section 5): three scouts at 14 and a tough 17
       roc beat almost everyone. The user then picked scouts "8 each
       (Recommended)" and the roc "Tough, level 15 (Recommended)" (to be
@@ -1786,7 +1786,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       victims (to draft); the slimes' details; fear and holy numbers (to
       measure).
     - The user: "Yes, draft it" (4 December 2026), for piece 1. Claude's
-      draft: `design/lighthouse-draft.md` (the door, claim, reset and
+      draft: `design/archive/lighthouse-draft.md` (the door, claim, reset and
       adventure 1; additions in its section 7, measuring plan in
       section 8). Not approved yet.
     - The user: "Yes, measure" (4 December 2026). Measured (draft
@@ -1815,7 +1815,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
     - Measured (`--v4`): at 20 the cellar is priests 42-50%, the others
       24-34%, scouts 7%, mages 0; at 22 the others 44-50%. Approved and
       measured; **to be built in a fresh chat** from
-      `design/lighthouse-draft.md`.
+      `design/archive/lighthouse-draft.md`.
     - The user (4 December 2026): "Let's build the lighthouse, piece 1
       ... Build it in two halves and show me between them." Half A built
       (the door, the claim, the clock, warning and reset, adventure 1's
@@ -1878,7 +1878,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       can't be attacked past it); the keeper "Named 16 and 17
       (Recommended)" (measure both, then pick); venom "Doesn't work,
       measured (Recommended)".
-    - Claude's draft: `design/lighthouse-undead-draft.md` (additions in
+    - Claude's draft: `design/archive/lighthouse-undead-draft.md` (additions in
       its section 7), measured (section 8, `sim/lighthouse-undead.js`;
       `sim/fight-skills.js` got the options `holy` and `fear`, off
       unless asked for, fingerprints unchanged). Found: the wail costs
@@ -1904,12 +1904,12 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
       won't give."); a venom coat goes back on the blade at the first blow
       on an undead foe, so it is off for the rest of that fight.
     - **Adventure 2, the cast-outs (23 December 2026).** The user: "Commit then work on the
-      next area draft". Claude's draft: `design/lighthouse-cultists-draft.md`. The user's
+      next area draft". Claude's draft: `design/archive/lighthouse-cultists-draft.md`. The user's
       picks: the priest "Alone (Recommended)"; the captives "Names change (Recommended)";
       the walk "60 Hits (Recommended)"; the reward "Every time (Recommended)". Then: "Build
       it". Built the same day; Claude's small calls are in the draft's section 9.
     - **Adventure 4, the slimes (23 December 2026).** The user: "Draft the slimes". Claude's
-      draft: `design/lighthouse-slimes-draft.md`. The user's picks: the bosses "They know
+      draft: `design/archive/lighthouse-slimes-draft.md`. The user's picks: the bosses "They know
       (Recommended)"; fire on the bosses "Stops splitting (Recommended)"; the Glut "Twice,
       up to four (Recommended)"; the acid "10%, 2 moons (Recommended)". Then: "Build it".
       Built the same day; Claude's small calls are in the draft's section 9.
@@ -1992,7 +1992,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   - Markings: "You are here", "Up and down exits", "People and shops"
     (not "Monster danger").
   - Darkness: "Rooms you lit stay".
-  Draft: design/map-draft.md. Picks on its open questions: "Only your
+  Draft: design/archive/map-draft.md. Picks on its open questions: "Only your
   floor", "About 7x5 around you", clicking a room "Nothing for now",
   existing characters "Just their current room". Then "Yes, build it":
   built the same day (server/map.js; the draft lists small differences).
@@ -2008,7 +2008,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   to that, maybe a whole room and area module. go ahead and work on the
   rest of the gm stuff though." So editing rooms moves to a later piece of
   its own (rooms and areas); this GM screen is the other three. Draft:
-  design/gm-screen-draft.md. Picks on it: broadcast "A voice of the
+  design/archive/gm-screen-draft.md. Picks on it: broadcast "A voice of the
   world", spawned monsters "Stays until killed", appeal answers
   "Unsigned". Then "Yes, build it": built the same day (server/gm.js,
   /gm; the draft lists small differences).
@@ -2033,7 +2033,7 @@ Square and tribe lands weren't built yet (step 9). The user's picks:
   - Exits: "Yes, with a tick box" (the way back added too, ticked by
     default).
   - Saving: "Check, back up, then save".
-  Draft: design/rooms-areas-draft.md. Picks on it: players see "A hint"
+  Draft: design/archive/rooms-areas-draft.md. Picks on it: players see "A hint"
   ("The world shifts subtly around you."); room picker "Area first, then
   room". Then "Yes, build it": built the same day (server/room-editor.js,
   the Rooms section of /gm; the draft lists small differences).
@@ -2084,13 +2084,13 @@ explained. The user said to start ("Yes, start"). The user's picks:
 - **Voice:** "Plain, a little flavour": plain English friends can follow,
   with a few Iron Torvah touches where they fit.
 - **Which topics, and who writes them:** "Yes, draft it", to Claude's
-  offer of a draft for approval (`design/player-help-draft.md`: the topic
+  offer of a draft for approval (`design/archive/player-help-draft.md`: the topic
   list, each topic's text, how one file feeds both, Claude's additions
   listed separately).
-- **Draft written (26 November 2026):** `design/player-help-draft.md`
+- **Draft written (26 November 2026):** `design/archive/player-help-draft.md`
   (15 topics, how one file feeds both, Claude's 8 additions).
 - **Draft approved (26 November 2026):** "Approve, build it", to
-  `design/player-help-draft.md` as drafted, with Claude's 8 additions.
+  `design/archive/player-help-draft.md` as drafted, with Claude's 8 additions.
 - **The user's addition (26 November 2026, asked in a side session and
   passed on):** "Yes, add ?": "?" is a shortcut for "help" from any
   prompt ("?" = help, "? barter" = help barter), mentioned in the help
@@ -2196,7 +2196,7 @@ The user played the start zone and reported, in their words:
   picked "Draft file first (Recommended)", gave notes on five drafts
   (Oska, Teodor, Harg, Bogdan, Ondra; recorded in the draft file), said
   "pronoun selections are fine", then "approved". The descriptions and
-  how they work are in `design/npc-descriptions-draft.md`: "look",
+  how they work are in `design/archive/npc-descriptions-draft.md`: "look",
   "look at" and "examine" <name> show them for the 28 NPCs (5 mentors,
   11 quest people, 7 shopkeepers, 6 trainers; Urza is both), and the
   area checker makes sure every NPC has one.
@@ -2219,7 +2219,7 @@ The user played the start zone and reported, in their words:
   old words; the area checker makes sure the phrase is in the hint).
 - "help needs a using skills and spells section I assume it gets added
   to the player guide too" (it does: one text). Claude drafted the topic
-  (design/player-help-draft.md, section 5). Then the user: "can we use 3
+  (design/archive/player-help-draft.md, section 5). Then the user: "can we use 3
   letter abbreviations of skills and spells like hea rat or cas mag
   self", and "yes please" to Claude's plan with the help topic: "cas"
   for "cast"; a move you know by the first three letters or more of its
@@ -2267,7 +2267,7 @@ The user played the start zone and reported, in their words:
   Left open for the draft: the misfire chance; monster critical misses,
   weapon drops and self-injury amounts; which monsters use weapons.
   - **Draft approved (27 November 2026):** "Approve, build it
-    (Recommended)", to `design/critical-misses-draft.md` as drafted (2%
+    (Recommended)", to `design/archive/critical-misses-draft.md` as drafted (2%
     misfires; monster critical misses with weapon drops, self-injury of
     1 to 3 Hits, or just the lost attack for spirits; Claude's monster
     list and five additions). Measured with `node sim/crit-miss.js`.
@@ -2287,9 +2287,9 @@ The user played the start zone and reported, in their words:
   kit (Recommended)": when you join a class, the trainer hands you a
   plain level-5 weapon and armour (and a shield where the class uses
   one) that suit the class. Claude drafts it with simulator numbers for
-  approval first (`design/class-kits-draft.md`).
+  approval first (`design/archive/class-kits-draft.md`).
   - **Draft approved (27 November 2026):** "Approve, build it
-    (Recommended)", to `design/class-kits-draft.md` as drafted (the six
+    (Recommended)", to `design/archive/class-kits-draft.md` as drafted (the six
     kits and Claude's five additions). On selling: "Shops won't buy them
     (Recommended)": kit items are trainer's issue and shopkeepers refuse
     them.
@@ -2304,7 +2304,7 @@ The user played the start zone and reported, in their words:
   before casting Mage Armour: 25% against a bandit, 12% against a
   spider). Then "Build mix, look at mages next (Recommended)".
   - **Draft approved (27 November 2026):** "Approve, build it
-    (Recommended)", to `design/west-road-mix-draft.md`, with "Wait until
+    (Recommended)", to `design/archive/west-road-mix-draft.md`, with "Wait until
     empty (Recommended)" (nothing refills while one of a pair lives),
     "Keep the counts (Recommended)" (patrols unchanged) and "No
     difference (Recommended)" (an attacker looks like a waiting one).
@@ -2316,7 +2316,7 @@ The user played the start zone and reported, in their words:
     likely to hit you, mage spells +25% damage, Thunderclap double on
     top. The user left the chance-failing test in
     `test/skill-shortcuts.test.js` as it is ("Leave it"). Draft:
-    `design/mage-fix-draft.md`, approved ("Approve, build it", with
+    `design/archive/mage-fix-draft.md`, approved ("Approve, build it", with
     Claude's 3 additions) and built: Mage Armour 50 rounds and -10% to
     hit you, mage spells +25% (after the Intellect bonus, before armor),
     Thunderclap twice that again; the skills fingerprint is now
@@ -2365,14 +2365,14 @@ The user played the start zone and reported, in their words:
   - **Diagonal exits (29 November 2026).** Asked for a room "south west
     of the cliff path", the user asked "why can't we have diagonal
     exits?", then picked "Diagonals first (Recommended)". Draft
-    `design/diagonal-exits-draft.md`, approved ("Approve, build it
+    `design/archive/diagonal-exits-draft.md`, approved ("Approve, build it
     (Recommended)"), with "Still north (Recommended)" ("nor" means north)
     and "Short (NE, SW)" for the buttons. Built: northeast, northwest,
     southeast, southwest (ne, nw, se, sw) everywhere the four directions
     work, slanted lines on the map, the area checker and room editor.
     Today's map layouts are unchanged (checked against the last commit).
   - **Three new western-road rooms (29 November 2026).** The user's
-    request is in `design/west-road-additions-draft.md` in their words.
+    request is in `design/archive/west-road-additions-draft.md` in their words.
     Measured with `node sim/west-road-bosses.js`; picked "1 level higher
     (Recommended)", fangs "Every time (Recommended)", other loot "Like
     their kin (Recommended)"; the descriptions "Approve, build them
@@ -2470,8 +2470,8 @@ The user played the start zone and reported, in their words:
   every class wins 0-6% of even fights at level 100.
 - Made: the map (`design/world-map.html`, drawn from the area files on
   this date; it doesn't update itself). Drafted:
-  `design/classes-to-100-draft.md` (not approved) and
-  `design/sharing-draft.md`.
+  `design/archive/classes-to-100-draft.md` (not approved) and
+  `design/archive/sharing-draft.md`.
 - The user: "Yes, approve it", to the question "Do you approve the
   sharing draft as written, with all 16 named items becoming unique, so I
   can start on unique items?" Unique items built the same day. Claude's
@@ -2488,13 +2488,13 @@ The user played the start zone and reported, in their words:
   "Approve as written"; Mend and Blessing on friends "Yes, from level 5",
   built the same day. Claude's addition: from outside a fight, one Mend a
   round on someone who is fighting.
-- How healers share in kills (`design/sharing-draft.md`, section 7): the
+- How healers share in kills (`design/archive/sharing-draft.md`, section 7): the
   user: "Yes, build it". Built the same day.
 
 ### 7.10 Levels 40 to 50 (15 December 2026)
 
 - The user: "draft levels 40 to 50". Already settled: the growth rules and
-  the level 45 skills (`design/classes-to-100-draft.md`); the cap rises to
+  the level 45 skills (`design/archive/classes-to-100-draft.md`); the cap rises to
   50 with this step.
 - What the notes and the World Bible say lies further out: the deep ice,
   "on land beyond the tundra, and beyond a northern sea", with "something
@@ -2516,7 +2516,7 @@ The user played the start zone and reported, in their words:
   - **The secret:** "Signs, no answer": it's real, someone is looking for
     it, and which way it lies. What it is stays for 50 and up, for the
     user to decide.
-- The draft: `design/northern-sea-draft.md`, measured with
+- The draft: `design/archive/northern-sea-draft.md`, measured with
   `sim/northern-sea.js`. **Approved** (the user: "Yes, approve it",
   15 December 2026), asked as "with my three recommendations, so I can
   start on the first half": Pinning shot once a fight, Arcane focus +15%
@@ -2541,7 +2541,7 @@ The user played the start zone and reported, in their words:
 ### 7.11 Levels 50 to 60 (15 December 2026)
 
 - The user: "draft levels 50 to 60". Already settled: the growth rules and
-  the level 55 skills (`design/classes-to-100-draft.md`: Second wind,
+  the level 55 skills (`design/archive/classes-to-100-draft.md`: Second wind,
   Vanish, Steady hand, Chain lightning, the gods' second gifts for
   priests, Oath strike); two gear tiers, 55 and 60; the cap rises to 60.
 - What the northern sea left open: the thing in the deep ice is real, the
@@ -2566,7 +2566,7 @@ The user played the start zone and reported, in their words:
     except one optional boss for two or three players.
 
 - **Drafted (15 December 2026), waiting for the user:**
-  `design/deep-ice-draft.md`, measured with `node sim/deep-ice.js`. Open
+  `design/archive/deep-ice-draft.md`, measured with `node sim/deep-ice.js`. Open
   questions, with Claude's recommendation: 1. the gods' second gifts don't
   take your round (yes; as approved they measure as no help); 2.
   mastercrafted pieces at 55 and 60 give +5 (yes); 3. the song is a summons
@@ -2633,7 +2633,7 @@ The user played the start zone and reported, in their words:
 ### 7.12 Levels 60 to 70 (15 December 2026)
 
 - The user: "draft levels 60 to 70". Already settled: the growth rules and
-  the level 65 skills (`design/classes-to-100-draft.md`: Shield wall,
+  the level 65 skills (`design/archive/classes-to-100-draft.md`: Shield wall,
   Hamstring, Snare, Ward, Healing circle, and the gods' second gifts for
   holy warriors); two gear tiers, 65 and 70; the cap rises to 70.
 - What the deep ice left open: who or what started the engine, what is
@@ -2657,7 +2657,7 @@ The user played the start zone and reported, in their words:
   - **Size:** "25 rooms, one boss": alone except one optional boss for two
     or three players.
 - **Drafted (15 December 2026), waiting for the user:**
-  `design/below-draft.md`, measured with `node sim/below.js`. Open
+  `design/archive/below-draft.md`, measured with `node sim/below.js`. Open
   questions, with Claude's recommendation: 1. Hamstring slows for 4 rounds
   with one try on each foe, not the rest of the fight (yes; as approved
   rogues win 94-96% against monsters 3 levels above); 2. Snare also works
@@ -2729,7 +2729,7 @@ The user played the start zone and reported, in their words:
 ### 7.13 Levels 70 to 80 (15 December 2026)
 
 - The user: "draft levels 70 to 80". Already settled: the growth rules and
-  the level 75 skills (`design/classes-to-100-draft.md`: Sunder, Riposte,
+  the level 75 skills (`design/archive/classes-to-100-draft.md`: Sunder, Riposte,
   Rapid fire, Deep frost, Banish, and Divine Inspiration for holy
   warriors); two gear tiers, 75 and 80; the cap rises to 80.
 - Open threads: what's behind the Last Door, which knocked (7.12, "for 70
@@ -2775,7 +2775,7 @@ The user played the start zone and reported, in their words:
     tyrants."
   - **The way there:** "By ship from the docks".
 - **Drafted (15 December 2026), waiting for the user:**
-  `design/rampart-draft.md`, measured with `node sim/rampart.js`. Open
+  `design/archive/rampart-draft.md`, measured with `node sim/rampart.js`. Open
   questions, with Claude's recommendation: 1. Rapid fire gives a 50% chance
   of a second shot at another foe, not 35% at anyone (yes; as approved scouts
   win 98% against monsters 3 levels above); 2. Deep frost's dice are doubled
@@ -2866,7 +2866,7 @@ The user played the start zone and reported, in their words:
 ### 7.14 Levels 80 to 90 (15 December 2026)
 
 - The user asked for ideas for 81 to 100. Already settled: the growth rules
-  and the level 85 skills (`design/classes-to-100-draft.md`); the Last Door is
+  and the level 85 skills (`design/archive/classes-to-100-draft.md`); the Last Door is
   kept for 90 to 100, as the ending (7.13).
 - **The Black Keep's home is out of scope** (the user): "the Black Keep is
   very, very far away from iron Torvah. Way beyond the scope of the mud so
@@ -2915,7 +2915,7 @@ The user played the start zone and reported, in their words:
   - **The two bosses:** "Two rival warlords": leaders of the horde who serve
     different demon lords and hate each other.
 - **Drafted (15 December 2026; the user: "Yes, write the draft"), waiting for
-  the user:** `design/border-draft.md`, measured with `node sim/border.js`.
+  the user:** `design/archive/border-draft.md`, measured with `node sim/border.js`.
   Open questions, with Claude's recommendation: 1. when one warlord dies, the
   other has a quarter fewer Hits until it comes back (yes; a new rule for these
   two); 2. Black venom also does double damage (yes; as approved it makes no
@@ -3036,7 +3036,7 @@ The user played the start zone and reported, in their words:
 - The user: "let's look at 90-100". Already settled: the Last Door is the
   ending (7.13); the growth rules, the level 95 skills (Last stand, Finishing
   blow, Heartseeker, Skyfall, Call back, Judgment) and a title at 100 with no
-  new skill (`design/classes-to-100-draft.md`); two gear tiers, 95 and 100; no
+  new skill (`design/archive/classes-to-100-draft.md`); two gear tiers, 95 and 100; no
   counting, countdowns or knocks as plot devices (handoff rule 18).
 - What is already built about it (`below-draft.md`): the Serpent cult called
   it; the last sane Serpents shut the cult in with it and gave the keys to the
@@ -3086,7 +3086,7 @@ The user played the start zone and reported, in their words:
     seen" (7.12).
   - **Title at 100:** "Warden of Iron Torvah", for everyone.
 - **Drafted (15 December 2026; the user: "Yes, write the draft"), waiting for
-  the user:** `design/last-door-draft.md`, measured with `node
+  the user:** `design/archive/last-door-draft.md`, measured with `node
   sim/last-door.js`. Open questions, with Claude's recommendation: 1. the thing
   behind the Door is a lonely animal the cult took for their god (yes); 2. the
   two bosses have 2,912 Hits, not the usual 2,496 (yes); 3. mastercrafted pieces
@@ -3263,7 +3263,7 @@ Settled by the user:
   characters that have hit level 100 something to do." The level cap stays 100.
 - **The sewer dungeon** comes "another time after all this".
 
-**Level 25 is approved** (`design/hill-fort-draft.md`; the user: "Build it", 22
+**Level 25 is approved** (`design/archive/hill-fort-draft.md`; the user: "Build it", 22
 December 2026), with its three recommendations: one player alone can finish it;
 an hour between visits for each character; the fort was built by one of the
 camps in an old war between them.
@@ -3277,21 +3277,21 @@ camps in an old war between them.
   Claude added while building, and the measured whole visits, are in the draft,
   sections 4 and 5.
 
-**Level 50 is approved and built** (`design/ruin-draft.md`; the user: "Build
+**Level 50 is approved and built** (`design/archive/ruin-draft.md`; the user: "Build
 it", 22 December 2026), with its three recommendations: a brother and sister
 run the *Ruin* on borrowed money; she can be beaten again and again, like
 Grell; and the fights stay as they are for groups without a priest, in both
 dungeons, until real groups have tried them. `areas/ruin.txt`, east from the
 Pressure Ridge; Eyla in `quest-script.js`; tests in `test/ruin.test.js`.
 
-**Level 75 is approved and built** (`design/keep-draft.md`, 22 December 2026).
+**Level 75 is approved and built** (`design/archive/keep-draft.md`, 22 December 2026).
 The user: "Asta gives up, Vigmar's story jibes with the giants having internal
 squabbles, that priest thing seems like something for some testing." Tested:
 harder bosses hurt groups without a priest far more than groups with one, so
 the fights stay as drafted. `areas/keep.txt`, south from the Stone Landing;
 Halvar in `quest-script.js`; tests in `test/keep.test.js`.
 
-**The white dragon is approved and built** (`design/dragon-draft.md`; the user:
+**The white dragon is approved and built** (`design/archive/dragon-draft.md`; the user:
 "Build it", 22 December 2026): `areas/north-pass.txt`, tests in
 `test/dragon.test.js`. With its three recommendations: Kethis gives up instead of
 dying; everyone who fought her gets one item each time, never a repeat; and the
@@ -3339,7 +3339,7 @@ it's over. Settled by the user before that:
 - **The user:** "the sewer dungeon should be for levels 15-20, 6 rooms, and
   basically be a thief and smugglers den. One boss who maybe has some sort of
   attack animal with him. There should be stuff for scouts here equipment-wise."
-  The draft (`design/sewer-draft.md`) was approved with its three
+  The draft (`design/archive/sewer-draft.md`) was approved with its three
   recommendations ("Build it"):
   1. The den matches the group's average level, rounded up, from 15 to 20. One
      fixed strength was won about 5% of the time at 17 and 90% at 20.
@@ -3357,7 +3357,7 @@ it's over. Settled by the user before that:
   join, never weaker during the fight) and, for one player alone, "20-40%, like
   Kethis".
 - **Built** for all 22 named monsters outside the dungeons
-  (`design/boss-odds-draft.md`): main bosses are won 65-75% of the time, lesser
+  (`design/archive/boss-odds-draft.md`): main bosses are won 65-75% of the time, lesser
   ones 80-90%, about 30% alone.
 - **Claude's choices, for the user to change:** which bosses count as lesser;
   healers count as joining; what a boss pays doesn't change; and if you fall or
@@ -3371,7 +3371,7 @@ it's over. Settled by the user before that:
   "chat off"); tells and group talk stay private from GMs, and nothing is saved;
   and "enter" takes only your group when you have one. The lighthouse does the
   same, which replaces "Whoever is in the room" for people in a group.
-- **Built** (`server/groups.js`, `design/groups-draft.md`): tell, reply, chat,
+- **Built** (`server/groups.js`, `design/archive/groups-draft.md`): tell, reply, chat,
   ignore, groups of up to ten, following, and the Group box on the page.
 - **Claude's choices, for the user to change:** "leave" means "out" only when
   you're not in a group; "quit" gives up your place at once, while a dropped
@@ -3385,7 +3385,7 @@ it's over. Settled by the user before that:
 - **The user:** "draft the fight panel", then "Build it", which accepts the draft's
   three recommendations: words and a five-step bar for monsters, not exact Hits;
   the skill buttons stay when you're not fighting; and Flee works on one click.
-- **Built** (`server/fight-panel.js`, `design/fight-panel-draft.md`): the Foes box,
+- **Built** (`server/fight-panel.js`, `design/archive/fight-panel-draft.md`): the Foes box,
   foe numbers ("kill 2"), "fight", the skill buttons, the Help row, Flee and Drink.
 - **Claude's choices, for the user to change:** foe numbers are the same for
   everybody fighting in the room; "fight rat" means "kill rat"; the two holds share
@@ -3399,7 +3399,7 @@ it's over. Settled by the user before that:
 - **The user:** "draft the better dungeon loot", then "Build it", which accepts the
   draft's three recommendations: each player rolls for themselves; 35% at a
   miniboss and 50% at the last boss; and Asta still leaves nothing.
-- **Built** (`design/dungeon-loot-draft.md`): fourteen new rare pieces in the hill
+- **Built** (`design/archive/dungeon-loot-draft.md`): fourteen new rare pieces in the hill
   fort, the *Ruin* and Shut-Gate Keep, and a second bonus on the three that were
   there. Krazhul's call is now Strength +4 and Dexterity +2.
 - **Open, for the user:** the bosses were set against plain gear. With two or three
@@ -3413,7 +3413,7 @@ it's over. Settled by the user before that:
   recommendations: bosses expect the gear a player finds at 6 mastercrafted drops in
   each five levels; Kethis goes up too; and dungeon bosses pay more, as their pay
   follows their Hits.
-- **Built** (`design/boss-gear-draft.md`): all 36 bosses have more Hits, and the
+- **Built** (`design/archive/boss-gear-draft.md`): all 36 bosses have more Hits, and the
   same damage. The targets haven't changed.
 - **Claude's choice, for the user to change:** the keep's minibosses are won about
   90% of the time, like the *Ruin*'s, because longer fights wore out groups with a
@@ -3437,7 +3437,7 @@ it's over. Settled by the user before that:
 - **The user:** "draft the factions", then "Build it", which accepts the draft's four
   recommendations: the city, the camps and the free giants; the ice hunters count as
   part of the camps; standing never goes down; and both choices as written.
-- **Built** (`design/factions-draft.md`, `server/standing.js`): points for stories,
+- **Built** (`design/archive/factions-draft.md`, `server/standing.js`): points for stories,
   patrols, choices and one enemy each; "standing" and a line in "score"; two warmer
   greetings for each person; up to 10% off in the city, and one good less from
   Brannoc; one gift from each group.
@@ -3454,7 +3454,7 @@ it's over. Settled by the user before that:
   accepts the draft's five recommendations: only after The Noises Below; the same
   reward for both endings; Jasko's brother Ignac died in the mines; Stevko is Taras's
   nephew; and "he" for Taras and Bogdan.
-- **Built** (`design/short-count-draft.md`): four steps (the draft's three, and
+- **Built** (`design/archive/short-count-draft.md`): four steps (the draft's three, and
   crawling back out before the roof comes down) and what goes in Taras's book. New: Stevko Icebreak, Jasko Mardelve, a ram-headed digger who doesn't attack
   first, and Taras's blasting whistle.
 - **New for quests:** `friends: 'city'` keeps a quest for a group's friends, and a
@@ -3466,7 +3466,7 @@ it's over. Settled by the user before that:
   which accepts the draft's five recommendations: the hunters' camp was burned because
   it took Arvo in; the choice is where he lives; level 48 on the sea ice; the tracker
   can be talked round by a prayer; and Arvo is Toruk's brother.
-- **Built** (`design/washed-hands-draft.md`): four steps and the choice, which gives no
+- **Built** (`design/archive/washed-hands-draft.md`): four steps and the choice, which gives no
   points. New: Arvo Far-Spear, a red-handed tracker on the Shore Ice who doesn't attack
   first, and Arvo's mittens. No new rules.
 - **Small change:** anybody with a choice for you now asks it as soon as you hand in
@@ -3478,7 +3478,7 @@ it's over. Settled by the user before that:
   which accepts the draft's five recommendations: a lighter story; the choice is what
   happens to the pot; the pit cook stays in the camp; the camp's young ones go hungry
   without it; and "she" for the drum-runner at the door and the war hound.
-- **Built** (`design/big-pot-draft.md`): three steps and the choice, which gives no
+- **Built** (`design/archive/big-pot-draft.md`): three steps and the choice, which gives no
   points. New: only the copper rivet. The pit cook and the war hound were there already.
 
 ### 7.30 Ready-made test characters and a daily copy of the saves (23 December 2026)
@@ -3487,7 +3487,7 @@ it's over. Settled by the user before that:
   characters, with the saves backup included), then "Build it", which accepts the
   draft's three recommendations: they live in the real game on your GM account; stories
   more than ten levels below count as finished; and 14 days of saves are kept.
-- **Built** (`design/test-characters-draft.md`, section 12): a box on the GM screen to
+- **Built** (`design/archive/test-characters-draft.md`, section 12): a box on the GM screen to
   make and delete them, "gm remake", and a copy of the saves each day with
   "restore-saves" to put one back.
 - **Doesn't change:** any fight rule, monster, price or drop.
@@ -3497,14 +3497,14 @@ it's over. Settled by the user before that:
 ### 7.31 Bosses set with the stats players really have (23 December 2026)
 
 - **The user:** "Fix bosses first", before committing 7.30.
-- **Built** (`design/boss-stats-draft.md`): the simulator uses the stats the game allows,
+- **Built** (`design/archive/boss-stats-draft.md`): the simulator uses the stats the game allows,
   and all 36 bosses have fewer Hits, by about 15-45%. Same targets, same damage.
 - **Replaces** the Hits in 7.24.
 
 ### 7.32 Boss moves (23 December 2026), built
 
 - **The user:** "draft the boss moves", the second of five suggested improvements.
-- **Draft:** `design/boss-moves-draft.md`. The last boss of each of the four dungeons gets
+- **Draft:** `design/archive/boss-moves-draft.md`. The last boss of each of the four dungeons gets
   one move, with a warning two rounds before and an answer, "dodge" or "brace".
 - **The user:** "Build it", asked with all three recommendations: the warning shows only
   what the boss does, with no hint of the answer; 8 seconds; these four bosses first.
@@ -3533,7 +3533,7 @@ it's over. Settled by the user before that:
 
 - **The user:** "draft the high-level balance", then, asked the draft's three questions:
   "1 0.12 2 agreed 3 let's go 1.5 then".
-- **Built** (`design/high-level-draft.md`): past level 50, each level a monster is above
+- **Built** (`design/archive/high-level-draft.md`): past level 50, each level a monster is above
   you counts for more, up to 9% at 100. Holy warriors gain +1 Hit a level and +1 weapon
   damage every five levels, from 40 to 80.
 - **Replaces:** Arcane focus's growth (it stays at 15%), and the doubled Skyfall (now 1.5
@@ -3555,7 +3555,7 @@ it's over. Settled by the user before that:
   tricks for the weak classes; "Side stories first (Recommended)", with the lighthouse's
   cultists and slimes next; and "Existing places plus a few rooms (Recommended)", one to
   three new rooms a story.
-- The draft is `design/side-stories-draft.md`. Every story, name, line and item in it is
+- The draft is `design/archive/side-stories-draft.md`. Every story, name, line and item in it is
   Claude's proposal.
 - **The user on the first version:** "that door thing makes zero sense, go back over those and
   check for coherency and quality." So the level 82 story, The Blue Door, was thrown out and
@@ -3605,7 +3605,7 @@ it's over. Settled by the user before that:
 - **The user's picks:** the story "Both, linked" (the last ships before the ice as everyday
   work, and the horn's story once); the ice devil "A sea beast (Recommended)"; levels "8 to 12
   (Recommended)"; size "About 8 rooms (Recommended)".
-- The draft is `design/docks-draft.md`. Every name, line, foe and item in it is Claude's
+- The draft is `design/archive/docks-draft.md`. Every name, line, foe and item in it is Claude's
   proposal, except Vesna Morak, the Gull's Rest and Sea Square, which were approved in
   November 2026.
 - **The user's answers to the draft:** Morak killed the ice devil and Brakka never owned up,
@@ -3623,7 +3623,7 @@ it's over. Settled by the user before that:
 - **The user's picks:** "The calf (Recommended)", let out so that the mastodon leaves; "He
   gives up (Recommended)"; prisoners "Freed at the end (Recommended)", with no quest; "15
   rooms (Recommended)". Then: "Build it", with the draft's three recommendations.
-- The draft is `design/park-draft.md`; section 9 is what was built and measured. Every name,
+- The draft is `design/archive/park-draft.md`; section 9 is what was built and measured. Every name,
   line, foe and item in it is Claude's proposal.
 
 ### 7.38 A lighter page, and faults kept apart (24 December 2026), built
@@ -3649,7 +3649,7 @@ it's over. Settled by the user before that:
 - **The user's picks:** "Quest risk (Recommended)" as the next piece, then "Start at 50%
   (Recommended)", "One line per way (Recommended)", "Yes, in words (Recommended)" and "Build
   it (Recommended)". The details are Claude's, from the draft the user approved
-  (`design/quest-risk-draft.md`).
+  (`design/archive/quest-risk-draft.md`).
 - **The rule.** Sneaking, praying, reading or talking at a quest task with a foe is a roll:
   50%, 3% for each point of your own Dexterity, Spirit, Intellect or Will over or under 10
   (gear doesn't count), less 5% for each level the foe is above you, 10% if it's tough, 20%
@@ -3669,7 +3669,7 @@ it's over. Settled by the user before that:
 - **The user's picks:** "Class balance at the top (Recommended)", then "2.1% less a level
   (Recommended)", "+6 Attack, trim Judgment (Recommended)", "Up to +8 damage (Recommended)"
   and "Build it (Recommended)". The numbers and the reasons are in
-  `design/top-balance-draft.md`.
+  `design/archive/top-balance-draft.md`.
 - **Mages:** spells never miss, so past level 50 they do less to a monster above you: 0.4% a
   level at 60, up to 2.1% at 100. Skyfall is unchanged.
 - **Holy warriors:** +6 Attack, growing in from 80 to 90. Judgment does half as much again,
@@ -3687,7 +3687,7 @@ it's over. Settled by the user before that:
 
 - **The user's picks:** "Priests against bosses", then "Half", "At every level" and "Build it
   (Recommended)". Claude had recommended two thirds, fading in from level 40 to 60. The
-  numbers are in `design/priest-defence-draft.md`.
+  numbers are in `design/archive/priest-defence-draft.md`.
 - **Why:** gear's Spirit added to a priest's Defence without limit, so at 100 bosses landed
   only 6 to 7% of their blows, and priests beat them alone 78 to 94% of the time.
 - **The rule:** for a priest's Defence, half the Spirit from gear counts, rounded down. Healing,
@@ -3703,7 +3703,7 @@ it's over. Settled by the user before that:
   and easier for others, that's just games in general. If they are all 100% equally balanced
   for all classes it would be boring and un-strategic."
 - **The user's picks:** "All eight", ""consider" says it too", "Build it", and "Use them" for the
-  new lines. The traits, lines and numbers are in `design/boss-traits-draft.md`.
+  new lines. The traits, lines and numbers are in `design/archive/boss-traits-draft.md`.
 - **What it does:** scouts win 42 to 47% alone against four of the eight, where their best was
   24%. Each boss is as hard overall as before, by changing its Hits.
 - **A correction:** mages did not lack a good top boss. The simulator's test mage ignored element
@@ -3718,7 +3718,7 @@ it's over. Settled by the user before that:
 
 - **The user's picks:** "Bosses against good mages", then "6 rounds, once a fight", "Keep her Hits"
   (Kethis) and "Build it". Claude had recommended 4 rounds, and more Hits for Kethis. The numbers
-  are in `design/boss-slow-draft.md`.
+  are in `design/archive/boss-slow-draft.md`.
 - **Why:** Slow cost 3 Power and halved a boss's attacks for the whole fight, for everybody. Four
   players won about 12 points more often than the targets; with no Slow, about 1.
 - **The rule:** with two or more people fighting it, a boss shakes Slow off after 6 rounds, and it
@@ -3731,7 +3731,7 @@ it's over. Settled by the user before that:
 ### 7.44 The keep without a priest (24 December 2026), built
 
 - **The user's picks:** "The keep without a priest", then "Fix it" and "Leave them" (the keep's
-  bosses don't change). The numbers are in `design/keep-no-priest-draft.md`.
+  bosses don't change). The numbers are in `design/archive/keep-no-priest-draft.md`.
 - **A bug in every group fight:** when a friend landed the killing blow, your own fight never
   ended, so your next one began with your once-a-fight skills used up. Now it ends within a
   second, with "The fight is over."
@@ -3764,7 +3764,7 @@ it's over. Settled by the user before that:
 
 ### 7.46 The journal says who has work (24 December 2026), built
 
-- The user: "Draft the journal", then "Build it". The draft is `design/journal-draft.md`.
+- The user: "Draft the journal", then "Build it". The draft is `design/archive/journal-draft.md`.
 - **The user's picks:** it shows by itself when you have no quests, and any time with
   `journal work`; a region you haven't been to is named without the person; stories you passed
   by are counted in one line, and `journal work` says who has them.
@@ -3777,7 +3777,7 @@ it's over. Settled by the user before that:
 ### 7.47 New kinds of story task (24 December 2026), built
 
 - The user picked "Varied story tasks", then "Approve and build". The draft, with every line of
-  text, is `design/story-tasks-draft.md`.
+  text, is `design/archive/story-tasks-draft.md`.
 - **The user's picks:** all five stories at once; a mistake costs nothing; and at the pump, "for
   light fire box a mage could start it with a fire spell too. kick pump a warrior can bash it as
   well".
@@ -3791,7 +3791,7 @@ it's over. Settled by the user before that:
 ### 7.48 Six more stories with the new tasks (24 December 2026), built
 
 - The user picked "More varied story tasks", then "Build all six". Every line of text is in
-  `design/story-tasks-2-draft.md`.
+  `design/archive/story-tasks-2-draft.md`.
 - **Work it out:** The Short Count (36), where you set the charge, and The Long Song (59), where
   you turn the great wheel to the word for "sleep" and get rid of its pin.
 - **Follow a trail:** The Shut Door (66), after Issa's footprints.
@@ -3813,5 +3813,5 @@ it's over. Settled by the user before that:
 - **Picks:** Petr Solny asks; levels 25 to 30; about 12 rooms; Kalymnos families.
 - **The name:** the user didn't like "The Thumb". Claude's second name, Keelrest, was built.
 - The story is Overdue (27), with a choice at the end about what Petr tells the owners' agent. Two patrols.
-- Everything is in `design/airship-draft.md`; section 10 says what changed while building.
+- Everything is in `design/archive/airship-draft.md`; section 10 says what changed while building.
 - The three fingerprints are the same.

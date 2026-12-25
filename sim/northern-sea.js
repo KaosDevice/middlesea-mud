@@ -1,4 +1,4 @@
-// The northern sea, levels 40 to 50 (design/northern-sea-draft.md):
+// The northern sea, levels 40 to 50 (design/archive/northern-sea-draft.md):
 // measures its monsters, bands, named ones, the group fight and the level
 // 45 skills before anything is built.
 // Usage: node sim/northern-sea.js [part ...] [fightsPerLine]

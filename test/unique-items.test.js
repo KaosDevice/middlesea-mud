@@ -1,4 +1,4 @@
-// Unique items (design/sharing-draft.md, section 2; approved 15 December
+// Unique items (design/archive/sharing-draft.md, section 2; approved 15 December
 // 2026): one to a character, never sold, dropped, bartered or handed on,
 // only discarded; and never lost by dying, a critical miss or a restart.
 const test = require('node:test');

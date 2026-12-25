@@ -106,14 +106,14 @@ function fight(player, monsters, rng, opts = {}) {
     // rogueCrit - critical chance a rogue's dagger adds (as built: the
     //   weapon's own, 5); a number replaces it on main and off hand.
     trickUse: 'once', evadeAt: 0.7, precise: true, offStr: 0.5, offMod: -20, rogueCrit: null,
-    // Level 45 skills (sim/northern-sea.js, design/northern-sea-draft.md), all off:
+    // Level 45 skills (sim/northern-sea.js, design/archive/northern-sea-draft.md), all off:
     // openMult - an opening strike's damage (2 as built; Deep cut 3).
     // pin - Pinning shot: a ranged hit (5 Stamina) keeps the target off for 2 rounds,
     //   at most pinMax times a fight.
     // renewAt - Renewal (6 Power, takes the round) when below this share of
     //   Hits: 4 + half the Spirit bonus back a round, 5 rounds. 0 = never.
     openMult: 2, pin: false, pinMax: Infinity, renewAt: 0,
-    // Level 55 skills (sim/deep-ice.js, design/deep-ice-draft.md), all off:
+    // Level 55 skills (sim/deep-ice.js, design/archive/deep-ice-draft.md), all off:
     // secondWind - once a fight, below half Hits: this share of them back; takes the round.
     // vanish - once a fight, in melee: 10 Stamina and the round to hide. Nothing
     //   hits you that round, and the next blow is a strike from hiding.
@@ -130,7 +130,7 @@ function fight(player, monsters, rng, opts = {}) {
     // giftFree - those three don't take the round.
     // oath - 6 Power: the next hit adds this many times the Spirit bonus.
     secondWind: 0, windAt: 0.5, vanish: false, vanishFree: false, steady: 0, chain: false, chainSolo: true, chainMany: false, chainCost: 9, chainShare: 0.5,
-    // Level 65 skills (sim/below.js, design/below-draft.md), all off:
+    // Level 65 skills (sim/below.js, design/archive/below-draft.md), all off:
     // wall - Shield wall (8 Stamina, free): this much less from every blow, wallRounds rounds.
     // ham - Hamstring (5 Stamina): a hit slows the target for this many rounds
     //   (it acts every other round) unless it saves (hamSave %); hamTries a fight.
@@ -141,7 +141,7 @@ function fight(player, monsters, rng, opts = {}) {
     //   of your Hits with a foe in melee. wardFree: it doesn't take the round.
     //   wardSolo: false = only against two or more foes (a tactic).
     wall: 0, wallRounds: 4, ham: 0, hamSave: 35, hamTries: Infinity, snare: 0, snareSave: 35, snareAlways: false, snareAll: false, ward: 0, wardCost: 10, wardAt: 1, wardFree: false, wardMax: Infinity, wardSolo: true,
-    // Level 75 skills (sim/rampart.js, design/rampart-draft.md), all off:
+    // Level 75 skills (sim/rampart.js, design/archive/rampart-draft.md), all off:
     // sunder - Sunder (6 Stamina, free): a hit cuts the target's armor by this share
     //   for sunderRounds rounds.
     // riposte - % chance to strike back with the main hand when a blow in melee misses you.
@@ -153,7 +153,7 @@ function fight(player, monsters, rng, opts = {}) {
     //   cast only with banishKeep more Power left (a tactic); banishOpen: only at a distance.
     // hwInspire - holy warriors get Divine Inspiration (5 Power, free).
     sunder: 0, sunderRounds: 5, riposte: 0, rapid: 0, rapidMult: 1, rapidOther: false, deep: false, deepMult: 1, deepNear: false, banish: 0, banishKeep: 8, banishOpen: false, hwInspire: false,
-    // Level 85 skills (sim/border.js, design/border-draft.md), all off:
+    // Level 85 skills (sim/border.js, design/archive/border-draft.md), all off:
     // rhythm - Battle rhythm: % chance, in a round you strike in melee, of one
     //   more plain main-hand blow.
     // volley - Volley (10 Stamina, takes the round): one arrow at every foe,
@@ -168,7 +168,7 @@ function fight(player, monsters, rng, opts = {}) {
     // unshaken - this much better on your Will rolls.
     // (Black venom is opts.pPoison: more rounds, a lower save.)
     rhythm: 0, volley: false, volleyMin: 2, volleyMod: 0, volleyMult: 1, quicken: null, sanct: 0, sanctAt: 0.5, unshaken: 0,
-    // Level 95 skills (sim/last-door.js, design/last-door-draft.md), all off:
+    // Level 95 skills (sim/last-door.js, design/archive/last-door-draft.md), all off:
     // last - Last stand (12 Stamina, once a fight, free): for this many rounds
     //   nothing takes you below 1 Hit. Used below lastAt of your Hits (a
     //   tactic). lastHeal: this share of your Hits back when it ends.
@@ -200,7 +200,7 @@ function fight(player, monsters, rng, opts = {}) {
   const L = p.level;
   // Step 9 (draft): fighting in the dark without a light, -20% to hit (opts.dark).
   const DARK = opts.dark ? -20 : 0;
-  // Poison (draft, design/poison-draft.md; sim/poison.js), off unless
+  // Poison (draft, design/archive/poison-draft.md; sim/poison.js), off unless
   // opts.poison = { chance, perRound, rounds }: a landed blow gives venom
   // on chance% (a new dose restarts the timer, no stacking); at each
   // round's end it takes perRound Hits. It can kill.
@@ -210,7 +210,7 @@ function fight(player, monsters, rng, opts = {}) {
   let venom = 0;
   let numb = 0;
   const NUMB = () => (numb > 0 ? -PO.toHit : 0);
-  // Burning (draft, design/burning-draft.md; sim/burning.js), off unless
+  // Burning (draft, design/archive/burning-draft.md; sim/burning.js), off unless
   // opts.burn = { chance, rounds, min, max }: a landed blow sets you alight
   // on chance% (a new flame restarts the timer); each round's end burns
   // min-max Hits. It can kill. Separate from poison.
@@ -219,14 +219,14 @@ function fight(player, monsters, rng, opts = {}) {
   // Fire weakness for Kindle and Firebolt (draft): opts.fire = 'weak'
   // (double) or 'resist' (none), or a number to multiply by; off unless given.
   const FIRE = typeof opts.fire === 'number' ? opts.fire : opts.fire === 'weak' ? 2 : opts.fire === 'resist' ? 0 : 1;
-  // The undead (draft, design/lighthouse-undead-draft.md; sim/lighthouse-undead.js),
+  // The undead (draft, design/archive/lighthouse-undead-draft.md; sim/lighthouse-undead.js),
   // both off unless given:
   // opts.holy = N: priests' and holy warriors' Smite and Kindle damage times N.
   // opts.fear = { every, mod }: every "every" rounds (while a foe stands) a
   //   Will roll (mod added); failing it, you cower and lose that round's turn.
   const HOLYM = HOLY && opts.holy ? opts.holy : 1;
   const FEAR = opts.fear || null;
-  // Paralysis, slow and speed (draft, design/conditions-draft.md;
+  // Paralysis, slow and speed (draft, design/archive/conditions-draft.md;
   // sim/conditions.js), all off unless given:
   // opts.paralyse = { chance, rounds, will, immune }: a landed blow freezes
   //   you on chance% (if will, a Will roll resists it); you lose your turns
@@ -245,7 +245,7 @@ function fight(player, monsters, rng, opts = {}) {
   let slowActs = false;
   const SLOW = () => (slow > 0 && SL.toHit ? -SL.toHit : 0);
   const HASTE = opts.haste || 0;
-  // The player side (design/player-conditions-draft.md), all off unless given:
+  // The player side (design/archive/player-conditions-draft.md), all off unless given:
   // opts.pPoison = { kind: 'venom' | 'numbing', chance, rounds, min, max,
   //   toHit, save }: a poisoned weapon; each landed blow (main or off hand)
   //   poisons the target on chance% unless it saves (save%). Venom takes

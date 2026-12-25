@@ -51,8 +51,8 @@ class Combat {
     this.rng = rng;
     // Critical misses, dropped weapons, misfires and monster critical hits
     // roll their own dice (approved 27 November 2026,
-    // design/critical-misses-draft.md). So does the set-up of a "mixed"
-    // pair (design/west-road-mix-draft.md): a test that scripts the fight
+    // design/archive/critical-misses-draft.md). So does the set-up of a "mixed"
+    // pair (design/archive/west-road-mix-draft.md): a test that scripts the fight
     // dice gets NEVER here, which always rolls today's waiting pair.
     this.fumbles = fumbles;
     this.now = 0; // seconds since the server started
@@ -120,7 +120,7 @@ class Combat {
     }
   }
 
-  // A war band (approved 28 November 2026, design/beast-wastes-draft.md):
+  // A war band (approved 28 November 2026, design/archive/beast-wastes-draft.md):
   // all its members come back together, once none is left alive. Each one
   // carries the band (its level and size) for danger color, pay and
   // joining fights.
@@ -145,7 +145,7 @@ class Combat {
   // opts.aggressive: this one attacks on sight, whatever its template says.
   // opts.band: it belongs to a war band.
   // opts.level: its level, instead of the template's (wandering monsters,
-  // design/scaled-ones-draft.md: their level is set when they turn up).
+  // design/archive/scaled-ones-draft.md: their level is set when they turn up).
   // opts.tag(m): called before it can attack, to mark it (a wanderer).
   // opts.kind, opts.hitsPct, opts.damagePct: a dungeon's monster, made to fit
   // how many went in (dungeon.js); its pay follows its Hits.
@@ -197,7 +197,7 @@ class Combat {
     return Boolean(q) && !this.inFight(player) && (q.tasksHere(player.character, player.character.room).length > 0 || q.tasks.waiting(player.character));
   }
 
-  // Rivals (a monster's "rival:", design/border-draft.md, section 5): while
+  // Rivals (a monster's "rival:", design/archive/border-draft.md, section 5): while
   // one is dead, the other has a quarter fewer Hits, until the dead one is
   // back. A fight that has already started doesn't change, so this is only
   // settled while nobody is fighting it: when a fight starts, or on a look.
@@ -214,7 +214,7 @@ class Combat {
   }
 
   // Bosses outside the dungeons fit the fight (the user's pick, 23 December
-  // 2026: "Fit the group"; design/boss-odds-draft.md): with "fits:" and no
+  // 2026: "Fit the group"; design/archive/boss-odds-draft.md): with "fits:" and no
   // "lair:", one is as strong as the number of players who have fought it, or
   // healed someone fighting it, since the fight began (m.fitFor, their
   // names). It grows as they join, keeps the wounds it has, and never gets
@@ -323,7 +323,7 @@ class Combat {
 
   // A foe's number, for telling three rats apart ("kill 2"): the same for
   // everybody fighting in the room, and not used again until they've all
-  // stopped (design/fight-panel-draft.md).
+  // stopped (design/archive/fight-panel-draft.md).
   numberFoe(m) {
     if (this.fought(m)) return;
     const going = this.monstersIn(m.room).some((o) => o !== m && this.fought(o))
@@ -537,7 +537,7 @@ class Combat {
     }
     const dir = exits[this.rng.range(0, exits.length - 1)];
     // Hunters fighting you may follow (half the time each), still hurt.
-    // A patrolling monster doesn't follow anyone indoors (design/cliff-patrols-draft.md:
+    // A patrolling monster doesn't follow anyone indoors (design/archive/cliff-patrols-draft.md:
     // the sea roc stays out of the lighthouse).
     const indoors = (this.game.rooms[this.game.rooms[here].exits[dir]] || {}).terrain === 'indoors';
     const followers = [...f.foes.keys()]
@@ -627,7 +627,7 @@ class Combat {
 
   // They fell or fled. A foe with "shuts:" (Kethis, and the
   // other named foes, in the dungeons and out) won't have them back while
-  // others fight on (design/dragon-draft.md, section 5). Losing your
+  // others fight on (design/archive/dragon-draft.md, section 5). Losing your
   // connection doesn't count.
   leftFight(player) {
     if (!player.fight) return;
@@ -869,7 +869,7 @@ class Combat {
     return true;
   }
 
-  // A foe that breathes (the white dragon; design/dragon-draft.md, section 5,
+  // A foe that breathes (the white dragon; design/archive/dragon-draft.md, section 5,
   // approved 22 December 2026): every few rounds of your fight with it, its
   // breath hits you, whoever it's attacking. A Health roll halves it. Armour
   // doesn't help; Sanctuary, or holding or stunning it, does. Its own dice
@@ -1114,7 +1114,7 @@ class Combat {
     if (ch.ancestry === 'half-orc' && ch.hits < pools(ch).hits / 2) dmg = Math.round(dmg * 1.1);
     if (opts.oath) dmg += skills.oathLands(player, m, opts);
     // Kindle: +1-3 fire, doubled against a monster weak to fire and none
-    // against one that resists it (design/burning-draft.md, the user's
+    // against one that resists it (design/archive/burning-draft.md, the user's
     // picks, 29 November 2026). Mark prey: +2 on your marked target.
     // Against the undead, x1.5 (adventure 3, the user's pick).
     if (e.kindle > 0) dmg += Math.floor(this.rng.range(1, 3) * this.elementMult(m, 'fire') * (m.flags.includes('undead') ? R.UNDEAD_HOLY : 1));
@@ -1189,7 +1189,7 @@ class Combat {
       delete ch.equipment[slot];
       item.fumbled = slot; // picking it up puts it back in your hand
       item.fumbledBy = ch.name;
-      // A unique weapon stays its owner's (design/sharing-draft.md).
+      // A unique weapon stays its owner's (design/archive/sharing-draft.md).
       if (this.game.inventory.isUnique(item)) {
         this.game.inventory.leaveFor(ch, item, ch.room);
         this.game.save(player);
@@ -1419,7 +1419,7 @@ class Combat {
   }
 
   // What one that gives up leaves you to take from ("hoard:", "gives:";
-  // design/dragon-draft.md, section 6): its coins, shared as usual, and for
+  // design/archive/dragon-draft.md, section 6): its coins, shared as usual, and for
   // everyone who fought it one item they don't have yet, first those meant
   // for their class. Those who fell in the fight get theirs too, if they
   // climb back up for it before it's gone.
@@ -1437,7 +1437,7 @@ class Combat {
       const pool = fits.length ? fits : lacks;
       if (pool.length) owners.set({ t: pool[this.rng.range(0, pool.length - 1)].item }, p);
     }
-    // Prefect Shu: what a dead boss would have dropped (design/park-draft.md).
+    // Prefect Shu: what a dead boss would have dropped (design/archive/park-draft.md).
     if (t.sureMastercrafted) {
       const next = this.sharing.turns(m, helpers);
       this.mastercraftedDrop(m, killer, (item) => { const p = next(item); owners.set(item, p); return p; });
@@ -1449,7 +1449,7 @@ class Combat {
     this.sharing.tellHoard(heap, helpers, fell, cap(the(m.name)));
   }
 
-  // A dungeon boss's own pieces ("prizes:"; design/dungeon-loot-draft.md):
+  // A dungeon boss's own pieces ("prizes:"; design/archive/dungeon-loot-draft.md):
   // everyone who shared the kill rolls for themselves, and only gets one meant
   // for their class that they don't have yet. Returns [item, player] pairs.
   prizesFor(t, helpers) {
@@ -1608,7 +1608,7 @@ class Combat {
 
   fightTick(player, seconds) {
     // A friend killed the last of them: their fight is over too, or the next one
-    // would start with its once-a-fight skills used (design/keep-no-priest-draft.md).
+    // would start with its once-a-fight skills used (design/archive/keep-no-priest-draft.md).
     if (player.fight && !player.fight.foes.size) {
       player.fight = null;
       player.send('The fight is over.');

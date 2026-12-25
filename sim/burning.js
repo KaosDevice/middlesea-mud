@@ -1,4 +1,4 @@
-// Burning (draft, design/burning-draft.md; the user's "draft it please",
+// Burning (draft, design/archive/burning-draft.md; the user's "draft it please",
 // 29 November 2026). Two measurements; no game numbers change.
 //
 // 1. Kindle and Firebolt counting fire weakness (double) and, as a

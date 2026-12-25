@@ -1,4 +1,4 @@
-// The Empire's border, levels 80 to 90 (design/border-draft.md): measures
+// The Empire's border, levels 80 to 90 (design/archive/border-draft.md): measures
 // its monsters, bands, named ones, the two group fights, the gear and the level
 // 85 skills before anything is built.
 // Usage: node sim/border.js [part ...] [fightsPerLine]

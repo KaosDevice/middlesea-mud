@@ -1,4 +1,4 @@
-// The GM screen (build step 10; design/gm-screen-draft.md, approved 28
+// The GM screen (build step 10; design/archive/gm-screen-draft.md, approved 28
 // November 2026): its own page at /gm, for GM accounts only; watching
 // who's online, broadcasting, spawning, giving and moving (players see the
 // world, never a GM's name), and players' appeals.

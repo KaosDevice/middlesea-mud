@@ -1,5 +1,5 @@
 // The Short Count, the first quest for friends of the city (approved by the
-// user on 23 December 2026, "Build it"; design/short-count-draft.md): who is
+// user on 23 December 2026, "Build it"; design/archive/short-count-draft.md): who is
 // offered it, a shopkeeper who gives work, the steps, and Taras's book.
 const test = require('node:test');
 const assert = require('node:assert/strict');

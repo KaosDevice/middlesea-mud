@@ -1,7 +1,7 @@
 // Build step 8, half B tests: the western road (11 rooms beyond the
 // menhir), its 7 monsters, Captain Vorta's three daily patrols and Fire
 // Master Harg's story, The Cold Altar, played through with the real quest
-// data, as approved by the user (design/quests-draft.md).
+// data, as approved by the user (design/archive/quests-draft.md).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -53,7 +53,7 @@ function world({ level = 8, at = 'west-square/west-gate' } = {}) {
 test('the map: west from the menhir, 14 rooms, every way back', () => {
   const w = world({ at: 'west-square/menhir' });
   const rooms = Object.keys(w.game.rooms).filter((id) => id.startsWith('west-road/'));
-  assert.equal(rooms.length, 14, '11, plus three added 29 November 2026 (design/west-road-additions-draft.md)');
+  assert.equal(rooms.length, 14, '11, plus three added 29 November 2026 (design/archive/west-road-additions-draft.md)');
   const OPP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up', northeast: 'southwest', southwest: 'northeast' };
   for (const id of rooms) {
     for (const [dir, to] of Object.entries(w.game.rooms[id].exits)) {

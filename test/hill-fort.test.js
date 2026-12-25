@@ -1,4 +1,4 @@
-// The hill fort, the level 25 dungeon (design/hill-fort-draft.md, approved
+// The hill fort, the level 25 dungeon (design/archive/hill-fort-draft.md, approved
 // 22 December 2026): its rooms, who is in them, the two who bar the way,
 // Olen, and Grell's ring. The rules every dungeon shares are tested in
 // dungeon-rules.test.js.

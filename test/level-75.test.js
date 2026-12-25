@@ -1,4 +1,4 @@
-// Levels 70 to 80, half A (design/rampart-draft.md, approved 15 December
+// Levels 70 to 80, half A (design/archive/rampart-draft.md, approved 15 December
 // 2026): the cap, tiers 75 and 80, and the level 75 skills.
 const test = require('node:test');
 const assert = require('node:assert/strict');

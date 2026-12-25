@@ -3,7 +3,7 @@
 // copper bit for each Hit it restores; a healing draught heals 10 Hits and
 // costs 2 silver moons (its price is in areas/common.txt). A draught can
 // be drunk mid-fight, but your basic attack is skipped that round.
-// Poison (design/poison-draft.md, 29 November 2026): "heal" also cures
+// Poison (design/archive/poison-draft.md, 29 November 2026): "heal" also cures
 // poison, for 1 silver moon on top of the Hits; an antidote ("cures:
 // poison") cures it when drunk, and in a fight costs your attack.
 const I = require('./items');
@@ -42,7 +42,7 @@ class Healing {
     if (missing <= 0 && !poisoned && !burning && !slowed) return player.send(`${room.healer} looks you over. "You're not hurt. Go on with you."`);
     const lines = [];
     // Burning: put out at once, for nothing (Claude's choice; burning
-    // half B, design/burning-draft.md).
+    // half B, design/archive/burning-draft.md).
     if (burning) {
       game.burning.putOut(ch);
       lines.push(`${room.healer} throws a bowl of water over you. {orange}The flames hiss out.{/}`);
@@ -106,7 +106,7 @@ class Healing {
       if (f.skipNext) return player.send('You have no time for that this round. Wait for the next one.');
     }
     // A swiftness draught: Haste for 3 rounds (the second piece of
-    // design/player-conditions-draft.md). In a fight it costs your attack
+    // design/archive/player-conditions-draft.md). In a fight it costs your attack
     // this round, and the 3 rounds start after it.
     if (t.hastes) {
       ch.inventory.splice(ch.inventory.indexOf(item), 1);

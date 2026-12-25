@@ -1,4 +1,4 @@
-// Use Poison: players' venom (design/player-conditions-draft.md, the first
+// Use Poison: players' venom (design/archive/player-conditions-draft.md, the first
 // piece; the user's picks, 29 November 2026). The fight dice (hits, the
 // venom's damage: top of the range) and the fumble dice (the catch and the
 // monster's save) are both scripted here.

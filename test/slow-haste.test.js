@@ -1,4 +1,4 @@
-// Slow, Haste and the swiftness draught (design/player-conditions-draft.md,
+// Slow, Haste and the swiftness draught (design/archive/player-conditions-draft.md,
 // the second piece; the user's picks, 29 November 2026). The fight dice
 // and the fumble dice (misfires and the monster's save) are scripted here.
 const test = require('node:test');

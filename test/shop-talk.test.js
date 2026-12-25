@@ -1,5 +1,5 @@
 // Talking to shopkeepers (approved by the user on 26 November 2026,
-// design/shopkeeper-talk-draft.md): "talk <name>" (or "talk" in a shop)
+// design/archive/shopkeeper-talk-draft.md): "talk <name>" (or "talk" in a shop)
 // gives a greeting and a numbered menu, "ask <number>" picks from it, the
 // last choice is Trade (the shop's list), and "trade" works at any shop.
 const test = require('node:test');

@@ -1,15 +1,15 @@
 # The Fallen Coast, southwest of the Serpent Stones on the western road:
 # levels about 10 to 18. The user's request and picks, 3 December 2026
-# (notes 6.5; design/fallen-coast-draft.md). A cliff face with a path
+# (notes 6.5; design/archive/fallen-coast-draft.md). A cliff face with a path
 # down, a bleak shore of four rooms and a windswept cliff top of four
 # rooms running east to west, and a broken lighthouse. No menhir and no
 # campsite out here.
 #
 # Monsters (approved 3 December 2026): scaled ones wander the four shore
 # rooms, coming and going from the sea ("wanders:", server/wander.js,
-# design/scaled-ones-draft.md); two patrols walk the cliff top, the scaled
+# design/archive/scaled-ones-draft.md); two patrols walk the cliff top, the scaled
 # scouts from the east and the sea roc from the west ("patrol:",
-# server/patrol.js, design/cliff-patrols-draft.md).
+# server/patrol.js, design/archive/cliff-patrols-draft.md).
 
 area: fallen-coast
 name: The Fallen Coast
@@ -112,7 +112,7 @@ description:
 
 # The door: only players of level 16 or more can force it, and the first
 # to do so claims the tower for 30 minutes for everyone 16+ standing here
-# (the user's picks, 4 December 2026; design/lighthouse-draft.md,
+# (the user's picks, 4 December 2026; design/archive/lighthouse-draft.md,
 # server/lighthouse.js). What's inside is one of the adventures below.
 room: lighthouse-headland
 name: The Lighthouse Headland
@@ -266,7 +266,7 @@ description:
 
 # ---------- The lighthouse, adventure 1: the scaled ones' expedition ----------
 # The tower is overrun and ransacked (approved 4 December 2026,
-# design/lighthouse-draft.md, measured with sim/lighthouse.js --v4): two
+# design/archive/lighthouse-draft.md, measured with sim/lighthouse.js --v4): two
 # scaled ones a floor, levels 16-18, at most one that attacks on sight;
 # the expedition leader (named 17) waits in the lamp room; in the cellar
 # the guard (16) attacks, and the ritualist (named 16) only joins once the
@@ -352,7 +352,7 @@ description:
 
 # ---------- The lighthouse, adventure 2: the cast-outs ----------
 # Exiles from the tundra camps who feed the sea to bring the fish (approved
-# 23 December 2026, design/lighthouse-cultists-draft.md). Two a floor, levels
+# 23 December 2026, design/archive/lighthouse-cultists-draft.md). Two a floor, levels
 # 16-18, at most one that attacks on sight; Hetman Jorunn (named 17) waits in
 # the lamp room; in the cellar Aslak (named 17) fights alone, and once he's
 # down somebody can be freed and taken home (server/escort.js).
@@ -467,7 +467,7 @@ description:
 
 # ---------- The lighthouse, adventure 4: the slimes ----------
 # Something from the sea found the lamp oil in the cellar (approved 23
-# December 2026, design/lighthouse-slimes-draft.md; server/slimes.js). It
+# December 2026, design/archive/lighthouse-slimes-draft.md; server/slimes.js). It
 # stands before the drowned ship, which the tests expect to be the last.
 
 adventure: slimes
@@ -591,7 +591,7 @@ description:
 
 # ---------- The lighthouse, adventure 3: the drowned ship ----------
 # The keeper lit a false light and wrecked the Grey Heron; its crew came
-# back for him (approved 4 December 2026, design/lighthouse-undead-draft.md,
+# back for him (approved 4 December 2026, design/archive/lighthouse-undead-draft.md,
 # measured with sim/lighthouse-undead.js). The door is rotten and has to be
 # broken first ("bash door"), which wakes the ground floor. Two undead a
 # floor, levels 16-18, at most one that attacks on sight; the dead keeper

@@ -1,5 +1,5 @@
 // Player help (approved by the user on 26 November 2026,
-// design/player-help-draft.md): "help" lists the topics, "help <topic>"
+// design/archive/player-help-draft.md): "help" lists the topics, "help <topic>"
 // shows one, and the /guide page shows them all. Both are built from the
 // one text in help-topics.js, so they can't drift apart. "help commands"
 // shows the full command list; "help gm" the GM commands (GMs only).

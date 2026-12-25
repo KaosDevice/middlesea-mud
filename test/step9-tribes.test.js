@@ -1,5 +1,5 @@
 // Step 9, the tribe lands, half B (approved by the user on 26 November
-// 2026, design/tribe-lands-draft.md): 20 rooms reached by "travel tribes"
+// 2026, design/archive/tribe-lands-draft.md): 20 rooms reached by "travel tribes"
 // from the near tundra, four small camps, the 12 monsters (safe camps,
 // harsh wilds), Brannoc's barter, and Elder Mirka Grey-Gull's and
 // Hunt-leader Toruk Far-Spear's dailies and stories.

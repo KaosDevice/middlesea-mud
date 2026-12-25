@@ -1,4 +1,4 @@
-// Burning (design/burning-draft.md, half B; the user's picks, 29 November
+// Burning (design/archive/burning-draft.md, half B; the user's picks, 29 November
 // 2026). The fight dice (the burn roll: top of the range) and the fumble
 // dice (which roll the catch) are both scripted here.
 const test = require('node:test');

@@ -1,4 +1,4 @@
-// Behind the Last Door, levels 90 to 100 (design/last-door-draft.md): measures
+// Behind the Last Door, levels 90 to 100 (design/archive/last-door-draft.md): measures
 // its monsters, bands, named ones, the two group fights, the gear and the level
 // 95 skills before anything is built.
 // Usage: node sim/last-door.js [part ...] [fightsPerLine]

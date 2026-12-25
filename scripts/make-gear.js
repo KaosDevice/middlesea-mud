@@ -171,7 +171,7 @@ const SHOPS = {
   'icebreak-powder': (it) => it.kind === 'weapon' && ['pistol', 'arquebus', 'blunderbuss'].includes(it.weapon),
 };
 // Brannoc Many-Knots' barter (the tribe lands): item levels 20, 25 and 30;
-// light and medium armour, spears, axes and bows (design/tribe-lands-draft.md).
+// light and medium armour, spears, axes and bows (design/archive/tribe-lands-draft.md).
 const TRIBE_SHOPS = {
   'crossing-camp': (it) => [20, 25, 30].includes(it.T)
     && ((it.kind === 'armour' && ['medium', 'light'].includes(it.weight))

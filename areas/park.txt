@@ -1,6 +1,6 @@
 # The Prefect's Park: the dungeon for levels 35 to 40, one to four players.
 # Claude's draft, approved by the user on 23 December 2026
-# (design/park-draft.md). The levels here are for a group of level 35: they
+# (design/archive/park-draft.md). The levels here are for a group of level 35: they
 # go up with the group, to 40. The way in is north from the beast wastes'
 # Mastodon Ground. The Park Notice is outside the dungeon and always quiet:
 # anyone who dies inside comes back there. Its rules are in server/dungeon.js.

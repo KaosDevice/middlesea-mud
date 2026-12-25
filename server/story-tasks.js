@@ -1,5 +1,5 @@
 // Three kinds of story step that aren't one word in a room
-// (design/story-tasks-draft.md, approved 24 December 2026). The stories'
+// (design/archive/story-tasks-draft.md, approved 24 December 2026). The stories'
 // own words are in quest-script.js; a mistake never costs anything.
 //
 //   { type: 'work', room, hints, parts, notes, ask }: do things in order.

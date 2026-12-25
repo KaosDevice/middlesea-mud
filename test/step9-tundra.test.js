@@ -1,5 +1,5 @@
 // Step 9, the near tundra (approved by the user on 26 November 2026,
-// design/near-tundra-draft.md): journeys ("travel"), the 15 rooms, the
+// design/archive/near-tundra-draft.md): journeys ("travel"), the 15 rooms, the
 // 9 monsters, Urza's two daily hunts, Kesh's story "The Stolen Post", and
 // the enraged mastodon.
 const test = require('node:test');

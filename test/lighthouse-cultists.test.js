@@ -1,5 +1,5 @@
 // The lighthouse, adventure 2: the cast-outs, and the walk home (approved 23
-// December 2026, design/lighthouse-cultists-draft.md): the tower, somebody to
+// December 2026, design/archive/lighthouse-cultists-draft.md): the tower, somebody to
 // free once Aslak is down (server/escort.js), how they walk, wait and are
 // hurt, the pay at the West Gate, and every way it ends.
 const test = require('node:test');

@@ -1,5 +1,5 @@
 // Levels 50 to 60, half B: the deep ice (approved by the user on 15
-// December 2026, design/deep-ice-draft.md): 25 rooms on the ice and in the
+// December 2026, design/archive/deep-ice-draft.md): 25 rooms on the ice and in the
 // Serpent city under it; 19 monsters, with five bands and the First
 // Overseer; and Runa Seal-Caller's and Grusha Icebreak's dailies and
 // stories.
@@ -104,7 +104,7 @@ test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const w = world();
   const T = w.combat.templates;
   const want = {
-    'musk-ox': [52, 'ordinary', '', '', 'frost'], // The Trial Run (design/side-stories-draft.md)
+    'musk-ox': [52, 'ordinary', '', '', 'frost'], // The Trial Run (design/archive/side-stories-draft.md)
     'snow-lion': [51, 'ordinary', '', '', 'frost'], 'rime-troll': [52, 'ordinary', '', 'fire', 'frost'], 'white-wyrm': [48, 'tough', '', 'fire', 'frost'],
     sledger: [45, 'ordinary', 'sight', '', ''], soldier: [42, 'ordinary', 'sight', '', ''], 'brass-scuttler': [54, 'ordinary', 'sight', 'lightning', 'fire'],
     'pale-eel': [55, 'ordinary', '', '', ''], 'glass-serpent': [56, 'ordinary', '', '', 'fire,frost'], 'basalt-guardian': [56, 'ordinary', '', '', 'fire'],

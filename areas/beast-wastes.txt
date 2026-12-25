@@ -1,6 +1,6 @@
 # The beast wastes: the last region of step 9, for levels 30 to 40.
 # Claude's draft, approved by the user on 28 November 2026
-# (design/beast-wastes-draft.md). Reached two ways: lowered on the guards'
+# (design/archive/beast-wastes-draft.md). Reached two ways: lowered on the guards'
 # rope from On the East Wall (west-square), and back up with "say rope";
 # or through the old mines' Beast Tunnel, which the beastmen have dug
 # open again, along the Clawed Run to the Tunnel Mouth. The Gull's Promise
@@ -380,7 +380,7 @@ description:
   A hulking beastman with a ram's curled horns and a club made from a
   ship's capstan bar, blocking the track.
 
-# He only fights if you do (design/short-count-draft.md).
+# He only fights if you do (design/archive/short-count-draft.md).
 monster: ram-digger
 name: a ram-headed digger
 level: 35

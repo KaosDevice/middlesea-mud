@@ -1,6 +1,6 @@
 // Patrols: monsters with a "patrol:" line walk a row of rooms back and
 // forth (the user's request and picks, 3 December 2026; notes 6.5,
-// design/cliff-patrols-draft.md). First used by the scaled scouts and the
+// design/archive/cliff-patrols-draft.md). First used by the scaled scouts and the
 // sea roc on the Fallen Coast's cliff top.
 //
 // - A patrol (one monster, or a war band moving together) starts in the

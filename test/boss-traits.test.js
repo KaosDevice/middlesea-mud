@@ -1,4 +1,4 @@
-// Strengths and weaknesses of the top bosses (design/boss-traits-draft.md,
+// Strengths and weaknesses of the top bosses (design/archive/boss-traits-draft.md,
 // approved by the user on 24 December 2026: "All eight", "consider says it too").
 const test = require('node:test');
 const assert = require('node:assert/strict');

@@ -1,6 +1,6 @@
 # Shut-Gate Keep: the level 75 dungeon, for one to four players.
 # Claude's draft, approved by the user on 22 December 2026
-# (design/keep-draft.md). The way in is south from the Giant's Rampart's
+# (design/archive/keep-draft.md). The way in is south from the Giant's Rampart's
 # Stone Landing. The Inlet Path is outside the dungeon and always quiet:
 # anyone who dies inside comes back there. Its rules are in server/dungeon.js.
 # Asta gives up instead of dying. Halvar, in the Hay Barn, is in

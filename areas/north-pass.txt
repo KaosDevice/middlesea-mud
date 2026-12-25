@@ -1,6 +1,6 @@
 # The north pass and the white dragon's lair, for level 100 characters.
 # Claude's draft, approved by the user on 22 December 2026
-# (design/dragon-draft.md). The road runs along the back of the mountains
+# (design/archive/dragon-draft.md). The road runs along the back of the mountains
 # from the northern sea's Sled Landing to the beast wastes' Frozen Flats, a
 # short cut for anyone of level 100. Nothing on the road fights. The lair is
 # a dungeon for one to ten players, up from the Saddle: its rules are in
@@ -111,7 +111,7 @@ description:
   gold in the middle, Serpent work, pressed flat where she sleeps on it.
 
 # ---------- Kethis ----------
-# Measured with sim/group-skills.js --boss (design/dragon-draft.md, section 5).
+# Measured with sim/group-skills.js --boss (design/archive/dragon-draft.md, section 5).
 
 monster: kethis
 name: Kethis

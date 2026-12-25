@@ -130,7 +130,7 @@ function effectiveStats(ch) {
   return Object.fromEntries(STATS.map((s) => [s, ((ch.stats && ch.stats[s]) || 0) + (b[s] || 0)]));
 }
 
-// The title at the last level (design/last-door-draft.md, section 6). It
+// The title at the last level (design/archive/last-door-draft.md, section 6). It
 // changes no rule.
 const WARDEN_LEVEL = 100;
 const titleOf = (ch) => ((ch && ch.level) >= WARDEN_LEVEL ? 'Warden of Iron Torvah' : null);

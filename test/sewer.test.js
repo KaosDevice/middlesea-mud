@@ -1,4 +1,4 @@
-// The smugglers' den, the dungeon for levels 15 to 20 (design/sewer-draft.md,
+// The smugglers' den, the dungeon for levels 15 to 20 (design/archive/sewer-draft.md,
 // approved 23 December 2026): its rooms, monsters that match the group's
 // level, Krupa and Button, the scout's things, and the ladder out. The rules
 // every dungeon shares are tested in dungeon-rules.test.js.

@@ -1,5 +1,5 @@
 // The lighthouse, adventure 4: the slimes (approved 23 December 2026,
-// design/lighthouse-slimes-draft.md): the tower, splitting and how fire
+// design/archive/lighthouse-slimes-draft.md): the tower, splitting and how fire
 // stops it, one kill for all the pieces, and acid that marks armour until
 // Ondra Broznez cleans it (server/slimes.js).
 const test = require('node:test');

@@ -1,4 +1,4 @@
-// Giving items and money to another player (design/sharing-draft.md,
+// Giving items and money to another player (design/archive/sharing-draft.md,
 // section 3; approved 15 December 2026).
 const test = require('node:test');
 const assert = require('node:assert/strict');

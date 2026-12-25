@@ -1,4 +1,4 @@
-// Poison, half B (draft, design/poison-draft.md; the user's "let's do half
+// Poison, half B (draft, design/archive/poison-draft.md; the user's "let's do half
 // B", 29 November 2026): numbing poison on the frost-web spider (level 14,
 // Web Hollow x2) and the frost spider (level 23, the Whale Bones x2).
 // While numbed, your blows are less likely to hit. Measures how much

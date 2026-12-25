@@ -1,6 +1,6 @@
 # The smugglers' den: the dungeon for levels 15 to 20, one to four players.
 # Claude's draft, approved by the user on 23 December 2026
-# (design/sewer-draft.md). The levels here are for a group of level 15: they
+# (design/archive/sewer-draft.md). The levels here are for a group of level 15: they
 # go up with the group, to 20. The way in is through the grate By the Sewer
 # Outlet. The Sawn Grate is outside the dungeon and always
 # quiet: anyone who dies inside comes back there. A ladder leads out of the

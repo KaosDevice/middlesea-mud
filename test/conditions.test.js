@@ -1,4 +1,4 @@
-// Paralysis and slow (design/conditions-draft.md, half A; the user's
+// Paralysis and slow (design/archive/conditions-draft.md, half A; the user's
 // picks, 29 November 2026). The fight dice and the fumble dice (which roll
 // the catch and the Will roll) are both scripted here.
 const test = require('node:test');
@@ -78,7 +78,7 @@ test('the numbers are as approved, and the two test monsters are GM spawns only'
   for (const id of [GHOUL, LURKER]) assert.ok(!w.combat.slots.some((s) => s.template === id), 'GM spawn only');
   const ts = Object.values(w.combat.templates);
   assert.deepEqual(ts.filter((t) => t.paralyses).map((t) => t.id), [GHOUL]);
-  // The lighthouse's ritualist slows too (design/lighthouse-draft.md).
+  // The lighthouse's ritualist slows too (design/archive/lighthouse-draft.md).
   assert.deepEqual(ts.filter((t) => t.slows).map((t) => t.id), ['fallen-coast/scaled-ritualist', 'fallen-coast/gull-catcher', LURKER]);
 });
 

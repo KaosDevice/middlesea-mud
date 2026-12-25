@@ -1,5 +1,5 @@
 // The player side of poison, slow, haste and holds (draft,
-// design/player-conditions-draft.md; the user's "Yes, draft it", 29
+// design/archive/player-conditions-draft.md; the user's "Yes, draft it", 29
 // November 2026). Measurements only; no game numbers change.
 //
 // 1. Use Poison (rogues and scouts): a poisoned weapon.

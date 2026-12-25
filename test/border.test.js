@@ -1,5 +1,5 @@
 // Levels 80 to 90, half B: the Empire's border (approved by the user on 15
-// December 2026, design/border-draft.md): 25 rooms, 18 monsters with five
+// December 2026, design/archive/border-draft.md): 25 rooms, 18 monsters with five
 // bands, Ozh-Rin and the two warlords, who weaken each other; the way in on
 // foot and by pony; and Benka's, Ruu's and Sorai's dailies and stories.
 const test = require('node:test');
@@ -131,7 +131,7 @@ test('the 19 monsters: levels, kinds, habits, weaknesses as approved', () => {
   const T = world().combat.templates;
   const want = {
     'granary-worm': [78, 'tough', '', 'fire', ''], 'paddy-heron': [82, 'ordinary', '', 'lightning', ''], reaver: [75, 'ordinary', 'sight', 'fire', ''],
-    'shield-maker': [82, 'ordinary', '', 'fire', ''], // The Smith's Hammer (design/side-stories-draft.md)
+    'shield-maker': [82, 'ordinary', '', 'fire', ''], // The Smith's Hammer (design/archive/side-stories-draft.md)
     'shrine-sitter': [83, 'ordinary', '', '', ''], 'ink-drinker': [84, 'ordinary', '', 'fire', ''], gnawer: [72, 'ordinary', 'sight', 'fire', ''],
     'door-sergeant': [85, 'ordinary', 'sight', '', ''], 'cellar-centipede': [85, 'ordinary', '', 'frost', ''], 'coat-on-a-pole': [86, 'ordinary', '', 'fire', 'frost'],
     'shield-breaker': [78, 'ordinary', 'sight', 'fire', ''], 'picket-owl': [87, 'ordinary', '', 'fire', ''], 'tent-guard': [74, 'ordinary', 'sight', 'fire', ''],

@@ -1,5 +1,5 @@
 // Side stories past level 40 (approved by the user on 23 December 2026;
-// design/side-stories-draft.md). The first pair: The Good Tent (42) and The
+// design/archive/side-stories-draft.md). The first pair: The Good Tent (42) and The
 // Trial Run (52), with Aila's tent and Osku's whistle. The second: The Good
 // Plates (62) and Half the Water (72), with Tessik's glass and Signe's mitten.
 // The third: The Smith's Hammer (82) and What the Carter Said (92), with

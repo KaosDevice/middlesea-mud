@@ -1,4 +1,4 @@
-// Levels 60 to 70, half A (design/below-draft.md, approved 15 December
+// Levels 60 to 70, half A (design/archive/below-draft.md, approved 15 December
 // 2026): the cap, tiers 65 and 70, the level 65 skills, and "look" at a huge
 // monster.
 const test = require('node:test');
@@ -284,7 +284,7 @@ test('"look" at a huge monster says it takes a whole party, unless it\'s far abo
   m.level = 65; m.flags = []; assert.match(w.say(a, 'look rat'), /fair fight/);
 });
 
-// The user's picks, "6 rounds, once a fight" for teams (design/boss-slow-draft.md).
+// The user's picks, "6 rounds, once a fight" for teams (design/archive/boss-slow-draft.md).
 test('Slow on a boss: all fight for one, 6 rounds for two or more, and then never again', () => {
   const w = world(['Ana', 'mage', ['slow']], ['Bob', 'warrior', []]);
   const [a, b] = w.people;
@@ -324,7 +324,7 @@ test('Slow on anything but a boss lasts the whole fight, however many are fighti
   assert.ok(m.effects.slowed);
 });
 
-// design/keep-no-priest-draft.md: it carried on before, and the next fight
+// design/archive/keep-no-priest-draft.md: it carried on before, and the next fight
 // began with everything once-a-fight already used.
 test('when a friend lands the killing blow your fight ends too, and once-a-fight skills are ready again', () => {
   const w = world(['Ana', 'warrior', ['second-wind']], ['Bea', 'warrior', []]);

@@ -1,5 +1,5 @@
 // Two rewards with one small trick each in a fight, from the last two side
-// stories past level 40 (design/side-stories-draft.md; approved by the user
+// stories past level 40 (design/archive/side-stories-draft.md; approved by the user
 // on 23 December 2026: the arm guard "Fine as it is", the bell "One step
 // back"). Each works by itself, once a fight, while it's worn.
 //

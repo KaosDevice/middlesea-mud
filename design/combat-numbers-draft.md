@@ -578,7 +578,7 @@ Defence; Kindle doesn't use your round. `node sim/run.js --precast
 --skills` now gives fingerprint `c7e9389a5421` (deliberately changed from
 `d40723d717a5`); the tuned run is still `77a0b5d6b593`.
 
-**Later, the mage fix (28 November 2026, `design/mage-fix-draft.md`):**
+**Later, the mage fix (28 November 2026, `design/archive/mage-fix-draft.md`):**
 Mage Armour lasts 50 rounds and makes monsters 10% less likely to hit
 you; mage spells +25%; Thunderclap twice that again. The skills run's
 fingerprint is now `f19072e1237b` (deliberately changed from
@@ -1427,7 +1427,7 @@ fewer later, landing like "+16 fading by 35"). Drafting only; nothing
 is built until the user approves the draft.
 
 **Part 7, front-loaded Hits as a per-level rule** (`--part=7`, levels
-5-40): drafted in `design/rogue-hits-draft.md` (rogues gain 2 Hits a
+5-40): drafted in `design/archive/rogue-hits-draft.md` (rogues gain 2 Hits a
 level to 15, a quarter from 16 to 35, then 1), waiting for the user's yes.
 
 **Asked 30 November 2026, the rogue draft; the user picked:** "Approve,
@@ -1561,7 +1561,7 @@ finishing a foe or for foes weak to holy power; measured with and
 without Smite before drafting.
 
 **Part 7, the priest package from level 5** (`--part=7 --gap=3`):
-drafted in `design/priest-fix-draft.md` (+8 Hits, +2 weapon damage,
+drafted in `design/archive/priest-fix-draft.md` (+8 Hits, +2 weapon damage,
 Smite's help line), waiting for the user's yes. Played without Smite it
 meets every goal from 15 to 35; it overshoots at 5-20 (most for
 Krakatal); casting Smite still costs 4-18 points on even fights from 25.
@@ -1572,7 +1572,7 @@ early, then approve": measure the +8 Hits growing in to trim levels
 
 **Part 8, the early trim** (`--part=8 --gap=3`): the extra Hits growing
 in (+2 at 5, +5 at 10, +8 from 15) keeps red at 5-10 to 1-11 (flat +8:
-3-18), unchanged from 15. The trim held, so `design/priest-fix-draft.md`
+3-18), unchanged from 15. The trim held, so `design/archive/priest-fix-draft.md`
 is approved, to be built with the base (the user: "Trim early, then
 approve").
 
@@ -1720,7 +1720,7 @@ Claude's reading:
 
 **Asked 30 November 2026, which early trim to draft; the user picked:**
 "Grow in, +1 dmg below 15". Drafted in
-`design/holy-warrior-fix-draft.md` (+6 Hits growing in by 15, +1 weapon
+`design/archive/holy-warrior-fix-draft.md` (+6 Hits growing in by 15, +1 weapon
 damage below 15 and +2 from 15). **Approved** (the user: "Approve"),
 to be built with the base once the other classes are done. Next class
 not yet chosen.
@@ -1867,7 +1867,7 @@ Claude's reading:
 **Asked 30 November 2026, how Blink and fleeing should work; the user
 picked:** "Blink flees by itself" (casting Blink tries to flee at once
 at the "nothing in melee" chance; it no longer steps back a band).
-Drafted with the package in `design/mage-balance-draft.md`; Blink's
+Drafted with the package in `design/archive/mage-balance-draft.md`; Blink's
 help line reworded by the user ("and escape the peril"). **Approved**
 (the user: "Approve"), to be built with the base. Every class has now
 been looked at on the base.
@@ -1941,7 +1941,7 @@ November 2026:**
   (Claude's wording; the room sees "<name> vanishes in a blink, away
   <way>!").
 - `server/class-data.js`: Blink's help line (the user's wording); Smite's
-  advice line (from `design/priest-fix-draft.md`); Firebolt and Frost
+  advice line (from `design/archive/priest-fix-draft.md`); Firebolt and Frost
   Dart "a tenth more on top" (was "a quarter"); Frost grip 2-6 (was 2-7)
   and Thunderclap 4-13 (was 5-15) at level 1.
 - Simulator: new `sim/built.js` (the game as built, from the same rules

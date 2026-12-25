@@ -1,6 +1,6 @@
 // Quest givers and quests: plain data, kept apart from the code so it is
 // easy to edit (build step 8). Claude's draft of all the text, approved by
-// the user on 25 November 2026 (design/quests-draft.md): three daily
+// the user on 25 November 2026 (design/archive/quests-draft.md): three daily
 // patrols for Captain Vorta and one story for Fire Master Harg, in the
 // western road area (areas/west-road.txt).
 //
@@ -59,7 +59,7 @@
 //       the task is the step you're on.
 //   { type: 'work' }, { type: 'trail' } and { type: 'persuade' }: doing
 //       things in order, following signs, and choosing what to say; see
-//       story-tasks.js (design/story-tasks-draft.md, 24 December 2026).
+//       story-tasks.js (design/archive/story-tasks-draft.md, 24 December 2026).
 // After the last step, you return to the giver and "talk" to hand in.
 
 // Halka Long-Track runs the sled to the sea ice.
@@ -121,7 +121,7 @@ module.exports = {
       friend: '"That\'s your chair," says Karl. "I moved a man out of it."',
       nothing: 'Karl looks at you a moment, the way he looks at everyone, as if filing you away. "Sit by the fire. You\'ll mend faster in here than out there. And no, I won\'t say which came first, the pig or the shield."',
     },
-    // ---------- Dockside (the user, 30 November 2026; design/ice-crabs-draft.md) ----------
+    // ---------- Dockside (the user, 30 November 2026; design/archive/ice-crabs-draft.md) ----------
     // The half-orc barkeep was the user's idea ("the barkeep could even be
     // our quest giver"); the name and lines are Claude's, approved. Petr
     // Solny is the approved cast's dockmaster, on Dockside since Sea Square
@@ -197,7 +197,7 @@ module.exports = {
       friend: '"There\'s a place for you at the fire," says Kesh. "Nobody has to ask me first any more."',
       nothing: '"The camp is grateful," says Kesh. "Go well. When you are stronger, the tribes\' own camps lie far to the west, round the shoulder of the mountains. Travel there from the Tundra\'s Edge, east of here."',
     },
-    // ---------- The Short Count (design/short-count-draft.md, approved 23 December 2026) ----------
+    // ---------- The Short Count (design/archive/short-count-draft.md, approved 23 December 2026) ----------
     taras: {
       name: 'Taras Icebreak',
       keywords: ['taras', 'icebreak'],
@@ -281,7 +281,7 @@ module.exports = {
       friend: '"My sister\'s boy asks if you\'re coming on the autumn hunt," says Toruk Far-Spear. "I said I\'d ask you, so I\'ve asked."',
       nothing: '"No hunt for you today," says Toruk Far-Spear. "Rest. The land will still be here."',
     },
-    // ---------- Shut-Gate Keep (the level 75 dungeon; approved 22 December 2026, design/keep-draft.md) ----------
+    // ---------- Shut-Gate Keep (the level 75 dungeon; approved 22 December 2026, design/archive/keep-draft.md) ----------
     // Halvar gives no quests. He takes the hay down to the families once Vigmar is dead, until the next visit.
     halvar: {
       name: 'Halvar',
@@ -293,7 +293,7 @@ module.exports = {
       greet: HALVAR,
       nothing: HALVAR,
     },
-    // ---------- The Ruin (the level 50 dungeon; approved 22 December 2026, design/ruin-draft.md) ----------
+    // ---------- The Ruin (the level 50 dungeon; approved 22 December 2026, design/archive/ruin-draft.md) ----------
     // Eyla gives no quests. She takes the captives home once the captain is dead, until the next visit.
     eyla: {
       name: 'Eyla',
@@ -305,7 +305,7 @@ module.exports = {
       greet: EYLA,
       nothing: EYLA,
     },
-    // ---------- The Prefect's Park (the dungeon for levels 35 to 40; approved 23 December 2026, design/park-draft.md) ----------
+    // ---------- The Prefect's Park (the dungeon for levels 35 to 40; approved 23 December 2026, design/archive/park-draft.md) ----------
     // Neither gives quests. Both go home once Prefect Shu is beaten, until the next visit.
     tuuli: {
       name: 'Tuuli',
@@ -327,7 +327,7 @@ module.exports = {
       greet: JARMO,
       nothing: JARMO,
     },
-    // ---------- The hill fort (the level 25 dungeon; approved 22 December 2026, design/hill-fort-draft.md) ----------
+    // ---------- The hill fort (the level 25 dungeon; approved 22 December 2026, design/archive/hill-fort-draft.md) ----------
     // Olen gives no quests. He goes home once Grell is dead, until the next visit.
     olen: {
       name: 'Olen Birk',
@@ -341,7 +341,7 @@ module.exports = {
       nothing: OLEN,
     },
     // The same Olen, free, once you've beaten Grell, until you've told him
-    // which load goes first (standing.js, design/factions-draft.md).
+    // which load goes first (standing.js, design/archive/factions-draft.md).
     'olen-out': {
       name: 'Olen Birk',
       keywords: ['olen', 'birk', 'driver'],
@@ -352,7 +352,7 @@ module.exports = {
       greet: 'Olen Birk nods to you.',
       nothing: 'Olen Birk nods to you.',
     },
-    // ---------- Keelrest (levels 25 to 30; approved 24 December 2026, design/airship-draft.md) ----------
+    // ---------- Keelrest (levels 25 to 30; approved 24 December 2026, design/archive/airship-draft.md) ----------
     toska: {
       name: 'Toska',
       keywords: ['toska', 'headwoman'],
@@ -427,7 +427,7 @@ module.exports = {
       friend: '"There\'s a bit of ship\'s biscuit left," says Rusk, and breaks it in two. "They think a lot of you up there. I can see why."',
       nothing: '"Nothing today," says Rusk. "Sit by the fire a while, if you like."',
     },
-    // ---------- The northern sea (levels 40 to 50; approved 15 December 2026, design/northern-sea-draft.md) ----------
+    // ---------- The northern sea (levels 40 to 50; approved 15 December 2026, design/archive/northern-sea-draft.md) ----------
     // Halka gives no quests: she says the same thing every time.
     halka: {
       name: 'Halka Long-Track',
@@ -441,7 +441,7 @@ module.exports = {
       nothing: HALKA,
       doneNothing: { quest: 'the-taken', text: HALKA_DONE },
     },
-    // ---------- Washed Hands (design/washed-hands-draft.md, approved 23 December 2026) ----------
+    // ---------- Washed Hands (design/archive/washed-hands-draft.md, approved 23 December 2026) ----------
     arvo: {
       name: 'Arvo Far-Spear',
       keywords: ['arvo', 'far-spear', 'man', 'brother'],
@@ -468,7 +468,7 @@ module.exports = {
       friend: '"I\'ve mended your blanket," says Sanna. "It wasn\'t your blanket before. It is now."',
       nothing: '"Nothing today," says Sanna. "If you go as far as the bay on the far shore, look at the ice before you stand on it. Grandmother Maw lives under it. She\'s older than our songs. Don\'t go to the bay alone."',
     },
-    // ---------- Side stories past level 40 (design/side-stories-draft.md, approved 23 December 2026) ----------
+    // ---------- Side stories past level 40 (design/archive/side-stories-draft.md, approved 23 December 2026) ----------
     aila: {
       name: 'Aila Wide-Water',
       keywords: ['aila', 'wide-water', 'sewer', 'tent-maker'],
@@ -604,7 +604,7 @@ module.exports = {
       greet: 'Dov puts a finger to his lips. "Keep your voice down. I was the Sorrow\'s carpenter. I never chose to be. I ran when I saw what they were digging at."',
       nothing: '"Nothing today," Dov whispers. "Go softly. Sound carries in here."',
     },
-    // ---------- The deep ice (levels 50 to 60; approved 15 December 2026, design/deep-ice-draft.md) ----------
+    // ---------- The deep ice (levels 50 to 60; approved 15 December 2026, design/archive/deep-ice-draft.md) ----------
     runa: {
       name: 'Runa Seal-Caller',
       keywords: ['runa', 'seal-caller', 'hunter'],
@@ -654,7 +654,7 @@ module.exports = {
       nothing: '"The altar," Dusa says. "It has to be lit."',
     },
 
-    // ---------- Below the engine (levels 60 to 70; approved 15 December 2026, design/below-draft.md) ----------
+    // ---------- Below the engine (levels 60 to 70; approved 15 December 2026, design/archive/below-draft.md) ----------
     tessik: {
       name: 'Tessik',
       keywords: ['tessik', 'warden', 'lizard'],
@@ -688,7 +688,7 @@ module.exports = {
       nothing: '"Nothing today," says Izhra. "Eat something. Sleep up at the warden\'s fire, not here. The beds are free, but I wouldn\'t."',
     },
 
-    // ---------- The Giant's Rampart (levels 70 to 80; approved 15 December 2026, design/rampart-draft.md) ----------
+    // ---------- The Giant's Rampart (levels 70 to 80; approved 15 December 2026, design/archive/rampart-draft.md) ----------
     ruta: {
       name: 'Captain Ruta Maslen',
       keywords: ['ruta', 'maslen', 'captain'],
@@ -725,7 +725,7 @@ module.exports = {
       nothing: '"Nothing today," says Oskel. "Don\'t go up to the chair. She\'s not cruel. She\'ll ask you to stand aside, once, nicely. Bring friends, or stand aside."',
     },
 
-    // ---------- The Empire's border (levels 80 to 90; approved 15 December 2026, design/border-draft.md) ----------
+    // ---------- The Empire's border (levels 80 to 90; approved 15 December 2026, design/archive/border-draft.md) ----------
     benka: {
       name: 'Benka',
       keywords: ['benka', 'cook', 'badger'],
@@ -817,7 +817,7 @@ module.exports = {
       nothing: '"Welcome to the Ninth Fire," says Lieutenant Sorai Vey. "We\'re short of everything, and the army\'s still on the road. There." She breathes out. "I like saying it."',
     },
 
-    // ---------- Behind the Last Door (levels 90 to 100; approved 15 December 2026, design/last-door-draft.md) ----------
+    // ---------- Behind the Last Door (levels 90 to 100; approved 15 December 2026, design/archive/last-door-draft.md) ----------
     marta: {
       name: 'Marta Rezek',
       keywords: ['marta', 'rezek', 'laundress'],
@@ -987,7 +987,7 @@ module.exports = {
     },
 
     // ---------- Dockside: Brakka's story and Petr's daily (30 November 2026) ----------
-    // design/ice-crabs-draft.md: crabs first, then the big one; rewards "As
+    // design/archive/ice-crabs-draft.md: crabs first, then the big one; rewards "As
     // drafted"; no level limits; the daily only after the story.
     'docks-crabs': {
       giver: 'brakka',
@@ -1018,7 +1018,7 @@ module.exports = {
     },
 
     // ---------- Sea Square and the last ship (23 December 2026) ----------
-    // design/docks-draft.md ("Build it"). The story comes after the crabs;
+    // design/archive/docks-draft.md ("Build it"). The story comes after the crabs;
     // the two dailies are open to anybody.
     'what-brakka-wont-say': {
       giver: 'brakka',
@@ -1270,7 +1270,7 @@ module.exports = {
       handIn: '"You got it going? Then the upper workings will stay dry." Radka hands you a pair of gloves. "Proper engineer\'s gloves. Steady hands."',
       reward: { coins: 900, xp: 2700, items: ['old-mines/engineers-gloves'] },
     },
-    // For friends of the city (design/short-count-draft.md, approved by the
+    // For friends of the city (design/archive/short-count-draft.md, approved by the
     // user on 23 December 2026, "Build it"). The choice at the end, what
     // Taras writes in his book, is in standing.js ('the-book').
     'short-count': {
@@ -1463,7 +1463,7 @@ module.exports = {
       reward: { coins: 1400, xp: 5100, items: ['tribe-lands/fur-cloak'] },
     },
     // ---------- Keelrest (levels 25 to 30; approved 24 December 2026) ----------
-    // design/airship-draft.md. The airship is the user's idea: her crew took
+    // design/archive/airship-draft.md. The airship is the user's idea: her crew took
     // her, and the islanders were paid to lie. What Petr tells the agent is in
     // standing.js ('the-agent').
     'room-on-the-beach': {
@@ -1694,7 +1694,7 @@ module.exports = {
       handIn: '"Then tonight we can hunt."',
       reward: { coins: 30, xp: 1850 },
     },
-    // ---------- Side stories past level 40 (design/side-stories-draft.md, approved 23 December 2026) ----------
+    // ---------- Side stories past level 40 (design/archive/side-stories-draft.md, approved 23 December 2026) ----------
     'the-good-tent': {
       giver: 'aila',
       title: 'The Good Tent',
@@ -1740,7 +1740,7 @@ module.exports = {
       handIn: 'Jorn has come in behind you with the tent and the rest of his things on a sledge, and Sanna has put him in with the dogs. Aila shakes the tent out and goes over every seam. "It\'s sound," she says. She doesn\'t look at him, but she does tell him his collar\'s turned in. Then she gets out some hides she cut in the summer, and lays them against her mother\'s corners, and sews until supper. The small tent she ends up with is for you. "That\'s what it was for," she says. "Now I can work."\n(Type "pitch tent", out in the wilds, to rest as you would at a camp.)',
       reward: { coins: 1000, xp: 5350, items: ['northern-sea/ailas-tent'] },
     },
-    // For friends of the camps (design/washed-hands-draft.md, approved by the
+    // For friends of the camps (design/archive/washed-hands-draft.md, approved by the
     // user on 23 December 2026, "Build it"). The choice at the end, where
     // Arvo lives, is in standing.js ('arvos-place').
     'washed-hands': {
@@ -1921,7 +1921,7 @@ module.exports = {
       handIn: '"Two fewer. And I\'ve got their dogs."',
       reward: { coins: 40, xp: 2250 },
     },
-    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    // A side story past level 40 (design/archive/side-stories-draft.md, approved 23 December 2026).
     'the-trial-run': {
       giver: 'osku',
       title: 'The Trial Run',
@@ -2213,7 +2213,7 @@ module.exports = {
       reward: { coins: 3100, xp: 17600, items: ['below/downward-compass'] },
     },
 
-    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    // A side story past level 40 (design/archive/side-stories-draft.md, approved 23 December 2026).
     'the-good-plates': {
       giver: 'dorotka',
       title: 'The Good Plates',
@@ -2249,7 +2249,7 @@ module.exports = {
     },
 
     // ---------- The Giant's Rampart (levels 70 to 80; approved 15 December 2026) ----------
-    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    // A side story past level 40 (design/archive/side-stories-draft.md, approved 23 December 2026).
     'half-the-water': {
       giver: 'signe',
       title: 'Half the Water',
@@ -2354,7 +2354,7 @@ module.exports = {
       handIn: '"Listen to that," says Oskel. "Nothing. They\'ll wind it up again tomorrow. They say it keeps them angry."',
       reward: { coins: 50, xp: 3250 },
     },
-    // For friends of the free giants (design/big-pot-draft.md, approved by the
+    // For friends of the free giants (design/archive/big-pot-draft.md, approved by the
     // user on 23 December 2026, "Build it"). The choice at the end, what
     // happens to the pot, is in standing.js ('grithas-pot').
     'big-pot': {
@@ -2452,7 +2452,7 @@ module.exports = {
     },
 
     // ---------- The Empire's border (levels 80 to 90; approved 15 December 2026) ----------
-    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    // A side story past level 40 (design/archive/side-stories-draft.md, approved 23 December 2026).
     'the-smiths-hammer': {
       giver: 'sumi',
       title: 'The Smith\'s Hammer',
@@ -2658,7 +2658,7 @@ module.exports = {
     },
 
     // ---------- Behind the Last Door (levels 90 to 100; approved 15 December 2026) ----------
-    // A side story past level 40 (design/side-stories-draft.md, approved 23 December 2026).
+    // A side story past level 40 (design/archive/side-stories-draft.md, approved 23 December 2026).
     'what-the-carter-said': {
       giver: 'vilem',
       title: 'What the Carter Said',

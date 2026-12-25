@@ -1,6 +1,6 @@
 # More of the new story tasks
 
-**Status: approved and built, 24 December 2026** ("Build all six"). The user picked "More varied story tasks". The first five are in `design/story-tasks-draft.md`, and the
+**Status: approved and built, 24 December 2026** ("Build all six"). The user picked "More varied story tasks". The first five are in `design/archive/story-tasks-draft.md`, and the
 rules there hold here too: foes, odds, experience and rewards don't change, a wrong try costs
 nothing, and the room tells you what you can type. All new text is Claude's, approved by the user. Lines
 marked *(approved)* are already in the game.

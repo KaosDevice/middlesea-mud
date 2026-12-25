@@ -1,6 +1,6 @@
 // The lighthouse: a door only players of a level can force, and a claim
 // on what's behind it (the user's request and picks, 4 December 2026;
-// notes 6.5, "The lighthouse adventures"; design/lighthouse-draft.md).
+// notes 6.5, "The lighthouse adventures"; design/archive/lighthouse-draft.md).
 // Written for any room with a "door:" line and the "adventure:" blocks
 // behind it; first used by the broken lighthouse on the Fallen Coast.
 //
@@ -23,7 +23,7 @@ const WARN = 28 * 60; // the warning (Claude's addition, approved with the draft
 const BARRED = 'The door is barricaded from the inside.'; // the user's words
 const WARNING = 'Somewhere below, the stones groan. The tower won\'t stand much longer.';
 const SHUDDER = 'The tower shudders. Dust pours from the ceiling, and you stumble out onto the headland as the door slams behind you.';
-// Adventure 3, the rotten door (design/lighthouse-undead-draft.md): "bash
+// Adventure 3, the rotten door (design/archive/lighthouse-undead-draft.md): "bash
 // door" or "break door", one try every 3 seconds, 40% + 5% a point of
 // Strength bonus, never under 20% or over 90% (the user's pick and Claude's
 // approved additions).

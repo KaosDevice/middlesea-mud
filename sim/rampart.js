@@ -1,4 +1,4 @@
-// The Giant's Rampart, levels 70 to 80 (design/rampart-draft.md): measures
+// The Giant's Rampart, levels 70 to 80 (design/archive/rampart-draft.md): measures
 // its monsters, bands, named ones, the group fight, the gear and the level
 // 75 skills before anything is built.
 // Usage: node sim/rampart.js [part ...] [fightsPerLine]

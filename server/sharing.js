@@ -1,5 +1,5 @@
 // Sharing a kill between the players who hurt the monster
-// (design/sharing-draft.md, section 4; approved 15 December 2026).
+// (design/archive/sharing-draft.md, section 4; approved 15 December 2026).
 // Everyone who damaged it in this fight, and is alive in the room when it
 // dies, gets a share of the experience, the coins and the items. With only
 // one such player, nothing is shared and nothing is set aside.

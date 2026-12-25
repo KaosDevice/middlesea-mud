@@ -1,4 +1,4 @@
-// Patrols on the Fallen Coast cliff top (draft, 3 December 2026; design/cliff-patrols-draft.md). Read-only. Usage: node sim/cliff-patrols.js [fightsPerCell] [seed]
+// Patrols on the Fallen Coast cliff top (draft, 3 December 2026; design/archive/cliff-patrols-draft.md). Read-only. Usage: node sim/cliff-patrols.js [fightsPerCell] [seed]
 //
 // Setup as in sim/scaled-ones.js (base gear via builtPlayer / builtOpts from
 // sim/built.js). Both patrols attack on sight, so fights use the ON_SIGHT start

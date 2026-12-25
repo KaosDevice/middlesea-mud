@@ -1,5 +1,5 @@
 // Step 9, the tribe lands, half A: barter, as approved by the user on 26
-// November 2026 (notes, "The tribe lands"; design/tribe-lands-draft.md,
+// November 2026 (notes, "The tribe lands"; design/archive/tribe-lands-draft.md,
 // section 4). Barter shops take trade goods instead of coins; any trade
 // good counts as one; a weapon or chest piece costs 5, head and legs 3,
 // other armour 2, a potion 1. Uses the practice barter post in the GM

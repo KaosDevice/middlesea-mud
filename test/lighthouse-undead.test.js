@@ -1,5 +1,5 @@
 // The lighthouse, adventure 3: the undead (approved 4 December 2026,
-// design/lighthouse-undead-draft.md; notes 6.5, "Adventure 3, the undead").
+// design/archive/lighthouse-undead-draft.md; notes 6.5, "Adventure 3, the undead").
 // Half A: the area (the drowned ship's rooms, monsters and items), the
 // rotten door ("bash door" / "break door", a Strength roll, one try every 3
 // seconds, everyone 16+ goes in when it breaks, the ground floor wakes), and

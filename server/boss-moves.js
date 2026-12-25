@@ -1,4 +1,4 @@
-// Boss moves (design/boss-moves-draft.md, approved by the user on 23 December
+// Boss moves (design/archive/boss-moves-draft.md, approved by the user on 23 December
 // 2026, "Build it"): a boss with "move:" in its area file warns of its move,
 // and WARNING seconds later it lands instead of its usual attack. "dodge"
 // gets you clear of one aimed at you, "brace" keeps you up when it hits

@@ -1,4 +1,4 @@
-// The Prefect's Park, the dungeon for levels 35 to 40 (design/park-draft.md,
+// The Prefect's Park, the dungeon for levels 35 to 40 (design/archive/park-draft.md,
 // approved 23 December 2026): its rooms, who is in them, the calf and its
 // mother, Prefect Shu giving up and what he leaves, Tuuli and Jarmo. The
 // rules every dungeon shares are tested in dungeon-rules.test.js.

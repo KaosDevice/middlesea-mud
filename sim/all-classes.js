@@ -7,15 +7,15 @@
 // gap). Fights as in every balance run: buffs cast first, starting far.
 // For each class two rows: "base" (the class as built, on the base) and
 // "fixed" (its approved draft on top). Warriors and scouts have no fix.
-//   rogue         design/rogue-hits-draft.md: extra Hits = level to 15,
+//   rogue         design/archive/rogue-hits-draft.md: extra Hits = level to 15,
 //                 then 15 - 3/4 x (level - 15), none from 35; played with
 //                 venom from 15 and never Evading.
-//   priest        design/priest-fix-draft.md: +8 Hits growing in (8 x
+//   priest        design/archive/priest-fix-draft.md: +8 Hits growing in (8 x
 //                 level / 15, at most 8), +2 weapon damage; never Smites.
-//   holy warrior  design/holy-warrior-fix-draft.md: +6 Hits growing in
+//   holy warrior  design/archive/holy-warrior-fix-draft.md: +6 Hits growing in
 //                 (6 x level / 15, at most 6), +1 weapon damage below 15
 //                 and +2 from 15; Blessing cast before the fight from 35.
-//   mage          design/mage-balance-draft.md: spell dice growing every
+//   mage          design/archive/mage-balance-draft.md: spell dice growing every
 //                 level, spell damage x1.1 (not x1.25), never Blinks.
 // Usage: node sim/all-classes.js [fightsPerCell] [seed]
 const R = require('./rules');

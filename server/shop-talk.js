@@ -1,7 +1,7 @@
 // What shopkeepers say: "talk <name>" (or "talk" in a shop) gives a
 // greeting and a numbered menu, "ask <number>" picks from it, and the last
 // choice is always Trade (the shop's list). Approved by the user on 26
-// November 2026 ("Approve, build it"; design/shopkeeper-talk-draft.md).
+// November 2026 ("Approve, build it"; design/archive/shopkeeper-talk-draft.md).
 // Plain data, keyed by shop room, easy to edit. Talking never changes
 // prices or stock. trusted and friend take greet's place for people the
 // city or the camps trust (standing.js). The deep ice is talked of on the tundra only (Brannoc),
@@ -105,7 +105,7 @@ module.exports = {
       },
     ],
   },
-  // Players' poisons (design/player-conditions-draft.md). Claude's draft words.
+  // Players' poisons (design/archive/player-conditions-draft.md). Claude's draft words.
   'west-square/back-cellar': {
     name: 'Vesna',
     keywords: ['vesna', 'poisoner', 'shopkeeper'],
