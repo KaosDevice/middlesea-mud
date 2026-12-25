@@ -406,8 +406,9 @@ if (VISIT) {
   const camp = [...dungeons.inside(wayIn)].find((id) => game.rooms[id].rest);
   const TEAMS = { 1: Object.keys(WEAPON).map((c) => [c]), 2: [['warrior', 'priest'], ['rogue', 'priest'], ['warrior', 'mage'], ['scout', 'mage']],
     3: [['warrior', 'mage', 'priest'], ['holy warrior', 'scout', 'rogue'], ['warrior', 'mage', 'scout']], 4: [['warrior', 'rogue', 'mage', 'priest'], ['holy warrior', 'rogue', 'scout', 'mage']] };
-  // What the test characters keep up before each fight (as ready() does).
-  const refresh = (p) => { if (p.cls === 'mage') p.player.effects.armour = 50; if (p.cls === 'priest') p.player.effects.bless = 6; if (p.cls === 'rogue') p.ch.weaponPoison = { kind: 'venom' }; };
+  // What the test characters keep up before each fight (as ready() does). They also pick up
+  // a weapon a fumble cost them, and set a new snare (design/keep-no-priest-draft.md).
+  const refresh = (p) => { p.ch.equipment = { ...p.worn }; p.ch.snareSet = p.ch.skills.includes('snare'); if (p.cls === 'mage') p.player.effects.armour = 50; if (p.cls === 'priest') p.player.effects.bless = 6; if (p.cls === 'rogue') p.ch.weaponPoison = { kind: 'venom' }; };
   const rested = (p, boss) => { const max = pools(p.ch); return p.ch.hits >= (boss ? 0.98 : 0.8) * max.hits && (!max.power || p.ch.power >= (boss ? 0.98 : 0.6) * max.power) && !p.ch.poison; };
   let where = {}; // deaths by room
   // Can you walk from the way in to this room through rooms already cleared?
@@ -428,7 +429,7 @@ if (VISIT) {
     dungeons.visits.clear();
     for (const p of Object.values(people)) { p.player.fight = null; p.ch.room = 'proving-ground/rat-pit'; }
     YARD = wayIn;
-    for (const p of team) { ready(p, null); p.player.lastCommand = Infinity; }
+    for (const p of team) { ready(p, null); p.worn = { ...p.ch.equipment }; p.player.lastCommand = Infinity; }
     let deaths = 0; let seconds = 0; let bosses = 0;
     const dies = game.death.dies.bind(game.death);
     game.death.dies = (...a) => { deaths += 1; const at = a[0].character.room.split('/')[1]; where[at] = (where[at] || 0) + 1; return dies(...a); };

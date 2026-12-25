@@ -323,3 +323,26 @@ test('Slow on anything but a boss lasts the whole fight, however many are fighti
   for (let i = 0; i < 12; i++) round(w, a);
   assert.ok(m.effects.slowed);
 });
+
+// design/keep-no-priest-draft.md: it carried on before, and the next fight
+// began with everything once-a-fight already used.
+test('when a friend lands the killing blow your fight ends too, and once-a-fight skills are ready again', () => {
+  const w = world(['Ana', 'warrior', ['second-wind']], ['Bea', 'warrior', []]);
+  const [a, b] = w.people;
+  const first = w.foe();
+  w.fight(first, a); w.fight(first, b);
+  a.ch.hits = 5;
+  w.say(a, 'wind');
+  round(w, a);
+  assert.ok(a.player.fight.windUsed);
+  w.combat.monsterDies(first, b.player);
+  a.seen.length = 0;
+  w.combat.tick(1);
+  assert.equal(a.player.fight, null);
+  assert.equal(a.seen.filter((t) => t.includes('The fight is over.')).length, 1);
+  w.combat.tick(1);
+  assert.equal(a.seen.filter((t) => t.includes('The fight is over.')).length, 1, 'said once');
+  w.fight(w.foe(), a);
+  a.ch.hits = 5;
+  assert.match(w.say(a, 'wind'), /get ready to catch your breath/);
+});

@@ -1600,6 +1600,12 @@ class Combat {
   }
 
   fightTick(player, seconds) {
+    // A friend killed the last of them: their fight is over too, or the next one
+    // would start with its once-a-fight skills used (design/keep-no-priest-draft.md).
+    if (player.fight && !player.fight.foes.size) {
+      player.fight = null;
+      player.send('The fight is over.');
+    }
     if (!this.inFight(player)) return;
     player.fight.roundIn -= seconds;
     while (player.fight && player.fight.roundIn <= 0) {

@@ -3727,3 +3727,16 @@ it's over. Settled by the user before that:
 - **Kethis stays easy for good mages, on the user's word:** she is weak to fire, and five or more
   players win 93 to 98% (targets 48 to 51%).
 - **Not measured:** real players, ordinary monsters with the better mage, and whole dungeon visits.
+
+### 7.44 The keep without a priest (24 December 2026), built
+
+- **The user's picks:** "The keep without a priest", then "Fix it" and "Leave them" (the keep's
+  bosses don't change). The numbers are in `design/keep-no-priest-draft.md`.
+- **A bug in every group fight:** when a friend landed the killing blow, your own fight never
+  ended, so your next one began with your once-a-fight skills used up. Now it ends within a
+  second, with "The fight is over."
+- **The visit test had two faults:** test players never picked up a weapon they fumbled, and
+  scouts set one snare a visit. Every whole-visit number from before this is too low for groups.
+- **Now** four without a priest finish 82 to 86% of keep visits (65% with the bug), and teams with
+  a priest 93 to 100%. The lowest is a scout and a mage, about 70%.
+- **Not measured:** real players, and whole visits to the other dungeons.
