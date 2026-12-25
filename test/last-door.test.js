@@ -233,7 +233,7 @@ const WAYS = [
   ['the-night-shift', 2, 'inn', 'read notice', /On whose say-so\?/, /laugh in the right place/, /Oh, thank you/, 1],
   ['a-place-at-the-table', 0, 'temple', 'read order of service', /who died in the fire/, /About the city\?/, /We light one for my mother/, 1],
   ['a-place-at-the-table', 1, 'market', 'read letters', /It keeps her calm/, /He had a hood/, /harbor mud on them/, 1],
-  ['a-place-at-the-table', 2, 'little-house', 'read rules', /The child may cry/, /Get your coats/, /It's got my name in/, 1],
+  ['a-place-at-the-table', 2, 'little-house', 'read rules', /The child may cry/, /in by the window/, /goes and stands outside/, 1],
   ['everybody-home', 1, 'herring-girl', 'read log', /Hauled ropes\. No fish\./, /"Sober\?" says the mate\. You say yes/, /in their socks/, 1],
   ['everybody-home', 2, 'guest-hall', 'read list', /They're used to being told/, /already dressed/, /goes after it, to argue/, 2],
   ['everybody-home', 3, 'stewards-house', 'read report', /Hessik leaves by the back/, /try the handle/, /whose coat he's wearing/, 1],
@@ -247,21 +247,22 @@ for (const [quest, step, room, read, study, sneak, pray, kills] of WAYS) {
     };
     const s = S.quests[quest].steps[step];
     assert.equal(s.room, P(room));
+    const done = s.done || S.quests[quest].steps[step + 1].hint; // the family are still to talk to
     for (const [cmd, want] of [[read, study], ['sneak', sneak], ['pray', pray]]) {
       const w = at();
       assert.ok(w.say('look').includes('You could fight'), 'the hint shows');
       const out = w.say(cmd);
       assert.match(out, want, cmd);
-      assert.ok(out.includes(s.done), `${cmd} finishes the step: ${out}`);
+      assert.ok(out.includes(done), `${cmd} finishes the step: ${out}`);
     }
     const w = at(false);
     let out = w.killOne(s.fight.monster);
     for (let n = 1; n < kills; n++) {
-      assert.ok(!out.includes(s.done), `${n} of ${kills} is not enough`);
+      assert.ok(!out.includes(done), `${n} of ${kills} is not enough`);
       out = w.killOne(s.fight.monster);
     }
     assert.ok(out.includes(s.fight.text));
-    assert.ok(out.includes(s.done), 'the fight finishes it too');
+    assert.ok(out.includes(done), 'the fight finishes it too');
   });
 }
 
@@ -283,7 +284,7 @@ test('handing in The Night Shift: the pick, Matej home, one hammer, and the cap 
 
 test('handing in A Place at the Table: the shawl, the family in the Doorway, the empty house', () => {
   const w = world({ empty: true, level: 100 }); // (the shawl is item level 100)
-  w.ch.quests = { active: { 'a-place-at-the-table': { step: 3, n: 0 } }, done: doneAll('the-night-shift') };
+  w.ch.quests = { active: { 'a-place-at-the-table': { step: 4, n: 0 } }, done: doneAll('the-night-shift') };
   assert.match(w.say('talk zofka'), /I knew it wasn't the cat[\s\S]*You are paid 43 gold towers\.\nYou receive Zofka's shawl \(rare\)\.[\s\S]*You gain 24700 experience\./);
   w.say('wear shawl');
   assert.equal(w.ch.equipment.back.t, P('zofkas-shawl'));

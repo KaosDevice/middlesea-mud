@@ -145,7 +145,8 @@ test('The Drowned Gallery: read the plaque, then kick the pump; a human needs a 
   assert.match(w.say('look'), /The old sluice gate is jammed open/);
   assert.match(w.say('pray'), /heave the gate shut/);
   w.ch.room = 'old-mines/pump-room';
-  assert.match(w.say('say Come on, you old wreck.'), /kick it twice\. It starts\.[\s\S]*The Drowned Gallery: done/);
+  for (const c of ['prime pump', 'light firebox', 'open valve']) w.say(c);
+  assert.match(w.say('kick pump'), /kick it twice\.[\s\S]*The Drowned Gallery: done/);
   w.ch.room = 'old-mines/adit';
   const out = w.say('talk radka');
   assert.match(out, /Proper engineer's gloves\.[\s\S]*You are paid 9 gold towers\.\nYou receive the engineer's gloves \(rare\)\.[\s\S]*You gain 2700 experience\./);

@@ -3756,8 +3756,9 @@ it's over. Settled by the user before that:
   fingerprints are worked out once instead of twice, and the parts run side by side. Every test
   still runs. Real passwords are scrambled as slowly as ever, and a test checks that.
 - No game rule changed, and the three fingerprints are the same.
-- **Suggested:** the journal says who near your level has work and where (built, 7.46). Not picked: story tasks
-  that work differently from fight, sneak, pray or read (60 of 67 offer those four); a private log
+- **Suggested:** the journal says who near your level has work and where (built, 7.46); story
+  tasks that work differently from fight, sneak, pray or read, which 60 of 67 offer (built for
+  five stories, 7.47). Not picked: a private log
   of real fights, to balance from; the hidden city as a place to live, not a hunting ground; and
   stories of what you've done that spread from the Pig and Shield, a bit wrong each time.
 
@@ -3772,3 +3773,17 @@ it's over. Settled by the user before that:
 - **Behind the Last Door** is never named until a character has been there. So from level 92 to
   100 the journal has nobody to name until then.
 - No quest, reward or fight changed, and the three fingerprints are the same.
+
+### 7.47 New kinds of story task (24 December 2026), built
+
+- The user picked "Varied story tasks", then "Approve and build". The draft, with every line of
+  text, is `design/story-tasks-draft.md`.
+- **The user's picks:** all five stories at once; a mistake costs nothing; and at the pump, "for
+  light fire box a mage could start it with a fire spell too. kick pump a warrior can bash it as
+  well".
+- **Work it out:** The Cold Altar (8) and The Drowned Gallery (20). You do a few things in order,
+  and something in the room says which order.
+- **Follow a trail:** The Walkers (56). There's a sign in each room on the way, and none the wrong
+  ways. The journal keeps the last one. Reaching the hall by any road will do.
+- **Talk them round:** The Good Tent (42) and A Place at the Table (97). You choose what to say.
+- Foes, odds, experience and rewards are the same, and so are the three fingerprints.

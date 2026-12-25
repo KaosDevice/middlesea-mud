@@ -194,7 +194,7 @@ class Combat {
   // December 2026, notes 7.10). Everyone else is attacked as usual.
   heldOff(player) {
     const q = this.game.quests;
-    return Boolean(q) && !this.inFight(player) && q.tasksHere(player.character, player.character.room).length > 0;
+    return Boolean(q) && !this.inFight(player) && (q.tasksHere(player.character, player.character.room).length > 0 || q.tasks.waiting(player.character));
   }
 
   // Rivals (a monster's "rival:", design/border-draft.md, section 5): while
@@ -1463,6 +1463,13 @@ class Combat {
       if (pool.length) won.push([{ t: pool[this.rng.range(0, pool.length - 1)].item }, p]);
     }
     return won;
+  }
+
+  // Gone without a fight, corpse or loot (the cinder-wight, prayed to ash).
+  // It comes back like any other monster.
+  goesAway(m) {
+    this.monsters.delete(m);
+    if (m.slot) { m.slot.instance = null; m.slot.diedAt = this.now; }
   }
 
   monsterDies(m, killer) {

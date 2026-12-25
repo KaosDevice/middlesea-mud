@@ -55,7 +55,8 @@ packages.
   **Claude's second review (24 December 2026, notes 7.45)** suggested three improvements, two
   removals and two additions. The two removals are built: walking no longer writes the save file
   at every step, and the checks no longer waste time. The journal now says who near your
-  level has work (`design/journal-draft.md`, notes 7.46). Not picked: more varied story tasks, a private log of real fights, the hidden city
+  level has work (`design/journal-draft.md`, notes 7.46), and five stories have
+  new kinds of task (`design/story-tasks-draft.md`, notes 7.47). Not picked: a private log of real fights, the hidden city
   as a place to live, and stories of your deeds that spread and change.
   A Drive backup was made and checked on 24 December, at commit `b3de8a7`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
@@ -511,7 +512,8 @@ there too.
   menhirs, `recover`); `healing.js` (`heal`, `drink`); `zone.js` and
   `zone-script.js` (the grey zone); `classes.js`, `class-data.js`,
   `skills.js` (classes and their skills); `raises.js`; `stealth.js`;
-  `quests.js` and `quest-script.js` (quests, givers, the journal); `work.js` (who has
+  `quests.js` and `quest-script.js` (quests, givers, the journal); `story-tasks.js` (doing things in
+  order, trails, choosing what to say); `work.js` (who has
   work near your level, for the journal);
   `help.js` and `help-topics.js` (help topics and the /guide page);
   `shop-talk.js` (what shopkeepers say); `npcs.js` (finding, describing
@@ -549,8 +551,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,241
-  tests in 118 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,257
+  tests in 119 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   runs `scripts/run-tests.js`, which loads `scripts/quick-passwords.js` so that

@@ -53,8 +53,13 @@
 //       sneak: text, talk: text, pray: text, study: { read: [words], text } }
 //       solved the grey zone's ways: kill, sneak, say, pray or read.
 //       follow: [words] (optional): "follow <word>" does what "sneak" does.
+//       gone: text (optional): done without a fight, the foe goes, and
+//       others in the room read this.
 //       blocks: { dir, text } (optional) stops you going that way while
 //       the task is the step you're on.
+//   { type: 'work' }, { type: 'trail' } and { type: 'persuade' }: doing
+//       things in order, following signs, and choosing what to say; see
+//       story-tasks.js (design/story-tasks-draft.md, 24 December 2026).
 // After the last step, you return to the giver and "talk" to hand in.
 
 // Halka Long-Track runs the sled to the sea ice.
@@ -1048,9 +1053,28 @@ module.exports = {
           journal: 'Light the altar below the Serpent Stones.',
           hint: 'A cinder-wight, a shape of grey ash and frost, crouches on the altar. You could fight it, pray, read the runes round the altar\'s rim (you\'ll need a light to read down here), or ask Dusa how the rite goes.',
           fight: { monster: 'west-road/cinder-wight' },
-          pray: 'You blow on the last spark in Dusa\'s firepot and pray. The spark catches, the wight hisses into ash, and the altar burns.',
-          study: { read: ['runes', 'rune', 'rim', 'altar'], shows: 'runes', text: 'The runes are the words of the rite. You speak them, and fire runs round the rim. The wight falls apart into cold ash.' },
-          talk: 'Dusa talks you through the rite, word by word. At the last word the altar catches, and the wight is gone.',
+          gone: 'The cinder-wight falls into ash.',
+          pray: 'You pray to Krakatal. The wight hisses, and falls into ash.',
+          study: { read: ['runes', 'rune', 'rim', 'altar'], shows: 'runes', text: 'The runes are the words of the rite. You speak them, and the wight falls apart into cold ash.' },
+          talk: 'Dusa gives you the words of the rite, one by one. At the last word the wight is gone.',
+        },
+        {
+          type: 'work',
+          room: 'west-road/serpent-vault',
+          journal: 'Light the altar below the Serpent Stones.',
+          back: { monster: 'west-road/cinder-wight', from: 'The wight is', to: 'The last wight is' },
+          hints: [
+            'The wight is a heap of cold ash with one red coal in it. The altar\'s fire-bowl is full of older ash. You could blow on the coal, clear the bowl, or lay the coal in it. Dusa knows the rite, and there are pictures cut among the runes.',
+            'The altar\'s fire-bowl is clean and black. One red coal lies in the wight\'s ashes. You could blow on the coal, or lay it in the bowl.',
+            'The coal lies in the altar\'s fire-bowl, nearly out. You could blow on it.',
+          ],
+          notes: { read: ['runes', 'rune', 'rim', 'pictures', 'picture', 'altar'], shows: 'runes', text: 'Most of the runes are worn smooth, but there are three small pictures between them: two hands emptying a bowl, a coal, and a face with its cheeks puffed out.' },
+          ask: { person: 'dusa', text: '"Clear the bowl, lay the coal, and blow till it takes," Dusa says. "Harg makes us do it with our eyes shut. You needn\'t."' },
+          parts: [
+            { verbs: ['clear', 'clean', 'empty', 'scoop'], things: ['bowl', 'fire-bowl', 'ash', 'ashes', 'altar'], text: 'You scoop out the old ash with both hands. Under it the stone is black and clean.' },
+            { verbs: ['lay', 'put', 'place', 'set'], things: ['coal'], text: 'You tip the coal into the bowl. It\'s nearly out.', early: 'The coal sinks into the old ash and starts to go dull. You fish it out again.' },
+            { verbs: ['blow', 'light'], things: ['coal', 'bowl', 'fire-bowl', 'altar', 'it'], text: 'You blow on it until your head swims. It goes red, then yellow, and then the whole bowl catches.', early: 'It glows nicely, on the floor. It isn\'t the floor that wants lighting.' },
+          ],
           done: 'The altar burns with a steady red fire. Dusa leans on your arm to stand.',
         },
       ],
@@ -1167,13 +1191,29 @@ module.exports = {
           done: '(The sluice is shut.)',
         },
         {
-          type: 'task',
+          type: 'work',
           room: 'old-mines/pump-room',
           journal: 'Get the old pump going in the Pump Room.',
-          hint: 'The old steam pump is cold. Notes are chalked on the wall beside the firebox.',
-          study: { read: ['notes', 'wall', 'chalk'], shows: 'Notes', text: 'Prime it first, then light it. You prime it, light it, and it shudders into life.' },
-          pray: 'You pray to Krakatal and touch a match to the firebox. The fire takes at once, and the pump begins to thump.',
-          talk: 'You do what Radka told you: you swear at it the way the old engineers did, and kick it twice. It starts.',
+          // The mage's fire and the warrior's bash: the user, 24 December 2026.
+          hints: [
+            'The old steam pump is cold. Notes are chalked on the wall beside the firebox. You could open the valve, prime the pump, light the firebox, or kick the pump.',
+            'The old steam pump is full of water, and cold. Notes are chalked on the wall beside the firebox. You could open the valve, light the firebox, or kick the pump.',
+            'The firebox is lit, and something inside the pump is knocking. You could open the valve, or kick the pump.',
+            'The pump\'s great beam has stuck halfway up. You could kick the pump.',
+          ],
+          notes: { read: ['notes', 'note', 'wall', 'chalk'], shows: 'Notes', text: '"Prime her first or she sucks air. Then light her. LEAVE THE VALVE ALONE till she knocks."' },
+          parts: [
+            { verbs: ['prime', 'fill'], things: ['pump', 'it', 'her'], text: 'You pour water in at the top until it stops gurgling.' },
+            {
+              verbs: ['light'], things: ['firebox', 'fire', 'box', 'pump', 'it', 'her'], pray: true, text: 'The fire takes. After a while, something inside the pump starts to knock.', early: 'It wheezes and pulls at nothing but air. You rake the fire out.',
+              spell: 'firebolt', cast: 'You put a firebolt through the firebox door. The coal catches all at once. After a while, something inside the pump starts to knock.',
+            },
+            { verbs: ['open', 'turn'], things: ['valve', 'steam'], text: 'Steam goes in. The great beam lifts halfway, and stops, and won\'t be argued with.', early: 'Nothing comes out but a cold drip. You shut it again.' },
+            {
+              verbs: ['kick'], things: ['pump', 'it', 'her'], text: 'You swear at it and kick it twice. The beam comes down with a thump, and goes up again, and keeps going.', early: 'It hurts. The pump hasn\'t done anything to deserve it yet.',
+              bash: 'You swear at it and put your shoulder into it. Something inside comes loose with a clang. The beam comes down with a thump, and goes up again, and keeps going.',
+            },
+          ],
           done: '(The pump is working again.)',
         },
       ],
@@ -1489,10 +1529,22 @@ module.exports = {
           done: '(The way to Jorn\'s camp is clear.)',
         },
         {
-          type: 'talk',
-          person: 'jorn',
+          type: 'persuade',
+          room: 'northern-sea/jorns-camp',
           journal: 'Talk to Jorn at his camp, west of the Drying Racks.',
-          done: '"She didn\'t come, then," says Jorn. He looks behind you anyway. "I thought if I had the tent she\'d come and shout at me. You can talk to somebody who\'s shouting." He starts pulling up the pegs. "It\'s no good to me. It leaks when I put it up. It never leaked when she did. You go on. I\'ll bring it."',
+          people: {
+            jorn: {
+              name: 'Jorn',
+              words: ['jorn', 'wide-water', 'husband'],
+              greet: 'Jorn gets up quickly, sees who it is, and sits down again. "She didn\'t come, then." He looks behind you anyway. "Have a fish."',
+              says: [
+                { label: '"The tent\'s hers, and she wants it back."', text: '"I know it\'s hers," says Jorn. "She can have it any day she likes. I told her. Come and see it, I said." He moves the second stool a bit nearer the fishing hole.' },
+                { label: '"She misses you."', text: '"Did she say that?" says Jorn. You have to tell him she didn\'t. "No," he says. "It didn\'t sound like her."' },
+                { label: '"She can\'t get the corners right without it."', right: true, text: '"Her mother\'s corners," says Jorn. "She\'ll be up all night with them." He looks at the tent for a while. "I thought if I had it she\'d come and shout at me. You can talk to somebody who\'s shouting." He starts pulling up the pegs. "It\'s no good to me. It leaks when I put it up. It never leaked when she did. You go on. I\'ll bring it."' },
+                { label: 'Take the fish.', text: 'It\'s a good fish, if you cut round the teeth marks. He tells you how he caught it. Then he tells you how he caught the one before. It\'s some time before you can get a word in.' },
+              ],
+            },
+          },
         },
       ],
       handIn: 'Jorn has come in behind you with the tent and the rest of his things on a sledge, and Sanna has put him in with the dogs. Aila shakes the tent out and goes over every seam. "It\'s sound," she says. She doesn\'t look at him, but she does tell him his collar\'s turned in. Then she gets out some hides she cut in the summer, and lays them against her mother\'s corners, and sews until supper. The small tent she ends up with is for you. "That\'s what it was for," she says. "Now I can work."\n(Type "pitch tent", out in the wilds, to rest as you would at a camp.)',
@@ -1723,6 +1775,19 @@ module.exports = {
           pray: 'You pray, and for a breath the song stops. Far ahead you see them, ten small shapes climbing down into the ice.',
           study: { read: ['footprints', 'footprint', 'prints', 'print', 'line', 'tracks', 'track', 'snow'], shows: 'footprints', text: 'Ten people. One of them is a child. None of them ever stopped, or turned, or looked round. Near the black stone the steps go wrong, as if they had woken for a moment. Then they go on, down through the broken roof.' },
           done: '(The walkers went down into the city under the ice.)',
+        },
+        {
+          type: 'trail',
+          room: 'deep-ice/hall-of-collars',
+          journal: 'Follow the walkers\' footprints north from the Walking Line. Look for them wherever you stop.',
+          signs: {
+            'deep-ice/black-tooth': 'The prints turn about here, all ten of them. Then they fall into line again and go toward the hole in the green roof.',
+            'deep-ice/fallen-roof': 'Snow has been knocked off the broken blocks, one step at a time, all the way down.',
+            'deep-ice/dry-canal': 'It\'s warm down here, and the snow has melted off them. Wet footprints climb out of the canal by the steps on the east side. Two of them were barefoot.',
+            'deep-ice/basalt-street': 'The wet prints go up the middle of the street, past every door, to the hall at the north end.',
+          },
+          lost: ['deep-ice/sledge-park', 'deep-ice/statue-walk', 'deep-ice/house-of-scales'],
+          lostText: 'There are no footprints here but yours.',
         },
         {
           type: 'task',
@@ -2459,10 +2524,50 @@ module.exports = {
           room: 'last-door/little-house',
           journal: 'Talk the family into coming home: the Little House, north of the Market. Then go back to Zofka.',
           hint: 'A Serpent in an apron is laying a table. The family sit round it with their hands in their laps. A sheet of house rules hangs by the door. You could fight her, sneak in, pray, or read the rules.',
-          fight: { monster: 'last-door/cult-housekeeper', text: 'The children have gone under the table. You ask Radek who broke the blue jug. He goes red up to his ears. "She knows?" he says. And then: "She\'s alive?"' },
-          sneak: 'You get in by the window while she\'s at the cupboard, and ask Radek in his ear who broke the blue jug. He stands up so fast the chair goes over. "Get your coats," he says.',
-          pray: 'You pray. The housekeeper puts the plates down and goes and stands outside. "It\'s Grandma\'s knitting," says Ana, who\'s looking at the mitten in your belt. "It\'s new. It\'s got my name in."',
-          study: { read: ['rules', 'house rules', 'sheet'], shows: 'house rules', text: '"The family will talk at meals. The family will laugh in the evening. The child may cry." Radek reads it with you. He\'s read it every day, and it\'s as if he hasn\'t seen it before. You tell him about the jug.' },
+          fight: { monster: 'last-door/cult-housekeeper', text: 'The children have gone under the table.' },
+          sneak: 'You get in by the window while she\'s at the cupboard.',
+          pray: 'You pray. The housekeeper puts the plates down and goes and stands outside.',
+          study: { read: ['rules', 'house rules', 'sheet'], shows: 'house rules', text: '"The family will talk at meals. The family will laugh in the evening. The child may cry." Radek reads it with you. He\'s read it every day, and it\'s as if he hasn\'t seen it before.' },
+        },
+        {
+          type: 'persuade',
+          room: 'last-door/little-house',
+          journal: 'Talk the family into coming home: the Little House, north of the Market. Then go back to Zofka.',
+          back: { monster: 'last-door/cult-housekeeper', from: 'The housekeeper\'s out of the way, and not', to: 'Not' },
+          hint: 'The housekeeper\'s out of the way, and not one of them gets up. "I think you\'ve got the wrong house," says Radek. You could talk to Radek, Lenka or Ana.',
+          people: {
+            radek: {
+              name: 'Radek',
+              words: ['radek', 'father'],
+              greet: 'What do you bring up with Radek?',
+              says: [
+                { label: 'The blue jug.', right: true, text: 'He goes red up to his ears. "She knows?" he says. And then: "She\'s alive?"' },
+                { label: 'The mitten.', text: '"That\'s Ana\'s," he says. "Did she drop it?"' },
+                { label: 'The man in the hood.', text: '"He\'d walked all that way to tell us," says Radek. "I won\'t hear a word against him."' },
+              ],
+            },
+            lenka: {
+              name: 'Lenka',
+              words: ['lenka', 'mother'],
+              greet: 'What do you bring up with Lenka?',
+              says: [
+                { label: 'The blue jug.', text: '"What about the jug?" says Lenka. She looks at Radek. Radek looks at the table.' },
+                { label: 'The mitten.', text: '"She made dozens of those," says Lenka. "They were in the trunk. It\'ll have burned."' },
+                { label: 'The man in the hood.', right: true, text: 'You tell her he was a copy. "I gave him Radek\'s good coat," she says. "He said he\'d lost everything." She stands up.' },
+              ],
+            },
+            ana: {
+              name: 'Ana',
+              words: ['ana', 'child', 'girl'],
+              greet: 'What do you bring up with Ana?',
+              says: [
+                { label: 'The blue jug.', text: '"The cat did it," says Ana.' },
+                { label: 'The mitten.', right: true, text: '"It\'s Grandma\'s knitting," says Ana. "It\'s new. It\'s got my name in."' },
+                { label: 'The man in the hood.', text: 'Ana gets under the table, and won\'t come out till you talk about something else.' },
+              ],
+            },
+          },
+          end: '"Get your coats," says Radek.',
           done: '(They know it was a lie. They\'re coming home.)',
         },
       ],

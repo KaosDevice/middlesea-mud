@@ -79,7 +79,8 @@ test('The Good Tent, played through', () => {
   assert.match(w.say('look'), /A note is tied to one of the racks/);
   assert.match(w.say('read note'), /It likes the bottom rack[\s\S]*way to Jorn's camp is clear/);
   assert.match(w.say('west'), /Jorn's Camp[\s\S]*pegged down not quite square[\s\S]*Jorn Wide-Water is here, sitting on a stool/);
-  assert.match(w.say('talk jorn'), /She didn't come, then[\s\S]*Go back to Aila Wide-Water/);
+  assert.match(w.say('talk jorn'), /She didn't come, then/);
+  assert.match(w.say('ask 3'), /I'll bring it[\s\S]*Go back to Aila Wide-Water/);
   assert.match(w.say('talk jorn'), /Have a fish/);
   for (const d of ['east', 'east', 'east', 'south']) w.say(d);
   const end = w.say('talk aila');

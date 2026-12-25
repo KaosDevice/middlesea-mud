@@ -158,7 +158,7 @@ test('two foes to fight: both come; tasks with no foe never roll', () => {
   w.say('pray');
   assert.equal([...w.player.fight.foes.keys()].filter((m) => m.template === 'last-door/cult-warden').length, 2);
   const none = Object.entries(quests).flatMap(([quest, q]) => q.steps.map((s, step) => ({ quest, step, s }))).filter(({ s }) => s.type === 'task' && !s.fight && s.pray);
-  assert.equal(none.length, 5);
+  assert.equal(none.length, 4);
   for (const { quest, step } of none) {
     const n = world({ quest, step });
     n.say('pray');

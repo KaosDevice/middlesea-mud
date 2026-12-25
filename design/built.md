@@ -1058,3 +1058,9 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   `server/work.js`, with the range, the number of lines, the hidden region and how each region is
   said at the top. `isThere` and `roomOf` in `server/quests.js` say where a person stands for a
   character; `peopleIn` uses them too. Tests in `test/journal-work.test.js`.
+- **New kinds of story task (24 December 2026)** (`design/story-tasks-draft.md`, notes 7.47):
+  `server/story-tasks.js` has the step types `work`, `trail` and `persuade`, described at its top,
+  and what the area checker looks for. `quests.js` calls it from `describeRoom`, `talk`,
+  `advance`, `onEnter`, `journal` and `validate`; `game.js` offers it each command after the
+  directions, and `ask` first; `skills.use` offers it a spell with a target. `gone` on an older
+  `task` step makes its foe leave (`goesAway` in `combat.js`). Tests in `test/story-tasks.test.js`.

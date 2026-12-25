@@ -177,7 +177,7 @@ test('both dailies, played through', () => {
 // Each story step, every way that isn't a fight.
 const WAYS = [
   ['the-walkers', 0, 'walking-line', 'read footprints', /One of them is a child/, /without using her hands/, /ten small shapes/],
-  ['the-walkers', 1, 'hall-of-collars', 'read fitting list', /Every collar in the hall falls open/, /They see the collars\. They run\./, /The child starts to cry/],
+  ['the-walkers', 2, 'hall-of-collars', 'read fitting list', /Every collar in the hall falls open/, /They see the collars\. They run\./, /The child starts to cry/],
   ['the-long-song', 0, 'choir-room', 'read music', /It's a list of orders/, /when she breathes in/, /turns your whisper into a shout/],
   ['the-long-song', 1, 'map-room', 'read map', /It's Iron Torvah\./, /the notebook out of his coat/, /Dhol bows to you/],
   ['the-long-song', 2, 'engine-hall', 'read plates', /Wake, walk, kneel, work, sleep\./, /ride the great wheel/, /it's you who's moving/],
@@ -210,7 +210,7 @@ test('handing in the stories pays the approved rewards, and the places and peopl
   assert.match(see('walking-line'), /hardly any snow in them/);
   assert.match(see('hall-of-collars'), /Some of the hooks are bare/);
   assert.match(w.say('look runa'), /tied to a spike/);
-  w.ch.quests = { active: { 'the-walkers': { step: 2, n: 0 } }, done: {} };
+  w.ch.quests = { active: { 'the-walkers': { step: 3, n: 0 } }, done: {} };
   assert.match(w.say('talk runa'), /It'll hold you[\s\S]*You are paid 24 gold towers\.\nYou receive Runa's rope belt \(rare\)\.[\s\S]*You gain 14300 experience\./);
   assert.match(w.say('wear belt'), /rope belt/);
   assert.equal(w.ch.equipment.waist.t, DI('runas-rope-belt'));

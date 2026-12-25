@@ -8,7 +8,8 @@
 //   { active: { id: { step, n } }, done: { id: ISO time of hand-in } }
 // step is the index of the step you're on (steps.length = go back to the
 // giver); n counts kills for a kill step; shut: { way: time }, when a way
-// past a task's foe last failed (design/quest-risk-draft.md).
+// past a task's foe last failed (design/quest-risk-draft.md). The newer kinds
+// of step (work, trail, persuade) are in story-tasks.js.
 const R = require('./combat-rules');
 const { readable } = require('./npcs');
 const { formatMoney } = require('./items');
@@ -18,6 +19,7 @@ const { GROUPS } = require('./standing');
 const { ancestryBonus } = require('./stealth');
 const { ALWAYS } = require('./rng');
 const { Work } = require('./work');
+const { StoryTasks, problems, KINDS } = require('./story-tasks');
 
 const DAILY_MS = 24 * 60 * 60 * 1000;
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
@@ -80,7 +82,8 @@ function validate(script, world) {
         if (!ways.length) errors.push(`${at}: a task needs at least one way to solve it.`);
         if (s.fight && !monsters[s.fight.monster]) errors.push(`${at}: no monster "${s.fight.monster}" to fight.`);
         if (s.study && !(Array.isArray(s.study.read) && s.study.read.length && s.study.text)) errors.push(`${at}: study needs read words and text.`);
-      } else errors.push(`${at}: unknown step type "${s.type}".`);
+      } else if (KINDS.includes(s.type)) errors.push(...problems(s, { rooms, people: script.people }).map((e) => `${at}: ${e}`));
+      else errors.push(`${at}: unknown step type "${s.type}".`);
     });
     if (q.friends && !GROUPS[q.friends]) errors.push(`${where}: "friends" must be a group in standing.js.`);
     for (const it of (q.reward && q.reward.items) || []) if (!items[it]) errors.push(`${where}: no reward item "${it}".`);
@@ -95,6 +98,7 @@ class Quests {
     this.luck = luck;
     this.script = script;
     this.work = new Work(this); // who has work near your level (design/journal-draft.md)
+    this.tasks = new StoryTasks(this); // steps of the newer kinds (design/story-tasks-draft.md)
   }
 
   // Tests use their own practice quests.
@@ -184,6 +188,7 @@ class Quests {
       const odds = this.oddsLine(player, id, step);
       if (odds) lines.push(odds);
     }
+    if (roomId === player.character.room) lines.push(...this.tasks.describeRoom(player));
     return lines;
   }
 
@@ -272,6 +277,7 @@ class Quests {
   // "talk <person>". Returns false if nobody here goes by that name, so the
   // grey zone's mentors can answer instead.
   talk(player, word) {
+    if (this.tasks.talk(player, word)) return true;
     const ch = player.character;
     const pid = this.findPerson(ch.room, word, ch);
     if (!pid) return false;
@@ -435,12 +441,15 @@ class Quests {
     a.step += 1;
     a.n = 0;
     delete a.shut;
+    delete a.sign;
+    delete a.won;
     const next = q.steps[a.step];
     if (next) player.send(`(${q.title}: ${next.journal})`);
     else player.send(`(${q.title}: done. Go back to ${this.script.people[q.giver].name}.)`);
     this.game.save(player);
     // The next step may already be done.
-    if (next && next.type === 'go' && next.room === ch.room) this.advance(player, id);
+    if (next && ['go', 'trail'].includes(next.type) && next.room === ch.room) this.advance(player, id);
+    else if (next && KINDS.includes(next.type)) this.tasks.begin(player, next);
     else if (next && next.type === 'bring') this.checkBring(player);
   }
 
@@ -448,7 +457,7 @@ class Quests {
     const ch = player.character;
     for (const id of Object.keys(this.state(ch).active)) {
       const s = this.current(ch, id);
-      if (s && s.type === 'go' && s.room === ch.room) this.advance(player, id);
+      if (s && ['go', 'trail'].includes(s.type) && s.room === ch.room) this.advance(player, id);
     }
   }
 
@@ -515,6 +524,11 @@ class Quests {
       if (approach === 'study') {
         player.send(step.study.text);
       } else player.send(step[approach]);
+      // "gone": the foe goes for good, and this is what others here see.
+      if (step.gone && foes.length) {
+        this.game.combat.goesAway(foes[0]);
+        this.game.toRoom(ch.room, step.gone, player);
+      }
       // A fight earns its own experience from the kill; other ways earn
       // what the fight would have, as in the grey zone.
       const worth = step.fight && this.game.combat.templates[step.fight.monster];
@@ -606,6 +620,7 @@ class Quests {
         const a = st.active[id];
         let next = s ? s.journal : `Go back to ${this.script.people[q.giver].name}.`;
         if (s && s.type === 'kill') next += ` (${a.n} of ${s.count})`;
+        if (s) next += this.tasks.journal(s, a);
         if (s && s.type === 'bring') next += ` (${Math.min(this.holding(ch, s.item), s.count)} of ${s.count})`;
         lines.push(`  ${q.title} (${q.daily ? 'patrol' : 'story'}): ${next}`);
       }

@@ -626,6 +626,8 @@ class Game {
     // Paralyzed: only talking, looking and checking things (conditions half A).
     if (this.conditions.frozen(player.character) && !this.frozenMayUse(verb)) return player.send('You can\'t move! You\'re paralyzed.');
     if (dir) return this.move(player, dir, rest);
+    // "prime pump", "clear bowl": a story task here that you do in order.
+    if (this.quests.tasks.command(player, verb, rest)) return undefined;
     // "bash door" or "break door": breaking a rotten door (the lighthouse,
     // adventure 3). "bash" with anything else is still Shield bash.
     if ((verb === 'bash' || verb === 'break') && this.lighthouse.isDoorWord(player, rest)) {
@@ -758,7 +760,7 @@ class Game {
         return this.inventory.examine(player, rest);
       case 'list':
       case 'trade': return this.shops.list(player, rest);
-      case 'ask': return this.standing.ask(player, rest) || this.shops.ask(player, rest);
+      case 'ask': return this.quests.tasks.ask(player, rest) || this.standing.ask(player, rest) || this.shops.ask(player, rest);
       case 'buy': return this.shops.buy(player, rest);
       case 'clean': return this.slimes.clean(player, rest);
       case 'sell': return this.shops.sell(player, rest);

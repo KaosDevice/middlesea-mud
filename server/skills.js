@@ -108,6 +108,7 @@ class Skills {
     const id = this.find(ch, word);
     if (!id) return player.send(`You don't know a skill called "${word}".`);
     const skill = SKILLS[id];
+    if (this.game.quests.tasks.spell(player, id, targetWord)) return undefined; // a firebolt at the pump's firebox
     if (id === 'hide') return this.game.stealth.hide(player);
     if (id === 'use-poison') return this.game.usePoison.apply(player, targetWord);
     if (id === 'guard') return this.guard(player, targetWord);
