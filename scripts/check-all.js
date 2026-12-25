@@ -1,5 +1,5 @@
 // Runs every check the project relies on and says plainly whether they pass:
-// the area checker, the combat fingerprints and all tests.
+// the area checker, the combat fingerprints and all tests, side by side.
 //
 //   npm run check-all
 //
@@ -7,8 +7,9 @@
 // when the user chooses to change combat numbers (handoff, rule 11); then
 // update them here and in design/handoff.md together.
 
-const { spawnSync } = require('child_process');
+const { spawn } = require('child_process');
 const path = require('path');
+const { testArgs, testEnv } = require('./run-tests.js');
 
 const FINGERPRINTS = {
   precast: '77a0b5d6b593',        // node sim/run.js --precast
@@ -16,9 +17,14 @@ const FINGERPRINTS = {
   before: 'f19072e1237b',         // node sim/run.js --precast --skills --before (the skills run before the class balance)
 };
 
-function node(args, cwd) {
-  const r = spawnSync(process.execPath, args, { cwd, encoding: 'utf8' });
-  return { ok: r.status === 0, out: (r.stdout || '') + (r.stderr || '') };
+function node(args, cwd, env = process.env) {
+  return new Promise((resolve) => {
+    const p = spawn(process.execPath, args, { cwd, env });
+    let out = '';
+    for (const s of [p.stdout, p.stderr]) { s.setEncoding('utf8'); s.on('data', (d) => { out += d; }); }
+    p.on('error', (err) => resolve({ ok: false, out: out + err }));
+    p.on('close', (code) => resolve({ ok: code === 0, out }));
+  });
 }
 
 function fingerprintOf(out) {
@@ -26,23 +32,30 @@ function fingerprintOf(out) {
   return m ? m[1] : null;
 }
 
-// Runs all checks in the project folder `root`. Returns { ok, lines, tests }.
-function checkAll(root = path.join(__dirname, '..')) {
+// Runs all checks in the project folder `root`. Resolves to { ok, lines, tests }.
+async function checkAll(root = path.join(__dirname, '..')) {
   const lines = [];
   let ok = true;
   const report = (passed, text) => { lines.push(`${passed ? 'pass' : 'FAIL'}  ${text}`); if (!passed) ok = false; };
 
-  const areas = node(['scripts/check-areas.js'], root);
+  const PRINTS = [['precast', ['sim/run.js', '--precast']], ['skills', ['sim/run.js', '--precast', '--skills']], ['before', ['sim/run.js', '--precast', '--skills', '--before']]];
+  // test/check-all.test.js works out the same three fingerprints again, for
+  // "npm test" on its own; here they're compared below, so it's left out.
+  const [areas, t, ...prints] = await Promise.all([
+    node(['scripts/check-areas.js'], root),
+    node(testArgs(root, ['check-all.test.js']), root, testEnv()),
+    ...PRINTS.map(([, args]) => node(args, root)),
+  ]);
+
   const areaLine = areas.out.trim().split('\n').pop();
   report(areas.ok, `area checker: ${areaLine}`);
 
-  for (const [name, args] of [['precast', ['sim/run.js', '--precast']], ['skills', ['sim/run.js', '--precast', '--skills']], ['before', ['sim/run.js', '--precast', '--skills', '--before']]]) {
-    const got = fingerprintOf(node(args, root).out);
+  for (const [i, [name, args]] of PRINTS.entries()) {
+    const got = fingerprintOf(prints[i].out);
     const want = FINGERPRINTS[name];
     report(got === want, `fingerprint ${args.slice(1).join(' ')}: ${got || 'none'}${got === want ? '' : ` (should be ${want})`}`);
   }
 
-  const t = node(['--test', 'test/'], root);
   const count = k => { const m = t.out.match(new RegExp(`^ℹ ${k} (\\d+)`, 'm')); return m ? Number(m[1]) : null; };
   const tests = count('tests'), failed = count('fail');
   report(t.ok && failed === 0, `tests: ${count('pass')} of ${tests} pass`);
@@ -56,7 +69,8 @@ module.exports = { checkAll, FINGERPRINTS, fingerprintOf };
 
 if (require.main === module) {
   const root = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '..');
-  const r = checkAll(root);
-  console.log(r.lines.join('\n'));
-  process.exit(r.ok ? 0 : 1);
+  checkAll(root).then((r) => {
+    console.log(r.lines.join('\n'));
+    process.exit(r.ok ? 0 : 1);
+  });
 }

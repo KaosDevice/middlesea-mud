@@ -74,11 +74,11 @@ class Stealth {
     game.zone.beforeMove(player, from, game.rooms[from].exits[dir]);
     if (game.combat.rng.pct(this.chance(player))) {
       player.send(`You sneak ${wayWord(dir)}.`);
-      return game.moveTo(player, dir, null, null, null, { quiet: true });
+      return game.moveTo(player, dir, null, null, null, { quiet: true, soon: true });
     }
     player.hidden = false;
     player.send(`You stumble on the way ${wayWord(dir)} and are seen.`);
-    return game.moveTo(player, dir, `${ch.name} ${leavesWord(dir)}.`);
+    return game.moveTo(player, dir, `${ch.name} ${leavesWord(dir)}.`, null, null, { soon: true });
   }
 }
 

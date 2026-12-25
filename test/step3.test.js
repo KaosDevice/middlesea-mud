@@ -238,6 +238,7 @@ test('one shared copy of each account: two characters never save over each other
   made.game.command(ana, 'north');
   made.accounts.createCharacter(made.accounts.load('tester'), 'Cyr'); // a third tab makes a character
   made.game.command(ana, 'south');
+  made.game.tick(5); // steps are saved within 5 seconds
   const fresh = new Accounts(new Store(made.accounts.store.dir), config.START_ROOM).load('tester');
   const where = Object.fromEntries(fresh.characters.map((c) => [c.name, c.room]));
   assert.equal(where.Bor, 'west-square/harbour-road', 'Bor\'s move was not lost');

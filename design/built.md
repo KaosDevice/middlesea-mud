@@ -1049,3 +1049,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
 - **Fights end for everyone (24 December 2026)** (`design/keep-no-priest-draft.md`, notes 7.44):
   `fightTick` in `server/combat.js` ends a fight when a friend kills the last foe. Tests in
   `test/level-65.test.js`.
+- **Walking saves less, and quicker checks (24 December 2026)** (notes 7.45): `saveSoon` and
+  `walkSaveTick` in `server/game.js`; `moveTo` takes `soon: true`, used only by walking and
+  sneaking, and every other move still saves at once. `scripts/run-tests.js` runs the tests with
+  `scripts/quick-passwords.js` loaded; `scripts/check-all.js` runs its parts side by side. Tests
+  in `test/walk-saves.test.js`; a test that reads the save file after a step must tick 5 seconds.

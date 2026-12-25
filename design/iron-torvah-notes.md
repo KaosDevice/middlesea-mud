@@ -3740,3 +3740,23 @@ it's over. Settled by the user before that:
 - **Now** four without a priest finish 82 to 86% of keep visits (65% with the bug), and teams with
   a priest 93 to 100%. The lowest is a scout and a mage, about 70%.
 - **Not measured:** real players, and whole visits to the other dungeons.
+
+### 7.45 Walking saves less, and quicker checks (24 December 2026), built
+
+- The user asked again for three improvements, two removals "to improve performance" and two
+  additions, then: "Build the two removals". The numbers below are Claude's, and easy to change.
+- **Walking and sneaking** no longer write the save file at every step. The room is saved within
+  5 seconds, in a fight or out of one. Everything else saves at once, as before: fights, items,
+  quests, deaths, journeys, dungeon doors and leaving the game.
+- **The cost:** if the game is force-stopped, up to 5 seconds of walking are lost. Checked on a
+  running server.
+- **Measured:** a walked room takes the server 0.3 ms, down from 1.3 ms.
+- **The checks** (`npm run check-all`) take 16 to 30 seconds, down from 60, depending on what
+  else the PC is doing. The tests' made-up passwords are scrambled the quick way, the combat
+  fingerprints are worked out once instead of twice, and the parts run side by side. Every test
+  still runs. Real passwords are scrambled as slowly as ever, and a test checks that.
+- No game rule changed, and the three fingerprints are the same.
+- **Suggested, not picked:** the journal says who near your level has work and where; story tasks
+  that work differently from fight, sneak, pray or read (60 of 67 offer those four); a private log
+  of real fights, to balance from; the hidden city as a place to live, not a hunting ground; and
+  stories of what you've done that spread from the Pig and Shield, a bit wrong each time.

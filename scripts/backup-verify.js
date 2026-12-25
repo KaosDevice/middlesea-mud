@@ -20,7 +20,7 @@ function arg(name) {
 
 const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
-function main() {
+async function main() {
   const readme = arg('readme'), zip = arg('zip'), bundle = arg('bundle');
   if (!readme || !zip || !bundle) {
     console.error('Usage: npm run backup-verify -- --readme <README.txt> --zip <zip> --bundle <bundle>');
@@ -42,7 +42,7 @@ function main() {
     execFileSync('git', ['clone', '-q', path.resolve(bundle), clone], { stdio: 'ignore' });
     const head = execFileSync('git', ['log', '--oneline', '-1'], { cwd: clone, encoding: 'utf8' }).trim();
     console.log(`pass  the bundle clones (${head})`);
-    const r = checkAll(clone);
+    const r = await checkAll(clone);
     console.log(r.lines.join('\n'));
     ok = r.ok;
   } finally {

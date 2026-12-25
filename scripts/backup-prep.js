@@ -40,7 +40,7 @@ function wrap(text, width = 72, indent = '') {
 
 const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
-function main() {
+async function main() {
   const out = arg('out'), note = arg('note'), olderArg = arg('older');
   if (!out || !note || olderArg === undefined) {
     console.error('Usage: npm run backup-prep -- --out <folder> --note "<what\'s new>" --older "<id>,<id>,..."');
@@ -50,7 +50,7 @@ function main() {
     console.error('Not everything is committed; commit first, then back up.');
     process.exit(1);
   }
-  const checks = checkAll(root);
+  const checks = await checkAll(root);
   console.log(checks.lines.join('\n'));
   if (!checks.ok) { console.error('Not backing up while a check fails.'); process.exit(1); }
 

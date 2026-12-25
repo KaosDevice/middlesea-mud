@@ -120,7 +120,8 @@ test('autosave: a reloaded game puts the character back where they were', () => 
   first.accounts.createCharacter(acc, 'Ana');
   const ana = connect(first.game, acc, 'Ana');
   first.game.command(ana.player, 'south');
-  // No explicit save or quit: moving alone must have saved.
+  first.game.tick(5);
+  // No explicit save or quit: moving alone must have saved, within 5 seconds.
 
   const second = setup(first.dir); // a fresh server reading the same save folder
   const reloaded = second.accounts.login('Alpha', 'secret1');

@@ -113,6 +113,7 @@ function shortCommand(word) {
 // 40 (restSpeed in combat-rules.js).
 const REGEN = { hitsEvery: 8, staminaEvery: 4, powerEvery: 4, restMultiplier: 3 };
 const SAVE_EVERY_SECONDS = 10; // how often regeneration is written to disk
+const SAVE_WALK_SECONDS = 5; // the longest a walked room waits to be written to disk
 
 // The full command list ("help commands"); "help" itself shows the help
 // topics (server/help.js). One command per line.
@@ -379,7 +380,22 @@ class Game {
   // Autosave: the character lives inside its account's save file.
   save(player) {
     player.sinceSave = 0;
+    player.saveIn = null; // nothing walked is waiting now
     this.accounts.save(player.account);
+  }
+
+  // Walking and sneaking don't write the save file at every room: it waits a
+  // few seconds, and any other save (a fight, an item, leaving) takes it along.
+  // If the server is stopped, at most those last seconds of walking are lost.
+  saveSoon(player) {
+    if (!player.saveIn) player.saveIn = SAVE_WALK_SECONDS;
+  }
+
+  // The walked rooms that have waited long enough, in a fight or out of one.
+  walkSaveTick(player, seconds) {
+    if (!player.saveIn) return;
+    player.saveIn -= seconds;
+    if (player.saveIn <= 0) this.save(player);
   }
 
   // Called once a second by the server (or by tests with any number of
@@ -404,6 +420,7 @@ class Game {
       guard('restocking rooms', () => this.inventory.restock(this.rooms));
     }
     for (const player of this.players.values()) guard('resting and conditions', () => this.restTick(player, seconds));
+    for (const player of this.players.values()) guard('saving after a walk', () => this.walkSaveTick(player, seconds));
     guard('groups', () => this.groups.tick());
     guard('the fight panel', () => this.panel.tick());
   }
@@ -1026,7 +1043,7 @@ class Game {
     // Walking normally gives you away (use "sneak <direction>").
     this.stealth.reveal(player, 'You step out of hiding.');
     this.zone.beforeMove(player, from, this.rooms[from].exits[dir]);
-    return this.moveTo(player, dir, `${player.character.name} ${leavesWord(dir)}.`);
+    return this.moveTo(player, dir, `${player.character.name} ${leavesWord(dir)}.`, null, null, { soon: true });
   }
 
   // A way only for those of a level ("pass:", the north pass): what turns
@@ -1042,15 +1059,16 @@ class Game {
   // Move a player out of the room by an exit (or straight to a room), with
   // the message the room they leave sees (none if null) and, optionally,
   // the one the room they reach sees. Used by walking, fleeing and dying.
-  // quiet: nobody sees you go or come (sneaking).
-  moveTo(player, dir, leaveMessage, toRoom = null, arriveMessage = null, { quiet = false } = {}) {
+  // quiet: nobody sees you go or come (sneaking). soon: an ordinary step,
+  // which can wait a few seconds to be saved (saveSoon).
+  moveTo(player, dir, leaveMessage, toRoom = null, arriveMessage = null, { quiet = false, soon = false } = {}) {
     const from = player.character.room;
     const to = toRoom || this.rooms[from].exits[dir];
     if (leaveMessage && !quiet) this.toRoom(from, leaveMessage, player);
     player.character.room = to;
     this.escort.moved(player, from, to, dir, quiet);
     player.shopMenu = null; // a shopkeeper's menu closes when you leave
-    this.save(player);
+    if (soon) this.saveSoon(player); else this.save(player);
     if (quiet) {
       this.look(player);
       this.quests.onEnter(player);

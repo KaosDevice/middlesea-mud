@@ -47,10 +47,16 @@ packages.
   Slow lasts 6 rounds on a boss that two or more people are fighting
   (`design/boss-slow-draft.md`, notes 7.43). Teams with good mages still beat Kethis 93 to 98%
   of the time from five players up, and she stays so ("Keep her Hits"). Not picked yet: playing
-  what's built, and movement keys.
+  what's built. Movement keys (walking with the number pad) are dropped, so don't offer them again:
+  the user, 24 December, "it doesn't feel old school mud-accurate".
   The keep without a priest turned out to be a bug in every group fight: yours didn't end when
   a friend landed the killing blow, so once-a-fight skills stayed used. Fixed; four without a
   priest now finish 82-86% of visits (`design/keep-no-priest-draft.md`, notes 7.44).
+  **Claude's second review (24 December 2026, notes 7.45)** suggested three improvements, two
+  removals and two additions. The two removals are built: walking no longer writes the save file
+  at every step, and the checks no longer waste time. Not picked: a journal that says who near
+  your level has work, more varied story tasks, a private log of real fights, the hidden city
+  as a place to live, and stories of your deeds that spread and change.
   A Drive backup was made and checked on 24 December, at commit `9c5183c`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
   step, the near tundra (10-15), darkness with the old mines (15-25), the
@@ -254,6 +260,7 @@ there too.
 - Risk in the quests' other ways (`test/quest-risk.test.js`)
 - Fights end when a friend kills the last foe (`test/level-65.test.js`)
 - Class balance at the top, levels 70 to 100 (`test/class-balance.test.js`)
+- Walking saves every few seconds, and quicker checks (`test/walk-saves.test.js`)
 
 ## Known gaps and open items
 
@@ -541,13 +548,14 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,223
-  tests in 116 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,231
+  tests in 117 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
-  (`node --test test/`). Plain `node --test` reports one more because it
-  also runs the helper `test/fixtures/placeholder-world.js`; compare like
-  with like.
+  runs `scripts/run-tests.js`, which loads `scripts/quick-passwords.js` so that
+  the tests' made-up passwords are scrambled quickly (the game never loads it).
+  `check-all` reports one fewer, because it compares the fingerprints itself and
+  leaves out `test/check-all.test.js`. Plain `node --test test/` still works, slower.
 - `sim/`: the combat simulator.
   - `node sim/run.js --precast` must give fingerprint **77a0b5d6b593**
     (the tuned numbers) unless combat numbers are deliberately changed.
@@ -639,13 +647,13 @@ there too.
   PowerShell tool isn't affected.
 - `npm run check-all` runs every check (the area checker, both combat
   fingerprints against the approved values in `scripts/check-all.js`, all
-  tests) in about 8 seconds and ends with "All checks pass." or what
+  tests), side by side, in about 15 to 30 seconds and ends with "All checks pass." or what
   failed. If combat numbers are deliberately changed, update the
   fingerprints there and below together.
 - `npm run restart` stops the running game (port 4000, and the
   shortcut's window) and starts it again through the desktop shortcut,
   so changes are picked up. Anyone playing is dropped; characters
-  autosave. (The stopping and starting are in `scripts/game-process.js`.)
+  autosave (at most the last 5 seconds of walking are lost). (The stopping and starting are in `scripts/game-process.js`.)
 - `npm run set-password -- <login name>` gives an account a new password
   (29 November; there's no other way, since only a salted hash is kept).
   The user types it twice, hidden; it stops the running game first and

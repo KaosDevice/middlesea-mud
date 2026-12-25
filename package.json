@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server/index.js",
     "start-lan": "node server/index.js --lan",
-    "test": "node --test test/",
+    "test": "node scripts/run-tests.js",
     "check-areas": "node scripts/check-areas.js",
     "monsters": "node scripts/monsters.js",
     "make-gear": "node scripts/make-gear.js",
