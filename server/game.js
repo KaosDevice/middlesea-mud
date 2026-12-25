@@ -154,7 +154,7 @@ const HELP = [
   'roll: drop and roll to put out flames when you\'re burning. In a fight it costs your attack that round.',
   'stand: get up. rest (or sit, sleep): says how resting works; there is nothing to do but wait.',
   'talk <someone>: talk to a mentor or a quest giver. follow <someone>: choose your mentor (once).',
-  'accept [number or a word from its title]: take the work you were just offered. journal (j): your quests. abandon <quest>: drop one.',
+  'accept [number or a word from its title]: take the work you were just offered. journal (j): your quests. journal work: who has work near your level. abandon <quest>: drop one.',
   'standing: what the city, the camps and the free giants think of you.',
   'sneak, pray, read <something>: other ways to solve a problem (in the grey zone, and in some quests).',
   'apply <poison>: (rogues and scouts with Use Poison) coat your weapon with venom. In a fight it costs your attack that round.',
@@ -718,7 +718,7 @@ class Game {
       case 'accept': return this.quests.accept(player, rest);
       case 'j':
       case 'journal':
-      case 'quests': return this.quests.journal(player);
+      case 'quests': return this.quests.journal(player, rest);
       case 'abandon': return this.quests.abandon(player, rest);
       // A mentor in the grey zone; one of your group outside it.
       case 'follow': return this.quests.follow(player, rest) || (this.groups.inZone(player) ? this.zone.follow(player, rest) : this.groups.follow(player, rest));

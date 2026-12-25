@@ -17,6 +17,7 @@ const DEFAULT_SCRIPT = require('./quest-script');
 const { GROUPS } = require('./standing');
 const { ancestryBonus } = require('./stealth');
 const { ALWAYS } = require('./rng');
+const { Work } = require('./work');
 
 const DAILY_MS = 24 * 60 * 60 * 1000;
 const APPROACHES = ['fight', 'sneak', 'talk', 'pray', 'study'];
@@ -93,6 +94,7 @@ class Quests {
     this.game = game;
     this.luck = luck;
     this.script = script;
+    this.work = new Work(this); // who has work near your level (design/journal-draft.md)
   }
 
   // Tests use their own practice quests.
@@ -129,17 +131,24 @@ class Quests {
   // "keeper" is a shopkeeper with work to give (Taras): the shop answers
   // for them, and asks keeperWork.
   peopleIn(roomId, ch = null) {
-    const roomOf = (p) => (p.movesTo && ch && this.state(ch).done[p.movesTo.quest] ? p.movesTo.room : p.room);
-    return Object.entries(this.script.people)
-      .filter(([, p]) => roomOf(p) === roomId && !p.keeper)
-      .filter(([, p]) => !p.goneOnceDead || !this.game.dungeons.fallen(roomId, p.goneOnceDead))
-      .filter(([, p]) => !p.onlyFor || (ch && this.state(ch).active[p.onlyFor]))
-      .filter(([, p]) => !p.fromStep || (ch && this.state(ch).active[p.onlyFor].step >= p.fromStep))
-      .filter(([, p]) => !p.onlySteps || (ch && this.state(ch).active[p.onlyFor].step < p.onlySteps))
-      .filter(([, p]) => !p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]))
-      .filter(([, p]) => !p.notAfter || !ch || !this.state(ch).done[p.notAfter])
-      .filter(([, p]) => !p.onlyChoice || (ch && this.game.standing.pending(ch, p.onlyChoice)))
-      .filter(([, p]) => !p.notChoice || !ch || !this.game.standing.pending(ch, p.notChoice));
+    return Object.entries(this.script.people).filter(([, p]) => !p.keeper && this.isThere(p, roomId, ch));
+  }
+
+  roomOf(p, ch = null) {
+    return p.movesTo && ch && this.state(ch).done[p.movesTo.quest] ? p.movesTo.room : p.room;
+  }
+
+  // Whether this person (a keeper too) is in that room for this character.
+  isThere(p, roomId, ch = null) {
+    return this.roomOf(p, ch) === roomId
+      && (!p.goneOnceDead || !this.game.dungeons.fallen(roomId, p.goneOnceDead))
+      && (!p.onlyFor || (ch && this.state(ch).active[p.onlyFor]))
+      && (!p.fromStep || (ch && this.state(ch).active[p.onlyFor].step >= p.fromStep))
+      && (!p.onlySteps || (ch && this.state(ch).active[p.onlyFor].step < p.onlySteps))
+      && (!p.onlyAfter || (ch && this.state(ch).done[p.onlyAfter]))
+      && (!p.notAfter || !ch || !this.state(ch).done[p.notAfter])
+      && (!p.onlyChoice || (ch && this.game.standing.pending(ch, p.onlyChoice)))
+      && (!p.notChoice || !ch || !this.game.standing.pending(ch, p.notChoice));
   }
 
   // "follow the sound": a sneak by another name, for a task with "follow".
@@ -575,15 +584,21 @@ class Quests {
 
   // ---------- The journal ----------
 
-  journal(player) {
+  // "journal work": only who has work, whatever you've taken on.
+  journal(player, rest = '') {
     const ch = player.character;
+    const inZone = this.game.zone && this.game.zone.inZone(ch.room); // the mentors lead you there
+    if (String(rest || '').trim().toLowerCase() === 'work' && !inZone) return player.send(this.work.lines(ch, true).join('\n'));
     const st = this.state(ch);
     const lines = [];
     const active = Object.keys(st.active).filter((id) => this.quest(id));
     const home = this.game.escort ? this.game.escort.journal(player) : [];
-    if (home.length && !active.length) lines.push('Your journal:', ...home);
-    else if (!active.length) lines.push('Your journal is empty. Quest givers will have work for you.');
-    else {
+    if (!active.length) {
+      const work = inZone ? ['Quest givers will have work for you.'] : this.work.lines(ch, false);
+      if (!home.length) lines.push(`Your journal is empty. ${work.shift()}`);
+      else lines.push('Your journal:', ...home);
+      if (!home.length || !inZone) lines.push(...work);
+    } else {
       lines.push('Your journal:', ...home);
       for (const id of active) {
         const q = this.quest(id);

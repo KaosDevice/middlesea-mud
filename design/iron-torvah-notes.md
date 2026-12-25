@@ -3756,7 +3756,19 @@ it's over. Settled by the user before that:
   fingerprints are worked out once instead of twice, and the parts run side by side. Every test
   still runs. Real passwords are scrambled as slowly as ever, and a test checks that.
 - No game rule changed, and the three fingerprints are the same.
-- **Suggested, not picked:** the journal says who near your level has work and where; story tasks
+- **Suggested:** the journal says who near your level has work and where (built, 7.46). Not picked: story tasks
   that work differently from fight, sneak, pray or read (60 of 67 offer those four); a private log
   of real fights, to balance from; the hidden city as a place to live, not a hunting ground; and
   stories of what you've done that spread from the Pig and Shield, a bit wrong each time.
+
+### 7.46 The journal says who has work (24 December 2026), built
+
+- The user: "Draft the journal", then "Build it". The draft is `design/journal-draft.md`.
+- **The user's picks:** it shows by itself when you have no quests, and any time with
+  `journal work`; a region you haven't been to is named without the person; stories you passed
+  by are counted in one line, and `journal work` says who has them.
+- **Claude's, and easy to change:** work from 5 levels below you to 3 above, three people at most,
+  stories first, and "Later on" when no story is near. The grey zone keeps its plain journal.
+- **Behind the Last Door** is never named until a character has been there. So from level 92 to
+  100 the journal has nobody to name until then.
+- No quest, reward or fight changed, and the three fingerprints are the same.

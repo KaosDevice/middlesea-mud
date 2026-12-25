@@ -70,6 +70,7 @@ module.exports = [
     text: [
       '"say <words>", or just \'<words>, speaks to everyone in the room. To reach somebody elsewhere, see Groups and chat. Each character speaks Common and at least one other language; "language" lists yours, and "language <name>" switches to it.',
       'Some people have work for you. "talk <name>" to hear what they offer, then "accept" (or "accept 2" when there\'s a list). Your journal keeps track: "journal", "j" or "quests" shows what you\'ve taken on, what to do next and where, and how far along you are. When a job is done, go back and "talk" to the person who gave it to collect your reward.',
+      'With no quests taken, your journal says who has work near your level and where they are. "journal work" shows that any time, along with older stories you passed by. For a region you haven\'t been to, it only names the region.',
       'Daily patrols can be done again 24 hours after you hand them in. Story quests are done once. "abandon <quest>" drops one.',
       'There will also be chain or story quests, with one part of the tale leading to the next as you look for answers.',
       'Some quests can be solved in more than one way: fighting, sneaking past, saying the right thing, praying, or reading what\'s written there. Look around: the quest usually hints at what might work. While you have something like that to do in a room, monsters there that attack on sight leave you be until you start a fight.',

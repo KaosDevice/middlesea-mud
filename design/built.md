@@ -1054,3 +1054,7 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   sneaking, and every other move still saves at once. `scripts/run-tests.js` runs the tests with
   `scripts/quick-passwords.js` loaded; `scripts/check-all.js` runs its parts side by side. Tests
   in `test/walk-saves.test.js`; a test that reads the save file after a step must tick 5 seconds.
+- **The journal says who has work (24 December 2026)** (`design/journal-draft.md`, notes 7.46):
+  `server/work.js`, with the range, the number of lines, the hidden region and how each region is
+  said at the top. `isThere` and `roomOf` in `server/quests.js` say where a person stands for a
+  character; `peopleIn` uses them too. Tests in `test/journal-work.test.js`.
