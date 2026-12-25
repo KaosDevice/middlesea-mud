@@ -130,6 +130,10 @@ tribes send their vulnerable members into the city for the winter.
   towards the Empire: twisted forest, broken hills, frozen badlands and
   ruins. Shipwrecks dot its southern shore, driven there by a quirk of
   the Middle Sea's circular tides.
+- **Keelrest:** a small, wooded island most of a day's sail south of the
+  harbor. Its whalers and fisher folk are Kalymnos families who live in
+  old longships turned upside down, and share one half-buried hall
+  through the deep winter. They honor Ondeith, the Storm Father.
 - **Further off:** the Giant's Rampart lies far to the west and south.
   Serpent ruins, abandoned tribal camps and old battlefields are scattered
   through all these lands.
