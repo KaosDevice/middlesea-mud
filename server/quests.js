@@ -451,6 +451,10 @@ class Quests {
     if (next && ['go', 'trail'].includes(next.type) && next.room === ch.room) this.advance(player, id);
     else if (next && KINDS.includes(next.type)) this.tasks.begin(player, next);
     else if (next && next.type === 'bring') this.checkBring(player);
+    // A trail that ends at a task: say what's there, since you've already looked.
+    else if (next && next.type === 'task' && s.type === 'trail' && next.room === ch.room && next.hint) {
+      player.send([readable(next.hint, next.study && next.study.shows), this.oddsLine(player, id, next)].filter(Boolean).join('\n'));
+    }
   }
 
   onEnter(player) {

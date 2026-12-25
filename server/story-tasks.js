@@ -5,11 +5,13 @@
 //   { type: 'work', room, hints, parts, notes, ask }: do things in order.
 //     hints: the line in the room, one for each part still to do.
 //     parts: [{ verbs, things, text, early, pray, spell, bash }]. "early" is
-//       said when it's tried too soon. pray: praying does it too. spell: a
+//       said when it's tried too soon. pray: praying does it too (true, or what
+//       it says instead). spell: a
 //       skill's id that does it when aimed at it, with "cast" said. bash: what a warrior
 //       reads who bashes it instead. wrong: [{ things, text }]: other things
 //       the same verb can be aimed at, with an answer each; "which" is said
-//       when it's aimed at nothing (the plates on the great wheel).
+//       when it's aimed at nothing (the plates on the great wheel). Later parts
+//       can use the same verb on their own things (the airship's rings).
 //     notes: { read: [words], shows, text }. ask: { person, text }: somebody
 //       here who can tell you how (or several: person: [ids]).
 //   { type: 'trail', room, signs, lost, lostText }: follow signs to a room.
@@ -116,11 +118,11 @@ class StoryTasks {
         return true;
       }
       const pick = step.parts.findIndex((p) => p.wrong && p.verbs.includes(verb));
-      if (pick >= 0 && !has(step.parts[pick].things, rest)) {
+      if (pick >= 0 && !step.parts.some((p) => p.verbs.includes(verb) && has(p.things, rest))) {
         const p = step.parts[pick];
         const other = p.wrong.find((x) => has(x.things, rest));
         if (this.game.combat.inFight(player)) player.send('Not in the middle of a fight!');
-        else if (pick < (w.a.n || 0)) player.send('You\'ve already done that.');
+        else if (!step.parts.slice(w.a.n || 0).some((p) => p.verbs.includes(verb))) player.send('You\'ve already done that.');
         else player.send(other ? other.text : p.which);
         return true;
       }
@@ -128,7 +130,7 @@ class StoryTasks {
         || (p.pray && verb === 'pray' && !rest)
         || (p.bash && verb === 'bash' && ch.className === 'warrior' && has(p.things, rest)));
       if (i < 0 || (verb === 'pray' && i < (w.a.n || 0))) continue;
-      this.part(player, w, i, verb === 'bash' ? 'bash' : 'text');
+      this.part(player, w, i, verb === 'bash' || (verb === 'pray' && typeof step.parts[i].pray === 'string') ? verb : 'text');
       return true;
     }
     return false;

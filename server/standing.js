@@ -124,6 +124,26 @@ const CHOICES = {
       },
     ],
   },
+  // Overdue (design/airship-draft.md): what Petr tells the agent. No points.
+  'the-agent': {
+    person: 'petr',
+    quest: 'overdue',
+    text: '"He\'s buying me dinner again tonight," says Petr. "I can tell him no airship has tied up at my mooring this autumn. That\'s true. He\'ll write her off and go home, and she\'s theirs, near enough. They\'d have to stay away from the Seven Cities, though. Or I show him the book. He\'ll see there\'s money in us after all, and he\'ll also see who\'s got his ship. What would you do?"',
+    options: [
+      {
+        label: 'Say no airship has tied up',
+        text: '"It\'s a very truthful sort of lie," says Petr. He has the fish. The next morning Ottavio Prell pays his bill, asks for a receipt, and goes home on the first ship that will take him.',
+        room: { id: 'west-square/gulls-rest', text: 'The table with the view of the quay is empty. There\'s an airship drawn on it, very small, in pencil.' },
+        says: { person: 'petr', text: '"They want to call here four times a year," says Petr. "After dark. I\'ve told them I go to bed early."' },
+      },
+      {
+        label: 'Show the agent the book',
+        text: 'Petr puts the book on the table between the plates. Ottavio Prell reads it, and gets out the other notebook, and adds something up. He adds it up again. "They told us it was all turnips here," he says. He docks the crew a season\'s pay for taking the ship, and puts the route back.',
+        room: { id: 'west-square/gulls-rest', text: 'Ottavio Prell\'s table has a card on it: RESERVED, SPRING. Morak has put a plate on top of it.' },
+        says: { person: 'petr', text: '"She\'s on the list again," says Petr. "Spring, twice in summer, and autumn. Captain Candro says a season\'s pay was cheap. She\'s told them so, too, which I wouldn\'t have."' },
+      },
+    ],
+  },
   // Washed Hands (design/washed-hands-draft.md): where Arvo lives. No points.
   'arvos-place': {
     person: 'toruk',

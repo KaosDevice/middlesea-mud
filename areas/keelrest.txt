@@ -1,0 +1,262 @@
+# Keelrest: a whalers' island south of the city, for levels 25 to 30.
+# The idea is the user's (the crew's late airship, hidden in a wooded valley
+# under green whale skins); the rest is Claude's draft, approved by the user
+# on 24 December 2026 (design/airship-draft.md). Reached by "travel keelrest"
+# from Dockside. The Winter Hall is the campsite. There's no menhir: whoever
+# dies here wakes outside the city's West Gate. The airship is never named in a
+# room's description, so each one is true before and after the story.
+
+area: keelrest
+name: Keelrest
+
+# ---------- The shore ----------
+
+room: landing
+name: The Landing
+light: sunlit
+terrain: wild
+exits: west=flensing-beach, south=upturned-boats
+description:
+  A strip of gray shingle between two arms of black rock. Longships are
+  pulled up here in a row, with their decks laced shut like boots. A path
+  of split whale ribs goes up the beach to the south. The city is a smudge
+  under the mountains, a long way north.
+journey: docks
+to: west-square/dockside
+description:
+  Hesk pushes off, and tells you to hold on to something that isn't Hesk.
+  It's most of a day, north, the right way up. They drag the Sorry over
+  the last of the ice with you still in it.
+
+room: flensing-beach
+name: The Flensing Beach
+light: sunlit
+terrain: wild
+exits: east=landing, west=kelp-strand
+description:
+  A flat shelf of rock, scrubbed very clean. The iron hooks and long
+  knives hang on a rack in order of size, and there's a painted outline
+  behind each one, so that everybody knows where it goes. Gulls stand
+  about, waiting for a whale.
+
+room: kelp-strand
+name: The Kelp Strand
+light: sunlit
+terrain: wild
+exits: east=flensing-beach
+description:
+  Brown weed lies in heaps as high as your waist, and it hops with sand
+  fleas. Something heavy has been sleeping on it. Black cliffs shut off
+  the west.
+
+# ---------- The village ----------
+
+room: upturned-boats
+name: The Upturned Boats
+light: sunlit
+terrain: city
+exits: north=landing, west=oil-sheds, east=winter-hall, south=woods-edge
+description:
+  The houses here are old longships, turned over and set on low stone
+  walls. Smoke comes out where the keels have been cut. Children run
+  along the tops of them, and are told not to. Paths go west to the
+  sheds, east to the hall and south to the trees.
+
+room: oil-sheds
+name: The Oil Sheds
+light: normal
+terrain: indoors
+exits: east=upturned-boats
+description:
+  Three long sheds full of barrels, with sand on the floor and no lamps
+  allowed. The smell gets into your hair. The back wall has been mended
+  with driftwood, from about knee height down, several times.
+
+room: winter-hall
+name: The Winter Hall
+light: normal
+terrain: indoors
+rest: campsite
+exits: west=upturned-boats
+description:
+  Half of this hall is underground, and the other half has turf on it.
+  When the deep winter comes, the whole island moves in here with the
+  goats, and shuts the door until it's over. Everybody has a bench, and
+  everybody's bench has their name cut in it, some of them four deep.
+
+# ---------- The woods ----------
+
+room: woods-edge
+name: Wood's Edge
+light: sunlit
+terrain: wild
+exits: north=upturned-boats, west=windfall, east=dark-firs
+description:
+  The trees start all at once, bent over by the wind on this side and
+  straight behind. To the south the ground drops away behind a bank of
+  thorns, too thick to push through. Paths go west and east.
+
+room: windfall
+name: The Windfall
+light: sunlit
+terrain: wild
+exits: east=woods-edge
+description:
+  A storm took down half the wood here, long enough ago that there's moss
+  on the trunks. The ground between them has been dug up, thoroughly, by
+  noses.
+
+room: dark-firs
+name: The Dark Firs
+light: sunlit
+terrain: wild
+exits: west=woods-edge, east=storm-stone, south=stream
+description:
+  Tall black firs stand close together, and it's quiet enough to hear the
+  needles come down. The trunks are roped with old web. One path climbs
+  to the east and another goes down to the south.
+
+room: storm-stone
+name: The Storm Stone
+light: sunlit
+terrain: wild
+exits: west=dark-firs
+description:
+  The top of the island is bare rock, with one gray stone standing on it,
+  split down the middle. People have left things in the split: a
+  fishhook, a braid of hair, a child's boot. This is Ondeith's. He hits
+  it several times a year, and they take it as an answer.
+
+room: stream
+name: The Stream
+light: sunlit
+terrain: wild
+exits: north=dark-firs, west=green-valley
+description:
+  A brown stream runs over flat stones, out of the wood and on down to
+  the sea. The bank has been trodden flat. The stream bends west here,
+  between two steep sides.
+
+room: green-valley
+name: The Green Valley
+light: sunlit
+terrain: wild
+exits: east=stream
+description:
+  A deep, narrow valley, full of trees, with steep sides and no wind at
+  all. It's very green for the time of year.
+
+# ---------- Monsters ----------
+
+monster: elephant-seal
+name: an elephant seal
+level: 25
+flags: animal
+keywords: seal, elephant
+loot: seal-hide 50%
+spawn: kelp-strand x2
+description:
+  Two tons of seal, with a nose like a boot. It opens one eye at you, and
+  decides you aren't worth the other.
+
+monster: great-skua
+name: a great skua
+level: 26
+flags: aggressive, fast, animal
+keywords: skua, gull, great
+spawn: flensing-beach
+description:
+  A brown gull as big as a goose, and twice as rude. It has worked out
+  that people drop things when you hit them on the head.
+
+monster: wild-pig
+name: a wild pig
+level: 26
+flags: animal
+keywords: pig, wild
+loot: pig-bristles 50%
+spawn: windfall x2
+description:
+  The grandparents brought pigs. The pigs didn't care for the sty. This
+  one is bristly, gray and in excellent health.
+
+monster: fir-spider
+name: a fir spider
+level: 27
+flags: aggressive, animal
+weak: fire
+keywords: spider, fir
+spawn: dark-firs
+poison: numbing
+description:
+  Black, flat and as wide as a cartwheel. It looked like bark until it
+  moved.
+
+monster: stone-spark
+name: a stone spark
+level: 30
+attacks: spirit
+resists: lightning
+keywords: spark, stone
+spawn: storm-stone
+description:
+  A crackling blue thing the size of a dog, left behind in the rock by
+  the last storm. It runs round and round the stone, and it isn't pleased
+  to be here.
+
+monster: old-boar
+name: the old boar
+level: 28
+flags: animal
+keywords: boar, old, pig
+loot: boar-tusk 100%
+spawn: green-valley
+description:
+  He's as high as your chest, with one tusk, and he's chewing. There
+  isn't much on the island he hasn't tried.
+
+# ---------- Items ----------
+
+item: seal-hide
+name: an elephant seal's hide
+kind: thing
+trade: yes
+value: 8 bits
+keywords: hide, seal
+description:
+  A gray hide as thick as a doormat, and nearly as soft.
+
+item: pig-bristles
+name: a bundle of pig's bristles
+kind: thing
+trade: yes
+value: 8 bits
+keywords: bristles, bundle, pig
+description:
+  Stiff gray bristles, tied up with one of their own. Good for brushes.
+
+item: boar-tusk
+name: a yellow tusk
+kind: thing
+trade: yes
+value: 8 bits
+keywords: tusk, yellow, boar
+description:
+  A long yellow tusk, worn flat on one side from chewing things that
+  weren't food.
+
+item: flying-cap
+name: the captain's flying cap
+kind: armour
+slot: head
+weight: cloth
+armour: 1
+level: 27
+quality: rare
+unique: yes
+bonus: int +3
+value: 14 towers
+keywords: cap, flying, captain
+description:
+  A close leather cap lined with fleece, with flaps that button under the
+  chin. It smells of cold air, and slightly of turnip.

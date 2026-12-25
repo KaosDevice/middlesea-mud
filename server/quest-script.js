@@ -352,6 +352,57 @@ module.exports = {
       greet: 'Olen Birk nods to you.',
       nothing: 'Olen Birk nods to you.',
     },
+    // ---------- Keelrest (levels 25 to 30; approved 24 December 2026, design/airship-draft.md) ----------
+    toska: {
+      name: 'Toska',
+      keywords: ['toska', 'headwoman'],
+      room: 'keelrest/upturned-boats',
+      here: 'Toska, who speaks for the island, is here in a very good scarf.',
+      description: 'An old half-orc in a patched sealskin coat, with a silk scarf the color of a sunset tied over it. She keeps looking down at it.',
+      greet: 'Toska nods to you.',
+      nothing: '"We hunt whales and we mind our own business," says Toska. "There\'s more money in the whales."',
+    },
+    hesk: {
+      name: 'Hesk',
+      keywords: ['hesk', 'whaler', 'boatman'],
+      room: 'keelrest/landing',
+      here: 'Hesk is here with the Sorry, drinking something out of a small gold-rimmed cup.',
+      description: 'A broad young human with rope-burned hands, drinking something out of a very thin cup with a gold rim. The cup looks frightened.',
+      greet: 'Hesk lifts the cup to you, with great care.',
+      nothing: '"It\'s jasmine," says Hesk, and holds the cup out so you can smell it. "I\'ve had it every day. I can\'t sleep."',
+    },
+    nico: {
+      name: 'Nico Fenn',
+      keywords: ['nico', 'fenn'],
+      room: 'keelrest/green-valley',
+      onlyFor: 'overdue',
+      fromStep: 3,
+      here: 'Nico Fenn is here, with a mallet and three scarves. (Type "talk nico".)',
+      description: 'A thin human in a long scorched apron and three scarves, who has been talking to a ship for three weeks.',
+      greet: 'Nico Fenn waves the mallet at you.',
+      nothing: '"She\'s warming up nicely," says Nico. "Go and tell the captain."',
+    },
+    livia: {
+      name: 'Captain Livia Candro',
+      keywords: ['livia', 'candro', 'captain'],
+      room: 'west-square/pig-and-shield',
+      onlyFor: 'overdue',
+      fromStep: 4,
+      here: 'Captain Livia Candro is here, just inside the kitchen door, peeling turnips. (Type "talk livia".)',
+      description: 'A small, upright human with gold rings in her ears and her sleeves rolled up. She\'s peeling turnips as if somebody might inspect them.',
+      greet: 'Captain Candro looks past you, at the door.',
+      nothing: '"Give Petr Solny the book," says Captain Candro. "I\'ve got a sack and a half to go."',
+    },
+    ottavio: {
+      name: 'Ottavio Prell',
+      keywords: ['ottavio', 'prell', 'agent'],
+      room: 'west-square/gulls-rest',
+      onlyFor: 'overdue',
+      here: 'Ottavio Prell, an agent of the Vantorelli family, is here, at the table with the view of the quay.',
+      description: 'A neat human in a good gray coat, at the table with the view of the quay. There are two notebooks, and one is for expenses.',
+      greet: '"I\'m here for the sea air," says Ottavio Prell, and writes down what you\'re wearing.',
+      nothing: '"I\'m here for the sea air," says Ottavio Prell, and writes down what you\'re wearing. "I\'m also looking for something forty paces long. You\'d think somebody would have noticed."',
+    },
     // ---------- The beast wastes (step 9; approved 28 November 2026) ----------
     dorn: {
       name: 'Sergeant Ilka Dorn',
@@ -1411,6 +1462,129 @@ module.exports = {
       handIn: 'Toruk is quiet a long time. "The camp can be sung over now." Toruk gives you a heavy fur cloak. "My father\'s. Wear it in the north."',
       reward: { coins: 1400, xp: 5100, items: ['tribe-lands/fur-cloak'] },
     },
+    // ---------- Keelrest (levels 25 to 30; approved 24 December 2026) ----------
+    // design/airship-draft.md. The airship is the user's idea: her crew took
+    // her, and the islanders were paid to lie. What Petr tells the agent is in
+    // standing.js ('the-agent').
+    'room-on-the-beach': {
+      giver: 'hesk',
+      title: 'Room on the Beach',
+      daily: true,
+      level: 25,
+      offer: '"There are seals on the kelp, and we need it for the goats," says Hesk. "I\'ve asked them to move over. I asked with an oar. Two of them would do it."',
+      accept: '"West, past the hooks. Don\'t stand downhill."',
+      steps: [
+        { type: 'kill', monster: 'keelrest/elephant-seal', count: 2, journal: 'Kill 2 elephant seals on the Kelp Strand, west of the Landing past the Flensing Beach.' },
+      ],
+      handIn: '"That\'s the goats happy," says Hesk. "You can\'t tell, but they are."',
+      reward: { coins: 100, xp: 100 },
+    },
+    'pigs-in-the-oil': {
+      giver: 'toska',
+      title: 'Pigs in the Oil',
+      daily: true,
+      level: 26,
+      offer: '"The pigs get into the oil sheds," says Toska. "They don\'t drink it. They roll in it, and then they go and stand near the fires. Two fewer, please."',
+      accept: '"West from the edge of the wood."',
+      steps: [
+        { type: 'kill', monster: 'keelrest/wild-pig', count: 2, journal: 'Kill 2 wild pigs in the Windfall, west of Wood\'s Edge.' },
+      ],
+      handIn: '"Did they smell of anything?" says Toska. "Good."',
+      reward: { coins: 100, xp: 100 },
+    },
+    overdue: {
+      giver: 'petr',
+      title: 'Overdue',
+      level: 27,
+      offer: '"The autumn airship\'s three weeks late," says Petr Solny. "I\'ve got a mooring with nothing on it but a gull. There\'s an agent at the Gull\'s Rest who works for the owners, and buys me dinner, and asks if I\'ve seen her. I haven\'t. Now, on Tuesday, Hesk brought me six barrels of whale oil from Keelrest. He comes every month. This time he was wearing silk gloves. To move oil. I asked about the ship, and he said, \'What ship?\' I hadn\'t said which one."',
+      accept: '"Take his boat. Nobody\'s in trouble with me. I\'d just like to know what to write down."',
+      steps: [
+        {
+          type: 'persuade',
+          room: 'keelrest/upturned-boats',
+          journal: 'Ask Toska about the airship. She speaks for the island of Keelrest ("travel keelrest" from Dockside, then south from the Landing).',
+          hint: 'Toska has seen you looking at the scarf. You could talk to her.',
+          people: {
+            toska: {
+              name: 'Toska',
+              words: ['toska', 'headwoman'],
+              greet: '"There\'s no ship here," says Toska. "I\'ve been asked to say that, and I\'ve said it."',
+              says: [
+                { label: '"You\'ve been bribed."', text: '"We\'ve been paid," says Toska. "It\'s different. A bribe\'s when you don\'t do the work."' },
+                { label: '"The owners would pay you more."', text: '"Then we\'d have been paid twice, and nobody would ever pay us again," says Toska.' },
+                { label: '"Petr only wants to know if anybody\'s hurt."', right: true, text: 'Toska thinks about it. "I took a scarf to say there\'s no ship," she says. "Nobody gave me anything to say there\'s nobody hurt. There\'s nobody hurt." She looks at the trees, and then at you. "We\'ve been doing some painting, up in the wood. I don\'t suppose I\'m supposed to mention that either. Mind the wet bits."' },
+              ],
+            },
+          },
+        },
+        {
+          type: 'trail',
+          room: 'keelrest/green-valley',
+          journal: 'Find out what the islanders have been painting in the wood, south of the Upturned Boats.',
+          signs: {
+            'keelrest/woods-edge': 'There\'s a thumbprint in green paint on a tree by the east path.',
+            'keelrest/dark-firs': 'Somebody has dripped green paint down the south path, and tried to cover it with needles.',
+            'keelrest/stream': 'A green handprint is drying on a rock, on the west side. Something heavy has been dragged past it.',
+          },
+          lost: ['keelrest/windfall', 'keelrest/storm-stone'],
+          lostText: 'There\'s no paint here.',
+        },
+        {
+          type: 'task',
+          room: 'keelrest/green-valley',
+          journal: 'Get the old boar away from the green skins in the Green Valley (west of the Stream, which is south of the Dark Firs).',
+          hint: 'Half of this valley isn\'t leaves. It\'s whale skins, dozens of them, sewn together and painted green, and laid over something forty paces long. An old boar has got hold of one corner and is eating it. Somebody underneath is hitting the inside with a spoon. Three crates stand by the stream. You could fight, sneak, pray, or read the crates.',
+          gone: 'The old boar goes off between the trees at a trot.',
+          fight: { monster: 'keelrest/old-boar', text: '"Is it dead?" says a voice under the skins. "Is it very dead?"' },
+          sneak: 'You go in under the skins on the far side, and pull. The corner goes out of the boar\'s mouth like a tablecloth. He looks at where it was for some time, and then goes to see if there are any acorns.',
+          pray: 'You pray, and there\'s one clap of thunder over the Storm Stone, out of a clear sky. Every pig on the island knows what that means. The old boar goes home at a trot.',
+          study: {
+            read: ['crates', 'crate', 'boxes', 'labels', 'label'],
+            shows: 'crates',
+            text: 'The first crate says CLOCK SPRINGS. The second says SPECTACLES. The third says PEPPER. You open the third one and throw. The old boar sneezes eleven times, and leaves with his eyes streaming.',
+          },
+          done: 'Nico Fenn comes out from under the skins with a spoon. "Are you from the family?" he says. "No? Good. Then come and hold something."',
+        },
+        {
+          type: 'work',
+          room: 'keelrest/green-valley',
+          journal: 'Help Nico Fenn wake the airship\'s rings in the Green Valley (west of the Stream, which is south of the Dark Firs).',
+          hints: [
+            'Under the skins it\'s dim and green. The ship lies on her side with her flight bags folded flat, and four rings as tall as a house run round her: water, fire, air and stone. All but the stone one are dull and cold. Nico is holding a mallet out to you. You could wake the water, fire, air or stone ring. Or you could talk to Nico.',
+            'Water is running round the first ring. Fire and air are still cold. You could wake the fire ring or the air ring.',
+            'Water runs, and the fire ring glows. The air ring is still cold. You could wake it.',
+          ],
+          parts: [
+            {
+              verbs: ['wake'], things: ['water'], text: 'You hit the ring. It hums, and beads of water run round it, all the way over the top and down the other side. "Good morning," says Nico.',
+              wrong: [{ things: ['stone'], text: '"That one\'s awake," says Nico. "That one\'s what\'s holding her down. Leave stone alone."' }],
+              which: 'Wake which ring? There\'s water, fire, air and stone.',
+            },
+            {
+              verbs: ['wake'], things: ['fire'], text: 'You hit it, and a dull red goes round the ring like a cat looking for somewhere to lie down. The bags twitch.',
+              early: '"Not without water!" says Nico, and takes the mallet off you until you\'ve calmed down.',
+              spell: 'firebolt', cast: 'You don\'t bother with the mallet. The ring swallows your firebolt and glows. "You could have asked," says Nico, but he looks impressed.',
+            },
+            {
+              verbs: ['wake'], things: ['air'], text: 'You hit it, and it rings like a glass. The skins lift all along the ship, and settle. She has come upright. Nico wipes his nose on his second scarf.',
+              early: 'It gives a sort of cough. "It\'s got nothing to lift with," says Nico. "It wants to be warm first."',
+              pray: 'You ask Arandine, politely. The ring wakes by itself. The skins lift all along the ship, and settle. She has come upright. Nico looks at the mallet, and at you.',
+            },
+          ],
+          ask: { person: 'nico', text: '"It takes two," says Nico. "One to hit it, and one to hold the other side, or it wakes up lopsided. The islanders won\'t touch them. They say going up is Ondeith\'s business, and he\'s got a temper. Fire makes it hot, and air goes up when it\'s hot. But you never light a fire on this ship unless there\'s water running. That\'s not a rule, that\'s what happened to the last ship."' },
+          done: '"She\'ll want a few weeks to fill her bags," says Nico, "and then the first good north wind. Go and tell the captain, would you? She\'s in the city, at the Pig and Shield. She\'s in the kitchen. Don\'t laugh."',
+        },
+        {
+          type: 'talk',
+          person: 'livia',
+          journal: 'Tell Captain Livia Candro that the rings are awake. She\'s at the Pig and Shield, south of West Square ("travel docks" from the Landing takes you back to the city).',
+          done: 'Captain Candro puts the knife down. "All of them? Awake?" She shuts her eyes for a moment. "Tullia owes Karl for two winters of beer," she says, "so we\'re washing up until it\'s paid. Beppo\'s at home with his wife. I\'ve taken thirty-one parcels round, after dark. A spring for the temple clock. Spectacles for a man who hasn\'t seen his own feet since spring. They\'d paid, you see. The family said to keep the money and send a letter." She takes a thin book out of her apron. "That\'s all of it, what they ordered and what they\'ve asked for next year. Give it to Petr Solny. He\'s got a mooring. He ought to have a say. And I\'ll send my cap down with it. It\'s cold up there, and I shan\'t need it for turnips."\n(You have the order book.)',
+        },
+      ],
+      handIn: 'Petr Solny reads the order book standing up. Then he sits down on a barrel and reads it again. "I ordered pencils," he says. "In April. I\'d forgotten." He feels in his coat, where there\'s a parcel he hasn\'t opened. "I thought that was from my sister." He counts your coins out of the harbor dues, and hands you a leather cap. "This came down from the Pig and Shield. She says it\'s yours."',
+      reward: { coins: 1300, xp: 4700, items: ['keelrest/flying-cap'] },
+    },
+
 
     // ---------- The beast wastes (step 9; approved 28 November 2026) ----------
     'wall-foot': {

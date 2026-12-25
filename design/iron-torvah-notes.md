@@ -3800,3 +3800,18 @@ it's over. Settled by the user before that:
   purpose, so that the new ones stay a surprise. What the Carter Said and The Burnt Camp were
   looked at as trails, and their routes have almost no choices.
 - Foes, odds, experience and rewards are the same, and so are the three fingerprints.
+
+### 7.49 Keelrest and the late airship (24 December 2026), built
+
+- The user asked what had happened to the delayed airship. Nothing had: it was one line of
+  Ivas's. Of three ideas from Claude they picked the third, that the crew had taken her.
+- **The user's design:** "a small island out on the sea to the south outside of Torvah's harbor
+  that has a tribe of whalers and fisher folk that bunker down in the deep winter. The crew bribed
+  them with luxury goods to lie for them and the airship is down and hidden in a valley in a wooded
+  part of the island", under green-painted whale skins, with "the flight bags deflated and the
+  elemental rings in a dormant state". The islanders brought the crew into town after dark.
+- **Picks:** Petr Solny asks; levels 25 to 30; about 12 rooms; Kalymnos families.
+- **The name:** the user didn't like "The Thumb". Claude's second name, Keelrest, was built.
+- The story is Overdue (27), with a choice at the end about what Petr tells the owners' agent. Two patrols.
+- Everything is in `design/airship-draft.md`; section 10 says what changed while building.
+- The three fingerprints are the same.

@@ -135,7 +135,7 @@ test('killing it early doesn\'t count, and everybody has something else to say a
 });
 
 test('Petr\'s daily, "Off the Path": 3 seals, 60 bits, 150 experience, once a day', () => {
-  const w = world({ level: 9, room: 'dockside', done: [] });
+  const w = world({ level: 9, room: 'dockside', done: ['overdue'] });
   assert.match(w.say('talk petr'), /Off the Path: a daily patrol, suggested level 8/);
   w.say('accept');
   w.go('east', 'north');

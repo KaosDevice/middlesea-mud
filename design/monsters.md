@@ -5,7 +5,7 @@ hand:** change the monster in its area file and run `npm run monsters`
 again. `npm run check-areas` and `npm test` fail while this document is
 out of date.
 
-267 monsters in 21 areas.
+273 monsters in 22 areas.
 Hits, damage, attack and defence come from the approved level-and-kind
 rules (`server/combat-rules.js`). Coins are what one carries (level to
 3 x level copper bits, x0.5 weak, x2 tough, x5 named; animals and
@@ -170,6 +170,17 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 | Yeva | `hill-fort/yeva` | 24 | named | 336 | 19-33 | 32 / 31 | waits to be attacked, fights with a weapon | The Bear Yard, once a visit; for 1/2/3/4 players: Hits 20%/41%/102%/152%, damage 70%/130%/120%/110% (coins and experience follow its Hits) | for each player, a 35% chance of one for their class: Yeva's dog-hair coat (rogue, scout); Yeva's red scarf (priest, holy warrior) | 1 gold tower, 2 silver moons to 3 gold towers, 6 silver moons | 1200 | - |
 | Yeva's bear | `hill-fort/yevas-bear` | 24 | ordinary | 112 | 13-22 | 32 / 31 | animal (no coins) | The Bear Yard, once a visit; for 1/2/3/4 players: Hits 68%/70%/79%/76%, damage 120%/130%/120%/110%, level 18/22/24/24, ordinary/ordinary/ordinary/tough (coins and experience follow its Hits) | none | none | 240 | - |
 | Grell | `hill-fort/grell` | 25 | named | 348 | 19-33 | 33 / 32 | waits to be attacked, fights with a weapon | Grell's Hall, once a visit; for 1/2/3/4 players: Hits 31%/77%/151%/218%, damage 90%/120%/120%/130% (coins and experience follow its Hits) | always a mastercrafted item of its tier, for each player, a 50% chance of one for their class: Grell's account book (mage); Grell's gold ring (any class) | 1 gold tower, 2 silver moons, 5 copper bits to 3 gold towers, 7 silver moons, 5 copper bits | 1250 | - |
+
+## Keelrest (`areas/keelrest.txt`)
+
+| Monster | Id | Level | Kind | Hits | Damage | Attack / defence | Habits | Where | Loot | Coins | Experience | Quests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| an elephant seal | `keelrest/elephant-seal` | 25 | ordinary | 116 | 13-22 | 33 / 32 | animal (no coins) | The Kelp Strand x2 | an elephant seal's hide 50% | none | 250 | Room on the Beach |
+| a great skua | `keelrest/great-skua` | 26 | ordinary | 120 | 14-23 | 34 / 33 | attacks on sight, fast, animal (no coins) | The Flensing Beach | none | none | 260 | - |
+| a wild pig | `keelrest/wild-pig` | 26 | ordinary | 120 | 14-23 | 34 / 33 | animal (no coins) | The Windfall x2 | a bundle of pig's bristles 50% | none | 260 | Pigs in the Oil |
+| a fir spider | `keelrest/fir-spider` | 27 | ordinary | 124 | 14-24 | 35 / 34 | attacks on sight, animal (no coins), weak to fire, numbing bite (10% of hits: -20% to hit for 3 rounds) | The Dark Firs | none | none | 270 | - |
+| the old boar | `keelrest/old-boar` | 28 | ordinary | 128 | 15-25 | 36 / 35 | animal (no coins) | The Green Valley | a yellow tusk 100% | none | 280 | Overdue |
+| a stone spark | `keelrest/stone-spark` | 30 | ordinary | 136 | 16-26 | 38 / 37 | waits to be attacked, resists lightning, a spirit (nothing to hurt) | The Storm Stone | none | 3 silver moons to 9 silver moons | 300 | - |
 
 ## Shut-Gate Keep (`areas/keep.txt`)
 
@@ -510,6 +521,12 @@ come from is in the notes (3.5 The beastmen, 3.6 Wilderness and travel).
 - **Yeva** (`hill-fort/yeva`): A small, weathered woman in a coat covered with dog hair, a goad in one hand. She drove the best team on the pass until her dogs bit a trader and she was told to drown them. Grell gave the dogs a roof.
 - **Yeva's bear** (`hill-fort/yevas-bear`): A brown bear with a red wool collar. The chain on the post isn't fastened to it.
 - **Grell** (`hill-fort/grell`): The robber chief, lean and gray, in a plain wool shirt with the sleeves rolled up and a heavy axe within reach. There is one gold ring, and no other show of money. Grell shares out every load to the last bit, which is why the others stay.
+- **an elephant seal** (`keelrest/elephant-seal`): Two tons of seal, with a nose like a boot. It opens one eye at you, and decides you aren't worth the other.
+- **a great skua** (`keelrest/great-skua`): A brown gull as big as a goose, and twice as rude. It has worked out that people drop things when you hit them on the head.
+- **a wild pig** (`keelrest/wild-pig`): The grandparents brought pigs. The pigs didn't care for the sty. This one is bristly, gray and in excellent health.
+- **a fir spider** (`keelrest/fir-spider`): Black, flat and as wide as a cartwheel. It looked like bark until it moved.
+- **the old boar** (`keelrest/old-boar`): He's as high as your chest, with one tusk, and he's chewing. There isn't much on the island he hasn't tried.
+- **a stone spark** (`keelrest/stone-spark`): A crackling blue thing the size of a dog, left behind in the rock by the last storm. It runs round and round the stone, and it isn't pleased to be here.
 - **a keep guard** (`keep/guard`): A guard with a tall shield and a long spear, paid by the week. The shield has a gate painted on it.
 - **a hired blade** (`keep/hired-blade`): A sword for hire, a long way from home, in good mail and somebody else's boots. It's an even bet which of you is worth more, and you're both working it out.
 - **a keep hound** (`keep/hound`): A gray hound as big as a plow horse. It was bred to mind giants' goats, and it's been told that you're after them.

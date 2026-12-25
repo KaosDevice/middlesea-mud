@@ -1068,3 +1068,8 @@ step 7, part 1") and 5.1/5.2 ("Decided before build step 7", parts 2 and 3).
   notes 7.48): the words are in `quest-script.js`. A part of a `work` step can have `wrong`
   choices and a `which` (the great wheel), and `ask.person` can be a list. Tests are in
   `test/story-tasks.test.js`.
+- **Keelrest and Overdue (24 December 2026)** (`design/airship-draft.md`, notes 7.49):
+  `areas/keelrest.txt`; people, story and patrols in `quest-script.js`; the choice, `the-agent`, in
+  `standing.js`. In a `work` step, parts can now share a verb (`wake water`, `wake fire`), and `pray`
+  can be its own text. `advance` in `quests.js` shows a task's hint when a trail ends at it. Tests in
+  `test/keelrest.test.js`.

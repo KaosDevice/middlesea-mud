@@ -39,7 +39,7 @@ function world({ at = 'west-square/west-gate', level = 80, done = [], standing }
 
 test('the groups, their stories, and greetings for everyone in them', () => {
   assert.deepEqual(validateStanding(SCRIPT, WORLD), []);
-  assert.deepEqual(stories('city').sort(), ['captains-chest', 'cold-altar', 'docks-crabs', 'drowned-gallery', 'noises-below', 'red-jaw', 'short-count', 'the-good-plates', 'the-long-song', 'what-brakka-wont-say']);
+  assert.deepEqual(stories('city').sort(), ['captains-chest', 'cold-altar', 'docks-crabs', 'drowned-gallery', 'noises-below', 'overdue', 'red-jaw', 'short-count', 'the-good-plates', 'the-long-song', 'what-brakka-wont-say']);
   assert.deepEqual(stories('camps').sort(), ['burnt-camp', 'silent-drum', 'stolen-post', 'the-good-tent', 'the-taken', 'the-trial-run', 'the-walkers', 'washed-hands']);
   assert.deepEqual(stories('giants').sort(), ['big-pot', 'half-the-water', 'small-collars', 'the-shepherds-count']);
   // An enemy counted here is never also a step in a story.

@@ -399,6 +399,13 @@ description:
   you the rest. Grusha works the basket. At the bottom Tessik is waiting
   with his keys. He opens the Last Door just wide enough for you, and
   locks it again behind you.
+journey: keelrest
+to: keelrest/landing
+description:
+  The Sorry has a deck like a lid and a hull like a barrel. Hesk's family
+  built her to roll right over and come up again. Four of them drag her
+  across the harbor ice, and then it's south, for most of a day. She only
+  rolls over once. "That was a small one," says Hesk.
 
 room: ice-devils-horn
 name: The Ice Devil's Horn
@@ -459,7 +466,8 @@ description:
   A cobbled square, open to the harbor on one side. Handcarts stand in a
   row along the front while the porters argue about whose turn it is to
   go out on the ice. To the east is an inn with a clean step. A long
-  stone breakwater runs out to the north.
+  stone breakwater runs out to the north. At the far end is the airship
+  mooring, a tall iron mast with a gull asleep on it.
 
 room: gulls-rest
 name: The Gull's Rest

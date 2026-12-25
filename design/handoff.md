@@ -57,7 +57,8 @@ packages.
   at every step, and the checks no longer waste time. The journal now says who near your
   level has work (`design/journal-draft.md`, notes 7.46), and eleven stories have
   new kinds of task (`design/story-tasks-draft.md` and `story-tasks-2-draft.md`, notes 7.47 and
-  7.48). Not picked: a private log of real fights, the hidden city
+  7.48). The late airship has its story, on a new island for levels 25 to 30, Keelrest
+  (`design/airship-draft.md`, notes 7.49). Not picked: a private log of real fights, the hidden city
   as a place to live, and stories of your deeds that spread and change.
   A Drive backup was made and checked on 24 December, at commit `b3de8a7`.
 - **Build steps 1 to 9 are done:** step 9 (the wider world) has the gear
@@ -552,8 +553,8 @@ there too.
   `grey-zone.txt` (13 rooms: the newbie zone), `common.txt`
   (standard items), `proving-ground.txt` (6 rooms: hidden GM test area, with test
   monsters for GMs to spawn: the fire imp, grave ghoul and mud-lurker).
-- `test/`: one file per step or piece (named in its index line above), 1,264
-  tests in 119 files, all passing (the Blessing/Mend misfire test in
+- `test/`: one file per step or piece (named in its index line above), 1,275
+  tests in 120 files, all passing (the Blessing/Mend misfire test in
   `test/skill-shortcuts.test.js` fails by chance now and then; the user
   said "Leave it", so just run check-all again). `npm test`
   runs `scripts/run-tests.js`, which loads `scripts/quick-passwords.js` so that
